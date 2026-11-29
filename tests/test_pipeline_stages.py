@@ -1,0 +1,200 @@
+"""Pre-filter, clustering, scoring, selection, enrichment and rendering."""
+
+import pytest
+
+from herald.models import Story
+from herald.pipeline.cluster import cluster, representative
+from herald.pipeline.enrich import enrich
+from herald.pipeline.prefilter import cap_global, prefilter
+from herald.pipeline.render import render
+from herald.pipeline.score import score
+from herald.pipeline.select import select
+from tests.conftest import FakeLLM, make_item, spec
+
+
+def routed(it, route="auto"):
+    it.meta["route"] = route
+    return it
+
+
+def test_Should_RouteByKeywords_When_EmbeddingsDisabled(ctx):
+    items = [
+        routed(make_item("Copom mantém Selic em 15%", tier=1)),
+        routed(make_item("New open source LLM tops GPU benchmarks", tier=1)),
+        routed(make_item("Receita de bolo de cenoura", tier=3)),
+    ]
+    kept = prefilter(ctx, items)
+    by_title = {i.title: i for i in kept}
+    assert by_title["Copom mantém Selic em 15%"].profiles[0] == "markets"
+    assert by_title["New open source LLM tops GPU benchmarks"].profiles[0] == "tech"
+    assert "Receita de bolo de cenoura" not in by_title
+
+
+def test_Should_DropItem_When_ExcludeKeywordMatches(ctx):
+    kept = prefilter(ctx, [routed(make_item("Horóscopo: Selic e juros", tier=1), "markets")])
+    assert kept == []
+
+
+def test_Should_KeepWatchlistItem_When_RelevanceIsLow(ctx):
+    ctx.cfg.watchlists.companies = ["Nubank"]
+    kept = prefilter(ctx, [routed(make_item("Nubank muda logotipo", tier=3), "markets")])
+    assert len(kept) == 1 and kept[0].must_keep and kept[0].watch_hits == ["Nubank"]
+
+
+def test_Should_RespectPerSourceCap(ctx):
+    ctx.specs = {"busy": spec("busy", tier=3, max_items=2)}
+    items = [
+        routed(make_item(f"Selic e juros {n}", source="busy", tier=3), "markets") for n in range(5)
+    ]
+    assert len(prefilter(ctx, items)) == 2
+
+
+def test_Should_KeepBalanceAcrossProfiles_When_GlobalCapApplies():
+    items = []
+    for n in range(10):
+        a = make_item(f"a{n}")
+        a.profiles, a.relevance = ["markets"], {"markets": 0.9}
+        b = make_item(f"b{n}")
+        b.profiles, b.relevance = ["tech"], {"tech": 0.5}
+        items += [a, b]
+    out = cap_global(items, 6)
+    assert sum(1 for i in out if i.profiles == ["tech"]) == 3
+
+
+def test_Should_ClusterSameStoryAcrossOutlets_And_PreferWireOrigin(ctx):
+    a = make_item("Copom mantém Selic em 15% ao ano pela quarta vez", source="g1", tier=1)
+    b = make_item(
+        "Copom mantém Selic em 15% ao ano pela quarta vez seguida",
+        source="agenciabrasil",
+        tier=2,
+        url="https://agenciabrasil.ebc.com.br/economia/x",
+        wire="agencia-brasil",
+    )
+    c = make_item("Apple anuncia novo chip M6", source="verge", tier=1)
+    for it in (a, b, c):
+        it.profiles, it.relevance = ["markets"], {"markets": 0.8}
+    stories = cluster(ctx, [a, b, c])
+    assert len(stories) == 2
+    copom = next(s for s in stories if "Copom" in s.primary.title)
+    assert copom.primary.source_id == "agenciabrasil"
+    assert copom.outlets == ["Agenciabrasil", "G1"]
+
+
+def test_Should_CollapseWireCopies_When_TitlesDifferSlightly(ctx):
+    a = make_item("Petrobras anuncia dividendos de R$ 10 bi", source="uol", wire="estadao-conteudo")
+    b = make_item(
+        "Petrobras anuncia R$ 10 bi em dividendos aos acionistas",
+        source="istoe",
+        wire="estadao-conteudo",
+    )
+    for it in (a, b):
+        it.profiles, it.relevance = ["markets"], {"markets": 0.8}
+    assert len(cluster(ctx, [a, b])) == 1
+
+
+def test_Should_PreferNonPaywalledLowerTier_When_ChoosingRepresentative():
+    a = make_item("x", source="a", tier=1, paywall=True)
+    b = make_item("x", source="b", tier=1)
+    c = make_item("x", source="c", tier=2)
+    assert representative([a, b, c]).source_id == "b"
+
+
+def story(title, profile="markets", rel=0.7, **kw):
+    it = make_item(title, **kw)
+    it.profiles, it.relevance = [profile], {profile: rel}
+    return Story(id=it.id, primary=it, members=[it])
+
+
+async def test_Should_ScoreInBatchesAndRecordUsage(ctx):
+    ctx.cfg.ai.scoring.batch_size = 2
+    stories = [story(f"Selic {n}") for n in range(5)]
+    await score(ctx, stories)
+    assert all(s.score == 8 for s in stories)
+    assert len(ctx.scorer.calls) == 3
+    usage = ctx.stats.ai["scoring"]
+    assert usage.calls == 3 and usage.input_tokens == 3000
+    assert usage.cost_usd == pytest.approx(3 * (800 * 1.0 + 200 * 0.1 + 100 * 2.0) / 1e6)
+
+
+async def test_Should_UseCache_When_RescoringSameStories(ctx):
+    stories = [story("Selic cai")]
+    await score(ctx, stories)
+    ctx.scorer = FakeLLM()
+    await score(ctx, [story("Selic cai")])
+    assert ctx.scorer.calls == []
+
+
+async def test_Should_PickHigherScoringProfile_When_ItemIsAmbiguous(ctx):
+    ctx.scorer = FakeLLM()
+    s = story("Nvidia GPU earnings beat")
+    s.primary.profiles = ["markets", "tech"]
+
+    async def complete(system, user, **kw):
+        c = await FakeLLM.complete(ctx.scorer, system, user)
+        if "(tech)" in system:
+            c.text = c.text.replace('"score": 8', '"score": 9')
+        return c
+
+    ctx.scorer.complete = complete
+    await score(ctx, [s])
+    assert s.profile == "tech" and s.score == 9
+
+
+async def test_Should_FallBackToRelevance_When_ScoringDisabled(ctx):
+    ctx.cfg.ai.scoring.provider = "none"
+    s = story("Selic", rel=0.65)
+    await score(ctx, [s])
+    assert s.score == 6.5 and s.profile == "markets"
+
+
+def test_Should_ApplyThresholdAndCaps_When_Selecting(ctx):
+    stories = []
+    for n, sc in enumerate([9, 8, 7, 6, 5]):
+        s = story(f"m{n}")
+        s.profile, s.score = "markets", sc
+        stories.append(s)
+    low = story("t", profile="tech")
+    low.profile, low.score = "tech", 5.9
+    picked = select(ctx, stories + [low])
+    assert [s.score for s in picked] == [9, 8, 7]  # threshold 6, max_items 3
+
+
+def test_Should_KeepWatchlistStory_When_BelowThresholdButAboveFloor(ctx):
+    s = story("Nubank", must_keep=True)
+    s.profile, s.score = "markets", 4.5
+    assert select(ctx, [s]) == [s]
+
+
+async def test_Should_WriteBothLanguagesInOneCall_When_Enriching(ctx):
+    s = story("Copom corta Selic", paywall=True)
+    s.profile, s.score = "markets", 9
+    briefs = await enrich(ctx, [s])
+    assert len(ctx.writer.calls) == 1
+    assert set(briefs[0].text) == {"pt-BR", "en"}
+    assert "paywalled" in ctx.writer.calls[0][1]
+
+
+async def test_Should_RecordFailure_When_EnrichmentReplyIsInvalid(ctx):
+    class Broken(FakeLLM):
+        async def complete(self, system, user, **kw):
+            c = await super().complete(system, user)
+            c.text = "not json"
+            return c
+
+    ctx.writer = Broken()
+    s = story("Copom corta Selic")
+    s.profile, s.score = "markets", 9
+    assert await enrich(ctx, [s]) == []
+    assert ctx.stats.failures and "enrich" in ctx.stats.failures[0]
+
+
+async def test_Should_RenderSectionsInOrderWithSources(ctx):
+    a, b = story("Copom corta Selic"), story("LLM release", profile="tech")
+    other = make_item("Copom corta Selic para 14%", source="valor", source_name="Valor")
+    a.members.append(other)
+    for s, p in ((a, "markets"), (b, "tech")):
+        s.profile, s.score = p, 8
+    briefs = await enrich(ctx, [a, b])
+    md = render(ctx.now.date(), "pt-BR", briefs, ctx.profiles, ["tech", "markets"], ctx.stats)
+    assert md.index("## Tecnologia") < md.index("## Mercados")
+    assert "Por que importa" in md and "também em: [Valor]" in md

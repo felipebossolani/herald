@@ -1,0 +1,215 @@
+"""SQLite store: run history, stage snapshots, published stories, caches."""
+
+from __future__ import annotations
+
+import json
+import sqlite3
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS runs (
+    id TEXT PRIMARY KEY, started_at TEXT, finished_at TEXT, status TEXT,
+    window_hours INTEGER, stats_json TEXT
+);
+CREATE TABLE IF NOT EXISTS run_stages (
+    run_id TEXT, stage TEXT, payload_json TEXT, created_at TEXT,
+    PRIMARY KEY (run_id, stage)
+);
+CREATE TABLE IF NOT EXISTS published (
+    story_id TEXT, run_id TEXT, date TEXT, profile TEXT, url TEXT, canonical_url TEXT,
+    headline_pt TEXT, headline_en TEXT, summary_pt TEXT, summary_en TEXT,
+    sources_json TEXT, score REAL, embedding BLOB, published_at TEXT,
+    PRIMARY KEY (story_id, date)
+);
+CREATE INDEX IF NOT EXISTS published_url ON published(canonical_url);
+CREATE INDEX IF NOT EXISTS published_date ON published(date);
+CREATE VIRTUAL TABLE IF NOT EXISTS published_fts USING fts5(
+    headline_pt, headline_en, summary_pt, summary_en,
+    content='published', tokenize='unicode61 remove_diacritics 2'
+);
+CREATE TRIGGER IF NOT EXISTS published_ai AFTER INSERT ON published BEGIN
+    INSERT INTO published_fts(rowid, headline_pt, headline_en, summary_pt, summary_en)
+    VALUES (new.rowid, new.headline_pt, new.headline_en, new.summary_pt, new.summary_en);
+END;
+CREATE TRIGGER IF NOT EXISTS published_ad AFTER DELETE ON published BEGIN
+    INSERT INTO published_fts(published_fts, rowid, headline_pt, headline_en, summary_pt,
+        summary_en)
+    VALUES ('delete', old.rowid, old.headline_pt, old.headline_en, old.summary_pt,
+        old.summary_en);
+END;
+CREATE TABLE IF NOT EXISTS score_cache (
+    item_id TEXT, profile TEXT, prompt_hash TEXT, score REAL, reason TEXT, created_at TEXT,
+    PRIMARY KEY (item_id, profile, prompt_hash)
+);
+CREATE TABLE IF NOT EXISTS subscribers (
+    email TEXT PRIMARY KEY, status TEXT NOT NULL, language TEXT,
+    consent_at TEXT, consent_source TEXT, token TEXT NOT NULL, unsubscribed_at TEXT
+);
+"""
+
+
+def _now() -> str:
+    return datetime.now(UTC).isoformat()
+
+
+class Store:
+    def __init__(self, path: str | Path) -> None:
+        self.path = Path(path)
+        if str(path) != ":memory:":
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.db = sqlite3.connect(str(path))
+        self.db.row_factory = sqlite3.Row
+        self.db.executescript(SCHEMA)
+
+    def close(self) -> None:
+        self.db.close()
+
+    # runs -----------------------------------------------------------------
+    def save_run(self, run_id: str, stats: dict[str, Any]) -> None:
+        self.db.execute(
+            "INSERT OR REPLACE INTO runs VALUES (?,?,?,?,?,?)",
+            (
+                run_id,
+                stats.get("started_at"),
+                stats.get("finished_at"),
+                stats.get("status"),
+                stats.get("window_hours"),
+                json.dumps(stats, default=str),
+            ),
+        )
+        self.db.commit()
+
+    def list_runs(self, limit: int = 20) -> list[dict[str, Any]]:
+        rows = self.db.execute(
+            "SELECT id, started_at, finished_at, status, window_hours FROM runs "
+            "ORDER BY started_at DESC LIMIT ?",
+            (limit,),
+        )
+        return [dict(r) for r in rows]
+
+    def get_run(self, run_id: str) -> dict[str, Any] | None:
+        row = self.db.execute("SELECT stats_json FROM runs WHERE id=?", (run_id,)).fetchone()
+        return json.loads(row[0]) if row else None
+
+    def save_stage(self, run_id: str, stage: str, payload: Any) -> None:
+        self.db.execute(
+            "INSERT OR REPLACE INTO run_stages VALUES (?,?,?,?)",
+            (run_id, stage, json.dumps(payload, default=str), _now()),
+        )
+        self.db.commit()
+
+    def load_stage(self, run_id: str, stage: str) -> Any | None:
+        row = self.db.execute(
+            "SELECT payload_json FROM run_stages WHERE run_id=? AND stage=?", (run_id, stage)
+        ).fetchone()
+        return json.loads(row[0]) if row else None
+
+    def stages(self, run_id: str) -> list[str]:
+        rows = self.db.execute("SELECT stage FROM run_stages WHERE run_id=?", (run_id,))
+        return [r[0] for r in rows]
+
+    # history --------------------------------------------------------------
+    def record_published(self, run_id: str, day: str, rows: list[dict[str, Any]]) -> None:
+        for r in rows:
+            emb = r.get("embedding")
+            self.db.execute(
+                "INSERT OR REPLACE INTO published (story_id, run_id, date, profile, url, "
+                "canonical_url, headline_pt, headline_en, summary_pt, summary_en, sources_json, "
+                "score, embedding, published_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (
+                    r["story_id"],
+                    run_id,
+                    day,
+                    r["profile"],
+                    r["url"],
+                    r["canonical_url"],
+                    r.get("headline_pt", ""),
+                    r.get("headline_en", ""),
+                    r.get("summary_pt", ""),
+                    r.get("summary_en", ""),
+                    json.dumps(r.get("sources", [])),
+                    r.get("score"),
+                    np.asarray(emb, dtype=np.float32).tobytes() if emb is not None else None,
+                    _now(),
+                ),
+            )
+        self.db.commit()
+
+    def recent_urls(self, days: int) -> set[str]:
+        since = (datetime.now(UTC) - timedelta(days=days)).date().isoformat()
+        rows = self.db.execute("SELECT canonical_url FROM published WHERE date >= ?", (since,))
+        return {r[0] for r in rows}
+
+    def recent_embeddings(self, days: int) -> np.ndarray | None:
+        since = (datetime.now(UTC) - timedelta(days=days)).date().isoformat()
+        rows = self.db.execute(
+            "SELECT embedding FROM published WHERE date >= ? AND embedding IS NOT NULL",
+            (since,),
+        ).fetchall()
+        if not rows:
+            return None
+        return np.vstack([np.frombuffer(r[0], dtype=np.float32) for r in rows])
+
+    def search_history(
+        self, query: str, days: int = 30, profile: str | None = None, limit: int = 10
+    ) -> list[dict[str, Any]]:
+        since = (datetime.now(UTC) - timedelta(days=days)).date().isoformat()
+        terms = [t for t in "".join(c if c.isalnum() else " " for c in query).split() if t]
+        if not terms:
+            return []
+        fts_query = " OR ".join(f'"{t}"' for t in terms)
+        sql = (
+            "SELECT p.story_id, p.date, p.profile, p.url, p.headline_pt, p.headline_en, "
+            "p.summary_pt, p.summary_en, p.score FROM published_fts f "
+            "JOIN published p ON p.rowid = f.rowid "
+            "WHERE published_fts MATCH ? AND p.date >= ?"
+        )
+        args: list[Any] = [fts_query, since]
+        if profile:
+            sql += " AND p.profile = ?"
+            args.append(profile)
+        sql += " ORDER BY bm25(published_fts) LIMIT ?"
+        args.append(limit)
+        return [dict(r) for r in self.db.execute(sql, args)]
+
+    # score cache ----------------------------------------------------------
+    def cached_scores(
+        self, keys: list[tuple[str, str, str]]
+    ) -> dict[tuple[str, str], tuple[float | None, str]]:
+        out: dict[tuple[str, str], tuple[float | None, str]] = {}
+        for item_id, profile, phash in keys:
+            row = self.db.execute(
+                "SELECT score, reason FROM score_cache WHERE item_id=? AND profile=? "
+                "AND prompt_hash=?",
+                (item_id, profile, phash),
+            ).fetchone()
+            if row:
+                out[(item_id, profile)] = (row[0], row[1])
+        return out
+
+    def cache_scores(self, rows: list[tuple[str, str, str, float | None, str]]) -> None:
+        self.db.executemany(
+            "INSERT OR REPLACE INTO score_cache VALUES (?,?,?,?,?,?)",
+            [(*r, _now()) for r in rows],
+        )
+        self.db.commit()
+
+    # retention ------------------------------------------------------------
+    def prune(self, retention_days: int) -> None:
+        now = datetime.now(UTC)
+        self.db.execute(
+            "DELETE FROM published WHERE date < ?",
+            ((now - timedelta(days=retention_days)).date().isoformat(),),
+        )
+        self.db.execute(
+            "DELETE FROM run_stages WHERE created_at < ?", ((now - timedelta(days=7)).isoformat(),)
+        )
+        self.db.execute(
+            "DELETE FROM score_cache WHERE created_at < ?",
+            ((now - timedelta(days=3)).isoformat(),),
+        )
+        self.db.commit()

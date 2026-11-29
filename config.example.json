@@ -1,0 +1,137 @@
+{
+  "timezone": "America/Sao_Paulo",
+  "window_hours": 24,
+  "data_dir": "data",
+  "schedule": { "skip_non_business_days": false, "market_calendar": "B3" },
+
+  "sources": {
+    "catalog": ["sources/*.yaml"],
+    "max_tier": 2,
+    "enable": [],
+    "disable": [],
+    "tier_caps": { "1": 30, "2": 10, "3": 5 },
+    "rate_limit": { "per_host_interval_s": 1.0, "per_host_concurrency": 2, "timeout_s": 20 },
+    "full_text": true
+  },
+
+  "profiles": {
+    "dir": "profiles",
+    "enabled": [],
+    "overrides": { "br-markets": { "threshold": 6.5 } }
+  },
+
+  "watchlists": {
+    "b3": ["ITUB4", "BBDC4", "PETR4", "VALE3", "B3SA3"],
+    "us": ["NU", "NVDA", "MSFT", "JPM"],
+    "companies": ["Itaú Unibanco", "Nubank", "Stripe", "Banco Central"],
+    "people": ["Gabriel Galípolo", "Jerome Powell", "Fernando Haddad"],
+    "keywords": ["Drex", "open finance", "Pix Automático", "stablecoin"],
+    "sec_ciks": {},
+    "filings": { "cvm": true, "sec_8k": true }
+  },
+
+  "prefilter": {
+    "max_candidates": 400,
+    "min_relevance": 0.25,
+    "weights": { "embedding": 0.6, "keywords": 0.3, "tier": 0.1 }
+  },
+  "embeddings": {
+    "provider": "fastembed",
+    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+  },
+  "cluster": { "threshold": 0.86, "lexical_threshold": 0.6, "max_gap_hours": 36, "llm_confirm": false },
+  "routing": { "ambiguity_margin": 0.05 },
+
+  "ai": {
+    "scoring": {
+      "provider": "anthropic",
+      "model": "${HERALD_SCORING_MODEL:-claude-haiku-5-5}",
+      "api_key": "${ANTHROPIC_API_KEY}",
+      "effort": "low",
+      "batch_size": 25,
+      "concurrency": 4,
+      "max_tokens": 4000
+    },
+    "enrichment": {
+      "provider": "anthropic",
+      "model": "${HERALD_ENRICH_MODEL:-claude-opus-5-5}",
+      "api_key": "${ANTHROPIC_API_KEY}",
+      "effort": "medium",
+      "concurrency": 4,
+      "max_chars": 6000,
+      "max_tokens": 8000
+    },
+    "pricing": {
+      "claude-haiku-5-5": { "input": 0.10, "output": 0.50, "cached_input": 0.01 },
+      "claude-sonnet-5-5": { "input": 2.00, "output": 10.00, "cached_input": 0.10 },
+      "claude-opus-5-5": { "input": 4.00, "output": 20.00, "cached_input": 0.20 }
+    }
+  },
+
+  "digest": {
+    "max_items": 30,
+    "watchlist_min_score": 4.0,
+    "profile_order": [
+      "br-markets", "br-economy", "br-fintech", "br-regulatory", "br-politics", "br-tech-startups",
+      "us-markets", "us-economy-fed", "us-regulatory", "us-politics",
+      "global-fintech-crypto", "global-tech-ai", "global-macro"
+    ],
+    "groups": {
+      "brazil": {
+        "profiles": ["br-markets", "br-economy", "br-fintech", "br-regulatory", "br-politics", "br-tech-startups"],
+        "max_items": 15
+      },
+      "us": {
+        "profiles": ["us-markets", "us-economy-fed", "us-regulatory", "us-politics"],
+        "max_items": 8
+      },
+      "global": {
+        "profiles": ["global-fintech-crypto", "global-tech-ai", "global-macro"],
+        "max_items": 8
+      }
+    }
+  },
+
+  "output": { "languages": ["pt-BR", "en"], "primary": "pt-BR" },
+  "history": { "repeat_window_days": 3, "retention_days": 365, "repeat_similarity": 0.9 },
+  "calendars": {
+    "enabled": ["copom", "focus", "ibge", "fomc", "bls", "bea", "earnings"],
+    "days_ahead": 7,
+    "fred_api_key": "${FRED_API_KEY}",
+    "bea_api_key": "${BEA_API_KEY}"
+  },
+
+  "site": { "enabled": false, "dir": "docs/briefings", "base_url": "" },
+
+  "notifiers": [
+    {
+      "type": "telegram",
+      "enabled": false,
+      "languages": ["pt-BR"],
+      "bot_token": "${TELEGRAM_BOT_TOKEN}",
+      "chat_id": "${TELEGRAM_CHAT_ID}"
+    },
+    {
+      "type": "email",
+      "enabled": false,
+      "languages": ["pt-BR"],
+      "smtp_host": "${SMTP_HOST}",
+      "smtp_port": 587,
+      "starttls": true,
+      "username": "${SMTP_USER}",
+      "password": "${SMTP_PASSWORD}",
+      "from": "${SMTP_FROM}",
+      "unsubscribe_base_url": "${HERALD_UNSUBSCRIBE_URL}",
+      "privacy_url": "https://github.com/felipebossolani/herald/blob/main/docs/privacy.md"
+    },
+    { "type": "slack", "enabled": false, "languages": ["en"], "webhook_url": "${SLACK_WEBHOOK_URL}" },
+    { "type": "discord", "enabled": false, "languages": ["en"], "webhook_url": "${DISCORD_WEBHOOK_URL}" },
+    {
+      "type": "webhook",
+      "enabled": false,
+      "languages": ["pt-BR", "en"],
+      "url": "${HERALD_WEBHOOK_URL}",
+      "secret": "${HERALD_WEBHOOK_SECRET}"
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+"""MCP server: pipeline stages (resumable per run_id) and history search.
+
+Run with `herald-mcp` (stdio). Config path from HERALD_CONFIG (default ./config.json).
+"""
+
+from __future__ import annotations
+
+import os
+from contextlib import asynccontextmanager
+from datetime import timedelta
+from typing import Any
+
+from mcp.server.fastmcp import FastMCP
+
+from .config import load_config
+from .models import Brief, Item, RunStats, Story
+from .pipeline import run as pipeline
+from .pipeline.report import format_report
+
+mcp = FastMCP("herald")
+
+
+def _cfg():
+    return load_config(os.environ.get("HERALD_CONFIG", "config.json"))
+
+
+@asynccontextmanager
+async def _ctx(
+    run_id: str | None = None, hours: int | None = None, profiles: list[str] | None = None
+):
+    cfg = _cfg()
+    async with pipeline.open_context(
+        cfg, hours=hours, only_profiles=profiles, run_id=run_id
+    ) as ctx:
+        if run_id:
+            saved = ctx.store.get_run(run_id)
+            if saved is None:
+                raise ValueError(f"unknown run_id {run_id}")
+            ctx.stats = RunStats.model_validate(saved)
+            ctx.meter.stages = ctx.stats.ai
+            ctx.since = ctx.now - timedelta(hours=ctx.stats.window_hours)
+        yield ctx
+
+
+def _load(ctx, stage: str, model):
+    data = ctx.store.load_stage(ctx.stats.run_id, stage)
+    if data is None:
+        raise ValueError(f"run {ctx.stats.run_id} has no '{stage}' stage yet")
+    return [model.model_validate(d) for d in data]
+
+
+def _summary(ctx, **extra: Any) -> dict[str, Any]:
+    return {"run_id": ctx.stats.run_id, "funnel": ctx.stats.funnel, **extra}
+
+
+@mcp.tool()
+async def herald_fetch(
+    hours: int = 24, sources: list[str] | None = None, profiles: list[str] | None = None
+) -> dict:
+    """Start a new run: fetch all enabled sources (or the given source ids)."""
+    async with _ctx(hours=hours, profiles=profiles) as ctx:
+        items = await pipeline.stage_fetch(ctx, sources)
+        errors = [s.model_dump() for s in ctx.stats.sources if s.status == "error"]
+        return _summary(ctx, fetched=len(items), source_errors=errors[:50])
+
+
+@mcp.tool()
+async def herald_prefilter(run_id: str, max_candidates: int | None = None) -> dict:
+    """Normalize, drop already-published, and pre-filter (no LLM)."""
+    async with _ctx(run_id) as ctx:
+        if max_candidates:
+            ctx.cfg.prefilter.max_candidates = max_candidates
+        items = pipeline.stage_prefilter(ctx, _load(ctx, "fetched", Item))
+        sample = [
+            {
+                "title": i.title,
+                "source": i.source_id,
+                "profiles": i.profiles,
+                "relevance": i.relevance,
+            }
+            for i in items[:20]
+        ]
+        return _summary(ctx, candidates=len(items), sample=sample)
+
+
+@mcp.tool()
+async def herald_cluster(run_id: str) -> dict:
+    """Group candidates into stories (same event across outlets)."""
+    async with _ctx(run_id) as ctx:
+        stories = pipeline.stage_cluster(ctx, _load(ctx, "candidates", Item))
+        multi = [
+            {"title": s.primary.title, "outlets": s.outlets} for s in stories if len(s.members) > 1
+        ]
+        return _summary(ctx, stories=len(stories), multi_outlet=multi[:30])
+
+
+@mcp.tool()
+async def herald_score(run_id: str) -> dict:
+    """Batched LLM scoring per profile (cheap model)."""
+    async with _ctx(run_id) as ctx:
+        stories = await pipeline.stage_score(ctx, _load(ctx, "stories", Story))
+        dist: dict[str, int] = {}
+        for s in stories:
+            key = "unscored" if s.score is None else str(int(s.score))
+            dist[key] = dist.get(key, 0) + 1
+        return _summary(ctx, distribution=dist, usage=ctx.stats.model_dump(mode="json")["ai"])
+
+
+@mcp.tool()
+async def herald_select(
+    run_id: str, max_items: int | None = None, thresholds: dict[str, float] | None = None
+) -> dict:
+    """Apply thresholds and caps. Optional overrides for this call."""
+    async with _ctx(run_id) as ctx:
+        if max_items:
+            ctx.cfg.digest.max_items = max_items
+        for pid, t in (thresholds or {}).items():
+            if pid in ctx.profiles:
+                ctx.profiles[pid].threshold = t
+        selected = pipeline.stage_select(ctx, _load(ctx, "scored", Story))
+        return _summary(
+            ctx,
+            selected=[
+                {
+                    "profile": s.profile,
+                    "score": s.score,
+                    "title": s.primary.title,
+                    "outlets": s.outlets,
+                }
+                for s in selected
+            ],
+        )
+
+
+@mcp.tool()
+async def herald_enrich(run_id: str) -> dict:
+    """Write headline/summary/why-it-matters for selected stories (strong model)."""
+    async with _ctx(run_id) as ctx:
+        briefs = await pipeline.stage_enrich(ctx, _load(ctx, "selected", Story))
+        return _summary(ctx, briefs=len(briefs), failures=ctx.stats.failures)
+
+
+@mcp.tool()
+async def herald_render(run_id: str, language: str = "pt-BR") -> str:
+    """Render the Markdown briefing for a run (no delivery)."""
+    async with _ctx(run_id) as ctx:
+        briefs = _load(ctx, "briefs", Brief)
+        from .calendar import upcoming_events
+
+        upcoming = await upcoming_events(ctx, pipeline.local_day(ctx))
+        md, _ = pipeline.stage_render(ctx, briefs, upcoming)
+        return md.get(language) or next(iter(md.values()))
+
+
+@mcp.tool()
+async def herald_run(
+    hours: int = 24, dry_run: bool = True, profiles: list[str] | None = None
+) -> dict:
+    """Run the full pipeline. dry_run=True (default) skips delivery and history."""
+    result = await pipeline.run(_cfg(), hours=hours, only_profiles=profiles, dry_run=dry_run)
+    return {
+        "run_id": result.stats.run_id,
+        "report": result.report,
+        "paths": {k: str(v) for k, v in result.paths.items()},
+    }
+
+
+@mcp.tool()
+def herald_get_run(run_id: str, stage: str | None = None, max_items: int = 50) -> dict:
+    """Run stats and report, or the stored output of one stage."""
+    store = pipeline.open_store(_cfg())
+    try:
+        stats = store.get_run(run_id)
+        if stats is None:
+            raise ValueError(f"unknown run_id {run_id}")
+        if stage:
+            data = store.load_stage(run_id, stage) or []
+            return {"stage": stage, "total": len(data), "items": data[:max_items]}
+        return {
+            "stats": stats,
+            "report": format_report(RunStats.model_validate(stats)),
+            "stages": store.stages(run_id),
+        }
+    finally:
+        store.close()
+
+
+@mcp.tool()
+def herald_list_runs(limit: int = 20) -> list[dict]:
+    """Most recent runs."""
+    store = pipeline.open_store(_cfg())
+    try:
+        return store.list_runs(limit)
+    finally:
+        store.close()
+
+
+@mcp.tool()
+def herald_history_search(
+    query: str, days: int = 30, profile: str | None = None, limit: int = 10
+) -> list[dict]:
+    """Full-text search over stories published in past briefings."""
+    store = pipeline.open_store(_cfg())
+    try:
+        return store.search_history(query, days, profile, limit)
+    finally:
+        store.close()
+
+
+def main() -> None:
+    mcp.run()
+
+
+if __name__ == "__main__":
+    main()

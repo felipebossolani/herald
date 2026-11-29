@@ -1,0 +1,240 @@
+"""Configuration: config.json + .env with ${VAR} / ${VAR:-default} interpolation."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+from pathlib import Path
+from typing import Any, Literal
+
+from dotenv import load_dotenv
+from pydantic import BaseModel, Field
+
+from . import __version__
+
+_VAR = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)(?::-([^}]*))?\}")
+
+
+def interpolate(value: Any) -> Any:
+    """Expand ${VAR} and ${VAR:-default} in every string leaf.
+
+    Unset variables without a default are left as-is so that disabled blocks
+    can reference secrets that are not configured; `require()` flags them
+    when the block is actually used.
+    """
+    if isinstance(value, str):
+
+        def sub(m: re.Match[str]) -> str:
+            env = os.environ.get(m.group(1))
+            if env not in (None, ""):
+                return env
+            return m.group(2) if m.group(2) is not None else m.group(0)
+
+        return _VAR.sub(sub, value)
+    if isinstance(value, list):
+        return [interpolate(v) for v in value]
+    if isinstance(value, dict):
+        return {k: interpolate(v) for k, v in value.items()}
+    return value
+
+
+def require(value: str | None, what: str) -> str:
+    """Return a configured value or raise a clear error."""
+    if not value or _VAR.search(value):
+        raise ValueError(f"missing configuration: {what} (got {value!r})")
+    return value
+
+
+DEFAULT_USER_AGENT = f"Herald/{__version__} (+https://github.com/felipebossolani/herald)"
+
+
+class RateLimit(BaseModel):
+    per_host_interval_s: float = 1.0
+    per_host_concurrency: int = 2
+    timeout_s: float = 20.0
+
+
+class SourcesConfig(BaseModel):
+    catalog: list[str] = Field(default_factory=lambda: ["sources/*.yaml"])
+    max_tier: int = 2
+    enable: list[str] = Field(default_factory=list)
+    disable: list[str] = Field(default_factory=list)
+    tier_caps: dict[str, int] = Field(default_factory=lambda: {"1": 30, "2": 10, "3": 5})
+    rate_limit: RateLimit = Field(default_factory=RateLimit)
+    user_agent: str = DEFAULT_USER_AGENT
+    full_text: bool = True
+
+
+class ProfileOverride(BaseModel):
+    threshold: float | None = None
+    max_items: int | None = None
+    min_relevance: float | None = None
+
+
+class ProfilesConfig(BaseModel):
+    dir: str = "profiles"
+    enabled: list[str] = Field(default_factory=list)  # empty = all found
+    overrides: dict[str, ProfileOverride] = Field(default_factory=dict)
+
+
+class FilingsConfig(BaseModel):
+    cvm: bool = True
+    sec_8k: bool = True
+
+
+class Watchlists(BaseModel):
+    b3: list[str] = Field(default_factory=list)
+    us: list[str] = Field(default_factory=list)
+    companies: list[str] = Field(default_factory=list)
+    people: list[str] = Field(default_factory=list)
+    keywords: list[str] = Field(default_factory=list)
+    sec_ciks: dict[str, str] = Field(default_factory=dict)  # ticker -> CIK, optional override
+    filings: FilingsConfig = Field(default_factory=FilingsConfig)
+
+    def terms(self) -> list[str]:
+        return [*self.b3, *self.us, *self.companies, *self.people, *self.keywords]
+
+
+class PrefilterWeights(BaseModel):
+    embedding: float = 0.6
+    keywords: float = 0.3
+    tier: float = 0.1
+
+
+class PrefilterConfig(BaseModel):
+    max_candidates: int = 400
+    min_relevance: float = 0.25
+    weights: PrefilterWeights = Field(default_factory=PrefilterWeights)
+
+
+class EmbeddingsConfig(BaseModel):
+    provider: Literal["fastembed", "openai", "none"] = "fastembed"
+    model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+    base_url: str | None = None
+    api_key: str | None = None
+    cache_dir: str | None = None
+
+
+class ClusterConfig(BaseModel):
+    threshold: float = 0.86
+    lexical_threshold: float = 0.6
+    max_gap_hours: float = 36
+    llm_confirm: bool = False
+
+
+class RoutingConfig(BaseModel):
+    ambiguity_margin: float = 0.05
+
+
+class ModelSettings(BaseModel):
+    provider: Literal["openai", "ollama", "anthropic", "gemini", "none"] = "none"
+    model: str = ""
+    base_url: str | None = None
+    api_key: str | None = None
+    temperature: float = 0.2  # ignored by providers that reject sampling params
+    max_tokens: int = 8000  # leave room for reasoning tokens on thinking models
+    effort: Literal["low", "medium", "high", "xhigh", "max"] | None = None
+    timeout_s: float = 120
+    # stage specific
+    batch_size: int = 25
+    concurrency: int = 4
+    max_chars: int = 6000
+    json_mode: bool = True
+
+
+class Price(BaseModel):
+    input: float
+    output: float
+    cached_input: float | None = None
+
+
+class AIConfig(BaseModel):
+    scoring: ModelSettings = Field(default_factory=ModelSettings)
+    enrichment: ModelSettings = Field(default_factory=ModelSettings)
+    pricing: dict[str, Price] = Field(default_factory=dict)
+
+
+class DigestGroup(BaseModel):
+    profiles: list[str]
+    max_items: int
+
+
+class DigestConfig(BaseModel):
+    max_items: int = 30
+    profile_order: list[str] = Field(default_factory=list)
+    groups: dict[str, DigestGroup] = Field(default_factory=dict)
+    watchlist_min_score: float = 4.0
+
+
+class OutputConfig(BaseModel):
+    languages: list[str] = Field(default_factory=lambda: ["pt-BR", "en"])
+    primary: str = "pt-BR"
+
+
+class HistoryConfig(BaseModel):
+    repeat_window_days: int = 3
+    retention_days: int = 365
+    repeat_similarity: float = 0.9
+
+
+class CalendarsConfig(BaseModel):
+    enabled: list[str] = Field(
+        default_factory=lambda: ["copom", "focus", "ibge", "fomc", "bls", "bea", "earnings"]
+    )
+    days_ahead: int = 7
+    fred_api_key: str | None = None
+    bea_api_key: str | None = None
+
+
+class ScheduleConfig(BaseModel):
+    skip_non_business_days: bool = False
+    market_calendar: Literal["B3", "NYSE"] = "B3"
+
+
+class SiteConfig(BaseModel):
+    enabled: bool = False
+    dir: str = "docs/briefings"
+    base_url: str = ""
+
+
+class Config(BaseModel):
+    timezone: str = "America/Sao_Paulo"
+    window_hours: int = 24
+    data_dir: str = "data"
+    schedule: ScheduleConfig = Field(default_factory=ScheduleConfig)
+    sources: SourcesConfig = Field(default_factory=SourcesConfig)
+    profiles: ProfilesConfig = Field(default_factory=ProfilesConfig)
+    watchlists: Watchlists = Field(default_factory=Watchlists)
+    prefilter: PrefilterConfig = Field(default_factory=PrefilterConfig)
+    embeddings: EmbeddingsConfig = Field(default_factory=EmbeddingsConfig)
+    cluster: ClusterConfig = Field(default_factory=ClusterConfig)
+    routing: RoutingConfig = Field(default_factory=RoutingConfig)
+    ai: AIConfig = Field(default_factory=AIConfig)
+    digest: DigestConfig = Field(default_factory=DigestConfig)
+    output: OutputConfig = Field(default_factory=OutputConfig)
+    history: HistoryConfig = Field(default_factory=HistoryConfig)
+    calendars: CalendarsConfig = Field(default_factory=CalendarsConfig)
+    site: SiteConfig = Field(default_factory=SiteConfig)
+    notifiers: list[dict[str, Any]] = Field(default_factory=list)
+
+    # resolved at load time; not part of the JSON file
+    base_dir: Path = Field(default=Path("."), exclude=True)
+
+    def path(self, rel: str) -> Path:
+        p = Path(rel)
+        return p if p.is_absolute() else self.base_dir / p
+
+
+def load_config(path: str | Path | None = None) -> Config:
+    """Load .env (next to the config and in CWD) then config.json."""
+    cfg_path = Path(path) if path else Path("config.json")
+    load_dotenv(cfg_path.parent / ".env")
+    load_dotenv()
+    raw: dict[str, Any] = {}
+    if cfg_path.exists():
+        raw = json.loads(cfg_path.read_text(encoding="utf-8"))
+    raw.pop("$schema", None)
+    cfg = Config.model_validate(interpolate(raw))
+    cfg.base_dir = cfg_path.resolve().parent
+    return cfg

@@ -1,0 +1,291 @@
+"""The pipeline as a straight sequence of stages. Each stage persists its output
+so a run can be inspected or resumed stage by stage (CLI and MCP)."""
+
+from __future__ import annotations
+
+import logging
+import uuid
+from collections import Counter
+from contextlib import asynccontextmanager
+from dataclasses import dataclass, field
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from typing import Any
+from zoneinfo import ZoneInfo
+
+from ..ai.base import Meter, make_llm
+from ..catalog import load_catalog, select_sources
+from ..config import Config
+from ..http import Fetcher
+from ..models import Brief, CalendarEvent, Item, RunStats, Story
+from ..profiles import load_profiles
+from ..store import Store
+from ..text.embed import make_embedder
+from .cluster import centroid, cluster
+from .context import RunContext
+from .enrich import enrich
+from .fetch import fetch_all
+from .normalize import drop_seen, normalize
+from .prefilter import prefilter
+from .render import render
+from .report import format_report
+from .score import score
+from .select import select
+
+log = logging.getLogger(__name__)
+
+
+@dataclass
+class RunResult:
+    stats: RunStats
+    briefs: list[Brief] = field(default_factory=list)
+    markdown: dict[str, str] = field(default_factory=dict)
+    paths: dict[str, Path] = field(default_factory=dict)
+    upcoming: list[CalendarEvent] = field(default_factory=list)
+    report: str = ""
+
+
+def open_store(cfg: Config) -> Store:
+    return Store(cfg.path(cfg.data_dir) / "herald.db")
+
+
+@asynccontextmanager
+async def open_context(
+    cfg: Config,
+    *,
+    hours: int | None = None,
+    only_profiles: list[str] | None = None,
+    dry_run: bool = False,
+    run_id: str | None = None,
+    store: Store | None = None,
+    fetcher: Fetcher | None = None,
+):
+    """Build a RunContext (loads profiles, catalog, models) and clean up after."""
+    hours = hours or cfg.window_hours
+    now = datetime.now(UTC)
+    own_store = store is None
+    store = store or open_store(cfg)
+    own_fetcher = fetcher is None
+    fetcher = fetcher or Fetcher(cfg.sources.user_agent, cfg.sources.rate_limit)
+    stats = RunStats(
+        run_id=run_id or now.strftime("%Y%m%dT%H%M%S") + "-" + uuid.uuid4().hex[:6],
+        started_at=now,
+        window_hours=hours,
+    )
+    meter = Meter(cfg.ai.pricing)
+    stats.ai = meter.stages  # same dict: report reads live usage
+    specs = load_catalog(cfg)
+    ctx = RunContext(
+        cfg=cfg,
+        profiles=load_profiles(cfg, only_profiles),
+        store=store,
+        fetcher=fetcher,
+        embedder=make_embedder(cfg.embeddings),
+        scorer=make_llm(cfg.ai.scoring),
+        writer=make_llm(cfg.ai.enrichment),
+        meter=meter,
+        stats=stats,
+        since=now - timedelta(hours=hours),
+        now=now,
+        specs={s.id: s for s in specs},
+        dry_run=dry_run,
+    )
+    try:
+        yield ctx
+    finally:
+        if own_fetcher:
+            await fetcher.client.aclose()
+        if own_store:
+            store.close()
+
+
+def local_day(ctx: RunContext):
+    return ctx.now.astimezone(ZoneInfo(ctx.cfg.timezone)).date()
+
+
+def _save(ctx: RunContext, stage: str, objs: list[Any]) -> None:
+    ctx.store.save_stage(ctx.stats.run_id, stage, [o.model_dump(mode="json") for o in objs])
+    ctx.store.save_run(ctx.stats.run_id, ctx.stats.model_dump(mode="json"))
+
+
+# stages ------------------------------------------------------------------------------
+
+
+async def stage_fetch(ctx: RunContext, source_ids: list[str] | None = None) -> list[Item]:
+    specs = select_sources(ctx.cfg, list(ctx.specs.values()))
+    if source_ids:
+        specs = [ctx.specs[s] for s in source_ids if s in ctx.specs]
+    # skip sources that cannot feed any enabled profile
+    specs = [
+        s
+        for s in specs
+        if s.route == "auto"
+        or any(p in ctx.profiles for p in ([s.route] if isinstance(s.route, str) else s.route))
+    ]
+    items = await fetch_all(ctx, specs)
+    _save(ctx, "fetched", items)
+    return items
+
+
+def stage_prefilter(ctx: RunContext, items: list[Item]) -> list[Item]:
+    items = prefilter(ctx, drop_seen(ctx, normalize(ctx, items)))
+    _save(ctx, "candidates", items)
+    return items
+
+
+def stage_cluster(ctx: RunContext, items: list[Item]) -> list[Story]:
+    ctx.embed_items(items, lambda i: f"{i.title}. {i.lede[:300]}")
+    stories = cluster(ctx, items)
+    _save(ctx, "stories", stories)
+    return stories
+
+
+async def stage_score(ctx: RunContext, stories: list[Story]) -> list[Story]:
+    stories = await score(ctx, stories)
+    _save(ctx, "scored", stories)
+    return stories
+
+
+def stage_select(
+    ctx: RunContext, stories: list[Story], candidates: list[Item] | None = None
+) -> list[Story]:
+    selected = select(ctx, stories)
+    spectrum_stats(ctx, candidates or [m for s in stories for m in s.members], selected)
+    _save(ctx, "selected", selected)
+    return selected
+
+
+async def stage_enrich(ctx: RunContext, stories: list[Story]) -> list[Brief]:
+    briefs = await enrich(ctx, stories)
+    order = {s.id: n for n, s in enumerate(stories)}
+    briefs.sort(key=lambda b: order.get(b.story_id, 0))
+    _save(ctx, "briefs", briefs)
+    return briefs
+
+
+def stage_render(
+    ctx: RunContext, briefs: list[Brief], upcoming: list[CalendarEvent] | None = None
+) -> tuple[dict[str, str], dict[str, Path]]:
+    day = local_day(ctx)
+    out_dir = ctx.cfg.path(ctx.cfg.data_dir) / "briefings"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    md, paths = {}, {}
+    for lang in ctx.cfg.output.languages:
+        md[lang] = render(
+            day, lang, briefs, ctx.profiles, ctx.cfg.digest.profile_order, ctx.stats, upcoming
+        )
+        path = out_dir / f"{day.isoformat()}.{lang}.md"
+        path.write_text(md[lang], encoding="utf-8")
+        paths[lang] = path
+    return md, paths
+
+
+def record_history(ctx: RunContext, stories: list[Story], briefs: list[Brief]) -> None:
+    by_id = {s.id: s for s in stories}
+    rows = []
+    for b in briefs:
+        s = by_id.get(b.story_id)
+        if s is None:
+            continue
+        pt = b.text.get("pt-BR") or next(iter(b.text.values()))
+        en = b.text.get("en") or pt
+        c = centroid(ctx, s)
+        rows.append(
+            {
+                "story_id": s.id,
+                "profile": b.profile,
+                "url": s.primary.url,
+                "canonical_url": s.primary.canonical_url,
+                "headline_pt": pt.headline,
+                "headline_en": en.headline,
+                "summary_pt": pt.summary,
+                "summary_en": en.summary,
+                "sources": [r.model_dump() for r in b.sources],
+                "score": b.score,
+                "embedding": c.tolist() if c is not None else None,
+            }
+        )
+        # every member URL counts as seen
+        for m in s.members[1:]:
+            rows.append(
+                {
+                    "story_id": m.id,
+                    "profile": b.profile,
+                    "url": m.url,
+                    "canonical_url": m.canonical_url,
+                    "score": None,
+                    "sources": [],
+                }
+            )
+    ctx.store.record_published(ctx.stats.run_id, local_day(ctx).isoformat(), rows)
+
+
+def spectrum_stats(ctx: RunContext, candidates: list[Item], selected: list[Story]) -> None:
+    for pid in ctx.profiles:
+        if "politics" not in pid:
+            continue
+        fetched = Counter(i.spectrum or "unlabeled" for i in candidates if pid in i.profiles)
+        chosen = Counter(
+            m.spectrum or "unlabeled" for s in selected if s.profile == pid for m in s.members
+        )
+        if fetched:
+            ctx.stats.spectrum[pid] = {
+                **{f"candidates.{k}": v for k, v in fetched.items()},
+                **{f"selected.{k}": v for k, v in chosen.items()},
+            }
+
+
+async def run(
+    cfg: Config,
+    *,
+    hours: int | None = None,
+    only_profiles: list[str] | None = None,
+    dry_run: bool = False,
+    deliver: bool = True,
+) -> RunResult:
+    from ..calendar import is_business_day, upcoming_events
+    from ..notify import deliver_all
+    from ..site import publish_site
+
+    async with open_context(cfg, hours=hours, only_profiles=only_profiles, dry_run=dry_run) as ctx:
+        result = RunResult(stats=ctx.stats)
+        day = local_day(ctx)
+        if cfg.schedule.skip_non_business_days and not is_business_day(
+            day, cfg.schedule.market_calendar
+        ):
+            ctx.stats.status = "skipped"
+            result.report = (
+                f"{day} is not a business day ({cfg.schedule.market_calendar}); skipped."
+            )
+            ctx.store.save_run(ctx.stats.run_id, ctx.stats.model_dump(mode="json"))
+            return result
+        try:
+            fetched = await stage_fetch(ctx)
+            candidates = stage_prefilter(ctx, fetched)
+            stories = stage_cluster(ctx, candidates)
+            stories = await stage_score(ctx, stories)
+            selected = stage_select(ctx, stories, candidates)
+            briefs = await stage_enrich(ctx, selected)
+            result.upcoming = await upcoming_events(ctx, day)
+            result.briefs = briefs
+            result.markdown, result.paths = stage_render(ctx, briefs, result.upcoming)
+            if cfg.site.enabled and not dry_run:
+                publish_site(cfg, day, result.markdown)
+            if deliver and not dry_run:
+                await deliver_all(ctx, day, result)
+            if not dry_run:
+                record_history(ctx, selected, briefs)
+                ctx.store.prune(cfg.history.retention_days)
+            ctx.stats.status = "ok" if not ctx.stats.failures else "partial"
+        except Exception as e:
+            ctx.stats.status = "error"
+            ctx.stats.failures.append(f"{type(e).__name__}: {e}")
+            raise
+        finally:
+            ctx.stats.finished_at = datetime.now(UTC)
+            result.report = format_report(ctx.stats, cfg.timezone)
+            ctx.store.save_run(ctx.stats.run_id, ctx.stats.model_dump(mode="json"))
+            report_path = cfg.path(cfg.data_dir) / "reports" / f"{ctx.stats.run_id}.txt"
+            report_path.parent.mkdir(parents=True, exist_ok=True)
+            report_path.write_text(result.report + "\n", encoding="utf-8")
+        return result

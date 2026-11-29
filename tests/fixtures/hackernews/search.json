@@ -1,0 +1,534 @@
+{
+ "exhaustive": {
+  "nbHits": false,
+  "typo": true
+ },
+ "exhaustiveNbHits": false,
+ "exhaustiveTypo": true,
+ "hits": [
+  {
+   "_highlightResult": {
+    "author": {
+     "matchLevel": "none",
+     "matchedWords": [],
+     "value": "tarr11"
+    },
+    "title": {
+     "matchLevel": "none",
+     "matchedWords": [],
+     "value": "Google account banned due to Gemini usage"
+    },
+    "url": {
+     "matchLevel": "none",
+     "matchedWords": [],
+     "value": "https://twitter.com/complex_maths/status/2126864616538165581"
+    }
+   },
+   "_tags": [
+    "story",
+    "author_tarr11",
+    "story_50687973",
+    "front_page"
+   ],
+   "author": "tarr11",
+   "children": [
+    50688107,
+    50688295,
+    50689149,
+    50689118,
+    50688154,
+    50689708,
+    50688213,
+    50689608,
+    50688087,
+    50688347,
+    50688070,
+    50689540,
+    50688325,
+    50688225,
+    50689557,
+    50689418,
+    50688531,
+    50689095,
+    50688603,
+    50688596,
+    50688252,
+    50689227,
+    50689123,
+    50688362,
+    50688739,
+    50688930,
+    50688621,
+    50689308,
+    50688373,
+    50688027,
+    50689620,
+    50688400,
+    50688523,
+    50688240,
+    50688686,
+    50689105,
+    50688778,
+    50688099,
+    50689204,
+    50689153,
+    50689050,
+    50688738,
+    50688118,
+    50689433,
+    50688158,
+    50688782,
+    50688682,
+    50689152,
+    50688257,
+    50688134,
+    50688052,
+    50688673,
+    50689410,
+    50688635,
+    50688187,
+    50688795
+   ],
+   "created_at": "2026-11-29T14:01:07Z",
+   "created_at_i": 1795960867,
+   "num_comments": 232,
+   "objectID": "50687973",
+   "points": 390,
+   "story_id": 50687973,
+   "title": "Google account banned due to Gemini usage",
+   "updated_at": "2026-11-29T16:56:40Z",
+   "url": "https://twitter.com/complex_maths/status/2126864616538165581"
+  },
+  {
+   "_highlightResult": {
+    "author": {
+     "matchLevel": "none",
+     "matchedWords": [],
+     "value": "robin_reala"
+    },
+    "title": {
+     "matchLevel": "none",
+     "matchedWords": [],
+     "value": "Your family should have a shared two-factor authentication code"
+    },
+    "url": {
+     "matchLevel": "none",
+     "matchedWords": [],
+     "value": "https://shkspr.mobi/blog/2026/11/your-family-should-have-a-shared-two-factor-authentication-code/"
+    }
+   },
+   "_tags": [
+    "story",
+    "author_robin_reala",
+    "story_50687538",
+    "front_page"
+   ],
+   "author": "robin_reala",
+   "children": [
+    50688446,
+    50689064,
+    50689721,
+    50689659,
+    50688878,
+    50688671,
+    50689194,
+    50688874,
+    50687592,
+    50688748,
+    50689654,
+    50689605,
+    50689493,
+    50687682,
+    50688838,
+    50689465,
+    50689527,
+    50688836,
+    50689256,
+    50688719
+   ],
+   "created_at": "2026-11-29T13:02:00Z",
+   "created_at_i": 1795957320,
+   "num_comments": 47,
+   "objectID": "50687538",
+   "points": 134,
+   "story_id": 50687538,
+   "title": "Your family should have a shared two-factor authentication code",
+   "updated_at": "2026-11-29T16:56:40Z",
+   "url": "https://shkspr.mobi/blog/2026/11/your-family-should-have-a-shared-two-factor-authentication-code/"
+  },
+  {
+   "_highlightResult": {
+    "author": {
+     "matchLevel": "none",
+     "matchedWords": [],
+     "value": "frostbyte7"
+    },
+    "title": {
+     "matchLevel": "none",
+     "matchedWords": [],
+     "value": "Borland's DOS compilers, rebuilt from their own binaries"
+    },
+    "url": {
+     "matchLevel": "none",
+     "matchedWords": [],
+     "value": "https://github.com/abedegno/borland-reborn"
+    }
+   },
+   "_tags": [
+    "story",
+    "author_frostbyte7",
+    "story_50687448",
+    "front_page"
+   ],
+   "author": "frostbyte7",
+   "children": [
+    50689720,
+    50688317,
+    50688148,
+    50687951,
+    50688660,
+    50688619,
+    50688336,
+    50688164,
+    50688698,
+    50688350,
+    50688061,
+    50689631,
+    50689352,
+    50689211,
+    50688299,
+    50688161,
+    50687566,
+    50688231
+   ],
+   "created_at": "2026-11-29T12:51:39Z",
+   "created_at_i": 1795956699,
+   "num_comments": 33,
+   "objectID": "50687448",
+   "points": 104,
+   "story_id": 50687448,
+   "title": "Borland's DOS compilers, rebuilt from their own binaries",
+   "updated_at": "2026-11-29T16:56:40Z",
+   "url": "https://github.com/abedegno/borland-reborn"
+  },
+  {
+   "_highlightResult": {
+    "author": {
+     "matchLevel": "none",
+     "matchedWords": [],
+     "value": "bloopernova"
+    },
+    "title": {
+     "matchLevel": "none",
+     "matchedWords": [],
+     "value": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token"
+    },
+    "url": {
+     "matchLevel": "none",
+     "matchedWords": [],
+     "value": "https://github.com/google-antigravity/antigravity-cli/issues/1890"
+    }
+   },
+   "_tags": [
+    "story",
+    "author_bloopernova",
+    "story_50686688",
+    "front_page"
+   ],
+   "author": "bloopernova",
+   "children": [
+    50687759,
+    50687428,
+    50689233,
+    50687061,
+    50689696,
+    50687177,
+    50688096,
+    50689229,
+    50687106,
+    50687437,
+    50687339,
+    50687113,
+    50687264,
+    50687159,
+    50688297,
+    50687529,
+    50687081,
+    50687426,
+    50687243,
+    50687713,
+    50689028,
+    50687256,
+    50689334,
+    50688726,
+    50688391,
+    50689541,
+    50688819,
+    50688912,
+    50688907,
+    50687263,
+    50689020,
+    50688765,
+    50687115,
+    50687631,
+    50689390,
+    50687503,
+    50688484,
+    50687895,
+    50687351,
+    50687816,
+    50687703,
+    50688585,
+    50688211,
+    50688419,
+    50687692,
+    50687093,
+    50688109,
+    50688421,
+    50687063
+   ],
+   "created_at": "2026-11-29T10:46:31Z",
+   "created_at_i": 1795949191,
+   "num_comments": 199,
+   "objectID": "50686688",
+   "points": 406,
+   "story_id": 50686688,
+   "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+   "updated_at": "2026-11-29T16:56:40Z",
+   "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890"
+  },
+  {
+   "_highlightResult": {
+    "author": {
+     "matchLevel": "none",
+     "matchedWords": [],
+     "value": "Alien1Being"
+    },
+    "title": {
+     "matchLevel": "none",
+     "matchedWords": [],
+     "value": "'Enormous fear': Scientist shares arrest by ICE despite pristine paper trail"
+    },
+    "url": {
+     "matchLevel": "none",
+     "matchedWords": [],
+     "value": "https://www.science.org/content/article/enormous-fear-scientist-shares-arrest-ice-despite-pristine-paper-trail"
+    }
+   },
+   "_tags": [
+    "story",
+    "author_Alien1Being",
+    "story_50686093"
+   ],
+   "author": "Alien1Being",
+   "children": [
+    50687006,
+    50686616,
+    50687004,
+    50686960,
+    50687563,
+    50688549,
+    50686400,
+    50687395,
+    50687262,
+    50686866,
+    50686709,
+    50687536,
+    50686558,
+    50689594,
+    50689593,
+    50687780,
+    50687407,
+    50687418,
+    50687476,
+    50688913,
+    50687487,
+    50687445,
+    50688418,
+    50686811,
+    50687724,
+    50687616,
+    50689046,
+    50686856,
+    50686826,
+    50686541,
+    50687420
+   ],
+   "created_at": "2026-11-29T08:41:43Z",
+   "created_at_i": 1795941703,
+   "num_comments": 342,
+   "objectID": "50686093",
+   "points": 389,
+   "story_id": 50686093,
+   "title": "'Enormous fear': Scientist shares arrest by ICE despite pristine paper trail",
+   "updated_at": "2026-11-29T16:56:40Z",
+   "url": "https://www.science.org/content/article/enormous-fear-scientist-shares-arrest-ice-despite-pristine-paper-trail"
+  },
+  {
+   "_highlightResult": {
+    "author": {
+     "matchLevel": "none",
+     "matchedWords": [],
+     "value": "romania1"
+    },
+    "title": {
+     "matchLevel": "none",
+     "matchedWords": [],
+     "value": "Get a Cable Modem Go to Jail (1999)"
+    },
+    "url": {
+     "matchLevel": "none",
+     "matchedWords": [],
+     "value": "http://telecom.csail.mit.edu/judy-sammel.html"
+    }
+   },
+   "_tags": [
+    "story",
+    "author_romania1",
+    "story_50686078",
+    "front_page"
+   ],
+   "author": "romania1",
+   "children": [
+    50688261,
+    50687629,
+    50687547,
+    50687591,
+    50687684,
+    50688105,
+    50686557,
+    50689556,
+    50686768,
+    50687431,
+    50687716,
+    50686754,
+    50686506
+   ],
+   "created_at": "2026-11-29T08:37:49Z",
+   "created_at_i": 1795941469,
+   "num_comments": 68,
+   "objectID": "50686078",
+   "points": 132,
+   "story_id": 50686078,
+   "title": "Get a Cable Modem Go to Jail (1999)",
+   "updated_at": "2026-11-29T16:56:40Z",
+   "url": "http://telecom.csail.mit.edu/judy-sammel.html"
+  },
+  {
+   "_highlightResult": {
+    "author": {
+     "matchLevel": "none",
+     "matchedWords": [],
+     "value": "peter_d_sherman"
+    },
+    "title": {
+     "matchLevel": "none",
+     "matchedWords": [],
+     "value": "FP64 Is All You Want, INT8 Is All You Need, FP4/6/8 Is All You Have"
+    },
+    "url": {
+     "matchLevel": "none",
+     "matchedWords": [],
+     "value": "https://arxiv.org/abs/2609.37693"
+    }
+   },
+   "_tags": [
+    "story",
+    "author_peter_d_sherman",
+    "story_50685643",
+    "front_page"
+   ],
+   "author": "peter_d_sherman",
+   "children": [
+    50687099,
+    50686213,
+    50686698,
+    50686526,
+    50687090,
+    50687222,
+    50686872,
+    50687831,
+    50688879,
+    50685866,
+    50685681,
+    50689139,
+    50686324,
+    50686314,
+    50689689,
+    50688634,
+    50686602
+   ],
+   "created_at": "2026-11-29T06:58:25Z",
+   "created_at_i": 1795935505,
+   "num_comments": 53,
+   "objectID": "50685643",
+   "points": 179,
+   "story_id": 50685643,
+   "title": "FP64 Is All You Want, INT8 Is All You Need, FP4/6/8 Is All You Have",
+   "updated_at": "2026-11-29T16:55:55Z",
+   "url": "https://arxiv.org/abs/2609.37693"
+  },
+  {
+   "_highlightResult": {
+    "author": {
+     "matchLevel": "none",
+     "matchedWords": [],
+     "value": "Olshansky"
+    },
+    "title": {
+     "matchLevel": "none",
+     "matchedWords": [],
+     "value": "Hacker Laws"
+    },
+    "url": {
+     "matchLevel": "none",
+     "matchedWords": [],
+     "value": "https://github.com/dwmkerr/hacker-laws"
+    }
+   },
+   "_tags": [
+    "story",
+    "author_Olshansky",
+    "story_50684792"
+   ],
+   "author": "Olshansky",
+   "children": [
+    50685381,
+    50689407,
+    50685321,
+    50686057,
+    50687639,
+    50685946,
+    50688222
+   ],
+   "created_at": "2026-11-29T03:42:13Z",
+   "created_at_i": 1795923733,
+   "num_comments": 16,
+   "objectID": "50684792",
+   "points": 102,
+   "story_id": 50684792,
+   "title": "Hacker Laws",
+   "updated_at": "2026-11-29T16:55:09Z",
+   "url": "https://github.com/dwmkerr/hacker-laws"
+  }
+ ],
+ "hitsPerPage": 20,
+ "nbHits": 180984,
+ "nbPages": 50,
+ "page": 0,
+ "params": "tags=story&numericFilters=points%3E%3D100&hitsPerPage=20&advancedSyntax=true&analyticsTags=backend",
+ "processingTimeMS": 7,
+ "processingTimingsMS": {
+  "_request": {
+   "queue": 79,
+   "roundTrip": 15
+  },
+  "fetch": {
+   "scanning": 4,
+   "total": 5
+  },
+  "total": 7
+ },
+ "query": "",
+ "serverTimeMS": 87
+}
