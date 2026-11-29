@@ -164,3 +164,50 @@ def test_Should_PruneStalePendingAndOldUnsubscribed(tmp_path):
     )
     assert store.prune_subscribers() == 2
     assert [s["email"] for s in store.subscribers()] == ["a@example.com"]
+
+
+async def test_Should_PostBlocksAndSuppressEmbeds_When_SendingSlackAndDiscord(tmp_path):
+    from herald.notify.chat import DiscordNotifier, SlackNotifier
+
+    posts = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        posts.append((request.url.host, json.loads(request.content)))
+        return httpx.Response(204)
+
+    ctx = make_ctx(tmp_path, httpx.MockTransport(handler))
+    assert (
+        await SlackNotifier({"webhook_url": "https://hooks.slack.test/x"}, ctx).send(briefing())
+    ).ok
+    assert (
+        await DiscordNotifier({"webhook_url": "https://discord.test/x"}, ctx).send(briefing())
+    ).ok
+    slack = posts[0][1]
+    assert slack["blocks"][0]["type"] == "section" and "<https://g1.globo.com/b|G1>" in json.dumps(
+        slack
+    )
+    discord = posts[1][1]
+    assert discord["flags"] == 4 and "(<https://g1.globo.com/b>)" in discord["content"]
+
+
+async def test_Should_SignPayloadWithHmac_When_SecretConfigured(tmp_path):
+    import hashlib
+    import hmac
+
+    from herald.notify.chat import WebhookNotifier
+
+    got = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        got["sig"] = request.headers["X-Herald-Signature"]
+        got["body"] = request.content
+        return httpx.Response(200)
+
+    ctx = make_ctx(tmp_path, httpx.MockTransport(handler))
+    n = WebhookNotifier({"url": "https://hook.test/in", "secret": "s3cret"}, ctx)
+    assert (await n.send(briefing())).ok
+    ts, sig = (part.split("=", 1)[1] for part in got["sig"].split(","))
+    expected = hmac.new(b"s3cret", ts.encode() + b"." + got["body"], hashlib.sha256).hexdigest()
+    assert sig == expected
+    payload = json.loads(got["body"])
+    assert payload["language"] == "pt-BR" and payload["stories"][0]["headline"] == "h"
