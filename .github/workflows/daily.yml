@@ -1,0 +1,98 @@
+name: Daily briefing
+
+# Disabled by default: the scheduled job only runs when the repository variable
+# HERALD_DAILY is set to "true" (Settings → Secrets and variables → Actions → Variables).
+# Provide the config as the HERALD_CONFIG_JSON secret and API keys as secrets.
+
+on:
+  schedule:
+    - cron: "0 9 * * 1-5" # 06:00 America/Sao_Paulo, weekdays
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: Time window in hours
+        default: "24"
+      dry_run:
+        description: Dry run (no delivery, no history)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # only used when the static site is enabled
+
+concurrency:
+  group: herald-daily
+  cancel-in-progress: false
+
+jobs:
+  briefing:
+    if: vars.HERALD_DAILY == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TZ: America/Sao_Paulo
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+      REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      SMTP_HOST: ${{ secrets.SMTP_HOST }}
+      SMTP_USER: ${{ secrets.SMTP_USER }}
+      SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      SMTP_FROM: ${{ secrets.SMTP_FROM }}
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      HERALD_WEBHOOK_URL: ${{ secrets.HERALD_WEBHOOK_URL }}
+      HERALD_WEBHOOK_SECRET: ${{ secrets.HERALD_WEBHOOK_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --frozen --no-dev --extra embed
+
+      - name: Write config
+        env:
+          HERALD_CONFIG_JSON: ${{ secrets.HERALD_CONFIG_JSON }}
+        run: |
+          if [ -n "$HERALD_CONFIG_JSON" ]; then
+            printf '%s' "$HERALD_CONFIG_JSON" > config.json
+          else
+            cp config.example.json config.json
+          fi
+
+      # history (SQLite) and the embedding model persist between runs
+      - uses: actions/cache@v4
+        with:
+          path: data
+          key: herald-data-${{ github.run_id }}
+          restore-keys: herald-data-
+
+      - name: Run Herald
+        run: |
+          args="--hours ${{ inputs.hours || '24' }}"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then args="$args --dry-run"; fi
+          uv run herald --config config.json run $args
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: briefing-${{ github.run_id }}
+          path: |
+            data/briefings/
+            data/reports/
+
+      - name: Publish static site
+        run: |
+          if [ -n "$(git status --porcelain docs/briefings 2>/dev/null)" ]; then
+            git config user.name "herald-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/briefings
+            git commit -m "chore: briefing $(date +%F)"
+            git push
+          fi

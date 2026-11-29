@@ -57,7 +57,7 @@ is a straight sequence of calls; there is no DAG engine.
 - Optional `schedule.skip_non_business_days`: exit early (status `skipped`)
   on B3/ANBIMA holidays and weekends. Holiday calendar from the `holidays`
   package financial calendar for B3 when available, otherwise a shipped
-  static list (`herald/calendar/data/br_holidays.yaml`), validated in Step 4.
+  static list. Verified: `holidays.financial_holidays("BVMF")` covers B3.
 
 ### 1.2 Fetch
 
@@ -65,10 +65,13 @@ is a straight sequence of calls; there is no DAG engine.
   - descriptive User-Agent: `Herald/<version> (+https://github.com/felipebossolani/herald)`;
   - robots.txt check per host (cached per run, `urllib.robotparser`);
   - per-host concurrency 2 and minimum interval (default 1 s, configurable);
-  - conditional GET (`ETag` / `Last-Modified`) cached in SQLite;
   - retries with jittered backoff on 429/5xx, honoring `Retry-After`.
-- A source failure never fails the run; it is recorded in the fetch report.
-  The run fails only when *every* enabled source fails.
+- Sources whose robots.txt or server refuses automated access are marked `blocked` in the
+  catalog and skipped. Official APIs (Reddit OAuth, SEC, FRED) are used through their sanctioned
+  endpoints with the identification they require.
+- A source failure never fails the run; it is recorded in the fetch report. Sources whose
+  credentials are not configured are reported as `skipped`. The run fails only when *every*
+  attempted source fails.
 - Full-text extraction (`trafilatura`) only for non-paywalled sources and only
   for items that survive the pre-filter (lazy). Paywalled sources keep
   headline + lede + metadata from the feed, nothing more.
@@ -134,8 +137,8 @@ are computed once per run.
    the last `history.repeat_window_days` (cosine ≥ 0.9), drop unless a member
    is marked `must_keep` (watchlist).
 
-Borderline pairs (0.78 ≤ cos < threshold) may optionally be confirmed by the
-scoring model in batch (`cluster.llm_confirm`, default off).
+Different angles of the same event that stay in separate clusters are handled at
+selection time by a diversity check (§1.8).
 
 ### 1.7 Score (LLM, cheap model)
 
@@ -161,6 +164,8 @@ scoring model in batch (`cluster.llm_confirm`, default off).
 2. Sort by `score`, tie-break by outlet count then tier.
 3. Apply caps: per profile (`profiles.<id>.max_items`), per category group
    (`digest.groups`), then global `digest.max_items` (default 30).
+4. Diversity: skip a story whose centroid embedding has cosine ≥ `digest.diversity_threshold`
+   (default 0.8) with a story already selected (another angle of the same event).
 
 ### 1.9 Enrich (LLM, strong model)
 
@@ -226,56 +231,41 @@ GitHub Pages.
 ```
 herald/
 ├── pyproject.toml                 # uv, Python ≥ 3.12, entry points: herald, herald-mcp
-├── config.example.json
-├── .env.example
-├── Dockerfile, compose.yaml
+├── config.example.json, .env.example
+├── Dockerfile, compose.yaml, .github/workflows/{ci,daily}.yml
 ├── profiles/
 │   ├── _schema.json               # default enrichment output schema
-│   ├── br-markets.md              # front matter (rules) + prompt body
-│   └── ...                        # optional <id>.schema.json overrides
-├── sources/
-│   ├── br-markets.yaml  br-fintech.yaml  br-tech.yaml  br-politics.yaml
-│   ├── br-official.yaml us-markets.yaml  us-fintech.yaml tech-ai.yaml
-│   ├── us-policy.yaml   us-politics.yaml global.yaml    communities.yaml
+│   └── <id>.md                    # front matter (rules) + prompt body; optional <id>.schema.json
+├── sources/                       # catalog: one YAML file per group
+│   ├── br-markets.yaml  br-fintech.yaml  br-tech.yaml  br-politics.yaml  br-official.yaml
+│   ├── us-markets.yaml  us-fintech.yaml  us-policy.yaml  us-politics.yaml
+│   └── tech-ai.yaml     global.yaml      communities.yaml
 ├── src/herald/
-│   ├── cli.py                     # argparse, wires everything
+│   ├── cli.py                     # argparse: run, history, runs, sources, subscribers
 │   ├── config.py                  # pydantic models, ${VAR}, .env
 │   ├── models.py                  # Item, Story, Brief, CalendarEvent, RunStats
-│   ├── http.py                    # Fetcher: UA, robots, rate limit, cache, retry
-│   ├── extract.py                 # trafilatura full text
+│   ├── http.py                    # Fetcher: UA, robots, rate limit, retry
+│   ├── extract.py                 # trafilatura full text (non-paywalled only)
 │   ├── catalog.py                 # load + select sources/*.yaml
+│   ├── validate.py                # feed discovery, freshness check, sources report
 │   ├── profiles.py                # load profiles/*.md (+ schema)
-│   ├── store.py                   # SQLite (history, caches, run stages)
-│   ├── pipeline/
-│   │   ├── run.py                 # RunContext + run() sequence
-│   │   ├── normalize.py  prefilter.py  cluster.py  score.py
-│   │   ├── select.py     enrich.py     render.py   report.py
-│   ├── text/
-│   │   ├── urls.py                # canonicalization
-│   │   ├── wire.py                # syndication detection
-│   │   ├── embed.py               # Embedder protocol: fastembed | openai | none
-│   │   └── match.py               # keyword/entity/watchlist matching
-│   ├── ai/
-│   │   ├── base.py                # LLM protocol, Usage, pricing
-│   │   ├── openai_compat.py       # OpenAI, Ollama, OpenRouter, any base_url
-│   │   ├── anthropic.py
-│   │   └── gemini.py
-│   ├── sources/
-│   │   ├── base.py                # Source protocol + registry
-│   │   ├── rss.py hackernews.py lobsters.py reddit.py github.py
-│   │   ├── google_news.py gdelt.py html_list.py
-│   │   └── official/              # bcb.py ibge.py cvm.py dou.py sec_edgar.py
-│   │                              # fred.py federal_register.py congress.py ...
-│   ├── calendar/                  # Copom, FOMC, BLS, BEA, IBGE, Focus, earnings
-│   ├── notify/
-│   │   ├── base.py                # Notifier protocol + registry
-│   │   ├── email.py telegram.py slack.py discord.py webhook.py
+│   ├── store.py                   # SQLite: runs, stages, history (FTS5), score cache, subscribers
 │   ├── site.py                    # static site output
-│   └── mcp_server.py
-├── scripts/validate_sources.py    # Step 3: resolves feeds, writes sources-report.md
-└── tests/
-    ├── fixtures/<plugin>/...      # recorded HTTP responses
-    └── test_*.py
+│   ├── mcp_server.py
+│   ├── pipeline/
+│   │   ├── run.py context.py      # RunContext + stage functions + run()
+│   │   ├── fetch.py normalize.py prefilter.py cluster.py score.py select.py
+│   │   └── enrich.py render.py report.py prompts.py
+│   ├── text/                      # urls.py wire.py embed.py match.py
+│   ├── ai/                        # base.py (LLM protocol, Meter) openai_compat.py anthropic.py gemini.py
+│   ├── sources/
+│   │   ├── base.py                # Source base class + registry
+│   │   ├── rss.py hackernews.py google_news.py community.py html_list.py
+│   │   └── official/              # bcb.py (Focus, SGS, Copom, normativos)
+│   │                              # brazil.py (IBGE, Câmara, Senado, CVM) us.py (SEC, FRED, FedReg, Congress)
+│   ├── calendar/                  # business days + providers.py (Copom, Focus, IBGE, FOMC, BLS, BEA, earnings)
+│   └── notify/                    # registry + telegram.py email.py chat.py (Slack, Discord, webhook) markup.py
+└── tests/                         # fixtures/<group>/... recorded or documented-format responses
 ```
 
 Dependencies (each justified):
@@ -285,7 +275,7 @@ Dependencies (each justified):
 | `httpx` | async HTTP with HTTP/2, timeouts |
 | `feedparser` | RSS/Atom parsing; handles broken feeds |
 | `trafilatura` | full-text extraction |
-| `selectolax` | fast CSS selectors for the HTML list scraper and feed autodiscovery |
+| `selectolax` (lexbor) | fast CSS selectors for the HTML list scraper, GitHub Trending, FOMC calendar and feed autodiscovery |
 | `pydantic` | config + model validation |
 | `pyyaml` | `sources/*.yaml`, profile front matter |
 | `python-dotenv` | `.env` loading |
@@ -295,8 +285,8 @@ Dependencies (each justified):
 | `holidays` | BR/B3 and US business-day calendars |
 | `markdown` (Step 6) | HTML email body |
 
-Dev: `pytest`, `pytest-asyncio`, `respx` (httpx transport fake, replays
-recorded fixtures), `ruff`.
+Dev: `pytest`, `pytest-asyncio`, `ruff`. HTTP is faked with `httpx.MockTransport` replaying
+fixtures.
 
 ---
 
@@ -308,7 +298,7 @@ recorded fixtures), `ruff`.
 class Source(Protocol):
     type: ClassVar[str]                       # "rss", "hackernews", ...
 
-    def __init__(self, spec: SourceSpec, fetcher: Fetcher) -> None: ...
+    def __init__(self, spec: SourceSpec, fetcher: Fetcher, watchlists: Watchlists) -> None: ...
     async def fetch(self, since: datetime) -> list[Item]: ...
 
 SOURCES: dict[str, type[Source]] = {}
@@ -452,7 +442,7 @@ Secrets are only referenced, never stored in `config.json`.
     "weights": { "embedding": 0.6, "keywords": 0.3, "tier": 0.1 }
   },
   "embeddings": { "provider": "fastembed", "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2" },
-  "cluster": { "threshold": 0.86, "max_gap_hours": 36, "llm_confirm": false },
+  "cluster": { "threshold": 0.86, "lexical_threshold": 0.6, "max_gap_hours": 36 },
   "routing": { "ambiguity_margin": 0.05 },
 
   "ai": {
@@ -487,7 +477,7 @@ Secrets are only referenced, never stored in `config.json`.
   site: https://www.infomoney.com.br
   type: rss                      # plugin type
   feed_url: https://www.infomoney.com.br/feed/
-  status: ok                     # ok | no_feed | dead | scrape_needed
+  status: ok                     # ok | no_feed | dead | scrape_needed | blocked | unchecked
   tier: 1
   paywall: false
   lang: pt-BR
@@ -500,7 +490,7 @@ Secrets are only referenced, never stored in `config.json`.
   checked_at: 2026-11-29         # written by validate_sources
 ```
 
-Selection: entry enabled iff `status == ok` and `tier ≤ sources.max_tier`
+Selection: entry enabled iff `status ∈ {ok, unchecked}` and `tier ≤ sources.max_tier`
 (tier 3 off by default) and not in `disable`, or explicitly in `enable`.
 
 ### 4.4 Profile file (`profiles/<id>.md`)
@@ -558,16 +548,17 @@ the brief credits the wire.
 
 ### 5.3 Official sources and calendars
 
-- Official data via APIs where available: BCB Olinda (Focus), BCB SGS, IBGE
-  SIDRA/calendar, CVM dados abertos (fatos relevantes for watchlist
-  companies), DOU, Câmara/Senado, SEC EDGAR (8-K for watchlist CIKs), FRED,
-  BLS, BEA, Federal Register, Congress.gov. Each is a plugin under
-  `sources/official/` or a calendar provider.
-- Calendars: Copom meeting dates (BCB), FOMC dates (Fed), IBGE release
-  calendar (IPCA, PIB, PNAD), Focus every Monday (computed, skipping
-  holidays), BLS (CPI, Employment Situation), BEA (GDP, PCE), earnings dates
-  for watchlist tickers (from free public sources only; missing data is
-  omitted, never guessed).
+- Official data via APIs where available: BCB Olinda (Focus), BCB SGS, Copom
+  statements and minutes, BCB normativos, IBGE releases, CVM dados abertos (fatos
+  relevantes for watchlist companies), Câmara/Senado plenary votes, SEC EDGAR (8-K
+  for watchlist tickers), FRED, Federal Register, Congress.gov. DOU is recorded as
+  `blocked` (in.gov.br refuses automated clients; INLABS requires login).
+- Calendars: Copom meeting dates (configured; BCB has no public calendar API),
+  FOMC dates (parsed from the Fed calendar page), IBGE release calendar API (IPCA,
+  PIB, PNAD), Focus every Monday (computed, shifted on B3 holidays), BLS (CPI,
+  payrolls, PPI, JOLTS) and BEA (GDP, PCE) via FRED release dates (bls.gov blocks
+  automated clients), earnings from configured manual entries (no free reliable API).
+  Missing data is omitted, never guessed.
 
 ---
 
@@ -630,14 +621,13 @@ published_fts USING fts5(headline_pt, headline_en, summary_pt, summary_en,
                          content='published')
 score_cache(item_id, profile, prompt_hash, score, reason, created_at,
             PRIMARY KEY(item_id, profile, prompt_hash))
-http_cache(url TEXT PK, etag, last_modified, checked_at)
-subscribers(email PK, status, consent_at, consent_source, token,
-            unsubscribed_at)                                          -- Step 6
+subscribers(email PK, status, language, created_at, consent_at, consent_source, token,
+            unsubscribed_at)
 ```
 
 Retention: `published` kept `history.retention_days`; `run_stages` kept 7
-days; `score_cache` and `http_cache` 3 days; subscribers per LGPD policy
-(Step 6). Pruned at the end of each run.
+days; `score_cache` 3 days; pending subscribers 7 days and unsubscribed records 30 days
+(`docs/privacy.md`). Pruned at the end of each run.
 
 ---
 
@@ -710,8 +700,10 @@ total   $0.75
 
 ## 9. Testing
 
-- Every plugin has recorded fixtures under `tests/fixtures/<plugin>/` replayed
-  through `respx`; CI never touches the network.
+- Every plugin has fixtures under `tests/fixtures/<group>/` replayed through
+  `httpx.MockTransport`; CI never touches the network. Fixtures are recorded from live endpoints
+  where access allows, otherwise hand-built from the documented response format (noted in each
+  test module).
 - LLM stages tested with a `FakeLLM` that returns canned JSON keyed by prompt
   content; pipeline integration test runs fetch → render on fixtures.
 - Pure functions (canonical URL, wire detection, clustering, caps, rendering)

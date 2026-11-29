@@ -1,0 +1,28 @@
+services:
+  herald:
+    build: .
+    image: herald:latest
+    env_file: .env
+    environment:
+      TZ: America/Sao_Paulo
+    volumes:
+      - ./config.json:/app/config.json:ro
+      - herald-data:/app/data
+    # one-shot: run daily from cron/systemd with `docker compose run --rm herald`
+    restart: "no"
+
+  mcp:
+    build: .
+    image: herald:latest
+    env_file: .env
+    environment:
+      HERALD_CONFIG: /app/config.json
+    volumes:
+      - ./config.json:/app/config.json:ro
+      - herald-data:/app/data
+    entrypoint: ["uv", "run", "--no-sync", "herald-mcp"]
+    stdin_open: true
+    profiles: ["mcp"]
+
+volumes:
+  herald-data:

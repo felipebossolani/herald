@@ -34,7 +34,6 @@ herald-mcp = "herald.mcp_server:main"
 dev = [
     "pytest>=8.3",
     "pytest-asyncio>=0.24",
-    "respx>=0.21",
     "ruff>=0.7",
 ]
 
