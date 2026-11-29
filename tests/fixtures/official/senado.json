@@ -1,0 +1,3086 @@
+[
+{
+"ano": 2026,
+"casaSessao": "SF",
+"codigoMateria": 176328,
+"codigoSessao": 594179,
+"codigoSessaoLegislativa": 874,
+"codigoSessaoVotacao": 7117,
+"dataApresentacao": "2026-11-11",
+"dataSessao": "2026-11-18",
+"descricaoVotacao": "Votação nominal da Emenda nº 40 ao Projeto de Lei Complementar nº 299, de 2026, destacada.",
+"ementa": "Altera a Lei Complementar nº 200, de 30 de agosto de 2023, para conferir ao Poder Executivo federal novos instrumentos de gestão com vistas a garantir a estabilidade macroeconômica do País e criar as condições adequadas ao crescimento socioeconômico; e dá outras providências.",
+"idProcesso": 9127383,
+"identificacao": "PLP 299/2026",
+"informeLegislativo": {
+"casaColegiado": "SF",
+"casaEnteAdm": "SF",
+"codigoColegiado": 1998,
+"data": "2026-11-18",
+"id": 2329544,
+"idEnteAdm": 13594,
+"idEvento": 11417494,
+"nomeColegiado": "Plenário do Senado Federal",
+"nomeEnteAdm": "Secretaria de Atas e Diários",
+"numeroAutuacao": 1,
+"siglaColegiado": "PLEN",
+"siglaEnteAdm": "SEADI",
+"texto": "(Sessão Deliberativa Ordinária - semipresencial - de 18 de novembro de 2026) \n(Continuação da votação da matéria iniciada na Sessão Deliberativa de 12 de novembro de 2026) \nEmenda nº 40 do projeto, destacada, rejeitada (Sim: 30; Não: 47; Abstenção: 0; Presidente: 1; Total: 78). \nArt. 7º do projeto (correspondente ao art. 6º do Substitutivo), destacado, aprovado (Sim: 45; Não: 32; Abstenção: 1; Presidente: 1; Total: 79). \nArt. 6º-F da Lei Complementar nº 200, de 2023, constante do art. 1º do projeto (correspondente ao art. 1º do Substitutivo), destacado, aprovado (Sim: 49; Não: 31; Abstenção: 0; Presidente: 1; Total: 81). \nDestaque retirado pelo autor (Requerimento nº 776/2026), em virtude da proposta de alteração do art. 2º apresentada pelo Relator, a ser votada no turno suplementar, juntamente com as emendas apresentadas nessa fase. \nParecer nº 222/2026-Plen/SF, da Comissão Diretora, com a redação para o turno suplementar, encaminhado à publicação.  \nEmendas nºs 77 a 91 encaminhadas à publicação (apresentadas em turno suplementar). \nParecer nº 223/2026-Plen/SF apresentado pelo Senador Eduardo Braga e encaminhado à publicação (favorável às Emendas nºs 90 e 91, à Emenda nº 83, nos termos da subemenda do Relator, apresentada em Plenário, com a Emenda n° 92, do Relator, também apresentada em Plenário, pela apresentação de adequações redacionais nos arts. 1º, 3º e 12, pela prejudicialidade das Emendas nºs 79, 82, 84 e 85, e contrário às demais emendas). \nEmendas nºs 79, 82, 84 e 85 prejudicadas, nos termos do art. 334, inciso II, do Regimento Interno do Senado Federal. \nDiscussão da matéria encerrada em turno suplementar. \nAprovadas as Emendas nºs 90, 91 e 92, a Emenda nº 83, com subemenda, e adequações redacionais, em turno suplementar, e rejeitadas as demais emendas (Sim: 69; Não: 2; Abstenção:1 Presidente: 1; Total: 73).   \nParecer nº 224/2026-Plen/SF, da Comissão Diretora, com a redação final da matéria, encaminhado à publicação e aprovada. \nA matéria vai à Câmara dos Deputados.   \n(Encaminhado à publicação e prejudicados os Requerimentos nºs 792 e 793, de 2026) \n(Encaminhado à publicação declaração de voto do Senador Jorge Seif)  "
+},
+"numero": "299",
+"numeroSessao": 152,
+"resultadoVotacao": "R",
+"sequencialSessao": 1,
+"sequencialVotacao": 4431,
+"sigla": "PLP",
+"siglaTipoSessao": "DOR",
+"totalVotosAbstencao": null,
+"totalVotosNao": null,
+"totalVotosSim": null,
+"votacaoSecreta": "N",
+"votos": [
+{
+"codigoParlamentar": 5672,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Alan Rick",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "REPUBLICANOS",
+"siglaUFParlamentar": "AC",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5982,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Alessandro Vieira",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "SE",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 6358,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Ana Paula Lobato",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "MA",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5967,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Angelo Coronel",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "REPUBLICANOS",
+"siglaUFParlamentar": "BA",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6009,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Astronauta Marcos Pontes",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "SP",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 4639,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Beto Faro",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "PA",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 6336,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Camilo Santana",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "CE",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 6295,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Carlos Fávaro",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "MT",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5936,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Carlos Portinho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "RJ",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5990,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Carlos Viana",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "MG",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 470,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Chico Rodrigues",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "RR",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5973,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Cid Gomes",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "CE",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 739,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Ciro Nogueira",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "PI",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6337,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Cleitinho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "REPUBLICANOS",
+"siglaUFParlamentar": "MG",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 475,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Confúcio Moura",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "RO",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 6335,
+"descricaoVotoParlamentar": "Presente – Não registrou voto",
+"nomeParlamentar": "Damares Alves",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "REPUBLICANOS",
+"siglaUFParlamentar": "DF",
+"siglaVotoParlamentar": "P-NRV"
+},
+{
+"codigoParlamentar": 5998,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Daniella Ribeiro",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "PB",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 3830,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Davi Alcolumbre",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "UNIÃO",
+"siglaUFParlamentar": "AP",
+"siglaVotoParlamentar": "Presidente (art. 51 RISF)"
+},
+{
+"codigoParlamentar": 5793,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Dr. Hiran",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "RR",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5906,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Dra. Eudócia",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSDB",
+"siglaUFParlamentar": "AL",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 4994,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Eduardo Braga",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "AM",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 3777,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Eduardo Gomes",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "TO",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 4642,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Efraim Filho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "PB",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5718,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Eliziane Gama",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "MA",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 22,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Esperidião Amin",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "SC",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5953,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Fabiano Contarato",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "ES",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5917,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Fernando Dueire",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "PE",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 345,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Flávio Arns",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "PR",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5894,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Flávio Bolsonaro",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "RJ",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6008,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Giordano",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PODE",
+"siglaUFParlamentar": "SP",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 6341,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Hamilton Mourão",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "REPUBLICANOS",
+"siglaUFParlamentar": "RS",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5008,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Humberto Costa",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "PE",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5385,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Irajá",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "TO",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 6010,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Ivete da Silveira",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "SC",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 4770,
+"descricaoVotoParlamentar": "Presente – Não registrou voto",
+"nomeParlamentar": "Izalci Lucas",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "DF",
+"siglaVotoParlamentar": "P-NRV"
+},
+{
+"codigoParlamentar": 35,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jader Barbalho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "PA",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 6340,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jaime Bagattoli",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "RO",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 581,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jaques Wagner",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "BA",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 4531,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jayme Campos",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "UNIÃO",
+"siglaUFParlamentar": "MT",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5895,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jorge Kajuru",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "GO",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 6342,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jorge Seif",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "SC",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6369,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jussara Lima",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "PI",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 4811,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Laércio Oliveira",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "SE",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5977,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Leany Lemos",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "DF",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5926,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Lucas Barreto",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "AP",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 1186,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Luis Carlos Heinze",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "RS",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 631,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Magno Malta",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "ES",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5376,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Mara Gabrilli",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "SP",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 742,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Marcelo Castro",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "PI",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 285,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Marcio Bittar",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "AC",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5422,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Marcos Rogério",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "RO",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5942,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Marcos do Val",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "AVANTE",
+"siglaUFParlamentar": "ES",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5985,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Nelsinho Trad",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "MS",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5525,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Omar Aziz",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "AM",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5924,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Oriovisto Guimarães",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSDB",
+"siglaUFParlamentar": "PR",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5523,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Otto Alencar",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "BA",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 825,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Paulo Paim",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "RS",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5502,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Plínio Valério",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSDB",
+"siglaUFParlamentar": "AM",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5386,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Professora Dorinha Seabra",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "UNIÃO",
+"siglaUFParlamentar": "TO",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5012,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Randolfe Rodrigues",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "AP",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 70,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Renan Calheiros",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "AL",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5207,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Renan Filho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "AL",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5257,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Renzo Braz",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "MG",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 6025,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Roberta Acioly",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "REPUBLICANOS",
+"siglaUFParlamentar": "RR",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 4694,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Rogerio Marinho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "RN",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5352,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Rogério Carvalho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "SE",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5322,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Romário",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "S/Partido",
+"siglaUFParlamentar": "RJ",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5974,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Sargento Reginauro",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSDB",
+"siglaUFParlamentar": "CE",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6331,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Sergio Moro",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "PR",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5988,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Soraya Thronicke",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "MS",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5959,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Styvenson Valentim",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PODE",
+"siglaUFParlamentar": "RN",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 4560,
+"descricaoVotoParlamentar": "Presente – Não registrou voto",
+"nomeParlamentar": "Sérgio Petecão",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "AC",
+"siglaVotoParlamentar": "P-NRV"
+},
+{
+"codigoParlamentar": 6338,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Teresa Leitão",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "PE",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5736,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Tereza Cristina",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "MS",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5899,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Vanderlan Cardoso",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "GO",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5748,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Veneziano Vital do Rêgo",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "PB",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 1173,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Wellington Fagundes",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "MT",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5411,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Weverton",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PDT",
+"siglaUFParlamentar": "MA",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5070,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Wilder Morais",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "GO",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5783,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Zenaide Maia",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "RN",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 3806,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Zequinha Marinho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PODE",
+"siglaUFParlamentar": "PA",
+"siglaVotoParlamentar": "Sim"
+}
+]
+},
+{
+"ano": 2026,
+"casaSessao": "SF",
+"codigoMateria": 176328,
+"codigoSessao": 594179,
+"codigoSessaoLegislativa": 874,
+"codigoSessaoVotacao": 7118,
+"dataApresentacao": "2026-11-11",
+"dataSessao": "2026-11-18",
+"descricaoVotacao": "Votação nominal do Art. 6º do Substitutivo ao Projeto de Lei Complementar nº 299, de 2026, destacado.",
+"ementa": "Altera a Lei Complementar nº 200, de 30 de agosto de 2023, para conferir ao Poder Executivo federal novos instrumentos de gestão com vistas a garantir a estabilidade macroeconômica do País e criar as condições adequadas ao crescimento socioeconômico; e dá outras providências.",
+"idProcesso": 9127383,
+"identificacao": "PLP 299/2026",
+"informeLegislativo": {
+"casaColegiado": "SF",
+"casaEnteAdm": "SF",
+"codigoColegiado": 1998,
+"data": "2026-11-18",
+"id": 2329544,
+"idEnteAdm": 13594,
+"idEvento": 11417494,
+"nomeColegiado": "Plenário do Senado Federal",
+"nomeEnteAdm": "Secretaria de Atas e Diários",
+"numeroAutuacao": 1,
+"siglaColegiado": "PLEN",
+"siglaEnteAdm": "SEADI",
+"texto": "(Sessão Deliberativa Ordinária - semipresencial - de 18 de novembro de 2026) \n(Continuação da votação da matéria iniciada na Sessão Deliberativa de 12 de novembro de 2026) \nEmenda nº 40 do projeto, destacada, rejeitada (Sim: 30; Não: 47; Abstenção: 0; Presidente: 1; Total: 78). \nArt. 7º do projeto (correspondente ao art. 6º do Substitutivo), destacado, aprovado (Sim: 45; Não: 32; Abstenção: 1; Presidente: 1; Total: 79). \nArt. 6º-F da Lei Complementar nº 200, de 2023, constante do art. 1º do projeto (correspondente ao art. 1º do Substitutivo), destacado, aprovado (Sim: 49; Não: 31; Abstenção: 0; Presidente: 1; Total: 81). \nDestaque retirado pelo autor (Requerimento nº 776/2026), em virtude da proposta de alteração do art. 2º apresentada pelo Relator, a ser votada no turno suplementar, juntamente com as emendas apresentadas nessa fase. \nParecer nº 222/2026-Plen/SF, da Comissão Diretora, com a redação para o turno suplementar, encaminhado à publicação.  \nEmendas nºs 77 a 91 encaminhadas à publicação (apresentadas em turno suplementar). \nParecer nº 223/2026-Plen/SF apresentado pelo Senador Eduardo Braga e encaminhado à publicação (favorável às Emendas nºs 90 e 91, à Emenda nº 83, nos termos da subemenda do Relator, apresentada em Plenário, com a Emenda n° 92, do Relator, também apresentada em Plenário, pela apresentação de adequações redacionais nos arts. 1º, 3º e 12, pela prejudicialidade das Emendas nºs 79, 82, 84 e 85, e contrário às demais emendas). \nEmendas nºs 79, 82, 84 e 85 prejudicadas, nos termos do art. 334, inciso II, do Regimento Interno do Senado Federal. \nDiscussão da matéria encerrada em turno suplementar. \nAprovadas as Emendas nºs 90, 91 e 92, a Emenda nº 83, com subemenda, e adequações redacionais, em turno suplementar, e rejeitadas as demais emendas (Sim: 69; Não: 2; Abstenção:1 Presidente: 1; Total: 73).   \nParecer nº 224/2026-Plen/SF, da Comissão Diretora, com a redação final da matéria, encaminhado à publicação e aprovada. \nA matéria vai à Câmara dos Deputados.   \n(Encaminhado à publicação e prejudicados os Requerimentos nºs 792 e 793, de 2026) \n(Encaminhado à publicação declaração de voto do Senador Jorge Seif)  "
+},
+"numero": "299",
+"numeroSessao": 152,
+"resultadoVotacao": "A",
+"sequencialSessao": 2,
+"sequencialVotacao": 4432,
+"sigla": "PLP",
+"siglaTipoSessao": "DOR",
+"totalVotosAbstencao": null,
+"totalVotosNao": null,
+"totalVotosSim": null,
+"votacaoSecreta": "N",
+"votos": [
+{
+"codigoParlamentar": 5672,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Alan Rick",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "REPUBLICANOS",
+"siglaUFParlamentar": "AC",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5982,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Alessandro Vieira",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "SE",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6358,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Ana Paula Lobato",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "MA",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5967,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Angelo Coronel",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "REPUBLICANOS",
+"siglaUFParlamentar": "BA",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 6009,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Astronauta Marcos Pontes",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "SP",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 4639,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Beto Faro",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "PA",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6336,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Camilo Santana",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "CE",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6295,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Carlos Fávaro",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "MT",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5936,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Carlos Portinho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "RJ",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5990,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Carlos Viana",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "MG",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 470,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Chico Rodrigues",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "RR",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5973,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Cid Gomes",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "CE",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 739,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Ciro Nogueira",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "PI",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 6337,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Cleitinho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "REPUBLICANOS",
+"siglaUFParlamentar": "MG",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 475,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Confúcio Moura",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "RO",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6335,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Damares Alves",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "REPUBLICANOS",
+"siglaUFParlamentar": "DF",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5998,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Daniella Ribeiro",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "PB",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 3830,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Davi Alcolumbre",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "UNIÃO",
+"siglaUFParlamentar": "AP",
+"siglaVotoParlamentar": "Presidente (art. 51 RISF)"
+},
+{
+"codigoParlamentar": 5793,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Dr. Hiran",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "RR",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5906,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Dra. Eudócia",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSDB",
+"siglaUFParlamentar": "AL",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 4994,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Eduardo Braga",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "AM",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 3777,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Eduardo Gomes",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "TO",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 4642,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Efraim Filho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "PB",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5718,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Eliziane Gama",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "MA",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 22,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Esperidião Amin",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "SC",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5953,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Fabiano Contarato",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "ES",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5917,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Fernando Dueire",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "PE",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 345,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Flávio Arns",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "PR",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5894,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Flávio Bolsonaro",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "RJ",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 6008,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Giordano",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PODE",
+"siglaUFParlamentar": "SP",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6341,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Hamilton Mourão",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "REPUBLICANOS",
+"siglaUFParlamentar": "RS",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5008,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Humberto Costa",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "PE",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5385,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Irajá",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "TO",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6010,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Ivete da Silveira",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "SC",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 4770,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Izalci Lucas",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "DF",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 35,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jader Barbalho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "PA",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6340,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jaime Bagattoli",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "RO",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 581,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jaques Wagner",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "BA",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 4531,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jayme Campos",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "UNIÃO",
+"siglaUFParlamentar": "MT",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5895,
+"descricaoVotoParlamentar": "Presente – Não registrou voto",
+"nomeParlamentar": "Jorge Kajuru",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "GO",
+"siglaVotoParlamentar": "P-NRV"
+},
+{
+"codigoParlamentar": 6342,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jorge Seif",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "SC",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 6369,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jussara Lima",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "PI",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 4811,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Laércio Oliveira",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "SE",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5977,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Leany Lemos",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "DF",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5926,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Lucas Barreto",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "AP",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 1186,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Luis Carlos Heinze",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "RS",
+"siglaVotoParlamentar": "Abstenção"
+},
+{
+"codigoParlamentar": 631,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Magno Malta",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "ES",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5376,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Mara Gabrilli",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "SP",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 742,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Marcelo Castro",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "PI",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 285,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Marcio Bittar",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "AC",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5422,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Marcos Rogério",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "RO",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5942,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Marcos do Val",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "AVANTE",
+"siglaUFParlamentar": "ES",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5985,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Nelsinho Trad",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "MS",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5525,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Omar Aziz",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "AM",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5924,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Oriovisto Guimarães",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSDB",
+"siglaUFParlamentar": "PR",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5523,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Otto Alencar",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "BA",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 825,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Paulo Paim",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "RS",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5502,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Plínio Valério",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSDB",
+"siglaUFParlamentar": "AM",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5386,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Professora Dorinha Seabra",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "UNIÃO",
+"siglaUFParlamentar": "TO",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5012,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Randolfe Rodrigues",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "AP",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 70,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Renan Calheiros",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "AL",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5207,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Renan Filho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "AL",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5257,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Renzo Braz",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "MG",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6025,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Roberta Acioly",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "REPUBLICANOS",
+"siglaUFParlamentar": "RR",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 4694,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Rogerio Marinho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "RN",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5352,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Rogério Carvalho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "SE",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5322,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Romário",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "S/Partido",
+"siglaUFParlamentar": "RJ",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5974,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Sargento Reginauro",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSDB",
+"siglaUFParlamentar": "CE",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 6331,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Sergio Moro",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "PR",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5988,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Soraya Thronicke",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "MS",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5959,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Styvenson Valentim",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PODE",
+"siglaUFParlamentar": "RN",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 4560,
+"descricaoVotoParlamentar": "Presente – Não registrou voto",
+"nomeParlamentar": "Sérgio Petecão",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "AC",
+"siglaVotoParlamentar": "P-NRV"
+},
+{
+"codigoParlamentar": 6338,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Teresa Leitão",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "PE",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5736,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Tereza Cristina",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "MS",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5899,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Vanderlan Cardoso",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "GO",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5748,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Veneziano Vital do Rêgo",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "PB",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 1173,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Wellington Fagundes",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "MT",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5411,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Weverton",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PDT",
+"siglaUFParlamentar": "MA",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5070,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Wilder Morais",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "GO",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5783,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Zenaide Maia",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "RN",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 3806,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Zequinha Marinho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PODE",
+"siglaUFParlamentar": "PA",
+"siglaVotoParlamentar": "Não"
+}
+]
+},
+{
+"ano": 2026,
+"casaSessao": "SF",
+"codigoMateria": 176328,
+"codigoSessao": 594179,
+"codigoSessaoLegislativa": 874,
+"codigoSessaoVotacao": 7119,
+"dataApresentacao": "2026-11-11",
+"dataSessao": "2026-11-18",
+"descricaoVotacao": "Votação nominal do Art. 6º-F da Lei Complementar nº 200, de 2023, constante do art. 1º do Substitutivo ao PLP nº 299/2026, destacado.",
+"ementa": "Altera a Lei Complementar nº 200, de 30 de agosto de 2023, para conferir ao Poder Executivo federal novos instrumentos de gestão com vistas a garantir a estabilidade macroeconômica do País e criar as condições adequadas ao crescimento socioeconômico; e dá outras providências.",
+"idProcesso": 9127383,
+"identificacao": "PLP 299/2026",
+"informeLegislativo": {
+"casaColegiado": "SF",
+"casaEnteAdm": "SF",
+"codigoColegiado": 1998,
+"data": "2026-11-18",
+"id": 2329544,
+"idEnteAdm": 13594,
+"idEvento": 11417494,
+"nomeColegiado": "Plenário do Senado Federal",
+"nomeEnteAdm": "Secretaria de Atas e Diários",
+"numeroAutuacao": 1,
+"siglaColegiado": "PLEN",
+"siglaEnteAdm": "SEADI",
+"texto": "(Sessão Deliberativa Ordinária - semipresencial - de 18 de novembro de 2026) \n(Continuação da votação da matéria iniciada na Sessão Deliberativa de 12 de novembro de 2026) \nEmenda nº 40 do projeto, destacada, rejeitada (Sim: 30; Não: 47; Abstenção: 0; Presidente: 1; Total: 78). \nArt. 7º do projeto (correspondente ao art. 6º do Substitutivo), destacado, aprovado (Sim: 45; Não: 32; Abstenção: 1; Presidente: 1; Total: 79). \nArt. 6º-F da Lei Complementar nº 200, de 2023, constante do art. 1º do projeto (correspondente ao art. 1º do Substitutivo), destacado, aprovado (Sim: 49; Não: 31; Abstenção: 0; Presidente: 1; Total: 81). \nDestaque retirado pelo autor (Requerimento nº 776/2026), em virtude da proposta de alteração do art. 2º apresentada pelo Relator, a ser votada no turno suplementar, juntamente com as emendas apresentadas nessa fase. \nParecer nº 222/2026-Plen/SF, da Comissão Diretora, com a redação para o turno suplementar, encaminhado à publicação.  \nEmendas nºs 77 a 91 encaminhadas à publicação (apresentadas em turno suplementar). \nParecer nº 223/2026-Plen/SF apresentado pelo Senador Eduardo Braga e encaminhado à publicação (favorável às Emendas nºs 90 e 91, à Emenda nº 83, nos termos da subemenda do Relator, apresentada em Plenário, com a Emenda n° 92, do Relator, também apresentada em Plenário, pela apresentação de adequações redacionais nos arts. 1º, 3º e 12, pela prejudicialidade das Emendas nºs 79, 82, 84 e 85, e contrário às demais emendas). \nEmendas nºs 79, 82, 84 e 85 prejudicadas, nos termos do art. 334, inciso II, do Regimento Interno do Senado Federal. \nDiscussão da matéria encerrada em turno suplementar. \nAprovadas as Emendas nºs 90, 91 e 92, a Emenda nº 83, com subemenda, e adequações redacionais, em turno suplementar, e rejeitadas as demais emendas (Sim: 69; Não: 2; Abstenção:1 Presidente: 1; Total: 73).   \nParecer nº 224/2026-Plen/SF, da Comissão Diretora, com a redação final da matéria, encaminhado à publicação e aprovada. \nA matéria vai à Câmara dos Deputados.   \n(Encaminhado à publicação e prejudicados os Requerimentos nºs 792 e 793, de 2026) \n(Encaminhado à publicação declaração de voto do Senador Jorge Seif)  "
+},
+"numero": "299",
+"numeroSessao": 152,
+"resultadoVotacao": "A",
+"sequencialSessao": 3,
+"sequencialVotacao": 4433,
+"sigla": "PLP",
+"siglaTipoSessao": "DOR",
+"totalVotosAbstencao": null,
+"totalVotosNao": null,
+"totalVotosSim": null,
+"votacaoSecreta": "N",
+"votos": [
+{
+"codigoParlamentar": 5672,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Alan Rick",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "REPUBLICANOS",
+"siglaUFParlamentar": "AC",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5982,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Alessandro Vieira",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "SE",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6358,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Ana Paula Lobato",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "MA",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5967,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Angelo Coronel",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "REPUBLICANOS",
+"siglaUFParlamentar": "BA",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 6009,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Astronauta Marcos Pontes",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "SP",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 4639,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Beto Faro",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "PA",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6336,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Camilo Santana",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "CE",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6295,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Carlos Fávaro",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "MT",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5936,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Carlos Portinho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "RJ",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5990,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Carlos Viana",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "MG",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 470,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Chico Rodrigues",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "RR",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5973,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Cid Gomes",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "CE",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 739,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Ciro Nogueira",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "PI",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 6337,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Cleitinho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "REPUBLICANOS",
+"siglaUFParlamentar": "MG",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 475,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Confúcio Moura",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "RO",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6335,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Damares Alves",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "REPUBLICANOS",
+"siglaUFParlamentar": "DF",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5998,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Daniella Ribeiro",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "PB",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 3830,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Davi Alcolumbre",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "UNIÃO",
+"siglaUFParlamentar": "AP",
+"siglaVotoParlamentar": "Presidente (art. 51 RISF)"
+},
+{
+"codigoParlamentar": 5793,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Dr. Hiran",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "RR",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5906,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Dra. Eudócia",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSDB",
+"siglaUFParlamentar": "AL",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 4994,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Eduardo Braga",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "AM",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 3777,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Eduardo Gomes",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "TO",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 4642,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Efraim Filho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "PB",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5718,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Eliziane Gama",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "MA",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 22,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Esperidião Amin",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "SC",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5953,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Fabiano Contarato",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "ES",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5917,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Fernando Dueire",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "PE",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 345,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Flávio Arns",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "PR",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5894,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Flávio Bolsonaro",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "RJ",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 6008,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Giordano",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PODE",
+"siglaUFParlamentar": "SP",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6341,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Hamilton Mourão",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "REPUBLICANOS",
+"siglaUFParlamentar": "RS",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5008,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Humberto Costa",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "PE",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5385,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Irajá",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "TO",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6010,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Ivete da Silveira",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "SC",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 4770,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Izalci Lucas",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "DF",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 35,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jader Barbalho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "PA",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6340,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jaime Bagattoli",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "RO",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 581,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jaques Wagner",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "BA",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 4531,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jayme Campos",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "UNIÃO",
+"siglaUFParlamentar": "MT",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5895,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jorge Kajuru",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "GO",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6342,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jorge Seif",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "SC",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 6369,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jussara Lima",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "PI",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 4811,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Laércio Oliveira",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "SE",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5977,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Leany Lemos",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "DF",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5926,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Lucas Barreto",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "AP",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 1186,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Luis Carlos Heinze",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "RS",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 631,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Magno Malta",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "ES",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5376,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Mara Gabrilli",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "SP",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 742,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Marcelo Castro",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "PI",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 285,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Marcio Bittar",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "AC",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5422,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Marcos Rogério",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "RO",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5942,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Marcos do Val",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "AVANTE",
+"siglaUFParlamentar": "ES",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5985,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Nelsinho Trad",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "MS",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5525,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Omar Aziz",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "AM",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5924,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Oriovisto Guimarães",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSDB",
+"siglaUFParlamentar": "PR",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5523,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Otto Alencar",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "BA",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 825,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Paulo Paim",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "RS",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5502,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Plínio Valério",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSDB",
+"siglaUFParlamentar": "AM",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5386,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Professora Dorinha Seabra",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "UNIÃO",
+"siglaUFParlamentar": "TO",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5012,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Randolfe Rodrigues",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "AP",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 70,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Renan Calheiros",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "AL",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5207,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Renan Filho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "AL",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5257,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Renzo Braz",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "MG",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6025,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Roberta Acioly",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "REPUBLICANOS",
+"siglaUFParlamentar": "RR",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 4694,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Rogerio Marinho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "RN",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5352,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Rogério Carvalho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "SE",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5322,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Romário",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "S/Partido",
+"siglaUFParlamentar": "RJ",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5974,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Sargento Reginauro",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSDB",
+"siglaUFParlamentar": "CE",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 6331,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Sergio Moro",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "PR",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5988,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Soraya Thronicke",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "MS",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5959,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Styvenson Valentim",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PODE",
+"siglaUFParlamentar": "RN",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 4560,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Sérgio Petecão",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "AC",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6338,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Teresa Leitão",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "PE",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5736,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Tereza Cristina",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "MS",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5899,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Vanderlan Cardoso",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "GO",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5748,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Veneziano Vital do Rêgo",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "PB",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 1173,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Wellington Fagundes",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "MT",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5411,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Weverton",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PDT",
+"siglaUFParlamentar": "MA",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5070,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Wilder Morais",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "GO",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5783,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Zenaide Maia",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "RN",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 3806,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Zequinha Marinho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PODE",
+"siglaUFParlamentar": "PA",
+"siglaVotoParlamentar": "Não"
+}
+]
+},
+{
+"ano": 2026,
+"casaSessao": "SF",
+"codigoMateria": 176328,
+"codigoSessao": 594179,
+"codigoSessaoLegislativa": 874,
+"codigoSessaoVotacao": 7120,
+"dataApresentacao": "2026-11-11",
+"dataSessao": "2026-11-18",
+"descricaoVotacao": "Votação nominal das Emendas, subemenda e adequações redacionais do Relator, em turno suplementar, nos termos do parecer.",
+"ementa": "Altera a Lei Complementar nº 200, de 30 de agosto de 2023, para conferir ao Poder Executivo federal novos instrumentos de gestão com vistas a garantir a estabilidade macroeconômica do País e criar as condições adequadas ao crescimento socioeconômico; e dá outras providências.",
+"idProcesso": 9127383,
+"identificacao": "PLP 299/2026",
+"informeLegislativo": {
+"casaColegiado": "SF",
+"casaEnteAdm": "SF",
+"codigoColegiado": 1998,
+"data": "2026-11-18",
+"id": 2329544,
+"idEnteAdm": 13594,
+"idEvento": 11417494,
+"nomeColegiado": "Plenário do Senado Federal",
+"nomeEnteAdm": "Secretaria de Atas e Diários",
+"numeroAutuacao": 1,
+"siglaColegiado": "PLEN",
+"siglaEnteAdm": "SEADI",
+"texto": "(Sessão Deliberativa Ordinária - semipresencial - de 18 de novembro de 2026) \n(Continuação da votação da matéria iniciada na Sessão Deliberativa de 12 de novembro de 2026) \nEmenda nº 40 do projeto, destacada, rejeitada (Sim: 30; Não: 47; Abstenção: 0; Presidente: 1; Total: 78). \nArt. 7º do projeto (correspondente ao art. 6º do Substitutivo), destacado, aprovado (Sim: 45; Não: 32; Abstenção: 1; Presidente: 1; Total: 79). \nArt. 6º-F da Lei Complementar nº 200, de 2023, constante do art. 1º do projeto (correspondente ao art. 1º do Substitutivo), destacado, aprovado (Sim: 49; Não: 31; Abstenção: 0; Presidente: 1; Total: 81). \nDestaque retirado pelo autor (Requerimento nº 776/2026), em virtude da proposta de alteração do art. 2º apresentada pelo Relator, a ser votada no turno suplementar, juntamente com as emendas apresentadas nessa fase. \nParecer nº 222/2026-Plen/SF, da Comissão Diretora, com a redação para o turno suplementar, encaminhado à publicação.  \nEmendas nºs 77 a 91 encaminhadas à publicação (apresentadas em turno suplementar). \nParecer nº 223/2026-Plen/SF apresentado pelo Senador Eduardo Braga e encaminhado à publicação (favorável às Emendas nºs 90 e 91, à Emenda nº 83, nos termos da subemenda do Relator, apresentada em Plenário, com a Emenda n° 92, do Relator, também apresentada em Plenário, pela apresentação de adequações redacionais nos arts. 1º, 3º e 12, pela prejudicialidade das Emendas nºs 79, 82, 84 e 85, e contrário às demais emendas). \nEmendas nºs 79, 82, 84 e 85 prejudicadas, nos termos do art. 334, inciso II, do Regimento Interno do Senado Federal. \nDiscussão da matéria encerrada em turno suplementar. \nAprovadas as Emendas nºs 90, 91 e 92, a Emenda nº 83, com subemenda, e adequações redacionais, em turno suplementar, e rejeitadas as demais emendas (Sim: 69; Não: 2; Abstenção:1 Presidente: 1; Total: 73).   \nParecer nº 224/2026-Plen/SF, da Comissão Diretora, com a redação final da matéria, encaminhado à publicação e aprovada. \nA matéria vai à Câmara dos Deputados.   \n(Encaminhado à publicação e prejudicados os Requerimentos nºs 792 e 793, de 2026) \n(Encaminhado à publicação declaração de voto do Senador Jorge Seif)  "
+},
+"numero": "299",
+"numeroSessao": 152,
+"resultadoVotacao": "A",
+"sequencialSessao": 4,
+"sequencialVotacao": 4434,
+"sigla": "PLP",
+"siglaTipoSessao": "DOR",
+"totalVotosAbstencao": null,
+"totalVotosNao": null,
+"totalVotosSim": null,
+"votacaoSecreta": "N",
+"votos": [
+{
+"codigoParlamentar": 5672,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Alan Rick",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "REPUBLICANOS",
+"siglaUFParlamentar": "AC",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5982,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Alessandro Vieira",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "SE",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6358,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Ana Paula Lobato",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "MA",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5967,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Angelo Coronel",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "REPUBLICANOS",
+"siglaUFParlamentar": "BA",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6009,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Astronauta Marcos Pontes",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "SP",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 4639,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Beto Faro",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "PA",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6336,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Camilo Santana",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "CE",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6295,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Carlos Fávaro",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "MT",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5936,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Carlos Portinho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "RJ",
+"siglaVotoParlamentar": "Abstenção"
+},
+{
+"codigoParlamentar": 5990,
+"descricaoVotoParlamentar": "Presente – Não registrou voto",
+"nomeParlamentar": "Carlos Viana",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "MG",
+"siglaVotoParlamentar": "P-NRV"
+},
+{
+"codigoParlamentar": 470,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Chico Rodrigues",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "RR",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5973,
+"descricaoVotoParlamentar": "Presente – Não registrou voto",
+"nomeParlamentar": "Cid Gomes",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "CE",
+"siglaVotoParlamentar": "P-NRV"
+},
+{
+"codigoParlamentar": 739,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Ciro Nogueira",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "PI",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6337,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Cleitinho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "REPUBLICANOS",
+"siglaUFParlamentar": "MG",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 475,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Confúcio Moura",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "RO",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6335,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Damares Alves",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "REPUBLICANOS",
+"siglaUFParlamentar": "DF",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5998,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Daniella Ribeiro",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "PB",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 3830,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Davi Alcolumbre",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "UNIÃO",
+"siglaUFParlamentar": "AP",
+"siglaVotoParlamentar": "Presidente (art. 51 RISF)"
+},
+{
+"codigoParlamentar": 5793,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Dr. Hiran",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "RR",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5906,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Dra. Eudócia",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSDB",
+"siglaUFParlamentar": "AL",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 4994,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Eduardo Braga",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "AM",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 3777,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Eduardo Gomes",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "TO",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 4642,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Efraim Filho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "PB",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5718,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Eliziane Gama",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "MA",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 22,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Esperidião Amin",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "SC",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5953,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Fabiano Contarato",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "ES",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5917,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Fernando Dueire",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "PE",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 345,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Flávio Arns",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "PR",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5894,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Flávio Bolsonaro",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "RJ",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6008,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Giordano",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PODE",
+"siglaUFParlamentar": "SP",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6341,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Hamilton Mourão",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "REPUBLICANOS",
+"siglaUFParlamentar": "RS",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5008,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Humberto Costa",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "PE",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5385,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Irajá",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "TO",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6010,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Ivete da Silveira",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "SC",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 4770,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Izalci Lucas",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "DF",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 35,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jader Barbalho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "PA",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6340,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jaime Bagattoli",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "RO",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 581,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jaques Wagner",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "BA",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 4531,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jayme Campos",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "UNIÃO",
+"siglaUFParlamentar": "MT",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5895,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jorge Kajuru",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "GO",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6342,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jorge Seif",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "SC",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6369,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Jussara Lima",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "PI",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 4811,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Laércio Oliveira",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "SE",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5977,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Leany Lemos",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "DF",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5926,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Lucas Barreto",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "AP",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 1186,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Luis Carlos Heinze",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "RS",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 631,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Magno Malta",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "ES",
+"siglaVotoParlamentar": "Não"
+},
+{
+"codigoParlamentar": 5376,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Mara Gabrilli",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "SP",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 742,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Marcelo Castro",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "PI",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 285,
+"descricaoVotoParlamentar": "Presente – Não registrou voto",
+"nomeParlamentar": "Marcio Bittar",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "AC",
+"siglaVotoParlamentar": "P-NRV"
+},
+{
+"codigoParlamentar": 5422,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Marcos Rogério",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "RO",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5942,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Marcos do Val",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "AVANTE",
+"siglaUFParlamentar": "ES",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5985,
+"descricaoVotoParlamentar": "Presente – Não registrou voto",
+"nomeParlamentar": "Nelsinho Trad",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "MS",
+"siglaVotoParlamentar": "P-NRV"
+},
+{
+"codigoParlamentar": 5525,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Omar Aziz",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "AM",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5924,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Oriovisto Guimarães",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSDB",
+"siglaUFParlamentar": "PR",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5523,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Otto Alencar",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "BA",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 825,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Paulo Paim",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "RS",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5502,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Plínio Valério",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSDB",
+"siglaUFParlamentar": "AM",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5386,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Professora Dorinha Seabra",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "UNIÃO",
+"siglaUFParlamentar": "TO",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5012,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Randolfe Rodrigues",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "AP",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 70,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Renan Calheiros",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "AL",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5207,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Renan Filho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "AL",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5257,
+"descricaoVotoParlamentar": "Presente – Não registrou voto",
+"nomeParlamentar": "Renzo Braz",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "MG",
+"siglaVotoParlamentar": "P-NRV"
+},
+{
+"codigoParlamentar": 6025,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Roberta Acioly",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "REPUBLICANOS",
+"siglaUFParlamentar": "RR",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 4694,
+"descricaoVotoParlamentar": "Presente – Não registrou voto",
+"nomeParlamentar": "Rogerio Marinho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "RN",
+"siglaVotoParlamentar": "P-NRV"
+},
+{
+"codigoParlamentar": 5352,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Rogério Carvalho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "SE",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5322,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Romário",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "S/Partido",
+"siglaUFParlamentar": "RJ",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5974,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Sargento Reginauro",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSDB",
+"siglaUFParlamentar": "CE",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6331,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Sergio Moro",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "PR",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5988,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Soraya Thronicke",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSB",
+"siglaUFParlamentar": "MS",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5959,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Styvenson Valentim",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PODE",
+"siglaUFParlamentar": "RN",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 4560,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Sérgio Petecão",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "AC",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 6338,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Teresa Leitão",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PT",
+"siglaUFParlamentar": "PE",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5736,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Tereza Cristina",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PP",
+"siglaUFParlamentar": "MS",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5899,
+"descricaoVotoParlamentar": "Presente – Não registrou voto",
+"nomeParlamentar": "Vanderlan Cardoso",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "GO",
+"siglaVotoParlamentar": "P-NRV"
+},
+{
+"codigoParlamentar": 5748,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Veneziano Vital do Rêgo",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "MDB",
+"siglaUFParlamentar": "PB",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 1173,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Wellington Fagundes",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "MT",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5411,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Weverton",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PDT",
+"siglaUFParlamentar": "MA",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 5070,
+"descricaoVotoParlamentar": "Presente – Não registrou voto",
+"nomeParlamentar": "Wilder Morais",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PL",
+"siglaUFParlamentar": "GO",
+"siglaVotoParlamentar": "P-NRV"
+},
+{
+"codigoParlamentar": 5783,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Zenaide Maia",
+"sexoParlamentar": "F",
+"siglaPartidoParlamentar": "PSD",
+"siglaUFParlamentar": "RN",
+"siglaVotoParlamentar": "Sim"
+},
+{
+"codigoParlamentar": 3806,
+"descricaoVotoParlamentar": null,
+"nomeParlamentar": "Zequinha Marinho",
+"sexoParlamentar": "M",
+"siglaPartidoParlamentar": "PODE",
+"siglaUFParlamentar": "PA",
+"siglaVotoParlamentar": "Não"
+}
+]
+}
+]

@@ -184,7 +184,9 @@ class CalendarsConfig(BaseModel):
     )
     days_ahead: int = 7
     fred_api_key: str | None = None
-    bea_api_key: str | None = None
+    copom_dates: list[str] = Field(default_factory=list)  # decision days, YYYY-MM-DD
+    # extra events: {date, time?, country, kind, title, source_url?}; kind "earnings" etc.
+    manual: list[dict[str, Any]] = Field(default_factory=list)
 
 
 class ScheduleConfig(BaseModel):

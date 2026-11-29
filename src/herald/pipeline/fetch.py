@@ -22,7 +22,9 @@ async def fetch_one(ctx: RunContext, spec: SourceSpec) -> tuple[list[Item], Sour
         return [], SourceOutcome(source_id=spec.id, status="skipped", error="unknown type")
     start = time.monotonic()
     try:
-        items = await asyncio.wait_for(cls(spec, ctx.fetcher).fetch(ctx.since), SOURCE_TIMEOUT_S)
+        items = await asyncio.wait_for(
+            cls(spec, ctx.fetcher, ctx.cfg.watchlists).fetch(ctx.since), SOURCE_TIMEOUT_S
+        )
     except Exception as e:
         log.warning("source %s failed: %s", spec.id, e)
         return [], SourceOutcome(

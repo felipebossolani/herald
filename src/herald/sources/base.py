@@ -9,6 +9,7 @@ from email.utils import parsedate_to_datetime
 from typing import ClassVar
 
 from ..catalog import SourceSpec
+from ..config import Watchlists
 from ..http import Fetcher
 from ..models import Item
 
@@ -18,9 +19,12 @@ class Source:
 
     type: ClassVar[str]
 
-    def __init__(self, spec: SourceSpec, fetcher: Fetcher) -> None:
+    def __init__(
+        self, spec: SourceSpec, fetcher: Fetcher, watchlists: Watchlists | None = None
+    ) -> None:
         self.spec = spec
         self.fetcher = fetcher
+        self.watchlists = watchlists or Watchlists()
 
     async def fetch(self, since: datetime) -> list[Item]:
         raise NotImplementedError
