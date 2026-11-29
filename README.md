@@ -1,54 +1,33 @@
 # Herald
 
-**Your morning herald.** An open-source, AI-curated daily briefing that is Brazil-first,
-with full US and global coverage: tech, AI, fintech, payments, crypto, financial markets,
-economy, politics and regulation. Output in Brazilian Portuguese and English.
+**Your morning herald.** An open-source daily briefing curated by AI. Brazil-first, with full US
+and global coverage of tech, AI, fintech, payments, crypto, markets, economy, politics and
+regulation. Every edition comes in Brazilian Portuguese and English.
 
-Herald reads a few hundred sources (news sites, newsletters, official data from BCB, IBGE, CVM,
-SEC, the Fed and others), throws away most of it without spending a token, asks a cheap model to
-score what is left, merges the same story told by many outlets, and has a strong model write
-short factual entries in both languages. A typical full-catalog run costs well under US$ 1.
+🇧🇷 [Leia em português](README.pt-BR.md)
 
-```
-fetch → normalize → drop already published → pre-filter (no LLM) → cluster → score (cheap model)
-      → select (thresholds, caps, diversity) → enrich (strong model, pt-BR + en in one call)
-      → render Markdown → deliver (Telegram, email, Slack, Discord, webhook, static site)
-```
+Herald reads a few hundred sources: news sites, newsletters, and official data from BCB, IBGE,
+CVM, SEC, the Fed and others. It discards most of it without spending a token, merges the same
+story told by many outlets, asks a cheap model to score what is left, and has a strong model
+write short, factual entries in both languages. Sources are attached by code, never invented by
+the model. A typical full run with API keys costs well under US$ 1.
 
-Design details: [`docs/architecture.md`](docs/architecture.md). Source status:
-[`docs/sources-report.md`](docs/sources-report.md). Privacy/LGPD: [`docs/privacy.md`](docs/privacy.md).
+## How it works
 
-## Quick start
-
-Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
-
-```bash
-git clone https://github.com/felipebossolani/herald && cd herald
-uv sync --extra embed            # 'embed' adds local multilingual embeddings (fastembed)
-cp config.example.json config.json
-cp .env.example .env             # add ANTHROPIC_API_KEY (or another provider) and channel tokens
-
-uv run herald --dry-run          # writes data/briefings/<date>.pt-BR.md and .en.md, sends nothing
-uv run herald                    # full run: delivers to enabled notifiers, records history
-```
-
-Zero-cost smoke test (no API keys): set `ai.scoring.provider` and `ai.enrichment.provider` to
-`"none"` in `config.json`. Pre-filter relevance becomes the score and entries use the feed text.
-
-## CLI
+Herald is a **job, not a server**. Each run collects the last N hours of news, builds the
+briefing, delivers it to the channels you enabled, records what was published and exits. You
+run it once a day with a scheduler (cron, systemd, Docker, GitHub Actions).
 
 ```
-herald [--config config.json] [--data-dir DIR] [--log-level INFO] run [--hours 24] [--profile ID ...] [--dry-run]
-herald history "Copom" [--days 30] [--profile br-economy]   # search past briefings
-herald runs                                                  # recent runs
-herald sources validate [--only ID] [--status unchecked]     # resolve feeds, write status + report
-herald sources report                                        # regenerate docs/sources-report.md
-herald subscribers add|confirm|unsubscribe|list|export|delete|prune [EMAIL|TOKEN]
+06:00  scheduler starts `herald`
+       fetch ~280 sources → normalize → drop already published → pre-filter (no LLM)
+       → cluster → score (cheap model) → select (thresholds, caps, diversity)
+       → write (strong model, pt-BR + en in one call) → render Markdown
+       → deliver (Telegram, email, Slack, Discord, webhook, static site) → record history → exit
 ```
 
-`herald --hours 12` is shorthand for `herald run --hours 12`.
-
-Each run prints a report and saves it under `data/reports/`:
+Every briefing is also saved to `data/briefings/<date>.pt-BR.md` and `.en.md`, and every run
+writes a report to `data/reports/`:
 
 ```
 Herald run 20261130T090002-1a2b3c  window=24h  status=ok  (America/Sao_Paulo)
@@ -59,188 +38,316 @@ ai      enrichment claude-opus-5-5         30 calls   118,330 in (0 cached) / 24
 total   $0.9814
 ```
 
-(Illustrative numbers. Costs come from the `ai.pricing` table you maintain in the config.)
+(Illustrative numbers. Costs come from the `ai.pricing` table in your config.)
 
-## Configuration
+Design details: [`docs/architecture.md`](docs/architecture.md) · Source status:
+[`docs/sources-report.md`](docs/sources-report.md) · Privacy/LGPD:
+[`docs/privacy.md`](docs/privacy.md)
 
-`config.json` plus `.env`. Any string can reference environment variables as `${VAR}` or
-`${VAR:-default}`; secrets stay in `.env` or your secret manager. The full schema with defaults
-is in `src/herald/config.py`; `config.example.json` is a working starting point.
+## Quick start
 
-| Section | What it controls |
-|---|---|
-| `window_hours`, `timezone`, `schedule` | Time window, local time, optional skip on B3/NYSE holidays |
-| `sources` | Catalog files, `max_tier` (tier 3 is off by default), enable/disable lists, per-tier caps, rate limits |
-| `profiles` | Which profiles run; per-profile `threshold`/`max_items` overrides |
-| `watchlists` | B3/US tickers, companies, people, keywords. Matches always reach the scorer; CVM material facts and SEC 8-Ks are fetched for these companies |
-| `prefilter`, `embeddings`, `cluster`, `routing` | Cheap relevance stage and clustering |
-| `ai.scoring`, `ai.enrichment`, `ai.pricing` | Providers and models for each stage; price table for the cost report |
-| `digest` | Global cap, profile order, groups (Brazil/US/global) with caps, diversity threshold |
-| `output` | Languages (`["pt-BR", "en"]`), primary language |
-| `history` | Repeat suppression window and retention |
-| `calendars` | Upcoming-events providers, Copom dates, manual events (earnings) |
-| `site` | Static Markdown site under `docs/briefings` for GitHub Pages (off by default) |
-| `notifiers` | Telegram, email, Slack, Discord, webhook; each with its own `languages` |
-
-### AI providers
-
-Scoring and enrichment are configured separately, so a cheap model can score and a strong one
-can write. `config.example.json` takes the provider from `HERALD_AI_PROVIDER` (both stages) and
-the models from `HERALD_SCORING_MODEL` / `HERALD_ENRICH_MODEL`; an empty model means the
-provider default. Without an `api_key` in the block, the provider's environment variable is used.
-
-| `provider` | Auth | Default models (scoring / enrichment) | Notes |
-|---|---|---|---|
-| `anthropic` | `ANTHROPIC_API_KEY` | `claude-haiku-5-5` / `claude-opus-5-5` | System prompt cache-marked; `effort` sets reasoning depth |
-| `openai` | `OPENAI_API_KEY` | set explicitly | Chat Completions; `base_url` for any compatible server |
-| `openrouter` | `OPENROUTER_API_KEY` | set explicitly (e.g. `anthropic/...`, `openai/...` from the OpenRouter catalog) | OpenAI-compatible gateway |
-| `opencode` | `OPENCODE_API_KEY` | set explicitly (from the Go plan model list) | OpenCode Go subscription; set `base_url` to `https://opencode.ai/zen/v1` for pay-as-you-go Zen |
-| `gemini` | `GEMINI_API_KEY` | set explicitly | `google-genai` |
-| `ollama` | none | set explicitly | Local OpenAI-compatible endpoint (`http://localhost:11434/v1`) |
-| `claude-code` | your `claude` login | `haiku` / `opus` | Runs the installed Claude Code CLI (`claude -p`) |
-| `codex` | your `codex` login | account default | Runs the installed Codex CLI (`codex exec`) |
-| `none` | | | No LLM (dry runs, tests) |
+Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-HERALD_AI_PROVIDER=openrouter HERALD_SCORING_MODEL=<cheap model> HERALD_ENRICH_MODEL=<strong model> uv run herald --dry-run
-HERALD_AI_PROVIDER=claude-code uv run herald --dry-run
+git clone https://github.com/felipebossolani/herald && cd herald
+uv sync --extra embed            # 'embed' adds local multilingual embeddings (fastembed)
+cp config.example.json config.json
+cp .env.example .env             # pick an AI provider and fill in its key (see below)
+
+uv run herald --dry-run          # writes data/briefings/<date>.*.md, sends nothing, records nothing
+uv run herald                    # real run: delivers to enabled channels and records history
 ```
 
-**Subscription CLIs (`claude-code`, `codex`).** Herald runs the unmodified CLI you installed and
-signed in to, as a subprocess, and reads its JSON output. It never touches the CLI's credentials.
-Each call starts in an empty temporary directory with every tool disabled (no shell, files, web,
-MCP servers, plugins or hooks), so text from a feed cannot make the agent do anything. Usage
-counts against your own plan's limits, and the cost report shows `$0.0000`. This is for a
-personal deployment: Anthropic's terms reserve subscription logins for individual use of their
-own apps, so a briefing you send to other people should use an API key. `claude-code` removes
-`ANTHROPIC_API_KEY` from the child environment so the subscription, not the key, is used. Codex
-adds roughly 15k tokens of its own instructions to every call (mostly cached). Each call takes a
-few seconds to start, so keep `concurrency` low. Both work best with `batch_size` at the default.
+**Zero-cost smoke test**, with no keys at all: `HERALD_AI_PROVIDER=none uv run herald --dry-run`.
+Pre-filter relevance becomes the score and entries use the feed text.
 
-### Sources
+## 1. Choose an AI provider
 
-Sources live in `sources/*.yaml`, one entry per source:
+Set `HERALD_AI_PROVIDER` in `.env`. It applies to both stages in `config.example.json`. Models come
+from `HERALD_SCORING_MODEL` and `HERALD_ENRICH_MODEL`; leave them empty to use the provider
+default. If a provider block has no `api_key`, Herald reads the provider's environment variable.
+
+| `HERALD_AI_PROVIDER` | Auth | Default models (scoring / writing) | Notes |
+|---|---|---|---|
+| `anthropic` | `ANTHROPIC_API_KEY` | `claude-haiku-5-5` / `claude-opus-5-5` | System prompt cached across batches; `effort` sets reasoning depth |
+| `openai` | `OPENAI_API_KEY` | set explicitly | Chat Completions; `base_url` for any compatible server |
+| `openrouter` | `OPENROUTER_API_KEY` | set explicitly (from the OpenRouter catalog) | One key, many vendors |
+| `opencode` | `OPENCODE_API_KEY` | set explicitly (from the Go plan model list) | OpenCode Go subscription; set `base_url` to `https://opencode.ai/zen/v1` for Zen |
+| `gemini` | `GEMINI_API_KEY` | set explicitly | `google-genai` |
+| `ollama` | none | set explicitly | Local models (`http://localhost:11434/v1`) |
+| `claude-code` | your `claude` login | `haiku` / `opus` | Uses your Claude subscription through the installed CLI |
+| `codex` | your `codex` login | account default | Uses your ChatGPT subscription through the installed CLI |
+| `none` | | | No LLM |
+
+Scoring and writing can use different providers: edit `ai.scoring` and `ai.enrichment` in
+`config.json`.
+
+### Using a Claude or ChatGPT subscription (`claude-code`, `codex`)
+
+Herald runs the unmodified CLI you installed and signed in to, as a subprocess, and reads its
+JSON output. It never reads or stores the CLI's credentials.
+
+- Each call starts in an empty temporary directory with every tool disabled: no shell, files,
+  web, MCP servers, plugins or hooks. Text from a feed cannot make the agent do anything.
+- Usage counts against your plan's limits. The cost report shows `$0.0000`.
+- `claude-code` removes `ANTHROPIC_*` variables from the child process, so the subscription is
+  used even if `.env` also has an API key.
+- Herald must run **on the machine where the CLI is signed in**, so GitHub Actions won't work
+  with these providers.
+- This is for personal use. Anthropic's terms reserve subscription logins for individual use,
+  so a briefing you send to other people should use an API key.
+
+## 2. Receive the briefing
+
+Turn on one or more channels in the `notifiers` list in `config.json` (`"enabled": true`). Each
+channel picks its own `languages`.
+
+| Channel | You get | Config keys |
+|---|---|---|
+| `telegram` | A message from your own bot, split at story boundaries | `bot_token`, `chat_id` |
+| `email` | A daily email to confirmed subscribers (double opt-in, LGPD) | `smtp_host`, `smtp_port`, `starttls`/`ssl`, `username`, `password`, `from`, `unsubscribe_base_url`, `privacy_url` |
+| `slack` | A post in a channel | `webhook_url` (incoming webhook) |
+| `discord` | A post in a channel; link previews suppressed | `webhook_url` |
+| `webhook` | A signed JSON POST to your URL | `url`, optional `secret` (HMAC-SHA256 in `X-Herald-Signature: t=<ts>,v1=<hex>` over `"<ts>.<body>"`) |
+| static site | Markdown pages under `docs/briefings` for GitHub Pages | `site.enabled` |
+
+### Telegram in five minutes
+
+1. In Telegram, message **@BotFather**, send `/newbot` and pick a name. It replies with a token
+   like `123456:ABC...`.
+2. Open your new bot and send it any message, so it is allowed to write to you.
+3. Open `https://api.telegram.org/bot<TOKEN>/getUpdates` in a browser and copy the number in
+   `"chat":{"id": ...}`.
+4. Add both values to `.env`:
+   ```
+   TELEGRAM_BOT_TOKEN=123456:ABC...
+   TELEGRAM_CHAT_ID=12345678
+   ```
+5. Set `"enabled": true` on the `telegram` block in `config.json`, then run `uv run herald`
+   without `--dry-run`, which sends nothing.
+
+### Email subscribers
+
+Email goes only to people who confirmed their subscription:
+
+```bash
+uv run herald subscribers add someone@example.com --lang pt-BR --source "site form"
+uv run herald subscribers confirm <token>       # usually triggered by the confirmation link
+uv run herald subscribers list|export|unsubscribe|delete|prune
+```
+
+See [`docs/privacy.md`](docs/privacy.md) for consent, unsubscribe and retention rules.
+
+## 3. Schedule it
+
+**cron** (on the machine where your keys or CLI login live):
+
+```
+0 6 * * 1-5  cd /path/to/herald && PATH=$HOME/.local/bin:/usr/bin:/bin uv run herald >> data/cron.log 2>&1
+```
+
+This runs at 06:00 in the server's time zone, Monday to Friday. Cron does not load your shell
+profile, so `PATH` must include `uv` (and `claude`/`codex` if you use them). Set
+`schedule.skip_non_business_days` to `true` to skip B3 holidays.
+
+**Docker**:
+
+```bash
+docker compose build
+docker compose run --rm herald                      # one run; schedule with cron/systemd
+docker compose run --rm herald run --dry-run --hours 12
+```
+
+`config.json` is mounted read-only. History, briefings and the embedding model live in the
+`herald-data` volume.
+
+**GitHub Actions**: `.github/workflows/daily.yml` runs at 06:00 BRT on weekdays. To turn it on:
+- set the repository variable `HERALD_DAILY=true`;
+- add `HERALD_CONFIG_JSON` and your API keys as secrets.
+
+It works with API-key providers only, and never caches subscriber data. You can also start it
+by hand.
+
+## Day to day
+
+```
+herald [--config config.json] [--data-dir DIR] [--log-level INFO] run [--hours 24] [--profile ID ...] [--dry-run]
+herald --hours 6                                             # catch up on the last 6 hours
+herald history "Copom" [--days 30] [--profile br-economy]   # search past briefings
+herald runs                                                  # recent runs
+herald sources validate [--only ID] [--status unchecked]     # re-check feeds, update status + report
+herald sources report                                        # regenerate docs/sources-report.md
+herald subscribers add|confirm|unsubscribe|list|export|delete|prune [EMAIL|TOKEN]
+```
+
+Stories already published are not repeated on later days. `herald --hours 12` is shorthand for
+`herald run --hours 12`.
+
+## Adding a source
+
+Sources live in `sources/*.yaml`, grouped by topic. Add an entry to the file that fits:
 
 ```yaml
-- id: infomoney
-  name: InfoMoney
-  site: https://www.infomoney.com.br
-  type: rss                     # plugin
-  feed_url: https://www.infomoney.com.br/feed/
-  status: ok                    # ok | no_feed | dead | scrape_needed | blocked | unchecked
-  tier: 1                       # 1 always fetched, 2 capped harder, 3 disabled by default
+- id: my-outlet
+  name: My Outlet
+  site: https://myoutlet.com.br
+  type: rss
+  feed_url: https://myoutlet.com.br/feed/   # optional: the validator can discover it from `site`
+  status: unchecked
+  tier: 2                       # 1 always fetched, 2 capped harder, 3 disabled by default
   paywall: false                # true: headline + lede + metadata only, never the article page
   lang: pt-BR
   route: [br-markets, br-economy]   # fixed profile, list of candidates, or "auto"
 ```
 
-Plugin types: `rss` (with full-text extraction for non-paywalled sources), `hackernews`,
-`lobsters`, `reddit` (official OAuth API), `github_trending`, `github_releases`, `google_news`,
-`gdelt`, `html_list` (CSS selectors for official sites without feeds), and official APIs:
-`bcb_focus`, `bcb_sgs`, `bcb_copom`, `bcb_normativos`, `ibge_releases`, `camara`, `senado`,
-`cvm_filings`, `sec_edgar`, `fred`, `federal_register`, `congress`.
+Then validate it:
 
-Herald respects robots.txt and rate limits and identifies itself with a descriptive User-Agent.
-Sources that refuse automated access are marked `blocked` and left alone. Two seed sources hit
-this: Google News (robots.txt disallows `/rss`, and the feed terms restrict use to personal
-readers) and Lobsters. Reddit is used only through its official API with your own app
-credentials.
+```bash
+uv run herald sources validate --only my-outlet
+```
 
-Run `herald sources validate` to re-check the catalog; it rewrites statuses and
-`docs/sources-report.md`. No entry is dropped silently. Entries marked `pinned: true` keep a
-status and note from manual research (e.g. "paywalled per-request feed") unless the source
-starts working again.
+The validator does three things:
+- finds the feed when only `site` is set;
+- checks that the feed is alive and recent;
+- writes the `status` (`ok`, `no_feed`, `dead`, `scrape_needed`, `blocked`, `unchecked`) and
+  updates `docs/sources-report.md`.
 
-Useful RSS options: `feeds` (extra feed URLs for the same source, e.g. two section feeds),
-`timezone` (for feeds whose dates have no offset), `allow_undated` (feeds without item dates).
+Only `ok` and `unchecked` sources within `sources.max_tier` are fetched. Entries marked
+`pinned: true` keep a researched status and note unless the source starts working again.
 
-### Profiles
+**Useful RSS options** (under `options:`):
+- `feeds`: extra feed URLs for the same source;
+- `timezone`: for dates without an offset;
+- `allow_undated`: for feeds without item dates.
 
-A profile is a Markdown file in `profiles/` with YAML front matter (pre-filter keywords,
-exclusions, description used for embedding similarity, threshold, caps) and a body with
-`# Relevant`, `# Ignore`, `# Scoring rubric (0–10)` and `# Output` sections. The output must
-match `profiles/_schema.json` (headline, summary, why it matters); sources are added by code from
-the story cluster, never invented by the model.
+**Sites without a feed** use `html_list` with CSS selectors:
 
-Shipped profiles: `br-markets`, `br-economy`, `br-politics`, `br-regulatory`, `br-fintech`,
-`br-tech-startups`, `us-markets`, `us-economy-fed`, `us-politics`, `us-regulatory`,
-`global-tech-ai`, `global-fintech-crypto`, `global-macro`.
+```yaml
+  type: html_list
+  options:
+    list_url: https://portal.febraban.org.br/
+    item: article.fbr-card
+    title: .fbr-card__title
+    date: time.fbr-card__date
+    date_format: '%d/%m/%Y'
+```
 
-Politics profiles draw from outlets across the spectrum. Each politics source carries an editorial
-`spectrum` label, and every run reports the label mix of candidates and selected stories. Entries
-report facts common to the coverage and attribute claims.
+**Plugin types:**
+- Feeds and pages: `rss` (with full-text extraction for non-paywalled sources), `html_list`.
+- Communities: `hackernews`, `lobsters`, `reddit` (official OAuth API), `github_trending`,
+  `github_releases`, `google_news`, `gdelt`.
+- Official data: `bcb_focus`, `bcb_sgs`, `bcb_copom`, `bcb_normativos`, `ibge_releases`,
+  `camara`, `senado`, `cvm_filings`, `sec_edgar`, `fred`, `federal_register`, `congress`.
 
-### Brazil and US specifics
+Herald respects robots.txt and rate limits on every redirect hop, and sends a descriptive
+User-Agent. It never bypasses paywalls. Sources that refuse automated access are marked `blocked`
+and left alone.
 
-- **Wire copies** (Agência Brasil, Estadão Conteúdo, Folhapress, Reuters, AP, Bloomberg, AFP, EFE)
-  are detected from bylines and credit lines and collapsed into one story that credits the agency.
-- **Upcoming section**: Copom (dates from config, since BCB has no public calendar API), Boletim
-  Focus (Mondays, shifted on B3 holidays), IBGE releases (IPCA, PIB, PNAD...), FOMC, BLS/BEA
-  releases (via FRED release dates, `FRED_API_KEY`), and manual events such as earnings:
+### Optional API credentials
 
-  ```json
-  "calendars": {
-    "copom_dates": ["2027-01-27", "2027-03-17"],
-    "manual": [{"date": "2027-02-05", "country": "BR", "kind": "earnings", "title": "Itaú (ITUB4): 4Q26 results"}]
-  }
-  ```
-
-- **Watchlists** drive CVM material facts and SEC 8-K filings (`SEC_USER_AGENT` must contain
-  your contact details, as SEC requires).
-- **Time zone** America/Sao_Paulo; `schedule.skip_non_business_days` skips B3 holidays.
-
-## Delivery
-
-| Notifier | Config keys |
+| Variable | Unlocks |
 |---|---|
-| `telegram` | `bot_token`, `chat_id`; HTML formatting, split at story boundaries |
-| `email` | `smtp_host`, `smtp_port`, `starttls`/`ssl`, `username`, `password`, `from`, `unsubscribe_base_url`, `privacy_url` |
-| `slack` | `webhook_url` (incoming webhook) |
-| `discord` | `webhook_url`; link embeds suppressed |
-| `webhook` | `url`, optional `secret` (HMAC-SHA256 in `X-Herald-Signature: t=<ts>,v1=<hex>` over `"<ts>.<body>"`) |
+| `FRED_API_KEY` | FRED series, plus BLS/BEA release dates in the upcoming section |
+| `CONGRESS_API_KEY` | US Congress bills |
+| `SEC_USER_AGENT` | SEC 8-K filings (must contain your contact details, as SEC requires) |
+| `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET` | Reddit via the official API |
+| `GITHUB_TOKEN` | Higher GitHub API rate limits |
 
-Email goes only to subscribers who confirmed their opt-in. See [`docs/privacy.md`](docs/privacy.md).
+Without them the affected sources are skipped and reported as `skipped`.
+
+## Tuning the content
+
+**Profiles** live in `profiles/*.md`. Each one has:
+- YAML front matter: pre-filter keywords, exclusions, a description used for embedding
+  similarity, the score threshold and item caps;
+- a body with `# Relevant`, `# Ignore`, `# Scoring rubric (0–10)` and `# Output` sections. The
+  rubric decides what the model considers important.
+
+Per-profile `threshold` and `max_items` overrides go in `config.json`.
+
+Shipped profiles:
+- Brazil: `br-markets`, `br-economy`, `br-politics`, `br-regulatory`, `br-fintech`,
+  `br-tech-startups`;
+- US: `us-markets`, `us-economy-fed`, `us-politics`, `us-regulatory`;
+- global: `global-tech-ai`, `global-fintech-crypto`, `global-macro`.
+
+**Watchlists** in `config.json` cover B3/US tickers, companies, people and keywords. Matching
+items always reach the scorer. Watchlists also decide which companies get CVM material facts and
+SEC 8-Ks fetched.
+
+**Upcoming section.** It covers:
+- Copom (dates from config, since BCB has no public calendar API);
+- Boletim Focus (Mondays, shifted on B3 holidays);
+- IBGE releases;
+- FOMC;
+- BLS/BEA releases;
+- manual events such as earnings.
+
+```json
+"calendars": {
+  "copom_dates": ["2027-01-27", "2027-03-17"],
+  "manual": [{"date": "2027-02-05", "country": "BR", "kind": "earnings", "title": "Itaú (ITUB4): 4Q26 results"}]
+}
+```
+
+**Politics** draws on outlets across the spectrum. Each politics source carries a `spectrum`
+label, and every run reports the label mix of candidates and selected stories. Entries report
+facts common to the coverage and attribute claims.
+
+**Wire copies** are detected from bylines and collapsed into one story that credits the agency
+(Agência Brasil, Estadão Conteúdo, Folhapress, Reuters, AP, Bloomberg, AFP, EFE).
+
+### Configuration reference
+
+`config.json` plus `.env`. Any string can reference environment variables as `${VAR}` or
+`${VAR:-default}`, so secrets stay out of `config.json`. The full schema with defaults is in
+`src/herald/config.py`.
+
+| Section | Controls |
+|---|---|
+| `window_hours`, `timezone`, `schedule` | Time window, local time, skipping B3/NYSE holidays |
+| `sources` | Catalog files, `max_tier`, enable/disable lists, per-tier caps, rate limits |
+| `profiles` | Which profiles run; per-profile `threshold`/`max_items` overrides |
+| `watchlists` | Tickers, companies, people, keywords; CVM/SEC filings |
+| `prefilter`, `embeddings`, `cluster`, `routing` | The cheap relevance stage and clustering |
+| `ai.scoring`, `ai.enrichment`, `ai.pricing` | Providers, models, price table for the cost report |
+| `digest` | Global cap, profile order, Brazil/US/global groups with caps, diversity |
+| `output` | Languages (`["pt-BR", "en"]`) and the primary language |
+| `history` | Repeat-suppression window and retention |
+| `calendars` | Upcoming-section providers, Copom dates, manual events |
+| `site` | Static Markdown site for GitHub Pages |
+| `notifiers` | Delivery channels |
 
 ## MCP server
 
-`herald-mcp` (stdio) exposes each pipeline stage and the history search, so an agent can run a
-stage, inspect it, change a threshold and continue:
+`herald-mcp` (stdio) exposes each pipeline stage and the history search. An agent can run a stage,
+inspect it, change a threshold and continue:
 
-`herald_fetch`, `herald_prefilter`, `herald_cluster`, `herald_score`, `herald_select`,
-`herald_enrich`, `herald_render`, `herald_run`, `herald_get_run`, `herald_list_runs`,
-`herald_history_search`.
+- stages: `herald_fetch`, `herald_prefilter`, `herald_cluster`, `herald_score`, `herald_select`,
+  `herald_enrich`, `herald_render`;
+- runs: `herald_run`, `herald_get_run`, `herald_list_runs`;
+- history: `herald_history_search`.
 
 ```json
 { "mcpServers": { "herald": { "command": "uv", "args": ["--directory", "/path/to/herald", "run", "herald-mcp"],
   "env": { "HERALD_CONFIG": "/path/to/herald/config.json" } } } }
 ```
 
-## Docker and scheduling
-
-```bash
-docker compose build
-docker compose run --rm herald            # one run; schedule with cron/systemd
-docker compose run --rm herald run --dry-run --hours 12
-```
-
-`config.json` is mounted read-only; history, briefings and the embedding model live in the
-`herald-data` volume.
-
-GitHub Actions: `.github/workflows/daily.yml` runs at 06:00 BRT on weekdays once you set the
-repository variable `HERALD_DAILY=true` and add `HERALD_CONFIG_JSON` plus API keys as secrets.
-It can also be triggered by hand. `ci.yml` runs lint and tests (no network).
-
 ## Development
 
 ```bash
 uv sync
-uv run pytest -q           # recorded fixtures only; no live network
+uv run pytest -q                                      # recorded fixtures only, no live network
 uv run ruff check src tests && uv run ruff format src tests
 ```
 
-New source type: subclass `herald.sources.base.Source`, set `type`, implement
-`async fetch(since) -> list[Item]`, decorate with `@register`, add a fixture-based test.
-New notifier: subclass `herald.notify.Notifier`, implement `async send(briefing)`.
+**New source type:** subclass `herald.sources.base.Source`, set `type`, implement
+`async fetch(since) -> list[Item]`, decorate it with `@register` and add a fixture-based test.
+
+**New notifier:** subclass `herald.notify.Notifier` and implement `async send(briefing)`.
+
+**New AI provider:** implement `complete()` (see `herald.ai.base.LLM`) and register it in
+`make_llm`.
 
 ## License
 
