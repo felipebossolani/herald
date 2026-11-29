@@ -62,7 +62,7 @@
   country: US
   route: global-tech-ai
   checked_at: '2026-11-29'
-  last_item_at: '2026-11-28'
+  last_item_at: '2026-11-29'
 - id: wired
   name: Wired
   site: https://wired.com
@@ -131,18 +131,22 @@
 - id: semafor-tech
   name: Semafor Tech
   site: https://semafor.com/vertical/tech
-  type: rss
-  status: no_feed
+  type: html_list
+  status: ok
   tier: 2
   paywall: false
   lang: en
   country: US
   route: global-tech-ai
+  full_text: false
   options:
-    feed_candidates:
-    - https://www.semafor.com/vertical/tech/rss.xml
+    list_url: https://www.semafor.com/vertical/tech
+    item: a[href^="/article/"]
+    title: h2
+    summary: div[class*="_intro_"]
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-29'
+  note: 18 items in 30 days
 - id: mit-technology-review
   name: MIT Technology Review
   site: https://technologyreview.com
@@ -377,15 +381,23 @@
 - id: anthropic-news
   name: Anthropic news
   site: https://anthropic.com/news
-  type: rss
-  status: no_feed
+  type: html_list
+  status: ok
   tier: 1
   paywall: false
   lang: en
   country: US
   route: global-tech-ai
+  options:
+    list_url: https://www.anthropic.com/news
+    item: li[class*="_row"]
+    link: a[class*="_title-link"]
+    title: h3
+    date: time
+    summary: div[class*="_description"] p
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-20'
+  note: 4 items in 30 days
 - id: openai-news
   name: OpenAI news
   site: https://openai.com/news
@@ -429,14 +441,15 @@
   name: Meta AI blog
   site: https://ai.meta.com/blog
   type: rss
-  status: no_feed
+  status: dead
   tier: 2
   paywall: false
   lang: en
   country: US
   route: global-tech-ai
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  note: 'blog quiet: newest post 2026-07-27 (list page renders; no feed)'
+  pinned: true
 - id: hugging-face-blog
   name: Hugging Face blog
   site: https://huggingface.co/blog
@@ -468,18 +481,14 @@
   site: https://aws.amazon.com/new
   type: rss
   feed_url: https://aws.amazon.com/about-aws/whats-new/recent/feed/
-  status: dead
+  status: ok
   tier: 2
   paywall: false
   lang: en
   country: US
   route: global-tech-ai
-  options:
-    feed_candidates:
-    - https://aws.amazon.com/about-aws/whats-new/recent/feed/
   checked_at: '2026-11-29'
-  last_item_at: '2024-06-28'
-  note: 'stale feed: newest item 2024-06-28'
+  last_item_at: '2026-11-27'
 - id: azure-updates
   name: Azure updates
   site: https://azure.microsoft.com/updates
@@ -549,11 +558,12 @@
   name: Uber Engineering
   site: https://uber.com/blog/engineering
   type: rss
-  status: no_feed
+  status: blocked
   tier: 3
   paywall: false
   lang: en
   country: US
   route: global-tech-ai
   checked_at: '2026-11-29'
-  note: site HTTP 406
+  note: every uber.com URL returns HTTP 406 to a non-browser User-Agent
+  pinned: true

@@ -80,3 +80,22 @@ def test_Should_ApplySourceTimezone_When_FeedDatesHaveNoOffset(tmp_path):
     from zoneinfo import ZoneInfo
 
     assert parse_date("2026-11-27T21:05:00", ZoneInfo("America/Sao_Paulo")).hour == 0
+
+
+async def test_Should_RefuseRedirect_When_TargetHostDisallowsInRobots():
+    import pytest
+
+    from herald.http import Fetcher, RobotsDisallowed
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/robots.txt":
+            body = "User-agent: *\nDisallow: /\n" if request.url.host == "admin.test" else ""
+            return httpx.Response(200, text=body)
+        if request.url.host == "www.test":
+            return httpx.Response(301, headers={"location": "https://admin.test/feed/"})
+        return httpx.Response(200, text="<rss/>")
+
+    f = Fetcher("Herald-test", client=httpx.AsyncClient(transport=httpx.MockTransport(handler)))
+    f.limits.per_host_interval_s = 0
+    with pytest.raises(RobotsDisallowed):
+        await f.get("https://www.test/feed/")

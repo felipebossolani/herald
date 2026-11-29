@@ -17,26 +17,28 @@
   name: Valor International (EN)
   site: https://valorinternational.globo.com
   type: rss
-  status: no_feed
+  feed_url: https://pox.globo.com/rss/valorinternational/
+  status: ok
   tier: 1
   paywall: true
   lang: en
   country: BR
   route: *id001
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-27'
 - id: valor-investe
   name: Valor Investe
   site: https://valorinveste.globo.com
   type: rss
-  status: no_feed
+  feed_url: https://pox.globo.com/rss/valorinveste/
+  status: ok
   tier: 2
   paywall: false
   lang: pt-BR
   country: BR
   route: *id001
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-29'
 - id: pipeline
   name: Pipeline (Valor)
   site: https://pipelinevalor.globo.com
@@ -202,29 +204,35 @@
   name: UOL Economia
   site: https://economia.uol.com.br
   type: rss
-  status: no_feed
-  tier: 2
-  paywall: false
-  lang: pt-BR
-  country: BR
-  route: *id001
-  checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
-- id: cnn-brasil-economia
-  name: CNN Brasil Economia
-  site: https://cnnbrasil.com.br/economia
-  type: rss
-  status: no_feed
+  feed_url: https://rss.uol.com.br/feed/economia.xml
+  status: ok
   tier: 2
   paywall: false
   lang: pt-BR
   country: BR
   route: *id001
   options:
-    feed_candidates:
-    - https://www.cnnbrasil.com.br/economia/feed/
+    timezone: America/Sao_Paulo
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-29'
+- id: cnn-brasil-economia
+  name: CNN Brasil Economia
+  site: https://cnnbrasil.com.br/economia
+  type: html_list
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: *id001
+  full_text: true
+  options:
+    list_url: https://www.cnnbrasil.com.br/economia/
+    item: main h2 a, main h3 a
+    max_items: 60
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+  note: 28 items in 30 days
 - id: times-brasil
   name: Times Brasil (CNBC)
   site: https://timesbrasil.com.br
@@ -275,7 +283,8 @@
   country: BR
   route: *id001
   checked_at: '2026-11-29'
-  note: 'site unreachable: ConnectError'
+  note: domain decommissioned (TLS hostname mismatch, HTTP 404); no new domain found
+  pinned: true
 - id: suno-noticias
   name: Suno Notícias
   site: https://suno.com.br/noticias
@@ -300,7 +309,8 @@
   country: BR
   route: *id001
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  note: no RSS; /portal has only evergreen guides and the news sitemap is empty
+  pinned: true
 - id: bm-c-news
   name: BM&C News
   site: https://bmcnews.com.br
@@ -390,8 +400,8 @@
   country: BR
   route: *id001
   checked_at: '2026-11-29'
-  last_item_at: '2026-08-28'
-  note: 'stale feed: newest item 2026-08-28'
+  note: domain repurposed as an off-topic spam blog; last relevant item 2026-08
+  pinned: true
 - id: clube-fii
   name: Clube FII
   site: https://clubefii.com.br

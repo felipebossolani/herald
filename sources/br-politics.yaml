@@ -103,19 +103,22 @@
 - id: cnn-brasil-politica
   name: CNN Brasil Política
   site: https://cnnbrasil.com.br/politica
-  type: rss
-  status: no_feed
+  type: html_list
+  status: ok
   tier: 2
   paywall: false
   lang: pt-BR
   country: BR
   route: br-politics
   spectrum: center
+  full_text: true
   options:
-    feed_candidates:
-    - https://www.cnnbrasil.com.br/politica/feed/
+    list_url: https://www.cnnbrasil.com.br/politica/
+    item: main h2 a, main h3 a
+    max_items: 60
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-29'
+  note: 18 items in 30 days
 - id: agencia-brasil
   name: Agência Brasil
   site: https://agenciabrasil.ebc.com.br
@@ -168,9 +171,10 @@
   last_item_at: '2026-11-27'
 - id: congresso-em-foco
   name: Congresso em Foco
-  site: https://congressoemfoco.uol.com.br
+  site: https://www.congressoemfoco.com.br
   type: rss
-  status: dead
+  feed_url: https://www.congressoemfoco.com.br/feed/
+  status: ok
   tier: 2
   paywall: false
   lang: pt-BR
@@ -178,7 +182,7 @@
   route: br-politics
   spectrum: center-left
   checked_at: '2026-11-29'
-  note: 'site unreachable: ConnectError'
+  last_item_at: '2026-11-29'
 - id: nexo
   name: Nexo
   site: https://nexojornal.com.br
@@ -253,15 +257,21 @@
   name: Gazeta do Povo
   site: https://gazetadopovo.com.br
   type: rss
-  status: no_feed
+  feed_url: https://www.gazetadopovo.com.br/feed/rss/republica.xml
+  status: ok
   tier: 2
   paywall: true
   lang: pt-BR
   country: BR
-  route: br-politics
+  route:
+  - br-politics
+  - br-economy
   spectrum: right
+  options:
+    feeds:
+    - https://www.gazetadopovo.com.br/feed/rss/economia.xml
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-29'
 - id: revista-oeste
   name: Revista Oeste
   site: https://revistaoeste.com
@@ -334,17 +344,21 @@
   name: Correio Braziliense
   site: https://correiobraziliense.com.br
   type: rss
-  feed_url: https://correiobraziliense.com.br/feed
-  status: dead
+  feed_url: https://www.correiobraziliense.com.br/politica/rss.xml
+  status: ok
   tier: 2
   paywall: false
   lang: pt-BR
   country: BR
-  route: br-politics
+  route:
+  - br-politics
+  - br-economy
   spectrum: center
+  options:
+    feeds:
+    - https://www.correiobraziliense.com.br/economia/rss.xml
   checked_at: '2026-11-29'
-  last_item_at: '2024-02-27'
-  note: 'stale feed: newest item 2024-02-27'
+  last_item_at: '2026-11-29'
 - id: estado-de-minas
   name: Estado de Minas
   site: https://em.com.br
@@ -362,16 +376,21 @@
 - id: zero-hora-gzh
   name: Zero Hora / GZH
   site: https://gauchazh.clicrbs.com.br
-  type: rss
-  status: no_feed
+  type: html_list
+  status: ok
   tier: 3
   paywall: false
   lang: pt-BR
   country: BR
   route: br-politics
   spectrum: center
+  options:
+    list_url: https://gauchazh.clicrbs.com.br/ultimas-noticias/
+    item: '[data-card-template="article-timeline-base"]'
+    title: h2
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-29'
+  note: 10 items in 30 days
 - id: jornal-do-commercio
   name: Jornal do Commercio (PE)
   site: https://jc.com.br

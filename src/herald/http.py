@@ -8,7 +8,7 @@ import random
 import re
 import time
 from collections import defaultdict
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 
 import httpx
@@ -109,7 +109,7 @@ class Fetcher:
             async with self._sems[host]:
                 await self._pace(host)
                 try:
-                    resp = await self.client.get(url, params=params, headers=hdrs)
+                    resp = await self._get_following(url, params, hdrs, check_robots)
                 except (httpx.TransportError, httpx.TimeoutException):
                     if attempt >= retries:
                         raise
@@ -126,6 +126,24 @@ class Fetcher:
             log.debug("retry %s in %.1fs", url, delay)
             await asyncio.sleep(delay)
         resp.raise_for_status()
+        return resp
+
+    async def _get_following(
+        self, url: str, params: dict | None, headers: dict, check_robots: bool
+    ) -> httpx.Response:
+        """Follow redirects by hand so every hop is checked against its own robots.txt."""
+        resp = await self.client.get(url, params=params, headers=headers, follow_redirects=False)
+        for _ in range(5):
+            if not resp.is_redirect:
+                return resp
+            nxt = (
+                str(resp.next_request.url)
+                if resp.next_request
+                else urljoin(str(resp.url), resp.headers.get("location", ""))
+            )
+            if check_robots and not await self._allowed(nxt):
+                raise RobotsDisallowed(nxt)
+            resp = await self.client.get(nxt, headers=headers, follow_redirects=False)
         return resp
 
     async def get_json(self, url: str, **kw) -> dict | list:

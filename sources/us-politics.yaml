@@ -89,19 +89,23 @@
 - id: semafor-politics
   name: Semafor Politics
   site: https://semafor.com/vertical/politics
-  type: rss
-  status: no_feed
+  type: html_list
+  status: ok
   tier: 2
   paywall: false
   lang: en
   country: US
   route: us-politics
   spectrum: center
+  full_text: false
   options:
-    feed_candidates:
-    - https://www.semafor.com/vertical/politics/rss.xml
+    list_url: https://www.semafor.com/vertical/politics
+    item: a[href^="/article/"]
+    title: h2
+    summary: div[class*="_intro_"]
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-29'
+  note: 18 items in 30 days
 - id: roll-call
   name: Roll Call
   site: https://rollcall.com

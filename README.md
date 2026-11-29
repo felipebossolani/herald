@@ -125,7 +125,12 @@ readers) and Lobsters. Reddit is used only through its official API with your ow
 credentials.
 
 Run `herald sources validate` to re-check the catalog; it rewrites statuses and
-`docs/sources-report.md`. No entry is dropped silently.
+`docs/sources-report.md`. No entry is dropped silently. Entries marked `pinned: true` keep a
+status and note from manual research (e.g. "paywalled per-request feed") unless the source
+starts working again.
+
+Useful RSS options: `feeds` (extra feed URLs for the same source, e.g. two section feeds),
+`timezone` (for feeds whose dates have no offset), `allow_undated` (feeds without item dates).
 
 ### Profiles
 

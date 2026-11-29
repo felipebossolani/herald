@@ -58,18 +58,14 @@
   site: https://cnbc.com
   type: rss
   feed_url: https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114
-  status: blocked
+  status: ok
   tier: 1
   paywall: false
   lang: en
   country: US
   route: *id001
-  options:
-    feed_candidates:
-    - https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114
-    - https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258
   checked_at: '2026-11-29'
-  note: robots.txt disallows this URL
+  last_item_at: '2026-11-29'
 - id: marketwatch
   name: MarketWatch
   site: https://marketwatch.com
@@ -102,18 +98,22 @@
 - id: yahoo-finance
   name: Yahoo Finance
   site: https://finance.yahoo.com
-  type: rss
-  status: no_feed
+  type: html_list
+  status: ok
   tier: 2
   paywall: false
   lang: en
   country: US
   route: *id001
+  full_text: false
   options:
-    feed_candidates:
-    - https://finance.yahoo.com/news/rssindex
+    list_url: https://finance.yahoo.com/news/
+    item: li.stream-item
+    link: a.titles
+    title: h3
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-29'
+  note: 20 items in 30 days
 - id: axios-markets-macro
   name: Axios Markets / Macro
   site: https://axios.com
@@ -248,9 +248,9 @@
   last_item_at: '2026-11-28'
 - id: apollo-academy
   name: Apollo Academy (Torsten Slok)
-  site: https://apolloacademy.com
-  type: rss
-  status: no_feed
+  site: https://www.apollo.com/wealth/insights-news/insights/daily-spark
+  type: html_list
+  status: ok
   tier: 2
   paywall: false
   lang: en
@@ -258,8 +258,16 @@
   route:
   - us-economy-fed
   - global-macro
+  options:
+    list_url: https://www.apollo.com/wealth/insights-news/insights/daily-spark
+    item: div.blog-detail
+    link: a.blog-detail-info-title
+    date: p.blog-detail-info-date
+    date_format: '%B %d, %Y'
+    summary: div.blog-detail-content-fragments p
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-29'
+  note: 10 items in 30 days
 - id: abnormal-returns
   name: Abnormal Returns
   site: https://abnormalreturns.com

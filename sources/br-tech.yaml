@@ -55,14 +55,15 @@
   name: The Shift
   site: https://theshift.info
   type: rss
-  status: no_feed
+  feed_url: https://theshift.info/feed/?post_type=hotstuff
+  status: ok
   tier: 1
   paywall: false
   lang: pt-BR
   country: BR
   route: *id001
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-27'
 - id: baguete
   name: Baguete
   site: https://baguete.com.br
@@ -105,27 +106,33 @@
 - id: distrito
   name: Distrito (blog)
   site: https://distrito.me
-  type: rss
-  status: no_feed
+  type: html_list
+  status: ok
   tier: 3
   paywall: false
   lang: pt-BR
   country: BR
   route: *id001
+  options:
+    list_url: https://www.distrito.me/blog
+    item: .blog-list .blog-card
+    link: a.title-wrapper
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-29'
+  note: 18 items in 30 days
 - id: imasters
   name: iMasters
   site: https://imasters.com.br
   type: rss
-  status: no_feed
+  status: blocked
   tier: 3
   paywall: false
   lang: pt-BR
   country: BR
   route: *id001
   checked_at: '2026-11-29'
-  note: site HTTP 429
+  note: every request gets a Vercel bot challenge (HTTP 429)
+  pinned: true
 - id: tabnews
   name: Tabnews
   site: https://tabnews.com.br
@@ -142,15 +149,17 @@
 - id: exame-inteligencia-artificial
   name: Exame Inteligência Artificial
   site: https://exame.com/inteligencia-artificial
-  type: rss
-  status: no_feed
+  type: html_list
+  status: ok
   tier: 2
   paywall: false
   lang: pt-BR
   country: BR
   route: *id001
   options:
-    feed_candidates:
-    - https://exame.com/inteligencia-artificial/feed/
+    list_url: https://exame.com/inteligencia-artificial/
+    item: h3 a[href*="/inteligencia-artificial/"]
+    max_items: 40
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-29'
+  note: 23 items in 30 days

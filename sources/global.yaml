@@ -99,6 +99,7 @@
     - https://www.imf.org/en/News/rss?language=eng
   checked_at: '2026-11-29'
   note: automated clients get a stale static page (newest item weeks old); RSS URLs return 404
+  pinned: true
 - id: world-bank-news
   name: World Bank news
   site: https://worldbank.org
@@ -111,6 +112,7 @@
   official: true
   checked_at: '2026-11-29'
   note: no feed; only an undated, hand-picked 'featured' carousel is server-rendered
+  pinned: true
 - id: oecd
   name: OECD
   site: https://oecd.org
@@ -127,13 +129,16 @@
   name: Nikkei Asia
   site: https://asia.nikkei.com
   type: rss
-  status: no_feed
+  feed_url: https://asia.nikkei.com/rss/feed/nar
+  status: ok
   tier: 3
   paywall: true
   lang: en
   route: global-macro
+  options:
+    allow_undated: true
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  note: feed has no dates
 - id: americas-quarterly
   name: Americas Quarterly
   site: https://americasquarterly.org

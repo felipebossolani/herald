@@ -64,7 +64,7 @@
   site: https://bea.gov
   type: rss
   feed_url: https://bea.gov/rss
-  status: ok
+  status: blocked
   tier: 1
   paywall: false
   lang: en
@@ -72,7 +72,7 @@
   route: us-economy-fed
   official: true
   checked_at: '2026-11-29'
-  last_item_at: '2026-11-25'
+  note: robots.txt disallows this URL
 - id: us-treasury-press
   name: US Treasury press
   site: https://home.treasury.gov
@@ -275,7 +275,8 @@
   name: Brookings
   site: https://brookings.edu
   type: rss
-  status: no_feed
+  feed_url: https://www.brookings.edu/feed/?post_type=article
+  status: ok
   tier: 3
   paywall: false
   lang: en
@@ -284,12 +285,13 @@
   - us-economy-fed
   - global-macro
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-28'
 - id: piie
   name: PIIE
   site: https://piie.com
   type: rss
-  status: no_feed
+  feed_url: https://www.piie.com/rss/update.xml
+  status: ok
   tier: 3
   paywall: false
   lang: en
@@ -298,7 +300,7 @@
   - global-macro
   - us-economy-fed
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-12-09'
 - id: noahpinion
   name: Noahpinion
   site: https://noahpinion.blog

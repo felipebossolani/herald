@@ -221,8 +221,8 @@
 - id: tesouro-nacional-tesouro-direto
   name: Tesouro Nacional / Tesouro Direto
   site: https://www.gov.br/tesouronacional
-  type: rss
-  status: scrape_needed
+  type: govbr_news
+  status: ok
   tier: 2
   paywall: false
   lang: pt-BR
@@ -230,11 +230,11 @@
   route: br-economy
   official: true
   options:
-    feed_candidates:
-    - https://www.gov.br/tesouronacional/pt-br/noticias/RSS
-    - https://www.gov.br/tesouronacional/pt-br/assuntos/noticias/RSS
+    org: tesouronacional
+    path: pt-br/noticias
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-27'
+  note: 12 items in 30 days
 - id: ministerio-da-fazenda
   name: Ministério da Fazenda
   site: https://gov.br/fazenda
@@ -327,16 +327,17 @@
   last_item_at: '2026-11-27'
 - id: fgv-ibre
   name: FGV IBRE (IGP-M, confiança)
-  site: https://portalibre.fgv.br
+  site: https://ibre.fgv.br
   type: rss
-  status: dead
+  feed_url: https://ibre.fgv.br/rss.xml
+  status: ok
   tier: 2
   paywall: false
   lang: pt-BR
   country: BR
   route: br-economy
   checked_at: '2026-11-29'
-  note: 'site unreachable: ConnectError'
+  last_item_at: '2026-11-23'
 - id: camara-dados-abertos
   name: Câmara dados abertos
   site: https://dadosabertos.camara.leg.br
@@ -397,10 +398,10 @@
   country: BR
   route: br-regulatory
   official: true
-  checked_at: '2026-11-29'
-  last_item_at: '2026-11-27'
   options:
     timezone: America/Sao_Paulo
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
 - id: tcu
   name: TCU
   site: https://portal.tcu.gov.br

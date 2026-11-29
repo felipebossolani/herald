@@ -222,7 +222,7 @@
   name: GDELT (Brazil)
   site: https://www.gdeltproject.org
   type: gdelt
-  status: unchecked
+  status: ok
   tier: 2
   lang: pt-BR
   country: BR
@@ -241,7 +241,8 @@
     - ELECTION
     max_records: 75
   checked_at: '2026-11-29'
-  note: rate limited (HTTP 429); retry later
+  last_item_at: '2026-11-29'
+  note: 75 items in 30 days
 - id: gdelt-us
   name: GDELT (United States)
   site: https://www.gdeltproject.org

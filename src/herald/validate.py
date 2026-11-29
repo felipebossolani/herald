@@ -233,6 +233,10 @@ def apply_results(path: Path, results: dict[str, Check], today: date) -> None:
         c = results.get(e["id"])
         if c is None:
             continue
+        if e.get("pinned") and c.status != "ok":
+            e["checked_at"] = today.isoformat()  # researched status stays
+            continue
+        e.pop("pinned", None)
         e["status"] = c.status
         if c.feed_url and e.get("type") == "rss":
             e["feed_url"] = c.feed_url
@@ -263,6 +267,7 @@ def apply_results(path: Path, results: dict[str, Check], today: date) -> None:
         "route",
         "spectrum",
         "official",
+        "pinned",
         "max_items",
         "full_text",
         "enabled",
