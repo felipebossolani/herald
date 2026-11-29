@@ -71,6 +71,7 @@ async def open_context(
         run_id=run_id or now.strftime("%Y%m%dT%H%M%S") + "-" + uuid.uuid4().hex[:6],
         started_at=now,
         window_hours=hours,
+        profiles=only_profiles or [],
     )
     meter = Meter(cfg.ai.pricing)
     stats.ai = meter.stages  # same dict: report reads live usage
@@ -155,6 +156,8 @@ async def stage_score(ctx: RunContext, stories: list[Story]) -> list[Story]:
 def stage_select(
     ctx: RunContext, stories: list[Story], candidates: list[Item] | None = None
 ) -> list[Story]:
+    # embeddings are not persisted between MCP calls; diversity needs them
+    ctx.embed_items([m for s in stories for m in s.members], lambda i: f"{i.title}. {i.lede[:300]}")
     selected = select(ctx, stories)
     spectrum_stats(ctx, candidates or [m for s in stories for m in s.members], selected)
     _save(ctx, "selected", selected)
@@ -178,7 +181,14 @@ def stage_render(
     md, paths = {}, {}
     for lang in ctx.cfg.output.languages:
         md[lang] = render(
-            day, lang, briefs, ctx.profiles, ctx.cfg.digest.profile_order, ctx.stats, upcoming
+            day,
+            lang,
+            briefs,
+            ctx.profiles,
+            ctx.cfg.digest.profile_order,
+            ctx.stats,
+            upcoming,
+            ctx.cfg.timezone,
         )
         path = out_dir / f"{day.isoformat()}.{lang}.md"
         path.write_text(md[lang], encoding="utf-8")
@@ -277,10 +287,11 @@ async def run(
             result.markdown, result.paths = stage_render(ctx, briefs, result.upcoming)
             if cfg.site.enabled and not dry_run:
                 publish_site(cfg, day, result.markdown)
+            if not dry_run:  # before delivery: a later failure must not re-send these stories
+                record_history(ctx, selected, briefs)
             if deliver and not dry_run:
                 await deliver_all(ctx, day, result)
             if not dry_run:
-                record_history(ctx, selected, briefs)
                 ctx.store.prune(cfg.history.retention_days)
                 ctx.store.prune_subscribers()
             ctx.stats.status = "ok" if not ctx.stats.failures else "partial"

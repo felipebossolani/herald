@@ -159,7 +159,7 @@ class GitHubTrending(Source):
                     url=urljoin("https://github.com", link.attributes.get("href", "")),
                     published_at=now - timedelta(hours=1),
                     lede=clean_text(desc.text()) if desc else "",
-                    meta={"points": stars_today, "full_text": False},
+                    meta={"points": stars_today, "full_text": False, "synthetic_date": True},
                 )
             )
         return out

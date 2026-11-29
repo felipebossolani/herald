@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime, time
+from zoneinfo import ZoneInfo
 
 from ..models import Brief, CalendarEvent, RunStats
 from ..profiles import Profile
@@ -76,6 +77,15 @@ def short_date(d: date, lang: str) -> str:
     return d.strftime("%a %b %-d")
 
 
+def localize(ev: CalendarEvent, tz: str) -> CalendarEvent:
+    """Convert an event's date/time from its own timezone to the briefing's."""
+    if not ev.time or ev.tz == tz:
+        return ev
+    h, m = (int(x) for x in ev.time.split(":"))
+    local = datetime.combine(ev.date, time(h, m), ZoneInfo(ev.tz)).astimezone(ZoneInfo(tz))
+    return ev.model_copy(update={"date": local.date(), "time": local.strftime("%H:%M"), "tz": tz})
+
+
 def _esc(text: str) -> str:
     return text.replace("[", "\\[").replace("]", "\\]")
 
@@ -108,6 +118,7 @@ def render(
     order: list[str],
     stats: RunStats,
     upcoming: list[CalendarEvent] | None = None,
+    tz: str = "America/Sao_Paulo",
 ) -> str:
     L = labels(lang)
     out = [f"# {L['title'].format(date=long_date(day, lang))}", ""]
@@ -130,7 +141,7 @@ def render(
             out += [render_brief(b, lang), ""]
     if upcoming:
         out += [f"## {L['upcoming']}", ""]
-        for ev in sorted(upcoming, key=lambda e: (e.date, e.time or "")):
+        for ev in sorted((localize(e, tz) for e in upcoming), key=lambda e: (e.date, e.time or "")):
             when = short_date(ev.date, lang) + (f" {ev.time}" if ev.time else "")
             title = f"[{_esc(ev.title)}]({ev.source_url})" if ev.source_url else ev.title
             out.append(f"- {when} · {ev.country} · {title}")

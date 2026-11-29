@@ -82,7 +82,11 @@ class HtmlListSource(Source):
                     url=urljoin(base_url, link.attributes["href"]),
                     published_at=published or now,
                     lede=summary,
-                    meta={"full_text": self.spec.full_text, "undated": published is None},
+                    meta={
+                        "full_text": self.spec.full_text,
+                        "undated": published is None,
+                        "synthetic_date": published is None,
+                    },
                 )
             )
         return out

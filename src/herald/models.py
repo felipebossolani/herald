@@ -116,6 +116,7 @@ class RunStats(BaseModel):
     started_at: datetime
     finished_at: datetime | None = None
     window_hours: int
+    profiles: list[str] = Field(default_factory=list)  # --profile subset, empty = all
     status: str = "running"
     funnel: dict[str, int] = Field(default_factory=dict)
     sources: list[SourceOutcome] = Field(default_factory=list)

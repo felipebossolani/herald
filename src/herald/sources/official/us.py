@@ -145,7 +145,7 @@ class FredSeries(Source):
         return [
             self.item(
                 title=f"{s['name']}: {last['value']}{unit} ({last['date'][:7]})",
-                url=f"https://fred.stlouisfed.org/series/{s['id']}#{last['date']}",
+                url=f"https://fred.stlouisfed.org/series/{s['id']}?obs={last['date']}",
                 published_at=updated,
                 lede=lede + ".",
                 meta={"full_text": False, "series": s["id"]},

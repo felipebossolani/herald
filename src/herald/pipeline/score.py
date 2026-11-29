@@ -54,6 +54,10 @@ async def _score_batch(
     return result
 
 
+def _cache_key(ctx: RunContext, pid: str) -> str:
+    return f"{ctx.profiles[pid].prompt_hash}:{ctx.scorer.model}"
+
+
 async def score(ctx: RunContext, stories: list[Story]) -> list[Story]:
     if not ctx.scoring_enabled:
         for s in stories:
@@ -70,9 +74,7 @@ async def score(ctx: RunContext, stories: list[Story]) -> list[Story]:
 
     # cache lookup
     scores: dict[tuple[str, str], tuple[float | None, str]] = {}
-    keys = [
-        (s.id, pid, ctx.profiles[pid].prompt_hash) for pid, ss in by_profile.items() for s in ss
-    ]
+    keys = [(s.id, pid, _cache_key(ctx, pid)) for pid, ss in by_profile.items() for s in ss]
     scores.update(ctx.store.cached_scores(keys))
 
     size = ctx.cfg.ai.scoring.batch_size
@@ -89,7 +91,7 @@ async def score(ctx: RunContext, stories: list[Story]) -> list[Story]:
         for sid, val in got.items():
             scores[(sid, pid)] = val
         ctx.store.cache_scores(
-            [(sid, pid, ctx.profiles[pid].prompt_hash, v[0], v[1]) for sid, v in got.items()]
+            [(sid, pid, _cache_key(ctx, pid), v[0], v[1]) for sid, v in got.items()]
         )
 
     await asyncio.gather(*(run(pid, b) for pid, b in jobs))

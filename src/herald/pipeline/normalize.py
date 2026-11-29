@@ -35,7 +35,18 @@ def normalize(ctx: RunContext, items: list[Item]) -> list[Item]:
 
 
 def drop_seen(ctx: RunContext, items: list[Item]) -> list[Item]:
+    """Drop URLs published recently. Items whose date is synthetic (no publication time
+    at the source: data series, trending lists, undated pages) are checked against the
+    whole history, otherwise they would come back every few days."""
     seen = ctx.store.recent_urls(ctx.cfg.history.repeat_window_days)
-    out = [i for i in items if i.canonical_url not in seen]
+    if any(i.meta.get("synthetic_date") for i in items):
+        seen_ever = ctx.store.recent_urls(ctx.cfg.history.retention_days)
+    else:
+        seen_ever = seen
+    out = [
+        i
+        for i in items
+        if i.canonical_url not in (seen_ever if i.meta.get("synthetic_date") else seen)
+    ]
     ctx.stats.funnel["unseen"] = len(out)
     return out

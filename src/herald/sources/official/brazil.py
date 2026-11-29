@@ -138,9 +138,12 @@ class CVMFilings(Source):
     CATEGORIES = ("Fato Relevante",)
 
     async def fetch(self, since: datetime) -> list[Item]:
-        year = datetime.now(BRT).year
-        resp = await self.fetcher.get(CVM_IPE.format(year=year))
-        return self.parse(resp.content, since)
+        years = sorted({since.astimezone(BRT).year, datetime.now(BRT).year})
+        items: list[Item] = []
+        for year in years:  # around New Year the window spans two yearly files
+            resp = await self.fetcher.get(CVM_IPE.format(year=year))
+            items += self.parse(resp.content, since)
+        return items
 
     def parse(self, zipped: bytes, since: datetime) -> list[Item]:
         # watchlist companies only, unless options.all is true

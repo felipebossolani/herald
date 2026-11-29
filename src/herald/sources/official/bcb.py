@@ -95,7 +95,7 @@ class BCBFocus(Source):
         return [
             self.item(
                 title=f"Boletim Focus: mediana para {ipca}",
-                url=f"{FOCUS_PAGE}#{latest}",
+                url=f"{FOCUS_PAGE}?data={latest}",
                 published_at=published,
                 lede="Medianas do Boletim Focus (BCB): " + "; ".join(parts) + ".",
                 meta={"full_text": False, "survey_date": latest},
@@ -140,10 +140,10 @@ class BCBSgs(Source):
         return [
             self.item(
                 title=f"{series['name']} de {last['data'][3:]}: {last['valor'].replace('.', ',')}{unit}",
-                url=f"https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie={series['code']}#{last['data']}",
+                url=f"https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie={series['code']}&obs={last['data']}",
                 published_at=datetime.now(UTC) - timedelta(hours=1),
                 lede=lede + ".",
-                meta={"full_text": False, "series": series["code"]},
+                meta={"full_text": False, "series": series["code"], "synthetic_date": True},
             )
         ]
 
