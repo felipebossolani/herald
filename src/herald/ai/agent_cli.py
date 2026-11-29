@@ -60,6 +60,20 @@ class _AgentCLI:
         self._workdir = tempfile.TemporaryDirectory(prefix="herald-llm-")
 
 
+# Variables that would switch the CLI off the signed-in subscription (API key, another
+# token, a gateway or a cloud provider) or alter the Node runtime.
+_CLAUDE_ENV_DROP_PREFIXES = ("ANTHROPIC_", "CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CODE_USE_")
+_CLAUDE_ENV_DROP = {"CLAUDE_CODE_API_KEY_FILE_DESCRIPTOR", "NODE_OPTIONS"}
+
+
+def _claude_env() -> dict[str, str]:
+    return {
+        k: v
+        for k, v in os.environ.items()
+        if k not in _CLAUDE_ENV_DROP and not k.startswith(_CLAUDE_ENV_DROP_PREFIXES)
+    }
+
+
 class ClaudeCodeLLM(_AgentCLI):
     """`claude -p` with tools, MCP servers, hooks and customizations turned off."""
 
@@ -87,9 +101,7 @@ class ClaudeCodeLLM(_AgentCLI):
         ]  # fmt: skip
         if self.s.effort:
             argv += ["--effort", self.s.effort]
-        # Without this the CLI would bill an API key from .env instead of the subscription.
-        env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
-        raw = await _run(argv, user, self.s.timeout_s, self._workdir.name, env)
+        raw = await _run(argv, user, self.s.timeout_s, self._workdir.name, _claude_env())
         return parse_claude_output(raw, self.model)
 
 
