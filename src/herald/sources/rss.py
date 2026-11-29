@@ -57,6 +57,9 @@ class RSSSource(Source):
             link = e.get("link")
             title = e.get("title")
             published = entry_date(e, naive_tz)
+            synthetic = False
+            if published is None and self.spec.options.get("allow_undated"):
+                published, synthetic = datetime.now(UTC), True  # e.g. RSS 1.0 without dc:date
             if not link or not title or published is None or published < since:
                 continue
             summary = e.get("summary") or ""
@@ -75,6 +78,7 @@ class RSSSource(Source):
                     text=full if len(full) > 1500 else None,
                     meta={
                         "full_text": self.spec.full_text,
+                        "synthetic_date": synthetic,
                         "tags": [t.get("term") for t in e.get("tags", []) if t.get("term")][:8],
                     },
                 )

@@ -48,7 +48,8 @@ class Fetcher:
         self.client = client or httpx.AsyncClient(
             timeout=self.limits.timeout_s,
             follow_redirects=True,
-            headers={"User-Agent": user_agent, "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8"},
+            # no Accept-Language: some sites redirect it to stale localized editions
+            headers={"User-Agent": user_agent},
         )
         self._sems: dict[str, asyncio.Semaphore] = defaultdict(
             lambda: asyncio.Semaphore(self.limits.per_host_concurrency)

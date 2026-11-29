@@ -216,3 +216,11 @@ def test_Should_UseFetchTime_When_EntryHasNoDate(ctx):
     src = HtmlListSource(spec("gov", type="html_list", options={"item": "ul.news li"}), ctx.fetcher)
     items = src.parse(HTML, "https://www.gov.br/", datetime(2026, 11, 1, tzinfo=UTC))
     assert len(items) == 3 and all(i.meta["undated"] for i in items)
+
+
+def test_Should_ParseMonthNameDates_When_ScrapingHtml():
+    from herald.sources.html_list import parse_any_date
+
+    assert parse_any_date("Nov 20, 2026", None).date().isoformat() == "2026-11-20"
+    assert parse_any_date(" November 29, 2026 ", "%B %d, %Y").date().isoformat() == "2026-11-29"
+    assert parse_any_date("Publicado em 27/11/2026 10:00", "%d/%m/%Y %H:%M").hour == 13

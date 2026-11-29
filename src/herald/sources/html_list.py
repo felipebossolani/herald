@@ -28,19 +28,23 @@ from .base import Source, clean_text, parse_date, register
 BRT = ZoneInfo("America/Sao_Paulo")
 
 
+MONTH_FORMATS = ("%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%d %B %Y")
+
+
 def parse_any_date(text: str, fmt: str | None) -> datetime | None:
-    text = text.strip()
-    if fmt:
-        m = re.search(r"\d[\d/.\-: hT]*\d", text)
-        try:
-            return (
-                datetime.strptime((m.group(0) if m else text).strip(), fmt)
-                .replace(tzinfo=BRT)
-                .astimezone(UTC)
-            )
-        except ValueError:
-            return None
-    return parse_date(text)
+    """Parse with `fmt` (on the whole text, then on its numeric part), else ISO/RFC 822,
+    else English month-name formats such as "Nov 20, 2026". Naive values are BRT."""
+    text = " ".join(text.split())
+    candidates = [text]
+    if m := re.search(r"\d[\d/.\-: hT]*\d", text):
+        candidates.append(m.group(0).strip())
+    for fmt_ in ([fmt] if fmt else []) + list(MONTH_FORMATS):
+        for value in candidates:
+            try:
+                return datetime.strptime(value, fmt_).replace(tzinfo=BRT).astimezone(UTC)
+            except ValueError:
+                continue
+    return parse_date(text, BRT) if not fmt else None
 
 
 @register
