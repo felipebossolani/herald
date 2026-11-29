@@ -9,9 +9,19 @@ from herald.profiles import load_profiles
 
 ROOT = Path(__file__).parent.parent
 EXPECTED = {
-    "br-markets", "br-economy", "br-politics", "br-regulatory", "br-fintech", "br-tech-startups",
-    "us-markets", "us-economy-fed", "us-politics", "us-regulatory", "global-tech-ai",
-    "global-fintech-crypto", "global-macro",
+    "br-markets",
+    "br-economy",
+    "br-politics",
+    "br-regulatory",
+    "br-fintech",
+    "br-tech-startups",
+    "us-markets",
+    "us-economy-fed",
+    "us-politics",
+    "us-regulatory",
+    "global-tech-ai",
+    "global-fintech-crypto",
+    "global-macro",
 }
 
 
@@ -53,7 +63,8 @@ def test_Should_ReferenceKnownProfilesInDigestConfig(cfg, profiles):
 def test_Should_DrawPoliticsFromBothSidesOfSpectrum(cfg):
     for country, pid in (("BR", "br-politics"), ("US", "us-politics")):
         labels = {
-            s.spectrum for s in load_catalog(cfg)
+            s.spectrum
+            for s in load_catalog(cfg)
             if s.spectrum and (pid == s.route or pid in s.route) and s.tier <= 2
         }
         assert {"left", "right"} & labels and ("center-left" in labels or "left" in labels)
