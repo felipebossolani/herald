@@ -26,6 +26,9 @@ async def fetch_one(ctx: RunContext, spec: SourceSpec) -> tuple[list[Item], Sour
             cls(spec, ctx.fetcher, ctx.cfg.watchlists).fetch(ctx.since), SOURCE_TIMEOUT_S
         )
     except Exception as e:
+        if isinstance(e, ValueError) and "configur" in str(e):  # credentials not set
+            log.info("source %s skipped: %s", spec.id, e)
+            return [], SourceOutcome(source_id=spec.id, status="skipped", error=str(e)[:300])
         log.warning("source %s failed: %s", spec.id, e)
         return [], SourceOutcome(
             source_id=spec.id,
@@ -49,7 +52,8 @@ async def fetch_all(ctx: RunContext, specs: list[SourceSpec]) -> list[Item]:
     for got, outcome in results:
         items += got
         ctx.stats.sources.append(outcome)
-    if specs and all(o.status == "error" for _, o in results):
+    attempted = [o for _, o in results if o.status != "skipped"]
+    if attempted and all(o.status == "error" for o in attempted):
         raise RuntimeError("every enabled source failed; see fetch report")
     ctx.stats.funnel["fetched"] = len(items)
     return items

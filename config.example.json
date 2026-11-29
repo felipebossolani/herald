@@ -37,9 +37,10 @@
   },
   "embeddings": {
     "provider": "fastembed",
-    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "cache_dir": "data/models"
   },
-  "cluster": { "threshold": 0.86, "lexical_threshold": 0.6, "max_gap_hours": 36, "llm_confirm": false },
+  "cluster": { "threshold": 0.86, "lexical_threshold": 0.6, "max_gap_hours": 36 },
   "routing": { "ambiguity_margin": 0.05 },
 
   "ai": {
@@ -71,6 +72,7 @@
   "digest": {
     "max_items": 30,
     "watchlist_min_score": 4.0,
+    "diversity_threshold": 0.8,
     "profile_order": [
       "br-markets", "br-economy", "br-fintech", "br-regulatory", "br-politics", "br-tech-startups",
       "us-markets", "us-economy-fed", "us-regulatory", "us-politics",
@@ -102,7 +104,7 @@
     "manual": []
   },
 
-  "site": { "enabled": false, "dir": "docs/briefings", "base_url": "" },
+  "site": { "enabled": false, "dir": "docs/briefings" },
 
   "notifiers": [
     {

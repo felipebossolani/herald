@@ -80,7 +80,13 @@ async def open_context(
         profiles=load_profiles(cfg, only_profiles),
         store=store,
         fetcher=fetcher,
-        embedder=make_embedder(cfg.embeddings),
+        embedder=make_embedder(
+            cfg.embeddings.model_copy(
+                update={"cache_dir": str(cfg.path(cfg.embeddings.cache_dir))}
+                if cfg.embeddings.cache_dir
+                else {}
+            )
+        ),
         scorer=make_llm(cfg.ai.scoring),
         writer=make_llm(cfg.ai.enrichment),
         meter=meter,

@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import Counter
 
 from ..models import Story
+from .cluster import centroid
 from .context import RunContext
 
 
@@ -20,6 +21,7 @@ def select(ctx: RunContext, stories: list[Story]) -> list[Story]:
     eligible.sort(key=lambda s: (-(s.score or 0), -len(s.outlets), s.primary.tier))
 
     group_of = {pid: g for g, grp in cfg.groups.items() for pid in grp.profiles}
+    chosen_vecs: list = []
     per_profile: Counter[str] = Counter()
     per_group: Counter[str] = Counter()
     out: list[Story] = []
@@ -30,6 +32,11 @@ def select(ctx: RunContext, stories: list[Story]) -> list[Story]:
         g = group_of.get(pid)
         if g and per_group[g] >= cfg.groups[g].max_items:
             continue
+        vec = centroid(ctx, s)
+        if vec is not None and any(float(vec @ v) >= cfg.diversity_threshold for v in chosen_vecs):
+            continue  # another angle of a story already selected
+        if vec is not None:
+            chosen_vecs.append(vec)
         out.append(s)
         per_profile[pid] += 1
         if g:

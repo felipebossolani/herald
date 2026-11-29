@@ -198,3 +198,33 @@ async def test_Should_RenderSectionsInOrderWithSources(ctx):
     md = render(ctx.now.date(), "pt-BR", briefs, ctx.profiles, ["tech", "markets"], ctx.stats)
     assert md.index("## Tecnologia") < md.index("## Mercados")
     assert "Por que importa" in md and "também em: [Valor]" in md
+
+
+def test_Should_SkipOtherAngleOfSelectedStory_When_EmbeddingsAreSimilar(ctx):
+    import numpy as np
+
+    a, b, c = story("Trabuco na Fazenda"), story("Mercado reage a Trabuco"), story("Copom")
+    for s, sc in ((a, 9), (b, 8), (c, 7)):
+        s.profile, s.score = "markets", sc
+    ctx.vectors = {
+        a.id: np.array([1.0, 0.0], dtype=np.float32),
+        b.id: np.array([0.95, 0.31], dtype=np.float32),
+        c.id: np.array([0.0, 1.0], dtype=np.float32),
+    }
+    assert [s.primary.title for s in select(ctx, [a, b, c])] == ["Trabuco na Fazenda", "Copom"]
+
+
+def test_Should_StripFeedBoilerplate_When_CleaningText():
+    from herald.sources.base import clean_text
+
+    raw = "<p>Resumo útil.</p> The post Título appeared first on Seu Dinheiro."
+    assert clean_text(raw) == "Resumo útil."
+    assert clean_text("Texto. O post X apareceu primeiro em Portal.") == "Texto."
+
+
+async def test_Should_MarkSourceSkipped_When_CredentialsMissing(ctx, monkeypatch):
+    from herald.pipeline.fetch import fetch_one
+
+    monkeypatch.delenv("REDDIT_CLIENT_ID", raising=False)
+    items, outcome = await fetch_one(ctx, spec("r", type="reddit", options={"subreddit": "x"}))
+    assert items == [] and outcome.status == "skipped"

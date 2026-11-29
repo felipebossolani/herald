@@ -120,7 +120,6 @@ class ClusterConfig(BaseModel):
     threshold: float = 0.86
     lexical_threshold: float = 0.6
     max_gap_hours: float = 36
-    llm_confirm: bool = False
 
 
 class RoutingConfig(BaseModel):
@@ -165,6 +164,8 @@ class DigestConfig(BaseModel):
     profile_order: list[str] = Field(default_factory=list)
     groups: dict[str, DigestGroup] = Field(default_factory=dict)
     watchlist_min_score: float = 4.0
+    # skip a story whose embedding is this similar to one already selected (other angle)
+    diversity_threshold: float = 0.8
 
 
 class OutputConfig(BaseModel):
@@ -197,7 +198,6 @@ class ScheduleConfig(BaseModel):
 class SiteConfig(BaseModel):
     enabled: bool = False
     dir: str = "docs/briefings"
-    base_url: str = ""
 
 
 class Config(BaseModel):
