@@ -1,8 +1,9 @@
 # Herald
 
 **Seu arauto matinal.** Um briefing diário open source, com curadoria feita por IA. O foco é o
-Brasil, com cobertura completa de EUA e mundo: tecnologia, IA, fintech, meios de pagamento,
-cripto, mercados, economia, política e regulação. Cada edição sai em português e em inglês.
+Brasil, com cobertura completa de EUA, Europa e mundo: tecnologia, IA, fintech, meios de
+pagamento, cripto, mercados, economia, política, regulação e esportes. Você escolhe as categorias
+que quer acompanhar. Cada edição sai em português e em inglês.
 
 🇺🇸 [Read in English](README.md)
 
@@ -52,17 +53,56 @@ Requer Python 3.12+ e [uv](https://docs.astral.sh/uv/).
 ```bash
 git clone https://github.com/felipebossolani/herald && cd herald
 uv sync --extra embed            # 'embed' instala embeddings multilíngues locais (fastembed)
-cp config.example.json config.json
-cp .env.example .env             # escolha um provedor de IA e preencha a chave (veja abaixo)
+
+uv run herald init               # onboarding: cria config.json e .env, pergunta provedor e categorias
+# preencha a chave do provedor no .env, se ele precisar (veja abaixo)
 
 uv run herald --dry-run          # gera data/briefings/<data>.*.md, não envia nem grava nada
 uv run herald                    # execução real: entrega nos canais ligados e grava histórico
 ```
 
+O `herald init` faz duas perguntas:
+- qual provedor de IA usar, gravado como `HERALD_AI_PROVIDER` no `.env`;
+- quais categorias acompanhar, gravadas em `profiles.enabled` no `config.json`.
+
+Em scripts, passe as duas respostas como flags:
+`herald init --provider anthropic --categories br eu-politics sports`.
+
 **Teste sem custo**, sem nenhuma chave: `HERALD_AI_PROVIDER=none uv run herald --dry-run`. A
 relevância do pré-filtro vira a nota e as entradas usam o texto do próprio feed.
 
-## 1. Escolha o provedor de IA
+## 1. Escolha suas categorias
+
+Uma categoria é um tema numa região, como "Mercados Brasil" ou "Política Europa". Cada uma é um
+perfil em `profiles/`, com regras de relevância e rubrica de nota próprias. São 20:
+
+| Região | Categorias |
+|---|---|
+| Brasil | `br-markets`, `br-economy`, `br-politics`, `br-regulatory`, `br-fintech`, `br-tech-startups`, `br-sports` |
+| Estados Unidos | `us-markets`, `us-economy-fed`, `us-politics`, `us-regulatory`, `us-sports` |
+| Europa | `eu-markets`, `eu-economy`, `eu-politics`, `eu-regulatory`, `eu-sports` |
+| Global | `global-tech-ai`, `global-fintech-crypto`, `global-macro` |
+
+Mude quando quiser:
+
+```bash
+herald categories list                  # todas as categorias, [x] = acompanhada (--lang en para nomes em inglês)
+herald categories add sports            # adiciona as três categorias de esporte
+herald categories remove us-sports
+herald categories set br eu-politics    # substitui a seleção inteira
+```
+
+Onde um id de categoria é aceito, também valem:
+- o número mostrado pelo `list`;
+- uma região: `br`, `us`, `eu`, `global`;
+- `sports` (as três categorias de esporte);
+- `all`.
+
+Fontes de categorias que você não acompanha nem são buscadas, então uma seleção menor também deixa
+a execução mais rápida. A config de exemplo acompanha as 13 categorias de negócios e política, sem
+Europa e sem esportes.
+
+## 2. Escolha o provedor de IA
 
 Defina `HERALD_AI_PROVIDER` no `.env`. Ele vale para as duas etapas no `config.example.json`. Os
 modelos vêm de `HERALD_SCORING_MODEL` e `HERALD_ENRICH_MODEL`; deixe vazio para usar o padrão do
@@ -99,7 +139,7 @@ saída em JSON. Ele nunca lê nem guarda as credenciais do CLI.
 - É para uso pessoal. Os termos da Anthropic reservam o login da assinatura para uso individual;
   um briefing enviado para outras pessoas deve usar chave de API.
 
-## 2. Receba o briefing
+## 3. Receba o briefing
 
 Ligue um ou mais canais na lista `notifiers` do `config.json` (`"enabled": true`). Cada canal
 escolhe seus próprios `languages`.
@@ -140,7 +180,7 @@ uv run herald subscribers list|export|unsubscribe|delete|prune
 
 Regras de consentimento, descadastro e retenção em [`docs/privacy.md`](docs/privacy.md).
 
-## 3. Agende
+## 4. Agende
 
 **cron** (na máquina onde estão suas chaves ou o login do CLI):
 
@@ -155,13 +195,15 @@ shell, então o `PATH` precisa incluir o `uv` (e o `claude`/`codex`, se você us
 **Docker**:
 
 ```bash
+cp config.example.json config.json && cp .env.example .env   # os arquivos precisam existir antes de montar
 docker compose build
+docker compose run --rm herald init                 # onboarding dentro do container
 docker compose run --rm herald                      # uma execução; agende com cron/systemd
 docker compose run --rm herald run --dry-run --hours 12
 ```
 
-O `config.json` é montado como somente leitura. Histórico, briefings e o modelo de embeddings
-ficam no volume `herald-data`.
+O `config.json` e o `.env` são montados com escrita, para o `init` e o `categories` salvarem suas
+escolhas. Histórico, briefings e o modelo de embeddings ficam no volume `herald-data`.
 
 **GitHub Actions**: o `.github/workflows/daily.yml` roda às 06:00 BRT em dias úteis. Para ligar:
 - crie a variável de repositório `HERALD_DAILY=true`;
@@ -174,6 +216,8 @@ dá para disparar manualmente.
 
 ```
 herald [--config config.json] [--data-dir DIR] [--log-level INFO] run [--hours 24] [--profile ID ...] [--dry-run]
+herald init [--provider NOME] [--categories ID ...]          # onboarding
+herald categories list|set|add|remove [ID ...]               # as categorias que você acompanha
 herald --hours 6                                             # o que saiu nas últimas 6 horas
 herald history "Copom" [--days 30] [--profile br-economy]   # busca nos briefings anteriores
 herald runs                                                  # execuções recentes
@@ -187,8 +231,15 @@ Notícias já publicadas não se repetem nos dias seguintes. `herald --hours 12`
 
 ## Adicionando uma fonte
 
-As fontes ficam em `sources/*.yaml`, agrupadas por tema. Acrescente uma entrada no arquivo que
-fizer sentido:
+As fontes ficam em `sources/*.yaml`, agrupadas por região e tema. O catálogo inclui:
+- veículos brasileiros, americanos e europeus (jornais nacionais, emissoras, imprensa de negócios e
+  de tecnologia);
+- dados oficiais de bancos centrais, institutos de estatística e reguladores;
+- veículos de esporte das três regiões;
+- comunidades.
+
+O status de cada fonte está em [`docs/sources-report.md`](docs/sources-report.md). Para adicionar
+uma, acrescente uma entrada no arquivo que fizer sentido:
 
 ```yaml
 - id: meu-portal
@@ -269,11 +320,10 @@ Sem elas, as fontes afetadas são puladas e aparecem como `skipped` no relatóri
 
 Para mudar `threshold` e `max_items` de um perfil, use o `config.json`.
 
-Perfis incluídos:
-- Brasil: `br-markets`, `br-economy`, `br-politics`, `br-regulatory`, `br-fintech`,
-  `br-tech-startups`;
-- EUA: `us-markets`, `us-economy-fed`, `us-politics`, `us-regulatory`;
-- mundo: `global-tech-ai`, `global-fintech-crypto`, `global-macro`.
+Os perfis incluídos são as 20 categorias listadas em
+[Escolha suas categorias](#1-escolha-suas-categorias). Para criar uma categoria, adicione um arquivo
+de perfil com a região em `category:` (`brazil`, `us`, `europe`, `global`). Depois inclua o perfil
+em `digest.profile_order` e num grupo do digest.
 
 **Watchlists** no `config.json` cobrem tickers da B3 e dos EUA, empresas, pessoas e
 palavras-chave. Tudo que bate nelas sempre chega ao modelo. Elas também definem de quais empresas
@@ -311,11 +361,11 @@ padrões, está em `src/herald/config.py`.
 |---|---|
 | `window_hours`, `timezone`, `schedule` | Janela de tempo, fuso, pular feriados da B3/NYSE |
 | `sources` | Arquivos do catálogo, `max_tier`, listas de liga/desliga, limites por tier, rate limits |
-| `profiles` | Quais perfis rodam; ajustes de `threshold`/`max_items` por perfil |
+| `profiles` | As categorias que você acompanha (`enabled`, gerenciado por `herald init` / `herald categories`); ajustes de `threshold`/`max_items` por categoria |
 | `watchlists` | Tickers, empresas, pessoas, palavras-chave; documentos de CVM/SEC |
 | `prefilter`, `embeddings`, `cluster`, `routing` | A etapa barata de relevância e o agrupamento |
 | `ai.scoring`, `ai.enrichment`, `ai.pricing` | Provedores, modelos, tabela de preços do relatório |
-| `digest` | Limite global, ordem dos perfis, grupos Brasil/EUA/mundo com limites, diversidade |
+| `digest` | Limite global, ordem das seções, grupos Brasil/EUA/Europa/mundo/esportes com limites, diversidade |
 | `output` | Idiomas (`["pt-BR", "en"]`) e o idioma principal |
 | `history` | Janela para não repetir notícias e retenção |
 | `calendars` | Provedores da agenda, datas do Copom, eventos manuais |
@@ -339,9 +389,18 @@ uma etapa, inspecionar, mudar uma nota mínima e continuar:
 
 ## Desenvolvimento
 
+Os testes rodam num container isolado, sem acesso à rede. Eles usam só fixtures gravadas:
+
+```bash
+docker build --target test -t herald:test .
+docker run --rm --network none herald:test            # ruff check + ruff format --check + pytest
+```
+
+Localmente, as mesmas checagens são:
+
 ```bash
 uv sync
-uv run pytest -q                                      # só fixtures gravadas, sem rede
+uv run pytest -q
 uv run ruff check src tests && uv run ruff format src tests
 ```
 

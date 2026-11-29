@@ -54,6 +54,21 @@ def build_parser() -> argparse.ArgumentParser:
         help="consent already confirmed elsewhere (double opt-in done)",
     )
 
+    ini = sub.add_parser("init", help="onboarding: pick the AI provider and categories")
+    ini.add_argument("--provider", help="skip the question: AI provider")
+    ini.add_argument(
+        "--categories",
+        nargs="+",
+        help="skip the question: ids, numbers or groups (br us eu sports all)",
+    )
+
+    cat = sub.add_parser("categories", help="list or change the categories you follow")
+    cat.add_argument("action", choices=["list", "set", "add", "remove"])
+    cat.add_argument(
+        "values", nargs="*", help="category ids, numbers or groups (br us eu sports all)"
+    )
+    cat.add_argument("--lang", default="pt-BR", choices=["pt-BR", "en"])
+
     src = sub.add_parser("sources", help="validate the source catalog and write the report")
     src.add_argument("action", choices=["validate", "report"])
     src.add_argument("--only", action="append", help="validate only these source ids")
@@ -136,19 +151,32 @@ def sources_command(cfg, args) -> int:
     return 0
 
 
+COMMANDS = ("run", "history", "runs", "sources", "subscribers", "init", "categories")
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     parser = build_parser()
     # `herald --hours 12` is shorthand for `herald run --hours 12`
-    if not any(
-        a in ("run", "history", "runs", "sources", "subscribers", "-h", "--help") for a in argv
-    ):
+    if not any(a in (*COMMANDS, "-h", "--help") for a in argv):
         argv = _insert_run(argv)
     args = parser.parse_args(argv)
     logging.basicConfig(
         level=args.log_level, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
     )
     logging.getLogger("httpx").setLevel(logging.WARNING)
+    if args.command in ("init", "categories"):
+        from pathlib import Path
+
+        from .onboarding import categories_command, init
+
+        try:
+            if args.command == "init":
+                return init(Path(args.config), categories=args.categories, provider=args.provider)
+            return categories_command(Path(args.config), args.action, args.values, args.lang)
+        except (ValueError, EOFError, KeyboardInterrupt) as e:
+            print(f"error: {e}" if str(e) else "aborted", file=sys.stderr)
+            return 2
     cfg = load_config(args.config)
     if args.data_dir:
         cfg.data_dir = args.data_dir

@@ -6,7 +6,9 @@ services:
     environment:
       TZ: America/Sao_Paulo
     volumes:
-      - ./config.json:/app/config.json:ro
+      # read-write so `herald init` / `herald categories` can save your choices
+      - ./config.json:/app/config.json
+      - ./.env:/app/.env
       - herald-data:/app/data
     # one-shot: run daily from cron/systemd with `docker compose run --rm herald`
     restart: "no"

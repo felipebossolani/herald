@@ -11,7 +11,8 @@ There are two READMEs and they must stay equivalent:
 
 Update **both, in the same commit**, whenever a change affects what a user sees or does:
 
-- CLI commands or flags
+- CLI commands or flags, including onboarding (`herald init`) and `herald categories`
+- categories (profiles), regions or digest groups
 - config keys or defaults, `config.example.json`, `.env.example`
 - AI providers, notifiers, source plugin types, calendars
 - setup, scheduling, Docker, the GitHub Actions workflows
@@ -41,8 +42,16 @@ own topics.
   Every source plugin and provider gets a test.
 - Secrets come from `.env` / environment through `${VAR}` interpolation. Redact them from errors,
   reports and stored stages.
-- Before committing, run:
-  - `uv run pytest -q`
-  - `uv run ruff check src tests`
-  - `uv run ruff format --check src tests`
+- **Always test in an isolated Docker container**, never just on the host. Before every commit,
+  run:
+  ```bash
+  docker build --target test -t herald:test .
+  docker run --rm --network none herald:test   # ruff check, ruff format --check, pytest
+  ```
+  Live checks that need the network go in a throwaway container from the runtime image, with a
+  temporary data volume. Examples are `herald sources validate` and dry runs. Never point them at
+  the host's `data/`.
+- New sources: verify the feed live, check robots.txt and the source's `route` profile ids, then
+  run `herald sources validate --only <id>` in the container and regenerate
+  `docs/sources-report.md`.
 - Use conventional commits, one logical change each.

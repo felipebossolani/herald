@@ -328,6 +328,13 @@ Resolution is cheap and deterministic: compute `r` for each candidate
 (default 0.05) keep both and let the LLM score decide (§1.7). No separate
 classification call.
 
+**Categories.** A category is a profile; its front matter `category:` holds the
+region (`brazil`, `us`, `europe`, `global`). The categories a deployment follows
+are `profiles.enabled` in `config.json`, written by `herald init` and
+`herald categories` (`onboarding.py`, which edits the raw JSON so `${VAR}`
+placeholders survive). Only enabled profiles are candidates. A source whose
+`route` names no enabled profile is not fetched; `auto` sources always are.
+
 ### 3.3 AI provider
 
 ```python

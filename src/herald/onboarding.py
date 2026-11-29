@@ -1,0 +1,197 @@
+"""Onboarding and category management: which profiles (categories) a deployment follows.
+
+Choices are written to `profiles.enabled` in config.json; the AI provider goes to `.env`.
+The raw JSON is edited (not the interpolated config), so ${VAR} placeholders survive.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import shutil
+from collections.abc import Callable
+from pathlib import Path
+
+from .catalog import load_catalog, select_sources
+from .config import Config, load_config
+from .profiles import Profile, parse_profile
+
+REGIONS = {
+    "brazil": {"pt-BR": "Brasil", "en": "Brazil"},
+    "us": {"pt-BR": "Estados Unidos", "en": "United States"},
+    "europe": {"pt-BR": "Europa", "en": "Europe"},
+    "global": {"pt-BR": "Global", "en": "Global"},
+}
+# Shortcuts accepted wherever category ids are: a region selects all its categories.
+SHORTCUTS = {"br": "brazil", "eu": "europe", "world": "global"}
+PROVIDERS = [
+    "anthropic", "openai", "openrouter", "opencode", "gemini", "ollama", "claude-code", "codex",
+    "none",
+]  # fmt: skip
+
+Ask = Callable[[str], str]
+
+
+def all_categories(cfg: Config) -> dict[str, Profile]:
+    """Every profile shipped in profiles/, regardless of what is enabled."""
+    pdir = cfg.path(cfg.profiles.dir)
+    out = {}
+    for f in sorted(pdir.glob("*.md")):
+        if not f.name.startswith("_"):
+            prof = parse_profile(f.read_text(encoding="utf-8"), pdir)
+            out[prof.id] = prof
+    return out
+
+
+def enabled_ids(cfg: Config, cats: dict[str, Profile]) -> list[str]:
+    return list(cfg.profiles.enabled) or list(cats)  # empty list means "all"
+
+
+def resolve(tokens: list[str], cats: dict[str, Profile]) -> list[str]:
+    """Expand ids, numbers (1-based, listing order), regions, 'sports' and 'all'."""
+    order = list(_ordered(cats))
+    out: list[str] = []
+    for raw in tokens:
+        for tok in re.split(r"[,\s]+", raw.strip().lower()):
+            if not tok:
+                continue
+            region = SHORTCUTS.get(tok, tok)
+            if tok == "all":
+                picked = order
+            elif tok == "sports":
+                picked = [c for c in order if c.endswith("-sports")]
+            elif region in REGIONS:
+                picked = [c for c in order if cats[c].category == region]
+            elif tok.isdigit() and 1 <= int(tok) <= len(order):
+                picked = [order[int(tok) - 1]]
+            elif tok in cats:
+                picked = [tok]
+            else:
+                raise ValueError(f"unknown category {tok!r} (see `herald categories list`)")
+            out += [c for c in picked if c not in out]
+    return out
+
+
+def _ordered(cats: dict[str, Profile]) -> list[str]:
+    rank = {r: n for n, r in enumerate(REGIONS)}
+    return sorted(cats, key=lambda c: (rank.get(cats[c].category or "global", 99), c))
+
+
+def render_list(cats: dict[str, Profile], enabled: list[str], lang: str = "pt-BR") -> str:
+    lines, region = [], None
+    for n, cid in enumerate(_ordered(cats), 1):
+        prof = cats[cid]
+        if prof.category != region:
+            region = prof.category
+            lines.append(f"\n{REGIONS.get(region or 'global', {}).get(lang, region)}")
+        mark = "x" if cid in enabled else " "
+        name = prof.names.get(lang) or prof.names.get("en") or cid
+        lines.append(f"  [{mark}] {n:>2}. {name:<36} {cid}")
+    return "\n".join(lines).lstrip("\n")
+
+
+def save_categories(config_path: Path, ids: list[str]) -> None:
+    raw = json.loads(config_path.read_text(encoding="utf-8"))
+    raw.setdefault("profiles", {})["enabled"] = ids
+    config_path.write_text(json.dumps(raw, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def set_env(env_path: Path, key: str, value: str) -> None:
+    lines = env_path.read_text(encoding="utf-8").splitlines() if env_path.exists() else []
+    for i, line in enumerate(lines):
+        if re.match(rf"\s*{re.escape(key)}\s*=", line):
+            lines[i] = f"{key}={value}"
+            break
+    else:
+        lines.append(f"{key}={value}")
+    env_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def source_count(config_path: Path) -> int:
+    """Sources the next run will fetch for the enabled categories."""
+    cfg = load_config(config_path)
+    cats = all_categories(cfg)
+    wanted = set(enabled_ids(cfg, cats))
+    n = 0
+    for s in select_sources(cfg, load_catalog(cfg)):
+        routes = [s.route] if isinstance(s.route, str) else s.route
+        if s.route == "auto" or wanted.intersection(routes):
+            n += 1
+    return n
+
+
+def ensure_config(config_path: Path) -> bool:
+    """Create config.json from config.example.json when missing. Returns True if created."""
+    if config_path.exists():
+        return False
+    example = config_path.parent / "config.example.json"
+    if not example.exists():
+        example = Path(__file__).resolve().parents[2] / "config.example.json"
+    shutil.copyfile(example, config_path)
+    env_example, env = example.parent / ".env.example", config_path.parent / ".env"
+    if not env.exists() and env_example.exists():
+        shutil.copyfile(env_example, env)
+    return True
+
+
+def init(
+    config_path: Path,
+    ask: Ask = input,
+    say: Callable[[str], None] = print,
+    categories: list[str] | None = None,
+    provider: str | None = None,
+) -> int:
+    """Interactive onboarding. Flags skip the matching questions (non-interactive use)."""
+    if ensure_config(config_path):
+        say(f"created {config_path} from config.example.json")
+    env_path = config_path.parent / ".env"
+    cfg = load_config(config_path)
+    cats = all_categories(cfg)
+
+    if provider is None:
+        say("\nAI provider: " + ", ".join(PROVIDERS))
+        say("  (claude-code/codex use your signed-in CLI subscription; none = no AI)")
+        provider = ask("provider [anthropic]: ").strip() or "anthropic"
+    if provider not in PROVIDERS:
+        raise ValueError(f"unknown provider {provider!r}; choose one of {', '.join(PROVIDERS)}")
+    set_env(env_path, "HERALD_AI_PROVIDER", provider)
+
+    if categories is None:
+        say("\nCategories (choose numbers, ids or groups: br, us, eu, global, sports, all)\n")
+        say(render_list(cats, enabled_ids(cfg, cats)))
+        answer = ask("\nselect [Enter keeps the marked ones]: ").strip()
+        categories = [answer] if answer else enabled_ids(cfg, cats)
+    ids = resolve(categories, cats)
+    if not ids:
+        raise ValueError("choose at least one category")
+    save_categories(config_path, ids)
+
+    say(f"\nprovider: {provider} (in {env_path})")
+    say(f"categories ({len(ids)}): {', '.join(ids)}")
+    say(f"sources to fetch: {source_count(config_path)}")
+    say("next: fill in the provider key in .env (if any), then `herald --dry-run`")
+    return 0
+
+
+def categories_command(config_path: Path, action: str, values: list[str], lang: str) -> int:
+    if not config_path.exists():
+        raise ValueError(f"{config_path} not found: run `herald init` first")
+    cfg = load_config(config_path)
+    cats = all_categories(cfg)
+    current = enabled_ids(cfg, cats)
+    if action == "list":
+        print(render_list(cats, current, lang))
+        return 0
+    picked = resolve(values, cats)
+    if action == "set":
+        new = picked
+    elif action == "add":
+        new = current + [c for c in picked if c not in current]
+    else:  # remove
+        new = [c for c in current if c not in picked]
+    if not new:
+        raise ValueError("at least one category must stay enabled")
+    save_categories(config_path, new)
+    print(f"categories ({len(new)}): {', '.join(new)}")
+    print(f"sources to fetch: {source_count(config_path)}")
+    return 0

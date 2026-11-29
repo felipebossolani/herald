@@ -4,6 +4,7 @@ import pytest
 
 from herald.catalog import load_catalog
 from herald.config import load_config
+from herald.onboarding import all_categories
 from herald.pipeline.prompts import enrichment_system, scoring_system
 from herald.profiles import load_profiles
 
@@ -22,6 +23,13 @@ EXPECTED = {
     "global-tech-ai",
     "global-fintech-crypto",
     "global-macro",
+    "eu-markets",
+    "eu-economy",
+    "eu-politics",
+    "eu-regulatory",
+    "br-sports",
+    "us-sports",
+    "eu-sports",
 }
 
 
@@ -32,11 +40,15 @@ def cfg():
 
 @pytest.fixture(scope="module")
 def profiles(cfg):
-    return load_profiles(cfg)
+    return all_categories(cfg)
 
 
-def test_Should_ShipAllThirteenProfiles(profiles):
-    assert set(profiles) == EXPECTED
+def test_Should_ShipAllProfiles(cfg):
+    assert set(all_categories(cfg)) == EXPECTED
+
+
+def test_Should_LoadOnlyEnabledProfiles_When_ConfigListsThem(cfg):
+    assert set(load_profiles(cfg)) == set(cfg.profiles.enabled)
 
 
 def test_Should_HaveRubricIgnoreOutputAndBilingualNames(profiles):

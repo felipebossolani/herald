@@ -1,0 +1,98 @@
+"""Onboarding (`herald init`) and category management (`herald categories`)."""
+
+import json
+from pathlib import Path
+
+import pytest
+
+from herald.cli import main
+from herald.config import load_config
+from herald.onboarding import all_categories, init, resolve
+
+ROOT = Path(__file__).parent.parent
+
+
+@pytest.fixture
+def workdir(tmp_path, monkeypatch):
+    """A deployment directory: example config, .env example, shipped profiles and sources."""
+    for name in ("config.example.json", ".env.example"):
+        (tmp_path / name).write_text((ROOT / name).read_text())
+    (tmp_path / "profiles").symlink_to(ROOT / "profiles")
+    (tmp_path / "sources").symlink_to(ROOT / "sources")
+    monkeypatch.delenv("HERALD_AI_PROVIDER", raising=False)
+    return tmp_path
+
+
+def _enabled(path: Path) -> list[str]:
+    return json.loads(path.read_text())["profiles"]["enabled"]
+
+
+def test_Should_ExpandRegionsSportsAndNumbers_When_Resolving(workdir):
+    cats = all_categories(load_config(workdir / "config.example.json"))
+    assert resolve(["sports"], cats) == ["br-sports", "us-sports", "eu-sports"]
+    eu = resolve(["eu"], cats)
+    assert "eu-politics" in eu and "eu-sports" in eu and all(c.startswith("eu-") for c in eu)
+    assert resolve(["1"], cats) == [resolve(["br"], cats)[0]]
+    assert resolve(["br-markets, us-sports br-markets"], cats) == ["br-markets", "us-sports"]
+    with pytest.raises(ValueError, match="unknown category"):
+        resolve(["nope"], cats)
+
+
+def test_Should_CreateConfigAndSaveChoices_When_OnboardingInteractively(workdir):
+    answers = iter(["claude-code", "br eu-politics sports"])
+    out: list[str] = []
+    cfg_path = workdir / "config.json"
+    assert init(cfg_path, ask=lambda _: next(answers), say=out.append) == 0
+    enabled = _enabled(cfg_path)
+    assert "br-markets" in enabled and "eu-politics" in enabled and "us-sports" in enabled
+    assert "us-markets" not in enabled
+    assert "HERALD_AI_PROVIDER=claude-code" in (workdir / ".env").read_text()
+    # placeholders are preserved, not expanded
+    assert "${HERALD_AI_PROVIDER:-anthropic}" in cfg_path.read_text()
+    assert any(line.startswith("sources to fetch:") for line in out)
+
+
+def test_Should_KeepMarkedCategories_When_EnterPressed(workdir):
+    cfg_path = workdir / "config.json"
+    answers = iter(["", ""])
+    init(cfg_path, ask=lambda _: next(answers), say=lambda _: None)
+    example = json.loads((workdir / "config.example.json").read_text())
+    assert _enabled(cfg_path) == example["profiles"]["enabled"]
+    assert "HERALD_AI_PROVIDER=anthropic" in (workdir / ".env").read_text()
+
+
+def test_Should_RejectUnknownProvider(workdir):
+    with pytest.raises(ValueError, match="unknown provider"):
+        init(workdir / "config.json", categories=["br"], provider="gpt", say=lambda _: None)
+
+
+def test_Should_AddRemoveAndSetCategories_When_UsingCli(workdir, capsys):
+    cfg = str(workdir / "config.json")
+    assert main(["--config", cfg, "init", "--provider", "none", "--categories", "br-markets"]) == 0
+    assert main(["--config", cfg, "categories", "add", "sports"]) == 0
+    assert _enabled(workdir / "config.json") == [
+        "br-markets",
+        "br-sports",
+        "us-sports",
+        "eu-sports",
+    ]
+    assert main(["--config", cfg, "categories", "remove", "us-sports"]) == 0
+    assert "us-sports" not in _enabled(workdir / "config.json")
+    assert main(["--config", cfg, "categories", "set", "eu"]) == 0
+    assert all(c.startswith("eu-") for c in _enabled(workdir / "config.json"))
+    capsys.readouterr()
+    assert main(["--config", cfg, "categories", "list", "--lang", "en"]) == 0
+    listing = capsys.readouterr().out
+    assert "Europe" in listing and "[x]" in listing and "[ ]" in listing
+
+
+def test_Should_RefuseEmptySelection_When_RemovingEverything(workdir, capsys):
+    cfg = str(workdir / "config.json")
+    main(["--config", cfg, "init", "--provider", "none", "--categories", "br-markets"])
+    assert main(["--config", cfg, "categories", "remove", "br-markets"]) == 2
+    assert _enabled(workdir / "config.json") == ["br-markets"]
+
+
+def test_Should_AskToInit_When_ConfigMissing(workdir, capsys):
+    assert main(["--config", str(workdir / "config.json"), "categories", "list"]) == 2
+    assert "herald init" in capsys.readouterr().err

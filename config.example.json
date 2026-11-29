@@ -16,7 +16,11 @@
 
   "profiles": {
     "dir": "profiles",
-    "enabled": [],
+    "enabled": [
+      "br-markets", "br-economy", "br-fintech", "br-regulatory", "br-politics", "br-tech-startups",
+      "us-markets", "us-economy-fed", "us-regulatory", "us-politics",
+      "global-fintech-crypto", "global-tech-ai", "global-macro"
+    ],
     "overrides": { "br-markets": { "threshold": 6.5 } }
   },
 
@@ -74,7 +78,9 @@
     "profile_order": [
       "br-markets", "br-economy", "br-fintech", "br-regulatory", "br-politics", "br-tech-startups",
       "us-markets", "us-economy-fed", "us-regulatory", "us-politics",
-      "global-fintech-crypto", "global-tech-ai", "global-macro"
+      "eu-markets", "eu-economy", "eu-regulatory", "eu-politics",
+      "global-fintech-crypto", "global-tech-ai", "global-macro",
+      "br-sports", "us-sports", "eu-sports"
     ],
     "groups": {
       "brazil": {
@@ -85,8 +91,16 @@
         "profiles": ["us-markets", "us-economy-fed", "us-regulatory", "us-politics"],
         "max_items": 8
       },
+      "europe": {
+        "profiles": ["eu-markets", "eu-economy", "eu-regulatory", "eu-politics"],
+        "max_items": 8
+      },
       "global": {
         "profiles": ["global-fintech-crypto", "global-tech-ai", "global-macro"],
+        "max_items": 8
+      },
+      "sports": {
+        "profiles": ["br-sports", "us-sports", "eu-sports"],
         "max_items": 8
       }
     }
