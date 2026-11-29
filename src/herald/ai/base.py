@@ -23,6 +23,8 @@ class Completion:
     text: str
     usage: Usage = field(default_factory=Usage)
     model: str = ""
+    # Set by subscription-backed providers (no per-token bill): overrides the pricing table.
+    cost_usd: float | None = None
 
 
 class LLM(Protocol):
@@ -52,6 +54,9 @@ class Meter:
         s.input_tokens += c.usage.input_tokens
         s.output_tokens += c.usage.output_tokens
         s.cached_input_tokens += c.usage.cached_input_tokens
+        if s.cost_usd is not None and c.cost_usd is not None:
+            s.cost_usd += c.cost_usd
+            return
         price = self.pricing.get(c.model)
         if price is None or s.cost_usd is None:
             s.cost_usd = None
@@ -97,7 +102,7 @@ class NoLLM:
 def make_llm(s: ModelSettings) -> LLM:
     if s.provider == "none":
         return NoLLM()
-    if s.provider in ("openai", "ollama"):
+    if s.provider in ("openai", "openrouter", "opencode", "ollama"):
         from .openai_compat import OpenAICompatLLM
 
         return OpenAICompatLLM(s)
@@ -105,6 +110,10 @@ def make_llm(s: ModelSettings) -> LLM:
         from .anthropic import AnthropicLLM
 
         return AnthropicLLM(s)
+    if s.provider in ("claude-code", "codex"):
+        from .agent_cli import ClaudeCodeLLM, CodexLLM
+
+        return ClaudeCodeLLM(s) if s.provider == "claude-code" else CodexLLM(s)
     if s.provider == "gemini":
         from .gemini import GeminiLLM
 

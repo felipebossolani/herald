@@ -257,7 +257,7 @@ herald/
 │   │   ├── fetch.py normalize.py prefilter.py cluster.py score.py select.py
 │   │   └── enrich.py render.py report.py prompts.py
 │   ├── text/                      # urls.py wire.py embed.py match.py
-│   ├── ai/                        # base.py (LLM protocol, Meter) openai_compat.py anthropic.py gemini.py
+│   ├── ai/                        # base.py (LLM protocol, Meter) openai_compat.py anthropic.py gemini.py agent_cli.py
 │   ├── sources/
 │   │   ├── base.py                # Source base class + registry
 │   │   ├── rss.py hackernews.py google_news.py community.py html_list.py
@@ -347,9 +347,12 @@ class LLM(Protocol):
 ```
 
 - `make_llm(ModelSettings) -> LLM` picks the implementation by `provider`:
-  `openai` (any `base_url`), `ollama` (OpenAI-compatible, default
-  `http://localhost:11434/v1`), `anthropic`, `gemini`, `none` (stub for dry
-  runs).
+  `openai` (any `base_url`); `openrouter`, `opencode` and `ollama` (OpenAI-compatible
+  with preset base URLs); `anthropic`; `gemini`; `claude-code` and `codex`
+  (`ai/agent_cli.py`: the operator's signed-in CLI run as a subprocess, with tools
+  disabled, in an empty temp dir, reporting zero marginal cost); `none` (stub for dry
+  runs). A block without `api_key` reads the provider's environment variable; a block
+  without `model` gets the provider default where one exists.
 - Two independent settings: `ai.scoring` (cheap) and `ai.enrichment` (strong).
   They may use different providers.
 - Every call reports `Usage` to `ctx.stats.ai[stage]`; cost = tokens ×

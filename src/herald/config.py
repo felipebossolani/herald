@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from dotenv import load_dotenv
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from . import __version__
 
@@ -126,8 +126,39 @@ class RoutingConfig(BaseModel):
     ambiguity_margin: float = 0.05
 
 
+Provider = Literal[
+    "anthropic",
+    "openai",
+    "openrouter",
+    "opencode",
+    "ollama",
+    "gemini",
+    "claude-code",
+    "codex",
+    "none",
+]
+
+# Environment variable read when a provider block sets no api_key.
+API_KEY_ENV = {
+    "anthropic": "ANTHROPIC_API_KEY",
+    "openai": "OPENAI_API_KEY",
+    "openrouter": "OPENROUTER_API_KEY",
+    "opencode": "OPENCODE_API_KEY",
+    "gemini": "GEMINI_API_KEY",
+}
+
+# (scoring, enrichment) model used when a block sets no model. Gateways (openrouter,
+# opencode, openai, ollama, gemini) have no default: pick a model from their catalog.
+# codex: "" means the default model of the signed-in ChatGPT account.
+DEFAULT_MODELS = {
+    "anthropic": ("claude-haiku-5-5", "claude-opus-5-5"),
+    "claude-code": ("haiku", "opus"),
+    "codex": ("", ""),
+}
+
+
 class ModelSettings(BaseModel):
-    provider: Literal["openai", "ollama", "anthropic", "gemini", "none"] = "none"
+    provider: Provider = "none"
     model: str = ""
     base_url: str | None = None
     api_key: str | None = None
@@ -141,6 +172,15 @@ class ModelSettings(BaseModel):
     max_chars: int = 6000
     json_mode: bool = True
 
+    def resolved_api_key(self) -> str:
+        """The block's api_key, else the provider's environment variable."""
+        if self.api_key and not _VAR.search(self.api_key):
+            return self.api_key
+        env = API_KEY_ENV.get(self.provider)
+        return require(
+            os.environ.get(env, "") if env else self.api_key, f"{self.provider} api_key ({env})"
+        )
+
 
 class Price(BaseModel):
     input: float
@@ -152,6 +192,13 @@ class AIConfig(BaseModel):
     scoring: ModelSettings = Field(default_factory=ModelSettings)
     enrichment: ModelSettings = Field(default_factory=ModelSettings)
     pricing: dict[str, Price] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def _default_models(self) -> AIConfig:
+        for idx, block in enumerate((self.scoring, self.enrichment)):
+            if not block.model and block.provider in DEFAULT_MODELS:
+                block.model = DEFAULT_MODELS[block.provider][idx]
+        return self
 
 
 class DigestGroup(BaseModel):

@@ -13,7 +13,7 @@ class GeminiLLM:
     def __init__(self, s: ModelSettings) -> None:
         self.s = s
         self.model = require(s.model, "gemini model")
-        self.client = genai.Client(api_key=require(s.api_key, "gemini api_key"))
+        self.client = genai.Client(api_key=s.resolved_api_key())
 
     async def complete(
         self,

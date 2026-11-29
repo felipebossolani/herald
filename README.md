@@ -85,15 +85,37 @@ is in `src/herald/config.py`; `config.example.json` is a working starting point.
 ### AI providers
 
 Scoring and enrichment are configured separately, so a cheap model can score and a strong one
-can write:
+can write. `config.example.json` takes the provider from `HERALD_AI_PROVIDER` (both stages) and
+the models from `HERALD_SCORING_MODEL` / `HERALD_ENRICH_MODEL`; an empty model means the
+provider default. Without an `api_key` in the block, the provider's environment variable is used.
 
-| `provider` | Notes |
-|---|---|
-| `anthropic` | Messages API; system prompt is cache-marked so rubric tokens are reused across batches. `effort` controls reasoning depth |
-| `openai` | Chat Completions; set `base_url` for any compatible server (OpenRouter, vLLM, LM Studio, Azure-compatible gateways) |
-| `ollama` | Local models through Ollama's OpenAI-compatible endpoint (default `http://localhost:11434/v1`) |
-| `gemini` | Google Gemini via `google-genai` |
-| `none` | No LLM (dry runs, tests) |
+| `provider` | Auth | Default models (scoring / enrichment) | Notes |
+|---|---|---|---|
+| `anthropic` | `ANTHROPIC_API_KEY` | `claude-haiku-5-5` / `claude-opus-5-5` | System prompt cache-marked; `effort` sets reasoning depth |
+| `openai` | `OPENAI_API_KEY` | set explicitly | Chat Completions; `base_url` for any compatible server |
+| `openrouter` | `OPENROUTER_API_KEY` | set explicitly (e.g. `anthropic/...`, `openai/...` from the OpenRouter catalog) | OpenAI-compatible gateway |
+| `opencode` | `OPENCODE_API_KEY` | set explicitly (from the Go plan model list) | OpenCode Go subscription; set `base_url` to `https://opencode.ai/zen/v1` for pay-as-you-go Zen |
+| `gemini` | `GEMINI_API_KEY` | set explicitly | `google-genai` |
+| `ollama` | none | set explicitly | Local OpenAI-compatible endpoint (`http://localhost:11434/v1`) |
+| `claude-code` | your `claude` login | `haiku` / `opus` | Runs the installed Claude Code CLI (`claude -p`) |
+| `codex` | your `codex` login | account default | Runs the installed Codex CLI (`codex exec`) |
+| `none` | | | No LLM (dry runs, tests) |
+
+```bash
+HERALD_AI_PROVIDER=openrouter HERALD_SCORING_MODEL=<cheap model> HERALD_ENRICH_MODEL=<strong model> uv run herald --dry-run
+HERALD_AI_PROVIDER=claude-code uv run herald --dry-run
+```
+
+**Subscription CLIs (`claude-code`, `codex`).** Herald runs the unmodified CLI you installed and
+signed in to, as a subprocess, and reads its JSON output. It never touches the CLI's credentials.
+Each call starts in an empty temporary directory with every tool disabled (no shell, files, web,
+MCP servers, plugins or hooks), so text from a feed cannot make the agent do anything. Usage
+counts against your own plan's limits, and the cost report shows `$0.0000`. This is for a
+personal deployment: Anthropic's terms reserve subscription logins for individual use of their
+own apps, so a briefing you send to other people should use an API key. `claude-code` removes
+`ANTHROPIC_API_KEY` from the child environment so the subscription, not the key, is used. Codex
+adds roughly 15k tokens of its own instructions to every call (mostly cached). Each call takes a
+few seconds to start, so keep `concurrency` low. Both work best with `batch_size` at the default.
 
 ### Sources
 

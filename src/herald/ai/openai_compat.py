@@ -1,4 +1,4 @@
-"""OpenAI Chat Completions and any compatible endpoint (Ollama, OpenRouter, vLLM...)."""
+"""OpenAI Chat Completions and compatible gateways (OpenRouter, OpenCode, Ollama, vLLM...)."""
 
 from __future__ import annotations
 
@@ -7,20 +7,32 @@ from openai import AsyncOpenAI, BadRequestError
 from ..config import ModelSettings, require
 from .base import Completion, Usage
 
-OLLAMA_DEFAULT = "http://localhost:11434/v1"
+BASE_URLS = {
+    "ollama": "http://localhost:11434/v1",
+    "openrouter": "https://openrouter.ai/api/v1",
+    # OpenCode Go subscription; use https://opencode.ai/zen/v1 for pay-as-you-go Zen.
+    "opencode": "https://opencode.ai/zen/go/v1",
+}
+# OpenRouter app attribution (optional headers; identify the app, not the user).
+_OPENROUTER_HEADERS = {
+    "HTTP-Referer": "https://github.com/felipebossolani/herald",
+    "X-Title": "Herald",
+}
 
 
 class OpenAICompatLLM:
     def __init__(self, s: ModelSettings) -> None:
         self.s = s
         self.model = require(s.model, f"{s.provider} model")
+        base_url = s.base_url or BASE_URLS.get(s.provider)
         if s.provider == "ollama":
-            base_url = s.base_url or OLLAMA_DEFAULT
             api_key = s.api_key if s.api_key and "${" not in s.api_key else "ollama"
         else:
-            base_url = s.base_url
-            api_key = require(s.api_key, "openai api_key")
-        self.client = AsyncOpenAI(base_url=base_url, api_key=api_key, timeout=s.timeout_s)
+            api_key = s.resolved_api_key()
+        headers = _OPENROUTER_HEADERS if s.provider == "openrouter" else None
+        self.client = AsyncOpenAI(
+            base_url=base_url, api_key=api_key, timeout=s.timeout_s, default_headers=headers
+        )
         self._json_ok = s.json_mode
 
     async def complete(

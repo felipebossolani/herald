@@ -16,7 +16,7 @@ class AnthropicLLM:
         self.s = s
         self.model = require(s.model, "anthropic model")
         self.client = AsyncAnthropic(
-            api_key=require(s.api_key, "anthropic api_key"),
+            api_key=s.resolved_api_key(),
             base_url=s.base_url or None,
             timeout=s.timeout_s,
         )

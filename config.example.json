@@ -45,18 +45,16 @@
 
   "ai": {
     "scoring": {
-      "provider": "anthropic",
-      "model": "${HERALD_SCORING_MODEL:-claude-haiku-5-5}",
-      "api_key": "${ANTHROPIC_API_KEY}",
+      "provider": "${HERALD_AI_PROVIDER:-anthropic}",
+      "model": "${HERALD_SCORING_MODEL:-}",
       "effort": "low",
       "batch_size": 25,
       "concurrency": 4,
       "max_tokens": 4000
     },
     "enrichment": {
-      "provider": "anthropic",
-      "model": "${HERALD_ENRICH_MODEL:-claude-opus-5-5}",
-      "api_key": "${ANTHROPIC_API_KEY}",
+      "provider": "${HERALD_AI_PROVIDER:-anthropic}",
+      "model": "${HERALD_ENRICH_MODEL:-}",
       "effort": "medium",
       "concurrency": 4,
       "max_chars": 6000,
