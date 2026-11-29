@@ -56,6 +56,13 @@ def register(cls: type[Source]) -> type[Source]:
 
 _TAGS = re.compile(r"<[^>]+>")
 _WS = re.compile(r"\s+")
+_BOILERPLATE = re.compile(
+    r"(The post .{1,300}? appeared first on .{1,120}?\.?\s*$"
+    r"|O post .{1,300}? apareceu primeiro em .{1,120}?\.?\s*$"
+    r"|(Continue|Read more|Leia mais|Saiba mais)\W*$"
+    r"|\[(…|\.\.\.)\]\s*$)",
+    re.I,
+)
 
 
 def clean_text(text: str | None, limit: int | None = None) -> str:
@@ -63,6 +70,7 @@ def clean_text(text: str | None, limit: int | None = None) -> str:
     if not text:
         return ""
     text = _WS.sub(" ", html.unescape(_TAGS.sub(" ", text))).strip()
+    text = _BOILERPLATE.sub("", text).strip()
     if limit and len(text) > limit:
         text = text[: limit - 1].rsplit(" ", 1)[0] + "…"
     return text

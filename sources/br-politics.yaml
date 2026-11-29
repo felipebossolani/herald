@@ -136,7 +136,8 @@
   name: Agência Câmara
   site: https://camara.leg.br/noticias
   type: rss
-  status: scrape_needed
+  feed_url: https://www.camara.leg.br/noticias/rss/ultimas-noticias
+  status: ok
   tier: 1
   paywall: false
   lang: pt-BR
@@ -146,11 +147,8 @@
   - br-regulatory
   spectrum: official
   official: true
-  options:
-    feed_candidates:
-    - https://www.camara.leg.br/noticias/rss/dinamico/ultimas-noticias
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-27'
 - id: agencia-senado
   name: Agência Senado
   site: https://www12.senado.leg.br/noticias

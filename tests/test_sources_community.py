@@ -1,0 +1,218 @@
+"""Community plugins and the generic HTML list scraper.
+
+GitHub Trending is a recorded page. Reddit, Lobsters and GDELT fixtures are hand-built from
+the documented formats (Reddit needs OAuth, Lobsters disallows generic agents in robots.txt,
+GDELT rate-limited the recording host)."""
+
+import json
+from datetime import UTC, datetime, timedelta
+
+import httpx
+
+from herald.sources.community import (
+    GdeltSource,
+    GitHubReleases,
+    GitHubTrending,
+    LobstersSource,
+    RedditSource,
+)
+from herald.sources.html_list import HtmlListSource
+from tests.conftest import FIXTURES, make_ctx, spec
+
+NOW = datetime.now(UTC)
+HOUR_AGO = NOW - timedelta(hours=1)
+
+
+def test_Should_ParseRepoAndStarsToday_When_ParsingTrending(ctx):
+    html = (FIXTURES / "community/trending.html").read_text(encoding="utf-8")
+    src = GitHubTrending(
+        spec("gh", type="github_trending", options={"min_stars_today": 0}), ctx.fetcher
+    )
+    items = src.parse(html)
+    assert len(items) == 6
+    for it in items:
+        assert it.url.startswith("https://github.com/") and "/" in it.title.split(":")[0]
+        assert it.meta["points"] >= 0
+
+
+def test_Should_FilterByScoreAndPreferExternalLink_When_ParsingReddit(ctx):
+    data = {
+        "data": {
+            "children": [
+                {
+                    "data": {
+                        "title": "New open model",
+                        "score": 900,
+                        "num_comments": 120,
+                        "created_utc": HOUR_AGO.timestamp(),
+                        "permalink": "/r/LocalLLaMA/comments/abc/x/",
+                        "url_overridden_by_dest": "https://huggingface.co/blog/new-model",
+                        "author": "u1",
+                    }
+                },
+                {
+                    "data": {
+                        "title": "Discussion",
+                        "score": 300,
+                        "created_utc": HOUR_AGO.timestamp(),
+                        "permalink": "/r/LocalLLaMA/comments/def/y/",
+                        "selftext": "text body",
+                    }
+                },
+                {
+                    "data": {
+                        "title": "Low",
+                        "score": 3,
+                        "created_utc": HOUR_AGO.timestamp(),
+                        "permalink": "/r/LocalLLaMA/comments/ghi/z/",
+                    }
+                },
+            ]
+        }
+    }
+    src = RedditSource(
+        spec("r", type="reddit", options={"subreddit": "LocalLLaMA", "min_score": 100}), ctx.fetcher
+    )
+    items = src.parse(data, NOW - timedelta(days=1))
+    assert [i.url for i in items] == [
+        "https://huggingface.co/blog/new-model",
+        "https://www.reddit.com/r/LocalLLaMA/comments/def/y/",
+    ]
+    assert items[0].meta["discussion_url"].endswith("/abc/x/")
+
+
+async def test_Should_UseOAuthApiNotWwwPages_When_FetchingReddit(tmp_path, monkeypatch):
+    monkeypatch.setenv("REDDIT_CLIENT_ID", "id")
+    monkeypatch.setenv("REDDIT_CLIENT_SECRET", "secret")
+    RedditSource._token = None
+    seen = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request.url.host)
+        if request.url.path == "/api/v1/access_token":
+            return httpx.Response(200, json={"access_token": "tok"})
+        assert request.headers["Authorization"] == "Bearer tok"
+        return httpx.Response(200, json={"data": {"children": []}})
+
+    ctx = make_ctx(tmp_path, httpx.MockTransport(handler))
+    ctx.fetcher.respect_robots = True  # www.reddit.com robots.txt must not be consulted
+    await RedditSource(spec("r", type="reddit", options={"subreddit": "x"}), ctx.fetcher).fetch(
+        HOUR_AGO
+    )
+    assert seen == ["www.reddit.com", "oauth.reddit.com"]
+    RedditSource._token = None
+
+
+def test_Should_ParseStories_When_ParsingLobsters(ctx):
+    data = [
+        {
+            "short_id": "a",
+            "short_id_url": "https://lobste.rs/s/a",
+            "created_at": HOUR_AGO.isoformat(),
+            "title": "Rust 2.0",
+            "url": "https://blog.rust-lang.org/x",
+            "score": 40,
+            "comment_count": 12,
+            "description": "",
+            "comments_url": "https://lobste.rs/s/a/rust",
+            "tags": ["rust"],
+        }
+    ]
+    items = LobstersSource(spec("l", type="lobsters"), ctx.fetcher).parse(
+        data, NOW - timedelta(days=1)
+    )
+    assert items[0].url == "https://blog.rust-lang.org/x" and items[0].meta["points"] == 40
+
+
+def test_Should_SkipDraftsAndPrereleases_When_ParsingGitHubReleases(ctx):
+    data = [
+        {
+            "name": "v1.0",
+            "tag_name": "v1.0",
+            "html_url": "https://github.com/o/r/releases/v1.0",
+            "published_at": HOUR_AGO.isoformat(),
+            "draft": False,
+            "prerelease": False,
+            "body": "notes",
+        },
+        {
+            "name": "v1.1-rc",
+            "html_url": "u",
+            "published_at": HOUR_AGO.isoformat(),
+            "draft": False,
+            "prerelease": True,
+        },
+        {"name": "draft", "html_url": "u", "published_at": None, "draft": True},
+    ]
+    items = GitHubReleases(spec("g", type="github_releases"), ctx.fetcher).parse(
+        "o/r", data, NOW - timedelta(days=1)
+    )
+    assert [i.title for i in items] == ["o/r v1.0"]
+
+
+def test_Should_UseDomainAsOutletAndDropOld_When_ParsingGdelt(ctx):
+    data = json.loads((FIXTURES / "community/gdelt.json").read_text(encoding="utf-8"))
+    src = GdeltSource(
+        spec("gd", type="gdelt", lang="pt-BR", options={"sourcecountry": "BR"}), ctx.fetcher
+    )
+    items = src.parse(data, NOW - timedelta(hours=24))
+    assert len(items) == 2
+    assert items[0].source_name == "exemplo-noticias.com.br (GDELT)"
+
+
+async def test_Should_BuildThemeQuery_When_FetchingGdelt(tmp_path):
+    captured = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        captured["q"] = request.url.params["query"]
+        return httpx.Response(200, json={"articles": []})
+
+    ctx = make_ctx(tmp_path, httpx.MockTransport(handler))
+    src = GdeltSource(
+        spec(
+            "gd",
+            type="gdelt",
+            options={"sourcecountry": "BR", "themes": ["ECON_INFLATION", "ELECTION"]},
+        ),
+        ctx.fetcher,
+    )
+    await src.fetch(NOW - timedelta(hours=24))
+    assert captured["q"] == "sourcecountry:BR (theme:ECON_INFLATION OR theme:ELECTION)"
+
+
+HTML = """
+<ul class="news">
+  <li><a href="/noticias/1">Resolução nova sobre fundos</a><span class="d">27/11/2026</span>
+      <p>Resumo da norma.</p></li>
+  <li><a href="https://outro.gov.br/n/2">Consulta pública aberta</a><span class="d">26/11/2026</span></li>
+  <li><a href="/noticias/3">Notícia antiga</a><span class="d">01/01/2020</span></li>
+  <li><span>sem link</span></li>
+</ul>"""
+
+
+def test_Should_ExtractListEntriesWithSelectors_When_ScrapingHtml(ctx):
+    src = HtmlListSource(
+        spec(
+            "gov",
+            type="html_list",
+            options={
+                "item": "ul.news li",
+                "date": "span.d",
+                "date_format": "%d/%m/%Y",
+                "summary": "p",
+            },
+        ),
+        ctx.fetcher,
+    )
+    items = src.parse(HTML, "https://www.gov.br/x/", datetime(2026, 11, 1, tzinfo=UTC))
+    assert [i.url for i in items] == ["https://www.gov.br/noticias/1", "https://outro.gov.br/n/2"]
+    assert (
+        items[0].lede == "Resumo da norma."
+        and items[0].published_at.date().isoformat() == "2026-11-27"
+    )
+
+
+def test_Should_UseFetchTime_When_EntryHasNoDate(ctx):
+    src = HtmlListSource(spec("gov", type="html_list", options={"item": "ul.news li"}), ctx.fetcher)
+    items = src.parse(HTML, "https://www.gov.br/", datetime(2026, 11, 1, tzinfo=UTC))
+    assert len(items) == 3 and all(i.meta["undated"] for i in items)

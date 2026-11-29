@@ -34,14 +34,14 @@
   name: FRED API
   site: https://fred.stlouisfed.org
   type: fred
-  status: dead
+  status: unchecked
   tier: 1
   paywall: false
   lang: en
   country: US
   route: us-economy-fed
   checked_at: '2026-11-29'
-  note: 'ValueError: missing configuration: FRED_API_KEY (got None)'
+  note: 'missing configuration: FRED_API_KEY (got None)'
 - id: bls-release-calendar
   name: BLS release calendar (CPI, jobs)
   site: https://bls.gov
@@ -107,7 +107,7 @@
   name: SEC EDGAR (8-K, watchlist)
   site: https://sec.gov/edgar
   type: sec_edgar
-  status: dead
+  status: unchecked
   tier: 1
   paywall: false
   lang: en
@@ -117,7 +117,7 @@
   - us-regulatory
   official: true
   checked_at: '2026-11-29'
-  note: no items in the last 30 days
+  note: no watchlist tickers configured (watchlists.us)
 - id: cfpb-newsroom
   name: CFPB newsroom
   site: https://consumerfinance.gov
@@ -209,7 +209,7 @@
   name: Congress.gov API
   site: https://api.congress.gov
   type: congress
-  status: dead
+  status: unchecked
   tier: 2
   paywall: false
   lang: en
@@ -219,7 +219,7 @@
   - us-regulatory
   official: true
   checked_at: '2026-11-29'
-  note: 'ValueError: missing configuration: CONGRESS_API_KEY (got None)'
+  note: 'missing configuration: CONGRESS_API_KEY (got None)'
 - id: cbo
   name: CBO
   site: https://cbo.gov

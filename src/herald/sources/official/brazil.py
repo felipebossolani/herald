@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 
 from ...models import Item
 from ...text.match import fold
-from ..base import Source, clean_text, register
+from ..base import Source, clean_text, parse_date, register
 
 BRT = ZoneInfo("America/Sao_Paulo")
 IBGE_NEWS = "https://servicodados.ibge.gov.br/api/v3/noticias/"
@@ -175,6 +175,48 @@ class CVMFilings(Source):
                         "company": company,
                         "cnpj": row.get("CNPJ_Companhia"),
                     },
+                )
+            )
+        return out
+
+
+@register
+class GovBrNews(Source):
+    """News of a gov.br agency through the public Plone REST search endpoint (the HTML
+    listing is rendered by JavaScript). options: org (e.g. "anpd"), path
+    (e.g. "pt-br/assuntos/noticias")."""
+
+    type = "govbr_news"
+
+    async def fetch(self, since: datetime) -> list[Item]:
+        o = self.spec.options
+        url = f"https://www.gov.br/{o['org']}/++api++/{o['path'].strip('/')}/@search"
+        data = await self.fetcher.get_json(
+            url,
+            params={
+                "portal_type": "News Item",
+                "sort_on": "effective",
+                "sort_order": "descending",
+                "b_size": 20,
+                "metadata_fields": "effective",
+            },
+            headers={"Accept": "application/json"},
+        )
+        return self.parse(data, since)
+
+    def parse(self, data: dict, since: datetime) -> list[Item]:
+        out = []
+        for r in data.get("items", []):
+            published = parse_date(r.get("effective"))
+            if published is None or published < since or not r.get("title"):
+                continue
+            out.append(
+                self.item(
+                    title=r["title"],
+                    url=r["@id"].replace("/++api++", ""),
+                    published_at=published,
+                    lede=clean_text(r.get("description"), 800),
+                    meta={"full_text": True},
                 )
             )
         return out

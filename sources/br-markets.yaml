@@ -202,14 +202,14 @@
   name: UOL Economia
   site: https://economia.uol.com.br
   type: rss
-  status: blocked
+  status: no_feed
   tier: 2
   paywall: false
   lang: pt-BR
   country: BR
   route: *id001
   checked_at: '2026-11-29'
-  note: site HTTP 403
+  note: no RSS/Atom feed found
 - id: cnn-brasil-economia
   name: CNN Brasil Economia
   site: https://cnnbrasil.com.br/economia

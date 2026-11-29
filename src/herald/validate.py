@@ -100,7 +100,9 @@ async def check_feed(fetcher: Fetcher, url: str, now: datetime) -> Check:
         return Check("blocked", url, note="robots.txt disallows this URL")
     except httpx.HTTPStatusError as e:
         code = e.response.status_code
-        return Check("blocked" if code in (401, 403, 429) else "dead", url, note=f"HTTP {code}")
+        if code == 429:
+            return Check("unchecked", url, note="rate limited (HTTP 429); retry later")
+        return Check("blocked" if code in (401, 403) else "dead", url, note=f"HTTP {code}")
     except Exception as e:
         return Check("dead", url, note=f"{type(e).__name__}: {e}"[:160])
     feed = parse_feed(resp.content)
@@ -175,8 +177,10 @@ async def resolve_rss(fetcher: Fetcher, spec: SourceSpec, now: datetime) -> Chec
 
 async def check_plugin(fetcher: Fetcher, spec: SourceSpec, now: datetime) -> Check:
     cls = SOURCES.get(spec.type)
-    if cls is None:
-        return Check("unchecked", spec.feed_url, note=f"no plugin for type '{spec.type}' yet")
+    if cls is None:  # keep a status set by hand (e.g. blocked) with its explanation
+        if spec.status not in ("ok", "unchecked") and spec.note:
+            return Check(spec.status, spec.feed_url, spec.last_item_at, spec.note)
+        return Check("unchecked", spec.feed_url, note=f"no plugin for type '{spec.type}'")
     try:
         items = await asyncio.wait_for(
             cls(spec, fetcher).fetch(now - timedelta(days=FRESH_DAYS)), 180
@@ -185,8 +189,10 @@ async def check_plugin(fetcher: Fetcher, spec: SourceSpec, now: datetime) -> Che
         return Check("blocked", spec.feed_url, note=f"robots.txt disallows {e}"[:200])
     except httpx.HTTPStatusError as e:
         code = e.response.status_code
+        if code == 429:
+            return Check("unchecked", spec.feed_url, note="rate limited (HTTP 429); retry later")
         return Check(
-            "blocked" if code in (401, 403, 429) else "dead", spec.feed_url, note=f"HTTP {code}"
+            "blocked" if code in (401, 403) else "dead", spec.feed_url, note=f"HTTP {code}"
         )
     except ValueError as e:
         if "configur" in str(e):
@@ -292,9 +298,9 @@ def render_report(specs: list[SourceSpec]) -> str:
         "| `scrape_needed` | Official site without a feed; needs the `html_list` plugin "
         "with CSS selectors |",
         "| `dead` | Feed stale (newest item older than 30 days), unreachable, or erroring |",
-        "| `blocked` | robots.txt or the server (HTTP 401/403/429) refuses automated access; "
+        "| `blocked` | robots.txt or the server (HTTP 401/403) refuses automated access; "
         "Herald does not work around it |",
-        "| `unchecked` | Not validated yet (plugin pending) |",
+        "| `unchecked` | Not validated: credentials not configured, or rate-limited during the check |",
         "",
         "## Summary",
         "",

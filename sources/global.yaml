@@ -88,7 +88,7 @@
   name: IMF news
   site: https://imf.org
   type: rss
-  status: scrape_needed
+  status: no_feed
   tier: 2
   paywall: false
   lang: en
@@ -98,19 +98,19 @@
     feed_candidates:
     - https://www.imf.org/en/News/rss?language=eng
   checked_at: '2026-11-29'
-  note: site HTTP 404
+  note: automated clients get a stale static page (newest item weeks old); RSS URLs return 404
 - id: world-bank-news
   name: World Bank news
   site: https://worldbank.org
   type: rss
-  status: scrape_needed
+  status: no_feed
   tier: 3
   paywall: false
   lang: en
   route: global-macro
   official: true
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  note: no feed; only an undated, hand-picked 'featured' carousel is server-rendered
 - id: oecd
   name: OECD
   site: https://oecd.org

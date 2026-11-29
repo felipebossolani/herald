@@ -256,3 +256,32 @@ def test_Should_MapFredReleaseIds_When_ParsingBlsDates(ctx):
 async def test_Should_SkipFredCalendars_When_NoApiKey(tmp_path, monkeypatch):
     monkeypatch.delenv("FRED_API_KEY", raising=False)
     assert await BLS(make_ctx(tmp_path)).upcoming(date.today(), 7) == []
+
+
+def test_Should_ParsePloneSearchResults_When_FetchingGovBrNews(ctx):
+    from herald.sources.official.brazil import GovBrNews
+
+    now = datetime.now(UTC)
+    data = {
+        "items": [
+            {
+                "@id": "https://www.gov.br/anpd/++api++/pt-br/assuntos/noticias/nova-resolucao",
+                "title": "ANPD publica nova resolução",
+                "description": "Texto.",
+                "effective": now.isoformat(),
+            },
+            {
+                "@id": "https://www.gov.br/anpd/++api++/pt-br/assuntos/noticias/velha",
+                "title": "Antiga",
+                "effective": "2020-01-01T10:00:00+00:00",
+            },
+        ]
+    }
+    src = GovBrNews(
+        spec("anpd", type="govbr_news", options={"org": "anpd", "path": "pt-br/assuntos/noticias"}),
+        ctx.fetcher,
+    )
+    items = src.parse(data, now - timedelta(days=1))
+    assert [i.url for i in items] == [
+        "https://www.gov.br/anpd/pt-br/assuntos/noticias/nova-resolucao"
+    ]

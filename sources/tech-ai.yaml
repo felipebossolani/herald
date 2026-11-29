@@ -241,26 +241,48 @@
   name: Lobsters
   site: https://lobste.rs
   type: lobsters
-  status: unchecked
+  status: blocked
   tier: 2
   paywall: false
   lang: en
   country: US
   route: global-tech-ai
   checked_at: '2026-11-29'
-  note: no plugin for type 'lobsters' yet
+  note: robots.txt disallows https://lobste.rs/hottest.json
 - id: github-trending
   name: GitHub Trending
   site: https://github.com/trending
   type: github_trending
-  status: unchecked
+  status: ok
   tier: 2
   paywall: false
   lang: en
   country: US
   route: global-tech-ai
   checked_at: '2026-11-29'
-  note: no plugin for type 'github_trending' yet
+  last_item_at: '2026-11-29'
+  note: 15 items in 30 days
+- id: github-releases
+  name: GitHub releases (selected repos)
+  site: https://github.com
+  type: github_releases
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  route: global-tech-ai
+  options:
+    repos:
+    - python/cpython
+    - astral-sh/uv
+    - pytorch/pytorch
+    - vllm-project/vllm
+    - ollama/ollama
+    - kubernetes/kubernetes
+    - dotnet/runtime
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-26'
+  note: 18 items in 30 days
 - id: product-hunt
   name: Product Hunt
   site: https://producthunt.com

@@ -2,7 +2,7 @@
   name: Diário Oficial da União
   site: https://in.gov.br
   type: dou
-  status: unchecked
+  status: blocked
   tier: 1
   paywall: false
   lang: pt-BR
@@ -10,12 +10,12 @@
   route: br-regulatory
   official: true
   checked_at: '2026-11-29'
-  note: no plugin for type 'dou' yet
+  note: in.gov.br returns HTTP 404 to automated clients and INLABS bulk XML requires a login; no plugin in v1
 - id: cvm-noticias
   name: CVM notícias
   site: https://gov.br/cvm
-  type: rss
-  status: no_feed
+  type: govbr_news
+  status: ok
   tier: 1
   paywall: false
   lang: pt-BR
@@ -24,10 +24,11 @@
   - br-regulatory
   - br-markets
   options:
-    feed_candidates:
-    - https://www.gov.br/cvm/pt-br/assuntos/noticias/RSS
+    org: cvm
+    path: pt-br/assuntos/noticias
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-27'
+  note: 20 items in 30 days
 - id: cvm-dados-abertos
   name: CVM dados abertos (fatos relevantes, ENET/RAD)
   site: https://dados.cvm.gov.br
@@ -48,7 +49,8 @@
   name: CVM audiências públicas
   site: https://conteudo.cvm.gov.br
   type: rss
-  status: scrape_needed
+  feed_url: https://conteudo.cvm.gov.br/feed/audiencias.xml
+  status: ok
   tier: 2
   paywall: false
   lang: pt-BR
@@ -56,7 +58,7 @@
   route: br-regulatory
   official: true
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-09'
 - id: banco-central-noticias-e-notas
   name: Banco Central notícias e notas
   site: https://bcb.gov.br
@@ -139,7 +141,7 @@
   name: BCB estatísticas Pix
   site: https://bcb.gov.br/estabilidadefinanceira/pix
   type: bcb_pix
-  status: unchecked
+  status: no_feed
   tier: 2
   paywall: false
   lang: pt-BR
@@ -147,27 +149,58 @@
   route: br-fintech
   official: true
   checked_at: '2026-11-29'
-  note: no plugin for type 'bcb_pix' yet
+  note: monthly Pix statistics are dashboards/Olinda datasets without release dates; no plugin in v1 (Pix news arrives via
+    BCB notes and normativos)
 - id: b3-noticias-e-oficios-circulares
   name: B3 notícias e ofícios circulares
   site: https://b3.com.br
-  type: rss
-  status: scrape_needed
+  type: html_list
+  status: ok
   tier: 1
   paywall: false
   lang: pt-BR
   country: BR
-  route:
+  route: &id001
   - br-markets
   - br-regulatory
   official: true
+  options:
+    list_url: https://www.b3.com.br/pt_br/noticias/
+    item: main#noticias a#link-noticia
+    title: .card p:last-of-type
+    date: .card p:first-of-type
+    date_format: '%d/%m/%Y'
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-27'
+  note: 9 items in 30 days
+- id: b3-oficios-circulares
+  name: B3 ofícios circulares
+  site: https://b3.com.br
+  type: html_list
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: *id001
+  official: true
+  full_text: false
+  options:
+    list_url: https://www.b3.com.br/pt_br/regulacao/oficios-e-comunicados/oficios-e-comunicados/
+    item: ul.accordion.list > li.accordion-navigation
+    link: a[title]
+    title: p.secondary-text
+    date: .least-content
+    date_format: '%d/%m/%y'
+    summary: p.resumo-oficio
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-26'
+  note: 10 items in 30 days
 - id: anbima
   name: ANBIMA
   site: https://anbima.com.br
-  type: rss
-  status: scrape_needed
+  type: html_list
+  status: ok
   tier: 1
   paywall: false
   lang: pt-BR
@@ -176,21 +209,32 @@
   - br-markets
   - br-regulatory
   official: true
+  options:
+    list_url: https://www.anbima.com.br/pt_br/pagina-inicial.htm
+    item: div.ultimas-noticias div.noticia-unitaria
+    link: p a
+    date: small
+    date_format: '%d/%m/%Y'
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-26'
+  note: 10 items in 30 days
 - id: tesouro-nacional-tesouro-direto
   name: Tesouro Nacional / Tesouro Direto
-  site: https://tesourotransparente.gov.br
-  type: tesouro
-  status: unchecked
+  site: https://www.gov.br/tesouronacional
+  type: rss
+  status: scrape_needed
   tier: 2
   paywall: false
   lang: pt-BR
   country: BR
   route: br-economy
   official: true
+  options:
+    feed_candidates:
+    - https://www.gov.br/tesouronacional/pt-br/noticias/RSS
+    - https://www.gov.br/tesouronacional/pt-br/assuntos/noticias/RSS
   checked_at: '2026-11-29'
-  note: no plugin for type 'tesouro' yet
+  note: no RSS/Atom feed found
 - id: ministerio-da-fazenda
   name: Ministério da Fazenda
   site: https://gov.br/fazenda
@@ -235,7 +279,7 @@
   - br-politics
   - br-regulatory
   checked_at: '2026-11-29'
-  last_item_at: '2026-11-29'
+  last_item_at: '2026-11-27'
 - id: ibge-noticias-e-calendario
   name: IBGE notícias e calendário
   site: https://agenciadenoticias.ibge.gov.br
@@ -271,7 +315,8 @@
   name: IPEA
   site: https://ipea.gov.br
   type: rss
-  status: scrape_needed
+  feed_url: https://www.ipea.gov.br/portal/categorias/45-todas-as-noticias/noticias?format=feed&type=rss
+  status: ok
   tier: 3
   paywall: false
   lang: pt-BR
@@ -279,7 +324,7 @@
   route: br-economy
   official: true
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-27'
 - id: fgv-ibre
   name: FGV IBRE (IGP-M, confiança)
   site: https://portalibre.fgv.br
@@ -296,7 +341,7 @@
   name: Câmara dados abertos
   site: https://dadosabertos.camara.leg.br
   type: camara
-  status: dead
+  status: ok
   tier: 2
   paywall: false
   lang: pt-BR
@@ -306,7 +351,8 @@
   - br-regulatory
   official: true
   checked_at: '2026-11-29'
-  note: 'AttributeError: ''NoneType'' object has no attribute ''rsplit'''
+  last_item_at: '2026-11-26'
+  note: 50 items in 30 days
 - id: senado-dados-abertos
   name: Senado dados abertos
   site: https://legis.senado.leg.br/dadosabertos
@@ -327,7 +373,8 @@
   name: STF notícias
   site: https://portal.stf.jus.br
   type: rss
-  status: scrape_needed
+  feed_url: https://noticias.stf.jus.br/feed/?post_type=postsnoticias
+  status: ok
   tier: 2
   paywall: false
   lang: pt-BR
@@ -336,16 +383,14 @@
   - br-politics
   - br-regulatory
   official: true
-  options:
-    feed_candidates:
-    - https://portal.stf.jus.br/rss/rss.asp
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-28'
 - id: stj-noticias
   name: STJ notícias
   site: https://stj.jus.br
   type: rss
-  status: scrape_needed
+  feed_url: https://res.stj.jus.br/hrestp-c-portalp/RSS.xml
+  status: ok
   tier: 3
   paywall: false
   lang: pt-BR
@@ -353,7 +398,7 @@
   route: br-regulatory
   official: true
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-27'
 - id: tcu
   name: TCU
   site: https://portal.tcu.gov.br
@@ -384,8 +429,8 @@
 - id: anpd
   name: ANPD (LGPD)
   site: https://gov.br/anpd
-  type: rss
-  status: no_feed
+  type: govbr_news
+  status: ok
   tier: 2
   paywall: false
   lang: pt-BR
@@ -394,45 +439,48 @@
   - br-regulatory
   - br-tech-startups
   options:
-    feed_candidates:
-    - https://www.gov.br/anpd/pt-br/assuntos/noticias/RSS
+    org: anpd
+    path: pt-br/assuntos/noticias
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-27'
+  note: 20 items in 30 days
 - id: susep
   name: SUSEP
   site: https://gov.br/susep
-  type: rss
-  status: no_feed
+  type: govbr_news
+  status: ok
   tier: 3
   paywall: false
   lang: pt-BR
   country: BR
   route: br-regulatory
   options:
-    feed_candidates:
-    - https://www.gov.br/susep/pt-br/central-de-conteudos/noticias/RSS
+    org: susep
+    path: pt-br/central-de-conteudos/noticias
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-28'
+  note: 20 items in 30 days
 - id: previc
   name: PREVIC
   site: https://gov.br/previc
-  type: rss
-  status: no_feed
+  type: govbr_news
+  status: ok
   tier: 3
   paywall: false
   lang: pt-BR
   country: BR
   route: br-regulatory
   options:
-    feed_candidates:
-    - https://www.gov.br/previc/pt-br/noticias/RSS
+    org: previc
+    path: pt-br/noticias
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-25'
+  note: 10 items in 30 days
 - id: anatel
   name: ANATEL
   site: https://gov.br/anatel
-  type: rss
-  status: no_feed
+  type: govbr_news
+  status: ok
   tier: 3
   paywall: false
   lang: pt-BR
@@ -441,15 +489,16 @@
   - br-regulatory
   - br-tech-startups
   options:
-    feed_candidates:
-    - https://www.gov.br/anatel/pt-br/assuntos/noticias/RSS
+    org: anatel
+    path: pt-br/assuntos/noticias
   checked_at: '2026-11-29'
-  note: no RSS/Atom feed found
+  last_item_at: '2026-11-27'
+  note: 20 items in 30 days
 - id: portal-da-transparencia-api
   name: Portal da Transparência API
   site: https://portaldatransparencia.gov.br
   type: transparencia
-  status: unchecked
+  status: no_feed
   tier: 3
   paywall: false
   lang: pt-BR
@@ -457,4 +506,4 @@
   route: br-regulatory
   official: true
   checked_at: '2026-11-29'
-  note: no plugin for type 'transparencia' yet
+  note: API needs a key and exposes spending records, not news; no plugin in v1

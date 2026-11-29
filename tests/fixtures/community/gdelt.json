@@ -1,0 +1,34 @@
+{
+ "articles": [
+  {
+   "url": "https://www.exemplo-noticias.com.br/economia/ipca-novembro",
+   "url_mobile": "",
+   "title": "IPCA-15 de novembro desacelera",
+   "seendate": "20261129T152230Z",
+   "socialimage": "",
+   "domain": "exemplo-noticias.com.br",
+   "language": "Portuguese",
+   "sourcecountry": "Brazil"
+  },
+  {
+   "url": "https://www.outro-portal.com.br/mercados/juros-futuros",
+   "url_mobile": "",
+   "title": "Juros futuros recuam após dado de inflação",
+   "seendate": "20261129T122230Z",
+   "socialimage": "",
+   "domain": "outro-portal.com.br",
+   "language": "Portuguese",
+   "sourcecountry": "Brazil"
+  },
+  {
+   "url": "https://www.velho.com.br/a",
+   "url_mobile": "",
+   "title": "Notícia antiga",
+   "seendate": "20261125T132230Z",
+   "socialimage": "",
+   "domain": "velho.com.br",
+   "language": "Portuguese",
+   "sourcecountry": "Brazil"
+  }
+ ]
+}

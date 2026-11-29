@@ -13,7 +13,7 @@
     subreddit: brasil
     min_score: 200
   checked_at: '2026-11-29'
-  note: no plugin for type 'reddit' yet
+  note: 'missing configuration: REDDIT_CLIENT_ID (got None)'
 - id: r-investimentos
   name: r/investimentos
   site: https://www.reddit.com/r/investimentos
@@ -28,7 +28,7 @@
     subreddit: investimentos
     min_score: 30
   checked_at: '2026-11-29'
-  note: no plugin for type 'reddit' yet
+  note: 'missing configuration: REDDIT_CLIENT_ID (got None)'
 - id: r-farialimabets
   name: r/farialimabets
   site: https://www.reddit.com/r/farialimabets
@@ -43,7 +43,7 @@
     subreddit: farialimabets
     min_score: 100
   checked_at: '2026-11-29'
-  note: no plugin for type 'reddit' yet
+  note: 'missing configuration: REDDIT_CLIENT_ID (got None)'
 - id: r-brdev
   name: r/brdev
   site: https://www.reddit.com/r/brdev
@@ -58,7 +58,7 @@
     subreddit: brdev
     min_score: 50
   checked_at: '2026-11-29'
-  note: no plugin for type 'reddit' yet
+  note: 'missing configuration: REDDIT_CLIENT_ID (got None)'
 - id: r-fintech
   name: r/fintech
   site: https://www.reddit.com/r/fintech
@@ -72,7 +72,7 @@
     subreddit: fintech
     min_score: 20
   checked_at: '2026-11-29'
-  note: no plugin for type 'reddit' yet
+  note: 'missing configuration: REDDIT_CLIENT_ID (got None)'
 - id: r-investing
   name: r/investing
   site: https://www.reddit.com/r/investing
@@ -87,7 +87,7 @@
     subreddit: investing
     min_score: 300
   checked_at: '2026-11-29'
-  note: no plugin for type 'reddit' yet
+  note: 'missing configuration: REDDIT_CLIENT_ID (got None)'
 - id: r-economics
   name: r/economics
   site: https://www.reddit.com/r/economics
@@ -102,7 +102,7 @@
     subreddit: economics
     min_score: 300
   checked_at: '2026-11-29'
-  note: no plugin for type 'reddit' yet
+  note: 'missing configuration: REDDIT_CLIENT_ID (got None)'
 - id: r-machinelearning
   name: r/MachineLearning
   site: https://www.reddit.com/r/MachineLearning
@@ -116,7 +116,7 @@
     subreddit: MachineLearning
     min_score: 100
   checked_at: '2026-11-29'
-  note: no plugin for type 'reddit' yet
+  note: 'missing configuration: REDDIT_CLIENT_ID (got None)'
 - id: r-localllama
   name: r/LocalLLaMA
   site: https://www.reddit.com/r/LocalLLaMA
@@ -130,7 +130,7 @@
     subreddit: LocalLLaMA
     min_score: 200
   checked_at: '2026-11-29'
-  note: no plugin for type 'reddit' yet
+  note: 'missing configuration: REDDIT_CLIENT_ID (got None)'
 - id: r-programming
   name: r/programming
   site: https://www.reddit.com/r/programming
@@ -144,7 +144,7 @@
     subreddit: programming
     min_score: 300
   checked_at: '2026-11-29'
-  note: no plugin for type 'reddit' yet
+  note: 'missing configuration: REDDIT_CLIENT_ID (got None)'
 - id: r-technology
   name: r/technology
   site: https://www.reddit.com/r/technology
@@ -158,7 +158,7 @@
     subreddit: technology
     min_score: 1000
   checked_at: '2026-11-29'
-  note: no plugin for type 'reddit' yet
+  note: 'missing configuration: REDDIT_CLIENT_ID (got None)'
 - id: google-news-br
   name: Google News (pt-BR)
   site: https://news.google.com
@@ -233,17 +233,20 @@
   options:
     sourcecountry: BR
     themes:
-    - ECON_*
-    - TAX_*
+    - ECON_INFLATION
+    - ECON_INTEREST_RATES
+    - ECON_STOCKMARKET
+    - ECON_TAXATION
+    - ECON_DEBT
     - ELECTION
     max_records: 75
   checked_at: '2026-11-29'
-  note: no plugin for type 'gdelt' yet
+  note: rate limited (HTTP 429); retry later
 - id: gdelt-us
   name: GDELT (United States)
   site: https://www.gdeltproject.org
   type: gdelt
-  status: unchecked
+  status: ok
   tier: 2
   lang: en
   country: US
@@ -254,8 +257,11 @@
   options:
     sourcecountry: US
     themes:
-    - ECON_*
+    - ECON_INFLATION
+    - ECON_INTEREST_RATES
+    - ECON_STOCKMARKET
     - ELECTION
     max_records: 75
   checked_at: '2026-11-29'
-  note: no plugin for type 'gdelt' yet
+  last_item_at: '2026-11-29'
+  note: 75 items in 30 days
