@@ -1,0 +1,183 @@
+- id: the-economist
+  name: The Economist
+  site: https://economist.com
+  type: rss
+  feed_url: https://www.economist.com/latest/rss.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  route: global-macro
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: reuters-world
+  name: Reuters World
+  site: https://reuters.com/world
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  route: global-macro
+  checked_at: '2026-11-29'
+  note: robots.txt disallows the site page
+- id: bbc-world
+  name: BBC World
+  site: https://bbc.com/news/world
+  type: rss
+  feed_url: https://feeds.bbci.co.uk/news/world/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  route: global-macro
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: politico-europe
+  name: Politico Europe
+  site: https://politico.eu
+  type: rss
+  feed_url: https://www.politico.eu/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  route: global-macro
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: ecb-press
+  name: ECB press
+  site: https://ecb.europa.eu
+  type: rss
+  feed_url: https://www.ecb.europa.eu/rss/press.html
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  route: global-macro
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-28'
+- id: bank-of-england-news
+  name: Bank of England news
+  site: https://bankofengland.co.uk
+  type: rss
+  feed_url: https://www.bankofengland.co.uk/rss/news
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  route: global-macro
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-26'
+- id: bis
+  name: BIS
+  site: https://bis.org
+  type: rss
+  feed_url: https://www.bis.org/doclist/all_pressrels.rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  route: global-macro
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-25'
+- id: imf-news
+  name: IMF news
+  site: https://imf.org
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: en
+  route: global-macro
+  official: true
+  options:
+    feed_candidates:
+    - https://www.imf.org/en/News/rss?language=eng
+  checked_at: '2026-11-29'
+  note: site HTTP 404
+- id: world-bank-news
+  name: World Bank news
+  site: https://worldbank.org
+  type: rss
+  status: scrape_needed
+  tier: 3
+  paywall: false
+  lang: en
+  route: global-macro
+  official: true
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found
+- id: oecd
+  name: OECD
+  site: https://oecd.org
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  route: global-macro
+  official: true
+  checked_at: '2026-11-29'
+  note: site HTTP 403
+- id: nikkei-asia
+  name: Nikkei Asia
+  site: https://asia.nikkei.com
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: true
+  lang: en
+  route: global-macro
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found
+- id: americas-quarterly
+  name: Americas Quarterly
+  site: https://americasquarterly.org
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  route: global-macro
+  checked_at: '2026-11-29'
+  note: site HTTP 403
+- id: mercopress
+  name: MercoPress
+  site: https://en.mercopress.com
+  type: rss
+  feed_url: https://en.mercopress.com/rss/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  route: global-macro
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-28'
+- id: el-pais-america
+  name: El País América
+  site: https://elpais.com/america
+  type: rss
+  feed_url: https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/america/portada
+  status: ok
+  tier: 3
+  paywall: false
+  lang: es
+  route: global-macro
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: buenos-aires-times
+  name: Buenos Aires Times
+  site: https://batimes.com.ar
+  type: rss
+  feed_url: https://batimes.com.ar/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  route: global-macro
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-28'

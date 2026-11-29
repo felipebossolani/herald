@@ -40,14 +40,54 @@ def build_parser() -> argparse.ArgumentParser:
     hist.add_argument("--profile")
 
     sub.add_parser("runs", help="list recent runs")
+
+    src = sub.add_parser("sources", help="validate the source catalog and write the report")
+    src.add_argument("action", choices=["validate", "report"])
+    src.add_argument("--only", action="append", help="validate only these source ids")
+    src.add_argument("--status", action="append", help="validate only entries with this status")
+    src.add_argument("--report", default="docs/sources-report.md")
     return p
+
+
+def sources_command(cfg, args) -> int:
+    from datetime import date
+    from pathlib import Path
+
+    from .catalog import load_catalog
+    from .http import Fetcher
+    from .validate import apply_results, render_report, validate_specs
+
+    specs = load_catalog(cfg)
+    if args.action == "validate":
+        todo = [
+            s
+            for s in specs
+            if (not args.only or s.id in args.only) and (not args.status or s.status in args.status)
+        ]
+
+        async def go():
+            async with Fetcher(cfg.sources.user_agent, cfg.sources.rate_limit) as fetcher:
+                return await validate_specs(todo, fetcher)
+
+        results = asyncio.run(go())
+        for file in {s.file for s in todo}:
+            for pattern in cfg.sources.catalog:
+                path = cfg.path(pattern).parent / file
+                if path.exists():
+                    apply_results(path, results, date.today())
+                    break
+        specs = load_catalog(cfg)
+    Path(args.report).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.report).write_text(render_report(specs) + "\n", encoding="utf-8")
+    print(f"report written to {args.report}")
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     parser = build_parser()
     # `herald --hours 12` is shorthand for `herald run --hours 12`
-    if not any(a in ("run", "history", "runs", "-h", "--help") for a in argv):
+    if not any(a in ("run", "history", "runs", "sources", "-h", "--help") for a in argv):
         argv = _insert_run(argv)
     args = parser.parse_args(argv)
     logging.basicConfig(
@@ -65,6 +105,8 @@ def main(argv: list[str] | None = None) -> int:
         for row in store.search_history(args.query, args.days, args.profile):
             print(json.dumps(row, ensure_ascii=False))
         return 0
+    if args.command == "sources":
+        return sources_command(cfg, args)
     if args.command == "runs":
         for row in open_store(cfg).list_runs():
             print(json.dumps(row))

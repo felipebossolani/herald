@@ -1,0 +1,261 @@
+- id: fintech-business-weekly
+  name: Fintech Business Weekly (Jason Mikula)
+  site: https://fintechbusinessweekly.substack.com
+  type: rss
+  feed_url: https://fintechbusinessweekly.substack.com/feed
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route: global-fintech-crypto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: this-week-in-fintech
+  name: This Week in Fintech
+  site: https://thisweekinfintech.com
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route: global-fintech-crypto
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found
+- id: fintech-takes
+  name: Fintech Takes (Alex Johnson)
+  site: https://fintechtakes.com
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route: global-fintech-crypto
+  checked_at: '2026-11-29'
+  note: site HTTP 403
+- id: fintech-brainfood
+  name: Fintech Brainfood (Simon Taylor)
+  site: https://fintechbrainfood.com
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route: global-fintech-crypto
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found
+- id: popular-fintech
+  name: Popular Fintech
+  site: https://popularfintech.com
+  type: rss
+  feed_url: https://www.popularfintech.com/feed
+  status: dead
+  tier: 3
+  paywall: false
+  lang: en
+  country: US
+  route: global-fintech-crypto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-04-19'
+  note: 'stale feed: newest item 2026-04-19'
+- id: payments-dive
+  name: Payments Dive
+  site: https://paymentsdive.com
+  type: rss
+  feed_url: https://www.paymentsdive.com/feeds/news/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route: global-fintech-crypto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-25'
+- id: banking-dive
+  name: Banking Dive
+  site: https://bankingdive.com
+  type: rss
+  feed_url: https://www.bankingdive.com/feeds/news/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route: global-fintech-crypto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-25'
+- id: american-banker
+  name: American Banker
+  site: https://americanbanker.com
+  type: rss
+  feed_url: https://www.americanbanker.com/feed?rss=true
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: US
+  route: global-fintech-crypto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-28'
+- id: pymnts
+  name: PYMNTS
+  site: https://pymnts.com
+  type: rss
+  feed_url: https://www.pymnts.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route: global-fintech-crypto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-28'
+- id: tearsheet
+  name: Tearsheet
+  site: https://tearsheet.co
+  type: rss
+  feed_url: https://tearsheet.co/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route: global-fintech-crypto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-24'
+- id: the-financial-brand
+  name: The Financial Brand
+  site: https://thefinancialbrand.com
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  country: US
+  route: global-fintech-crypto
+  checked_at: '2026-11-29'
+  note: site HTTP 403
+- id: finextra
+  name: Finextra
+  site: https://finextra.com
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route: global-fintech-crypto
+  checked_at: '2026-11-29'
+  note: site HTTP 403
+- id: a16z-fintech
+  name: a16z fintech
+  site: https://a16z.com/fintech
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route: global-fintech-crypto
+  options:
+    feed_candidates:
+    - https://a16z.com/fintech/feed/
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found
+- id: stripe-blog
+  name: Stripe blog
+  site: https://stripe.com/blog
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route: global-fintech-crypto
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found
+- id: plaid-blog
+  name: Plaid blog
+  site: https://plaid.com/blog
+  type: rss
+  feed_url: https://plaid.com/blog/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: US
+  route: global-fintech-crypto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-18'
+- id: coindesk
+  name: CoinDesk
+  site: https://coindesk.com
+  type: rss
+  feed_url: https://www.coindesk.com/arc/outboundfeeds/rss/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route: global-fintech-crypto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: the-block
+  name: The Block
+  site: https://theblock.co
+  type: rss
+  feed_url: https://www.theblock.co/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route: global-fintech-crypto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-28'
+- id: decrypt
+  name: Decrypt
+  site: https://decrypt.co
+  type: rss
+  feed_url: https://decrypt.co/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route: global-fintech-crypto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: blockworks
+  name: Blockworks
+  site: https://blockworks.co
+  type: rss
+  feed_url: https://blockworks.co/feed
+  status: dead
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route: global-fintech-crypto
+  options:
+    feed_candidates:
+    - https://blockworks.co/feed
+  checked_at: '2026-11-29'
+  last_item_at: '2026-01-07'
+  note: 'stale feed: newest item 2026-01-07'
+- id: bankless
+  name: Bankless
+  site: https://bankless.com
+  type: rss
+  feed_url: https://www.bankless.com/rss/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: US
+  route: global-fintech-crypto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-26'

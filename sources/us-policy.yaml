@@ -1,0 +1,359 @@
+- id: federal-reserve-press-releases
+  name: Federal Reserve press releases
+  site: https://federalreserve.gov
+  type: rss
+  feed_url: https://www.federalreserve.gov/feeds/press_all.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - us-economy-fed
+  - us-regulatory
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-25'
+- id: fomc-calendar-and-statements
+  name: FOMC calendar and statements
+  site: https://federalreserve.gov/monetarypolicy
+  type: rss
+  feed_url: https://www.federalreserve.gov/feeds/press_monetary.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - us-economy-fed
+  - us-markets
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-24'
+- id: fred-api
+  name: FRED API
+  site: https://fred.stlouisfed.org
+  type: fred
+  status: dead
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route: us-economy-fed
+  checked_at: '2026-11-29'
+  note: 'ValueError: missing configuration: FRED_API_KEY (got None)'
+- id: bls-release-calendar
+  name: BLS release calendar (CPI, jobs)
+  site: https://bls.gov
+  type: rss
+  feed_url: https://www.bls.gov/feed/bls_latest.rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route: us-economy-fed
+  official: true
+  options:
+    feed_candidates:
+    - https://www.bls.gov/feed/bls_latest.rss
+  checked_at: '2026-11-29'
+  note: HTTP 403
+- id: bea
+  name: BEA (GDP, PCE)
+  site: https://bea.gov
+  type: rss
+  feed_url: https://bea.gov/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route: us-economy-fed
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-25'
+- id: us-treasury-press
+  name: US Treasury press
+  site: https://home.treasury.gov
+  type: rss
+  feed_url: https://home.treasury.gov/index.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - us-economy-fed
+  - us-regulatory
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-25'
+- id: sec-press-releases
+  name: SEC press releases
+  site: https://sec.gov/news
+  type: rss
+  feed_url: https://www.sec.gov/news/pressreleases.rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route: us-regulatory
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-25'
+- id: sec-edgar
+  name: SEC EDGAR (8-K, watchlist)
+  site: https://sec.gov/edgar
+  type: sec_edgar
+  status: dead
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - us-markets
+  - us-regulatory
+  official: true
+  checked_at: '2026-11-29'
+  note: no items in the last 30 days
+- id: cfpb-newsroom
+  name: CFPB newsroom
+  site: https://consumerfinance.gov
+  type: rss
+  feed_url: https://www.consumerfinance.gov/about-us/newsroom/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - us-regulatory
+  - global-fintech-crypto
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-25'
+- id: occ-news
+  name: OCC news
+  site: https://occ.gov
+  type: rss
+  feed_url: https://www.occ.gov/rss/occ_news.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route: us-regulatory
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-25'
+- id: fdic-news
+  name: FDIC news
+  site: https://fdic.gov
+  type: rss
+  feed_url: https://fdic.gov/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route: us-regulatory
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-16'
+- id: finra-news
+  name: FINRA news
+  site: https://finra.org
+  type: rss
+  feed_url: https://finra.org/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: US
+  route: us-regulatory
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-12'
+- id: cftc-press
+  name: CFTC press
+  site: https://cftc.gov
+  type: rss
+  feed_url: https://www.cftc.gov/RSS/RSSGP/rssgp.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - us-regulatory
+  - global-fintech-crypto
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-23'
+- id: federal-register-api
+  name: Federal Register API
+  site: https://federalregister.gov
+  type: federal_register
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route: us-regulatory
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-30'
+  note: 28 items in 30 days
+- id: congress-gov-api
+  name: Congress.gov API
+  site: https://api.congress.gov
+  type: congress
+  status: dead
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - us-politics
+  - us-regulatory
+  official: true
+  checked_at: '2026-11-29'
+  note: 'ValueError: missing configuration: CONGRESS_API_KEY (got None)'
+- id: cbo
+  name: CBO
+  site: https://cbo.gov
+  type: rss
+  feed_url: https://www.cbo.gov/publications/all/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - us-economy-fed
+  - us-politics
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-25'
+- id: white-house-briefing-room
+  name: White House briefing room
+  site: https://whitehouse.gov/briefing-room
+  type: rss
+  feed_url: https://www.whitehouse.gov/news/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - us-politics
+  - us-regulatory
+  spectrum: official
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-26'
+- id: nber-working-papers
+  name: NBER working papers
+  site: https://nber.org
+  type: rss
+  feed_url: https://www.nber.org/rss/new.xml
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - us-economy-fed
+  - global-macro
+  options:
+    feed_candidates:
+    - https://www.nber.org/rss/new.xml
+  checked_at: '2026-11-29'
+  note: HTTP 403
+- id: brookings
+  name: Brookings
+  site: https://brookings.edu
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - us-economy-fed
+  - global-macro
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found
+- id: piie
+  name: PIIE
+  site: https://piie.com
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - global-macro
+  - us-economy-fed
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found
+- id: noahpinion
+  name: Noahpinion
+  site: https://noahpinion.blog
+  type: rss
+  feed_url: https://www.noahpinion.blog/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - us-economy-fed
+  - global-macro
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-28'
+- id: marginal-revolution
+  name: Marginal Revolution
+  site: https://marginalrevolution.com
+  type: rss
+  feed_url: https://marginalrevolution.com/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - us-economy-fed
+  - global-macro
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: employ-america
+  name: Employ America
+  site: https://employamerica.org
+  type: rss
+  feed_url: https://www.employamerica.org/rss/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: US
+  route: us-economy-fed
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-25'
+- id: the-overshoot
+  name: The Overshoot (Matt Klein)
+  site: https://theovershoot.co
+  type: rss
+  feed_url: https://theovershoot.co/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - global-macro
+  - us-economy-fed
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-12'

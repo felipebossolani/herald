@@ -1,0 +1,213 @@
+- id: finsiders-brasil
+  name: Finsiders Brasil
+  site: https://finsidersbrasil.com.br
+  type: rss
+  feed_url: https://finsidersbrasil.com.br/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: br-fintech
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: mobile-time
+  name: Mobile Time
+  site: https://mobiletime.com.br
+  type: rss
+  feed_url: https://mobiletime.com.br/feed
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-fintech
+  - br-tech-startups
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: startups-com-br
+  name: Startups.com.br
+  site: https://startups.com.br
+  type: rss
+  feed_url: https://startups.com.br/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-tech-startups
+  - br-fintech
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: startse
+  name: StartSe
+  site: https://startse.com
+  type: rss
+  feed_url: https://startse.com/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-tech-startups
+  - br-fintech
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: open-finance-brasil
+  name: Open Finance Brasil
+  site: https://openfinancebrasil.org.br
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-fintech
+  - br-regulatory
+  checked_at: '2026-11-29'
+  note: site HTTP 403
+- id: abfintechs
+  name: ABFintechs
+  site: https://abfintechs.com.br
+  type: rss
+  feed_url: https://www.abfintechs.com.br/blog-feed.xml
+  status: dead
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: br-fintech
+  checked_at: '2026-11-29'
+  last_item_at: '2026-09-09'
+  note: 'stale feed: newest item 2026-09-09'
+- id: febraban-tech-noticias
+  name: Febraban Tech / Notícias
+  site: https://febraban.org.br
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-fintech
+  - br-regulatory
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found
+- id: abcripto
+  name: ABCripto
+  site: https://abcripto.com.br
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: br-fintech
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found
+- id: portal-do-bitcoin
+  name: Portal do Bitcoin
+  site: https://portaldobitcoin.uol.com.br
+  type: rss
+  feed_url: https://portaldobitcoin.uol.com.br/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-fintech
+  - global-fintech-crypto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: livecoins
+  name: Livecoins
+  site: https://livecoins.com.br
+  type: rss
+  feed_url: https://livecoins.com.br/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-fintech
+  - global-fintech-crypto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: cointelegraph-brasil
+  name: Cointelegraph Brasil
+  site: https://br.cointelegraph.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-fintech
+  - global-fintech-crypto
+  checked_at: '2026-11-29'
+  note: site HTTP 410
+- id: criptofacil
+  name: Criptofácil
+  site: https://criptofacil.com
+  type: rss
+  feed_url: https://www.criptofacil.com/feed/
+  status: dead
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-fintech
+  - global-fintech-crypto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-09-30'
+  note: 'stale feed: newest item 2026-09-30'
+- id: blocknews
+  name: Blocknews
+  site: https://blocknews.com.br
+  type: rss
+  feed_url: https://www.blocknews.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: br-fintech
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-26'
+- id: iupana
+  name: Iupana (LatAm fintech, EN)
+  site: https://iupana.com
+  type: rss
+  feed_url: https://iupana.com/feed
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: BR
+  route: br-fintech
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: labs
+  name: LABS (LatAm business, EN)
+  site: https://labsnews.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: BR
+  route:
+  - br-fintech
+  - br-tech-startups
+  - br-markets
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found

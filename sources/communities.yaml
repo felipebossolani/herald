@@ -1,0 +1,261 @@
+- id: r-brasil
+  name: r/brasil
+  site: https://www.reddit.com/r/brasil
+  type: reddit
+  status: unchecked
+  tier: 2
+  lang: pt-BR
+  country: BR
+  route:
+  - br-politics
+  - br-economy
+  options:
+    subreddit: brasil
+    min_score: 200
+  checked_at: '2026-11-29'
+  note: no plugin for type 'reddit' yet
+- id: r-investimentos
+  name: r/investimentos
+  site: https://www.reddit.com/r/investimentos
+  type: reddit
+  status: unchecked
+  tier: 2
+  lang: pt-BR
+  country: BR
+  route:
+  - br-markets
+  options:
+    subreddit: investimentos
+    min_score: 30
+  checked_at: '2026-11-29'
+  note: no plugin for type 'reddit' yet
+- id: r-farialimabets
+  name: r/farialimabets
+  site: https://www.reddit.com/r/farialimabets
+  type: reddit
+  status: unchecked
+  tier: 3
+  lang: pt-BR
+  country: BR
+  route:
+  - br-markets
+  options:
+    subreddit: farialimabets
+    min_score: 100
+  checked_at: '2026-11-29'
+  note: no plugin for type 'reddit' yet
+- id: r-brdev
+  name: r/brdev
+  site: https://www.reddit.com/r/brdev
+  type: reddit
+  status: unchecked
+  tier: 2
+  lang: pt-BR
+  country: BR
+  route:
+  - br-tech-startups
+  options:
+    subreddit: brdev
+    min_score: 50
+  checked_at: '2026-11-29'
+  note: no plugin for type 'reddit' yet
+- id: r-fintech
+  name: r/fintech
+  site: https://www.reddit.com/r/fintech
+  type: reddit
+  status: unchecked
+  tier: 2
+  lang: en
+  route:
+  - global-fintech-crypto
+  options:
+    subreddit: fintech
+    min_score: 20
+  checked_at: '2026-11-29'
+  note: no plugin for type 'reddit' yet
+- id: r-investing
+  name: r/investing
+  site: https://www.reddit.com/r/investing
+  type: reddit
+  status: unchecked
+  tier: 3
+  lang: en
+  country: US
+  route:
+  - us-markets
+  options:
+    subreddit: investing
+    min_score: 300
+  checked_at: '2026-11-29'
+  note: no plugin for type 'reddit' yet
+- id: r-economics
+  name: r/economics
+  site: https://www.reddit.com/r/economics
+  type: reddit
+  status: unchecked
+  tier: 2
+  lang: en
+  route:
+  - us-economy-fed
+  - global-macro
+  options:
+    subreddit: economics
+    min_score: 300
+  checked_at: '2026-11-29'
+  note: no plugin for type 'reddit' yet
+- id: r-machinelearning
+  name: r/MachineLearning
+  site: https://www.reddit.com/r/MachineLearning
+  type: reddit
+  status: unchecked
+  tier: 2
+  lang: en
+  route:
+  - global-tech-ai
+  options:
+    subreddit: MachineLearning
+    min_score: 100
+  checked_at: '2026-11-29'
+  note: no plugin for type 'reddit' yet
+- id: r-localllama
+  name: r/LocalLLaMA
+  site: https://www.reddit.com/r/LocalLLaMA
+  type: reddit
+  status: unchecked
+  tier: 2
+  lang: en
+  route:
+  - global-tech-ai
+  options:
+    subreddit: LocalLLaMA
+    min_score: 200
+  checked_at: '2026-11-29'
+  note: no plugin for type 'reddit' yet
+- id: r-programming
+  name: r/programming
+  site: https://www.reddit.com/r/programming
+  type: reddit
+  status: unchecked
+  tier: 3
+  lang: en
+  route:
+  - global-tech-ai
+  options:
+    subreddit: programming
+    min_score: 300
+  checked_at: '2026-11-29'
+  note: no plugin for type 'reddit' yet
+- id: r-technology
+  name: r/technology
+  site: https://www.reddit.com/r/technology
+  type: reddit
+  status: unchecked
+  tier: 3
+  lang: en
+  route:
+  - global-tech-ai
+  options:
+    subreddit: technology
+    min_score: 1000
+  checked_at: '2026-11-29'
+  note: no plugin for type 'reddit' yet
+- id: google-news-br
+  name: Google News (pt-BR)
+  site: https://news.google.com
+  type: google_news
+  status: blocked
+  tier: 2
+  lang: pt-BR
+  country: BR
+  route:
+  - br-markets
+  - br-economy
+  - br-fintech
+  - br-regulatory
+  - br-politics
+  options:
+    hl: pt-BR
+    gl: BR
+    ceid: BR:pt-419
+    queries:
+    - Copom
+    - Selic
+    - Ibovespa
+    - CVM
+    - Pix
+    - Drex
+    - open finance
+    - fintech
+    - reforma tributária
+    - arcabouço fiscal
+  checked_at: '2026-11-29'
+  note: robots.txt disallows https://news.google.com/rss/search
+- id: google-news-us
+  name: Google News (en-US)
+  site: https://news.google.com
+  type: google_news
+  status: blocked
+  tier: 2
+  lang: en
+  country: US
+  route:
+  - us-economy-fed
+  - us-regulatory
+  - global-fintech-crypto
+  - global-tech-ai
+  - us-markets
+  options:
+    hl: en-US
+    gl: US
+    ceid: US:en
+    queries:
+    - Federal Reserve
+    - SEC
+    - CFPB
+    - stablecoin
+    - fintech
+    - AI regulation
+    - earnings
+  checked_at: '2026-11-29'
+  note: robots.txt disallows https://news.google.com/rss/search
+- id: gdelt-br
+  name: GDELT (Brazil)
+  site: https://www.gdeltproject.org
+  type: gdelt
+  status: unchecked
+  tier: 2
+  lang: pt-BR
+  country: BR
+  route:
+  - br-economy
+  - br-politics
+  - br-markets
+  options:
+    sourcecountry: BR
+    themes:
+    - ECON_*
+    - TAX_*
+    - ELECTION
+    max_records: 75
+  checked_at: '2026-11-29'
+  note: no plugin for type 'gdelt' yet
+- id: gdelt-us
+  name: GDELT (United States)
+  site: https://www.gdeltproject.org
+  type: gdelt
+  status: unchecked
+  tier: 2
+  lang: en
+  country: US
+  route:
+  - us-economy-fed
+  - us-politics
+  - us-markets
+  options:
+    sourcecountry: US
+    themes:
+    - ECON_*
+    - ELECTION
+    max_records: 75
+  checked_at: '2026-11-29'
+  note: no plugin for type 'gdelt' yet

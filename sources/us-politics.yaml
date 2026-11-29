@@ -1,0 +1,355 @@
+- id: ap-news-politics
+  name: AP News Politics
+  site: https://apnews.com/politics
+  type: rss
+  feed_url: https://apnews.com/politics.rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route: us-politics
+  spectrum: center
+  options:
+    feed_candidates:
+    - https://apnews.com/politics.rss
+  checked_at: '2026-11-29'
+  note: HTTP 403
+- id: reuters-politics
+  name: Reuters Politics
+  site: https://reuters.com/world/us
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route: us-politics
+  spectrum: center
+  checked_at: '2026-11-29'
+  note: robots.txt disallows the site page
+- id: politico
+  name: Politico
+  site: https://politico.com
+  type: rss
+  feed_url: https://rss.politico.com/politics-news.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route: us-politics
+  spectrum: center-left
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: axios-politics
+  name: Axios Politics
+  site: https://axios.com/politics
+  type: rss
+  feed_url: https://api.axios.com/feed/politics
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route: us-politics
+  spectrum: center-left
+  options:
+    feed_candidates:
+    - https://api.axios.com/feed/politics
+  checked_at: '2026-11-29'
+  note: robots.txt disallows this URL
+- id: punchbowl-news
+  name: Punchbowl News
+  site: https://punchbowl.news
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: true
+  lang: en
+  country: US
+  route: us-politics
+  spectrum: center
+  checked_at: '2026-11-29'
+  note: site HTTP 403
+- id: the-hill
+  name: The Hill
+  site: https://thehill.com
+  type: rss
+  feed_url: https://thehill.com/news/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route: us-politics
+  spectrum: center
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: semafor-politics
+  name: Semafor Politics
+  site: https://semafor.com/vertical/politics
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route: us-politics
+  spectrum: center
+  options:
+    feed_candidates:
+    - https://www.semafor.com/vertical/politics/rss.xml
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found
+- id: roll-call
+  name: Roll Call
+  site: https://rollcall.com
+  type: rss
+  feed_url: https://rollcall.com/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route: us-politics
+  spectrum: center
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-25'
+- id: npr-politics
+  name: NPR Politics
+  site: https://npr.org/sections/politics
+  type: rss
+  feed_url: https://feeds.npr.org/1014/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route: us-politics
+  spectrum: center-left
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: new-york-times-politics
+  name: New York Times Politics
+  site: https://nytimes.com/section/politics
+  type: rss
+  feed_url: https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: US
+  route: us-politics
+  spectrum: center-left
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: washington-post-politics
+  name: Washington Post Politics
+  site: https://washingtonpost.com/politics
+  type: rss
+  feed_url: https://feeds.washingtonpost.com/rss/politics
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: US
+  route: us-politics
+  spectrum: center-left
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: wsj-politics
+  name: WSJ Politics
+  site: https://wsj.com/politics
+  type: rss
+  feed_url: https://feeds.content.dowjones.io/public/rss/socialpoliticsfeed
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: US
+  route: us-politics
+  spectrum: center
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: fox-news-politics
+  name: Fox News Politics
+  site: https://foxnews.com/politics
+  type: rss
+  feed_url: https://moxie.foxnews.com/google-publisher/politics.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route: us-politics
+  spectrum: right
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: national-review
+  name: National Review
+  site: https://nationalreview.com
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route: us-politics
+  spectrum: right
+  checked_at: '2026-11-29'
+  note: site HTTP 403
+- id: the-dispatch
+  name: The Dispatch
+  site: https://thedispatch.com
+  type: rss
+  feed_url: https://thedispatch.com/feed/
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: US
+  route: us-politics
+  spectrum: center-right
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: washington-examiner
+  name: Washington Examiner
+  site: https://washingtonexaminer.com
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  country: US
+  route: us-politics
+  spectrum: right
+  checked_at: '2026-11-29'
+  note: site HTTP 403
+- id: the-free-press
+  name: The Free Press
+  site: https://thefp.com
+  type: rss
+  feed_url: https://www.thefp.com/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: US
+  route: us-politics
+  spectrum: center-right
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: reason
+  name: Reason
+  site: https://reason.com
+  type: rss
+  feed_url: https://reason.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: US
+  route: us-politics
+  spectrum: center-right
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: the-atlantic
+  name: The Atlantic
+  site: https://theatlantic.com
+  type: rss
+  feed_url: https://www.theatlantic.com/feed/all/
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: US
+  route: us-politics
+  spectrum: center-left
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: vox
+  name: Vox
+  site: https://vox.com
+  type: rss
+  feed_url: https://www.vox.com/rss/index.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route: us-politics
+  spectrum: left
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: the-nation
+  name: The Nation
+  site: https://thenation.com
+  type: rss
+  feed_url: https://www.thenation.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.thenation.com%2F&format=xml
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  country: US
+  route: us-politics
+  spectrum: left
+  checked_at: '2026-11-29'
+  note: HTTP 401
+- id: scotusblog
+  name: SCOTUSblog
+  site: https://scotusblog.com
+  type: rss
+  feed_url: https://www.scotusblog.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - us-politics
+  - us-regulatory
+  spectrum: center
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: lawfare
+  name: Lawfare
+  site: https://lawfaremedia.org
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  country: US
+  route: us-politics
+  spectrum: center
+  checked_at: '2026-11-29'
+  note: site HTTP 403
+- id: silver-bulletin
+  name: Silver Bulletin
+  site: https://natesilver.net
+  type: rss
+  feed_url: https://www.natesilver.net/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: US
+  route: us-politics
+  spectrum: center
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-28'
+- id: realclearpolitics
+  name: RealClearPolitics
+  site: https://realclearpolitics.com
+  type: rss
+  feed_url: https://realclearpolitics.com/index.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: US
+  route: us-politics
+  spectrum: center-right
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'

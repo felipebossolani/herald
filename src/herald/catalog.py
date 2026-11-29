@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 
 from .config import Config
 
-Status = Literal["ok", "no_feed", "dead", "scrape_needed", "unchecked"]
+Status = Literal["ok", "no_feed", "dead", "scrape_needed", "blocked", "unchecked"]
 
 
 class SourceSpec(BaseModel):
@@ -31,6 +31,7 @@ class SourceSpec(BaseModel):
     max_items: int | None = None
     full_text: bool = True
     enabled: bool = True
+    official: bool = False
     options: dict[str, Any] = Field(default_factory=dict)
     note: str | None = None
     checked_at: date | None = None

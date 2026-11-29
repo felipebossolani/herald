@@ -1,0 +1,460 @@
+- id: diario-oficial-da-uniao
+  name: Diário Oficial da União
+  site: https://in.gov.br
+  type: dou
+  status: unchecked
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: br-regulatory
+  official: true
+  checked_at: '2026-11-29'
+  note: no plugin for type 'dou' yet
+- id: cvm-noticias
+  name: CVM notícias
+  site: https://gov.br/cvm
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-regulatory
+  - br-markets
+  options:
+    feed_candidates:
+    - https://www.gov.br/cvm/pt-br/assuntos/noticias/RSS
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found
+- id: cvm-dados-abertos
+  name: CVM dados abertos (fatos relevantes, ENET/RAD)
+  site: https://dados.cvm.gov.br
+  type: cvm_filings
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-markets
+  - br-regulatory
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+  note: 223 items in 30 days
+- id: cvm-audiencias-publicas
+  name: CVM audiências públicas
+  site: https://conteudo.cvm.gov.br
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: br-regulatory
+  official: true
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found
+- id: banco-central-noticias-e-notas
+  name: Banco Central notícias e notas
+  site: https://bcb.gov.br
+  type: rss
+  feed_url: https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/noticias
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-regulatory
+  - br-economy
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-26'
+- id: bcb-normativos
+  name: BCB normativos (CMN/BCB resoluções)
+  site: https://bcb.gov.br/estabilidadefinanceira/buscanormas
+  type: bcb_normativos
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-regulatory
+  - br-fintech
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-26'
+  note: 10 items in 30 days
+- id: bcb-copom
+  name: BCB Copom (atas, comunicados, calendário)
+  site: https://bcb.gov.br/publicacoes/atascopom
+  type: bcb_copom
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-economy
+  - br-markets
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-10'
+  note: 2 items in 30 days
+- id: bcb-focus
+  name: BCB Focus (Olinda OData)
+  site: https://olinda.bcb.gov.br
+  type: bcb_focus
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-economy
+  - br-markets
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-23'
+  note: 1 items in 30 days
+- id: bcb-sgs
+  name: BCB SGS (séries temporais)
+  site: https://api.bcb.gov.br
+  type: bcb_sgs
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: br-economy
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+  note: 2 items in 30 days
+- id: bcb-estatisticas-pix
+  name: BCB estatísticas Pix
+  site: https://bcb.gov.br/estabilidadefinanceira/pix
+  type: bcb_pix
+  status: unchecked
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: br-fintech
+  official: true
+  checked_at: '2026-11-29'
+  note: no plugin for type 'bcb_pix' yet
+- id: b3-noticias-e-oficios-circulares
+  name: B3 notícias e ofícios circulares
+  site: https://b3.com.br
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-markets
+  - br-regulatory
+  official: true
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found
+- id: anbima
+  name: ANBIMA
+  site: https://anbima.com.br
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-markets
+  - br-regulatory
+  official: true
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found
+- id: tesouro-nacional-tesouro-direto
+  name: Tesouro Nacional / Tesouro Direto
+  site: https://tesourotransparente.gov.br
+  type: tesouro
+  status: unchecked
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: br-economy
+  official: true
+  checked_at: '2026-11-29'
+  note: no plugin for type 'tesouro' yet
+- id: ministerio-da-fazenda
+  name: Ministério da Fazenda
+  site: https://gov.br/fazenda
+  type: rss
+  feed_url: https://gov.br/fazenda/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-economy
+  - br-regulatory
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: receita-federal
+  name: Receita Federal
+  site: https://gov.br/receitafederal
+  type: rss
+  feed_url: https://gov.br/receitafederal/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-regulatory
+  - br-economy
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-28'
+- id: planalto
+  name: Planalto (atos e notícias)
+  site: https://gov.br/planalto
+  type: rss
+  feed_url: https://gov.br/planalto/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-politics
+  - br-regulatory
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: ibge-noticias-e-calendario
+  name: IBGE notícias e calendário
+  site: https://agenciadenoticias.ibge.gov.br
+  type: rss
+  feed_url: https://agenciadenoticias.ibge.gov.br/agencia-noticias.html?format=feed&type=rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: br-economy
+  official: true
+  options:
+    feed_candidates:
+    - https://agenciadenoticias.ibge.gov.br/agencia-noticias.html?format=feed&type=rss
+  checked_at: '2026-11-29'
+  note: HTTP 403
+- id: ibge-apis
+  name: IBGE APIs (IPCA, PIB, PNAD)
+  site: https://servicodados.ibge.gov.br
+  type: ibge_releases
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: br-economy
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+  note: 14 items in 30 days
+- id: ipea
+  name: IPEA
+  site: https://ipea.gov.br
+  type: rss
+  status: scrape_needed
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: br-economy
+  official: true
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found
+- id: fgv-ibre
+  name: FGV IBRE (IGP-M, confiança)
+  site: https://portalibre.fgv.br
+  type: rss
+  status: dead
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: br-economy
+  checked_at: '2026-11-29'
+  note: 'site unreachable: ConnectError'
+- id: camara-dados-abertos
+  name: Câmara dados abertos
+  site: https://dadosabertos.camara.leg.br
+  type: camara
+  status: dead
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-politics
+  - br-regulatory
+  official: true
+  checked_at: '2026-11-29'
+  note: 'AttributeError: ''NoneType'' object has no attribute ''rsplit'''
+- id: senado-dados-abertos
+  name: Senado dados abertos
+  site: https://legis.senado.leg.br/dadosabertos
+  type: senado
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-politics
+  - br-regulatory
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-18'
+  note: 5 items in 30 days
+- id: stf-noticias
+  name: STF notícias
+  site: https://portal.stf.jus.br
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-politics
+  - br-regulatory
+  official: true
+  options:
+    feed_candidates:
+    - https://portal.stf.jus.br/rss/rss.asp
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found
+- id: stj-noticias
+  name: STJ notícias
+  site: https://stj.jus.br
+  type: rss
+  status: scrape_needed
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: br-regulatory
+  official: true
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found
+- id: tcu
+  name: TCU
+  site: https://portal.tcu.gov.br
+  type: rss
+  feed_url: https://portal.tcu.gov.br/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: br-regulatory
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: cade
+  name: CADE
+  site: https://gov.br/cade
+  type: rss
+  feed_url: https://gov.br/cade/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: br-regulatory
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: anpd
+  name: ANPD (LGPD)
+  site: https://gov.br/anpd
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-regulatory
+  - br-tech-startups
+  options:
+    feed_candidates:
+    - https://www.gov.br/anpd/pt-br/assuntos/noticias/RSS
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found
+- id: susep
+  name: SUSEP
+  site: https://gov.br/susep
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: br-regulatory
+  options:
+    feed_candidates:
+    - https://www.gov.br/susep/pt-br/central-de-conteudos/noticias/RSS
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found
+- id: previc
+  name: PREVIC
+  site: https://gov.br/previc
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: br-regulatory
+  options:
+    feed_candidates:
+    - https://www.gov.br/previc/pt-br/noticias/RSS
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found
+- id: anatel
+  name: ANATEL
+  site: https://gov.br/anatel
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-regulatory
+  - br-tech-startups
+  options:
+    feed_candidates:
+    - https://www.gov.br/anatel/pt-br/assuntos/noticias/RSS
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found
+- id: portal-da-transparencia-api
+  name: Portal da Transparência API
+  site: https://portaldatransparencia.gov.br
+  type: transparencia
+  status: unchecked
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: br-regulatory
+  official: true
+  checked_at: '2026-11-29'
+  note: no plugin for type 'transparencia' yet

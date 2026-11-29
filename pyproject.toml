@@ -56,3 +56,4 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]  # formatter handles code; long URLs/f-strings are fine

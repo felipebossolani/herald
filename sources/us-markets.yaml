@@ -1,0 +1,302 @@
+- id: reuters-business-markets
+  name: Reuters Business & Markets
+  site: https://reuters.com
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route: &id001
+  - us-markets
+  - us-economy-fed
+  checked_at: '2026-11-29'
+  note: robots.txt disallows the site page
+- id: bloomberg
+  name: Bloomberg
+  site: https://bloomberg.com
+  type: rss
+  feed_url: https://feeds.bloomberg.com/markets/news.rss
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: US
+  route: *id001
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: wall-street-journal
+  name: Wall Street Journal
+  site: https://wsj.com
+  type: rss
+  feed_url: https://feeds.content.dowjones.io/public/rss/RSSMarketsMain
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: US
+  route: *id001
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: financial-times
+  name: Financial Times (US)
+  site: https://ft.com
+  type: rss
+  feed_url: https://www.ft.com/?format=rss
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: US
+  route:
+  - us-markets
+  - global-macro
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: cnbc
+  name: CNBC
+  site: https://cnbc.com
+  type: rss
+  feed_url: https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route: *id001
+  options:
+    feed_candidates:
+    - https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114
+    - https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258
+  checked_at: '2026-11-29'
+  note: robots.txt disallows this URL
+- id: marketwatch
+  name: MarketWatch
+  site: https://marketwatch.com
+  type: rss
+  feed_url: https://feeds.content.dowjones.io/public/rss/mw_topstories
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route: *id001
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: barron-s
+  name: Barron's
+  site: https://barrons.com
+  type: rss
+  feed_url: https://www.barrons.com/feed
+  status: blocked
+  tier: 2
+  paywall: true
+  lang: en
+  country: US
+  route: *id001
+  options:
+    feed_candidates:
+    - https://www.barrons.com/feed
+  checked_at: '2026-11-29'
+  note: robots.txt disallows this URL
+- id: yahoo-finance
+  name: Yahoo Finance
+  site: https://finance.yahoo.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route: *id001
+  options:
+    feed_candidates:
+    - https://finance.yahoo.com/news/rssindex
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found
+- id: axios-markets-macro
+  name: Axios Markets / Macro
+  site: https://axios.com
+  type: rss
+  feed_url: https://api.axios.com/feed/
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route: *id001
+  options:
+    feed_candidates:
+    - https://api.axios.com/feed/
+  checked_at: '2026-11-29'
+  note: robots.txt disallows this URL
+- id: semafor-business
+  name: Semafor Business
+  site: https://semafor.com
+  type: rss
+  feed_url: https://www.semafor.com/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route: *id001
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: business-insider
+  name: Business Insider
+  site: https://businessinsider.com
+  type: rss
+  feed_url: https://feeds.businessinsider.com/custom/all
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: US
+  route: *id001
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: fortune
+  name: Fortune
+  site: https://fortune.com
+  type: rss
+  feed_url: https://fortune.com/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route: *id001
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: forbes
+  name: Forbes
+  site: https://forbes.com
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  country: US
+  route: *id001
+  checked_at: '2026-11-29'
+  note: site HTTP 403
+- id: morningstar
+  name: Morningstar
+  site: https://morningstar.com
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  country: US
+  route: *id001
+  checked_at: '2026-11-29'
+  note: site HTTP 403
+- id: seeking-alpha
+  name: Seeking Alpha
+  site: https://seekingalpha.com
+  type: rss
+  feed_url: https://seekingalpha.com/feed
+  status: ok
+  tier: 3
+  paywall: true
+  lang: en
+  country: US
+  route: *id001
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: the-daily-upside
+  name: The Daily Upside
+  site: https://thedailyupside.com
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route: *id001
+  checked_at: '2026-11-29'
+  note: site HTTP 403
+- id: money-stuff
+  name: Money Stuff (Matt Levine)
+  site: https://bloomberg.com/opinion/authors/ARbTQlRLRjE/matthew-s-levine
+  type: rss
+  feed_url: https://www.bloomberg.com/opinion/authors/ARbTQlRLRjE/matthew-s-levine.rss
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: US
+  route:
+  - us-markets
+  - global-fintech-crypto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-24'
+- id: calculated-risk
+  name: Calculated Risk
+  site: https://calculatedriskblog.com
+  type: rss
+  feed_url: http://econbrowser.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route: us-economy-fed
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-28'
+- id: apollo-academy
+  name: Apollo Academy (Torsten Slok)
+  site: https://apolloacademy.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - us-economy-fed
+  - global-macro
+  checked_at: '2026-11-29'
+  note: no RSS/Atom feed found
+- id: abnormal-returns
+  name: Abnormal Returns
+  site: https://abnormalreturns.com
+  type: rss
+  feed_url: https://abnormalreturns.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: US
+  route: *id001
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: net-interest
+  name: Net Interest (Marc Rubinstein)
+  site: https://netinterest.co
+  type: rss
+  feed_url: https://www.netinterest.co/feed
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - us-markets
+  - global-fintech-crypto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-23'
+- id: the-big-picture
+  name: The Big Picture (Ritholtz)
+  site: https://ritholtz.com
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  country: US
+  route: *id001
+  checked_at: '2026-11-29'
+  note: site HTTP 403
