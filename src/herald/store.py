@@ -46,7 +46,7 @@ CREATE TABLE IF NOT EXISTS score_cache (
     PRIMARY KEY (item_id, profile, prompt_hash)
 );
 CREATE TABLE IF NOT EXISTS subscribers (
-    email TEXT PRIMARY KEY, status TEXT NOT NULL, language TEXT,
+    email TEXT PRIMARY KEY, status TEXT NOT NULL, language TEXT, created_at TEXT,
     consent_at TEXT, consent_source TEXT, token TEXT NOT NULL, unsubscribed_at TEXT
 );
 """
@@ -197,6 +197,93 @@ class Store:
             [(*r, _now()) for r in rows],
         )
         self.db.commit()
+
+    # subscribers (LGPD: explicit opt-in, unsubscribe, export, erasure) ------
+    def add_subscriber(
+        self, email: str, language: str, source: str, confirmed: bool = False
+    ) -> str:
+        import secrets
+
+        email = email.strip().lower()
+        row = self.db.execute("SELECT token FROM subscribers WHERE email=?", (email,)).fetchone()
+        token = row[0] if row else secrets.token_urlsafe(24)
+        self.db.execute(
+            "INSERT INTO subscribers (email, status, language, created_at, consent_at, "
+            "consent_source, token, unsubscribed_at) VALUES (?,?,?,?,?,?,?,NULL) "
+            "ON CONFLICT(email) DO UPDATE SET created_at=excluded.created_at, "
+            "status=excluded.status, language=excluded.language, consent_at=excluded.consent_at, "
+            "consent_source=excluded.consent_source, unsubscribed_at=NULL",
+            (
+                email,
+                "active" if confirmed else "pending",
+                language,
+                _now(),
+                _now() if confirmed else None,
+                source,
+                token,
+            ),
+        )
+        self.db.commit()
+        return token
+
+    def confirm_subscriber(self, token: str) -> bool:
+        cur = self.db.execute(
+            "UPDATE subscribers SET status='active', consent_at=? WHERE token=? AND status='pending'",
+            (_now(), token),
+        )
+        self.db.commit()
+        return cur.rowcount > 0
+
+    def unsubscribe(self, email_or_token: str) -> bool:
+        key = email_or_token.strip()
+        cur = self.db.execute(
+            "UPDATE subscribers SET status='unsubscribed', unsubscribed_at=? "
+            "WHERE (email=? OR token=?) AND status!='unsubscribed'",
+            (_now(), key.lower(), key),
+        )
+        self.db.commit()
+        return cur.rowcount > 0
+
+    def active_subscribers(self, language: str) -> list[tuple[str, str]]:
+        rows = self.db.execute(
+            "SELECT email, token FROM subscribers WHERE status='active' AND language=?",
+            (language,),
+        )
+        return [(r[0], r[1]) for r in rows]
+
+    def subscribers(self) -> list[dict[str, Any]]:
+        return [
+            dict(r)
+            for r in self.db.execute(
+                "SELECT email, status, language, consent_at, consent_source, unsubscribed_at "
+                "FROM subscribers ORDER BY email"
+            )
+        ]
+
+    def export_subscriber(self, email: str) -> dict[str, Any] | None:
+        row = self.db.execute(
+            "SELECT * FROM subscribers WHERE email=?", (email.strip().lower(),)
+        ).fetchone()
+        return dict(row) if row else None
+
+    def delete_subscriber(self, email: str) -> bool:
+        cur = self.db.execute("DELETE FROM subscribers WHERE email=?", (email.strip().lower(),))
+        self.db.commit()
+        return cur.rowcount > 0
+
+    def prune_subscribers(self, pending_days: int = 7, unsubscribed_days: int = 30) -> int:
+        """Delete unconfirmed sign-ups and unsubscribed records past their retention."""
+        now = datetime.now(UTC)
+        n = self.db.execute(
+            "DELETE FROM subscribers WHERE (status='pending' AND created_at < ?) "
+            "OR (status='unsubscribed' AND unsubscribed_at < ?)",
+            (
+                (now - timedelta(days=pending_days)).isoformat(),
+                (now - timedelta(days=unsubscribed_days)).isoformat(),
+            ),
+        ).rowcount
+        self.db.commit()
+        return n
 
     # retention ------------------------------------------------------------
     def prune(self, retention_days: int) -> None:

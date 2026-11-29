@@ -276,6 +276,7 @@ async def run(
             if not dry_run:
                 record_history(ctx, selected, briefs)
                 ctx.store.prune(cfg.history.retention_days)
+                ctx.store.prune_subscribers()
             ctx.stats.status = "ok" if not ctx.stats.failures else "partial"
         except Exception as e:
             ctx.stats.status = "error"

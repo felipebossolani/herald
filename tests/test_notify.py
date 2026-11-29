@@ -1,0 +1,166 @@
+"""Notifiers: Telegram, email (with LGPD subscriber lifecycle), markup conversion."""
+
+import json
+from datetime import date
+
+import httpx
+
+from herald.models import Brief, BriefText, SourceRef
+from herald.notify import Briefing
+from herald.notify.email import EmailNotifier
+from herald.notify.markup import chunk, to_slack_mrkdwn, to_telegram_html
+from herald.notify.telegram import TelegramNotifier
+from tests.conftest import make_ctx
+
+MD = """# Herald — segunda-feira, 30 de novembro de 2026
+
+## Mercados Brasil
+
+### Copom mantém Selic em 15% <alerta>
+
+Resumo com **negrito** e *itálico* & símbolos.
+
+*Fontes:* [Valor \\[pw\\]](https://valor.globo.com/a?x=1&y=2) · também em: [G1](https://g1.globo.com/b)
+
+---
+*Gerado pelo Herald.*
+"""
+
+
+def briefing(lang="pt-BR", md=MD):
+    b = Brief(
+        story_id="s1",
+        profile="markets",
+        text={lang: BriefText(headline="h", summary="s")},
+        sources=[SourceRef(name="G1", url="https://g1.globo.com")],
+    )
+    return Briefing(date(2026, 11, 30), lang, md, [b], "Herald — 30/11")
+
+
+def test_Should_EscapeHtmlAndConvertLinks_When_FormattingForTelegram():
+    out = to_telegram_html(MD)
+    assert "<b>Copom mantém Selic em 15% &lt;alerta&gt;</b>" in out
+    assert "<b>negrito</b>" in out and "<i>itálico</i>" in out and "&amp; símbolos" in out
+    assert '<a href="https://valor.globo.com/a?x=1&amp;y=2">Valor [pw]</a>' in out
+    assert "#" not in out
+
+
+def test_Should_SplitOnStoryBoundaries_When_TextExceedsLimit():
+    text = "\n\n".join(f"story {i} " + "x" * 50 for i in range(20))
+    parts = chunk(text, 200)
+    assert all(len(p) <= 200 for p in parts)
+    assert "\n\n".join(parts) == text
+
+
+def test_Should_ConvertLinksAndBold_When_FormattingForSlack():
+    out = to_slack_mrkdwn("### Title\n**bold** [G1](https://g1.globo.com)")
+    assert out == "*Title*\n*bold* <https://g1.globo.com|G1>"
+
+
+async def test_Should_PostChunkedHtmlMessages_When_SendingTelegram(tmp_path):
+    sent = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        sent.append(json.loads(request.content))
+        assert request.url.path == "/botTOKEN/sendMessage"
+        return httpx.Response(200, json={"ok": True, "result": {}})
+
+    ctx = make_ctx(tmp_path, httpx.MockTransport(handler))
+    long_md = MD + "\n\n".join(f"### Story {i}\n\n" + "texto " * 150 for i in range(10))
+    n = TelegramNotifier({"bot_token": "TOKEN", "chat_id": "123"}, ctx)
+    res = await n.send(briefing(md=long_md))
+    assert res.ok and len(sent) > 1
+    assert all(m["parse_mode"] == "HTML" and len(m["text"]) <= 4096 for m in sent)
+    assert sent[0]["disable_notification"] is False and sent[1]["disable_notification"] is True
+
+
+async def test_Should_ReportApiError_When_TelegramRejects(tmp_path):
+    transport = httpx.MockTransport(
+        lambda r: httpx.Response(400, json={"ok": False, "description": "chat not found"})
+    )
+    ctx = make_ctx(tmp_path, transport)
+    res = await TelegramNotifier({"bot_token": "T", "chat_id": "1"}, ctx).send(briefing())
+    assert not res.ok and "chat not found" in res.detail
+
+
+class FakeSMTP:
+    instances: list["FakeSMTP"] = []
+
+    def __init__(self):
+        self.sent = []
+        self.closed = False
+        FakeSMTP.instances.append(self)
+
+    def send_message(self, msg):
+        self.sent.append(msg)
+
+    def quit(self):
+        self.closed = True
+
+
+EMAIL_CONF = {
+    "from": "Herald <herald@example.com>",
+    "unsubscribe_base_url": "https://herald.example.com/s",
+    "privacy_url": "https://herald.example.com/privacy",
+}
+
+
+def notifier(ctx):
+    n = EmailNotifier(EMAIL_CONF, ctx)
+    n.connect = lambda conf: FakeSMTP()
+    return n
+
+
+async def test_Should_EmailOnlyConfirmedSubscribersOfThatLanguage(tmp_path):
+    ctx = make_ctx(tmp_path)
+    ctx.store.add_subscriber("a@example.com", "pt-BR", "test", confirmed=True)
+    ctx.store.add_subscriber("pending@example.com", "pt-BR", "test")
+    ctx.store.add_subscriber("en@example.com", "en", "test", confirmed=True)
+    gone = ctx.store.add_subscriber("gone@example.com", "pt-BR", "test", confirmed=True)
+    ctx.store.unsubscribe(gone)
+    FakeSMTP.instances.clear()
+    res = await notifier(ctx).send(briefing())
+    assert res.ok and res.detail == "1 emails"
+    msg = FakeSMTP.instances[0].sent[0]
+    assert msg["To"] == "a@example.com" and FakeSMTP.instances[0].closed
+    token = ctx.store.active_subscribers("pt-BR")[0][1]
+    assert f"token={token}" in msg["List-Unsubscribe"]
+    assert msg["List-Unsubscribe-Post"] == "List-Unsubscribe=One-Click"
+    html = msg.get_body(("html",)).get_content()
+    assert "Cancelar inscrição" in html and "https://herald.example.com/privacy" in html
+
+
+def test_Should_UseMailtoUnsubscribe_When_NoEndpointConfigured(tmp_path):
+    ctx = make_ctx(tmp_path)
+    n = EmailNotifier({"from": "herald@example.com"}, ctx)
+    msg = n.build(briefing("en"), "x@example.com", "TOK")
+    assert msg["List-Unsubscribe"] == "<mailto:herald@example.com?subject=unsubscribe%20TOK>"
+    assert "List-Unsubscribe-Post" not in msg
+
+
+def test_Should_SupportOptInExportAndErasure_When_ManagingSubscribers(tmp_path):
+    store = make_ctx(tmp_path).store
+    token = store.add_subscriber(" Ana@Example.com ", "pt-BR", "landing page")
+    assert store.active_subscribers("pt-BR") == []
+    assert store.confirm_subscriber(token)
+    record = store.export_subscriber("ana@example.com")
+    assert record["status"] == "active" and record["consent_source"] == "landing page"
+    assert record["consent_at"]
+    assert store.unsubscribe("ana@example.com")
+    assert store.active_subscribers("pt-BR") == []
+    assert store.delete_subscriber("ana@example.com")
+    assert store.export_subscriber("ana@example.com") is None
+
+
+def test_Should_PruneStalePendingAndOldUnsubscribed(tmp_path):
+    store = make_ctx(tmp_path).store
+    store.add_subscriber("p@example.com", "en", "t")
+    store.add_subscriber("u@example.com", "en", "t", confirmed=True)
+    store.unsubscribe("u@example.com")
+    store.add_subscriber("a@example.com", "en", "t", confirmed=True)
+    store.db.execute(
+        "UPDATE subscribers SET created_at='2000-01-01', unsubscribed_at='2000-01-01' "
+        "WHERE email IN ('p@example.com','u@example.com')"
+    )
+    assert store.prune_subscribers() == 2
+    assert [s["email"] for s in store.subscribers()] == ["a@example.com"]

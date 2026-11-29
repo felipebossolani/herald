@@ -41,12 +41,65 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("runs", help="list recent runs")
 
+    subs = sub.add_parser("subscribers", help="manage the email list (LGPD: opt-in, export, erase)")
+    subs.add_argument(
+        "action", choices=["add", "confirm", "unsubscribe", "list", "export", "delete", "prune"]
+    )
+    subs.add_argument("value", nargs="?", help="email address or token")
+    subs.add_argument("--lang", default="pt-BR")
+    subs.add_argument("--source", default="cli", help="where consent was collected")
+    subs.add_argument(
+        "--confirmed",
+        action="store_true",
+        help="consent already confirmed elsewhere (double opt-in done)",
+    )
+
     src = sub.add_parser("sources", help="validate the source catalog and write the report")
     src.add_argument("action", choices=["validate", "report"])
     src.add_argument("--only", action="append", help="validate only these source ids")
     src.add_argument("--status", action="append", help="validate only entries with this status")
     src.add_argument("--report", default="docs/sources-report.md")
     return p
+
+
+def subscribers_command(cfg, args) -> int:
+    from .pipeline.run import open_store
+
+    store = open_store(cfg)
+    needs_value = {"add", "confirm", "unsubscribe", "export", "delete"}
+    if args.action in needs_value and not args.value:
+        print(f"'{args.action}' needs an email or token")
+        return 2
+    if args.action == "add":
+        token = store.add_subscriber(args.value, args.lang, args.source, args.confirmed)
+        if args.confirmed:
+            print(f"{args.value}: active")
+            return 0
+        conf = next((n for n in cfg.notifiers if n.get("type") == "email"), None)
+        if conf is None:
+            print(
+                f"{args.value}: pending; no email notifier configured, confirm with token {token}"
+            )
+            return 0
+        from .notify.email import EmailNotifier
+
+        EmailNotifier(conf, None).send_confirmation(args.value, token, args.lang)  # type: ignore[arg-type]
+        print(f"{args.value}: pending, confirmation email sent")
+        return 0
+    if args.action == "confirm":
+        print("confirmed" if store.confirm_subscriber(args.value) else "unknown or already active")
+    elif args.action == "unsubscribe":
+        print("unsubscribed" if store.unsubscribe(args.value) else "not found")
+    elif args.action == "list":
+        for row in store.subscribers():
+            print(json.dumps(row))
+    elif args.action == "export":
+        print(json.dumps(store.export_subscriber(args.value), indent=2))
+    elif args.action == "delete":
+        print("deleted" if store.delete_subscriber(args.value) else "not found")
+    elif args.action == "prune":
+        print(f"pruned {store.prune_subscribers()} records")
+    return 0
 
 
 def sources_command(cfg, args) -> int:
@@ -87,7 +140,9 @@ def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     parser = build_parser()
     # `herald --hours 12` is shorthand for `herald run --hours 12`
-    if not any(a in ("run", "history", "runs", "sources", "-h", "--help") for a in argv):
+    if not any(
+        a in ("run", "history", "runs", "sources", "subscribers", "-h", "--help") for a in argv
+    ):
         argv = _insert_run(argv)
     args = parser.parse_args(argv)
     logging.basicConfig(
@@ -107,6 +162,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "sources":
         return sources_command(cfg, args)
+    if args.command == "subscribers":
+        return subscribers_command(cfg, args)
     if args.command == "runs":
         for row in open_store(cfg).list_runs():
             print(json.dumps(row))
