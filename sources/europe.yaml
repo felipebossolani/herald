@@ -1,0 +1,1576 @@
+- id: rapporteur
+  name: Rapporteur (formerly Euractiv)
+  site: https://www.rapporteur.com
+  type: rss
+  feed_url: https://www.rapporteur.com/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: EU
+  route:
+  - eu-politics
+  - eu-regulatory
+  spectrum: center
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: politico-europe-policy
+  name: Politico Europe Policy
+  site: https://www.politico.eu
+  type: rss
+  feed_url: https://www.politico.eu/section/policy/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: EU
+  route:
+  - eu-regulatory
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: euobserver
+  name: EUobserver
+  site: https://euobserver.com
+  type: rss
+  feed_url: https://euobserver.com/feed/
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: EU
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: euronews
+  name: Euronews
+  site: https://www.euronews.com
+  type: rss
+  feed_url: https://www.euronews.com/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: EU
+  route: auto
+  options:
+    feeds:
+    - https://www.euronews.com/rss?level=theme&name=news
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: euronews-business
+  name: Euronews Business
+  site: https://www.euronews.com/business
+  type: rss
+  feed_url: https://www.euronews.com/rss?level=vertical&name=business
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: EU
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: euronews-fr
+  name: Euronews (français)
+  site: https://fr.euronews.com
+  type: rss
+  feed_url: https://fr.euronews.com/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: EU
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: euronews-de
+  name: Euronews (Deutsch)
+  site: https://de.euronews.com
+  type: rss
+  feed_url: https://de.euronews.com/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: de
+  country: EU
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: dw-english
+  name: DW News
+  site: https://www.dw.com/en
+  type: rss
+  feed_url: https://rss.dw.com/rdf/rss-en-all
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: DE
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: dw-europe
+  name: DW Europe
+  site: https://www.dw.com/en/europe
+  type: rss
+  feed_url: https://rss.dw.com/rdf/rss-en-eu
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: DE
+  route:
+  - eu-politics
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: dw-business
+  name: DW Business
+  site: https://www.dw.com/en/business
+  type: rss
+  feed_url: https://rss.dw.com/rdf/rss-en-bus
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: DE
+  route:
+  - eu-economy
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-28'
+- id: dw-deutsch
+  name: DW Nachrichten
+  site: https://www.dw.com/de
+  type: rss
+  feed_url: https://rss.dw.com/rdf/rss-de-all
+  status: ok
+  tier: 2
+  paywall: false
+  lang: de
+  country: DE
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: france24-en
+  name: France 24
+  site: https://www.france24.com/en
+  type: rss
+  feed_url: https://www.france24.com/en/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: FR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: france24-europe
+  name: France 24 Europe
+  site: https://www.france24.com/en/europe
+  type: rss
+  feed_url: https://www.france24.com/en/europe/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: FR
+  route:
+  - eu-politics
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: france24-fr
+  name: France 24 (français)
+  site: https://www.france24.com/fr
+  type: rss
+  feed_url: https://www.france24.com/fr/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: FR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: rfi-en
+  name: RFI English
+  site: https://www.rfi.fr/en
+  type: rss
+  feed_url: https://www.rfi.fr/en/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: FR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: rfi-fr
+  name: RFI
+  site: https://www.rfi.fr/fr
+  type: rss
+  feed_url: https://www.rfi.fr/fr/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: FR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: bbc-europe
+  name: BBC News Europe
+  site: https://www.bbc.com/news/world/europe
+  type: rss
+  feed_url: https://feeds.bbci.co.uk/news/world/europe/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-politics
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: bbc-business
+  name: BBC News Business
+  site: https://www.bbc.com/news/business
+  type: rss
+  feed_url: https://feeds.bbci.co.uk/news/business/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: bbc-politics
+  name: BBC News Politics
+  site: https://www.bbc.com/news/politics
+  type: rss
+  feed_url: https://feeds.bbci.co.uk/news/politics/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: bbc-uk
+  name: BBC News UK
+  site: https://www.bbc.com/news/uk
+  type: rss
+  feed_url: https://feeds.bbci.co.uk/news/uk/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: guardian-world
+  name: The Guardian World
+  site: https://www.theguardian.com/world
+  type: rss
+  feed_url: https://www.theguardian.com/world/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: GB
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: guardian-europe
+  name: The Guardian Europe
+  site: https://www.theguardian.com/world/europe-news
+  type: rss
+  feed_url: https://www.theguardian.com/world/europe-news/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-politics
+  spectrum: center-left
+  options:
+    feeds:
+    - https://www.theguardian.com/world/eu/rss
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: guardian-business
+  name: The Guardian Business
+  site: https://www.theguardian.com/uk/business
+  type: rss
+  feed_url: https://www.theguardian.com/uk/business/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: guardian-politics
+  name: The Guardian Politics
+  site: https://www.theguardian.com/politics
+  type: rss
+  feed_url: https://www.theguardian.com/politics/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-politics
+  spectrum: center-left
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: sky-news
+  name: Sky News
+  site: https://news.sky.com
+  type: rss
+  feed_url: https://feeds.skynews.com/feeds/rss/home.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route: auto
+  options:
+    feeds:
+    - https://feeds.skynews.com/feeds/rss/world.xml
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: sky-news-business
+  name: Sky News Business
+  site: https://news.sky.com/business
+  type: rss
+  feed_url: https://feeds.skynews.com/feeds/rss/business.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: telegraph
+  name: The Telegraph
+  site: https://www.telegraph.co.uk
+  type: rss
+  feed_url: https://www.telegraph.co.uk/rss.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: GB
+  route: auto
+  spectrum: center-right
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: telegraph-business
+  name: The Telegraph Business
+  site: https://www.telegraph.co.uk/business
+  type: rss
+  feed_url: https://www.telegraph.co.uk/business/rss.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: GB
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-24'
+- id: evening-standard
+  name: Evening Standard
+  site: https://www.standard.co.uk
+  type: rss
+  feed_url: https://www.standard.co.uk/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: this-is-money
+  name: This is Money
+  site: https://www.thisismoney.co.uk
+  type: rss
+  feed_url: https://www.thisismoney.co.uk/money/index.rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-markets
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: ft-europe
+  name: Financial Times Europe
+  site: https://www.ft.com/europe
+  type: rss
+  feed_url: https://www.ft.com/europe?format=rss
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: GB
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: ft-uk
+  name: Financial Times UK
+  site: https://www.ft.com/world-uk
+  type: rss
+  feed_url: https://www.ft.com/world-uk?format=rss
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: GB
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: ft-markets
+  name: Financial Times Markets
+  site: https://www.ft.com/markets
+  type: rss
+  feed_url: https://www.ft.com/markets?format=rss
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: GB
+  route:
+  - eu-markets
+  - global-macro
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: economist-europe
+  name: The Economist Europe
+  site: https://www.economist.com/europe
+  type: rss
+  feed_url: https://www.economist.com/europe/rss.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: GB
+  route:
+  - eu-politics
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-26'
+- id: economist-britain
+  name: The Economist Britain
+  site: https://www.economist.com/britain
+  type: rss
+  feed_url: https://www.economist.com/britain/rss.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: GB
+  route:
+  - eu-politics
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: economist-finance-economics
+  name: The Economist Finance & Economics
+  site: https://www.economist.com/finance-and-economics
+  type: rss
+  feed_url: https://www.economist.com/finance-and-economics/rss.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: GB
+  route:
+  - global-macro
+  - eu-economy
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-26'
+- id: ecb-blog
+  name: ECB Blog
+  site: https://www.ecb.europa.eu/press/blog
+  type: rss
+  feed_url: https://www.ecb.europa.eu/rss/blog.html
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: EU
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: ecb-publications
+  name: ECB Publications
+  site: https://www.ecb.europa.eu/pub
+  type: rss
+  feed_url: https://www.ecb.europa.eu/rss/pub.html
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: EU
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: ecb-statistical-press
+  name: ECB Statistical Press Releases
+  site: https://www.ecb.europa.eu/press/stats
+  type: rss
+  feed_url: https://www.ecb.europa.eu/rss/statpress.html
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: EU
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-26'
+- id: ecb-banking-supervision
+  name: ECB Banking Supervision
+  site: https://www.bankingsupervision.europa.eu
+  type: rss
+  feed_url: https://www.bankingsupervision.europa.eu/rss/press.html
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: EU
+  route:
+  - eu-regulatory
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-20'
+- id: european-commission-press
+  name: European Commission Press Corner
+  site: https://ec.europa.eu/commission/presscorner
+  type: rss
+  feed_url: https://ec.europa.eu/commission/presscorner/api/rss?language=en
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: EU
+  route:
+  - eu-politics
+  - eu-regulatory
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: european-parliament-press
+  name: European Parliament Press
+  site: https://www.europarl.europa.eu/news/en/press-room
+  type: rss
+  feed_url: https://www.europarl.europa.eu/rss/doc/press-releases/en.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: EU
+  route:
+  - eu-politics
+  - eu-regulatory
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: council-eu-press
+  name: Council of the EU Press
+  site: https://www.consilium.europa.eu/en/press
+  type: rss
+  feed_url: https://www.consilium.europa.eu/en/rss/pressreleases.ashx
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: EU
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: eurostat-updates
+  name: Eurostat Statistics Updates
+  site: https://ec.europa.eu/eurostat
+  type: rss
+  feed_url: https://ec.europa.eu/eurostat/api/dissemination/catalogue/rss/en/statistics-update.rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: EU
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-28'
+- id: eba
+  name: European Banking Authority
+  site: https://www.eba.europa.eu
+  type: rss
+  feed_url: https://www.eba.europa.eu/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: EU
+  route:
+  - eu-regulatory
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: boe-speeches
+  name: Bank of England Speeches
+  site: https://www.bankofengland.co.uk/news/speeches
+  type: rss
+  feed_url: https://www.bankofengland.co.uk/rss/speeches
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-18'
+- id: boe-publications
+  name: Bank of England Publications
+  site: https://www.bankofengland.co.uk/news/publications
+  type: rss
+  feed_url: https://www.bankofengland.co.uk/rss/publications
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: banco-de-espana
+  name: Banco de España
+  site: https://www.bde.es
+  type: rss
+  feed_url: https://www.bde.es/wbe/en/inicio/rss/rss-noticias/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: ES
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: handelsblatt
+  name: Handelsblatt
+  site: https://www.handelsblatt.com
+  type: rss
+  feed_url: https://feeds.cms.handelsblatt.com/schlagzeilen
+  status: ok
+  tier: 1
+  paywall: true
+  lang: de
+  country: DE
+  route:
+  - eu-markets
+  - eu-economy
+  options:
+    feeds:
+    - https://feeds.cms.handelsblatt.com/finanzen
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: wirtschaftswoche
+  name: WirtschaftsWoche
+  site: https://www.wiwo.de
+  type: rss
+  feed_url: https://feeds.cms.wiwo.de/rss/schlagzeilen
+  status: ok
+  tier: 2
+  paywall: true
+  lang: de
+  country: DE
+  route:
+  - eu-markets
+  - eu-economy
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: la-tribune
+  name: La Tribune
+  site: https://www.latribune.fr
+  type: rss
+  feed_url: https://www.latribune.fr/rss/rubriques/economie-2
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: FR
+  route:
+  - eu-economy
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: expansion
+  name: Expansión
+  site: https://www.expansion.com
+  type: rss
+  feed_url: https://e00-expansion.uecdn.es/rss/mercados.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: es
+  country: ES
+  route:
+  - eu-markets
+  - eu-economy
+  options:
+    feeds:
+    - https://e00-expansion.uecdn.es/rss/economia.xml
+    - https://e00-expansion.uecdn.es/rss/empresas.xml
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: cinco-dias
+  name: Cinco Días
+  site: https://cincodias.elpais.com
+  type: rss
+  feed_url: https://feeds.elpais.com/mrss-s/pages/ep/site/cincodias.elpais.com/portada
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - eu-markets
+  - eu-economy
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: il-sole-24-ore
+  name: Il Sole 24 Ore
+  site: https://www.ilsole24ore.com
+  type: rss
+  feed_url: https://www.ilsole24ore.com/rss/economia.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: it
+  country: IT
+  route:
+  - eu-economy
+  - eu-markets
+  options:
+    feeds:
+    - https://www.ilsole24ore.com/rss/finanza.xml
+    - https://www.ilsole24ore.com/rss/italia.xml
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: eco-pt
+  name: ECO
+  site: https://eco.sapo.pt
+  type: rss
+  feed_url: https://eco.sapo.pt/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-PT
+  country: PT
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: jornal-de-negocios
+  name: Jornal de Negócios
+  site: https://www.jornaldenegocios.pt
+  type: rss
+  feed_url: https://www.jornaldenegocios.pt/rss
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-PT
+  country: PT
+  route:
+  - eu-markets
+  - eu-economy
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: het-financieele-dagblad
+  name: Het Financieele Dagblad
+  site: https://fd.nl
+  type: rss
+  feed_url: https://fd.nl/?rss
+  status: ok
+  tier: 2
+  paywall: true
+  lang: nl
+  country: NL
+  route:
+  - eu-markets
+  - eu-economy
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: le-monde
+  name: Le Monde
+  site: https://www.lemonde.fr
+  type: rss
+  feed_url: https://www.lemonde.fr/rss/une.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: fr
+  country: FR
+  route: auto
+  spectrum: center-left
+  options:
+    feeds:
+    - https://www.lemonde.fr/economie/rss_full.xml
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: le-monde-english
+  name: Le Monde in English
+  site: https://www.lemonde.fr/en
+  type: rss
+  feed_url: https://www.lemonde.fr/en/rss/une.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: FR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: le-figaro
+  name: Le Figaro
+  site: https://www.lefigaro.fr
+  type: rss
+  feed_url: https://www.lefigaro.fr/rss/figaro_actualites.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: fr
+  country: FR
+  route: auto
+  spectrum: center-right
+  options:
+    feeds:
+    - https://www.lefigaro.fr/rss/figaro_economie.xml
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: liberation
+  name: Libération
+  site: https://www.liberation.fr
+  type: rss
+  feed_url: https://www.liberation.fr/arc/outboundfeeds/rss-all/collection/accueil-une/?outputType=xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: fr
+  country: FR
+  route: auto
+  spectrum: left
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: franceinfo
+  name: franceinfo
+  site: https://www.franceinfo.fr
+  type: rss
+  feed_url: https://www.franceinfo.fr/titres.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: FR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: el-pais
+  name: El País
+  site: https://elpais.com
+  type: rss
+  feed_url: https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada
+  status: ok
+  tier: 1
+  paywall: true
+  lang: es
+  country: ES
+  route: auto
+  spectrum: center-left
+  options:
+    feeds:
+    - https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/economia/portada
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: el-pais-english
+  name: El País English
+  site: https://english.elpais.com
+  type: rss
+  feed_url: https://feeds.elpais.com/mrss-s/pages/ep/site/english.elpais.com/portada
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: ES
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: el-mundo
+  name: El Mundo
+  site: https://www.elmundo.es
+  type: rss
+  feed_url: https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: es
+  country: ES
+  route: auto
+  spectrum: center-right
+  options:
+    feeds:
+    - https://e00-elmundo.uecdn.es/elmundo/rss/economia.xml
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: el-confidencial
+  name: El Confidencial
+  site: https://www.elconfidencial.com
+  type: rss
+  feed_url: https://rss.elconfidencial.com/espana/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: ES
+  route: auto
+  spectrum: center-right
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: eldiario-es
+  name: elDiario.es
+  site: https://www.eldiario.es
+  type: rss
+  feed_url: https://www.eldiario.es/rss/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: ES
+  route: auto
+  spectrum: left
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: la-vanguardia
+  name: La Vanguardia
+  site: https://www.lavanguardia.com
+  type: rss
+  feed_url: https://www.lavanguardia.com/rss/home.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: ES
+  route: auto
+  spectrum: center
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: abc-es
+  name: ABC
+  site: https://www.abc.es
+  type: rss
+  feed_url: https://www.abc.es/rss/2.0/portada/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: ES
+  route: auto
+  spectrum: right
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: der-spiegel
+  name: Der Spiegel
+  site: https://www.spiegel.de
+  type: rss
+  feed_url: https://www.spiegel.de/schlagzeilen/index.rss
+  status: ok
+  tier: 1
+  paywall: true
+  lang: de
+  country: DE
+  route: auto
+  spectrum: center-left
+  options:
+    feeds:
+    - https://www.spiegel.de/wirtschaft/index.rss
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: spiegel-international
+  name: Spiegel International
+  site: https://www.spiegel.de/international
+  type: rss
+  feed_url: https://www.spiegel.de/international/index.rss
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: DE
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-19'
+- id: faz
+  name: Frankfurter Allgemeine Zeitung
+  site: https://www.faz.net
+  type: rss
+  feed_url: https://www.faz.net/rss/aktuell/
+  status: ok
+  tier: 1
+  paywall: true
+  lang: de
+  country: DE
+  route: auto
+  spectrum: center-right
+  options:
+    feeds:
+    - https://www.faz.net/rss/aktuell/wirtschaft/
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: sueddeutsche
+  name: Süddeutsche Zeitung
+  site: https://www.sueddeutsche.de
+  type: rss
+  feed_url: https://rss.sueddeutsche.de/rss/Topthemen
+  status: ok
+  tier: 1
+  paywall: true
+  lang: de
+  country: DE
+  route: auto
+  spectrum: center-left
+  options:
+    feeds:
+    - https://rss.sueddeutsche.de/rss/Wirtschaft
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: die-welt
+  name: Die Welt
+  site: https://www.welt.de
+  type: rss
+  feed_url: https://www.welt.de/feeds/latest.rss
+  status: ok
+  tier: 2
+  paywall: true
+  lang: de
+  country: DE
+  route: auto
+  spectrum: center-right
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: tagesspiegel
+  name: Der Tagesspiegel
+  site: https://www.tagesspiegel.de
+  type: rss
+  feed_url: https://www.tagesspiegel.de/contentexport/feed/home
+  status: ok
+  tier: 2
+  paywall: true
+  lang: de
+  country: DE
+  route: auto
+  spectrum: center
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: tagesschau
+  name: tagesschau
+  site: https://www.tagesschau.de
+  type: rss
+  feed_url: https://www.tagesschau.de/index~rss2.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: de
+  country: DE
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: n-tv
+  name: n-tv
+  site: https://www.n-tv.de
+  type: rss
+  feed_url: https://www.n-tv.de/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: de
+  country: DE
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: der-standard
+  name: Der Standard
+  site: https://www.derstandard.at
+  type: rss
+  feed_url: https://www.derstandard.at/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: de
+  country: AT
+  route: auto
+  spectrum: center-left
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: nzz
+  name: Neue Zürcher Zeitung
+  site: https://www.nzz.ch
+  type: rss
+  feed_url: https://www.nzz.ch/recent.rss
+  status: ok
+  tier: 1
+  paywall: true
+  lang: de
+  country: CH
+  route: auto
+  spectrum: center-right
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: la-stampa
+  name: La Stampa
+  site: https://www.lastampa.it
+  type: rss
+  feed_url: https://www.lastampa.it/rss/copertina.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: it
+  country: IT
+  route: auto
+  spectrum: center
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: ansa-english
+  name: ANSA English
+  site: https://www.ansa.it/english
+  type: rss
+  feed_url: https://www.ansa.it/english/news/english_nr_rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: IT
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: ansa
+  name: ANSA
+  site: https://www.ansa.it
+  type: rss
+  feed_url: https://www.ansa.it/sito/ansait_rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: it
+  country: IT
+  route: auto
+  options:
+    feeds:
+    - https://www.ansa.it/sito/notizie/economia/economia_rss.xml
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: publico-pt
+  name: Público
+  site: https://www.publico.pt
+  type: rss
+  feed_url: https://feeds.feedburner.com/PublicoRSS
+  status: ok
+  tier: 1
+  paywall: true
+  lang: pt-PT
+  country: PT
+  route: auto
+  spectrum: center-left
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: observador
+  name: Observador
+  site: https://observador.pt
+  type: rss
+  feed_url: https://observador.pt/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-PT
+  country: PT
+  route: auto
+  spectrum: center-right
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: rtp-noticias
+  name: RTP Notícias
+  site: https://www.rtp.pt/noticias
+  type: rss
+  feed_url: https://www.rtp.pt/noticias/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-PT
+  country: PT
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: nos-nieuws
+  name: NOS Nieuws
+  site: https://nos.nl
+  type: rss
+  feed_url: https://feeds.nos.nl/nosnieuwsalgemeen
+  status: ok
+  tier: 1
+  paywall: false
+  lang: nl
+  country: NL
+  route: auto
+  options:
+    feeds:
+    - https://feeds.nos.nl/nosnieuwseconomie
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: nrc
+  name: NRC
+  site: https://www.nrc.nl
+  type: rss
+  feed_url: https://www.nrc.nl/rss/
+  status: ok
+  tier: 1
+  paywall: true
+  lang: nl
+  country: NL
+  route: auto
+  spectrum: center
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: de-volkskrant
+  name: de Volkskrant
+  site: https://www.volkskrant.nl
+  type: rss
+  feed_url: https://www.volkskrant.nl/voorpagina/rss.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: nl
+  country: NL
+  route: auto
+  spectrum: center-left
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: vrt-nws-english
+  name: VRT NWS English
+  site: https://www.vrt.be/vrtnws/en
+  type: rss
+  feed_url: https://www.vrt.be/vrtnws/en.rss.articles.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: BE
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: irish-times
+  name: The Irish Times
+  site: https://www.irishtimes.com
+  type: rss
+  feed_url: https://www.irishtimes.com/arc/outboundfeeds/feed-irish-news/?outputType=xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: IE
+  route: auto
+  spectrum: center
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: irish-times-business
+  name: The Irish Times Business
+  site: https://www.irishtimes.com/business
+  type: rss
+  feed_url: https://www.irishtimes.com/arc/outboundfeeds/feed-business/?outputType=xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: IE
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: rte-news
+  name: RTÉ News
+  site: https://www.rte.ie/news
+  type: rss
+  feed_url: https://www.rte.ie/feeds/rss/?index=/news/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: IE
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: politiken
+  name: Politiken
+  site: https://politiken.dk
+  type: rss
+  feed_url: https://politiken.dk/rss/senestenyt.rss
+  status: ok
+  tier: 2
+  paywall: true
+  lang: da
+  country: DK
+  route: auto
+  spectrum: center-left
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: svt-nyheter
+  name: SVT Nyheter
+  site: https://www.svt.se
+  type: rss
+  feed_url: https://www.svt.se/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: sv
+  country: SE
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: nrk
+  name: NRK
+  site: https://www.nrk.no
+  type: rss
+  feed_url: https://www.nrk.no/toppsaker.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: 'no'
+  country: 'NO'
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: yle-news
+  name: Yle News
+  site: https://yle.fi/news
+  type: rss
+  feed_url: https://yle.fi/rss/news
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: FI
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-28'
+- id: the-local-germany
+  name: The Local Germany
+  site: https://www.thelocal.de
+  type: rss
+  feed_url: https://feeds.thelocal.com/rss/de
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: DE
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-28'
+- id: kyiv-independent
+  name: The Kyiv Independent
+  site: https://kyivindependent.com
+  type: rss
+  feed_url: https://kyivindependent.com/news-archive/rss/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: UA
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: ukrainska-pravda
+  name: Ukrainska Pravda
+  site: https://www.pravda.com.ua/eng
+  type: rss
+  feed_url: https://www.pravda.com.ua/eng/rss/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: UA
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: meduza-en
+  name: Meduza
+  site: https://meduza.io/en
+  type: rss
+  feed_url: https://meduza.io/rss/en/all
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: LV
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: novaya-gazeta-europe
+  name: Novaya Gazeta Europe
+  site: https://novayagazeta.eu
+  type: rss
+  feed_url: https://novayagazeta.eu/feed/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ru
+  country: LV
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: notes-from-poland
+  name: Notes from Poland
+  site: https://notesfrompoland.com
+  type: rss
+  feed_url: https://notesfrompoland.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: PL
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: emerging-europe
+  name: Emerging Europe
+  site: https://emerging-europe.com
+  type: rss
+  feed_url: https://emerging-europe.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: EU
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-26'
+- id: ecfr
+  name: European Council on Foreign Relations
+  site: https://ecfr.eu
+  type: rss
+  feed_url: https://ecfr.eu/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: EU
+  route:
+  - eu-politics
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: sifted
+  name: Sifted
+  site: https://sifted.eu
+  type: rss
+  feed_url: https://sifted.eu/feed
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: EU
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: eu-startups
+  name: EU-Startups
+  site: https://www.eu-startups.com
+  type: rss
+  feed_url: https://www.eu-startups.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: EU
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: the-next-web
+  name: The Next Web
+  site: https://thenextweb.com
+  type: rss
+  feed_url: https://thenextweb.com/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: NL
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: silicon-republic
+  name: Silicon Republic
+  site: https://www.siliconrepublic.com
+  type: rss
+  feed_url: https://www.siliconrepublic.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: IE
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: uktn
+  name: UKTN
+  site: https://www.uktech.news
+  type: rss
+  feed_url: https://www.uktech.news/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'

@@ -317,7 +317,8 @@
   name: The Intercept Brasil
   site: https://intercept.com.br
   type: rss
-  status: blocked
+  feed_url: https://www.intercept.com.br/feed/
+  status: ok
   tier: 2
   paywall: false
   lang: pt-BR
@@ -325,7 +326,7 @@
   route: br-politics
   spectrum: left
   checked_at: '2026-11-29'
-  note: site HTTP 403
+  last_item_at: '2026-11-28'
 - id: brasil-de-fato
   name: Brasil de Fato
   site: https://brasildefato.com.br

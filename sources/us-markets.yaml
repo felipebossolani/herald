@@ -58,14 +58,15 @@
   site: https://cnbc.com
   type: rss
   feed_url: https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114
-  status: ok
+  status: blocked
+  pinned: true
+  note: robots.txt on search.cnbc.com disallows the feed host
   tier: 1
   paywall: false
   lang: en
   country: US
   route: *id001
   checked_at: '2026-11-29'
-  last_item_at: '2026-11-29'
 - id: marketwatch
   name: MarketWatch
   site: https://marketwatch.com

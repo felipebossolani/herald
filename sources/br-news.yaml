@@ -1,0 +1,1304 @@
+- id: g1
+  name: g1
+  site: https://g1.globo.com
+  type: rss
+  feed_url: https://g1.globo.com/rss/g1/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: g1-mundo
+  name: g1 Mundo
+  site: https://g1.globo.com/mundo
+  type: rss
+  feed_url: https://g1.globo.com/rss/g1/mundo/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: g1-tecnologia
+  name: g1 Tecnologia
+  site: https://g1.globo.com/tecnologia
+  type: rss
+  feed_url: https://g1.globo.com/rss/g1/tecnologia/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-tech-startups
+  - global-tech-ai
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: g1-ciencia-saude
+  name: g1 Ciência, Saúde e Educação
+  site: https://g1.globo.com/saude
+  type: rss
+  feed_url: https://g1.globo.com/rss/g1/saude/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  options:
+    feeds:
+    - https://g1.globo.com/rss/g1/ciencia/
+    - https://g1.globo.com/rss/g1/educacao/
+    - https://g1.globo.com/rss/g1/meio-ambiente/
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: g1-pop-arte
+  name: g1 Pop & Arte
+  site: https://g1.globo.com/pop-arte
+  type: rss
+  feed_url: https://g1.globo.com/rss/g1/pop-arte/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: g1-sao-paulo
+  name: g1 São Paulo
+  site: https://g1.globo.com/sp/sao-paulo
+  type: rss
+  feed_url: https://g1.globo.com/rss/g1/sp/sao-paulo/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: g1-rio-de-janeiro
+  name: g1 Rio de Janeiro
+  site: https://g1.globo.com/rj/rio-de-janeiro
+  type: rss
+  feed_url: https://g1.globo.com/rss/g1/rj/rio-de-janeiro/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: g1-regionais
+  name: g1 Regionais
+  site: https://g1.globo.com
+  type: rss
+  feed_url: https://g1.globo.com/rss/g1/mg/minas-gerais/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  options:
+    feeds:
+    - https://g1.globo.com/rss/g1/rs/rio-grande-do-sul/
+    - https://g1.globo.com/rss/g1/pe/pernambuco/
+    - https://g1.globo.com/rss/g1/ba/bahia/
+    - https://g1.globo.com/rss/g1/df/distrito-federal/
+    - https://g1.globo.com/rss/g1/pr/parana/
+    - https://g1.globo.com/rss/g1/ce/ceara/
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: g1-empreendedorismo
+  name: g1 Empreendedorismo
+  site: https://g1.globo.com/empreendedorismo
+  type: rss
+  feed_url: https://g1.globo.com/rss/g1/empreendedorismo/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-economy
+  - br-tech-startups
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: g1-agronegocios
+  name: g1 Agronegócios
+  site: https://g1.globo.com/economia/agronegocios
+  type: rss
+  feed_url: https://g1.globo.com/rss/g1/economia/agronegocios/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-economy
+  - br-markets
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: folha-em-cima-da-hora
+  name: Folha de S.Paulo - Em cima da hora
+  site: https://www1.folha.uol.com.br/ultimas-noticias
+  type: rss
+  feed_url: https://feeds.folha.uol.com.br/emcimadahora/rss091.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: folha-mundo
+  name: Folha de S.Paulo - Mundo
+  site: https://www1.folha.uol.com.br/mundo
+  type: rss
+  feed_url: https://feeds.folha.uol.com.br/mundo/rss091.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: folha-cotidiano
+  name: Folha de S.Paulo - Cotidiano
+  site: https://www1.folha.uol.com.br/cotidiano
+  type: rss
+  feed_url: https://feeds.folha.uol.com.br/cotidiano/rss091.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route: auto
+  options:
+    feeds:
+    - https://feeds.folha.uol.com.br/educacao/rss091.xml
+    - https://feeds.folha.uol.com.br/equilibrioesaude/rss091.xml
+    - https://feeds.folha.uol.com.br/ciencia/rss091.xml
+    - https://feeds.folha.uol.com.br/ambiente/rss091.xml
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: folha-ilustrada
+  name: Folha de S.Paulo - Ilustrada
+  site: https://www1.folha.uol.com.br/ilustrada
+  type: rss
+  feed_url: https://feeds.folha.uol.com.br/ilustrada/rss091.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: folha-tec
+  name: Folha de S.Paulo - Tec
+  site: https://www1.folha.uol.com.br/tec
+  type: rss
+  feed_url: https://feeds.folha.uol.com.br/tec/rss091.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route:
+  - br-tech-startups
+  - global-tech-ai
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: folha-opiniao
+  name: Folha de S.Paulo - Opinião
+  site: https://www1.folha.uol.com.br/opiniao
+  type: rss
+  feed_url: https://feeds.folha.uol.com.br/opiniao/rss091.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route:
+  - br-politics
+  - br-economy
+  spectrum: center
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: estadao-brasil
+  name: Estadão Brasil
+  site: https://www.estadao.com.br/brasil
+  type: rss
+  feed_url: https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/brasil/
+  status: ok
+  tier: 1
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: estadao-internacional
+  name: Estadão Internacional
+  site: https://www.estadao.com.br/internacional
+  type: rss
+  feed_url: https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/internacional/
+  status: ok
+  tier: 1
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: estadao-sao-paulo
+  name: Estadão São Paulo
+  site: https://www.estadao.com.br/sao-paulo
+  type: rss
+  feed_url: https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/sao-paulo/
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route: auto
+  options:
+    feeds:
+    - https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/educacao/
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: estadao-cultura
+  name: Estadão Cultura
+  site: https://www.estadao.com.br/cultura
+  type: rss
+  feed_url: https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/cultura/
+  status: ok
+  tier: 3
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: estadao-opiniao
+  name: Estadão Opinião
+  site: https://www.estadao.com.br/opiniao
+  type: rss
+  feed_url: https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/opiniao/
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route:
+  - br-politics
+  - br-economy
+  spectrum: center-right
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: estadao-negocios
+  name: Estadão Negócios
+  site: https://www.estadao.com.br/economia/negocios
+  type: rss
+  feed_url: https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/economia/negocios/
+  status: ok
+  tier: 1
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route:
+  - br-economy
+  - br-markets
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: estadao-coluna-do-estadao
+  name: Coluna do Estadão
+  site: https://www.estadao.com.br/politica/coluna-do-estadao
+  type: rss
+  feed_url: https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/politica/coluna-do-estadao/
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route:
+  - br-politics
+  spectrum: center
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: o-globo
+  name: O Globo
+  site: https://oglobo.globo.com
+  type: rss
+  feed_url: https://oglobo.globo.com/rss/oglobo
+  status: ok
+  tier: 1
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: o-globo-brasil
+  name: O Globo Brasil
+  site: https://oglobo.globo.com/brasil
+  type: rss
+  feed_url: https://oglobo.globo.com/rss/oglobo/brasil
+  status: ok
+  tier: 1
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: o-globo-mundo
+  name: O Globo Mundo
+  site: https://oglobo.globo.com/mundo
+  type: rss
+  feed_url: https://oglobo.globo.com/rss/oglobo/mundo
+  status: ok
+  tier: 1
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: o-globo-rio
+  name: O Globo Rio
+  site: https://oglobo.globo.com/rio
+  type: rss
+  feed_url: https://oglobo.globo.com/rss/oglobo/rio
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: o-globo-cultura
+  name: O Globo Cultura e Saúde
+  site: https://oglobo.globo.com/cultura
+  type: rss
+  feed_url: https://oglobo.globo.com/rss/oglobo/cultura
+  status: ok
+  tier: 3
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route: auto
+  options:
+    feeds:
+    - https://oglobo.globo.com/rss/oglobo/saude
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: o-globo-negocios
+  name: O Globo Negócios
+  site: https://oglobo.globo.com/economia/negocios
+  type: rss
+  feed_url: https://oglobo.globo.com/rss/oglobo/economia/negocios
+  status: ok
+  tier: 1
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route:
+  - br-economy
+  - br-markets
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: agencia-brasil-economia
+  name: Agência Brasil - Economia
+  site: https://agenciabrasil.ebc.com.br/economia
+  type: rss
+  feed_url: https://agenciabrasil.ebc.com.br/rss/economia/feed.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-economy
+  - br-markets
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: agencia-brasil-politica
+  name: Agência Brasil - Política
+  site: https://agenciabrasil.ebc.com.br/politica
+  type: rss
+  feed_url: https://agenciabrasil.ebc.com.br/rss/politica/feed.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-politics
+  spectrum: center
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-28'
+- id: agencia-brasil-justica
+  name: Agência Brasil - Justiça
+  site: https://agenciabrasil.ebc.com.br/justica
+  type: rss
+  feed_url: https://agenciabrasil.ebc.com.br/rss/justica/feed.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-politics
+  - br-regulatory
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: agencia-brasil-internacional
+  name: Agência Brasil - Internacional
+  site: https://agenciabrasil.ebc.com.br/internacional
+  type: rss
+  feed_url: https://agenciabrasil.ebc.com.br/rss/internacional/feed.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-28'
+- id: agencia-brasil-geral
+  name: Agência Brasil - Geral
+  site: https://agenciabrasil.ebc.com.br/geral
+  type: rss
+  feed_url: https://agenciabrasil.ebc.com.br/rss/geral/feed.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  options:
+    feeds:
+    - https://agenciabrasil.ebc.com.br/rss/saude/feed.xml
+    - https://agenciabrasil.ebc.com.br/rss/educacao/feed.xml
+    - https://agenciabrasil.ebc.com.br/rss/direitos-humanos/feed.xml
+    - https://agenciabrasil.ebc.com.br/rss/meio-ambiente/feed.xml
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: correio-braziliense-brasil
+  name: Correio Braziliense - Brasil
+  site: https://www.correiobraziliense.com.br/brasil
+  type: rss
+  feed_url: https://www.correiobraziliense.com.br/brasil/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: correio-braziliense-mundo
+  name: Correio Braziliense - Mundo
+  site: https://www.correiobraziliense.com.br/mundo
+  type: rss
+  feed_url: https://www.correiobraziliense.com.br/mundo/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: correio-braziliense-df
+  name: Correio Braziliense - Cidades DF
+  site: https://www.correiobraziliense.com.br/cidades-df
+  type: rss
+  feed_url: https://www.correiobraziliense.com.br/cidades-df/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  options:
+    feeds:
+    - https://www.correiobraziliense.com.br/ciencia-e-saude/rss.xml
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: gazeta-do-povo-ultimas
+  name: Gazeta do Povo - Últimas
+  site: https://www.gazetadopovo.com.br/ultimas-noticias
+  type: rss
+  feed_url: https://www.gazetadopovo.com.br/feed/rss/ultimas-noticias.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: gazeta-do-povo-mundo
+  name: Gazeta do Povo - Mundo
+  site: https://www.gazetadopovo.com.br/mundo
+  type: rss
+  feed_url: https://www.gazetadopovo.com.br/feed/rss/mundo.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: gazeta-do-povo-parana
+  name: Gazeta do Povo - Paraná
+  site: https://www.gazetadopovo.com.br/parana
+  type: rss
+  feed_url: https://www.gazetadopovo.com.br/feed/rss/parana.xml
+  status: ok
+  tier: 3
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route: auto
+  options:
+    feeds:
+    - https://www.gazetadopovo.com.br/feed/rss/vida-e-cidadania.xml
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: veja-economia
+  name: VEJA Economia
+  site: https://veja.abril.com.br/economia
+  type: rss
+  feed_url: https://veja.abril.com.br/economia/feed/
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route:
+  - br-economy
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: terra-noticias
+  name: Terra Notícias
+  site: https://www.terra.com.br/noticias
+  type: rss
+  feed_url: https://www.terra.com.br/noticias/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  options:
+    feeds:
+    - https://www.terra.com.br/rss/
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: r7-noticias
+  name: R7 Notícias
+  site: https://noticias.r7.com
+  type: rss
+  feed_url: https://noticias.r7.com/arc/outboundfeeds/rss/?outputType=xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: jovem-pan
+  name: Jovem Pan
+  site: https://jovempan.com.br
+  type: rss
+  feed_url: https://jovempan.com.br/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  spectrum: right
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: istoe
+  name: ISTOÉ
+  site: https://istoe.com.br
+  type: rss
+  feed_url: https://istoe.com.br/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  spectrum: center
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: istoe-dinheiro
+  name: ISTOÉ Dinheiro
+  site: https://istoedinheiro.com.br
+  type: rss
+  feed_url: https://istoedinheiro.com.br/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-economy
+  - br-markets
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: agencia-publica
+  name: Agência Pública
+  site: https://apublica.org
+  type: rss
+  feed_url: https://apublica.org/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-politics
+  spectrum: center-left
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: agencia-lupa
+  name: Agência Lupa
+  site: https://www.agencialupa.org
+  type: rss
+  feed_url: https://www.agencialupa.org/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-politics
+  spectrum: center
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: reporter-brasil
+  name: Repórter Brasil
+  site: https://reporterbrasil.org.br
+  type: rss
+  feed_url: https://reporterbrasil.org.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  spectrum: center-left
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-26'
+- id: brasil-247
+  name: Brasil 247
+  site: https://www.brasil247.com
+  type: rss
+  feed_url: https://www.brasil247.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-politics
+  spectrum: left
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: icl-noticias
+  name: ICL Notícias
+  site: https://iclnoticias.com.br
+  type: rss
+  feed_url: https://iclnoticias.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-politics
+  spectrum: left
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: diario-do-centro-do-mundo
+  name: Diário do Centro do Mundo
+  site: https://www.diariodocentrodomundo.com.br
+  type: rss
+  feed_url: https://www.diariodocentrodomundo.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-politics
+  spectrum: left
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: revista-forum
+  name: Revista Fórum
+  site: https://revistaforum.com.br
+  type: rss
+  feed_url: https://revistaforum.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-politics
+  spectrum: left
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: pleno-news
+  name: Pleno News
+  site: https://pleno.news
+  type: rss
+  feed_url: https://pleno.news/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-politics
+  spectrum: right
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: outras-palavras
+  name: Outras Palavras
+  site: https://outraspalavras.net
+  type: rss
+  feed_url: https://outraspalavras.net/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-politics
+  spectrum: left
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-28'
+- id: le-monde-diplomatique-brasil
+  name: Le Monde Diplomatique Brasil
+  site: https://diplomatique.org.br
+  type: rss
+  feed_url: https://diplomatique.org.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  spectrum: left
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: sul21
+  name: Sul21
+  site: https://sul21.com.br
+  type: rss
+  feed_url: https://sul21.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  spectrum: center-left
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: marco-zero-conteudo
+  name: Marco Zero Conteúdo
+  site: https://marcozero.org
+  type: rss
+  feed_url: https://marcozero.org/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  spectrum: center-left
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: the-rio-times
+  name: The Rio Times
+  site: https://www.riotimesonline.com
+  type: rss
+  feed_url: https://www.riotimesonline.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: o-povo
+  name: O Povo
+  site: https://www.opovo.com.br
+  type: rss
+  feed_url: https://www.opovo.com.br/noticias/rss.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: a-tarde
+  name: A Tarde
+  site: https://atarde.com.br
+  type: rss
+  feed_url: https://atarde.com.br/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: a-gazeta-es
+  name: A Gazeta (ES)
+  site: https://www.agazeta.com.br
+  type: rss
+  feed_url: https://www.agazeta.com.br/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: nsc-total
+  name: NSC Total
+  site: https://www.nsctotal.com.br
+  type: rss
+  feed_url: https://www.nsctotal.com.br/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: tribuna-do-norte
+  name: Tribuna do Norte
+  site: https://tribunadonorte.com.br
+  type: rss
+  feed_url: https://tribunadonorte.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: jornal-de-brasilia
+  name: Jornal de Brasília
+  site: https://jornaldebrasilia.com.br
+  type: rss
+  feed_url: https://jornaldebrasilia.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: folha-de-londrina
+  name: Folha de Londrina
+  site: https://www.folhadelondrina.com.br
+  type: rss
+  feed_url: https://www.folhadelondrina.com.br/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: bem-parana
+  name: Bem Paraná
+  site: https://www.bemparana.com.br
+  type: rss
+  feed_url: https://www.bemparana.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: tribuna-do-parana
+  name: Tribuna do Paraná
+  site: https://www.tribunapr.com.br
+  type: rss
+  feed_url: https://www.tribunapr.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: nd-mais
+  name: ND Mais
+  site: https://ndmais.com.br
+  type: rss
+  feed_url: https://ndmais.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: gazetaweb
+  name: GazetaWeb
+  site: https://www.gazetaweb.com
+  type: rss
+  feed_url: https://www.gazetaweb.com/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: a-critica
+  name: A Crítica
+  site: https://www.acritica.com
+  type: rss
+  feed_url: https://www.acritica.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: campo-grande-news
+  name: Campo Grande News
+  site: https://www.campograndenews.com.br
+  type: rss
+  feed_url: https://www.campograndenews.com.br/rss/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: jornal-o-sul
+  name: Jornal O Sul
+  site: https://www.osul.com.br
+  type: rss
+  feed_url: https://www.osul.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: mongabay-brasil
+  name: Mongabay Brasil
+  site: https://brasil.mongabay.com
+  type: rss
+  feed_url: https://brasil.mongabay.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: o-eco
+  name: ((o))eco
+  site: https://oeco.org.br
+  type: rss
+  feed_url: https://oeco.org.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: projeto-colabora
+  name: '#Colabora'
+  site: https://projetocolabora.com.br
+  type: rss
+  feed_url: https://projetocolabora.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: reset
+  name: Reset
+  site: https://capitalreset.uol.com.br
+  type: rss
+  feed_url: https://capitalreset.uol.com.br/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-economy
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: meio-e-mensagem
+  name: Meio & Mensagem
+  site: https://www.meioemensagem.com.br
+  type: rss
+  feed_url: https://www.meioemensagem.com.br/feed
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: startupi
+  name: Startupi
+  site: https://startupi.com.br
+  type: rss
+  feed_url: https://startupi.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-tech-startups
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: pegn
+  name: Pequenas Empresas & Grandes Negócios
+  site: https://revistapegn.globo.com
+  type: rss
+  feed_url: https://revistapegn.globo.com/rss/pegn
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route:
+  - br-economy
+  - br-tech-startups
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: revista-galileu
+  name: Revista Galileu
+  site: https://revistagalileu.globo.com
+  type: rss
+  feed_url: https://revistagalileu.globo.com/rss/galileu
+  status: ok
+  tier: 3
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: superinteressante
+  name: Superinteressante
+  site: https://super.abril.com.br
+  type: rss
+  feed_url: https://super.abril.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: revista-pesquisa-fapesp
+  name: Revista Pesquisa FAPESP
+  site: https://revistapesquisa.fapesp.br
+  type: rss
+  feed_url: https://revistapesquisa.fapesp.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: jornal-da-usp
+  name: Jornal da USP
+  site: https://jornal.usp.br
+  type: rss
+  feed_url: https://jornal.usp.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route: auto
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: conjur
+  name: Consultor Jurídico (ConJur)
+  site: https://conjur.com.br
+  type: rss
+  feed_url: https://conjur.com.br/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-regulatory
+  - br-politics
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: canal-rural
+  name: Canal Rural
+  site: https://www.canalrural.com.br
+  type: rss
+  feed_url: https://www.canalrural.com.br/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-economy
+  - br-markets
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: globo-rural
+  name: Globo Rural
+  site: https://globorural.globo.com
+  type: rss
+  feed_url: https://globorural.globo.com/rss/globorural
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route:
+  - br-economy
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: dinheiro-rural
+  name: Dinheiro Rural
+  site: https://dinheirorural.com.br
+  type: rss
+  feed_url: https://dinheirorural.com.br/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-economy
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: petronoticias
+  name: Petronotícias
+  site: https://petronoticias.com.br
+  type: rss
+  feed_url: https://petronoticias.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-economy
+  - br-markets
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: agencia-infra
+  name: Agência iNFRA
+  site: https://agenciainfra.com
+  type: rss
+  feed_url: https://agenciainfra.com/blog/feed/
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route:
+  - br-economy
+  - br-regulatory
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
+- id: megawhat
+  name: MegaWhat
+  site: https://megawhat.uol.com.br
+  type: rss
+  feed_url: https://megawhat.uol.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route:
+  - br-economy
+  - br-regulatory
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-27'
+- id: mercado-e-consumo
+  name: Mercado&Consumo
+  site: https://mercadoeconsumo.com.br
+  type: rss
+  feed_url: https://mercadoeconsumo.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-economy
+  checked_at: '2026-11-29'
+  last_item_at: '2026-11-29'
