@@ -63,6 +63,8 @@ Pruning runs automatically at the end of every pipeline run, or manually with
 
 ## Storage and sharing
 
-Data lives in the operator's SQLite file (`<data_dir>/herald.db`). It is shared only with the SMTP
-provider configured by the operator, for delivery. Keep the data directory private and back it up
-encrypted.
+Subscriber data lives in its own SQLite file, `<data_dir>/subscribers.db`, separate from the
+story history (`herald.db`), so it can be excluded from caches and shared backups. The bundled
+GitHub Actions workflow does not cache it; run the email notifier from a host you control. It is
+shared only with the SMTP provider configured by the operator, for delivery. Keep the file private
+and back it up encrypted.

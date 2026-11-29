@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from datetime import date
 from typing import TYPE_CHECKING, Any, ClassVar
 
+from ..http import redact
 from ..models import Brief
 
 if TYPE_CHECKING:
@@ -84,7 +85,7 @@ async def deliver_all(ctx: RunContext, day: date, result: RunResult) -> list[Del
             try:
                 res = await notifier.send(briefing)
             except Exception as e:
-                res = DeliveryResult(cls.type, False, f"{type(e).__name__}: {e}")
+                res = DeliveryResult(cls.type, False, redact(f"{type(e).__name__}: {e}"))
             if not res.ok:
                 log.warning("delivery %s/%s failed: %s", cls.type, lang, res.detail)
                 ctx.stats.failures.append(f"deliver {cls.type}/{lang}: {res.detail}"[:300])

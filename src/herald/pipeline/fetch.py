@@ -7,6 +7,7 @@ import logging
 import time
 
 from ..catalog import SourceSpec
+from ..http import redact
 from ..models import Item, SourceOutcome
 from ..sources import SOURCES
 from .context import RunContext
@@ -28,13 +29,15 @@ async def fetch_one(ctx: RunContext, spec: SourceSpec) -> tuple[list[Item], Sour
     except Exception as e:
         if isinstance(e, ValueError) and "configur" in str(e):  # credentials not set
             log.info("source %s skipped: %s", spec.id, e)
-            return [], SourceOutcome(source_id=spec.id, status="skipped", error=str(e)[:300])
-        log.warning("source %s failed: %s", spec.id, e)
+            return [], SourceOutcome(
+                source_id=spec.id, status="skipped", error=redact(str(e))[:300]
+            )
+        log.warning("source %s failed: %s", spec.id, redact(str(e)))
         return [], SourceOutcome(
             source_id=spec.id,
             status="error",
             latency_ms=int((time.monotonic() - start) * 1000),
-            error=f"{type(e).__name__}: {e}"[:300],
+            error=redact(f"{type(e).__name__}: {e}")[:300],
         )
     for it in items:
         it.meta.setdefault("route", spec.route)

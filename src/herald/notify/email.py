@@ -79,7 +79,9 @@ class EmailNotifier(Notifier):
         sender = require(self.conf.get("from"), "email from")
         sender_addr = parseaddr(sender)[1]
         unsub = link(self.conf.get("unsubscribe_base_url"), "unsubscribe", token, sender_addr)
-        privacy = self.conf.get("privacy_url") or unsub
+        privacy = self.conf.get("privacy_url")
+        if not privacy or "${" in privacy:
+            privacy = unsub
         footer = FOOTER.get(briefing.lang, FOOTER["en"]).format(unsub=unsub, privacy=privacy)
         msg = EmailMessage()
         msg["Subject"] = briefing.title
@@ -104,19 +106,30 @@ class EmailNotifier(Notifier):
             return DeliveryResult(self.type, True, "no active subscribers for this language")
         messages = [self.build(briefing, email, token) for email, token in recipients]
 
-        def deliver() -> int:
+        def deliver() -> tuple[int, list[str]]:
             server = self.connect(self.conf)
-            sent = 0
+            sent, failed = 0, []
             try:
                 for m in messages:
-                    server.send_message(m)
-                    sent += 1
+                    try:
+                        server.send_message(m)
+                        sent += 1
+                    except smtplib.SMTPRecipientsRefused:
+                        failed.append(m["To"])
+                    except smtplib.SMTPServerDisconnected:
+                        server = self.connect(self.conf)  # reconnect once and retry
+                        server.send_message(m)
+                        sent += 1
             finally:
-                server.quit()
-            return sent
+                try:
+                    server.quit()
+                except smtplib.SMTPException:
+                    pass
+            return sent, failed
 
-        sent = await asyncio.to_thread(deliver)
-        return DeliveryResult(self.type, True, f"{sent} emails")
+        sent, failed = await asyncio.to_thread(deliver)
+        detail = f"{sent} emails" + (f", {len(failed)} refused" if failed else "")
+        return DeliveryResult(self.type, not failed, detail)
 
     def send_confirmation(self, email: str, token: str, lang: str) -> None:
         subject, body = CONFIRM.get(lang, CONFIRM["en"])

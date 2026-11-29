@@ -69,7 +69,7 @@ def clean_text(text: str | None, limit: int | None = None) -> str:
     """Strip HTML tags/entities and collapse whitespace."""
     if not text:
         return ""
-    text = _WS.sub(" ", html.unescape(_TAGS.sub(" ", text))).strip()
+    text = _WS.sub(" ", _TAGS.sub(" ", html.unescape(text))).strip()
     text = _BOILERPLATE.sub("", text).strip()
     if limit and len(text) > limit:
         text = text[: limit - 1].rsplit(" ", 1)[0] + "…"

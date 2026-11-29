@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, ClassVar
 
 import holidays
 
+from ..http import redact
 from ..models import CalendarEvent
 
 if TYPE_CHECKING:
@@ -72,8 +73,9 @@ async def upcoming_events(ctx: RunContext, start: date) -> list[CalendarEvent]:
         try:
             return await p.upcoming(start, days)
         except Exception as e:
-            log.warning("calendar %s failed: %s", p.name, e)
-            ctx.stats.failures.append(f"calendar {p.name}: {e}"[:300])
+            msg = redact(str(e))
+            log.warning("calendar %s failed: %s", p.name, msg)
+            ctx.stats.failures.append(f"calendar {p.name}: {msg}"[:300])
             return []
 
     events = [e for batch in await asyncio.gather(*(one(p) for p in providers)) for e in batch]

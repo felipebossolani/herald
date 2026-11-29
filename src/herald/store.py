@@ -10,6 +10,13 @@ from typing import Any
 
 import numpy as np
 
+SUBSCRIBERS_SCHEMA = """
+CREATE TABLE IF NOT EXISTS subscribers (
+    email TEXT PRIMARY KEY, status TEXT NOT NULL, language TEXT, created_at TEXT,
+    consent_at TEXT, consent_source TEXT, token TEXT NOT NULL, unsubscribed_at TEXT
+);
+"""
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS runs (
     id TEXT PRIMARY KEY, started_at TEXT, finished_at TEXT, status TEXT,
@@ -45,10 +52,6 @@ CREATE TABLE IF NOT EXISTS score_cache (
     item_id TEXT, profile TEXT, prompt_hash TEXT, score REAL, reason TEXT, created_at TEXT,
     PRIMARY KEY (item_id, profile, prompt_hash)
 );
-CREATE TABLE IF NOT EXISTS subscribers (
-    email TEXT PRIMARY KEY, status TEXT NOT NULL, language TEXT, created_at TEXT,
-    consent_at TEXT, consent_source TEXT, token TEXT NOT NULL, unsubscribed_at TEXT
-);
 """
 
 
@@ -63,10 +66,18 @@ class Store:
             self.path.parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(str(path))
         self.db.row_factory = sqlite3.Row
+        # REPLACE must fire the FTS delete trigger, or the index keeps stale rows
+        self.db.execute("PRAGMA recursive_triggers=ON")
         self.db.executescript(SCHEMA)
+        # personal data lives in its own file so it can be kept out of caches/backups
+        subs_path = ":memory:" if str(path) == ":memory:" else self.path.with_name("subscribers.db")
+        self.subs = sqlite3.connect(str(subs_path))
+        self.subs.row_factory = sqlite3.Row
+        self.subs.executescript(SUBSCRIBERS_SCHEMA)
 
     def close(self) -> None:
         self.db.close()
+        self.subs.close()
 
     # runs -----------------------------------------------------------------
     def save_run(self, run_id: str, stats: dict[str, Any]) -> None:
@@ -140,12 +151,13 @@ class Store:
         self.db.commit()
 
     def recent_urls(self, days: int) -> set[str]:
-        since = (datetime.now(UTC) - timedelta(days=days)).date().isoformat()
+        # rows are keyed by local (São Paulo) day; one extra day covers the UTC offset
+        since = (datetime.now(UTC) - timedelta(days=days + 1)).date().isoformat()
         rows = self.db.execute("SELECT canonical_url FROM published WHERE date >= ?", (since,))
         return {r[0] for r in rows}
 
     def recent_embeddings(self, days: int) -> np.ndarray | None:
-        since = (datetime.now(UTC) - timedelta(days=days)).date().isoformat()
+        since = (datetime.now(UTC) - timedelta(days=days + 1)).date().isoformat()
         rows = self.db.execute(
             "SELECT embedding FROM published WHERE date >= ? AND embedding IS NOT NULL",
             (since,),
@@ -202,17 +214,23 @@ class Store:
     def add_subscriber(
         self, email: str, language: str, source: str, confirmed: bool = False
     ) -> str:
+        """Add or update a subscriber. An active subscriber only has its language updated
+        (consent is kept). A new or unsubscribed address gets a fresh token, so links in
+        old emails cannot confirm a new subscription."""
         import secrets
 
         email = email.strip().lower()
-        row = self.db.execute("SELECT token FROM subscribers WHERE email=?", (email,)).fetchone()
-        token = row[0] if row else secrets.token_urlsafe(24)
-        self.db.execute(
-            "INSERT INTO subscribers (email, status, language, created_at, consent_at, "
-            "consent_source, token, unsubscribed_at) VALUES (?,?,?,?,?,?,?,NULL) "
-            "ON CONFLICT(email) DO UPDATE SET created_at=excluded.created_at, "
-            "status=excluded.status, language=excluded.language, consent_at=excluded.consent_at, "
-            "consent_source=excluded.consent_source, unsubscribed_at=NULL",
+        row = self.subs.execute(
+            "SELECT status, token FROM subscribers WHERE email=?", (email,)
+        ).fetchone()
+        if row and row["status"] == "active":
+            self.subs.execute("UPDATE subscribers SET language=? WHERE email=?", (language, email))
+            self.subs.commit()
+            return row["token"]
+        token = row["token"] if row and row["status"] == "pending" else secrets.token_urlsafe(24)
+        self.subs.execute(
+            "INSERT OR REPLACE INTO subscribers (email, status, language, created_at, consent_at, "
+            "consent_source, token, unsubscribed_at) VALUES (?,?,?,?,?,?,?,NULL)",
             (
                 email,
                 "active" if confirmed else "pending",
@@ -223,29 +241,29 @@ class Store:
                 token,
             ),
         )
-        self.db.commit()
+        self.subs.commit()
         return token
 
     def confirm_subscriber(self, token: str) -> bool:
-        cur = self.db.execute(
+        cur = self.subs.execute(
             "UPDATE subscribers SET status='active', consent_at=? WHERE token=? AND status='pending'",
             (_now(), token),
         )
-        self.db.commit()
+        self.subs.commit()
         return cur.rowcount > 0
 
     def unsubscribe(self, email_or_token: str) -> bool:
         key = email_or_token.strip()
-        cur = self.db.execute(
+        cur = self.subs.execute(
             "UPDATE subscribers SET status='unsubscribed', unsubscribed_at=? "
             "WHERE (email=? OR token=?) AND status!='unsubscribed'",
             (_now(), key.lower(), key),
         )
-        self.db.commit()
+        self.subs.commit()
         return cur.rowcount > 0
 
     def active_subscribers(self, language: str) -> list[tuple[str, str]]:
-        rows = self.db.execute(
+        rows = self.subs.execute(
             "SELECT email, token FROM subscribers WHERE status='active' AND language=?",
             (language,),
         )
@@ -254,27 +272,27 @@ class Store:
     def subscribers(self) -> list[dict[str, Any]]:
         return [
             dict(r)
-            for r in self.db.execute(
+            for r in self.subs.execute(
                 "SELECT email, status, language, consent_at, consent_source, unsubscribed_at "
                 "FROM subscribers ORDER BY email"
             )
         ]
 
     def export_subscriber(self, email: str) -> dict[str, Any] | None:
-        row = self.db.execute(
+        row = self.subs.execute(
             "SELECT * FROM subscribers WHERE email=?", (email.strip().lower(),)
         ).fetchone()
         return dict(row) if row else None
 
     def delete_subscriber(self, email: str) -> bool:
-        cur = self.db.execute("DELETE FROM subscribers WHERE email=?", (email.strip().lower(),))
-        self.db.commit()
+        cur = self.subs.execute("DELETE FROM subscribers WHERE email=?", (email.strip().lower(),))
+        self.subs.commit()
         return cur.rowcount > 0
 
     def prune_subscribers(self, pending_days: int = 7, unsubscribed_days: int = 30) -> int:
         """Delete unconfirmed sign-ups and unsubscribed records past their retention."""
         now = datetime.now(UTC)
-        n = self.db.execute(
+        n = self.subs.execute(
             "DELETE FROM subscribers WHERE (status='pending' AND created_at < ?) "
             "OR (status='unsubscribed' AND unsubscribed_at < ?)",
             (
@@ -282,7 +300,7 @@ class Store:
                 (now - timedelta(days=unsubscribed_days)).isoformat(),
             ),
         ).rowcount
-        self.db.commit()
+        self.subs.commit()
         return n
 
     # retention ------------------------------------------------------------

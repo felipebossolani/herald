@@ -7,6 +7,7 @@ import logging
 
 from ..ai.base import parse_json
 from ..extract import extract_text
+from ..http import redact
 from ..models import Brief, BriefText, SourceRef, Story
 from .context import RunContext
 from .prompts import enrichment_system, enrichment_user
@@ -83,8 +84,9 @@ async def enrich(ctx: RunContext, stories: list[Story]) -> list[Brief]:
             try:
                 return await enrich_story(ctx, s)
             except Exception as e:
-                log.warning("%s", e)
-                ctx.stats.failures.append(f"enrich {s.id} ({s.primary.title[:60]}): {e}"[:300])
+                msg = redact(str(e))
+                log.warning("%s", msg)
+                ctx.stats.failures.append(f"enrich {s.id} ({s.primary.title[:60]}): {msg}"[:300])
                 return None
 
     results = await asyncio.gather(*(one(s) for s in stories))

@@ -97,7 +97,9 @@ class WebhookNotifier(Notifier):
         headers = {}
         body = _json(payload)
         secret = self.conf.get("secret")
-        if secret and "${" not in secret:
+        if secret and "${" in secret:
+            return DeliveryResult(self.type, False, f"webhook secret not resolved: {secret}")
+        if secret:
             ts = str(int(time.time()))
             sig = hmac.new(secret.encode(), ts.encode() + b"." + body, hashlib.sha256).hexdigest()
             headers["X-Herald-Signature"] = f"t={ts},v1={sig}"

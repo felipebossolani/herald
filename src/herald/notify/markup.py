@@ -71,7 +71,8 @@ def chunk(text: str, limit: int) -> list[str]:
 
 
 def to_email_html(markdown: str, footer_html: str = "") -> str:
-    body = md_lib.markdown(markdown, extensions=["sane_lists"])
+    # escape raw HTML first: feed text and model output must never become markup
+    body = md_lib.markdown(html.escape(markdown, quote=False), extensions=["sane_lists"])
     return f"""<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <style>
@@ -88,6 +89,7 @@ def to_slack_mrkdwn(markdown: str) -> str:
     for line in markdown.splitlines():
         heading = re.match(r"^(#{1,6})\s+(.*)$", line)
         text = heading.group(2) if heading else line
+        text = html.escape(text, quote=False)  # Slack requires &, <, > escaped
         text = _LINK.sub(lambda m: f"<{m.group(2)}|{_unescape_md(m.group(1))}>", text)
         if heading:
             text = f"*{text}*"

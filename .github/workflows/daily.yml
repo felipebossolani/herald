@@ -66,10 +66,14 @@ jobs:
             cp config.example.json config.json
           fi
 
-      # history (SQLite) and the embedding model persist between runs
+      # history (SQLite) and the embedding model persist between runs.
+      # data/subscribers.db (personal data) is deliberately NOT cached: Actions caches can be
+      # restored by other refs. Run the email notifier from a private host instead.
       - uses: actions/cache@v4
         with:
-          path: data
+          path: |
+            data/herald.db
+            data/models
           key: herald-data-${{ github.run_id }}
           restore-keys: herald-data-
 

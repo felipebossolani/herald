@@ -158,7 +158,7 @@ def test_Should_PruneStalePendingAndOldUnsubscribed(tmp_path):
     store.add_subscriber("u@example.com", "en", "t", confirmed=True)
     store.unsubscribe("u@example.com")
     store.add_subscriber("a@example.com", "en", "t", confirmed=True)
-    store.db.execute(
+    store.subs.execute(
         "UPDATE subscribers SET created_at='2000-01-01', unsubscribed_at='2000-01-01' "
         "WHERE email IN ('p@example.com','u@example.com')"
     )

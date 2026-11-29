@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import random
+import re
 import time
 from collections import defaultdict
 from urllib.parse import urlsplit
@@ -17,6 +18,14 @@ from .config import RateLimit
 log = logging.getLogger(__name__)
 
 RETRY_STATUS = {429, 500, 502, 503, 504}
+
+_SECRET_QS = re.compile(r"([?&](?:api_key|apikey|key|token|access_token|secret)=)[^&\s'\"]+", re.I)
+_BOT_PATH = re.compile(r"/bot[^/\s]+/")
+
+
+def redact(text: str) -> str:
+    """Remove API keys and bot tokens from URLs embedded in error messages."""
+    return _BOT_PATH.sub("/bot***/", _SECRET_QS.sub(r"\1***", text))
 
 
 class RobotsDisallowed(Exception):

@@ -29,15 +29,20 @@ async def _ctx(
     run_id: str | None = None, hours: int | None = None, profiles: list[str] | None = None
 ):
     cfg = _cfg()
+    if run_id:  # resume: same profile subset, clock and window as the original fetch
+        store = pipeline.open_store(cfg)
+        saved = store.get_run(run_id)
+        store.close()
+        if saved is None:
+            raise ValueError(f"unknown run_id {run_id}")
+        profiles = saved.get("profiles") or None
     async with pipeline.open_context(
         cfg, hours=hours, only_profiles=profiles, run_id=run_id
     ) as ctx:
         if run_id:
-            saved = ctx.store.get_run(run_id)
-            if saved is None:
-                raise ValueError(f"unknown run_id {run_id}")
             ctx.stats = RunStats.model_validate(saved)
             ctx.meter.stages = ctx.stats.ai
+            ctx.now = ctx.stats.started_at
             ctx.since = ctx.now - timedelta(hours=ctx.stats.window_hours)
         yield ctx
 
@@ -208,6 +213,10 @@ def herald_history_search(
 
 
 def main() -> None:
+    import logging
+
+    # request URLs can carry API keys (FRED, Congress) or bot tokens: keep httpx quiet
+    logging.getLogger("httpx").setLevel(logging.WARNING)
     mcp.run()
 
 
