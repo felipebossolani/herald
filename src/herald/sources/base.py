@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import html
 import re
-from datetime import UTC, datetime
+from datetime import UTC, datetime, tzinfo
 from email.utils import parsedate_to_datetime
 from typing import ClassVar
 
@@ -76,8 +76,9 @@ def clean_text(text: str | None, limit: int | None = None) -> str:
     return text
 
 
-def parse_date(value: str | int | float | None) -> datetime | None:
-    """Parse RFC 822, ISO 8601 or a unix timestamp into an aware UTC datetime."""
+def parse_date(value: str | int | float | None, default_tz: tzinfo = UTC) -> datetime | None:
+    """Parse RFC 822, ISO 8601 or a unix timestamp into an aware UTC datetime.
+    Naive values are interpreted in `default_tz`."""
     if value is None or value == "":
         return None
     if isinstance(value, int | float):
@@ -90,5 +91,5 @@ def parse_date(value: str | int | float | None) -> datetime | None:
         except ValueError:
             return None
     if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=UTC)
+        dt = dt.replace(tzinfo=default_tz)
     return dt.astimezone(UTC)

@@ -399,6 +399,8 @@
   official: true
   checked_at: '2026-11-29'
   last_item_at: '2026-11-27'
+  options:
+    timezone: America/Sao_Paulo
 - id: tcu
   name: TCU
   site: https://portal.tcu.gov.br

@@ -71,3 +71,12 @@ async def test_Should_StripOutletSuffixAndRecordOutlet_When_ParsingGoogleNews(tm
         assert outlet and not it.title.endswith(f" - {outlet}")
         assert it.meta["full_text"] is False
         assert it.source_name.endswith("(Google News)")
+
+
+def test_Should_ApplySourceTimezone_When_FeedDatesHaveNoOffset(tmp_path):
+    from herald.sources.base import parse_date
+
+    assert parse_date("2026-11-27T21:05:00").hour == 21
+    from zoneinfo import ZoneInfo
+
+    assert parse_date("2026-11-27T21:05:00", ZoneInfo("America/Sao_Paulo")).hour == 0
