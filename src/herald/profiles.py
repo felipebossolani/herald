@@ -32,7 +32,7 @@ class Profile(BaseModel):
     body: str = ""
     output_schema: dict[str, Any] = Field(default_factory=dict)
 
-    model_config = {"populate_by_name": True}
+    model_config = {"populate_by_name": True, "coerce_numbers_to_str": True}
 
     def name(self, lang: str) -> str:
         return self.names.get(lang) or self.names.get("en") or self.id
