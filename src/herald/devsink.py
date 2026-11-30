@@ -1,6 +1,6 @@
 """`herald dev sink`: a local webhook receiver for end-to-end tests without an agent platform.
 
-It checks the HMAC signature or bearer token, validates `herald.event/v1` envelopes against
+It checks the HMAC signature, the Standard Webhooks signature or the bearer token, validates `herald.event/v1` envelopes against
 docs/schemas/herald-event-v1.json, prints one line per event and saves each body as JSON.
 """
 
@@ -16,7 +16,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from .notify.webhook import SIGNATURE_HEADER, verify
+from .notify.webhook import SIGNATURE_HEADER, sw_key, sw_verify, verify
 
 SCHEMA_PATH = Path(__file__).resolve().parents[2] / "docs" / "schemas" / "herald-event-v1.json"
 
@@ -40,8 +40,11 @@ def make_sink(
     token: str | None = None,
     out: Path = Path("herald-sink"),
     log: Callable[[str], None] = print,
+    sw_secret: str | None = None,
 ) -> HTTPServer:
     """Build the server (port 0 picks a free port); call serve_forever() to run it."""
+    if sw_secret:
+        sw_key(sw_secret)  # fail at start on a malformed whsec_ secret
     validator = Draft202012Validator(load_schema())
     out.mkdir(parents=True, exist_ok=True)
 
@@ -50,6 +53,8 @@ def make_sink(
             body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
             if secret and not verify(secret, self.headers.get(SIGNATURE_HEADER, ""), body):
                 return self._reply(401, "bad or missing signature")
+            if sw_secret and not sw_verify(sw_secret, self.headers, body):
+                return self._reply(401, "bad, stale or missing Standard Webhooks signature")
             got = self.headers.get("Authorization", "").encode("utf-8", "replace")
             if token and not hmac.compare_digest(got, f"Bearer {token}".encode()):
                 return self._reply(401, "bad or missing bearer token")
@@ -63,7 +68,11 @@ def make_sink(
                     return self._reply(400, f"schema: {error.message}")
                 name, line = event["id"], summarize(event)
             else:  # format markdown/text or a template: no envelope to validate
-                name = self.headers.get("X-Herald-Event-Id") or f"raw-{time.time_ns()}"
+                name = (
+                    self.headers.get("X-Herald-Event-Id")
+                    or self.headers.get("webhook-id")
+                    or f"raw-{time.time_ns()}"
+                )
                 line = f"{self.headers.get('X-Herald-Event', '?')} {name}: non-envelope payload"
             name = re.sub(r"[^A-Za-z0-9_.-]", "_", name)
             (out / f"{name}.json").write_bytes(body)  # same id overwrites: duplicates collapse
@@ -86,9 +95,22 @@ def make_sink(
     return HTTPServer((host, port), Handler)
 
 
-def serve(host: str, port: int, secret: str | None, token: str | None, out: Path) -> int:
-    server = make_sink(host, port, secret, token, out)
-    auth = "hmac" if secret else "bearer" if token else "no auth"
+def serve(
+    host: str,
+    port: int,
+    secret: str | None,
+    token: str | None,
+    out: Path,
+    sw_secret: str | None = None,
+) -> int:
+    try:
+        server = make_sink(host, port, secret, token, out, sw_secret=sw_secret)
+    except ValueError as e:
+        print(f"herald sink: {e}")
+        return 2
+    auth = (
+        "hmac" if secret else "standard-webhooks" if sw_secret else "bearer" if token else "no auth"
+    )
     print(f"herald sink on http://{host}:{server.server_port}/ ({auth}), saving to {out}/")
     try:
         server.serve_forever()

@@ -349,7 +349,10 @@ Each delivery (`"format": "full"`, the default) is an envelope:
   drop events whose `id` you have already seen. The `X-Herald-Event` and `X-Herald-Event-Id`
   headers carry the type and id in every format.
 - **Auth:** `{"type": "hmac", "secret": ...}` adds `X-Herald-Signature: t=<ts>,v1=<hex>`, an
-  HMAC-SHA256 of `"<ts>." + body`; `{"type": "bearer", "token": ...}` sends
+  HMAC-SHA256 of `"<ts>." + body`; `{"type": "standard-webhooks", "secret": "whsec_..."}` signs
+  per [Standard Webhooks](https://www.standardwebhooks.com/) (`webhook-id` = the event `id`,
+  `webhook-timestamp`, `webhook-signature: v1,<base64>`), which OpenBot and Hermes accept;
+  `{"type": "bearer", "token": ...}` sends
   `Authorization: Bearer <token>`; `headers` adds static headers. Values come from `.env` as
   `${VAR}`. If any of them is still an unresolved `${VAR}`, nothing is sent and the run report
   says which variable is missing. A top-level `secret` (older configs) still means HMAC.
@@ -360,6 +363,10 @@ Each delivery (`"format": "full"`, the default) is an envelope:
   (write `$date`, not `${date}`, which is read as an environment variable). The result must be
   valid JSON or the delivery fails. `$url` and `data.url` link to the briefing's page when `site.base_url`
   is set.
+- **Size cap:** `max_body_bytes` (optional, per target; OpenBot accepts 65536). A larger body is
+  sent as `markdown` instead, cut at a section boundary and ending with a link to the full
+  briefing when `site.base_url` is set; if even that is too large, nothing is sent and the run
+  report says why.
 - **Delivery:** `timeout_s` (default 10). Up to 3 retries with exponential backoff (2, 4, 8 s,
   or the receiver's `Retry-After`) on 5xx, 429 and network errors; never on other 4xx.
   Redirects are not followed: a 3xx counts as a failure.
@@ -374,7 +381,8 @@ uv run herald dev sink --port 8787 --secret "$HERALD_WEBHOOK_SECRET" --out heral
 # HERALD_WEBHOOK_URL=http://127.0.0.1:8787/ in .env, then: uv run herald
 ```
 
-It checks the signature (or `--token` for bearer), validates the envelope, prints one line per
+It checks the signature (`--standard-webhooks-secret` for Standard Webhooks, `--token` for
+bearer), validates the envelope, prints one line per
 event and saves each one as JSON in `--out`.
 
 Step-by-step recipes for agent platforms (OpenBot, Hermes, OpenClaw, Claude Desktop / Claude
@@ -430,7 +438,7 @@ herald sources validate [--only ID] [--status unchecked]     # re-check feeds, u
 herald sources report                                        # regenerate docs/sources-report.md
 herald sources health [--runs 14] [--apply]                  # flaky vs dead sources; --apply marks dead
 herald subscribers add|confirm|unsubscribe|list|export|delete|prune [EMAIL|TOKEN]
-herald dev sink [--port 8787] [--secret S | --token T] [--out DIR]  # local webhook receiver
+herald dev sink [--port 8787] [--secret S | --standard-webhooks-secret S | --token T] [--out DIR]  # local webhook receiver
 ```
 
 Stories already published are not repeated on later days. `herald --hours 12` is shorthand for

@@ -254,9 +254,12 @@ GitHub Pages.
 - The webhook (`notify/webhook.py`) speaks a versioned contract, `herald.event/v1`
   (`docs/schemas/herald-event-v1.json`): `{spec, id, type, created_at, data}` with a stable
   `id` per (day or run, type, language) for receiver-side dedupe. Auth is per target (HMAC
-  signature, bearer token, static headers; an unresolved `${VAR}` blocks the send). Payloads
-  can be reshaped with `format` or a `template` (only the fixed `$name` variables are replaced,
-  JSON-escaped; the output must parse as JSON). Redirects are never followed.
+  signature, Standard Webhooks signature with the event id as `webhook-id`, bearer token,
+  static headers; an unresolved `${VAR}` blocks the send). Payloads can be reshaped with
+  `format` or a `template` (only the fixed `$name` variables are replaced, JSON-escaped; the
+  output must parse as JSON). `max_body_bytes` caps the body: over it, the briefing goes as
+  `markdown` cut at a `## ` section boundary with a link to the full page, or is not sent.
+  Redirects are never followed.
   Delivery retries 5xx/429/network errors 3 times with exponential backoff or `Retry-After`,
   never other 4xx. `herald dev sink` is a stdlib receiver that verifies and validates events
   for local end-to-end tests.

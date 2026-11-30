@@ -1,18 +1,22 @@
 """Generic agent webhook: versioned `herald.event/v1` envelopes any agent platform can consume.
 
-Contract: docs/schemas/herald-event-v1.json. Auth per target (HMAC signature, bearer token,
-static headers), payload shaping (`format` or a `template`) and retries on 5xx/429/network.
+Contract: docs/schemas/herald-event-v1.json. Auth per target (HMAC signature, Standard Webhooks
+signature, bearer token, static headers), payload shaping (`format` or a `template`), an optional
+body cap (`max_body_bytes`) and retries on 5xx/429/network.
 """
 
 from __future__ import annotations
 
 import asyncio
+import base64
+import binascii
 import hashlib
 import hmac
 import json
 import math
 import re
 import time
+from collections.abc import Callable
 from datetime import UTC, date, datetime
 from email.utils import parsedate_to_datetime
 from typing import Any
@@ -20,6 +24,7 @@ from typing import Any
 import httpx
 
 from ..http import redact
+from ..pipeline.render import labels
 from . import Briefing, DeliveryResult, Notifier, register
 from .markup import to_plain_text
 
@@ -28,13 +33,19 @@ EVENTS = ("briefing.published", "run.failed")
 FORMATS = ("full", "markdown", "text")
 TEMPLATE_VARS = ("date", "language", "title", "markdown", "text", "url", "count")
 SIGNATURE_HEADER = "X-Herald-Signature"
+AUTH_TYPES = ("hmac", "standard-webhooks", "bearer")
+SW_SECRET_PREFIX = "whsec_"
 MAX_RETRIES = 3
 BACKOFF_S = 2.0
 MAX_RETRY_AFTER_S = 60.0
 DEFAULT_TIMEOUT_S = 10.0
 
 _UNRESOLVED = re.compile(r"\$\{[^}]*\}")
+_SECTION = re.compile(r"^## ", re.M)
 _TEMPLATE_VAR = re.compile(r"\$(" + "|".join(TEMPLATE_VARS) + r")(?![A-Za-z0-9_])")
+
+
+Signer = Callable[[str, bytes], dict[str, str]]  # (event id, body) -> signature headers
 
 
 def event_id(key: str, event_type: str, lang: str) -> str:
@@ -69,6 +80,76 @@ def verify(
     return hmac.compare_digest(
         expected.encode(), sig.encode("utf-8", "replace")
     )  # bytes: non-ASCII safe
+
+
+def sw_key(secret: str) -> bytes:
+    """Decode a Standard Webhooks secret: `whsec_` + base64 (the prefix and padding optional)."""
+    raw = secret.removeprefix(SW_SECRET_PREFIX)
+    try:
+        key = base64.b64decode(raw + "=" * (-len(raw) % 4), validate=True)
+    except (binascii.Error, ValueError):
+        key = b""
+    if not key:
+        raise ValueError("webhook auth.secret must be whsec_<base64> for standard-webhooks")
+    return key
+
+
+def sw_sign(key: bytes, msg_id: str, ts: int, body: bytes) -> str:
+    """`v1,<base64 HMAC-SHA256 of "<msg_id>.<ts>." + body>` (Standard Webhooks, symmetric)."""
+    mac = hmac.new(key, f"{msg_id}.{ts}.".encode() + body, hashlib.sha256).digest()
+    return "v1," + base64.b64encode(mac).decode()
+
+
+def sw_headers(key: bytes, msg_id: str, body: bytes, ts: int | None = None) -> dict[str, str]:
+    t = int(time.time()) if ts is None else ts
+    return {
+        "webhook-id": msg_id,
+        "webhook-timestamp": str(t),
+        "webhook-signature": sw_sign(key, msg_id, t, body),
+    }
+
+
+def sw_verify(
+    secret: str,
+    headers: Any,  # anything with .get(): dict, httpx.Headers, email.message.Message
+    body: bytes,
+    tolerance_s: int = 300,
+    now: float | None = None,
+) -> bool:
+    """Check Standard Webhooks headers: any `v1,` entry of the space-separated list may match."""
+    msg_id = headers.get("webhook-id")
+    signatures = (headers.get("webhook-signature") or "").split()
+    try:
+        key = sw_key(secret)
+        ts = int(headers.get("webhook-timestamp") or "")
+    except ValueError:
+        return False
+    if not msg_id:
+        return False
+    if abs((time.time() if now is None else now) - ts) > tolerance_s:
+        return False
+    expected = sw_sign(key, msg_id, ts, body).encode()
+    return any(
+        hmac.compare_digest(expected, s.encode("utf-8", "replace"))
+        for s in signatures
+        if s.startswith("v1,")
+    )
+
+
+def truncate_markdown(markdown: str, lang: str, url: str | None, limit: int) -> str | None:
+    """Keep the header and as many whole `## ` sections as fit in `limit` UTF-8 bytes, plus a
+    note and a link to the full briefing; None when not even the header fits."""
+    starts = [m.start() for m in _SECTION.finditer(markdown)] + [len(markdown)]
+    head, total = markdown[: starts[0]].rstrip(), len(starts) - 1
+    L = labels(lang)
+    for shown in range(total, -1, -1):
+        note = L["truncated"].format(shown=shown, total=total)
+        if url:
+            note += f" [{L['full_briefing']}]({url})"
+        out = (head + markdown[starts[0] : starts[shown]]).rstrip() + f"\n\n---\n\n_{note}_\n"
+        if len(out.encode()) <= limit:
+            return out
+    return None
 
 
 def briefing_data(b: Briefing, profiles: dict, url: str | None) -> dict[str, Any]:
@@ -119,8 +200,8 @@ def _retry_after(resp: httpx.Response) -> float | None:
 
 @register
 class WebhookNotifier(Notifier):
-    """conf: url, auth {type: hmac|bearer, secret|token}, headers, events, format, template,
-    timeout_s, name. Legacy `secret` means HMAC auth."""
+    """conf: url, auth {type: hmac|standard-webhooks|bearer, secret|token}, headers, events,
+    format, template, max_body_bytes, timeout_s, name. Legacy `secret` means HMAC auth."""
 
     type = "webhook"
 
@@ -185,8 +266,10 @@ class WebhookNotifier(Notifier):
     ) -> DeliveryResult:
         try:
             url = self._resolved(self.conf.get("url"), "url")
-            headers, secret = self._auth()
-            body = self._body(event_type, eid, data, variables)
+            headers, signer = self._auth()
+            body = self._fit(
+                self._body(event_type, eid, data, variables), eid, event_type, variables
+            )
         except ValueError as e:
             return DeliveryResult(self.name, False, str(e))
         headers = {
@@ -195,7 +278,7 @@ class WebhookNotifier(Notifier):
             "X-Herald-Event-Id": eid,
             **headers,
         }
-        return await self._post(url, body, headers, secret, eid)
+        return await self._post(url, body, headers, signer, eid)
 
     def _resolved(self, value: Any, what: str) -> str:
         if not value or not isinstance(value, str):
@@ -205,8 +288,8 @@ class WebhookNotifier(Notifier):
             raise ValueError(f"webhook {what} not resolved: {names}; refusing to send")
         return value
 
-    def _auth(self) -> tuple[dict[str, str], str | None]:
-        """Static headers plus auth headers; the HMAC secret is returned to sign each attempt."""
+    def _auth(self) -> tuple[dict[str, str], Signer | None]:
+        """Static headers plus auth headers; a signer adds fresh signature headers per attempt."""
         headers = {
             str(k): self._resolved(str(v), f"header {k}")
             for k, v in (self.conf.get("headers") or {}).items()
@@ -218,11 +301,39 @@ class WebhookNotifier(Notifier):
             return headers, None
         kind = auth.get("type")
         if kind == "hmac":
-            return headers, self._resolved(auth.get("secret"), "auth.secret")
+            secret = self._resolved(auth.get("secret"), "auth.secret")
+            return headers, lambda eid, body: {SIGNATURE_HEADER: sign(secret, body)}
+        if kind == "standard-webhooks":
+            key = sw_key(self._resolved(auth.get("secret"), "auth.secret"))
+            return headers, lambda eid, body: sw_headers(key, eid, body)
         if kind == "bearer":
             headers["Authorization"] = f"Bearer {self._resolved(auth.get('token'), 'auth.token')}"
             return headers, None
-        raise ValueError(f"webhook auth.type must be hmac or bearer (got {kind!r})")
+        raise ValueError(f"webhook auth.type must be one of {', '.join(AUTH_TYPES)} (got {kind!r})")
+
+    def _fit(self, body: bytes, eid: str, event_type: str, variables: dict[str, str]) -> bytes:
+        """Enforce `max_body_bytes`: fall back to a truncated `markdown` body, or refuse."""
+        limit = int(self.conf.get("max_body_bytes") or 0)
+        if not limit or len(body) <= limit:
+            return body
+        payload = {"id": eid, "type": event_type, "title": variables["title"], "markdown": ""}
+        overhead = len(json.dumps(payload, ensure_ascii=False).encode())
+        md = variables["markdown"]
+        # JSON escaping grows the text (quotes, newlines): shrink the budget until it fits
+        budget = limit - overhead
+        while budget > 0:
+            cut = truncate_markdown(md, variables["language"], variables["url"] or None, budget)
+            if cut is None:
+                break
+            payload["markdown"] = cut
+            out = json.dumps(payload, ensure_ascii=False).encode()
+            if len(out) <= limit:
+                return out
+            budget -= len(out) - limit
+        raise ValueError(
+            f"webhook body is {len(body)} bytes, over max_body_bytes {limit} even as truncated "
+            "markdown; not sent"
+        )
 
     def _body(
         self, event_type: str, eid: str, data: dict[str, Any], variables: dict[str, str]
@@ -263,14 +374,14 @@ class WebhookNotifier(Notifier):
         return text
 
     async def _post(
-        self, url: str, body: bytes, headers: dict[str, str], secret: str | None, eid: str
+        self, url: str, body: bytes, headers: dict[str, str], signer: Signer | None, eid: str
     ) -> DeliveryResult:
         timeout = float(self.conf.get("timeout_s", DEFAULT_TIMEOUT_S))
         client = self.ctx.fetcher.client
         last = ""
         for attempt in range(MAX_RETRIES + 1):
-            if secret:  # fresh timestamp per attempt
-                headers[SIGNATURE_HEADER] = sign(secret, body)
+            if signer:  # fresh timestamp per attempt
+                headers.update(signer(eid, body))
             wait: float | None = None
             try:
                 # never follow redirects: a 301/302 would turn into a GET elsewhere, carrying
