@@ -3,7 +3,93 @@
 All notable changes to Herald. The format follows [Keep a Changelog](https://keepachangelog.com/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased] - planned as 0.1.0-beta
+## [Unreleased]
+
+## [0.2.0-beta] - 2026-11-30
+
+Second beta (epic #22): agent integrations, eight new delivery channels, three new regions and
+the topic categories, a project site and a hardened release process.
+
+### Agents and webhooks
+- Generic agent webhook with the versioned `herald.event/v1` envelope (JSON Schema in
+  `docs/schemas/herald-event-v1.json`), `briefing.published` and `run.failed` events, stable
+  `id` for dedupe, per-target `events`, HMAC / bearer / static-header auth, `format` or a JSON
+  `template`, and retries with backoff. `herald dev sink` is a local receiver (#25, closes #1).
+- Webhook `auth.type: "standard-webhooks"` (`whsec_` secret) so OpenBot routines and Hermes
+  routes accept Herald's events, and per-target `max_body_bytes` with a section-boundary
+  `markdown` fallback (#33, closes #30).
+- Agent platform recipes for MCP pull and webhook push in `docs/integrations/`, with tests that
+  parse every snippet (#29, closes #2).
+
+### Channels
+- WhatsApp through the official Cloud API (#26, closes #4).
+- Matrix on any homeserver: HTML `formatted_body`, split under the event limit, idempotent
+  transaction ids, run-failure alerts (#37, closes #9).
+- Phone push through ntfy (ntfy.sh or self-hosted) and Pushover: top headlines and a link to the
+  day's page (#39, closes #10).
+- Microsoft Teams (`teams`) through a Workflows webhook with Adaptive Cards; retired Office 365
+  connector URLs are refused with a hint (#42, closes #6).
+- Google Chat (`google_chat`) through a space webhook with `cardsV2`, one thread per day
+  (#43, closes #7).
+- Email: branded HTML template with plain-text alternative, `transport: "resend"` next to SMTP,
+  one-click unsubscribe over HTTPS, bounce handling, and a deliverability guide in
+  `docs/email.md` (#38, closes #5).
+- Interactive Telegram bot (`herald bot telegram`): subscribe with double opt-in, follow
+  categories, `/today`, `/lang`, `/privacy`, `/export`, `/delete`; with `"subscribers": true`
+  each subscriber gets only the categories they follow (#35, closes #3).
+- `herald notify preview` prints what each channel would send (latest briefing, `--sample` or
+  `--alert`), redacted and offline (#40, closes #28).
+- `herald notify send` delivers the same selection for real, and `scripts/e2e-local.sh` with
+  `docker-compose.e2e.yml` checks email, Matrix, ntfy and both signed webhooks end to end
+  against local stand-ins; v1 checklist in `docs/release-checklist.md` (#46).
+
+### Coverage and categories
+- Brazilian regional outlets and state-level official sources (`sources/br-regional.yaml`), a
+  `state` tag per entry and `sources.states` to follow only chosen states (#36, closes #15).
+- Topic categories across regions (`sources/topics.yaml`, group `topics`): `science`, `health`,
+  `climate-energy`, `culture` and `startups-vc`, each with its own scoring rubric
+  (#41, closes #16).
+- Asia-Pacific region (`apac`): `apac-economy`, `apac-tech`, `apac-politics` (#44, closes #13).
+- Middle East and Africa region (`mea`): `mea-geopolitics`, `mea-economy`, `mea-fintech`
+  (#47, closes #14).
+- Latin America region (`latam`): `latam-economy`, `latam-politics`, `latam-tech`, with a
+  `spectrum` label on politics sources (#48, closes #12).
+- The catalog grows to about 1,090 sources (about 690 fetched with every category on) and 34
+  categories in seven regions plus topics and sports.
+- GDELT is serialized with `Retry-After`, a bounded queue wait and retries that fit the budget;
+  Cloudflare-challenged and 403 feeds are marked `blocked` or `dead` (#23, closes #17).
+- Brotli responses are decoded (`httpx[brotli]`).
+
+### Site, brand and docs
+- Brand identity v1: logo, lockup with light/dark variants in both READMEs, and a test that
+  keeps the SVGs valid and on-palette (#24, closes #18).
+- Static site with HTML pages and RSS 2.0, Atom 1.0 and JSON Feed 1.1 per language
+  (#27, closes #11).
+- Project site in English and Brazilian Portuguese (`site/`), deployed with the briefings and
+  feeds to GitHub Pages by `.github/workflows/pages.yml` (#34, closes #20).
+- READMEs become a short front page (sample briefing, channels, Docker quick start); the
+  reference moves to `docs/`. `CONTRIBUTING.md`, issue templates and a pull request template; a
+  test checks that both READMEs have matching headings and working relative links
+  (#50, closes #19).
+
+### Operations and security
+- A moving `:beta` image tag is published, and the quick start uses it (#51).
+- Secret scanning: gitleaks in CI (pinned, checksum-verified), pre-commit and pre-push hooks,
+  and a test-gate check with Herald-specific rules; test secrets are generated at runtime
+  (#52, closes #49; also #45).
+- Test fixes: the GDELT parse test is pinned to the fixture's recorded time (#32).
+
+### Breaking changes
+- The webhook body is now the `herald.event/v1` envelope. The old top-level fields moved under
+  `data`, and stories are grouped in `data.sections[].stories` (the per-story `profile` is the
+  section's `profile`). Set `"format": "markdown"` or a `template` if your receiver wants a
+  simpler body (#25).
+- Webhooks now receive `run.failed` events by default (before, only with `"alerts": true`).
+  Set `"events": ["briefing.published"]` to keep the old behavior (#25).
+- `url` + `secret` configs keep working: a top-level `secret` still means HMAC signing with the
+  same `X-Herald-Signature` header.
+
+## [0.1.0-beta] - 2026-11-30
 
 First public beta: a daily, AI-curated briefing in Brazilian Portuguese and English, run as a
 job on your own machine.
@@ -20,39 +106,11 @@ job on your own machine.
   every redirect hop; descriptive User-Agent and per-host rate limits.
 
 ### Sources and categories
-- About 1,090 catalogued sources (Brazil, Latin America, US, Europe, Asia-Pacific, Middle East and
-  Africa, global, topics, sports), about 690 fetched with every category on. Plugins: RSS, Hacker News, Google News, Reddit, Lobsters, GitHub,
-  GDELT, HTML lists, gov.br, official data and economic calendars.
-- Brazilian regional coverage (`sources/br-regional.yaml`): 60 verified regional papers, portals,
-  state government news agencies, state courts (TJs) and audit courts (TCEs) across all five
-  macro-regions. Regional and state-level entries carry a `state` tag (UF), and
-  `sources.states` follows only the states you choose.
-- Latin America coverage (`sources/latam.yaml`, region `latam`): `latam-economy`,
-  `latam-politics` and `latam-tech`, with 61 verified papers of record, economic press and
-  regional outlets from Argentina, Mexico, Chile, Colombia, Peru and Uruguay, plus the BanRep and
-  Andina feeds; central banks and statistics offices without a feed are catalogued with their
-  status. Politics sources carry a `spectrum` label. Paywalled outlets (La Nación, Clarín, La
-  Tercera, Diario Financiero, El Tiempo, El Comercio, Gestión, El Observador) give headline and
-  lede only; scoring weighs the link to Brazil (trade, Mercosur, commodities, central banks,
-  elections). Select them with `latam`.
-- Asia-Pacific coverage (`sources/apac.yaml`, region `apac`): `apac-economy`, `apac-tech` and
-  `apac-politics`, with 69 verified English-language editions from China, Hong Kong, Japan, India,
-  Korea, Taiwan, Southeast Asia and Australia plus the RBA, RBI, BoJ and HKMA feeds. Paywalled
-  outlets (Nikkei Asia, SCMP, AFR, DigiTimes) give headline and lede only; scoring weighs the
-  link to Brazil (commodity demand, trade, BRICS). Select them with `apac`.
-- Middle East and Africa coverage (`sources/mea.yaml`, region `mea`): `mea-geopolitics`,
-  `mea-economy` (energy, sovereign funds, markets) and `mea-fintech` (Nigeria, Kenya, South
-  Africa, Egypt, the Gulf), with 52 verified English-language outlets plus the Central Bank of
-  Kenya feed. Paywalled outlets (Haaretz, Al-Monitor, News24, The Africa Report) give headline
-  and lede only; scoring weighs the link to Brazil (oil, fertilisers, BRICS, Pix). Select them
-  with `mea`.
-- 34 categories (profiles) in seven regions plus topics and sports; chosen in `herald init` and
-  changed with `herald categories`.
-- Topic categories followed across regions, with Brazilian and global sources
-  (`sources/topics.yaml`): `science`, `health`, `climate-energy`, `culture` and `startups-vc`.
-  Each has its own scoring rubric (science and health discount press-release hype and flag
-  single unreplicated studies) and sits in the `topics` digest group; select them all with
-  `topics`.
+- About 670 catalogued sources (Brazil, US, Europe, global, sports), about 470 fetched with every
+  category on. Plugins: RSS, Hacker News, Google News, Reddit, Lobsters, GitHub, GDELT, HTML
+  lists, gov.br, official data and economic calendars.
+- 20 categories (profiles) in four regions plus sports; chosen in `herald init` and changed
+  with `herald categories`.
 - `herald sources add <url>`: finds the feed, checks robots.txt and duplicates, and lets the AI
   propose the catalog entry for you to confirm.
 - `herald sources validate` / `report` / `health`: live status, a Markdown report, and flaky vs
@@ -65,70 +123,18 @@ job on your own machine.
   `claude setup-token`.
 
 ### Delivery and integrations
-- Telegram, email (double opt-in, LGPD export and erasure), Slack, Discord, generic agent
-  webhook, static site with RSS 2.0, Atom 1.0 and JSON Feed 1.1 per language.
-- Email: branded, table-based HTML template (inline styles, dark mode, preheader, PNG or text
-  logo, plain-text alternative), `transport: "resend"` next to SMTP with idempotent retries,
-  one-click `List-Unsubscribe-Post` only over HTTPS, and bounce handling (permanent refusals
-  mark the subscriber `bounced`). SPF/DKIM/DMARC and deliverability guide in `docs/email.md`.
-- Generic agent webhook: versioned `herald.event/v1` envelope (JSON Schema in
-  `docs/schemas/herald-event-v1.json`) with `briefing.published` and `run.failed` events and a
-  stable `id` for dedupe; per-target `events`, HMAC / bearer / static-header auth, `format`
-  (`full`, `markdown`, `text`) or a JSON `template`; timeout and up to 3 retries with backoff on
-  5xx/429/network errors. `herald dev sink` is a local receiver for end-to-end tests.
-- Webhook `auth.type: "standard-webhooks"`: `webhook-id` / `webhook-timestamp` /
-  `webhook-signature` per the Standard Webhooks spec with a `whsec_` secret, so OpenBot webhook
-  routines and Hermes routes accept Herald's events (push recipes in `docs/integrations/`).
-  Optional `max_body_bytes` per target: an oversized body falls back to `markdown` cut at a
-  section boundary with a link to the full briefing, or is not sent.
-  `herald dev sink --standard-webhooks-secret` verifies it.
-- Interactive Telegram bot (`herald bot telegram`, long polling): anyone can subscribe from the
-  chat with double opt-in (`/start`), follow and unfollow categories, ask for `/today`, switch
-  `/lang`, and see, export or erase their data (`/privacy`, `/export`, `/delete`). With
-  `"subscribers": true` the telegram notifier sends each subscriber the briefing limited to the
-  categories they follow; operator alerts still go to `chat_id` only.
-- Matrix delivery on any homeserver (client-server API): `m.text` events with an HTML
-  `formatted_body`, split under the event size limit, with a transaction id per day, language
-  and part so retries never post twice; retries on 429 (`Retry-After` / `retry_after_ms`), 5xx
-  and network errors. Gets run-failure alerts by default.
-- Phone push through ntfy (ntfy.sh or self-hosted, optional access token) and Pushover: date,
-  story count, top 3 headlines and a link to the day's page when `site.base_url` is set.
-  Run-failure alerts by default, at a higher priority.
-- Microsoft Teams (`teams`): Adaptive Cards (1.4) posted through a Workflows webhook, whole
-  sections per card under the 28 KB limit, paced one second apart; only connect errors and 429
-  are retried (Workflows calls are not idempotent). Retired Office 365 connector URLs are refused
-  with a hint. Run-failure alerts on by default.
-- Google Chat (`google_chat`): `cardsV2` posted to a space's incoming webhook, one card per
-  section, split under the 32,000-byte message limit and paced for 1 message per second; a day's
-  messages share one thread (`threadKey`). Only connect errors and 429 are retried, with a
-  stable `requestId`. Run-failure alerts on by default.
+- Telegram, email (double opt-in, LGPD export and erasure), Slack, Discord, signed webhook,
+  static site.
 - An alert goes to the chat channels when a run fails, including a run where the AI provider
   answers no calls.
-- `herald notify preview` prints the exact requests (or emails) each channel would send for the
-  latest briefing, a bundled sample (`--sample`) or the failure alert (`--alert`), with secrets
-  redacted and phone numbers, chat ids and addresses masked. Nothing leaves the machine.
-- `herald notify send` delivers the same selection for real (exit 1 on a failed delivery), and
-  `scripts/e2e-local.sh` checks email, Matrix, ntfy and both signed webhooks end to end against
-  local stand-ins (`docker-compose.e2e.yml`). The v1 checklist is `docs/release-checklist.md`.
 - MCP server (`herald-mcp`) with tools for bots (briefing, history search, categories) and for
   agents (each pipeline stage); stdio, or streamable HTTP with a bearer token.
-
-### Breaking changes
-- The webhook body is now the `herald.event/v1` envelope. The old top-level fields moved under
-  `data`, and stories are grouped in `data.sections[].stories` (the per-story `profile` is the
-  section's `profile`). Set `"format": "markdown"` or a `template` if your receiver wants a
-  simpler body.
-- Webhooks now receive `run.failed` events by default (before, only with `"alerts": true`).
-  Set `"events": ["briefing.published"]` to keep the old behavior.
-- `url` + `secret` configs keep working: a top-level `secret` still means HMAC signing with the
-  same `X-Herald-Signature` header.
 
 ### Operations
 - Docker image (runtime and an isolated test stage), GitHub Actions CI, an opt-in daily
   workflow for API-key providers, cron recipe for subscription providers.
-- READMEs in English and Brazilian Portuguese as a short front page (sample briefing, channels,
-  why Herald, a Docker quick start); the reference moved to `docs/` (getting started,
-  configuration, providers, channels, scheduling, sources, MCP, development). `CONTRIBUTING.md`,
-  issue templates and a pull request template.
-- Project site in English and Brazilian Portuguese (`site/`), deployed with the brand assets,
-  briefings and feeds to GitHub Pages by `.github/workflows/pages.yml`.
+- READMEs in English and Brazilian Portuguese.
+
+[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.2.0-beta...HEAD
+[0.2.0-beta]: https://github.com/felipebossolani/herald/compare/v0.1.0-beta...v0.2.0-beta
+[0.1.0-beta]: https://github.com/felipebossolani/herald/releases/tag/v0.1.0-beta
