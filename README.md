@@ -17,7 +17,7 @@
   <a href="https://felipebossolani.github.io/herald/"><img src="https://img.shields.io/badge/site-felipebossolani.github.io%2Fherald-e2572b" alt="Website"></a>
 </p>
 
-<p align="center"><b>English</b> · <a href="README.pt-BR.md">Português</a> · <a href="README.de.md">Deutsch</a></p>
+<p align="center"><b>English</b> · <a href="README.pt-BR.md">Português</a> · <a href="README.it.md">Italiano</a> · <a href="README.de.md">Deutsch</a></p>
 
 Herald is an open-source daily briefing that runs on your own machine. Every morning it reads
 news sites, newsletters and official data, keeps what matters for the categories you follow, and
