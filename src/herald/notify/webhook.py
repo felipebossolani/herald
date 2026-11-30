@@ -10,8 +10,8 @@ import asyncio
 import hashlib
 import hmac
 import json
+import math
 import re
-import string
 import time
 from datetime import UTC, date, datetime
 from email.utils import parsedate_to_datetime
@@ -34,6 +34,7 @@ MAX_RETRY_AFTER_S = 60.0
 DEFAULT_TIMEOUT_S = 10.0
 
 _UNRESOLVED = re.compile(r"\$\{[^}]*\}")
+_TEMPLATE_VAR = re.compile(r"\$(" + "|".join(TEMPLATE_VARS) + r")(?![A-Za-z0-9_])")
 
 
 def event_id(key: str, event_type: str, lang: str) -> str:
@@ -64,7 +65,10 @@ def verify(
         return False
     if abs((time.time() if now is None else now) - ts) > tolerance_s:
         return False
-    return hmac.compare_digest(sign(secret, body, ts).split("v1=", 1)[1], sig)
+    expected = sign(secret, body, ts).split("v1=", 1)[1]
+    return hmac.compare_digest(
+        expected.encode(), sig.encode("utf-8", "replace")
+    )  # bytes: non-ASCII safe
 
 
 def briefing_data(b: Briefing, profiles: dict, url: str | None) -> dict[str, Any]:
@@ -108,6 +112,8 @@ def _retry_after(resp: httpx.Response) -> float | None:
             seconds = (parsedate_to_datetime(value) - datetime.now(UTC)).total_seconds()
         except (TypeError, ValueError):
             return None
+    if not math.isfinite(seconds):  # "nan"/"inf" parse as floats
+        return None
     return min(max(seconds, 0.0), MAX_RETRY_AFTER_S)
 
 
@@ -223,17 +229,13 @@ class WebhookNotifier(Notifier):
     ) -> bytes:
         template = self.conf.get("template")
         if template is not None:
-            # values are JSON-escaped, so `{"text": "$text"}` stays valid JSON
+            # `${VAR}` belongs to config interpolation: still there means a missing variable.
+            # Only the fixed `$name` set is substituted, so any other `$` (for example inside
+            # an interpolated env value) stays literal. Values are JSON-escaped, so
+            # `{"text": "$text"}` stays valid JSON.
+            template = self._resolved(template, "template")
             escaped = {k: json.dumps(v, ensure_ascii=False)[1:-1] for k, v in variables.items()}
-            try:
-                out = string.Template(template).substitute(escaped)
-            except KeyError as e:
-                allowed = ", ".join(f"${v}" for v in TEMPLATE_VARS)
-                raise ValueError(
-                    f"webhook template uses unknown variable ${e.args[0]}; allowed: {allowed}"
-                ) from None
-            except ValueError as e:
-                raise ValueError(f"webhook template is invalid: {e}") from None
+            out = _TEMPLATE_VAR.sub(lambda m: escaped[m.group(1)], template)
             try:
                 json.loads(out)
             except json.JSONDecodeError as e:
@@ -254,7 +256,8 @@ class WebhookNotifier(Notifier):
     def _scrub(self, text: str) -> str:
         text = redact(text)
         auth = self.conf.get("auth") or {}
-        for secret in (auth.get("secret"), auth.get("token"), self.conf.get("secret")):
+        static = [str(v) for v in (self.conf.get("headers") or {}).values()]
+        for secret in (auth.get("secret"), auth.get("token"), self.conf.get("secret"), *static):
             if secret:
                 text = text.replace(secret, "***")
         return text
@@ -270,7 +273,11 @@ class WebhookNotifier(Notifier):
                 headers[SIGNATURE_HEADER] = sign(secret, body)
             wait: float | None = None
             try:
-                resp = await client.post(url, content=body, headers=headers, timeout=timeout)
+                # never follow redirects: a 301/302 would turn into a GET elsewhere, carrying
+                # the signature and custom headers; a 3xx counts as a failed delivery
+                resp = await client.post(
+                    url, content=body, headers=headers, timeout=timeout, follow_redirects=False
+                )
             except httpx.TransportError as e:  # connect errors and timeouts
                 last = f"{type(e).__name__}: {e}"
             else:

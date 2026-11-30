@@ -246,11 +246,13 @@ Each delivery (`"format": "full"`, the default) is an envelope:
 - **Format:** `"full"` (the envelope), `"markdown"` or `"text"` (`{id, type, title, markdown}`
   or `{..., text}`), or a `template` for platforms that want their own shape, such as
   `"template": "{\"message\": \"$text\"}"`. Variables: `$date`, `$language`, `$title`,
-  `$markdown`, `$text`, `$url`, `$count`, inserted JSON-escaped; the result must be valid JSON
-  or the delivery fails. `$url` and `data.url` link to the briefing's page when `site.base_url`
+  `$markdown`, `$text`, `$url`, `$count`, inserted JSON-escaped; any other `$` stays as is
+  (write `$date`, not `${date}`, which is read as an environment variable). The result must be
+  valid JSON or the delivery fails. `$url` and `data.url` link to the briefing's page when `site.base_url`
   is set.
 - **Delivery:** `timeout_s` (default 10). Up to 3 retries with exponential backoff (2, 4, 8 s,
   or the receiver's `Retry-After`) on 5xx, 429 and network errors; never on other 4xx.
+  Redirects are not followed: a 3xx counts as a failure.
   Failures go to the run report.
 
 The JSON Schema is [`docs/schemas/herald-event-v1.json`](docs/schemas/herald-event-v1.json);
@@ -315,6 +317,7 @@ herald sources validate [--only ID] [--status unchecked]     # re-check feeds, u
 herald sources report                                        # regenerate docs/sources-report.md
 herald sources health [--runs 14] [--apply]                  # flaky vs dead sources; --apply marks dead
 herald subscribers add|confirm|unsubscribe|list|export|delete|prune [EMAIL|TOKEN]
+herald dev sink [--port 8787] [--secret S | --token T] [--out DIR]  # local webhook receiver
 ```
 
 Stories already published are not repeated on later days. `herald --hours 12` is shorthand for

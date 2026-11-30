@@ -50,8 +50,8 @@ def make_sink(
             body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
             if secret and not verify(secret, self.headers.get(SIGNATURE_HEADER, ""), body):
                 return self._reply(401, "bad or missing signature")
-            expected = f"Bearer {token}"
-            if token and not hmac.compare_digest(self.headers.get("Authorization", ""), expected):
+            got = self.headers.get("Authorization", "").encode("utf-8", "replace")
+            if token and not hmac.compare_digest(got, f"Bearer {token}".encode()):
                 return self._reply(401, "bad or missing bearer token")
             try:
                 event = json.loads(body)
