@@ -406,7 +406,7 @@ Two transports send the same message:
 | `transport` | Keys | Notes |
 |---|---|---|
 | `smtp` (default) | `smtp_host`, `smtp_port`, `starttls` or `ssl`, `username`, `password` | Any provider or your own server |
-| `resend` | `api_key: "${RESEND_API_KEY}"` | [Resend](https://resend.com) API; retries 429 and 5xx with an idempotency key, so nobody gets the email twice |
+| `resend` | `api_key: "${RESEND_API_KEY}"` | [Resend](https://resend.com) API; retries 429, 5xx and network errors with an idempotency key, so a retry within Resend's 24-hour idempotency window never sends the email twice |
 
 ```json
 { "type": "email", "enabled": true, "transport": "resend", "api_key": "${RESEND_API_KEY}",
@@ -416,9 +416,13 @@ Two transports send the same message:
 
 **Bounces.** When the server refuses an address for good (an SMTP `5xx` such as "user unknown",
 or Resend rejecting the `to` address), Herald marks the subscriber `bounced` and stops mailing
-it; the run stays green and says how many bounced. Temporary refusals (`4xx`) are retried on the
-next run. If every address is refused at once, the problem is the sender (relay, domain), so
-nobody is marked. To bring an address back, add it again with `--confirmed`.
+it; the run stays green and says how many bounced. A temporary refusal (`4xx`) is not retried:
+that address misses today's email, the delivery is reported as failed and the subscriber stays
+active for the next run. Policy and authentication refusals (`5.7.x`, `530`, `535`) blame the
+sender, not the address, so they fail the delivery without marking anyone; the same goes for a
+run in which nothing was delivered at all. Run reports show only status codes (such as
+`SMTP 550 5.1.1`), never the server's reply text or addresses. To bring an address back, add it
+again with `--confirmed`.
 
 Before the first send, set up SPF, DKIM and DMARC for the `from` domain and test locally with
 Mailpit: [`docs/email.md`](docs/email.md) has the DNS records and a deliverability checklist.
