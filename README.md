@@ -29,7 +29,8 @@ run it once a day with a scheduler (cron, systemd, Docker, GitHub Actions).
        fetch ~530 sources → normalize → drop already published → pre-filter (no LLM)
        → cluster → score (cheap model) → select (thresholds, caps, diversity)
        → write (strong model, pt-BR + en in one call) → render Markdown
-       → deliver (Telegram, email, Slack, Discord, Teams, webhook, static site) → record history → exit
+       → deliver (Telegram, email, Slack, Discord, Teams, Google Chat, webhook, static site)
+       → record history → exit
 ```
 
 Every briefing is also saved to `data/briefings/<date>.pt-BR.md` and `.en.md`, and every run
@@ -162,6 +163,7 @@ channel picks its own `languages`.
 | `slack` | A post in a channel | `webhook_url` (incoming webhook) |
 | `discord` | A post in a channel; link previews suppressed | `webhook_url` |
 | `teams` | Adaptive Cards in a Microsoft Teams channel through a Workflows webhook ([below](#microsoft-teams-workflows-webhook)) | `webhook_url`, `interval_s` |
+| `google_chat` | Cards in a Google Chat space, one thread per day ([below](#google-chat-space-webhook)) | `webhook_url`, `interval_s` |
 | `webhook` | Versioned JSON events for any agent platform or your own service ([below](#webhook-for-agents)) | `url`, `auth`, `headers`, `events`, `format`/`template` |
 | `whatsapp` | An approved template (date, story count, top 3 headlines, optional link) or the full text, through Meta's official Cloud API ([below](#whatsapp-official-cloud-api)) | `phone_number_id`, `access_token`, `recipients`, `template`, `mode` |
 | `matrix` | A message in a room on any homeserver, HTML formatted, split under the event size limit ([below](#matrix)) | `homeserver`, `access_token`, `room_id` |
@@ -170,7 +172,7 @@ channel picks its own `languages`.
 | static site | HTML pages plus RSS, Atom and JSON Feed per language ([below](#static-site-and-feeds)) | `site.enabled`, `base_url`, `feed_days` |
 
 **When a run fails** you get a short alert instead of silence: Telegram, Slack, Discord, Teams,
-Matrix, ntfy and Pushover channels that are enabled receive the error (the push channels at a
+Google Chat, Matrix, ntfy and Pushover channels that are enabled receive the error (the push channels at a
 higher priority) and the path of the run report (Telegram only at `chat_id`, never bot
 subscribers), and each webhook
 receives a `run.failed` event (drop it from its `events` to opt out). Email (your subscribers)
@@ -501,6 +503,35 @@ idempotent: Herald retries only connection failures and 429 (honoring `Retry-Aft
 or timeouts, so a card is never posted twice. Errors show the flow's error code (for example
 `WorkflowNotFound` after the flow was deleted), the `sig` in the URL is redacted, and redirects
 are never followed.
+
+### Google Chat (space webhook)
+
+Herald posts the briefing to a Google Chat space through the space's incoming webhook, one card
+per section. Webhooks need a Google Workspace account whose admin allows them.
+
+1. In Google Chat, open the space, click its name and choose **Apps & integrations > Webhooks >
+   Add webhook**. Name it (for example Herald) and save. Copy the URL: it carries a `key` and a
+   `token`, and anyone with it can post to the space, so treat it as a secret.
+2. Add it to `.env` and enable the `google_chat` block in `config.json`:
+   ```
+   GOOGLE_CHAT_WEBHOOK_URL=https://chat.googleapis.com/v1/spaces/AAAA.../messages?key=...&token=...
+   ```
+   ```json
+   { "type": "google_chat", "enabled": true, "languages": ["pt-BR"], "webhook_url": "${GOOGLE_CHAT_WEBHOOK_URL}" }
+   ```
+
+All messages of a day (every language and a failure alert) go into one thread, keyed
+`herald-<date>`. In a space without threads they simply follow each other. Chat caps a message at
+32,000 bytes, so a long briefing is split into several messages at section boundaries, sent 1.1
+seconds apart (`interval_s`) because Chat accepts one message per second per space.
+
+Run-failure alerts are on by default (`"alerts": false` to turn them off). Herald retries only
+connection failures and 429 (up to 3 attempts, honoring `Retry-After`), never 5xx or timeouts,
+because the message may already be in the space. Every message also carries a `requestId` that
+stays the same across those retries, so Chat can return the message it already created instead
+of posting it twice. Errors show Google's status (for example
+`UNAUTHENTICATED` for a wrong key or token), the `key` and `token` are redacted, and redirects are
+never followed.
 
 ### Email subscribers
 

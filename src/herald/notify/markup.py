@@ -163,3 +163,16 @@ def to_teams_markdown(text: str) -> str:
     text = _BOLD.sub("\x01\\1\x01", text)
     text = _ITALIC.sub(r"_\1_", text).replace("\x01", "**")
     return _unescape_md(text)
+
+
+def to_card_html(markdown: str) -> str:
+    """Google Chat card text (its simple HTML subset): <b>, <i>, <a href> and <br>.
+
+    Raw text is escaped; only http(s) links survive, others keep just their label.
+    """
+    text = _LINK.sub(
+        lambda m: m.group(0) if re.match(r"^https?://", m.group(2), re.IGNORECASE) else m.group(1),
+        markdown,
+    )
+    lines = [("• " + ln[2:]) if ln.startswith("- ") else ln for ln in text.splitlines()]
+    return "<br>".join(_inline_html(ln) for ln in lines)

@@ -249,7 +249,7 @@ no JavaScript, no web fonts, no third-party requests), `docs/brand` as `brand/` 
 - Published stories go to the history store (powers repeat suppression,
   "previous coverage" and MCP history search).
 - A failed run sends a short operator alert (error, report path, secrets redacted) to the
-  enabled chat and push notifiers (telegram, slack, discord, matrix, ntfy, pushover, teams; push at
+  enabled chat and push notifiers (telegram, slack, discord, matrix, ntfy, pushover, teams, google_chat; push at
   `alert_priority`) and a `run.failed` event to each webhook
   whose `events` include it. Email and WhatsApp only with `"alerts": true`. A WhatsApp alert
   is a text message (delivered only inside the 24-hour window) unless `alert_template` names an
@@ -293,6 +293,16 @@ no JavaScript, no web fonts, no third-party requests), `docs/brand` as `brand/` 
   is not read as a card function). Whole sections are packed per card under 24 KB (Teams'
   limit is 28 KB) and cards are sent `interval_s` apart so parallel flow runs keep the order.
   Only connect errors and 429 are retried; 5xx and timeouts are not (no idempotency key).
+- Google Chat (`notify/google_chat.py`) posts `cardsV2` to a space's incoming webhook: one
+  card per `#`/`##` section (header = section name, one `textParagraph` per paragraph in Chat's
+  HTML subset, only http(s) links), split past 100 widgets, packed up to 10 cards per message
+  under 30,000 bytes (Chat's limit is 32,000). `thread.threadKey = herald-<date>` plus
+  `messageReplyOption=REPLY_MESSAGE_FALLBACK_TO_NEW_THREAD` keeps a day in one thread; messages
+  are `interval_s` (1.1 s) apart for the 1 request/second/space quota. Only connect errors and
+  429 are retried (3 attempts, Retry-After); 5xx and timeouts are not, since webhooks are not
+  documented to honor the `requestId` (derived from run, day, language and part) that is still
+  sent. Query parameters are appended to the configured
+  URL, never rebuilt, so `key`/`token` redaction keeps matching.
 - The webhook (`notify/webhook.py`) speaks a versioned contract, `herald.event/v1`
   (`docs/schemas/herald-event-v1.json`): `{spec, id, type, created_at, data}` with a stable
   `id` per (day or run, type, language) for receiver-side dedupe. Auth is per target (HMAC
@@ -383,7 +393,7 @@ herald/
 │   │                              # brazil.py (IBGE, Câmara, Senado, CVM) us.py (SEC, FRED, FedReg, Congress)
 │   ├── calendar/                  # business days + providers.py (Copom, Focus, IBGE, FOMC, BLS, BEA, earnings)
 │   ├── bot/                       # commands.py (platform-neutral core) telegram.py (long polling)
-│   └── notify/                    # registry + telegram.py email.py (SMTP, Resend) email_html.py chat.py (Slack, Discord) teams.py webhook.py whatsapp.py matrix.py push.py markup.py
+│   └── notify/                    # registry + telegram.py email.py (SMTP, Resend) email_html.py chat.py (Slack, Discord) teams.py google_chat.py webhook.py whatsapp.py matrix.py push.py markup.py
 └── tests/                         # fixtures/<group>/... recorded or documented-format responses
 ```
 

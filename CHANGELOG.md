@@ -79,6 +79,10 @@ job on your own machine.
   sections per card under the 28 KB limit, paced one second apart; only connect errors and 429
   are retried (Workflows calls are not idempotent). Retired Office 365 connector URLs are refused
   with a hint. Run-failure alerts on by default.
+- Google Chat (`google_chat`): `cardsV2` posted to a space's incoming webhook, one card per
+  section, split under the 32,000-byte message limit and paced for 1 message per second; a day's
+  messages share one thread (`threadKey`). Only connect errors and 429 are retried, with a
+  stable `requestId`. Run-failure alerts on by default.
 - An alert goes to the chat channels when a run fails, including a run where the AI provider
   answers no calls.
 - `herald notify preview` prints the exact requests (or emails) each channel would send for the
