@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/felipebossolani/herald/tests/contracts/resend.json",
+  "$comment": "Request body of POST https://api.resend.com/emails. Sources: https://resend.com/docs/api-reference/emails/send-email ; https://resend.com/docs/api-reference/introduction (Bearer auth, User-Agent required) ; https://resend.com/docs/api-reference/errors ; https://resend.com/docs/api-reference/rate-limit . Herald sends one recipient per request (each email has its own unsubscribe link), never attachments, templates or scheduling, so those fields are rejected here.",
+  "type": "object",
+  "required": ["from", "to", "subject", "text"],
+  "additionalProperties": false,
+  "properties": {
+    "from": {
+      "$comment": "'To include a friendly name, pass the sender as Name <email@example.com>.'",
+      "type": "string",
+      "pattern": "^([^<>]+<[^@\\s<>]+@[^@\\s<>]+>|[^@\\s<>]+@[^@\\s<>]+)$"
+    },
+    "to": {
+      "$comment": "string | string[], 'Max 50.' Herald always sends exactly one.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": { "type": "string", "pattern": "^[^@\\s<>]+@[^@\\s<>]+$" }
+    },
+    "subject": { "type": "string", "minLength": 1, "maxLength": 998 },
+    "text": { "type": "string", "minLength": 1 },
+    "html": {
+      "$comment": "Herald keeps the HTML under Gmail's 102 KB clipping limit.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 102000
+    },
+    "headers": {
+      "$comment": "'Custom headers to add to the email.' Herald only sets the RFC 2369 / RFC 8058 unsubscribe headers.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "List-Unsubscribe": { "type": "string", "pattern": "^<(https://|mailto:)[^>]+>(, <mailto:[^>]+>)?$" },
+        "List-Unsubscribe-Post": { "const": "List-Unsubscribe=One-Click" }
+      },
+      "required": ["List-Unsubscribe"]
+    }
+  },
+  "$defs": {
+    "request_headers": {
+      "$comment": "HTTP headers, checked by tests/fakes/resend.py: Authorization 'Bearer re_...'; User-Agent required ('Requests without it are rejected with 403'); Idempotency-Key optional, unique per request, 1 to 256 characters, kept 24 hours.",
+      "type": "object",
+      "required": ["authorization", "user-agent", "idempotency-key", "content-type"],
+      "properties": {
+        "authorization": { "type": "string", "pattern": "^Bearer \\S+$" },
+        "user-agent": { "type": "string", "minLength": 1 },
+        "idempotency-key": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "content-type": { "const": "application/json" }
+      }
+    }
+  }
+}

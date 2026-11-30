@@ -353,7 +353,7 @@ herald/
 │   │                              # brazil.py (IBGE, Câmara, Senado, CVM) us.py (SEC, FRED, FedReg, Congress)
 │   ├── calendar/                  # business days + providers.py (Copom, Focus, IBGE, FOMC, BLS, BEA, earnings)
 │   ├── bot/                       # commands.py (platform-neutral core) telegram.py (long polling)
-│   └── notify/                    # registry + telegram.py email.py chat.py (Slack, Discord) webhook.py whatsapp.py markup.py
+│   └── notify/                    # registry + telegram.py email.py (SMTP, Resend) email_html.py chat.py (Slack, Discord) webhook.py whatsapp.py markup.py
 └── tests/                         # fixtures/<group>/... recorded or documented-format responses
 ```
 
@@ -372,7 +372,7 @@ Dependencies (each justified):
 | `fastembed` (extra `embed`, default in Docker) | local multilingual embeddings, ONNX, no torch |
 | `mcp` | MCP server |
 | `holidays` | BR/B3 and US business-day calendars |
-| `markdown` (Step 6) | HTML email body |
+| `markdown` (Step 6) | HTML email body (`email_html.py`: branded table layout, inline styles, dark mode) |
 | `jsonschema` | `herald dev sink` validates webhook envelopes; already installed through `mcp` |
 
 Dev: `pytest`, `pytest-asyncio`, `ruff`. HTTP is faked with `httpx.MockTransport` replaying
@@ -727,11 +727,11 @@ published_fts USING fts5(headline_pt, headline_en, summary_pt, summary_en,
 score_cache(item_id, profile, prompt_hash, score, reason, created_at,
             PRIMARY KEY(item_id, profile, prompt_hash))
 subscribers(email PK, status, language, created_at, consent_at, consent_source, token,
-            unsubscribed_at)
+            unsubscribed_at, bounced_at)   -- status: pending | active | unsubscribed | bounced
 ```
 
 Retention: `published` kept `history.retention_days`; `run_stages` kept 7
-days; `score_cache` 3 days; pending subscribers 7 days and unsubscribed records 30 days
+days; `score_cache` 3 days; pending subscribers 7 days, unsubscribed and bounced records 30 days
 (`docs/privacy.md`). Pruned at the end of each run.
 
 ---

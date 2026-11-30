@@ -13,7 +13,8 @@ import numpy as np
 SUBSCRIBERS_SCHEMA = """
 CREATE TABLE IF NOT EXISTS subscribers (
     email TEXT PRIMARY KEY, status TEXT NOT NULL, language TEXT, created_at TEXT,
-    consent_at TEXT, consent_source TEXT, token TEXT NOT NULL, unsubscribed_at TEXT
+    consent_at TEXT, consent_source TEXT, token TEXT NOT NULL, unsubscribed_at TEXT,
+    bounced_at TEXT
 );
 CREATE TABLE IF NOT EXISTS chat_subscribers (
     channel TEXT NOT NULL, chat_id TEXT NOT NULL, status TEXT NOT NULL, language TEXT,
@@ -92,6 +93,10 @@ class Store:
         self.subs = _connect(subs_path)
         self.subs.row_factory = sqlite3.Row
         self.subs.executescript(SUBSCRIBERS_SCHEMA)
+        columns = {r[1] for r in self.subs.execute("PRAGMA table_info(subscribers)")}
+        if "bounced_at" not in columns:  # databases created before bounce handling
+            self.subs.execute("ALTER TABLE subscribers ADD COLUMN bounced_at TEXT")
+            self.subs.commit()
 
     def close(self) -> None:
         self.db.close()
@@ -289,6 +294,15 @@ class Store:
         self.subs.commit()
         return cur.rowcount > 0
 
+    def mark_bounced(self, email: str) -> bool:
+        """A permanent delivery failure: stop mailing the address (status 'bounced')."""
+        cur = self.subs.execute(
+            "UPDATE subscribers SET status='bounced', bounced_at=? WHERE email=? AND status='active'",
+            (_now(), email.strip().lower()),
+        )
+        self.subs.commit()
+        return cur.rowcount > 0
+
     def active_subscribers(self, language: str) -> list[tuple[str, str]]:
         rows = self.subs.execute(
             "SELECT email, token FROM subscribers WHERE status='active' AND language=?",
@@ -300,8 +314,8 @@ class Store:
         return [
             dict(r)
             for r in self.subs.execute(
-                "SELECT email, status, language, consent_at, consent_source, unsubscribed_at "
-                "FROM subscribers ORDER BY email"
+                "SELECT email, status, language, consent_at, consent_source, unsubscribed_at, "
+                "bounced_at FROM subscribers ORDER BY email"
             )
         ]
 
@@ -317,13 +331,14 @@ class Store:
         return cur.rowcount > 0
 
     def prune_subscribers(self, pending_days: int = 7, unsubscribed_days: int = 30) -> int:
-        """Delete unconfirmed sign-ups and unsubscribed records past their retention."""
+        """Delete unconfirmed sign-ups and unsubscribed or bounced records past their retention."""
         now = datetime.now(UTC)
         unsub_before = (now - timedelta(days=unsubscribed_days)).isoformat()
         n = self.subs.execute(
             "DELETE FROM subscribers WHERE (status='pending' AND created_at < ?) "
-            "OR (status='unsubscribed' AND unsubscribed_at < ?)",
-            ((now - timedelta(days=pending_days)).isoformat(), unsub_before),
+            "OR (status='unsubscribed' AND unsubscribed_at < ?) "
+            "OR (status='bounced' AND bounced_at < ?)",
+            ((now - timedelta(days=pending_days)).isoformat(), unsub_before, unsub_before),
         ).rowcount
         n += self.subs.execute(
             "DELETE FROM chat_subscribers WHERE (status='unsubscribed' AND unsubscribed_at < ?) "

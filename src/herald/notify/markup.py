@@ -1,4 +1,7 @@
-"""Convert Herald's Markdown subset to channel formats (Telegram HTML, email HTML, Slack mrkdwn)."""
+"""Convert Herald's Markdown subset to channel formats (Telegram HTML, HTML, Slack mrkdwn).
+
+The full email template is in `email_html.py`.
+"""
 
 from __future__ import annotations
 
@@ -91,19 +94,6 @@ def _safe_tag(m: re.Match[str]) -> str:
         if not _SAFE_URL[name].match(url):
             return "" if m.group(1).lower() == "img" else tag.replace(attr.group(0), 'href="#"')
     return tag
-
-
-def to_email_html(markdown: str, footer_html: str = "") -> str:
-    body = to_html_fragment(markdown)
-    return f"""<!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<style>
-body {{ font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-       max-width: 680px; margin: 0 auto; padding: 16px; color: #1a1a1a; line-height: 1.5; }}
-h1 {{ font-size: 22px; }} h2 {{ font-size: 18px; border-bottom: 1px solid #ddd;
-       padding-bottom: 4px; margin-top: 28px; }} h3 {{ font-size: 16px; margin-bottom: 4px; }}
-a {{ color: #0b57d0; }} .footer {{ color: #666; font-size: 12px; margin-top: 32px; }}
-</style></head><body>{body}<div class="footer">{footer_html}</div></body></html>"""
 
 
 def to_slack_mrkdwn(markdown: str) -> str:

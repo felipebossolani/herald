@@ -17,6 +17,7 @@ Email subscribers:
 | `created_at`, `consent_at`, `consent_source` | Record when and where consent was given |
 | Token | Confirm and unsubscribe links without exposing the address |
 | `unsubscribed_at` | Honor and prove the opt-out |
+| `bounced_at` | Stop mailing an address the receiving server permanently refused |
 
 Telegram bot subscribers, one record per chat:
 
@@ -77,6 +78,13 @@ before the next delivery: `herald subscribers unsubscribe <email-or-token>`.
 Bot subscribers send `/stop`. When a person blocks the bot, Telegram refuses the next delivery
 and Herald marks that chat unsubscribed.
 
+## Bounces
+
+When the receiving server permanently refuses an address (an SMTP `5xx` recipient refusal, or
+Resend rejecting the `to` address), Herald sets the subscriber to `bounced` and records
+`bounced_at`; bounced addresses get no further email. Temporary refusals (`4xx`) change nothing.
+Adding the address again with `--confirmed` makes it active (with a fresh token).
+
 ## Data subject rights (LGPD art. 18)
 
 | Right | Email | Telegram bot (in the chat) | Telegram bot (operator) |
@@ -95,6 +103,7 @@ and Herald marks that chat unsubscribed.
 | Pending (unconfirmed) email sign-ups | 7 days, then deleted |
 | Pending bot `/start` (chat id and language only) | 24 hours, then deleted |
 | Unsubscribed records (email and bot) | 30 days (proof of opt-out), then deleted |
+| Bounced email records | 30 days, then deleted |
 | Active subscribers (email and bot) | while subscribed |
 | Published stories (no personal data) | `history.retention_days` (default 365) |
 
@@ -106,6 +115,7 @@ Pruning runs automatically at the end of every pipeline run, or manually with
 Subscriber data (email and bot) lives in its own SQLite file, `<data_dir>/subscribers.db`, separate from the
 story history (`herald.db`), so it can be excluded from caches and shared backups. The bundled
 GitHub Actions workflow does not cache it; run the email notifier and the bot from a host you
-control. It is shared only with the SMTP provider configured by the operator (email addresses)
-and with Telegram (chat ids, to deliver messages), for delivery. Keep the file private
+control. It is shared only with the email provider configured by the operator (the SMTP server,
+or Resend with `transport: "resend"`; email addresses) and with Telegram (chat ids, to deliver
+messages), for delivery; each processes the data under its own terms. Keep the file private
 and back it up encrypted.

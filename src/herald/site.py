@@ -5,7 +5,8 @@
 `.md` files onto the same `.html` paths when the folder is the Pages source). With
 `site.base_url` set, each language also gets `<lang>/feed.xml` (RSS 2.0), `<lang>/atom.xml`
 (Atom 1.0) and `<lang>/feed.json` (JSON Feed 1.1) with the latest `site.feed_days` briefings.
-Everything is rebuilt from the Markdown sources on each publish. `.feed-state.json` keeps a hash
+It also holds the PNG logos the email template loads (`email-logo.png`, `email-logo-dark.png`;
+Gmail does not show SVG). Everything is rebuilt from the Markdown sources on each publish. `.feed-state.json` keeps a hash
 and a modified time per source, so an entry's `updated` moves only when its text changes and
 unchanged sources rebuild byte for byte.
 """
@@ -35,6 +36,8 @@ _PAGE = re.compile(r"^(\d{4}-\d{2}-\d{2})\.([A-Za-z]{2,3}(?:-[A-Za-z0-9]+)*)\.ht
 _LANG_DIR = re.compile(r"^[A-Za-z]{2,3}(?:-[A-Za-z0-9]+)*$")
 FEED_FILES = ("feed.xml", "atom.xml", "feed.json")
 STATE = ".feed-state.json"
+ASSETS = Path(__file__).parent / "assets"
+EMAIL_LOGOS = ("email-logo.png", "email-logo-dark.png")  # hosted for the email notifier
 LEGACY_INDEX = "---\ntitle: Herald\n---"  # header of the index.md written before 1.0
 _XML_INVALID = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f￾￿]")
 
@@ -114,6 +117,11 @@ def rebuild(cfg: Config, now: datetime | None = None) -> None:
             orphan.unlink()
     (root / "index.html").write_text(_index(entries, langs, base), encoding="utf-8")
     (root / ".nojekyll").touch()
+    for name in EMAIL_LOGOS:
+        logo = (ASSETS / name).read_bytes()
+        target = root / name
+        if not target.exists() or target.read_bytes() != logo:
+            target.write_bytes(logo)
     legacy = root / "index.md"
     if legacy.exists() and legacy.read_text(encoding="utf-8").startswith(LEGACY_INDEX):
         legacy.unlink()  # replaced by index.html; a hand-written index.md stays
