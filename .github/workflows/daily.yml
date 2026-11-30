@@ -50,8 +50,8 @@ jobs:
       HERALD_WEBHOOK_URL: ${{ secrets.HERALD_WEBHOOK_URL }}
       HERALD_WEBHOOK_SECRET: ${{ secrets.HERALD_WEBHOOK_SECRET }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
         with:
           enable-cache: true
       - run: uv sync --frozen --no-dev --extra embed
@@ -69,7 +69,7 @@ jobs:
       # history (SQLite) and the embedding model persist between runs.
       # data/subscribers.db (personal data) is deliberately NOT cached: Actions caches can be
       # restored by other refs. Run the email notifier from a private host instead.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: |
             data/herald.db
@@ -83,7 +83,7 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ]; then args="$args --dry-run"; fi
           uv run herald --config config.json run $args
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: briefing-${{ github.run_id }}
