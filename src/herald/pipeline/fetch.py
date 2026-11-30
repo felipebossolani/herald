@@ -14,8 +14,6 @@ from .context import RunContext
 
 log = logging.getLogger(__name__)
 
-SOURCE_TIMEOUT_S = 120
-
 
 async def fetch_one(ctx: RunContext, spec: SourceSpec) -> tuple[list[Item], SourceOutcome]:
     cls = SOURCES.get(spec.type)
@@ -24,7 +22,7 @@ async def fetch_one(ctx: RunContext, spec: SourceSpec) -> tuple[list[Item], Sour
     start = time.monotonic()
     try:
         items = await asyncio.wait_for(
-            cls(spec, ctx.fetcher, ctx.cfg.watchlists).fetch(ctx.since), SOURCE_TIMEOUT_S
+            cls(spec, ctx.fetcher, ctx.cfg.watchlists).fetch(ctx.since), cls.fetch_timeout_s
         )
     except Exception as e:
         if isinstance(e, ValueError) and "configur" in str(e):  # credentials not set

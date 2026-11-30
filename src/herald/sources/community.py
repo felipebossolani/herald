@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 import os
 import re
 from datetime import UTC, datetime, timedelta
@@ -14,6 +15,8 @@ from selectolax.lexbor import LexborHTMLParser
 from ..config import require
 from ..models import Item
 from .base import Source, clean_text, parse_date, register
+
+log = logging.getLogger(__name__)
 
 
 @register
@@ -211,26 +214,65 @@ class GitHubReleases(Source):
 @register
 class GdeltSource(Source):
     """GDELT DOC 2.0 article search. options: sourcecountry, themes (exact GDELT theme
-    codes), keywords, max_records. GDELT allows one request every 5 seconds."""
+    codes), keywords, max_records.
+
+    GDELT asks for at most one request every 5 seconds, so every gdelt source in a run shares
+    one request slot: requests are serialized and spaced INTERVAL_S apart, a 429 waits for its
+    Retry-After before a bounded retry, and a source's BUDGET_S starts once it holds the slot
+    (queueing behind the other gdelt sources does not count against it)."""
 
     type = "gdelt"
     API = "https://api.gdeltproject.org/api/v2/doc/doc"
-    INTERVAL_S = 6
+    INTERVAL_S = 6.0
+    TIMEOUT_S = 45.0  # GDELT is slow on broad queries
+    ATTEMPTS = 3
+    MAX_RETRY_AFTER_S = 60.0  # a longer Retry-After gives up instead of waiting
+    BUDGET_S = 180.0
+    fetch_timeout_s = None  # bounded by BUDGET_S once the slot is held
     _lock: asyncio.Lock | None = None
+    _loop: asyncio.AbstractEventLoop | None = None
     _last = 0.0
+    _sleep = staticmethod(asyncio.sleep)
+
+    @staticmethod
+    def _slot() -> asyncio.Lock:
+        loop = asyncio.get_running_loop()
+        if GdeltSource._lock is None or GdeltSource._loop is not loop:
+            GdeltSource._lock, GdeltSource._loop, GdeltSource._last = asyncio.Lock(), loop, 0.0
+        return GdeltSource._lock
+
+    def _retry_delay(self, resp: httpx.Response, attempt: int) -> float:
+        ra = resp.headers.get("Retry-After", "").strip()
+        return float(ra) if ra.isdigit() else self.INTERVAL_S * attempt
 
     async def _paced_get(self, params: dict) -> httpx.Response:
-        """All GDELT sources share one request slot every INTERVAL_S seconds."""
-        if GdeltSource._lock is None:
-            GdeltSource._lock = asyncio.Lock()
-        async with GdeltSource._lock:
-            wait = GdeltSource._last + self.INTERVAL_S - asyncio.get_running_loop().time()
-            if wait > 0:
-                await asyncio.sleep(wait)
-            try:
-                return await self.fetcher.get(self.API, params=params, retries=0)
-            finally:
-                GdeltSource._last = asyncio.get_running_loop().time()
+        loop = asyncio.get_running_loop()
+        async with self._slot(), asyncio.timeout(self.BUDGET_S):
+            attempt = 0
+            while True:
+                attempt += 1
+                wait = GdeltSource._last + self.INTERVAL_S - loop.time()
+                if wait > 0:
+                    await self._sleep(wait)
+                try:
+                    return await self.fetcher.get(
+                        self.API, params=params, retries=0, timeout=self.TIMEOUT_S
+                    )
+                except httpx.HTTPStatusError as e:
+                    delay = self._retry_delay(e.response, attempt)
+                    if e.response.status_code != 429 or attempt >= self.ATTEMPTS:
+                        raise
+                    if delay > self.MAX_RETRY_AFTER_S:
+                        raise
+                except httpx.TimeoutException:
+                    if attempt >= self.ATTEMPTS:
+                        raise
+                    delay = 0.0
+                finally:
+                    GdeltSource._last = loop.time()
+                log.info("gdelt %s: retry %d in %.0fs", self.spec.id, attempt, delay)
+                if delay > 0:
+                    await self._sleep(delay)
 
     async def fetch(self, since: datetime) -> list[Item]:
         o = self.spec.options
@@ -249,14 +291,7 @@ class GdeltSource(Source):
             "maxrecords": int(o.get("max_records", 75)),
             "timespan": f"{min(hours, 72)}h",
         }
-        for attempt in range(3):
-            try:
-                resp = await self._paced_get(params)
-                break
-            except httpx.HTTPStatusError as e:
-                if e.response.status_code != 429 or attempt == 2:
-                    raise
-                await asyncio.sleep(self.INTERVAL_S * (attempt + 1))
+        resp = await self._paced_get(params)
         text = resp.text.strip()
         return self.parse(resp.json() if text.startswith("{") else {}, since)
 
