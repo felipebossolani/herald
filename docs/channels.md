@@ -58,7 +58,9 @@ uv run herald notify preview --sample --alert
 Credentials only need to be set, not valid, so you can check what WhatsApp or any other channel
 would send before you open a vendor account. Without `--sample` it reads
 `data/briefings/<date>.<lang>.md` (`--date`, default the latest), the stories of that day's run
-and a read-only copy of your subscribers; nothing is written. `--sample` ignores `--date`.
+and a read-only copy of your subscribers; nothing is written. `--sample` ignores `--date`; its
+briefing is written in all six output languages, so every channel `languages` setting has
+something to show.
 
 `herald notify send` takes the same options and delivers for real, printing only the outcome of
 each delivery (exit code 1 when one fails). With `--sample` it sends the sample briefing but never
