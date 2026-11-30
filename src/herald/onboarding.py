@@ -18,7 +18,7 @@ from .i18n import REGIONS
 from .profiles import Profile, parse_profile
 
 # Shortcuts accepted wherever category ids are: a region selects all its categories.
-SHORTCUTS = {"br": "brazil", "eu": "europe", "world": "global"}
+SHORTCUTS = {"br": "brazil", "eu": "europe", "ca": "canada", "world": "global"}
 PROVIDERS = [
     "anthropic", "openai", "openrouter", "opencode", "gemini", "ollama", "claude-code", "codex",
     "none",
@@ -154,7 +154,7 @@ def init(
     if categories is None:
         say(
             "\nCategories (choose numbers, ids or groups: "
-            "br, latam, us, eu, apac, mea, global, topics, sports, all)\n"
+            "br, latam, us, eu, apac, mea, ca, global, topics, sports, all)\n"
         )
         say(render_list(cats, enabled_ids(cfg, cats)))
         answer = ask("\nselect [Enter keeps the marked ones]: ").strip()

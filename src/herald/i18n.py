@@ -228,6 +228,10 @@ REGIONS = {
         "es": "Oriente Medio y África", "fr": "Moyen-Orient et Afrique",
         "it": "Medio Oriente e Africa", "de": "Naher Osten und Afrika",
     },
+    "canada": {
+        "pt-BR": "Canadá", "en": "Canada", "es": "Canadá", "fr": "Canada", "it": "Canada",
+        "de": "Kanada",
+    },
     "global": {
         "pt-BR": "Global", "en": "Global", "es": "Global", "fr": "Monde", "it": "Mondo",
         "de": "Global",
@@ -425,7 +429,7 @@ BOT = {
         "categories_some": "Você segue {n} de {total} categorias.",
         "categories_hint": (
             "Use /follow <id> ou /unfollow <id>. Grupos também valem: br, latam, us, eu, "
-            "apac, mea, global, topics, sports. Quem segue tudo e usa /follow passa a seguir "
+            "apac, mea, ca, global, topics, sports. Quem segue tudo e usa /follow passa a seguir "
             "só o que escolheu; "
             "/follow all volta para todas."
         ),
@@ -488,7 +492,7 @@ BOT = {
         "categories_some": "You follow {n} of {total} categories.",
         "categories_hint": (
             "Use /follow <id> or /unfollow <id>. Groups work too: br, latam, us, eu, apac, "
-            "mea, global, topics, sports. "
+            "mea, ca, global, topics, sports. "
             "While you follow everything, /follow narrows to what you pick; /follow all goes "
             "back to everything."
         ),
@@ -553,7 +557,7 @@ BOT = {
         "categories_some": "Sigues {n} de {total} categorías.",
         "categories_hint": (
             "Usa /follow <id> o /unfollow <id>. También valen grupos: br, latam, us, eu, "
-            "apac, mea, global, topics, sports. Si sigues todo y usas /follow, pasas a seguir "
+            "apac, mea, ca, global, topics, sports. Si sigues todo y usas /follow, pasas a seguir "
             "solo lo que elegiste; /follow all vuelve a todas."
         ),
         "categories_public": "Categorías de este Herald (suscríbete con /start para elegir):",
@@ -619,7 +623,7 @@ BOT = {
         "categories_some": "Vous suivez {n} catégories sur {total}.",
         "categories_hint": (
             "Utilisez /follow <id> ou /unfollow <id>. Les groupes fonctionnent aussi : br, "
-            "latam, us, eu, apac, mea, global, topics, sports. Si vous suivez tout, /follow "
+            "latam, us, eu, apac, mea, ca, global, topics, sports. Si vous suivez tout, /follow "
             "limite le suivi à ce que vous choisissez ; /follow all revient à tout."
         ),
         "categories_public": ("Catégories de ce Herald (abonnez-vous avec /start pour choisir) :"),
@@ -685,7 +689,7 @@ BOT = {
         "categories_some": "Segui {n} categorie su {total}.",
         "categories_hint": (
             "Usa /follow <id> o /unfollow <id>. Valgono anche i gruppi: br, latam, us, eu, "
-            "apac, mea, global, topics, sports. Se segui tutto, /follow limita il seguito a "
+            "apac, mea, ca, global, topics, sports. Se segui tutto, /follow limita il seguito a "
             "ciò che scegli; /follow all torna a tutte."
         ),
         "categories_public": "Categorie di questo Herald (iscriviti con /start per scegliere):",
@@ -750,7 +754,7 @@ BOT = {
         "categories_some": "Sie folgen {n} von {total} Kategorien.",
         "categories_hint": (
             "Nutzen Sie /follow <id> oder /unfollow <id>. Gruppen gehen auch: br, latam, us, "
-            "eu, apac, mea, global, topics, sports. Wenn Sie allem folgen, beschränkt /follow "
+            "eu, apac, mea, ca, global, topics, sports. Wenn Sie allem folgen, beschränkt /follow "
             "auf Ihre Auswahl; /follow all kehrt zu allem zurück."
         ),
         "categories_public": (

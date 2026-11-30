@@ -7,7 +7,7 @@ The categories you follow, how the briefing is sized and tuned, and every sectio
 
 A category is a topic in a region, for example "Brazil Markets" or "Europe Politics", or a topic
 followed across regions, such as "Science", with Brazilian and global sources. Each one is a
-profile in `profiles/` with its own relevance rules and scoring rubric. There are 34:
+profile in `profiles/` with its own relevance rules and scoring rubric. There are 36:
 
 | Region | Categories |
 |---|---|
@@ -17,6 +17,7 @@ profile in `profiles/` with its own relevance rules and scoring rubric. There ar
 | Europe | `eu-markets`, `eu-economy`, `eu-politics`, `eu-regulatory`, `eu-sports` |
 | Asia-Pacific | `apac-economy`, `apac-tech`, `apac-politics` |
 | Middle East and Africa | `mea-geopolitics`, `mea-economy`, `mea-fintech` |
+| Canada | `ca-politics`, `ca-economy` |
 | Global | `global-tech-ai`, `global-fintech-crypto`, `global-macro` |
 | Topics | `science`, `health`, `climate-energy`, `culture`, `startups-vc` |
 
@@ -31,14 +32,14 @@ herald categories set br eu-politics    # replace the whole selection
 
 Wherever a category id is accepted, you can also use:
 - the number shown by `list`;
-- a region: `br`, `latam`, `us`, `eu`, `apac`, `mea`, `global`;
+- a region: `br`, `latam`, `us`, `eu`, `apac`, `mea`, `ca`, `global`;
 - `topics` (the five topic categories);
 - `sports` (the three sports categories);
 - `all`.
 
 Sources whose categories you don't follow are not fetched at all, so a smaller selection also
 means a faster run. The example config follows the 13 business and politics categories, with no
-Latin America, Europe, Asia-Pacific, Middle East and Africa, topics or sports.
+Latin America, Europe, Asia-Pacific, Middle East and Africa, Canada, topics or sports.
 
 ## Tuning the content
 
@@ -54,7 +55,7 @@ Per-profile `threshold` and `max_items` overrides go in `config.json`.
 
 **How many stories, and from which categories.** The briefing size follows the categories you
 follow. With `digest.max_items: "auto"` (the default) you get two slots per category, between 20
-and 50: 50 with all 34 categories, 20 with five. Set a number instead to fix the size. Slots are
+and 50: 50 with all 36 categories, 20 with five. Set a number instead to fix the size. Slots are
 filled in this order:
 1. The same story from several outlets, even in different languages, is merged into one entry
    that lists every outlet. The scoring model makes this call once per run.
@@ -62,9 +63,9 @@ filled in this order:
    above its threshold.
 3. The remaining slots go to the highest scores, up to each category's `max_items`.
 
-The shipped profiles are the 34 categories listed in
+The shipped profiles are the 36 categories listed in
 [Categories](#categories). To add a category, add a profile file with a
-`category:` region (`brazil`, `latam`, `us`, `europe`, `apac`, `mea`, `global`, `topics`). Then add it to `digest.section_order` and
+`category:` region (`brazil`, `latam`, `us`, `europe`, `apac`, `mea`, `canada`, `global`, `topics`). Then add it to `digest.section_order` and
 to a digest group.
 
 **Watchlists** in `config.json` cover B3/US tickers, companies, people and keywords. Matching
@@ -171,7 +172,7 @@ Brazilian Portuguese and English; six languages are supported:
 | `watchlists` | Tickers, companies, people, keywords; CVM/SEC filings |
 | `prefilter`, `embeddings`, `cluster`, `routing` | The cheap relevance stage and clustering |
 | `ai.scoring`, `ai.enrichment`, `ai.pricing` | Providers, models, price table for the cost report |
-| `digest` | Briefing size (`max_items`, `"auto"` by default), per-category floor (`min_per_category`), section order (`section_order`; the old `profile_order` key still works but logs a deprecation warning), Brazil/Latin America/US/Europe/Asia-Pacific/Middle East and Africa/global/topics/sports groups (optional caps), diversity |
+| `digest` | Briefing size (`max_items`, `"auto"` by default), per-category floor (`min_per_category`), section order (`section_order`; the old `profile_order` key still works but logs a deprecation warning), Brazil/Latin America/US/Europe/Asia-Pacific/Middle East and Africa/Canada/global/topics/sports groups (optional caps), diversity |
 | `output` | Briefing languages (`["pt-BR", "en"]` by default; also `es`, `fr`, `it`, `de`) and the primary language ([below](#output-languages)) |
 | `history` | Repeat-suppression window and retention |
 | `calendars` | Upcoming-section providers, Copom and other central-bank dates, manual events |
