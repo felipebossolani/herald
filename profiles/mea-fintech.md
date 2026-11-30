@@ -1,6 +1,12 @@
 ---
 id: mea-fintech
-names: { pt-BR: "Fintech Oriente Médio e África", en: "Middle East and Africa Fintech" }
+names:
+  pt-BR: "Fintech Oriente Médio e África"
+  en: "Middle East and Africa Fintech"
+  es: "Fintech en Oriente Medio y África"
+  fr: "Fintech au Moyen-Orient et en Afrique"
+  it: "Fintech in Medio Oriente e Africa"
+  de: "Fintech in Nahost und Afrika"
 description: >
   Fintech and startups in the Middle East and Africa: Nigeria, Kenya, South Africa, Egypt and the
   Gulf (UAE, Saudi Arabia); mobile money (M-Pesa, MTN MoMo, Airtel Money), payments (Flutterwave,

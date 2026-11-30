@@ -1,6 +1,12 @@
 ---
 id: apac-politics
-names: { pt-BR: "Política Ásia-Pacífico", en: "Asia-Pacific Politics" }
+names:
+  pt-BR: "Política Ásia-Pacífico"
+  en: "Asia-Pacific Politics"
+  es: "Política de Asia-Pacífico"
+  fr: "Politique Asie-Pacifique"
+  it: "Politica Asia-Pacifico"
+  de: "Politik im Asien-Pazifik-Raum"
 description: >
   Asia-Pacific politics and geopolitics: China's leadership and foreign policy, Taiwan Strait and
   South China Sea, the Korean Peninsula and North Korea, Japan's and India's governments and

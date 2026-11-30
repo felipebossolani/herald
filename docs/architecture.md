@@ -2,7 +2,8 @@
 
 Herald builds an AI-curated morning briefing from hundreds of sources: Brazil
 first, with full US and global coverage. It runs once a day (cron, Docker or
-GitHub Actions), writes a Markdown briefing in pt-BR and English, and delivers
+GitHub Actions), writes a Markdown briefing in pt-BR and English (or any of
+`output.languages`: pt-BR, en, es, fr, it, de), and delivers
 it through pluggable notifiers.
 
 Design goals, in order:
@@ -200,7 +201,7 @@ selection time by a diversity check (§1.8).
 ### 1.9 Enrich (LLM, strong model)
 
 - One call per selected story, using the profile's Markdown output rules and
-  the profile output JSON schema. The model returns **both languages at once**:
+  the profile output JSON schema. The model returns **every language at once**:
 
   ```json
   {
@@ -209,7 +210,10 @@ selection time by a diversity check (§1.8).
   }
   ```
 
-  (Only the languages listed in `output.languages` are requested.)
+  (Only the languages listed in `output.languages` are requested. They are
+  split across calls only when they would not fit `ai.enrichment.max_tokens`;
+  the run report shows the enrichment calls per story. User-visible strings
+  for every language live in `src/herald/i18n.py`.)
 - Context: representative title + lede + extracted text (non-paywalled only,
   ≤ `enrich.max_chars`, default 6000) + titles/outlets of all cluster members
   + optionally up to 3 related past stories from the history store (FTS5

@@ -25,7 +25,9 @@ DEFAULT_VERSION = "v27.0"
 TEXT_LIMIT = 4000  # Meta's text.body max is 4096
 TITLE_LIMIT = 180  # keeps 5 parameters plus the template text under the 1024-char body limit
 ALERT_LIMIT = 500
-TEMPLATE_LANGUAGES = {"pt-BR": "pt_BR", "en": "en_US"}
+TEMPLATE_LANGUAGES = {
+    "pt-BR": "pt_BR", "en": "en_US", "es": "es", "fr": "fr", "it": "it", "de": "de",
+}  # fmt: skip
 E164 = re.compile(r"^\+[1-9]\d{7,14}$")
 MAX_ATTEMPTS = 3
 RETRY_AFTER_CAP_S = 30.0

@@ -1,6 +1,12 @@
 ---
 id: us-sports
-names: { pt-BR: "Esportes EUA", en: "US Sports" }
+names:
+  pt-BR: "Esportes EUA"
+  en: "US Sports"
+  es: "Deportes en EE. UU."
+  fr: "Sport américain"
+  it: "Sport USA"
+  de: "US-Sport"
 description: >
   US sports: NFL, NBA, MLB, NHL, MLS, WNBA, college football and basketball, US golf and tennis,
   trades, free agency, drafts, coaching changes, injuries to star players, league business and

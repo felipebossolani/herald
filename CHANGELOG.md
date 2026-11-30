@@ -16,6 +16,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
   routed to the `latam-*` profiles: more Mexican outlets, plus Guatemala, Belize, Honduras,
   El Salvador, Nicaragua, Costa Rica, Panama, Cuba, the Dominican Republic, Puerto Rico,
   Jamaica, Haiti and Trinidad and Tobago (#61).
+- Briefings in Spanish, French, Italian and German (`output.languages`: `es`, `fr`, `it`,
+  `de`), alongside pt-BR and English, which stay the default. Labels, dates, categories,
+  regions, the site, email, push and bot replies are translated; unknown language codes are
+  rejected; the run report shows the enrichment calls per story (#58).
 
 ### Changed
 - GitHub Actions moved off the deprecated Node.js 20 runtime: `checkout` v7, `cache` v6,

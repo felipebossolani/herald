@@ -1,6 +1,12 @@
 ---
 id: br-markets
-names: { pt-BR: "Mercados Brasil", en: "Brazil Markets" }
+names:
+  pt-BR: "Mercados Brasil"
+  en: "Brazil Markets"
+  es: "Mercados brasileños"
+  fr: "Marchés brésiliens"
+  it: "Mercati brasiliani"
+  de: "Brasilianische Märkte"
 description: >
   Mercado financeiro brasileiro: Ibovespa, ações da B3, juros futuros (DI), câmbio (dólar/real),
   crédito privado, debêntures, fundos imobiliários, IPOs, follow-ons, fusões e aquisições,

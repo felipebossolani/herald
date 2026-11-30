@@ -1,6 +1,12 @@
 ---
 id: br-politics
-names: { pt-BR: "Política Brasil", en: "Brazil Politics" }
+names:
+  pt-BR: "Política Brasil"
+  en: "Brazil Politics"
+  es: "Política brasileña"
+  fr: "Politique brésilienne"
+  it: "Politica brasiliana"
+  de: "Brasilianische Politik"
 description: >
   Política brasileira: Presidência, Congresso Nacional (Câmara e Senado), votações, medidas
   provisórias, PECs, STF e decisões judiciais com impacto institucional, eleições, partidos,

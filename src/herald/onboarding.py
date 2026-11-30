@@ -14,18 +14,9 @@ from pathlib import Path
 
 from .catalog import load_catalog, select_sources
 from .config import Config, load_config
+from .i18n import REGIONS
 from .profiles import Profile, parse_profile
 
-REGIONS = {
-    "brazil": {"pt-BR": "Brasil", "en": "Brazil"},
-    "latam": {"pt-BR": "América Latina", "en": "Latin America"},
-    "us": {"pt-BR": "Estados Unidos", "en": "United States"},
-    "europe": {"pt-BR": "Europa", "en": "Europe"},
-    "apac": {"pt-BR": "Ásia-Pacífico", "en": "Asia-Pacific"},
-    "mea": {"pt-BR": "Oriente Médio e África", "en": "Middle East and Africa"},
-    "global": {"pt-BR": "Global", "en": "Global"},
-    "topics": {"pt-BR": "Temas", "en": "Topics"},  # cross-region subjects (science, culture...)
-}
 # Shortcuts accepted wherever category ids are: a region selects all its categories.
 SHORTCUTS = {"br": "brazil", "eu": "europe", "world": "global"}
 PROVIDERS = [

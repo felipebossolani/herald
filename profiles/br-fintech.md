@@ -1,6 +1,12 @@
 ---
 id: br-fintech
-names: { pt-BR: "Fintech e Pagamentos Brasil", en: "Brazil Fintech & Payments" }
+names:
+  pt-BR: "Fintech e Pagamentos Brasil"
+  en: "Brazil Fintech & Payments"
+  es: "Fintech y pagos en Brasil"
+  fr: "Fintech et paiements au Brésil"
+  it: "Fintech e pagamenti in Brasile"
+  de: "Fintech und Zahlungen in Brasilien"
 description: >
   Fintechs, bancos digitais e meios de pagamento no Brasil e na América Latina: Pix, Pix Automático,
   Open Finance, cartões, adquirência, crédito digital, BaaS, embedded finance, Drex, stablecoins e

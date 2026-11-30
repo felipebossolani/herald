@@ -1,6 +1,12 @@
 ---
 id: br-tech-startups
-names: { pt-BR: "Tecnologia e Startups Brasil", en: "Brazil Tech & Startups" }
+names:
+  pt-BR: "Tecnologia e Startups Brasil"
+  en: "Brazil Tech & Startups"
+  es: "Tecnología y startups en Brasil"
+  fr: "Tech et start-up au Brésil"
+  it: "Tecnologia e startup in Brasile"
+  de: "Tech und Start-ups in Brasilien"
 description: >
   Ecossistema de tecnologia brasileiro: startups, venture capital, big techs no Brasil, inteligência
   artificial aplicada, data centers, telecom e 5G, segurança cibernética, vazamentos de dados,

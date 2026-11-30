@@ -1,6 +1,12 @@
 ---
 id: us-regulatory
-names: { pt-BR: "Regulação EUA", en: "US Regulation" }
+names:
+  pt-BR: "Regulação EUA"
+  en: "US Regulation"
+  es: "Regulación en EE. UU."
+  fr: "Régulation aux États-Unis"
+  it: "Regolamentazione USA"
+  de: "US-Regulierung"
 description: >
   US financial and technology regulation: SEC, CFPB, OCC, FDIC, Federal Reserve supervision, CFTC,
   FINRA, Treasury and FinCEN, Federal Register rules, enforcement actions, bank charters, stablecoin

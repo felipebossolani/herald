@@ -1,6 +1,12 @@
 ---
 id: apac-tech
-names: { pt-BR: "Tecnologia Ásia-Pacífico", en: "Asia-Pacific Tech" }
+names:
+  pt-BR: "Tecnologia Ásia-Pacífico"
+  en: "Asia-Pacific Tech"
+  es: "Tecnología en Asia-Pacífico"
+  fr: "Tech Asie-Pacifique"
+  it: "Tecnologia Asia-Pacifico"
+  de: "Tech im Asien-Pazifik-Raum"
 description: >
   Technology in Asia-Pacific: AI labs and models from China, Japan, Korea and India, semiconductors
   (TSMC, Samsung, SK Hynix, SMIC, chip export controls), electronics and EV supply chains, big

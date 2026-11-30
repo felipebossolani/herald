@@ -1,6 +1,12 @@
 ---
 id: latam-economy
-names: { pt-BR: "Economia e Mercados América Latina", en: "Latin America Economy & Markets" }
+names:
+  pt-BR: "Economia e Mercados América Latina"
+  en: "Latin America Economy & Markets"
+  es: "Economía y mercados de América Latina"
+  fr: "Économie et marchés d'Amérique latine"
+  it: "Economia e mercati dell'America Latina"
+  de: "Wirtschaft und Märkte in Lateinamerika"
 description: >
   Economia e mercados na América Latina: bancos centrais (BCRA, Banxico, BCCh, BanRep, BCRP, BCU),
   juros, inflação, câmbio (peso, cepo), PIB, contas públicas, dívida e acordos com o FMI,

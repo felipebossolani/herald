@@ -1,6 +1,12 @@
 ---
 id: br-regulatory
-names: { pt-BR: "Regulação Brasil", en: "Brazil Regulation" }
+names:
+  pt-BR: "Regulação Brasil"
+  en: "Brazil Regulation"
+  es: "Regulación en Brasil"
+  fr: "Régulation au Brésil"
+  it: "Regolamentazione in Brasile"
+  de: "Regulierung in Brasilien"
 description: >
   Regulação financeira e de tecnologia no Brasil: resoluções do CMN e do Banco Central, normas da
   CVM, consultas e audiências públicas, Receita Federal, CADE, ANPD e LGPD, SUSEP, PREVIC, ANATEL,

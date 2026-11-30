@@ -93,6 +93,39 @@ facts common to the coverage and attribute claims.
 **Wire copies** are detected from bylines and collapsed into one story that credits the agency
 (Agência Brasil, Estadão Conteúdo, Folhapress, Reuters, AP, Bloomberg, AFP, EFE).
 
+## Output languages
+
+Herald writes the briefing in every language listed in `output.languages`. The default is
+Brazilian Portuguese and English; six languages are supported:
+
+| Code | Language |
+|---|---|
+| `pt-BR` | Brazilian Portuguese |
+| `en` | English |
+| `es` | Spanish |
+| `fr` | French |
+| `it` | Italian |
+| `de` | German |
+
+```json
+"output": { "languages": ["pt-BR", "en", "es"], "primary": "pt-BR" }
+```
+
+- Unknown codes are rejected when the config loads, in `output.languages` and in every
+  notifier's `languages`.
+- `primary` is the language of a notifier without `languages` and the bot's fallback. Left out,
+  it is the first language in the list; set, it must be one of them.
+- The enrichment model writes all languages of a story in one call. Only when they would not fit
+  the output budget (`ai.enrichment.max_tokens`, about 1,200 tokens per language with room for
+  reasoning) does Herald split them into several calls. The run report shows the languages and
+  the enrichment calls per story (`output  pt-BR, en, es  (1 enrichment call per story)`); each
+  extra language adds output tokens to the `enrichment` cost line.
+- Each language gets its own file (`data/briefings/<date>.<lang>.md`), site page and feeds.
+  Channels pick theirs with `languages`; email and bot subscribers pick their own.
+- Section titles, dates, category and region names, the email footer, push notifications and
+  bot replies are translated in `src/herald/i18n.py`; category names are in each profile's
+  `names`.
+
 ## Configuration reference
 
 `config.json` plus `.env`. Any string can reference environment variables as `${VAR}` or
@@ -108,7 +141,7 @@ facts common to the coverage and attribute claims.
 | `prefilter`, `embeddings`, `cluster`, `routing` | The cheap relevance stage and clustering |
 | `ai.scoring`, `ai.enrichment`, `ai.pricing` | Providers, models, price table for the cost report |
 | `digest` | Briefing size (`max_items`, `"auto"` by default), per-category floor (`min_per_category`), section order (`section_order`; the old `profile_order` key still works but logs a deprecation warning), Brazil/Latin America/US/Europe/Asia-Pacific/Middle East and Africa/global/topics/sports groups (optional caps), diversity |
-| `output` | Languages (`["pt-BR", "en"]`) and the primary language |
+| `output` | Briefing languages (`["pt-BR", "en"]` by default; also `es`, `fr`, `it`, `de`) and the primary language ([below](#output-languages)) |
 | `history` | Repeat-suppression window and retention |
 | `calendars` | Upcoming-section providers, Copom dates, manual events |
 | `site` | Static HTML site and feeds; `base_url` (its public URL) turns on the feeds and links webhook events, the WhatsApp button and the push notifications to each page; `feed_days` |

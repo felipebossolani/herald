@@ -13,6 +13,7 @@ from dotenv import load_dotenv
 from pydantic import BaseModel, Field, model_validator
 
 from . import __version__
+from .i18n import LANGUAGES
 
 log = logging.getLogger(__name__)
 _warned_profile_order = False  # the deprecation warning is logged once per process
@@ -240,9 +241,30 @@ class DigestConfig(BaseModel):
         return data
 
 
+def check_languages(codes: list[str], where: str) -> None:
+    unknown = [c for c in codes if c not in LANGUAGES]
+    if unknown:
+        raise ValueError(
+            f"{where}: unknown language {', '.join(map(repr, unknown))} "
+            f"(supported: {', '.join(LANGUAGES)})"
+        )
+
+
 class OutputConfig(BaseModel):
-    languages: list[str] = Field(default_factory=lambda: ["pt-BR", "en"])
-    primary: str = "pt-BR"
+    # briefing languages, all written by the same enrichment step (see i18n.LANGUAGES)
+    languages: list[str] = Field(default_factory=lambda: ["pt-BR", "en"], min_length=1)
+    primary: str = "pt-BR"  # default for notifiers without `languages` and for the bot
+
+    @model_validator(mode="after")
+    def _check(self) -> OutputConfig:
+        check_languages(self.languages, "output.languages")
+        if len(set(self.languages)) != len(self.languages):
+            raise ValueError("output.languages: duplicate language")
+        if self.primary not in self.languages:
+            if "primary" in self.model_fields_set:
+                raise ValueError(f"output.primary {self.primary!r} is not in output.languages")
+            self.primary = self.languages[0]
+        return self
 
 
 class HistoryConfig(BaseModel):
@@ -296,6 +318,13 @@ class Config(BaseModel):
 
     # resolved at load time; not part of the JSON file
     base_dir: Path = Field(default=Path("."), exclude=True)
+
+    @model_validator(mode="after")
+    def _check_notifier_languages(self) -> Config:
+        for n, conf in enumerate(self.notifiers):
+            if isinstance(conf.get("languages"), list):
+                check_languages(conf["languages"], f"notifiers[{n}].languages")
+        return self
 
     def path(self, rel: str) -> Path:
         p = Path(rel)

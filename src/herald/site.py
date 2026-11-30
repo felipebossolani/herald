@@ -26,6 +26,7 @@ from zoneinfo import ZoneInfo
 
 from . import __version__
 from .config import Config
+from .i18n import SITE, pick
 from .notify.markup import to_html_fragment
 
 ATOM_NS = "http://www.w3.org/2005/Atom"
@@ -40,21 +41,6 @@ ASSETS = Path(__file__).parent / "assets"
 EMAIL_LOGOS = ("email-logo.png", "email-logo-dark.png")  # hosted for the email notifier
 LEGACY_INDEX = "---\ntitle: Herald\n---"  # header of the index.md written before 1.0
 _XML_INVALID = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f￾￿]")
-
-TEXT = {
-    "pt-BR": {
-        "feed_title": "Herald — briefing diário",
-        "description": "O Herald lê centenas de fontes para você ler uma página só.",
-        "archive": "Todos os briefings",
-        "feeds": "Assine",
-    },
-    "en": {
-        "feed_title": "Herald — daily briefing",
-        "description": "Herald reads hundreds of sources so you can read one page.",
-        "archive": "All briefings",
-        "feeds": "Subscribe",
-    },
-}
 
 STYLE = """
 :root { --ink: #1a1a1a; --paper: #f6f1e7; --sunrise: #e2572b; --ember: #b8431c;
@@ -83,7 +69,7 @@ class Entry:
 
 
 def text(lang: str) -> dict[str, str]:
-    return TEXT.get(lang, TEXT["en"])
+    return pick(SITE, lang)
 
 
 def publish_site(cfg: Config, day: date, markdown: dict[str, str]) -> None:

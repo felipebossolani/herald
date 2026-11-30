@@ -1,6 +1,12 @@
 ---
 id: eu-markets
-names: { pt-BR: "Mercados Europa", en: "Europe Markets" }
+names:
+  pt-BR: "Mercados Europa"
+  en: "Europe Markets"
+  es: "Mercados europeos"
+  fr: "Marchés européens"
+  it: "Mercati europei"
+  de: "Europäische Märkte"
 description: >
   European financial markets: Euro Stoxx, FTSE, DAX, CAC, IBEX, European equities, government
   bond yields and spreads (Bund, BTP, gilts), euro and sterling FX, European banks and insurers,

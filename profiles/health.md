@@ -1,6 +1,12 @@
 ---
 id: health
-names: { pt-BR: "Saúde", en: "Health" }
+names:
+  pt-BR: "Saúde"
+  en: "Health"
+  es: "Salud"
+  fr: "Santé"
+  it: "Salute"
+  de: "Gesundheit"
 description: >
   Saúde pública e medicina no Brasil e no mundo: SUS e Ministério da Saúde, Anvisa, Fiocruz,
   Butantan, vacinação, epidemias e surtos (dengue, gripe, covid, mpox), aprovação de medicamentos e
