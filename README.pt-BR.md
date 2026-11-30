@@ -30,7 +30,8 @@ Você roda uma vez por dia com um agendador (cron, systemd, Docker, GitHub Actio
        busca ~530 fontes → normaliza → descarta o já publicado → pré-filtro (sem LLM)
        → agrupa → pontua (modelo barato) → seleciona (notas mínimas, limites, diversidade)
        → escreve (modelo forte, pt-BR + en numa chamada) → gera Markdown
-       → entrega (Telegram, email, Slack, Discord, Teams, webhook, site estático) → grava histórico → sai
+       → entrega (Telegram, email, Slack, Discord, Teams, Google Chat, webhook, site estático)
+       → grava histórico → sai
 ```
 
 Todo briefing também fica salvo em `data/briefings/<data>.pt-BR.md` e `.en.md`, e toda execução
@@ -166,6 +167,7 @@ escolhe seus próprios `languages`.
 | `slack` | Post num canal | `webhook_url` (incoming webhook) |
 | `discord` | Post num canal, sem prévia de links | `webhook_url` |
 | `teams` | Adaptive Cards num canal do Microsoft Teams por um webhook do Workflows ([abaixo](#microsoft-teams-webhook-do-workflows)) | `webhook_url`, `interval_s` |
+| `google_chat` | Cards num espaço do Google Chat, uma conversa por dia ([abaixo](#google-chat-webhook-do-espaço)) | `webhook_url`, `interval_s` |
 | `webhook` | Eventos JSON versionados para qualquer plataforma de agentes ou serviço seu ([abaixo](#webhook-para-agentes)) | `url`, `auth`, `headers`, `events`, `format`/`template` |
 | `whatsapp` | Um template aprovado (data, número de notícias, 3 principais manchetes, link opcional) ou o texto completo, pela Cloud API oficial da Meta ([abaixo](#whatsapp-cloud-api-oficial)) | `phone_number_id`, `access_token`, `recipients`, `template`, `mode` |
 | `matrix` | Uma mensagem numa sala de qualquer homeserver, formatada em HTML, dividida abaixo do limite de tamanho de evento ([abaixo](#matrix)) | `homeserver`, `access_token`, `room_id` |
@@ -174,9 +176,9 @@ escolhe seus próprios `languages`.
 | site estático | Páginas HTML mais RSS, Atom e JSON Feed por idioma ([abaixo](#site-estático-e-feeds)) | `site.enabled`, `base_url`, `feed_days` |
 
 **Quando uma execução falha**, você recebe um aviso curto em vez de silêncio: os canais Telegram,
-Slack, Discord, Teams, Matrix, ntfy e Pushover ligados recebem o erro (os canais de push com
-prioridade mais alta) e o caminho do relatório da execução (no Telegram, só o `chat_id`, nunca os
-assinantes do bot), e cada webhook
+Slack, Discord, Teams, Google Chat, Matrix, ntfy e Pushover ligados recebem o erro (os canais de
+push com prioridade mais alta) e o caminho do relatório da execução (no Telegram, só o `chat_id`,
+nunca os assinantes do bot), e cada webhook
 recebe um evento `run.failed` (tire-o dos `events` dele para não receber). O email (seus
 assinantes) e o WhatsApp nunca recebem avisos, a menos que você coloque `"alerts": true` neles
 (no WhatsApp, veja a ressalva das 24 horas [abaixo](#whatsapp-cloud-api-oficial)); use
@@ -516,6 +518,36 @@ Workflows não é idempotente: o Herald repete só falhas de conexão e 429 (res
 `Retry-After`), nunca 5xx nem timeouts, então nenhum card é postado duas vezes. Os erros mostram o
 código de erro do fluxo (por exemplo `WorkflowNotFound` depois que o fluxo foi apagado), o `sig`
 da URL é ocultado e redirecionamentos nunca são seguidos.
+
+### Google Chat (webhook do espaço)
+
+O Herald posta o briefing num espaço do Google Chat pelo webhook de entrada do espaço, um card por
+seção. Webhooks exigem uma conta Google Workspace cujo administrador permita o recurso.
+
+1. No Google Chat, abra o espaço, clique no nome dele e escolha **Apps e integrações > Webhooks >
+   Adicionar webhook**. Dê um nome (por exemplo Herald) e salve. Copie a URL: ela carrega uma
+   `key` e um `token`, e qualquer pessoa com ela pode postar no espaço, então trate-a como segredo.
+2. Coloque a URL no `.env` e ligue o bloco `google_chat` no `config.json`:
+   ```
+   GOOGLE_CHAT_WEBHOOK_URL=https://chat.googleapis.com/v1/spaces/AAAA.../messages?key=...&token=...
+   ```
+   ```json
+   { "type": "google_chat", "enabled": true, "languages": ["pt-BR"], "webhook_url": "${GOOGLE_CHAT_WEBHOOK_URL}" }
+   ```
+
+Todas as mensagens de um dia (cada idioma e um aviso de falha) vão para uma única conversa
+(thread), com a chave `herald-<data>`. Num espaço sem conversas, elas só aparecem em sequência. O
+Chat limita uma mensagem a 32.000 bytes, então um briefing longo é dividido em várias mensagens
+entre seções, enviadas com 1,1 segundo de intervalo (`interval_s`), porque o Chat aceita uma
+mensagem por segundo por espaço.
+
+Os avisos de falha vêm ligados por padrão (`"alerts": false` para desligar). O Herald repete só
+falhas de conexão e 429 (até 3 tentativas, respeitando o `Retry-After`), nunca 5xx nem timeouts,
+porque a mensagem pode já estar no espaço. Cada mensagem também leva um `requestId` que não muda
+entre essas tentativas, então o Chat pode devolver a mensagem que já criou em vez de postá-la
+duas vezes. Os erros mostram o status do Google (por exemplo
+`UNAUTHENTICATED` para `key` ou `token` errados), a `key` e o `token` são ocultados e
+redirecionamentos nunca são seguidos.
 
 ### Assinantes por email
 

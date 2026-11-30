@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/felipebossolani/herald/tests/contracts/google_chat.json",
+  "$comment": "Request body of POST https://chat.googleapis.com/v1/spaces/<space>/messages?key=<key>&token=<token> (incoming webhook; spaces.messages.create). Sources: https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.messages (Message: text, cardsV2, fallbackText, thread) ; https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.messages/create ('The maximum message size, including the message contents, is 32,000 bytes'; query params requestId, messageReplyOption, messageId; threadKey query param deprecated in favour of thread.threadKey, up to 4000 characters) ; https://developers.google.com/workspace/chat/quickstart/webhooks (thread.threadKey in the body plus messageReplyOption=REPLY_MESSAGE_FALLBACK_TO_NEW_THREAD in the URL; 1 request per second per space) ; https://developers.google.com/workspace/chat/api/reference/rest/v1/cards (Card: header.title required, sections[].widgets at least one, up to 100 widgets per card, TextParagraph) ; https://developers.google.com/workspace/chat/format-messages (card text HTML tags: b i u s font a time br code pre ul li ol). The 32,000-byte limit and the query parameters are asserted by the fake.",
+  "type": "object",
+  "anyOf": [{ "required": ["text"] }, { "required": ["cardsV2"] }],
+  "additionalProperties": false,
+  "properties": {
+    "text": { "type": "string", "minLength": 1 },
+    "fallbackText": { "type": "string", "minLength": 1 },
+    "thread": {
+      "type": "object",
+      "required": ["threadKey"],
+      "additionalProperties": false,
+      "properties": { "threadKey": { "type": "string", "minLength": 1, "maxLength": 4000 } }
+    },
+    "cardsV2": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/card_with_id" } }
+  },
+  "$defs": {
+    "card_with_id": {
+      "type": "object",
+      "required": ["cardId", "card"],
+      "additionalProperties": false,
+      "properties": {
+        "cardId": { "type": "string", "minLength": 1 },
+        "card": { "$ref": "#/$defs/card" }
+      }
+    },
+    "card": {
+      "type": "object",
+      "required": ["sections"],
+      "additionalProperties": false,
+      "properties": {
+        "header": {
+          "type": "object",
+          "required": ["title"],
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string", "minLength": 1 },
+            "subtitle": { "type": "string" }
+          }
+        },
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["widgets"],
+            "additionalProperties": false,
+            "properties": {
+              "header": { "type": "string" },
+              "widgets": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 100,
+                "items": { "$ref": "#/$defs/text_paragraph" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "text_paragraph": {
+      "$comment": "Only TextParagraph is used. Its text may contain only the documented tags; Herald emits <b>, <i>, <a href=\"http(s)...\"> and <br>, with everything else escaped.",
+      "type": "object",
+      "required": ["textParagraph"],
+      "additionalProperties": false,
+      "properties": {
+        "textParagraph": {
+          "type": "object",
+          "required": ["text"],
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "not": { "pattern": "<(?!/?(b|i|u|s|br|code|pre|ul|li|ol|time)>|a href=\"https?://|/a>|font )" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

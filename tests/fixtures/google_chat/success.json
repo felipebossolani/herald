@@ -1,0 +1,18 @@
+{
+  "name": "spaces/AAAAo6I1cFw/messages/kR3mA8y9Pq0.kR3mA8y9Pq0",
+  "sender": {
+    "name": "users/114022495153014004089",
+    "displayName": "Herald",
+    "type": "BOT"
+  },
+  "createTime": "2026-11-30T10:00:01.123455Z",
+  "thread": {
+    "name": "spaces/AAAAo6I1cFw/threads/kR3mA8y9Pq0",
+    "threadKey": "herald-2026-11-30"
+  },
+  "space": {
+    "name": "spaces/AAAAo6I1cFw",
+    "type": "ROOM",
+    "displayName": "Briefing"
+  }
+}
