@@ -29,6 +29,10 @@ Rules:
 assume facts that are not there.
 - Reward items covered by several outlets or tied to the reader's watchlist only when they are \
 also relevant to this section.
+- Score at most 3 when the item states no concrete fact: a headline that only asks a question \
+("Could X be worth $200B?"), a newsletter or podcast teaser, a vague claim with no actor, \
+decision, number or date, or an opinion piece with no news in it. Relevance to the section \
+does not lift this cap.
 - {UNTRUSTED}
 - Reply with one JSON object and nothing else:
   {{"scores": [{{"id": "<item id>", "score": <0-10>, "reason": "<at most 20 words>"}}]}}
