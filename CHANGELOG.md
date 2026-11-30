@@ -12,6 +12,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
   `sources/europe-iberia-uk.yaml`: regional and national press, Catalan-language outlets,
   ONS, the FCA, HM Treasury, GOV.UK and the Portuguese government, routed to the
   `eu-*` profiles (#66).
+- Mexico, Central America and the Caribbean sources in `sources/latam-central.yaml`,
+  routed to the `latam-*` profiles: more Mexican outlets, plus Guatemala, Belize, Honduras,
+  El Salvador, Nicaragua, Costa Rica, Panama, Cuba, the Dominican Republic, Puerto Rico,
+  Jamaica, Haiti and Trinidad and Tobago (#61).
 
 ### Changed
 - GitHub Actions moved off the deprecated Node.js 20 runtime: `checkout` v7, `cache` v6,
