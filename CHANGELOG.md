@@ -85,6 +85,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
   alias and logs a one-time warning (#79).
 - Site: the language switcher shows short codes (EN PT ES FR IT DE) on one line below 60rem and
   full names on wider screens; screen readers always hear the full name (#103).
+- The history store keeps the headline and summary of every output language (`texts_json`) and
+  searches across all of them; `herald history` and `herald_history_search` return `texts`
+  (`{language: {headline, summary}}`) instead of `headline_pt`/`headline_en`/`summary_pt`/
+  `summary_en`. Existing databases are migrated in place on first open, keeping old stories
+  searchable (#99).
 
 ## [0.2.0-beta] - 2026-11-30
 

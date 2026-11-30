@@ -205,8 +205,6 @@ def record_history(ctx: RunContext, stories: list[Story], briefs: list[Brief]) -
         s = by_id.get(b.story_id)
         if s is None:
             continue
-        pt = b.text.get("pt-BR") or next(iter(b.text.values()))
-        en = b.text.get("en") or pt
         c = centroid(ctx, s)
         rows.append(
             {
@@ -214,10 +212,10 @@ def record_history(ctx: RunContext, stories: list[Story], briefs: list[Brief]) -
                 "profile": b.profile,
                 "url": s.primary.url,
                 "canonical_url": s.primary.canonical_url,
-                "headline_pt": pt.headline,
-                "headline_en": en.headline,
-                "summary_pt": pt.summary,
-                "summary_en": en.summary,
+                "texts": {
+                    lang: {"headline": t.headline, "summary": t.summary}
+                    for lang, t in b.text.items()
+                },
                 "sources": [r.model_dump() for r in b.sources],
                 "score": b.score,
                 "embedding": c.tolist() if c is not None else None,
