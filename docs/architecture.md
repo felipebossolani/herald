@@ -298,6 +298,7 @@ herald/
 │   └── <id>.md                    # front matter (rules) + prompt body; optional <id>.schema.json
 ├── sources/                       # catalog: one YAML file per group
 │   ├── br-markets.yaml  br-fintech.yaml  br-tech.yaml  br-politics.yaml  br-official.yaml
+│   ├── br-news.yaml     br-regional.yaml   # regional papers + state governments, TJs, TCEs
 │   ├── us-markets.yaml  us-fintech.yaml  us-policy.yaml  us-politics.yaml
 │   └── tech-ai.yaml     global.yaml      communities.yaml
 ├── src/herald/
@@ -489,6 +490,7 @@ Secrets are only referenced, never stored in `config.json`.
     "catalog": ["sources/*.yaml"],
     "max_tier": 2,
     "enable": [], "disable": [],
+    "states": [],                # Brazilian UFs to follow; empty = every state
     "tier_caps": { "1": 30, "2": 10, "3": 5 },
     "rate_limit": { "per_host_interval_s": 1.0, "per_host_concurrency": 2 },
     "user_agent": "Herald/0.1 (+https://github.com/felipebossolani/herald)"
@@ -555,6 +557,7 @@ Secrets are only referenced, never stored in `config.json`.
   paywall: false
   lang: pt-BR
   country: BR
+  state: null                    # Brazilian UF (e.g. RS) for regional and state-level sources
   route: [br-markets, br-economy]
   spectrum: null                 # politics only: left | center-left | center | center-right | right
   max_items: null                # overrides tier cap
@@ -564,7 +567,9 @@ Secrets are only referenced, never stored in `config.json`.
 ```
 
 Selection: entry enabled iff `status ∈ {ok, unchecked}` and `tier ≤ sources.max_tier`
-(tier 3 off by default) and not in `disable`, or explicitly in `enable`.
+(tier 3 off by default) and not in `disable`, or explicitly in `enable`. When
+`sources.states` is set, entries with a `state` outside it are skipped and entries with a
+followed `state` are selected whatever their tier; entries without `state` are unaffected.
 
 ### 4.4 Profile file (`profiles/<id>.md`)
 

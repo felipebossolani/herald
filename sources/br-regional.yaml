@@ -1,0 +1,974 @@
+- id: o-liberal
+  name: O Liberal
+  site: https://www.oliberal.com
+  type: rss
+  feed_url: https://www.oliberal.com/cmlink/oliberal-com-1.169551
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  state: PA
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: dol
+  name: DOL / Diário do Pará
+  site: https://dol.com.br
+  type: rss
+  feed_url: https://dol.com.br/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: PA
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: amazonas-atual
+  name: Amazonas Atual
+  site: https://amazonasatual.com.br
+  type: rss
+  feed_url: https://amazonasatual.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: AM
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: em-tempo
+  name: Em Tempo
+  site: https://emtempo.com.br
+  type: rss
+  feed_url: https://emtempo.com.br/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: AM
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: portal-amazonia
+  name: Portal Amazônia
+  site: https://portalamazonia.com
+  type: rss
+  feed_url: https://portalamazonia.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: AM
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: amazonia-real
+  name: Amazônia Real
+  site: https://amazoniareal.com.br
+  type: rss
+  feed_url: https://amazoniareal.com.br/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: AM
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-12'
+- id: folha-bv
+  name: Folha de Boa Vista
+  site: https://folhabv.com.br
+  type: rss
+  feed_url: https://www.folhabv.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: RR
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: roraima-em-tempo
+  name: Roraima em Tempo
+  site: https://roraimaemtempo.com.br
+  type: rss
+  feed_url: https://roraimaemtempo.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: RR
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: rondoniagora
+  name: Rondoniagora
+  site: https://www.rondoniagora.com
+  type: rss
+  feed_url: https://www.rondoniagora.com/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: RO
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-29'
+- id: ac24horas
+  name: ac24horas
+  site: https://ac24horas.com
+  type: rss
+  feed_url: https://ac24horas.com/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: AC
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: a-gazeta-do-acre
+  name: A Gazeta do Acre
+  site: https://agazetadoacre.com
+  type: rss
+  feed_url: https://agazetadoacre.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: AC
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: gazeta-do-cerrado
+  name: Gazeta do Cerrado
+  site: https://gazetadocerrado.com.br
+  type: rss
+  feed_url: https://gazetadocerrado.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: TO
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: selesnafes
+  name: SelesNafes.com
+  site: https://selesnafes.com
+  type: rss
+  feed_url: https://selesnafes.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: AP
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: diario-do-amapa
+  name: Diário do Amapá
+  site: https://www.diariodoamapa.com.br
+  type: rss
+  feed_url: https://www.diariodoamapa.com.br/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: AP
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-28'
+- id: diario-do-nordeste
+  name: Diário do Nordeste
+  site: https://diariodonordeste.verdesmares.com.br
+  type: rss
+  feed_url: https://diariodonordeste.verdesmares.com.br/cmlink/feed-1.3009099
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  state: CE
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: bahia-noticias
+  name: Bahia Notícias
+  site: https://www.bahianoticias.com.br
+  type: rss
+  feed_url: https://www.bahianoticias.com.br/principal/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: BA
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: jornal-da-paraiba
+  name: Jornal da Paraíba
+  site: https://jornaldaparaiba.com.br
+  type: rss
+  feed_url: https://jornaldaparaiba.com.br/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: PB
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: clickpb
+  name: ClickPB
+  site: https://www.clickpb.com.br
+  type: rss
+  feed_url: https://www.clickpb.com.br/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: PB
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: portal-correio
+  name: Portal Correio
+  site: https://portalcorreio.com.br
+  type: rss
+  feed_url: https://portalcorreio.com.br/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: PB
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: agora-rn
+  name: Agora RN
+  site: https://agorarn.com.br
+  type: rss
+  feed_url: https://agorarn.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: RN
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: saiba-mais
+  name: Saiba Mais
+  site: https://saibamais.jor.br
+  type: rss
+  feed_url: https://saibamais.jor.br/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: RN
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-29'
+- id: o-imparcial
+  name: O Imparcial
+  site: https://oimparcial.com.br
+  type: rss
+  feed_url: https://oimparcial.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: MA
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: imirante
+  name: Imirante / O Estado do Maranhão
+  site: https://imirante.com
+  type: rss
+  feed_url: https://imirante.com/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: MA
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: cidade-verde
+  name: Cidade Verde
+  site: https://cidadeverde.com
+  type: rss
+  feed_url: https://cidadeverde.com/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: PI
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: portal-o-dia
+  name: Portal O Dia
+  site: https://www.portalodia.com
+  type: rss
+  feed_url: https://www.portalodia.com/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: PI
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: infonet
+  name: Infonet
+  site: https://infonet.com.br
+  type: rss
+  feed_url: https://infonet.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: SE
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: cada-minuto
+  name: Cada Minuto
+  site: https://www.cadaminuto.com.br
+  type: rss
+  feed_url: https://www.cadaminuto.com.br/feed.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: AL
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: tnh1
+  name: TNH1
+  site: https://www.tnh1.com.br
+  type: rss
+  feed_url: https://www.tnh1.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: AL
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: correio-do-estado
+  name: Correio do Estado
+  site: https://correiodoestado.com.br
+  type: rss
+  feed_url: https://correiodoestado.com.br/feed
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  state: MS
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: primeira-pagina
+  name: Primeira Página
+  site: https://primeirapagina.com.br
+  type: rss
+  feed_url: https://primeirapagina.com.br/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: MS
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: so-noticias
+  name: Só Notícias
+  site: https://www.sonoticias.com.br
+  type: rss
+  feed_url: https://www.sonoticias.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: MT
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: diario-da-manha
+  name: Diário da Manhã
+  site: https://www.dm.com.br
+  type: rss
+  feed_url: https://www.dm.com.br/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: GO
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: goias-24-horas
+  name: Goiás 24 horas
+  site: https://goias24horas.com.br
+  type: rss
+  feed_url: https://goias24horas.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: GO
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: bhaz
+  name: BHAZ
+  site: https://bhaz.com.br
+  type: rss
+  feed_url: https://bhaz.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: MG
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: folha-vitoria
+  name: Folha Vitória
+  site: https://www.folhavitoria.com.br
+  type: rss
+  feed_url: https://www.folhavitoria.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: ES
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: tribuna-online
+  name: Tribuna Online
+  site: https://tribunaonline.com.br
+  type: rss
+  feed_url: https://tribunaonline.com.br/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: ES
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: o-dia
+  name: O Dia
+  site: https://odia.ig.com.br
+  type: rss
+  feed_url: https://odia.ig.com.br/_conteudo/ultimas-noticias/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: RJ
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: extra
+  name: Extra
+  site: https://extra.globo.com
+  type: rss
+  feed_url: https://extra.globo.com/rss/extra
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  state: RJ
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: diario-do-grande-abc
+  name: Diário do Grande ABC
+  site: https://www.dgabc.com.br
+  type: rss
+  feed_url: https://www.dgabc.com.br/rss
+  status: ok
+  tier: 3
+  paywall: true
+  lang: pt-BR
+  country: BR
+  state: SP
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: acidadeon
+  name: ACidade ON
+  site: https://www.acidadeon.com
+  type: rss
+  feed_url: https://www.acidadeon.com/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: SP
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-28'
+- id: diario-do-litoral
+  name: Diário do Litoral
+  site: https://www.diariodolitoral.com.br
+  type: rss
+  feed_url: https://www.diariodolitoral.com.br/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: SP
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: jornal-do-comercio-rs
+  name: Jornal do Comércio (RS)
+  site: https://www.jornaldocomercio.com
+  type: rss
+  feed_url: https://www.jornaldocomercio.com/_conteudo/home/rss.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  state: RS
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: matinal
+  name: Matinal Jornalismo
+  site: https://www.matinal.org
+  type: rss
+  feed_url: https://www.matinal.org/rss/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: RS
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: plural
+  name: Plural
+  site: https://www.plural.jor.br
+  type: rss
+  feed_url: https://www.plural.jor.br/rss/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: PR
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: banda-b
+  name: Banda B
+  site: https://www.bandab.com.br
+  type: rss
+  feed_url: https://www.bandab.com.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: PR
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: ocp-news
+  name: OCP News
+  site: https://ocp.news
+  type: rss
+  feed_url: https://ocp.news/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: SC
+  route:
+  - br-politics
+  - br-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: agencia-sp
+  name: Agência SP (Governo de São Paulo)
+  site: https://www.agenciasp.sp.gov.br
+  type: rss
+  feed_url: https://www.agenciasp.sp.gov.br/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: SP
+  route:
+  - br-politics
+  - br-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: agencia-minas
+  name: Agência Minas (Governo de Minas Gerais)
+  site: https://www.agenciaminas.mg.gov.br
+  type: rss
+  feed_url: https://www.agenciaminas.mg.gov.br/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: MG
+  route:
+  - br-politics
+  - br-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: aen-parana
+  name: Agência Estadual de Notícias (Governo do Paraná)
+  site: https://www.aen.pr.gov.br
+  type: rss
+  feed_url: https://www.parana.pr.gov.br/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: PR
+  route:
+  - br-politics
+  - br-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: noticias-sc
+  name: Notícias SC (Governo de Santa Catarina)
+  site: https://estado.sc.gov.br/noticias
+  type: rss
+  feed_url: https://noticias.sc.gov.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: SC
+  route:
+  - br-politics
+  - br-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: agencia-ms
+  name: Agência de Notícias (Governo de Mato Grosso do Sul)
+  site: https://agenciadenoticias.ms.gov.br
+  type: rss
+  feed_url: https://agenciadenoticias.ms.gov.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: MS
+  route:
+  - br-politics
+  - br-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: portal-goias
+  name: Portal Goiás (Governo de Goiás)
+  site: https://goias.gov.br
+  type: rss
+  feed_url: https://goias.gov.br/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: GO
+  route:
+  - br-politics
+  - br-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-28'
+- id: gov-piaui
+  name: Governo do Piauí
+  site: https://www.pi.gov.br
+  type: rss
+  feed_url: https://www.pi.gov.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: PI
+  route:
+  - br-politics
+  - br-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: gov-rondonia
+  name: Governo de Rondônia
+  site: https://rondonia.ro.gov.br
+  type: rss
+  feed_url: https://rondonia.ro.gov.br/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: RO
+  route:
+  - br-politics
+  - br-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: agencia-acre
+  name: Agência de Notícias do Acre
+  site: https://agencia.ac.gov.br
+  type: rss
+  feed_url: https://agencia.ac.gov.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: AC
+  route:
+  - br-politics
+  - br-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-29'
+- id: tjmg
+  name: TJMG informes
+  site: https://www.tjmg.jus.br
+  type: rss
+  feed_url: https://www.tjmg.jus.br/data/rss/informesTJMG.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: MG
+  route:
+  - br-politics
+  - br-regulatory
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: tjms
+  name: TJMS notícias
+  site: https://www.tjms.jus.br
+  type: rss
+  feed_url: https://www.tjms.jus.br/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: MS
+  route:
+  - br-politics
+  - br-regulatory
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-27'
+- id: tjes
+  name: TJES notícias
+  site: https://www.tjes.jus.br
+  type: rss
+  feed_url: https://www.tjes.jus.br/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: ES
+  route:
+  - br-politics
+  - br-regulatory
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-29'
+- id: tce-mt
+  name: TCE-MT notícias
+  site: https://www.tce.mt.gov.br
+  type: rss
+  feed_url: https://www.tce.mt.gov.br/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: MT
+  route:
+  - br-politics
+  - br-regulatory
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-27'
+- id: tce-ce
+  name: TCE-CE notícias
+  site: https://www.tce.ce.gov.br
+  type: rss
+  feed_url: https://www.tce.ce.gov.br/?format=feed&type=rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: CE
+  route:
+  - br-politics
+  - br-regulatory
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-27'

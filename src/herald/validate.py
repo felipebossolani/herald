@@ -264,6 +264,7 @@ def apply_results(path: Path, results: dict[str, Check], today: date) -> None:
         "paywall",
         "lang",
         "country",
+        "state",
         "route",
         "spectrum",
         "official",

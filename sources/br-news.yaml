@@ -80,6 +80,7 @@
   paywall: false
   lang: pt-BR
   country: BR
+  state: SP
   route: auto
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
@@ -93,6 +94,7 @@
   paywall: false
   lang: pt-BR
   country: BR
+  state: RJ
   route: auto
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
@@ -272,6 +274,7 @@
   paywall: true
   lang: pt-BR
   country: BR
+  state: SP
   route: auto
   options:
     feeds:
@@ -386,6 +389,7 @@
   paywall: true
   lang: pt-BR
   country: BR
+  state: RJ
   route: auto
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
@@ -533,6 +537,7 @@
   paywall: false
   lang: pt-BR
   country: BR
+  state: DF
   route: auto
   options:
     feeds:
@@ -575,6 +580,7 @@
   paywall: true
   lang: pt-BR
   country: BR
+  state: PR
   route: auto
   options:
     feeds:
@@ -825,6 +831,7 @@
   paywall: false
   lang: pt-BR
   country: BR
+  state: RS
   route: auto
   spectrum: center-left
   checked_at: '2026-11-29'
@@ -839,6 +846,7 @@
   paywall: false
   lang: pt-BR
   country: BR
+  state: PE
   route: auto
   spectrum: center-left
   checked_at: '2026-11-29'
@@ -866,6 +874,7 @@
   paywall: true
   lang: pt-BR
   country: BR
+  state: CE
   route: auto
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
@@ -879,6 +888,7 @@
   paywall: false
   lang: pt-BR
   country: BR
+  state: BA
   route: auto
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
@@ -892,6 +902,7 @@
   paywall: false
   lang: pt-BR
   country: BR
+  state: ES
   route: auto
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
@@ -905,6 +916,7 @@
   paywall: false
   lang: pt-BR
   country: BR
+  state: SC
   route: auto
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
@@ -918,6 +930,7 @@
   paywall: false
   lang: pt-BR
   country: BR
+  state: RN
   route: auto
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
@@ -931,6 +944,7 @@
   paywall: false
   lang: pt-BR
   country: BR
+  state: DF
   route: auto
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
@@ -944,6 +958,7 @@
   paywall: false
   lang: pt-BR
   country: BR
+  state: PR
   route: auto
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
@@ -957,6 +972,7 @@
   paywall: false
   lang: pt-BR
   country: BR
+  state: PR
   route: auto
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
@@ -970,6 +986,7 @@
   paywall: false
   lang: pt-BR
   country: BR
+  state: PR
   route: auto
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
@@ -983,6 +1000,7 @@
   paywall: false
   lang: pt-BR
   country: BR
+  state: SC
   route: auto
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
@@ -996,6 +1014,7 @@
   paywall: false
   lang: pt-BR
   country: BR
+  state: AL
   route: auto
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
@@ -1009,6 +1028,7 @@
   paywall: false
   lang: pt-BR
   country: BR
+  state: AM
   route: auto
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
@@ -1022,6 +1042,7 @@
   paywall: false
   lang: pt-BR
   country: BR
+  state: MS
   route: auto
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
@@ -1035,6 +1056,7 @@
   paywall: false
   lang: pt-BR
   country: BR
+  state: RS
   route: auto
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'

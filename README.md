@@ -26,7 +26,7 @@ run it once a day with a scheduler (cron, systemd, Docker, GitHub Actions).
 
 ```
 06:00  scheduler starts `herald`
-       fetch ~470 sources → normalize → drop already published → pre-filter (no LLM)
+       fetch ~480 sources → normalize → drop already published → pre-filter (no LLM)
        → cluster → score (cheap model) → select (thresholds, caps, diversity)
        → write (strong model, pt-BR + en in one call) → render Markdown
        → deliver (Telegram, email, Slack, Discord, webhook, static site) → record history → exit
@@ -487,6 +487,8 @@ Stories already published are not repeated on later days. `herald --hours 12` is
 
 Sources live in `sources/*.yaml`, grouped by region and topic. The catalog includes:
 - Brazilian, US and European outlets (national papers, broadcasters, business and tech press);
+- Brazilian regional papers and portals from every macro-region, plus state governments' news
+  agencies and state courts (TJs, TCEs), tagged with their `state`;
 - official data from central banks, statistics offices and regulators;
 - sports outlets from the three regions;
 - communities.
@@ -528,6 +530,7 @@ hand. A `paywall: true` suggestion carries a note to verify it.
   tier: 2                       # 1 always fetched, 2 capped harder, 3 disabled by default
   paywall: false                # true: headline + lede + metadata only, never the article page
   lang: pt-BR
+  state: RS                     # optional: Brazilian UF, for `sources.states`
   route: [br-markets, br-economy]   # fixed profile, list of candidates, or "auto"
 ```
 
@@ -545,6 +548,12 @@ The validator does three things:
 
 Only `ok` and `unchecked` sources within `sources.max_tier` are fetched. Entries marked
 `pinned: true` keep a researched status and note unless the source starts working again.
+
+**Follow your state.** Regional and state-level sources carry a `state` tag (a Brazilian UF
+such as `RS`). Set `sources.states` in config.json, for example `"states": ["RS", "SC"]`, and
+Herald fetches the tagged sources of those states (including tier 3 local portals) and skips
+the tagged sources of every other state. Untagged sources are not affected. The default, `[]`,
+keeps every state within `max_tier`.
 
 **Sources that stop working.** Some feeds fail now and then (rate limits, timeouts); that is
 noise. `herald sources health` reads the outcome of each source in the last runs and sorts them
@@ -653,7 +662,7 @@ facts common to the coverage and attribute claims.
 | Section | Controls |
 |---|---|
 | `window_hours`, `timezone`, `schedule` | Time window, local time, skipping B3/NYSE holidays |
-| `sources` | Catalog files, `max_tier`, enable/disable lists, per-tier caps, rate limits |
+| `sources` | Catalog files, `max_tier`, enable/disable lists, `states` to follow, per-tier caps, rate limits |
 | `profiles` | The categories you follow (`enabled`, managed by `herald init` / `herald categories`); per-category `threshold`/`max_items` overrides |
 | `watchlists` | Tickers, companies, people, keywords; CVM/SEC filings |
 | `prefilter`, `embeddings`, `cluster`, `routing` | The cheap relevance stage and clustering |

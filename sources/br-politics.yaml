@@ -370,6 +370,7 @@
   paywall: false
   lang: pt-BR
   country: BR
+  state: MG
   route: br-politics
   spectrum: center
   checked_at: '2026-11-29'
@@ -383,6 +384,7 @@
   paywall: false
   lang: pt-BR
   country: BR
+  state: RS
   route: br-politics
   spectrum: center
   options:
@@ -402,6 +404,7 @@
   paywall: false
   lang: pt-BR
   country: BR
+  state: PE
   route: br-politics
   spectrum: center
   checked_at: '2026-11-29'

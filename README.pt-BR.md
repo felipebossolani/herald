@@ -27,7 +27,7 @@ Você roda uma vez por dia com um agendador (cron, systemd, Docker, GitHub Actio
 
 ```
 06:00  o agendador dispara `herald`
-       busca ~470 fontes → normaliza → descarta o já publicado → pré-filtro (sem LLM)
+       busca ~480 fontes → normaliza → descarta o já publicado → pré-filtro (sem LLM)
        → agrupa → pontua (modelo barato) → seleciona (notas mínimas, limites, diversidade)
        → escreve (modelo forte, pt-BR + en numa chamada) → gera Markdown
        → entrega (Telegram, email, Slack, Discord, webhook, site estático) → grava histórico → sai
@@ -496,6 +496,8 @@ Notícias já publicadas não se repetem nos dias seguintes. `herald --hours 12`
 As fontes ficam em `sources/*.yaml`, agrupadas por região e tema. O catálogo inclui:
 - veículos brasileiros, americanos e europeus (jornais nacionais, emissoras, imprensa de negócios e
   de tecnologia);
+- jornais e portais regionais brasileiros de todas as macrorregiões, além das agências de
+  notícias dos governos estaduais e dos tribunais estaduais (TJs, TCEs), marcados com o `state`;
 - dados oficiais de bancos centrais, institutos de estatística e reguladores;
 - veículos de esporte das três regiões;
 - comunidades.
@@ -537,6 +539,7 @@ feed, para você editar. Uma sugestão de `paywall: true` vem com uma nota pedin
   tier: 2                       # 1 sempre entra, 2 com limite mais apertado, 3 desligado por padrão
   paywall: false                # true: só título + lede + metadados, nunca abre o artigo
   lang: pt-BR
+  state: RS                     # opcional: UF, para o `sources.states`
   route: [br-markets, br-economy]   # perfil fixo, lista de candidatos ou "auto"
 ```
 
@@ -555,6 +558,12 @@ O validador faz três coisas:
 Só entram na execução as fontes `ok` e `unchecked` dentro de `sources.max_tier`. Entradas com
 `pinned: true` mantêm o status e a nota de pesquisa manual, a menos que a fonte volte a
 funcionar.
+
+**Acompanhe o seu estado.** Fontes regionais e estaduais têm a marcação `state` (a UF, como
+`RS`). Defina `sources.states` no config.json, por exemplo `"states": ["RS", "SC"]`, e o
+Herald busca as fontes marcadas desses estados (inclusive portais locais de tier 3) e ignora as
+fontes marcadas dos demais estados. Fontes sem marcação não são afetadas. O padrão, `[]`,
+mantém todos os estados dentro de `max_tier`.
 
 **Fontes que param de funcionar.** Alguns feeds falham de vez em quando (limite de requisições,
 tempo esgotado); isso é ruído. O `herald sources health` lê o resultado de cada fonte nas últimas
@@ -664,7 +673,7 @@ padrões, está em `src/herald/config.py`.
 | Seção | Controla |
 |---|---|
 | `window_hours`, `timezone`, `schedule` | Janela de tempo, fuso, pular feriados da B3/NYSE |
-| `sources` | Arquivos do catálogo, `max_tier`, listas de liga/desliga, limites por tier, rate limits |
+| `sources` | Arquivos do catálogo, `max_tier`, listas de liga/desliga, `states` a acompanhar, limites por tier, rate limits |
 | `profiles` | As categorias que você acompanha (`enabled`, gerenciado por `herald init` / `herald categories`); ajustes de `threshold`/`max_items` por categoria |
 | `watchlists` | Tickers, empresas, pessoas, palavras-chave; documentos de CVM/SEC |
 | `prefilter`, `embeddings`, `cluster`, `routing` | A etapa barata de relevância e o agrupamento |
