@@ -92,6 +92,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
   searchable (#99).
 - The failed-run alert (and the webhook `run.failed` title) is written in each channel's first
   language instead of English (#99).
+- The `herald notify preview --sample` briefing is written in all six output languages (#99).
 
 ## [0.2.0-beta] - 2026-11-30
 

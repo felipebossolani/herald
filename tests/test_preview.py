@@ -110,6 +110,35 @@ async def test_Should_PreviewTheFailureAlert_When_AlertIsSet(tmp_path, monkeypat
     assert "alerts are off for this channel, skipped" in "\n".join(lines)
 
 
+SAMPLE_HEADLINES = {
+    "pt-BR": "Copom mantém a Selic",
+    "en": "Brazil's central bank holds the Selic rate",
+    "es": "El Banco Central de Brasil mantiene la tasa Selic",
+    "fr": "La banque centrale brésilienne maintient le taux Selic",
+    "it": "La banca centrale brasiliana lascia invariato il tasso Selic",
+    "de": "Brasiliens Zentralbank belässt den Leitzins Selic",
+}
+
+
+async def test_Should_PreviewTheSampleInEveryLanguage_When_AChannelHasSix(tmp_path, monkeypatch):
+    cfg, _ = sample_config(tmp_path, monkeypatch, enable=False)
+    cfg.output.languages = list(SAMPLE_HEADLINES)
+    conf = next(c for c in cfg.notifiers if c["type"] == "slack")
+    conf["languages"] = list(SAMPLE_HEADLINES)
+    recorder = await preview(cfg, sample=True, channel="slack", out=lambda s: None)
+    bodies = {r.notifier: r.body for r in recorder.requests}
+    for lang, headline in SAMPLE_HEADLINES.items():
+        assert headline in bodies[f"slack ({lang})"], lang
+
+
+async def test_Should_PreviewTheAlertInTheChannelsLanguage_When_AlertIsSet(tmp_path, monkeypatch):
+    cfg, _ = sample_config(tmp_path, monkeypatch, enable=False)
+    next(c for c in cfg.notifiers if c["type"] == "discord")["languages"] = ["it"]
+    recorder = await preview(cfg, sample=True, alert=True, channel="discord", out=lambda s: None)
+    (req,) = recorder.requests
+    assert "il briefing del 2026-11-30 non è andato a buon fine" in json.loads(req.body)["content"]
+
+
 async def test_Should_RunADisabledChannel_When_ChannelIsGiven(tmp_path, monkeypatch):
     cfg, _ = sample_config(tmp_path, monkeypatch, enable=False)
     recorder = await preview(cfg, sample=True, channel="discord", out=lambda s: None)
