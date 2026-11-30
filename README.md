@@ -267,6 +267,9 @@ uv run herald dev sink --port 8787 --secret "$HERALD_WEBHOOK_SECRET" --out heral
 It checks the signature (or `--token` for bearer), validates the envelope, prints one line per
 event and saves each one as JSON in `--out`.
 
+Step-by-step recipes for agent platforms (OpenBot, Hermes, OpenClaw, Claude Desktop / Claude
+Code, n8n) are in [`docs/integrations/README.md`](docs/integrations/README.md).
+
 ## 4. Schedule it
 
 **cron** (on the machine where your keys or CLI login live):
@@ -507,8 +510,9 @@ facts common to the coverage and attribute claims.
 
 ## MCP server
 
-`herald-mcp` lets chat bots and agents use Herald. It works with OpenClaw, Hermes, Claude Desktop
-and Claude Code.
+`herald-mcp` lets chat bots and agents use Herald. It works with OpenBot, OpenClaw, Hermes,
+Claude Desktop, Claude Code and n8n; each has a recipe in
+[`docs/integrations/README.md`](docs/integrations/README.md).
 
 **Tools for bots:**
 
