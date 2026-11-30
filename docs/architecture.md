@@ -290,6 +290,17 @@ no JavaScript, no web fonts, no third-party requests), `docs/brand` as `brand/` 
   connection failures, never a 5xx or read timeout that may already have delivered the
   message; a 403 (bot blocked) unsubscribes that chat. A failing `chat_id` does not stop the
   subscriber deliveries.
+- Preview (`preview.py`, `herald notify preview`): runs the selected notifiers unchanged on a
+  stored briefing (`data/briefings/<date>.<lang>.md` plus the `briefs` stage of that day's
+  latest run) or the bundled `preview_sample.json`. Their HTTP goes to a recording
+  `httpx.MockTransport` that answers each vendor with a plausible success, and a notifier with
+  a `connect` seam (email) gets a recording SMTP connection. While it runs, `socket.connect`,
+  `create_connection` and `getaddrinfo` raise, so a notifier that builds its own client fails
+  closed and is reported as failed. Subscribers come from an in-memory `sqlite3` backup of the
+  real files opened read-only (sample subscribers with `--sample`). The printed requests have
+  credentials redacted (secret config values, `/bot<token>/`, `Authorization`, signature and
+  token headers and query parameters) and phone numbers, chat ids and email addresses masked.
+  A new notifier works without changes as long as it uses `ctx.fetcher.client`.
 - Source health (`health.py`, `herald sources health`) reads per-source outcomes from the
   stored runs: dead = an error in each of the last 5 runs, flaky = some errors, silent = never
   any items. The run report adds a `health` line naming dead sources; `--apply` marks them
@@ -316,7 +327,7 @@ herald/
 │   ├── us-markets.yaml  us-fintech.yaml  us-policy.yaml  us-politics.yaml
 │   └── tech-ai.yaml     global.yaml      communities.yaml
 ├── src/herald/
-│   ├── cli.py                     # argparse: run, history, runs, sources, subscribers, bot, dev sink
+│   ├── cli.py                     # argparse: run, history, runs, sources, subscribers, bot, notify preview, dev sink
 │   ├── config.py                  # pydantic models, ${VAR}, .env
 │   ├── models.py                  # Item, Story, Brief, CalendarEvent, RunStats
 │   ├── http.py                    # Fetcher: UA, robots, rate limit, retry
@@ -328,6 +339,7 @@ herald/
 │   ├── site.py                    # static site output
 │   ├── mcp_server.py
 │   ├── devsink.py                 # `herald dev sink`: local webhook receiver
+│   ├── preview.py                 # `herald notify preview`: notifiers offline (+ preview_sample.json)
 │   ├── pipeline/
 │   │   ├── run.py context.py      # RunContext + stage functions + run()
 │   │   ├── fetch.py normalize.py prefilter.py cluster.py score.py select.py

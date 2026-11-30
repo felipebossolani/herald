@@ -59,6 +59,16 @@ def build_parser() -> argparse.ArgumentParser:
     bot = sub.add_parser("bot", help="interactive chat bot: subscribe, follow, /today")
     bot.add_argument("channel", choices=["telegram"])
 
+    ntf = sub.add_parser("notify", help="preview what the channels would send, offline")
+    ntf.add_argument("action", choices=["preview"])
+    ntf.add_argument("--channel", help="only this notifier type (runs even when disabled)")
+    ntf.add_argument("--date", help="stored briefing date, YYYY-MM-DD (default: the latest)")
+    ntf.add_argument("--lang", help="only this language")
+    ntf.add_argument(
+        "--sample", action="store_true", help="bundled sample briefing and subscribers"
+    )
+    ntf.add_argument("--alert", action="store_true", help="preview the failed-run alert instead")
+
     ini = sub.add_parser("init", help="onboarding: pick the AI provider and categories")
     ini.add_argument("--provider", help="skip the question: AI provider")
     ini.add_argument(
@@ -171,6 +181,21 @@ def bot_command(cfg, args) -> int:
     return 0
 
 
+def notify_command(cfg, args) -> int:
+    from datetime import date
+
+    from .preview import preview
+
+    try:
+        day = date.fromisoformat(args.date) if args.date else None
+        opts = {"channel": args.channel, "lang": args.lang, "sample": args.sample}
+        asyncio.run(preview(cfg, day=day, alert=args.alert, **opts))
+    except ValueError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def sources_command(cfg, args) -> int:
     from datetime import date
     from pathlib import Path
@@ -229,7 +254,7 @@ def sources_command(cfg, args) -> int:
 
 
 COMMANDS = (
-    "run", "history", "runs", "sources", "subscribers", "bot", "init", "categories", "dev",
+    "run", "history", "runs", "sources", "subscribers", "bot", "notify", "init", "categories", "dev",
 )  # fmt: skip
 
 
@@ -286,6 +311,8 @@ def main(argv: list[str] | None = None) -> int:
         return subscribers_command(cfg, args)
     if args.command == "bot":
         return bot_command(cfg, args)
+    if args.command == "notify":
+        return notify_command(cfg, args)
     if args.command == "runs":
         for row in open_store(cfg).list_runs():
             print(json.dumps(row))
