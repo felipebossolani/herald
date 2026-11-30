@@ -38,6 +38,9 @@ EXPECTED = {
     "apac-economy",
     "apac-tech",
     "apac-politics",
+    "mea-geopolitics",
+    "mea-economy",
+    "mea-fintech",
 }
 
 

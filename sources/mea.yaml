@@ -1,0 +1,1268 @@
+- id: al-jazeera
+  name: Al Jazeera English
+  site: https://www.aljazeera.com
+  type: rss
+  feed_url: https://www.aljazeera.com/xml/rss/all.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: QA
+  route:
+  - mea-geopolitics
+  - mea-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: arab-news
+  name: Arab News
+  site: https://www.arabnews.com
+  type: rss
+  feed_url: https://www.arabnews.com/rss.xml
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  country: SA
+  route:
+  - mea-geopolitics
+  - mea-economy
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: arab-news-business
+  name: Arab News - Business
+  site: https://www.arabnews.com/economy
+  type: rss
+  feed_url: https://www.arabnews.com/cat/4/rss.xml
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: SA
+  route:
+  - mea-economy
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: the-national
+  name: The National (UAE)
+  site: https://www.thenationalnews.com
+  type: rss
+  feed_url: https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: AE
+  route:
+  - mea-geopolitics
+  - mea-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: the-national-business
+  name: The National (UAE) - Business
+  site: https://www.thenationalnews.com/business/
+  type: rss
+  feed_url: https://www.thenationalnews.com/arc/outboundfeeds/rss/category/business/?outputType=xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: AE
+  route:
+  - mea-economy
+  - mea-fintech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: gulf-news
+  name: Gulf News
+  site: https://gulfnews.com
+  type: rss
+  feed_url: https://gulfnews.com/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: AE
+  route:
+  - mea-geopolitics
+  - mea-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: khaleej-times
+  name: Khaleej Times
+  site: https://www.khaleejtimes.com
+  type: rss
+  feed_url: https://www.khaleejtimes.com/api/v1/collections/top-section.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: AE
+  route:
+  - mea-geopolitics
+  - mea-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: asharq-al-awsat
+  name: Asharq Al-Awsat (English)
+  site: https://english.aawsat.com
+  type: rss
+  feed_url: https://english.aawsat.com/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: SA
+  route:
+  - mea-geopolitics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: times-of-israel
+  name: The Times of Israel
+  site: https://www.timesofisrael.com
+  type: rss
+  feed_url: https://www.timesofisrael.com/feed/
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  country: IL
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: haaretz
+  name: Haaretz
+  site: https://www.haaretz.com
+  type: rss
+  feed_url: https://www.haaretz.com/srv/haaretz-latest-headlines
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: IL
+  route:
+  - mea-geopolitics
+  spectrum: left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: jerusalem-post
+  name: The Jerusalem Post
+  site: https://www.jpost.com
+  type: rss
+  feed_url: https://www.jpost.com/rss/rssfeedsfrontpage.aspx
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: IL
+  route:
+  - mea-geopolitics
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: ynetnews
+  name: Ynetnews
+  site: https://www.ynetnews.com
+  type: rss
+  feed_url: https://www.ynetnews.com/Integration/StoryRss3082.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: IL
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-25'
+- id: al-monitor
+  name: Al-Monitor
+  site: https://www.al-monitor.com
+  type: rss
+  feed_url: https://www.al-monitor.com/rss
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: US
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: middle-east-eye
+  name: Middle East Eye
+  site: https://www.middleeasteye.net
+  type: rss
+  feed_url: https://www.middleeasteye.net/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - mea-geopolitics
+  spectrum: left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: bbc-middle-east
+  name: BBC News - Middle East
+  site: https://www.bbc.com/news/world/middle_east
+  type: rss
+  feed_url: https://feeds.bbci.co.uk/news/world/middle_east/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-29'
+- id: guardian-middle-east
+  name: The Guardian - Middle East
+  site: https://www.theguardian.com/world/middleeast
+  type: rss
+  feed_url: https://www.theguardian.com/world/middleeast/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: daily-sabah
+  name: Daily Sabah
+  site: https://www.dailysabah.com
+  type: rss
+  feed_url: https://www.dailysabah.com/rssFeed/10
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: TR
+  route:
+  - mea-geopolitics
+  spectrum: right
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: hurriyet-daily-news
+  name: Hürriyet Daily News
+  site: https://www.hurriyetdailynews.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: TR
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center
+  options:
+    feed_candidates:
+    - https://www.hurriyetdailynews.com/rss
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: tehran-times
+  name: Tehran Times
+  site: https://www.tehrantimes.com
+  type: rss
+  feed_url: https://www.tehrantimes.com/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: IR
+  route:
+  - mea-geopolitics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: iranwire
+  name: IranWire
+  site: https://iranwire.com/en/
+  type: rss
+  feed_url: https://iranwire.com/en/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: IR
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: iran-international
+  name: Iran International
+  site: https://www.iranintl.com/en
+  type: rss
+  feed_url: https://www.iranintl.com/en/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: IR
+  route:
+  - mea-geopolitics
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: ahram-online
+  name: Ahram Online
+  site: https://english.ahram.org.eg
+  type: rss
+  feed_url: https://english.ahram.org.eg/rss/1.aspx
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: EG
+  route:
+  - mea-geopolitics
+  - mea-economy
+  options:
+    feed_candidates:
+    - https://english.ahram.org.eg/rss/1.aspx
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: mada-masr
+  name: Mada Masr
+  site: https://www.madamasr.com/en/
+  type: rss
+  feed_url: https://www.madamasr.com/en/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: EG
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-29'
+- id: egypt-independent
+  name: Egypt Independent
+  site: https://www.egyptindependent.com
+  type: rss
+  feed_url: https://www.egyptindependent.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: EG
+  route:
+  - mea-geopolitics
+  - mea-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: agbi
+  name: AGBI (Arabian Gulf Business Insight)
+  site: https://www.agbi.com
+  type: rss
+  feed_url: https://www.agbi.com/feed/
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: en
+  country: AE
+  route:
+  - mea-economy
+  checked_at: '2026-11-30'
+  note: site HTTP 405
+- id: gulf-business
+  name: Gulf Business
+  site: https://gulfbusiness.com
+  type: rss
+  feed_url: https://gulfbusiness.com/feed/
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: AE
+  route:
+  - mea-economy
+  - mea-fintech
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: arabian-business
+  name: Arabian Business
+  site: https://www.arabianbusiness.com
+  type: rss
+  feed_url: https://www.arabianbusiness.com/rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: AE
+  route:
+  - mea-economy
+  - mea-fintech
+  options:
+    feed_candidates:
+    - https://www.arabianbusiness.com/rss
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: zawya
+  name: Zawya
+  site: https://www.zawya.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: AE
+  route:
+  - mea-economy
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: oilprice
+  name: OilPrice.com
+  site: https://oilprice.com
+  type: rss
+  feed_url: https://oilprice.com/rss/main
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - mea-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: opec-press
+  name: OPEC - Press Releases
+  site: https://www.opec.org/opec_web/en/press_room/28.htm
+  type: rss
+  feed_url: https://www.opec.org/opec_web/en/rss/press_releases.xml
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  route:
+  - mea-economy
+  official: true
+  options:
+    feed_candidates:
+    - https://www.opec.org/opec_web/en/rss/press_releases.xml
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: bank-of-israel
+  name: Bank of Israel - Press Releases
+  site: https://www.boi.org.il/en/communication-and-publications/press-releases/
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: en
+  country: IL
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: sama-news
+  name: Saudi Central Bank (SAMA) - News
+  site: https://www.sama.gov.sa/en-US/News/Pages/allnews.aspx
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: en
+  country: SA
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: site HTTP 404
+- id: cbuae-news
+  name: Central Bank of the UAE - News
+  site: https://www.centralbank.ae/en/news-and-publications/
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: en
+  country: AE
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: daily-maverick
+  name: Daily Maverick
+  site: https://www.dailymaverick.co.za
+  type: rss
+  feed_url: https://www.dailymaverick.co.za/dmrss/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: ZA
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: news24
+  name: News24
+  site: https://www.news24.com
+  type: rss
+  feed_url: https://feeds.news24.com/articles/news24/TopStories/rss
+  status: no_feed
+  tier: 1
+  paywall: true
+  lang: en
+  country: ZA
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: news24-business
+  name: News24 - Business
+  site: https://www.news24.com/business
+  type: rss
+  feed_url: https://feeds.24.com/articles/business/topstories/rss
+  status: no_feed
+  tier: 2
+  paywall: true
+  lang: en
+  country: ZA
+  route:
+  - mea-economy
+  options:
+    feed_candidates:
+    - https://feeds.news24.com/articles/business/topstories/rss
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: mail-guardian
+  name: Mail & Guardian
+  site: https://mg.co.za
+  type: rss
+  feed_url: https://mg.co.za/atom/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: ZA
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: businesslive
+  name: BusinessLIVE
+  site: https://www.businesslive.co.za
+  type: rss
+  feed_url: https://www.businessday.co.za/arc/outboundfeeds/rss/
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: ZA
+  route:
+  - mea-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: moneyweb
+  name: Moneyweb
+  site: https://www.moneyweb.co.za
+  type: rss
+  feed_url: https://www.moneyweb.co.za/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: ZA
+  route:
+  - mea-economy
+  - mea-fintech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: techcentral
+  name: TechCentral
+  site: https://techcentral.co.za
+  type: rss
+  feed_url: https://techcentral.co.za/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: ZA
+  route:
+  - mea-fintech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: mybroadband
+  name: MyBroadband
+  site: https://mybroadband.co.za
+  type: rss
+  feed_url: https://mybroadband.co.za/news/feed
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  country: ZA
+  route:
+  - mea-fintech
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: sarb-news
+  name: South African Reserve Bank - Media Releases
+  site: https://www.resbank.co.za/en/home/publications/media-releases
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: en
+  country: ZA
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: businessday-ng
+  name: BusinessDay (Nigeria)
+  site: https://businessday.ng
+  type: rss
+  feed_url: https://businessday.ng/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: NG
+  route:
+  - mea-economy
+  - mea-fintech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: premium-times
+  name: Premium Times
+  site: https://www.premiumtimesng.com
+  type: rss
+  feed_url: https://www.premiumtimesng.com/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: NG
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: punch-ng
+  name: Punch
+  site: https://punchng.com
+  type: rss
+  feed_url: https://punchng.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: NG
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: the-cable-ng
+  name: TheCable
+  site: https://www.thecable.ng
+  type: rss
+  feed_url: https://www.thecable.ng/feed
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: NG
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: nairametrics
+  name: Nairametrics
+  site: https://nairametrics.com
+  type: rss
+  feed_url: https://nairametrics.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: NG
+  route:
+  - mea-economy
+  - mea-fintech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: cbn-press
+  name: Central Bank of Nigeria - Press Releases
+  site: https://www.cbn.gov.ng/
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: en
+  country: NG
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  options:
+    feed_candidates:
+    - https://www.cbn.gov.ng/rss/news.xml
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: nation-africa
+  name: Nation (Kenya)
+  site: https://nation.africa/kenya
+  type: rss
+  feed_url: https://nation.africa/kenya/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: KE
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: business-daily-africa
+  name: Business Daily Africa
+  site: https://www.businessdailyafrica.com
+  type: rss
+  feed_url: https://www.businessdailyafrica.com/service/rss/bd/1939132/feed.rss
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: KE
+  route:
+  - mea-economy
+  - mea-fintech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: capital-fm-business
+  name: Capital FM (Kenya) - Business
+  site: https://www.capitalfm.co.ke/business/
+  type: rss
+  feed_url: https://www.capitalfm.co.ke/business/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: KE
+  route:
+  - mea-economy
+  - mea-fintech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: the-star-kenya
+  name: The Star (Kenya)
+  site: https://www.the-star.co.ke
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: en
+  country: KE
+  route:
+  - mea-geopolitics
+  spectrum: center
+  options:
+    feed_candidates:
+    - https://www.the-star.co.ke/rss
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: cbk-news
+  name: Central Bank of Kenya - News
+  site: https://www.centralbank.go.ke
+  type: rss
+  feed_url: https://www.centralbank.go.ke/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: KE
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-25'
+- id: cbe-news
+  name: Central Bank of Egypt - Press Releases
+  site: https://www.cbe.org.eg/en/news-publications/news
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: en
+  country: EG
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: africa-report
+  name: The Africa Report
+  site: https://www.theafricareport.com
+  type: rss
+  feed_url: https://www.theafricareport.com/feed/
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: FR
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: african-arguments
+  name: African Arguments
+  site: https://africanarguments.org
+  type: rss
+  feed_url: https://africanarguments.org/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: iss-africa
+  name: ISS Africa
+  site: https://issafrica.org/iss-today
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: ZA
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: africanews
+  name: Africanews
+  site: https://www.africanews.com
+  type: rss
+  feed_url: https://www.africanews.com/feed/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: CG
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: allafrica
+  name: allAfrica - Latest
+  site: https://allafrica.com
+  type: rss
+  feed_url: https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  route:
+  - mea-geopolitics
+  - mea-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: bbc-africa
+  name: BBC News - Africa
+  site: https://www.bbc.com/news/world/africa
+  type: rss
+  feed_url: https://feeds.bbci.co.uk/news/world/africa/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: guardian-africa
+  name: The Guardian - Africa
+  site: https://www.theguardian.com/world/africa
+  type: rss
+  feed_url: https://www.theguardian.com/world/africa/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: addis-standard
+  name: Addis Standard
+  site: https://addisstandard.com
+  type: rss
+  feed_url: https://addisstandard.com/feed/
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  country: ET
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: techcabal
+  name: TechCabal
+  site: https://techcabal.com
+  type: rss
+  feed_url: https://techcabal.com/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: NG
+  route:
+  - mea-fintech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: techpoint-africa
+  name: Techpoint Africa
+  site: https://techpoint.africa
+  type: rss
+  feed_url: https://techpoint.africa/feed/
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  country: NG
+  route:
+  - mea-fintech
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: disrupt-africa
+  name: Disrupt Africa
+  site: https://disrupt-africa.com
+  type: rss
+  feed_url: https://disrupt-africa.com/feed/
+  status: dead
+  tier: 1
+  paywall: false
+  lang: en
+  country: ZA
+  route:
+  - mea-fintech
+  checked_at: '2026-11-30'
+  last_item_at: '2024-01-23'
+  note: 'stale feed: newest item 2024-01-23'
+- id: wamda
+  name: Wamda
+  site: https://www.wamda.com/en
+  type: rss
+  feed_url: https://www.wamda.com/feed
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: AE
+  route:
+  - mea-fintech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: menabytes
+  name: MENAbytes
+  site: https://www.menabytes.com
+  type: rss
+  feed_url: https://www.menabytes.com/feed/
+  status: dead
+  tier: 1
+  paywall: false
+  lang: en
+  country: AE
+  route:
+  - mea-fintech
+  checked_at: '2026-11-30'
+  last_item_at: '2025-09-08'
+  note: 'stale feed: newest item 2025-09-08'
+- id: fintechnews-me
+  name: Fintech News Middle East
+  site: https://fintechnews.ae
+  type: rss
+  feed_url: https://fintechnews.ae/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: AE
+  route:
+  - mea-fintech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: fintechnews-africa
+  name: Fintech News Africa
+  site: https://fintechnews.africa
+  type: rss
+  feed_url: https://fintechnews.africa/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  route:
+  - mea-fintech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-02'
+- id: condia
+  name: The Condia
+  site: https://thecondia.com
+  type: rss
+  feed_url: https://thecondia.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: NG
+  route:
+  - mea-fintech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: techeconomy-ng
+  name: Techeconomy
+  site: https://techeconomy.ng
+  type: rss
+  feed_url: https://techeconomy.ng/feed.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: NG
+  route:
+  - mea-fintech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: techweez
+  name: Techweez
+  site: https://techweez.com
+  type: rss
+  feed_url: https://techweez.com/feed/
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: KE
+  route:
+  - mea-fintech
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: weetracker
+  name: WeeTracker
+  site: https://weetracker.com
+  type: rss
+  feed_url: https://weetracker.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  route:
+  - mea-fintech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-27'
+- id: launch-base-africa
+  name: Launch Base Africa
+  site: https://launchbaseafrica.com
+  type: rss
+  feed_url: https://launchbaseafrica.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  route:
+  - mea-fintech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: magnitt
+  name: MAGNiTT
+  site: https://magnitt.com/news
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  country: AE
+  route:
+  - mea-fintech
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: ventureburn
+  name: Ventureburn
+  site: https://ventureburn.com
+  type: rss
+  feed_url: https://ventureburn.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: ZA
+  route:
+  - mea-fintech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: techmoran
+  name: TechMoran
+  site: https://techmoran.com
+  type: rss
+  feed_url: https://techmoran.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: KE
+  route:
+  - mea-fintech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: kenyan-wall-street
+  name: The Kenyan Wall Street
+  site: https://kenyanwallstreet.com
+  type: rss
+  feed_url: https://kenyanwallstreet.com/feed/
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: KE
+  route:
+  - mea-economy
+  - mea-fintech
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: businesstech-za
+  name: BusinessTech
+  site: https://businesstech.co.za/news/
+  type: rss
+  feed_url: https://businesstech.co.za/news/feed/
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: ZA
+  route:
+  - mea-economy
+  - mea-fintech
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: wired-middle-east
+  name: Wired Middle East
+  site: https://wired.me
+  type: rss
+  feed_url: https://www.wired.me/feed/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: AE
+  route:
+  - mea-fintech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: saudi-gazette
+  name: Saudi Gazette
+  site: https://saudigazette.com.sa
+  type: rss
+  feed_url: https://saudigazette.com.sa/rssFeed/74
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: SA
+  route:
+  - mea-geopolitics
+  - mea-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: lorient-today
+  name: L'Orient Today
+  site: https://today.lorientlejour.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: LB
+  route:
+  - mea-geopolitics
+  spectrum: center
+  options:
+    feed_candidates:
+    - https://today.lorientlejour.com/rss
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: morocco-world-news
+  name: Morocco World News
+  site: https://www.moroccoworldnews.com
+  type: rss
+  feed_url: https://www.moroccoworldnews.com/feed/
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  country: MA
+  route:
+  - mea-geopolitics
+  - mea-economy
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: ghana-business-news
+  name: Ghana Business News
+  site: https://www.ghanabusinessnews.com
+  type: rss
+  feed_url: https://www.ghanabusinessnews.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: GH
+  route:
+  - mea-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: the-east-african
+  name: The EastAfrican
+  site: https://www.theeastafrican.co.ke
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: true
+  lang: en
+  country: KE
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: site HTTP 403

@@ -20,8 +20,8 @@ job on your own machine.
   every redirect hop; descriptive User-Agent and per-host rate limits.
 
 ### Sources and categories
-- About 900 catalogued sources (Brazil, US, Europe, Asia-Pacific, global, topics, sports), about 590
-  fetched with every category on. Plugins: RSS, Hacker News, Google News, Reddit, Lobsters, GitHub,
+- About 990 catalogued sources (Brazil, US, Europe, Asia-Pacific, Middle East and Africa, global,
+  topics, sports), about 630 fetched with every category on. Plugins: RSS, Hacker News, Google News, Reddit, Lobsters, GitHub,
   GDELT, HTML lists, gov.br, official data and economic calendars.
 - Brazilian regional coverage (`sources/br-regional.yaml`): 60 verified regional papers, portals,
   state government news agencies, state courts (TJs) and audit courts (TCEs) across all five
@@ -32,7 +32,13 @@ job on your own machine.
   Korea, Taiwan, Southeast Asia and Australia plus the RBA, RBI, BoJ and HKMA feeds. Paywalled
   outlets (Nikkei Asia, SCMP, AFR, DigiTimes) give headline and lede only; scoring weighs the
   link to Brazil (commodity demand, trade, BRICS). Select them with `apac`.
-- 28 categories (profiles) in five regions plus topics and sports; chosen in `herald init` and
+- Middle East and Africa coverage (`sources/mea.yaml`, region `mea`): `mea-geopolitics`,
+  `mea-economy` (energy, sovereign funds, markets) and `mea-fintech` (Nigeria, Kenya, South
+  Africa, Egypt, the Gulf), with 52 verified English-language outlets plus the Central Bank of
+  Kenya feed. Paywalled outlets (Haaretz, Al-Monitor, News24, The Africa Report) give headline
+  and lede only; scoring weighs the link to Brazil (oil, fertilisers, BRICS, Pix). Select them
+  with `mea`.
+- 31 categories (profiles) in six regions plus topics and sports; chosen in `herald init` and
   changed with `herald categories`.
 - Topic categories followed across regions, with Brazilian and global sources
   (`sources/topics.yaml`): `science`, `health`, `climate-energy`, `culture` and `startups-vc`.
