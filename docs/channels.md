@@ -34,7 +34,8 @@ and WhatsApp never get alerts unless you set `"alerts": true` on them (for Whats
 24-hour caveat [below](#whatsapp-official-cloud-api)); set `"alerts": false` to silence a
 channel. A run also counts as failed when the AI provider
 answers none of the scoring or writing calls (expired sign-in, no credit), so you never get an
-empty briefing.
+empty briefing. Each channel gets the alert in the first of its `languages` (default
+`output.primary`).
 
 ## Test a channel without an account
 

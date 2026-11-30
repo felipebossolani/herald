@@ -90,6 +90,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
   (`{language: {headline, summary}}`) instead of `headline_pt`/`headline_en`/`summary_pt`/
   `summary_en`. Existing databases are migrated in place on first open, keeping old stories
   searchable (#99).
+- The failed-run alert (and the webhook `run.failed` title) is written in each channel's first
+  language instead of English (#99).
 
 ## [0.2.0-beta] - 2026-11-30
 

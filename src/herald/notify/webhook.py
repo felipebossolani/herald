@@ -24,6 +24,7 @@ from typing import Any
 import httpx
 
 from ..http import redact
+from ..i18n import ALERT, pick
 from ..pipeline.render import labels
 from . import Briefing, DeliveryResult, Notifier, register
 from .markup import to_plain_text
@@ -251,7 +252,7 @@ class WebhookNotifier(Notifier):
         variables = {
             "date": data["date"],
             "language": lang,
-            "title": f"Herald: the {day} briefing failed",
+            "title": pick(ALERT, lang)["title"].format(date=data["date"]),
             "markdown": text,
             "text": to_plain_text(text),
             "url": "",
