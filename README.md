@@ -10,7 +10,7 @@ European and global coverage of tech, AI, fintech, payments, crypto, markets, ec
 regulation and sports. You pick the categories you follow. Every edition comes in Brazilian
 Portuguese and English.
 
-🇧🇷 [Leia em português](README.pt-BR.md)
+🇧🇷 [Leia em português](README.pt-BR.md) · Website: [felipebossolani.github.io/herald](https://felipebossolani.github.io/herald/)
 
 Herald reads a few hundred sources: news sites, newsletters, and official data from BCB, IBGE,
 CVM, SEC, the Fed and others. It discards most of it without spending a token, merges the same
@@ -421,6 +421,11 @@ folder also gets a `.nojekyll`: when it is the root of a GitHub Pages branch dep
 serves the files as they are instead of rendering the `.md` files over the `.html` pages (with
 a parent folder such as `/docs` as the source, put a `.nojekyll` there). The daily GitHub
 Actions workflow commits the folder.
+
+**GitHub Pages.** `.github/workflows/pages.yml` publishes the project site (`site/`), the
+brand assets and `docs/briefings` (as `briefings/`) on every push to `main` that touches them
+and after each daily run. Turn it on once in Settings → Pages → Source: "GitHub Actions",
+then set `base_url` to `https://<user>.github.io/<repo>/briefings`.
 
 ## 4. Schedule it
 

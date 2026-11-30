@@ -1,0 +1,58 @@
+name: Pages
+
+# Publishes site/ (the project site), the brand assets and, when present, the briefings and
+# feeds written by the static site output (docs/briefings) to GitHub Pages.
+# One-time setup: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "docs/brand/**"
+      - "docs/briefings/**"
+      - ".github/workflows/pages.yml"
+  # the daily job pushes docs/briefings with GITHUB_TOKEN, which does not trigger `push`
+  workflow_run:
+    workflows: ["Daily briefing"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main # after the daily job, include the briefing it just committed
+
+      - name: Assemble the site
+        run: |
+          mkdir -p _site
+          cp -R site/. _site/
+          mkdir -p _site/brand
+          cp docs/brand/*.svg docs/brand/palette.json _site/brand/
+          if [ -d docs/briefings ]; then cp -R docs/briefings _site/briefings; fi
+          rm -f _site/briefings/.feed-state.json  # build state, not content
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
