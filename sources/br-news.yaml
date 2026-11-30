@@ -49,9 +49,7 @@
   paywall: false
   lang: pt-BR
   country: BR
-  route:
-  - health
-  - science
+  route: auto
   options:
     feeds:
     - https://g1.globo.com/rss/g1/ciencia/
@@ -69,8 +67,7 @@
   paywall: false
   lang: pt-BR
   country: BR
-  route:
-  - culture
+  route: auto
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
 - id: g1-sao-paulo
@@ -207,8 +204,7 @@
   paywall: true
   lang: pt-BR
   country: BR
-  route:
-  - culture
+  route: auto
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
 - id: folha-tec
@@ -1074,8 +1070,7 @@
   paywall: false
   lang: pt-BR
   country: BR
-  route:
-  - climate-energy
+  route: auto
   checked_at: '2026-11-29'
   last_item_at: '2026-11-27'
 - id: o-eco
@@ -1084,12 +1079,11 @@
   type: rss
   feed_url: https://oeco.org.br/feed/
   status: ok
-  tier: 2
+  tier: 3
   paywall: false
   lang: pt-BR
   country: BR
-  route:
-  - climate-energy
+  route: auto
   checked_at: '2026-11-29'
   last_item_at: '2026-11-27'
 - id: projeto-colabora
@@ -1194,12 +1188,11 @@
   type: rss
   feed_url: https://revistapesquisa.fapesp.br/feed/
   status: ok
-  tier: 2
+  tier: 3
   paywall: false
   lang: pt-BR
   country: BR
-  route:
-  - science
+  route: auto
   checked_at: '2026-11-29'
   last_item_at: '2026-11-27'
 - id: jornal-da-usp
@@ -1212,8 +1205,7 @@
   paywall: false
   lang: pt-BR
   country: BR
-  route:
-  - science
+  route: auto
   checked_at: '2026-11-29'
   last_item_at: '2026-11-27'
 - id: conjur
