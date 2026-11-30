@@ -2,7 +2,7 @@
 
 import json
 import xml.etree.ElementTree as ET
-from datetime import date, timedelta
+from datetime import UTC, date, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
@@ -155,3 +155,66 @@ def test_Should_MigrateFrontMatterSources_When_Rebuilding(tmp_path):
     assert not (out / "index.md").exists()
     feed = json.loads((out / "en" / "feed.json").read_text())
     assert feed["items"][0]["title"] == "Herald — Friday"
+
+
+def test_Should_WriteNoJekyll_When_Published(tmp_path):
+    _, out = site(tmp_path, days=1)
+    assert (out / ".nojekyll").is_file()  # Pages' Jekyll would render the .md over the .html
+
+
+def test_Should_KeepHandWrittenIndexMd_When_Rebuilding(tmp_path):
+    cfg = make_config(tmp_path, site={"enabled": True, "dir": "out", "base_url": BASE})
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "index.md").write_text("# My own landing page\n")
+    rebuild(cfg)
+    assert (out / "index.md").read_text() == "# My own landing page\n"
+
+
+def test_Should_MoveUpdatedButKeepId_When_EntryTextChanges(tmp_path):
+    cfg = make_config(tmp_path, site={"enabled": True, "dir": "out", "base_url": BASE})
+    out = tmp_path / "out"
+    out.mkdir()
+    src = out / "2026-11-02.en.md"
+    src.write_text(briefing(date(2026, 11, 2)))
+    first = datetime(2026, 11, 2, 9, 0, tzinfo=UTC)  # 06:00 in São Paulo, the same day
+    rebuild(cfg, now=first)
+
+    def entry():
+        atom_entry = ET.parse(out / "en" / "atom.xml").getroot().find(f"{ATOM}entry")
+        item = json.loads((out / "en" / "feed.json").read_text())["items"][0]
+        return (
+            atom_entry.findtext(f"{ATOM}id"),
+            atom_entry.findtext(f"{ATOM}updated"),
+            item["date_modified"],
+        )
+
+    entry_id, updated, modified = entry()
+    assert updated == modified == "2026-11-02T06:00:00-03:00"
+    rebuild(cfg, now=first + timedelta(hours=5))  # same text: nothing moves
+    assert entry() == (entry_id, updated, modified)
+    src.write_text(briefing(date(2026, 11, 2), extra="correction"))
+    rebuild(cfg, now=first + timedelta(hours=8))
+    new_id, new_updated, new_modified = entry()
+    assert new_id == entry_id
+    assert new_updated == new_modified == "2026-11-02T14:00:00-03:00"
+    published = ET.parse(out / "en" / "atom.xml").getroot().find(f"{ATOM}entry/{ATOM}published")
+    assert published.text == "2026-11-02T00:00:00-03:00"
+
+
+def test_Should_DeleteOrphanPages_When_SourceIsRemoved(tmp_path):
+    cfg, out = site(tmp_path, days=2)
+    (out / "2026-11-01.en.md").unlink()
+    rebuild(cfg)
+    assert not (out / "2026-11-01.en.html").exists()
+    assert (out / "2026-11-01.pt-BR.html").exists()
+    assert "2026-11-01.en.html" not in (out / "index.html").read_text()
+
+
+def test_Should_RemoveStaleFeeds_When_BaseUrlIsUnset(tmp_path):
+    cfg, out = site(tmp_path, days=1)
+    (out / "en" / "notes.txt").write_text("mine")  # not ours: stays, and so does the folder
+    cfg.site.base_url = None
+    rebuild(cfg)
+    assert not (out / "pt-BR").exists()
+    assert sorted(p.name for p in (out / "en").iterdir()) == ["notes.txt"]

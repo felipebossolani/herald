@@ -1,20 +1,24 @@
 """Static site output for GitHub Pages or any static host (off by default).
 
-`site.dir` holds, per briefing, the Markdown source (`YYYY-MM-DD.<lang>.md`, no front matter
-so Jekyll copies it untouched) and an HTML page (`YYYY-MM-DD.<lang>.html`), plus `index.html`.
-With `site.base_url` set, each language also gets `<lang>/feed.xml` (RSS 2.0), `<lang>/atom.xml`
+`site.dir` holds, per briefing, the Markdown source (`YYYY-MM-DD.<lang>.md`) and an HTML page
+(`YYYY-MM-DD.<lang>.html`), plus `index.html` and `.nojekyll` (Jekyll would otherwise render the
+`.md` files onto the same `.html` paths when the folder is the Pages source). With
+`site.base_url` set, each language also gets `<lang>/feed.xml` (RSS 2.0), `<lang>/atom.xml`
 (Atom 1.0) and `<lang>/feed.json` (JSON Feed 1.1) with the latest `site.feed_days` briefings.
-Everything is rebuilt from the Markdown sources on each publish, so the output is deterministic.
+Everything is rebuilt from the Markdown sources on each publish. `.feed-state.json` keeps a hash
+and a modified time per source, so an entry's `updated` moves only when its text changes and
+unchanged sources rebuild byte for byte.
 """
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
-from datetime import date, datetime, time
+from datetime import UTC, date, datetime, time
 from email.utils import format_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -27,6 +31,11 @@ ATOM_NS = "http://www.w3.org/2005/Atom"
 JSON_FEED_VERSION = "https://jsonfeed.org/version/1.1"
 INDEX_DAYS = 120
 _SOURCE = re.compile(r"^(\d{4}-\d{2}-\d{2})\.([A-Za-z]{2,3}(?:-[A-Za-z0-9]+)*)\.md$")
+_PAGE = re.compile(r"^(\d{4}-\d{2}-\d{2})\.([A-Za-z]{2,3}(?:-[A-Za-z0-9]+)*)\.html$")
+_LANG_DIR = re.compile(r"^[A-Za-z]{2,3}(?:-[A-Za-z0-9]+)*$")
+FEED_FILES = ("feed.xml", "atom.xml", "feed.json")
+STATE = ".feed-state.json"
+LEGACY_INDEX = "---\ntitle: Herald\n---"  # header of the index.md written before 1.0
 _XML_INVALID = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f￾￿]")
 
 TEXT = {
@@ -66,6 +75,8 @@ class Entry:
     lang: str
     title: str
     body: str  # Markdown without the H1
+    published: datetime  # the day at 00:00 in `timezone`
+    modified: datetime  # `published`, or the run that last changed the text
 
 
 def text(lang: str) -> dict[str, str]:
@@ -80,40 +91,81 @@ def publish_site(cfg: Config, day: date, markdown: dict[str, str]) -> None:
     rebuild(cfg)
 
 
-def rebuild(cfg: Config) -> None:
+def rebuild(cfg: Config, now: datetime | None = None) -> None:
     """Render every page, the index and the feeds from the Markdown sources in `site.dir`."""
     root = cfg.path(cfg.site.dir)
-    entries = [_read(p, m) for p in root.glob("*.md") if (m := _SOURCE.match(p.name))]
+    tz = ZoneInfo(cfg.timezone)
+    now = (now or datetime.now(UTC)).astimezone(tz).replace(microsecond=0)
+    state_path = root / STATE
+    old = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
+    state: dict[str, dict[str, str]] = {}
+    entries = []
+    for path in sorted(root.glob("*.md")):
+        if m := _SOURCE.match(path.name):
+            entries.append(_read(path, m, tz, old.get(path.name), now, state))
     entries.sort(key=lambda e: (e.day, e.lang), reverse=True)
     base = (cfg.site.base_url or "").rstrip("/")
     langs = sorted({e.lang for e in entries}, reverse=True)
+    pages = {f"{e.day.isoformat()}.{e.lang}.html" for e in entries}
     for e in entries:
         (root / f"{e.day.isoformat()}.{e.lang}.html").write_text(_page(e, base), encoding="utf-8")
+    for orphan in root.glob("*.html"):  # its Markdown source was removed
+        if _PAGE.match(orphan.name) and orphan.name not in pages:
+            orphan.unlink()
     (root / "index.html").write_text(_index(entries, langs, base), encoding="utf-8")
-    (root / "index.md").unlink(missing_ok=True)  # replaced by index.html
-    if not base:
-        return  # feeds need absolute URLs
-    tz = ZoneInfo(cfg.timezone)
-    for lang in langs:
+    (root / ".nojekyll").touch()
+    legacy = root / "index.md"
+    if legacy.exists() and legacy.read_text(encoding="utf-8").startswith(LEGACY_INDEX):
+        legacy.unlink()  # replaced by index.html; a hand-written index.md stays
+    state_path.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    feed_langs = langs if base else []  # feeds need absolute URLs
+    _remove_stale_feeds(root, set(feed_langs))
+    for lang in feed_langs:
         items = [e for e in entries if e.lang == lang][: cfg.site.feed_days]
         out = root / lang
         out.mkdir(exist_ok=True)
-        (out / "feed.xml").write_text(rss(items, lang, base, tz), encoding="utf-8")
-        (out / "atom.xml").write_text(atom(items, lang, base, tz), encoding="utf-8")
-        (out / "feed.json").write_text(json_feed(items, lang, base, tz), encoding="utf-8")
+        (out / "feed.xml").write_text(rss(items, lang, base), encoding="utf-8")
+        (out / "atom.xml").write_text(atom(items, lang, base), encoding="utf-8")
+        (out / "feed.json").write_text(json_feed(items, lang, base), encoding="utf-8")
 
 
-def _read(path: Path, m: re.Match[str]) -> Entry:
+def _remove_stale_feeds(root: Path, keep: set[str]) -> None:
+    for d in root.iterdir():
+        if d.is_dir() and _LANG_DIR.match(d.name) and d.name not in keep:
+            for name in FEED_FILES:
+                (d / name).unlink(missing_ok=True)
+            if not any(d.iterdir()):
+                d.rmdir()
+
+
+def _read(
+    path: Path,
+    m: re.Match[str],
+    tz: ZoneInfo,
+    seen: dict[str, str] | None,
+    now: datetime,
+    state: dict[str, dict[str, str]],
+) -> Entry:
     raw = path.read_text(encoding="utf-8")
     if raw.startswith("---\n"):  # written before 1.0: front matter, H1 moved into `title`
         _, front, body = raw.split("---\n", 2)
         found = re.search(r'^title: "(.*)"$', front, re.MULTILINE)
         title = found.group(1) if found else "Herald"
         raw = f"# {title}\n{body}"
-        path.write_text(raw, encoding="utf-8")  # front matter would make Jekyll render it
+        path.write_text(raw, encoding="utf-8")
     head, _, body = raw.partition("\n")
     title = head[2:].strip() if head.startswith("# ") else "Herald"
-    return Entry(date.fromisoformat(m.group(1)), m.group(2), title, body.strip("\n") + "\n")
+    day = date.fromisoformat(m.group(1))
+    published = datetime.combine(day, time(0), tz)
+    digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()
+    if seen is None:  # first time this source is published
+        modified = max(published, now) if day == now.date() else published
+    elif seen.get("sha256") == digest:
+        modified = datetime.fromisoformat(seen["modified"])
+    else:  # the text changed since the last run
+        modified = max(published, now)
+    state[path.name] = {"sha256": digest, "modified": modified.isoformat()}
+    return Entry(day, m.group(2), title, body.strip("\n") + "\n", published, modified)
 
 
 # --- URLs ---------------------------------------------------------------------------------
@@ -129,10 +181,6 @@ def feed_urls(base: str, lang: str) -> dict[str, tuple[str, str]]:
         "Atom": (f"{base}/{lang}/atom.xml", "application/atom+xml"),
         "JSON Feed": (f"{base}/{lang}/feed.json", "application/feed+json"),
     }
-
-
-def published(e: Entry, tz: ZoneInfo) -> datetime:
-    return datetime.combine(e.day, time(0), tz)
 
 
 # --- HTML -----------------------------------------------------------------------------------
@@ -225,7 +273,7 @@ def _xml(root: ET.Element) -> str:
     return '<?xml version="1.0" encoding="utf-8"?>\n' + ET.tostring(root, "unicode") + "\n"
 
 
-def rss(items: list[Entry], lang: str, base: str, tz: ZoneInfo) -> str:
+def rss(items: list[Entry], lang: str, base: str) -> str:
     t = text(lang)
     root = ET.Element("rss", {"version": "2.0", "xmlns:atom": ATOM_NS})
     ch = _sub(root, "channel")
@@ -234,7 +282,7 @@ def rss(items: list[Entry], lang: str, base: str, tz: ZoneInfo) -> str:
     _sub(ch, "description", t["description"])
     _sub(ch, "language", lang.lower())
     _sub(ch, "generator", f"Herald {__version__}")
-    _sub(ch, "lastBuildDate", format_datetime(published(items[0], tz)))
+    _sub(ch, "lastBuildDate", format_datetime(max(e.modified for e in items)))
     url, mime = feed_urls(base, lang)["RSS"]
     _sub(ch, "atom:link", href=url, rel="self", type=mime)
     for e in items:
@@ -242,19 +290,19 @@ def rss(items: list[Entry], lang: str, base: str, tz: ZoneInfo) -> str:
         _sub(it, "title", e.title)
         _sub(it, "link", page_url(base, e))
         _sub(it, "guid", page_url(base, e), isPermaLink="true")
-        _sub(it, "pubDate", format_datetime(published(e, tz)))
+        _sub(it, "pubDate", format_datetime(e.published))
         _sub(it, "description", to_html_fragment(e.body))
     return _xml(root)
 
 
-def atom(items: list[Entry], lang: str, base: str, tz: ZoneInfo) -> str:
+def atom(items: list[Entry], lang: str, base: str) -> str:
     t = text(lang)
     url, mime = feed_urls(base, lang)["Atom"]
     root = ET.Element("feed", {"xmlns": ATOM_NS, "xml:lang": lang})
     _sub(root, "id", url)
     _sub(root, "title", t["feed_title"])
     _sub(root, "subtitle", t["description"])
-    _sub(root, "updated", published(items[0], tz).isoformat())  # never empty: langs come from items
+    _sub(root, "updated", max(e.modified for e in items).isoformat())  # items never empty
     _sub(root, "link", href=url, rel="self", type=mime)
     _sub(root, "link", href=f"{base}/", rel="alternate", type="text/html")
     author = _sub(root, "author")
@@ -264,14 +312,14 @@ def atom(items: list[Entry], lang: str, base: str, tz: ZoneInfo) -> str:
         en = _sub(root, "entry")
         _sub(en, "id", page_url(base, e))
         _sub(en, "title", e.title)
-        _sub(en, "updated", published(e, tz).isoformat())
-        _sub(en, "published", published(e, tz).isoformat())
+        _sub(en, "updated", e.modified.isoformat())
+        _sub(en, "published", e.published.isoformat())
         _sub(en, "link", href=page_url(base, e), rel="alternate", type="text/html")
         _sub(en, "content", to_html_fragment(e.body), type="html")
     return _xml(root)
 
 
-def json_feed(items: list[Entry], lang: str, base: str, tz: ZoneInfo) -> str:
+def json_feed(items: list[Entry], lang: str, base: str) -> str:
     t = text(lang)
     feed = {
         "version": JSON_FEED_VERSION,
@@ -287,7 +335,8 @@ def json_feed(items: list[Entry], lang: str, base: str, tz: ZoneInfo) -> str:
                 "url": page_url(base, e),
                 "title": e.title,
                 "content_html": to_html_fragment(e.body),
-                "date_published": published(e, tz).isoformat(),
+                "date_published": e.published.isoformat(),
+                "date_modified": e.modified.isoformat(),
                 "language": e.lang,
             }
             for e in items

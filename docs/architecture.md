@@ -227,13 +227,17 @@ Fontes / Sources: [Best](url) · também em / also covered by: A, B, C
 
 Output written to `<data-dir>/briefings/YYYY-MM-DD.<lang>.md`. When
 `site.enabled`, also published to `site.dir` (`docs/briefings/`) by `site.py`: the
-Markdown source (no front matter, so Jekyll leaves it alone), an HTML page per day and
-language and an `index.html`. With `site.base_url` set, each language gets
-`<lang>/feed.xml` (RSS 2.0), `<lang>/atom.xml` (Atom 1.0) and `<lang>/feed.json`
-(JSON Feed 1.1) with the latest `site.feed_days` briefings, built with the stdlib
-(ElementTree, json). Everything is rebuilt from the sources on each run with no wall-clock
-timestamps (an entry's date is its day at 00:00 in `timezone`), so the output is
-deterministic. Content is escaped Markdown rendered to HTML, with non-http(s) links dropped.
+Markdown source, an HTML page per day and language, an `index.html` and a `.nojekyll`
+(GitHub Pages' Jekyll renders front-matter-less `.md` files too, onto the same `.html` paths).
+With `site.base_url` set, each language gets `<lang>/feed.xml` (RSS 2.0), `<lang>/atom.xml`
+(Atom 1.0) and `<lang>/feed.json` (JSON Feed 1.1) with the latest `site.feed_days` briefings,
+built with the stdlib (ElementTree, json). Everything is rebuilt from the sources on each run:
+pages whose source is gone are deleted, and so are the feeds when `base_url` is unset. An
+entry's `published` is its day at 00:00 in `timezone`; its `updated` comes from
+`.feed-state.json` (source hash + modified time), which moves only when the text changes, so
+unchanged sources rebuild byte for byte while ids stay the page URLs. Content is escaped
+Markdown rendered to HTML; `<a href>` keeps only http(s), mailto and fragments, `<img src>`
+only https.
 
 ### 1.11 Deliver and record
 

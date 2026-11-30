@@ -10,7 +10,12 @@ import markdown as md_lib
 _LINK = re.compile(r"\[((?:\\\]|[^\]])+)\]\(([^)\s]+)\)")
 _BOLD = re.compile(r"\*\*(.+?)\*\*")
 _ITALIC = re.compile(r"(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?![*\w])")
-_UNSAFE_HREF = re.compile(r'href="(?!https?:|mailto:|#)[^"]*"', re.IGNORECASE)
+_TAG = re.compile(r"<(a|img)\b[^>]*>", re.IGNORECASE)  # only tags Markdown itself generated
+_URL_ATTR = re.compile(r'\b(href|src)="([^"]*)"', re.IGNORECASE)
+_SAFE_URL = {
+    "href": re.compile(r"^(https?:|mailto:|#)", re.IGNORECASE),
+    "src": re.compile(r"^https:", re.IGNORECASE),  # images: https only
+}
 
 
 def _unescape_md(text: str) -> str:
@@ -74,7 +79,18 @@ def chunk(text: str, limit: int) -> list[str]:
 def to_html_fragment(markdown: str) -> str:
     # escape raw HTML first: feed text and model output must never become markup
     out = md_lib.markdown(html.escape(markdown, quote=False), extensions=["sane_lists"])
-    return _UNSAFE_HREF.sub('href="#"', out)  # javascript:, data: and friends
+    return _TAG.sub(_safe_tag, out)
+
+
+def _safe_tag(m: re.Match[str]) -> str:
+    """Neutralize javascript:, data: and similar URLs in <a href> and <img src>."""
+    tag = m.group(0)
+    for attr in _URL_ATTR.finditer(tag):
+        name = attr.group(1).lower()
+        url = html.unescape(attr.group(2)).strip()
+        if not _SAFE_URL[name].match(url):
+            return "" if m.group(1).lower() == "img" else tag.replace(attr.group(0), 'href="#"')
+    return tag
 
 
 def to_email_html(markdown: str, footer_html: str = "") -> str:
