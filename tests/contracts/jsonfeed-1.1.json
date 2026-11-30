@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Written from the JSON Feed 1.1 specification: https://www.jsonfeed.org/version/1.1/",
+  "title": "JSON Feed 1.1",
+  "type": "object",
+  "required": ["version", "title", "items"],
+  "properties": {
+    "version": { "const": "https://jsonfeed.org/version/1.1" },
+    "title": { "type": "string", "minLength": 1 },
+    "home_page_url": { "$ref": "#/$defs/url" },
+    "feed_url": { "$ref": "#/$defs/url" },
+    "description": { "type": "string" },
+    "user_comment": { "type": "string" },
+    "next_url": { "$ref": "#/$defs/url" },
+    "icon": { "$ref": "#/$defs/url" },
+    "favicon": { "$ref": "#/$defs/url" },
+    "authors": { "$ref": "#/$defs/authors" },
+    "language": { "type": "string", "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]+)*$" },
+    "expired": { "type": "boolean" },
+    "hubs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "url"],
+        "properties": { "type": { "type": "string" }, "url": { "$ref": "#/$defs/url" } }
+      }
+    },
+    "items": { "type": "array", "items": { "$ref": "#/$defs/item" } }
+  },
+  "$defs": {
+    "url": { "type": "string", "pattern": "^https?://" },
+    "date": {
+      "type": "string",
+      "$comment": "RFC 3339",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "authors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "minProperties": 1,
+        "properties": {
+          "name": { "type": "string" },
+          "url": { "$ref": "#/$defs/url" },
+          "avatar": { "$ref": "#/$defs/url" }
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": ["id"],
+      "anyOf": [{ "required": ["content_html"] }, { "required": ["content_text"] }],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "url": { "$ref": "#/$defs/url" },
+        "external_url": { "$ref": "#/$defs/url" },
+        "title": { "type": "string" },
+        "content_html": { "type": "string" },
+        "content_text": { "type": "string" },
+        "summary": { "type": "string" },
+        "image": { "$ref": "#/$defs/url" },
+        "banner_image": { "$ref": "#/$defs/url" },
+        "date_published": { "$ref": "#/$defs/date" },
+        "date_modified": { "$ref": "#/$defs/date" },
+        "authors": { "$ref": "#/$defs/authors" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "language": { "type": "string", "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]+)*$" },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["url", "mime_type"],
+            "properties": {
+              "url": { "$ref": "#/$defs/url" },
+              "mime_type": { "type": "string" },
+              "title": { "type": "string" },
+              "size_in_bytes": { "type": "integer" },
+              "duration_in_seconds": { "type": "number" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

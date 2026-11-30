@@ -1,32 +1,296 @@
-"""Static site output: Markdown briefings + index for GitHub Pages (off by default)."""
+"""Static site output for GitHub Pages or any static host (off by default).
+
+`site.dir` holds, per briefing, the Markdown source (`YYYY-MM-DD.<lang>.md`, no front matter
+so Jekyll copies it untouched) and an HTML page (`YYYY-MM-DD.<lang>.html`), plus `index.html`.
+With `site.base_url` set, each language also gets `<lang>/feed.xml` (RSS 2.0), `<lang>/atom.xml`
+(Atom 1.0) and `<lang>/feed.json` (JSON Feed 1.1) with the latest `site.feed_days` briefings.
+Everything is rebuilt from the Markdown sources on each publish, so the output is deterministic.
+"""
 
 from __future__ import annotations
 
-from datetime import date
+import html
+import json
+import re
+import xml.etree.ElementTree as ET
+from dataclasses import dataclass
+from datetime import date, datetime, time
+from email.utils import format_datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
 
+from . import __version__
 from .config import Config
+from .notify.markup import to_html_fragment
+
+ATOM_NS = "http://www.w3.org/2005/Atom"
+JSON_FEED_VERSION = "https://jsonfeed.org/version/1.1"
+INDEX_DAYS = 120
+_SOURCE = re.compile(r"^(\d{4}-\d{2}-\d{2})\.([A-Za-z]{2,3}(?:-[A-Za-z0-9]+)*)\.md$")
+_XML_INVALID = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f￾￿]")
+
+TEXT = {
+    "pt-BR": {
+        "feed_title": "Herald — briefing diário",
+        "description": "O Herald lê centenas de fontes para você ler uma página só.",
+        "archive": "Todos os briefings",
+        "feeds": "Assine",
+    },
+    "en": {
+        "feed_title": "Herald — daily briefing",
+        "description": "Herald reads hundreds of sources so you can read one page.",
+        "archive": "All briefings",
+        "feeds": "Subscribe",
+    },
+}
+
+STYLE = """
+:root { --ink: #1a1a1a; --paper: #f6f1e7; --sunrise: #e2572b; --ember: #b8431c;
+        --press: #5c574f; --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+        --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { background: var(--paper); color: var(--ink); font: 18px/1.6 var(--serif);
+       max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+nav, footer, .meta { font: 0.85rem/1.5 var(--sans); color: var(--press); }
+nav { border-bottom: 3px solid var(--sunrise); padding-bottom: 0.5rem; }
+h1 { font-weight: 600; line-height: 1.15; font-size: 2rem; margin: 1.5rem 0 0.5rem; }
+h2 { font: 600 0.8rem/1.4 var(--sans); letter-spacing: 0.08em; text-transform: uppercase;
+     border-top: 1px solid var(--ink); padding-top: 0.5rem; margin-top: 2.5rem; }
+h3 { font-size: 1.2rem; line-height: 1.3; margin: 1.5rem 0 0.25rem; }
+a { color: var(--ember); } ul { padding-left: 1.2rem; } hr { border: 0; border-top: 1px solid var(--press); }
+"""
+
+
+@dataclass(frozen=True)
+class Entry:
+    day: date
+    lang: str
+    title: str
+    body: str  # Markdown without the H1
+
+
+def text(lang: str) -> dict[str, str]:
+    return TEXT.get(lang, TEXT["en"])
 
 
 def publish_site(cfg: Config, day: date, markdown: dict[str, str]) -> None:
     root = cfg.path(cfg.site.dir)
     root.mkdir(parents=True, exist_ok=True)
     for lang, md in markdown.items():
-        body = md.split("\n", 1)[1] if md.startswith("# ") else md
-        title = md.split("\n", 1)[0].lstrip("# ").strip()
-        front = f'---\ntitle: "{title}"\ndate: {day.isoformat()}\nlang: {lang}\n---\n'
-        (root / f"{day.isoformat()}.{lang}.md").write_text(front + body, encoding="utf-8")
-    write_index(cfg)
+        (root / f"{day.isoformat()}.{lang}.md").write_text(md, encoding="utf-8")
+    rebuild(cfg)
 
 
-def write_index(cfg: Config) -> None:
+def rebuild(cfg: Config) -> None:
+    """Render every page, the index and the feeds from the Markdown sources in `site.dir`."""
     root = cfg.path(cfg.site.dir)
-    entries = sorted(root.glob("????-??-??.*.md"), reverse=True)
-    by_day: dict[str, list[str]] = {}
-    for p in entries:
-        day, lang, _ = p.name.split(".", 2)
-        by_day.setdefault(day, []).append(lang)
-    lines = ["---", "title: Herald", "---", "", "# Herald", ""]
-    for day, langs in list(by_day.items())[:120]:
-        links = " · ".join(f"[{lang}]({day}.{lang}.md)" for lang in sorted(langs, reverse=True))
-        lines.append(f"- {day}: {links}")
-    (root / "index.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    entries = [_read(p, m) for p in root.glob("*.md") if (m := _SOURCE.match(p.name))]
+    entries.sort(key=lambda e: (e.day, e.lang), reverse=True)
+    base = (cfg.site.base_url or "").rstrip("/")
+    langs = sorted({e.lang for e in entries}, reverse=True)
+    for e in entries:
+        (root / f"{e.day.isoformat()}.{e.lang}.html").write_text(_page(e, base), encoding="utf-8")
+    (root / "index.html").write_text(_index(entries, langs, base), encoding="utf-8")
+    (root / "index.md").unlink(missing_ok=True)  # replaced by index.html
+    if not base:
+        return  # feeds need absolute URLs
+    tz = ZoneInfo(cfg.timezone)
+    for lang in langs:
+        items = [e for e in entries if e.lang == lang][: cfg.site.feed_days]
+        out = root / lang
+        out.mkdir(exist_ok=True)
+        (out / "feed.xml").write_text(rss(items, lang, base, tz), encoding="utf-8")
+        (out / "atom.xml").write_text(atom(items, lang, base, tz), encoding="utf-8")
+        (out / "feed.json").write_text(json_feed(items, lang, base, tz), encoding="utf-8")
+
+
+def _read(path: Path, m: re.Match[str]) -> Entry:
+    raw = path.read_text(encoding="utf-8")
+    if raw.startswith("---\n"):  # written before 1.0: front matter, H1 moved into `title`
+        _, front, body = raw.split("---\n", 2)
+        found = re.search(r'^title: "(.*)"$', front, re.MULTILINE)
+        title = found.group(1) if found else "Herald"
+        raw = f"# {title}\n{body}"
+        path.write_text(raw, encoding="utf-8")  # front matter would make Jekyll render it
+    head, _, body = raw.partition("\n")
+    title = head[2:].strip() if head.startswith("# ") else "Herald"
+    return Entry(date.fromisoformat(m.group(1)), m.group(2), title, body.strip("\n") + "\n")
+
+
+# --- URLs ---------------------------------------------------------------------------------
+
+
+def page_url(base: str, e: Entry) -> str:
+    return f"{base}/{e.day.isoformat()}.{e.lang}.html"
+
+
+def feed_urls(base: str, lang: str) -> dict[str, tuple[str, str]]:
+    return {
+        "RSS": (f"{base}/{lang}/feed.xml", "application/rss+xml"),
+        "Atom": (f"{base}/{lang}/atom.xml", "application/atom+xml"),
+        "JSON Feed": (f"{base}/{lang}/feed.json", "application/feed+json"),
+    }
+
+
+def published(e: Entry, tz: ZoneInfo) -> datetime:
+    return datetime.combine(e.day, time(0), tz)
+
+
+# --- HTML -----------------------------------------------------------------------------------
+
+
+def _feed_links(base: str, langs: list[str]) -> str:
+    if not base:
+        return ""
+    out = []
+    for lang in langs:
+        title = html.escape(f"{text(lang)['feed_title']} ({lang})")
+        for name, (url, mime) in feed_urls(base, lang).items():
+            out.append(
+                f'<link rel="alternate" type="{mime}" hreflang="{lang}" '
+                f'title="{title} · {name}" href="{html.escape(url)}">'
+            )
+    return "\n".join(out) + "\n"
+
+
+def _shell(lang: str, title: str, description: str, head: str, body: str) -> str:
+    return (
+        f'<!doctype html>\n<html lang="{html.escape(lang)}">\n<head>\n<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        f"<title>{html.escape(title)}</title>\n"
+        f'<meta name="description" content="{html.escape(description)}">\n'
+        f'<meta name="generator" content="Herald {__version__}">\n'
+        f"{head}<style>{STYLE}</style>\n</head>\n<body>\n{body}</body>\n</html>\n"
+    )
+
+
+def _page(e: Entry, base: str) -> str:
+    t = text(e.lang)
+    head = f'<link rel="canonical" href="{html.escape(page_url(base, e))}">\n' if base else ""
+    head += _feed_links(base, [e.lang])
+    feeds = (
+        f' · {t["feeds"]}: <a href="{e.lang}/feed.xml">RSS</a> · '
+        f'<a href="{e.lang}/atom.xml">Atom</a> · <a href="{e.lang}/feed.json">JSON Feed</a>'
+        if base
+        else ""
+    )
+    body = (
+        f'<nav><a href="index.html">{t["archive"]}</a>{feeds}</nav>\n<main>\n'
+        f"<h1>{html.escape(e.title)}</h1>\n{to_html_fragment(e.body)}\n</main>\n"
+    )
+    return _shell(e.lang, e.title, t["description"], head, body)
+
+
+def _index(entries: list[Entry], langs: list[str], base: str) -> str:
+    by_day: dict[date, list[str]] = {}
+    for e in entries:
+        by_day.setdefault(e.day, []).append(e.lang)
+    rows = []
+    for day, day_langs in list(by_day.items())[:INDEX_DAYS]:
+        links = " · ".join(
+            f'<a href="{day.isoformat()}.{lang}.html" hreflang="{lang}">{lang}</a>'
+            for lang in sorted(day_langs, reverse=True)
+        )
+        rows.append(f"<li><time>{day.isoformat()}</time> · {links}</li>")
+    feeds = ""
+    if base:
+        feeds = "".join(
+            f'<p class="meta">{text(lang)["feeds"]} ({lang}): '
+            f'<a href="{lang}/feed.xml">RSS</a> · <a href="{lang}/atom.xml">Atom</a> · '
+            f'<a href="{lang}/feed.json">JSON Feed</a></p>\n'
+            for lang in langs
+        )
+    head = f'<link rel="canonical" href="{html.escape(base)}/">\n' if base else ""
+    head += _feed_links(base, langs)
+    body = f"<main>\n<h1>Herald</h1>\n{feeds}<ul>\n" + "\n".join(rows) + "\n</ul>\n</main>\n"
+    lang = langs[0] if len(langs) == 1 else "mul"
+    return _shell(lang, "Herald", text("en")["description"], head, body)
+
+
+# --- feeds ----------------------------------------------------------------------------------
+
+
+def _clean(s: str) -> str:
+    return _XML_INVALID.sub("", s)
+
+
+def _sub(parent: ET.Element, tag: str, value: str | None = None, **attrs: str) -> ET.Element:
+    el = ET.SubElement(parent, tag, attrs)
+    if value is not None:
+        el.text = _clean(value)
+    return el
+
+
+def _xml(root: ET.Element) -> str:
+    ET.indent(root)
+    return '<?xml version="1.0" encoding="utf-8"?>\n' + ET.tostring(root, "unicode") + "\n"
+
+
+def rss(items: list[Entry], lang: str, base: str, tz: ZoneInfo) -> str:
+    t = text(lang)
+    root = ET.Element("rss", {"version": "2.0", "xmlns:atom": ATOM_NS})
+    ch = _sub(root, "channel")
+    _sub(ch, "title", t["feed_title"])
+    _sub(ch, "link", f"{base}/")
+    _sub(ch, "description", t["description"])
+    _sub(ch, "language", lang.lower())
+    _sub(ch, "generator", f"Herald {__version__}")
+    _sub(ch, "lastBuildDate", format_datetime(published(items[0], tz)))
+    url, mime = feed_urls(base, lang)["RSS"]
+    _sub(ch, "atom:link", href=url, rel="self", type=mime)
+    for e in items:
+        it = _sub(ch, "item")
+        _sub(it, "title", e.title)
+        _sub(it, "link", page_url(base, e))
+        _sub(it, "guid", page_url(base, e), isPermaLink="true")
+        _sub(it, "pubDate", format_datetime(published(e, tz)))
+        _sub(it, "description", to_html_fragment(e.body))
+    return _xml(root)
+
+
+def atom(items: list[Entry], lang: str, base: str, tz: ZoneInfo) -> str:
+    t = text(lang)
+    url, mime = feed_urls(base, lang)["Atom"]
+    root = ET.Element("feed", {"xmlns": ATOM_NS, "xml:lang": lang})
+    _sub(root, "id", url)
+    _sub(root, "title", t["feed_title"])
+    _sub(root, "subtitle", t["description"])
+    _sub(root, "updated", published(items[0], tz).isoformat())  # never empty: langs come from items
+    _sub(root, "link", href=url, rel="self", type=mime)
+    _sub(root, "link", href=f"{base}/", rel="alternate", type="text/html")
+    author = _sub(root, "author")
+    _sub(author, "name", "Herald")
+    _sub(root, "generator", "Herald", version=__version__)
+    for e in items:
+        en = _sub(root, "entry")
+        _sub(en, "id", page_url(base, e))
+        _sub(en, "title", e.title)
+        _sub(en, "updated", published(e, tz).isoformat())
+        _sub(en, "published", published(e, tz).isoformat())
+        _sub(en, "link", href=page_url(base, e), rel="alternate", type="text/html")
+        _sub(en, "content", to_html_fragment(e.body), type="html")
+    return _xml(root)
+
+
+def json_feed(items: list[Entry], lang: str, base: str, tz: ZoneInfo) -> str:
+    t = text(lang)
+    feed = {
+        "version": JSON_FEED_VERSION,
+        "title": t["feed_title"],
+        "home_page_url": f"{base}/",
+        "feed_url": feed_urls(base, lang)["JSON Feed"][0],
+        "description": t["description"],
+        "language": lang,
+        "authors": [{"name": "Herald"}],
+        "items": [
+            {
+                "id": page_url(base, e),
+                "url": page_url(base, e),
+                "title": e.title,
+                "content_html": to_html_fragment(e.body),
+                "date_published": published(e, tz).isoformat(),
+                "language": e.lang,
+            }
+            for e in items
+        ],
+    }
+    return json.dumps(feed, ensure_ascii=False, indent=2) + "\n"

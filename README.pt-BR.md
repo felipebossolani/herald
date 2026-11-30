@@ -164,7 +164,7 @@ escolhe seus próprios `languages`.
 | `discord` | Post num canal, sem prévia de links | `webhook_url` |
 | `webhook` | Eventos JSON versionados para qualquer plataforma de agentes ou serviço seu ([abaixo](#webhook-para-agentes)) | `url`, `auth`, `headers`, `events`, `format`/`template` |
 | `whatsapp` | Um template aprovado (data, número de notícias, 3 principais manchetes, link opcional) ou o texto completo, pela Cloud API oficial da Meta ([abaixo](#whatsapp-cloud-api-oficial)) | `phone_number_id`, `access_token`, `recipients`, `template`, `mode` |
-| site estático | Páginas Markdown em `docs/briefings` para o GitHub Pages | `site.enabled` |
+| site estático | Páginas HTML mais RSS, Atom e JSON Feed por idioma ([abaixo](#site-estático-e-feeds)) | `site.enabled`, `base_url`, `feed_days` |
 
 **Quando uma execução falha**, você recebe um aviso curto em vez de silêncio: os canais Telegram,
 Slack e Discord ligados recebem o erro e o caminho do relatório da execução, e cada webhook
@@ -394,6 +394,37 @@ evento e salva cada um como JSON em `--out`.
 
 Receitas passo a passo para plataformas de agentes (OpenBot, Hermes, OpenClaw, Claude Desktop /
 Claude Code, n8n) estão em [`docs/integrations/README.md`](docs/integrations/README.md).
+
+### Site estático e feeds
+
+Com `site.enabled`, cada briefing também é publicado em `site.dir` (padrão `docs/briefings`)
+como HTML simples, que qualquer hospedagem estática serve: uma página por dia e idioma
+(`2026-11-30.pt-BR.html`), o Markdown de origem (`2026-11-30.pt-BR.md`) e um arquivo
+`index.html` com o histórico.
+
+Defina `site.base_url` com a URL pública dessa pasta e cada idioma ganha também três feeds, com
+uma entrada por dia e os últimos `site.feed_days` briefings (padrão 30):
+
+| Arquivo | Formato |
+|---|---|
+| `<lang>/feed.xml` | RSS 2.0 |
+| `<lang>/atom.xml` | Atom 1.0 |
+| `<lang>/feed.json` | JSON Feed 1.1 |
+
+```json
+"site": {
+  "enabled": true,
+  "dir": "docs/briefings",
+  "base_url": "https://voce.github.io/herald/briefings",
+  "feed_days": 30
+}
+```
+
+Por exemplo, `https://voce.github.io/herald/briefings/pt-BR/feed.xml`. Cada página aponta para
+os seus feeds no `<head>`, então leitores de feed os encontram pelo endereço da página. Sem
+`base_url` não há feeds, porque feed precisa de links absolutos. Páginas e feeds são refeitos a
+partir do Markdown a cada execução, então a saída é a mesma para os mesmos briefings. O workflow
+diário do GitHub Actions faz o commit da pasta.
 
 ## 4. Agende
 
@@ -633,7 +664,7 @@ padrões, está em `src/herald/config.py`.
 | `output` | Idiomas (`["pt-BR", "en"]`) e o idioma principal |
 | `history` | Janela para não repetir notícias e retenção |
 | `calendars` | Provedores da agenda, datas do Copom, eventos manuais |
-| `site` | Site estático em Markdown para o GitHub Pages; `base_url` (a URL pública dele) liga os eventos do webhook e o botão do WhatsApp a cada página |
+| `site` | Site estático em HTML e feeds; `base_url` (a URL pública dele) liga os feeds e aponta os eventos do webhook e o botão do WhatsApp para cada página; `feed_days` |
 | `notifiers` | Canais de entrega |
 
 ## Servidor MCP

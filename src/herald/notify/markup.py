@@ -10,6 +10,7 @@ import markdown as md_lib
 _LINK = re.compile(r"\[((?:\\\]|[^\]])+)\]\(([^)\s]+)\)")
 _BOLD = re.compile(r"\*\*(.+?)\*\*")
 _ITALIC = re.compile(r"(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?![*\w])")
+_UNSAFE_HREF = re.compile(r'href="(?!https?:|mailto:|#)[^"]*"', re.IGNORECASE)
 
 
 def _unescape_md(text: str) -> str:
@@ -70,9 +71,14 @@ def chunk(text: str, limit: int) -> list[str]:
     return parts
 
 
-def to_email_html(markdown: str, footer_html: str = "") -> str:
+def to_html_fragment(markdown: str) -> str:
     # escape raw HTML first: feed text and model output must never become markup
-    body = md_lib.markdown(html.escape(markdown, quote=False), extensions=["sane_lists"])
+    out = md_lib.markdown(html.escape(markdown, quote=False), extensions=["sane_lists"])
+    return _UNSAFE_HREF.sub('href="#"', out)  # javascript:, data: and friends
+
+
+def to_email_html(markdown: str, footer_html: str = "") -> str:
+    body = to_html_fragment(markdown)
     return f"""<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <style>
