@@ -476,12 +476,14 @@ PUSHOVER_USER=uQiRzpo4DXghDmr9QzzfQu27cmVRsG
 
 Os dois recebem avisos de falha por padrão, com `alert_priority` (ntfy `4`, alta; Pushover `1`,
 alta); `"alerts": false` desliga. A prioridade de emergência do Pushover (`2`) não é usada,
-porque exige confirmação de recebimento. Respostas 5xx e falhas de conexão são tentadas de novo
-no máximo duas vezes (o Pushover espera pelo menos 5 segundos, como a API dele pede), e o 429 do
-ntfy também, respeitando `Retry-After`. O 429 do Pushover significa que a cota mensal acabou,
-então não é repetido. Um timeout depois que o pedido saiu não é repetido, para ninguém receber o
-push duas vezes, e redirecionamentos nunca são seguidos. Tokens, chaves e o tópico do ntfy ficam
-fora dos logs e relatórios.
+porque exige confirmação de recebimento. Falhas de conexão são tentadas de novo no máximo duas
+vezes. No ntfy, as respostas 429 e 503 também, respeitando `Retry-After`; outras respostas 5xx
+não são repetidas, porque o push pode já ter saído. O Pushover repete respostas 5xx com pelo
+menos 5 segundos de intervalo, como a API dele pede; o 429 dele significa que a cota mensal
+acabou, então não é repetido. Um timeout depois que o pedido saiu não é repetido, para ninguém
+receber o push duas vezes, e redirecionamentos nunca são seguidos. O servidor do ntfy precisa
+usar `https://`; `http://` simples só é aceito para localhost e hosts de rede privada. Tokens,
+chaves e o tópico do ntfy ficam fora dos logs e relatórios.
 
 ### Assinantes por email
 

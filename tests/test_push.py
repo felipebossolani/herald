@@ -134,7 +134,7 @@ async def test_Should_AlertByDefaultWithHighPriority_When_RunFails(tmp_path):
 
 
 async def test_Should_RetryHonoringRetryAfter_When_NtfyRateLimits(tmp_path):
-    fake = FakeNtfy(script=["rate_limited", "server_error"])
+    fake = FakeNtfy(script=["rate_limited", "unavailable"])
     n = make(NtfyNotifier, tmp_path, fake, NTFY)
     assert (await n.send(briefing())).ok
     assert len(fake.requests) == 3 and n.sleeps == [7.0, 2.0]
@@ -165,12 +165,47 @@ async def test_Should_NotRetry_When_TimeoutAfterPushWasSent(tmp_path):
     assert not res.ok and "may have been delivered" in res.detail and len(fake.requests) == 1
 
 
-async def test_Should_GiveUpAfterBoundedRetries_When_NtfyKeepsFailing(tmp_path):
-    fake = FakeNtfy(script=["html_body"] * 5)
+async def test_Should_GiveUpAfterBoundedRetries_When_NtfyStaysUnavailable(tmp_path):
+    fake = FakeNtfy(script=["unavailable"] * 5)
     n = make(NtfyNotifier, tmp_path, fake, NTFY)
     res = await n.send(briefing())
-    assert not res.ok and "HTTP 502: <html>Bad Gateway" in res.detail
+    assert not res.ok and "HTTP 503 (50301)" in res.detail
     assert "gave up after 3" in res.detail and n.sleeps == [1.0, 2.0]
+
+
+@pytest.mark.parametrize(
+    ("reply", "expected"),
+    [("server_error", "HTTP 500 (50001)"), ("html_body", "HTTP 502: <html>Bad Gateway")],
+)
+async def test_Should_NotRetry_When_NtfyFailsAfterMaybeDelivering(tmp_path, reply, expected):
+    fake = FakeNtfy(script=[reply])
+    n = make(NtfyNotifier, tmp_path, fake, NTFY)
+    res = await n.send(briefing())
+    assert not res.ok and expected in res.detail
+    assert len(fake.requests) == 1 and n.sleeps == []
+
+
+@pytest.mark.parametrize(
+    "server",
+    ["http://ntfy.example.org", "http://8.8.8.8", "ftp://ntfy.example.org", "ntfy.example.org"],
+)
+async def test_Should_FailWithoutSending_When_NtfyServerWouldGetCleartextFromInternet(
+    tmp_path, server
+):
+    fake = FakeNtfy()
+    res = await make(NtfyNotifier, tmp_path, fake, {**NTFY, "server": server}).send(briefing())
+    assert not res.ok and "https URL" in res.detail and fake.requests == []
+
+
+@pytest.mark.parametrize(
+    "server", ["http://localhost:8090", "http://192.168.1.20", "http://ntfy:80", "http://[::1]"]
+)
+async def test_Should_AllowPlainHttp_When_NtfyServerIsLocalOrPrivate(tmp_path, server):
+    from urllib.parse import urlsplit
+
+    fake = FakeNtfy(host=urlsplit(server).hostname)
+    res = await make(NtfyNotifier, tmp_path, fake, {**NTFY, "server": server}).send(briefing())
+    assert res.ok, res.detail
 
 
 async def test_Should_CutMessageUnder4096Bytes_When_AlertIsHuge(tmp_path):

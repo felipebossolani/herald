@@ -38,7 +38,8 @@ SAMPLE_ERROR = "RuntimeError: sample failure shown by `herald notify preview --a
 # keys whose values are credentials, and keys whose values identify a person; in the config a
 # target URL (Slack, Discord, generic webhook) is a credential too, in a request body it is not
 SECRET_KEY = re.compile(r"token|secret|password|passwd|api_?key|^key$|^user$|signature", re.I)
-SECRET_CONF_KEY = re.compile(SECRET_KEY.pattern + r"|webhook_url|^url$", re.I)
+# an ntfy topic works as a password on a public server
+SECRET_CONF_KEY = re.compile(SECRET_KEY.pattern + r"|webhook_url|^url$|^topic$", re.I)
 PERSONAL_KEY = re.compile(
     r"^(chat_id|to|recipient|recipients|phone|phone_number|email|user_id|wa_id|input)$", re.I
 )

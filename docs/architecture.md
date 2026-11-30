@@ -277,12 +277,15 @@ no JavaScript, no web fonts, no third-party requests), `docs/brand` as `brand/` 
   errors get up to 3 attempts; other errors map `errcode` to a readable detail.
 - Push (`notify/push.py`): ntfy and Pushover share one summary (localized title with the
   long date, story count, top 3 headlines by score, `<site.base_url>/<date>.<lang>.html` when
-  set) and one POST helper (redirects not followed; 5xx and connect errors get up to 3
-  attempts; timeouts after sending are not retried; tokens, keys and the ntfy topic masked).
-  ntfy posts JSON to the server root (default `https://ntfy.sh`, optional Bearer token), message
-  cut at 4096 bytes, priority 1-5, 429 retried with Retry-After. Pushover posts a form to
-  `api.pushover.net/1/messages.json` (message 1024 / title 250 / url 512 / url_title 100 chars,
-  priority capped at 1, retries at least 5 s apart, 429 = monthly quota, not retried).
+  set) and one POST helper (redirects not followed; connect errors and each channel's
+  `retryable` statuses get up to 3 attempts; timeouts after sending are not retried; tokens,
+  keys and the ntfy topic masked). ntfy posts JSON to the server root (default
+  `https://ntfy.sh`, plain http only to localhost/private hosts via `http.safe_for_token`,
+  optional Bearer token), message cut at 4096 bytes, priority 1-5; only 429 and 503 are retried
+  (Retry-After honored), since after another 5xx the push may already be out. Pushover posts a
+  form to `api.pushover.net/1/messages.json` (message 1024 / title 250 / url 512 / url_title 100
+  chars, priority capped at 1, 5xx retried at least 5 s apart, 429 = monthly quota, not
+  retried).
 - The webhook (`notify/webhook.py`) speaks a versioned contract, `herald.event/v1`
   (`docs/schemas/herald-event-v1.json`): `{spec, id, type, created_at, data}` with a stable
   `id` per (day or run, type, language) for receiver-side dedupe. Auth is per target (HMAC

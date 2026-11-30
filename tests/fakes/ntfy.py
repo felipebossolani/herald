@@ -29,6 +29,7 @@ REPLIES = {
     "forbidden": (403, "error_403", {}),
     "rate_limited": (429, "error_429", {"Retry-After": "7"}),
     "server_error": (500, "error_500", {}),
+    "unavailable": (503, "error_503", {}),
 }
 RAW = {
     "redirect": lambda: httpx.Response(302, headers={"Location": "https://evil.example/collect"}),

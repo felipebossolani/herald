@@ -464,11 +464,13 @@ PUSHOVER_USER=uQiRzpo4DXghDmr9QzzfQu27cmVRsG
 
 Both get run-failure alerts by default, at `alert_priority` (ntfy `4`, high; Pushover `1`,
 high); `"alerts": false` turns them off. Pushover's emergency priority (`2`) is not used, because
-it needs acknowledgment receipts. 5xx answers and connection failures are retried at most twice
-(Pushover waits at least 5 seconds, as its API asks), and ntfy's 429 too, honoring `Retry-After`.
-Pushover's 429 means the monthly quota is used up, so it is not retried. A timeout after the
-request was sent is not retried, so nobody gets the push twice, and redirects are never followed.
-Tokens, keys and the ntfy topic are kept out of logs and reports.
+it needs acknowledgment receipts. Connection failures are retried at most twice. For ntfy, so are
+429 and 503 answers, honoring `Retry-After`; other 5xx answers are not retried, because the push
+may already be out. Pushover retries 5xx answers at least 5 seconds apart, as its API asks; its
+429 means the monthly quota is used up, so it is not retried. A timeout after the request was
+sent is not retried, so nobody gets the push twice, and redirects are never followed. The ntfy
+server must use `https://`; plain `http://` is accepted only for localhost and private-network
+hosts. Tokens, keys and the ntfy topic are kept out of logs and reports.
 
 ### Email subscribers
 

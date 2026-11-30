@@ -22,7 +22,7 @@ from herald.store import Store
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = ROOT / "config.example.json"
-SECRET_VAR = re.compile(r"TOKEN|SECRET|PASSWORD|KEY|WEBHOOK_URL|USER|CHAT_ID")
+SECRET_VAR = re.compile(r"TOKEN|SECRET|PASSWORD|KEY|WEBHOOK_URL|USER|CHAT_ID|TOPIC")
 
 
 @pytest.fixture(autouse=True)
@@ -38,6 +38,8 @@ def env_value(name: str) -> str:
     slug = name.lower().replace("_", "-")
     if "URL" in name:
         return f"https://{slug}.example.net/path-secret-{slug}"
+    if name.startswith("PUSHOVER_"):  # Pushover keys: 30 letters and digits
+        return (name.replace("_", "") * 3)[:30]
     if name.endswith("_FROM"):
         return "Herald <herald@example.com>"
     return f"secret-{slug}-value"
