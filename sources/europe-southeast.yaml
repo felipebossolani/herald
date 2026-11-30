@@ -1,0 +1,1635 @@
+- id: balkan-insight
+  name: Balkan Insight (BIRN)
+  site: https://balkaninsight.com
+  type: rss
+  feed_url: https://balkaninsight.com/feed/
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  country: RS
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: balkan-green-energy-news
+  name: Balkan Green Energy News
+  site: https://balkangreenenergynews.com
+  type: rss
+  status: dead
+  tier: 2
+  paywall: false
+  lang: en
+  country: RS
+  route:
+  - eu-economy
+  checked_at: '2026-11-30'
+  note: 'site unreachable: ConnectError'
+- id: ekathimerini
+  name: eKathimerini
+  site: https://www.ekathimerini.com
+  type: rss
+  feed_url: https://www.ekathimerini.com/infeeds/rss/nx-rss-feed.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: GR
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: kathimerini
+  name: Kathimerini
+  site: https://www.kathimerini.gr
+  type: rss
+  feed_url: https://www.kathimerini.gr/infeeds/rss/nx-rss-feed.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: el
+  country: GR
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: naftemporiki
+  name: Naftemporiki
+  site: https://www.naftemporiki.gr
+  type: rss
+  feed_url: https://www.naftemporiki.gr/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: el
+  country: GR
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: capital-gr
+  name: Capital.gr
+  site: https://www.capital.gr
+  type: rss
+  feed_url: https://www.capital.gr/api/tags/all/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: el
+  country: GR
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: ot-gr
+  name: OT.gr (Oikonomikos Taxydromos)
+  site: https://www.ot.gr
+  type: rss
+  feed_url: https://www.ot.gr/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: el
+  country: GR
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: newmoney-gr
+  name: Newmoney
+  site: https://www.newmoney.gr
+  type: rss
+  feed_url: https://www.newmoney.gr/category/roh/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: el
+  country: GR
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: insider-gr
+  name: Insider.gr
+  site: https://www.insider.gr
+  type: rss
+  feed_url: https://www.insider.gr/rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: el
+  country: GR
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: to-vima
+  name: To Vima
+  site: https://www.tovima.gr
+  type: rss
+  feed_url: https://www.tovima.gr/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: el
+  country: GR
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: tovima-english
+  name: To Vima (English)
+  site: https://www.tovima.com
+  type: rss
+  feed_url: https://www.tovima.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GR
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: ta-nea
+  name: Ta Nea
+  site: https://www.tanea.gr
+  type: rss
+  feed_url: https://www.tanea.gr/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: el
+  country: GR
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: in-gr
+  name: in.gr
+  site: https://www.in.gr
+  type: rss
+  feed_url: https://www.in.gr/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: el
+  country: GR
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: efsyn
+  name: Efimerida ton Syntakton
+  site: https://www.efsyn.gr
+  type: rss
+  feed_url: https://www.efsyn.gr/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: el
+  country: GR
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: ertnews
+  name: ERT News
+  site: https://www.ertnews.gr
+  type: rss
+  feed_url: https://www.ertnews.gr/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: el
+  country: GR
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: protothema
+  name: Proto Thema
+  site: https://www.protothema.gr
+  type: rss
+  feed_url: https://www.protothema.gr/rss/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: el
+  country: GR
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: liberal-gr
+  name: Liberal.gr
+  site: https://www.liberal.gr
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: el
+  country: GR
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: greek-reporter
+  name: Greek Reporter
+  site: https://greekreporter.com
+  type: rss
+  feed_url: https://greekreporter.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: GR
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: keep-talking-greece
+  name: Keep Talking Greece
+  site: https://www.keeptalkinggreece.com
+  type: rss
+  feed_url: https://www.keeptalkinggreece.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: GR
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: bank-of-greece
+  name: Bank of Greece - Press Releases
+  site: https://www.bankofgreece.gr/en/news-and-media/press-office/news-list
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  country: GR
+  route:
+  - eu-economy
+  - eu-markets
+  official: true
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: elstat
+  name: Hellenic Statistical Authority (ELSTAT)
+  site: https://www.statistics.gr/en/home
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: en
+  country: GR
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: greek-government
+  name: Greek Prime Minister's Office
+  site: https://www.primeminister.gr/en
+  type: rss
+  feed_url: https://www.primeminister.gr/en/feed
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  country: GR
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: hcmc
+  name: Hellenic Capital Market Commission
+  site: https://www.hcmc.gr/en_US/web/portal
+  type: rss
+  status: dead
+  tier: 2
+  paywall: false
+  lang: en
+  country: GR
+  route:
+  - eu-markets
+  - eu-regulatory
+  official: true
+  checked_at: '2026-11-30'
+  note: 'site unreachable: ConnectError'
+- id: cyprus-mail
+  name: Cyprus Mail
+  site: https://cyprus-mail.com
+  type: rss
+  feed_url: https://cyprus-mail.com/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: CY
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: in-cyprus
+  name: In-Cyprus (Philenews)
+  site: https://in-cyprus.philenews.com
+  type: rss
+  feed_url: https://in-cyprus.philenews.com/feed/
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: CY
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: philenews
+  name: Phileleftheros
+  site: https://www.philenews.com
+  type: rss
+  feed_url: https://www.philenews.com/feed/
+  status: blocked
+  tier: 1
+  paywall: true
+  lang: el
+  country: CY
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: politis-cy
+  name: Politis
+  site: https://politis.com.cy
+  type: rss
+  feed_url: https://politis.com.cy/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: el
+  country: CY
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: financial-mirror
+  name: Financial Mirror
+  site: https://www.financialmirror.com
+  type: rss
+  feed_url: https://www.financialmirror.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: CY
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-27'
+- id: stockwatch-cy
+  name: Stockwatch
+  site: https://www.stockwatch.com.cy/en
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: CY
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: kathimerini-cy
+  name: Kathimerini Cyprus
+  site: https://www.kathimerini.com.cy
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: el
+  country: CY
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: central-bank-of-cyprus
+  name: Central Bank of Cyprus
+  site: https://www.centralbank.cy/en/announcements
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: en
+  country: CY
+  route:
+  - eu-economy
+  - eu-markets
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: cyprus-pio
+  name: Cyprus Press and Information Office
+  site: https://www.pio.gov.cy/en/
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: CY
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: cystat
+  name: Cyprus Statistical Service (CYSTAT)
+  site: https://www.cystat.gov.cy/en
+  type: rss
+  status: dead
+  tier: 2
+  paywall: false
+  lang: en
+  country: CY
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: 'site unreachable: ConnectTimeout'
+- id: n1-serbia
+  name: N1 Srbija
+  site: https://n1info.rs
+  type: rss
+  feed_url: https://n1info.rs/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: sr
+  country: RS
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: rts
+  name: RTS (Radio Television of Serbia)
+  site: https://www.rts.rs
+  type: rss
+  status: dead
+  tier: 1
+  paywall: false
+  lang: sr
+  country: RS
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: 'site unreachable: ConnectTimeout'
+- id: b92
+  name: B92
+  site: https://www.b92.net
+  type: rss
+  feed_url: https://www.b92.net/info/rss/vesti.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: sr
+  country: RS
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: danas
+  name: Danas
+  site: https://www.danas.rs
+  type: rss
+  feed_url: https://www.danas.rs/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: sr
+  country: RS
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: politika
+  name: Politika
+  site: https://www.politika.rs
+  type: rss
+  feed_url: https://www.politika.rs/rss/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: sr
+  country: RS
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: nova-rs
+  name: Nova.rs
+  site: https://nova.rs
+  type: rss
+  feed_url: https://nova.rs/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: sr
+  country: RS
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: vreme
+  name: Vreme
+  site: https://vreme.com
+  type: rss
+  feed_url: https://vreme.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: sr
+  country: RS
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: cins
+  name: CINS (Center for Investigative Journalism of Serbia)
+  site: https://www.cins.rs
+  type: rss
+  feed_url: https://www.cins.rs/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: sr
+  country: RS
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-27'
+- id: krik
+  name: KRIK
+  site: https://www.krik.rs
+  type: rss
+  feed_url: https://www.krik.rs/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: sr
+  country: RS
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-27'
+- id: biznis-rs
+  name: Biznis.rs
+  site: https://biznis.rs
+  type: rss
+  feed_url: https://biznis.rs/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: sr
+  country: RS
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: ekapija
+  name: eKapija
+  site: https://www.ekapija.com
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: sr
+  country: RS
+  route:
+  - eu-economy
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: bloomberg-adria-rs
+  name: Bloomberg Adria (Serbia)
+  site: https://rs.bloombergadria.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: sr
+  country: RS
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: startit
+  name: Startit
+  site: https://startit.rs
+  type: rss
+  feed_url: https://startit.rs/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: sr
+  country: RS
+  route:
+  - eu-economy
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: nbs
+  name: National Bank of Serbia
+  site: https://www.nbs.rs/en/
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: en
+  country: RS
+  route:
+  - eu-economy
+  - eu-markets
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: rzs
+  name: Statistical Office of the Republic of Serbia
+  site: https://www.stat.gov.rs/en-us/
+  type: rss
+  feed_url: https://www.stat.gov.rs/en-us/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: RS
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: serbian-government
+  name: Government of Serbia
+  site: https://www.srbija.gov.rs
+  type: rss
+  feed_url: https://www.srbija.gov.rs/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: sr
+  country: RS
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  note: feed has no dates
+- id: klix
+  name: Klix.ba
+  site: https://www.klix.ba
+  type: rss
+  feed_url: https://www.klix.ba/rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: bs
+  country: BA
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: oslobodjenje
+  name: Oslobođenje
+  site: https://www.oslobodjenje.ba
+  type: rss
+  feed_url: https://www.oslobodjenje.ba/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: bs
+  country: BA
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: n1-bih
+  name: N1 BiH
+  site: https://n1info.ba
+  type: rss
+  feed_url: https://n1info.ba/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: bs
+  country: BA
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: radio-sarajevo
+  name: Radio Sarajevo
+  site: https://radiosarajevo.ba
+  type: rss
+  feed_url: https://radiosarajevo.ba/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: bs
+  country: BA
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: nezavisne
+  name: Nezavisne novine
+  site: https://www.nezavisne.com
+  type: rss
+  feed_url: https://www.nezavisne.com/rss/najnovije
+  status: ok
+  tier: 2
+  paywall: false
+  lang: sr
+  country: BA
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: sarajevo-times
+  name: Sarajevo Times
+  site: https://sarajevotimes.com
+  type: rss
+  feed_url: https://sarajevotimes.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: BA
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: capital-ba
+  name: Capital.ba
+  site: https://www.capital.ba
+  type: rss
+  feed_url: https://www.capital.ba/feed/
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: bs
+  country: BA
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: detektor-ba
+  name: Detektor (BIRN BiH)
+  site: https://detektor.ba
+  type: rss
+  feed_url: https://detektor.ba/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: bs
+  country: BA
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: cbbh
+  name: Central Bank of Bosnia and Herzegovina
+  site: https://www.cbbh.ba/?lang=en
+  type: rss
+  feed_url: https://www.cbbh.ba/Feed/Rss/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: BA
+  route:
+  - eu-economy
+  - eu-markets
+  official: true
+  checked_at: '2026-11-30'
+  note: feed has no dates
+- id: vijesti
+  name: Vijesti
+  site: https://www.vijesti.me
+  type: rss
+  feed_url: https://www.vijesti.me/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: sr
+  country: ME
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: cdm
+  name: CdM (Café del Montenegro)
+  site: https://www.cdm.me
+  type: rss
+  feed_url: https://www.cdm.me/feed/
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: sr
+  country: ME
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: rtcg
+  name: RTCG (Radio Television of Montenegro)
+  site: https://www.rtcg.me
+  type: rss
+  feed_url: https://www.rtcg.me/rss/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: sr
+  country: ME
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: feed has no dates
+- id: pobjeda
+  name: Pobjeda
+  site: https://www.pobjeda.me
+  type: rss
+  feed_url: https://rss.pobjeda.me
+  status: ok
+  tier: 2
+  paywall: false
+  lang: sr
+  country: ME
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: bankar-me
+  name: Bankar.me
+  site: https://www.bankar.me
+  type: rss
+  feed_url: https://www.bankar.me/feed/
+  status: dead
+  tier: 2
+  paywall: false
+  lang: sr
+  country: ME
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  last_item_at: '2026-07-14'
+  note: 'stale feed: newest item 2026-07-14'
+- id: cbcg
+  name: Central Bank of Montenegro
+  site: https://www.cbcg.me/en
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: en
+  country: ME
+  route:
+  - eu-economy
+  - eu-markets
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: gov-me
+  name: Government of Montenegro
+  site: https://www.gov.me/en
+  type: rss
+  status: dead
+  tier: 2
+  paywall: false
+  lang: en
+  country: ME
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  note: 'site unreachable: ConnectTimeout'
+- id: mia-mk
+  name: MIA (Macedonian Information Agency)
+  site: https://mia.mk/en
+  type: rss
+  status: dead
+  tier: 1
+  paywall: false
+  lang: en
+  country: MK
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  note: 'site unreachable: ConnectError'
+- id: meta-mk
+  name: Meta.mk
+  site: https://meta.mk/en/
+  type: rss
+  feed_url: https://meta.mk/en/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: MK
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-27'
+- id: sloboden-pecat
+  name: Sloboden Pečat
+  site: https://www.slobodenpecat.mk
+  type: rss
+  feed_url: https://www.slobodenpecat.mk/feed/
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: mk
+  country: MK
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: nova-makedonija
+  name: Nova Makedonija
+  site: https://novamakedonija.com.mk
+  type: rss
+  feed_url: https://novamakedonija.com.mk/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: mk
+  country: MK
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: fokus-mk
+  name: Fokus
+  site: https://fokus.mk
+  type: rss
+  feed_url: https://fokus.mk/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: mk
+  country: MK
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: 360stepeni
+  name: 360 Stepeni
+  site: https://360stepeni.mk
+  type: rss
+  feed_url: https://360stepeni.mk/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: mk
+  country: MK
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: kapital-mk
+  name: Kapital
+  site: https://kapital.mk
+  type: rss
+  feed_url: https://kapital.mk/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: mk
+  country: MK
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: republika-english
+  name: Republika (English)
+  site: https://english.republika.mk
+  type: rss
+  feed_url: https://english.republika.mk/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: MK
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: nbrm
+  name: National Bank of the Republic of North Macedonia
+  site: https://www.nbrm.mk/pocetna-en.nspx
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: MK
+  route:
+  - eu-economy
+  - eu-markets
+  official: true
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: top-channel
+  name: Top Channel
+  site: https://top-channel.tv
+  type: rss
+  feed_url: https://top-channel.tv/feed/
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: sq
+  country: AL
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: balkanweb
+  name: BalkanWeb
+  site: https://www.balkanweb.com
+  type: rss
+  feed_url: https://www.balkanweb.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: sq
+  country: AL
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: euronews-albania
+  name: Euronews Albania
+  site: https://euronews.al
+  type: rss
+  feed_url: https://euronews.al/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: sq
+  country: AL
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: exit-news
+  name: Exit News
+  site: https://exit.al/en/
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: AL
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: monitor-al
+  name: Monitor
+  site: https://www.monitor.al
+  type: rss
+  feed_url: https://www.monitor.al/feed/
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: sq
+  country: AL
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: panorama-al
+  name: Panorama
+  site: https://www.panorama.com.al
+  type: rss
+  feed_url: https://www.panorama.com.al/feed/
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: sq
+  country: AL
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: reporter-al
+  name: Reporter.al (BIRN Albania)
+  site: https://www.reporter.al
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: sq
+  country: AL
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: albanian-daily-news
+  name: Albanian Daily News
+  site: https://albaniandailynews.com
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: en
+  country: AL
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: bank-of-albania
+  name: Bank of Albania
+  site: https://www.bankofalbania.org/home/
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: en
+  country: AL
+  route:
+  - eu-economy
+  - eu-markets
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: koha
+  name: Koha
+  site: https://www.koha.net
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: sq
+  country: XK
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: prishtina-insight
+  name: Prishtina Insight
+  site: https://prishtinainsight.com
+  type: rss
+  feed_url: https://prishtinainsight.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: XK
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: telegrafi
+  name: Telegrafi
+  site: https://telegrafi.com
+  type: rss
+  feed_url: https://telegrafi.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: sq
+  country: XK
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: gazeta-express
+  name: Gazeta Express
+  site: https://www.gazetaexpress.com
+  type: rss
+  feed_url: https://www.gazetaexpress.com/feed/
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: sq
+  country: XK
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: kallxo
+  name: Kallxo
+  site: https://kallxo.com
+  type: rss
+  feed_url: https://kallxo.com/feed/
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: sq
+  country: XK
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: kosovo-2-0
+  name: Kosovo 2.0
+  site: https://kosovotwopointzero.com/en/
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: en
+  country: XK
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: ekonomia-online
+  name: Ekonomia Online
+  site: https://ekonomiaonline.com
+  type: rss
+  feed_url: https://ekonomiaonline.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: sq
+  country: XK
+  route:
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: central-bank-of-kosovo
+  name: Central Bank of the Republic of Kosovo
+  site: https://bqk-kos.org/?lang=en
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: en
+  country: XK
+  route:
+  - eu-economy
+  - eu-markets
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: sigmalive
+  name: Sigmalive
+  site: https://www.sigmalive.com
+  type: rss
+  feed_url: https://www.sigmalive.com/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: el
+  country: CY
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: cyprus-times
+  name: Cyprus Times
+  site: https://cyprustimes.com
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: el
+  country: CY
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: alphanews-cy
+  name: Alphanews.live
+  site: https://www.alphanews.live
+  type: rss
+  feed_url: https://www.alphanews.live/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: el
+  country: CY
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: reporter-cy
+  name: Reporter.com.cy
+  site: https://www.reporter.com.cy
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: el
+  country: CY
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: knews-cy
+  name: Kathimerini Cyprus (English)
+  site: https://knews.kathimerini.com.cy/en
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: CY
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  note: site HTTP 404
+- id: economy-today-cy
+  name: Economy Today
+  site: https://www.economytoday.com.cy
+  type: rss
+  feed_url: https://www.economytoday.com.cy/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: el
+  country: CY
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: dan-me
+  name: Dan
+  site: https://www.dan.co.me
+  type: rss
+  feed_url: https://www.dan.co.me/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: sr
+  country: ME
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: standard-me
+  name: Standard
+  site: https://www.standard.co.me
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: sr
+  country: ME
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: mina-business
+  name: MINA Business
+  site: https://mina-business.com
+  type: rss
+  status: dead
+  tier: 3
+  paywall: false
+  lang: sr
+  country: ME
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  note: 'site unreachable: ConnectError'
+- id: investitor-me
+  name: Investitor
+  site: https://investitor.me
+  type: rss
+  feed_url: https://investitor.me/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: sr
+  country: ME
+  route:
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: shqiptarja
+  name: Shqiptarja.com
+  site: https://shqiptarja.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: sq
+  country: AL
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: gazeta-tema
+  name: Gazeta Tema
+  site: https://www.gazetatema.net
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: sq
+  country: AL
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: lapsi-al
+  name: Lapsi.al
+  site: https://lapsi.al
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: sq
+  country: AL
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: tirana-times
+  name: Tirana Times
+  site: https://www.tiranatimes.com
+  type: rss
+  feed_url: https://www.tiranatimes.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: AL
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: a2-cnn
+  name: A2 CNN
+  site: https://a2news.com
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: sq
+  country: AL
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: report-tv
+  name: Report TV
+  site: https://report-tv.al
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: sq
+  country: AL
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: ata-al
+  name: ATA (Albanian Telegraphic Agency)
+  site: https://ata.gov.al
+  type: rss
+  feed_url: https://ata.gov.al/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: sq
+  country: AL
+  route:
+  - eu-politics
+  - eu-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: albania-government
+  name: Albanian Prime Minister's Office
+  site: https://kryeministria.al
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: sq
+  country: AL
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: kosova-press
+  name: KosovaPress
+  site: https://kosovapress.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: sq
+  country: XK
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: site rate limited (HTTP 429) during the check; retry later
+- id: reporteri
+  name: Reporteri
+  site: https://reporteri.net
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: sq
+  country: XK
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: insajderi
+  name: Insajderi
+  site: https://insajderi.org
+  type: rss
+  feed_url: https://insajderi.org/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: sq
+  country: XK
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: indeksonline
+  name: Indeksonline
+  site: https://indeksonline.net
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: sq
+  country: XK
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: kosovo-online
+  name: Kosovo Online
+  site: https://www.kosovo-online.com
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: sr
+  country: XK
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: nacionale
+  name: Nacionale
+  site: https://nacionale.com
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: sq
+  country: XK
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: site HTTP 403
