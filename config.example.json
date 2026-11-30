@@ -81,6 +81,7 @@
       "br-markets", "br-economy", "br-fintech", "br-regulatory", "br-politics", "br-tech-startups",
       "us-markets", "us-economy-fed", "us-regulatory", "us-politics",
       "eu-markets", "eu-economy", "eu-regulatory", "eu-politics",
+      "apac-economy", "apac-tech", "apac-politics",
       "global-fintech-crypto", "global-tech-ai", "global-macro",
       "startups-vc", "climate-energy", "science", "health", "culture",
       "br-sports", "us-sports", "eu-sports"
@@ -89,6 +90,7 @@
       "brazil": { "profiles": ["br-markets", "br-economy", "br-fintech", "br-regulatory", "br-politics", "br-tech-startups"] },
       "us": { "profiles": ["us-markets", "us-economy-fed", "us-regulatory", "us-politics"] },
       "europe": { "profiles": ["eu-markets", "eu-economy", "eu-regulatory", "eu-politics"] },
+      "apac": { "profiles": ["apac-economy", "apac-tech", "apac-politics"] },
       "global": { "profiles": ["global-fintech-crypto", "global-tech-ai", "global-macro"] },
       "topics": { "profiles": ["startups-vc", "climate-energy", "science", "health", "culture"] },
       "sports": { "profiles": ["br-sports", "us-sports", "eu-sports"] }

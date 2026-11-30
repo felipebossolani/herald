@@ -365,6 +365,7 @@ herald/
 │   ├── br-news.yaml     br-regional.yaml   # regional papers + state governments, TJs, TCEs
 │   ├── us-markets.yaml  us-fintech.yaml  us-policy.yaml  us-politics.yaml
 │   ├── tech-ai.yaml     global.yaml      communities.yaml
+│   ├── apac.yaml                  # Asia-Pacific: English-language editions + central banks
 │   └── topics.yaml                # science, health, climate/energy, culture, startups/VC
 ├── src/herald/
 │   ├── cli.py                     # argparse: run, history, runs, sources, subscribers, bot, notify preview, dev sink
@@ -459,7 +460,7 @@ Resolution is cheap and deterministic: compute `r` for each candidate
 classification call.
 
 **Categories.** A category is a profile; its front matter `category:` holds the
-region (`brazil`, `us`, `europe`, `global`) or `topics` for subjects followed across regions
+region (`brazil`, `us`, `europe`, `apac`, `global`) or `topics` for subjects followed across regions
 (`science`, `health`, `climate-energy`, `culture`, `startups-vc`), whose sources mix Brazilian and
 global outlets. The categories a deployment follows
 are `profiles.enabled` in `config.json`, written by `herald init` and

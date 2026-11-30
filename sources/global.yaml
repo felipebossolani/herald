@@ -134,7 +134,10 @@
   tier: 3
   paywall: true
   lang: en
-  route: global-macro
+  route:
+  - global-macro
+  - apac-economy
+  - apac-politics
   options:
     allow_undated: true
   checked_at: '2026-11-29'

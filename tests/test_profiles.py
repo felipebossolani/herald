@@ -35,6 +35,9 @@ EXPECTED = {
     "climate-energy",
     "culture",
     "startups-vc",
+    "apac-economy",
+    "apac-tech",
+    "apac-politics",
 }
 
 
