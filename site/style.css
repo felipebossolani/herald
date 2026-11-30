@@ -258,6 +258,50 @@ pre .c {
   color: #a39e94;
 }
 
+/* copy button added by copy.js */
+.codeblock {
+  position: relative;
+  margin: 0 0 1.25rem;
+}
+
+.codeblock pre {
+  margin: 0;
+  padding-right: 5.5rem;
+}
+
+.copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  font: 0.75rem/1 var(--sans);
+  letter-spacing: 0.04em;
+  color: var(--paper);
+  background: transparent;
+  border: 1px solid #a39e94;
+  border-radius: 2px;
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+}
+
+.copy:hover,
+.copy:focus-visible {
+  border-color: var(--paper);
+}
+
+.copy:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* ---------- layout blocks ---------- */
 
 main {

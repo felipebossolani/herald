@@ -40,7 +40,8 @@ class Page(HTMLParser):
         self.meta: dict[str, str] = {}
         self.links: list[tuple[str, str, str]] = []  # (tag, rel, url)
         self.switch: dict[str, str] = {}  # hreflang -> href inside ul.lang
-        self.scripts = 0
+        self.scripts: list[str] = []  # src of each <script>, "" if inline
+        self.code_blocks = 0
         self._in_title = False
         self._in_switch = False
 
@@ -57,7 +58,9 @@ class Page(HTMLParser):
         elif tag == "ul" and "lang" in a.get("class", "").split():
             self._in_switch = True
         elif tag == "script":
-            self.scripts += 1
+            self.scripts.append(a.get("src") or "")
+        elif tag == "pre":
+            self.code_blocks += 1
         if tag == "a" and self._in_switch and a.get("hreflang"):
             self.switch[a["hreflang"]] = a["href"]
         for attr in ("href", "src"):
@@ -135,7 +138,8 @@ def test_Should_ResolveEveryInternalLink_When_PageIsServed(lang, page):
 def test_Should_LoadNothingFromOtherHosts_When_PageIsOpened():
     for source in sorted(SITE.rglob("*.html")):
         p = parse(source)
-        assert p.scripts == 0, source  # no JavaScript at all
+        for src in p.scripts:  # the only JavaScript is the local copy button
+            assert src and resolve(source, src) == (SITE / "copy.js").resolve(), f"{source}: {src!r}"
         for tag, rel, url in p.links:
             if tag != "a" and rel not in {"canonical", "alternate"}:  # loaded: local only
                 assert not urlsplit(url).scheme, f"{source}: {url}"
@@ -143,9 +147,19 @@ def test_Should_LoadNothingFromOtherHosts_When_PageIsOpened():
 
 def test_Should_ContainNoTrackerHosts_When_AnyFileIsScanned():
     for source in sorted(SITE.rglob("*")):
-        if source.suffix not in {".html", ".css"}:
+        if source.suffix not in {".html", ".css", ".js"}:
             continue
         text = source.read_text(encoding="utf-8").lower()
         for host in TRACKERS:
             assert host not in text, f"{source}: {host}"
         assert "document.cookie" not in text and "localstorage" not in text
+
+
+def test_Should_OfferACopyButton_When_PageHasACodeBlock():
+    script = (SITE / "copy.js").read_text(encoding="utf-8")
+    assert "navigator.clipboard" in script and "fetch(" not in script
+    pages = [parse(source) for source in sorted(SITE.rglob("*.html"))]
+    assert any(p.code_blocks for p in pages)
+    for source, p in zip(sorted(SITE.rglob("*.html")), pages, strict=True):
+        if p.code_blocks:
+            assert p.scripts, f"{source}: code block without copy.js"
