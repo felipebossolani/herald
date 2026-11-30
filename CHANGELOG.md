@@ -38,6 +38,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Nordic and Baltic coverage: `sources/europe-nordic-baltic.yaml` with national press in the
   local languages, English editions, central banks and statistics offices of Denmark, Sweden,
   Norway, Finland, Iceland, Estonia, Latvia and Lithuania, routed to the `eu-*` profiles (#67).
+- Germany, Austria, Liechtenstein and Netherlands coverage in `sources/europe-de-nl.yaml`:
+  national and regional press in German and Dutch, tech press, the Bundesbank, DNB, CBS, FMA
+  Austria, WIFO and government releases, routed to the `eu-*` profiles (#65).
 
 ### Changed
 - The `latam-*` and `eu-*` profile rubrics name every covered country (all of Latin America and

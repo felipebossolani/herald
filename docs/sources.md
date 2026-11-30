@@ -38,6 +38,10 @@ Sources live in `sources/*.yaml`, grouped by region and topic. The catalog inclu
   offices where a feed exists (`sources/europe-nordic-baltic.yaml`, routed to the `eu-*`
   profiles; paywalled papers such as Dagens Nyheter, Aftenposten and Helsingin Sanomat are used
   for headline and lede only);
+- German and Dutch-language press from Germany, Austria, Liechtenstein and the Netherlands, plus
+  the Bundesbank, DNB, CBS, FMA Austria and government releases (`sources/europe-de-nl.yaml`;
+  paywalled outlets such as manager magazin, Die Presse and De Telegraaf are used for headline
+  and lede only);
 - official data from central banks, statistics offices and regulators;
 - Latin American papers of record, economic press, central banks and statistics offices of
   Argentina, Mexico, Chile, Colombia, Peru and Uruguay, plus regional outlets
