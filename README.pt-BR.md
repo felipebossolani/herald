@@ -135,7 +135,14 @@ saída em JSON. Ele nunca lê nem guarda as credenciais do CLI.
 - O `claude-code` remove as variáveis `ANTHROPIC_*` do processo filho, então a assinatura é usada
   mesmo que o `.env` também tenha uma chave de API.
 - O Herald precisa rodar **na máquina onde o CLI está logado**, então o GitHub Actions não serve
-  com esses provedores.
+  com esses provedores. Eles também não funcionam dentro da imagem Docker, que não tem um CLI
+  logado: com esses provedores, rode o Herald no host (cron).
+- **Execuções sem supervisão:** o login pelo navegador expira depois de um tempo. Para uma tarefa
+  diária, rode `claude setup-token` uma vez num terminal, guarde o token num arquivo que só você
+  lê, exporte como `CLAUDE_CODE_OAUTH_TOKEN` no script do cron e ligue
+  `"use_oauth_token_env": true` em `ai.scoring` e `ai.enrichment`. Assim o Herald deixa o CLI ler
+  essa variável; ele mesmo nunca lê nem guarda o valor. Sem a opção, a variável é removida como
+  as outras.
 - É para uso pessoal. Os termos da Anthropic reservam o login da assinatura para uso individual;
   um briefing enviado para outras pessoas deve usar chave de API.
 

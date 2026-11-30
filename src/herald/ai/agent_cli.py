@@ -66,11 +66,15 @@ _CLAUDE_ENV_DROP_PREFIXES = ("ANTHROPIC_", "CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CO
 _CLAUDE_ENV_DROP = {"CLAUDE_CODE_API_KEY_FILE_DESCRIPTOR", "NODE_OPTIONS"}
 
 
-def _claude_env() -> dict[str, str]:
+def _claude_env(keep_oauth_token: bool = False) -> dict[str, str]:
+    """The parent environment minus overrides. With `keep_oauth_token` (opt-in), the CLI may
+    read its own long-lived `CLAUDE_CODE_OAUTH_TOKEN` from `claude setup-token`: Herald passes
+    the inherited variable through untouched and never reads or stores its value."""
+    keep = {"CLAUDE_CODE_OAUTH_TOKEN"} if keep_oauth_token else set()
     return {
         k: v
         for k, v in os.environ.items()
-        if k not in _CLAUDE_ENV_DROP and not k.startswith(_CLAUDE_ENV_DROP_PREFIXES)
+        if k in keep or (k not in _CLAUDE_ENV_DROP and not k.startswith(_CLAUDE_ENV_DROP_PREFIXES))
     }
 
 
@@ -101,7 +105,8 @@ class ClaudeCodeLLM(_AgentCLI):
         ]  # fmt: skip
         if self.s.effort:
             argv += ["--effort", self.s.effort]
-        raw = await _run(argv, user, self.s.timeout_s, self._workdir.name, _claude_env())
+        env = _claude_env(self.s.use_oauth_token_env)
+        raw = await _run(argv, user, self.s.timeout_s, self._workdir.name, env)
         return parse_claude_output(raw, self.model)
 
 

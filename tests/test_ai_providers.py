@@ -100,6 +100,7 @@ def _fake_cli(tmp_path: Path, name: str, output_file: Path) -> Path:
         f'printf "%s\\n" "$@" > "{tmp_path}/argv"\n'
         f'cat > "{tmp_path}/stdin"\n'
         f'echo "${{ANTHROPIC_API_KEY:-unset}}" > "{tmp_path}/env"\n'
+        f'echo "${{CLAUDE_CODE_OAUTH_TOKEN:-unset}}" > "{tmp_path}/oauth"\n'
         f'cat "{output_file}"\n'
     )
     script.chmod(script.stat().st_mode | stat.S_IEXEC)
@@ -122,6 +123,19 @@ async def test_Should_RunClaudeWithoutToolsOrApiKey_When_ClaudeCodeProvider(tmp_
     assert (tmp_path / "stdin").read_text() == "USER ITEMS"
     assert (tmp_path / "env").read_text().strip() == "unset"
     assert json.loads(c.text) == {"score": 7}
+
+
+async def test_Should_PassSetupToken_OnlyWhenOptedIn(tmp_path, monkeypatch):
+    _fake_cli(tmp_path, "claude", FIX / "claude_code.json")
+    monkeypatch.setenv("PATH", f"{tmp_path}{os.pathsep}{os.environ['PATH']}")
+    monkeypatch.setenv("CLAUDE_CODE_OAUTH_TOKEN", "long-lived")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "still-dropped")
+    await make_llm(ModelSettings(provider="claude-code")).complete("S", "U")
+    assert (tmp_path / "oauth").read_text().strip() == "unset"
+    s = ModelSettings(provider="claude-code", use_oauth_token_env=True)
+    await make_llm(s).complete("S", "U")
+    assert (tmp_path / "oauth").read_text().strip() == "long-lived"
+    assert (tmp_path / "env").read_text().strip() == "unset"
 
 
 async def test_Should_RunCodexSandboxedWithoutShell_When_CodexProvider(tmp_path, monkeypatch):

@@ -37,7 +37,8 @@ own topics.
   - never fetch through subscription-gated or paid endpoints.
 - Subscription AI providers (`claude-code`, `codex`) run the unmodified CLI as a subprocess with
   tools disabled. Never read, store or forward CLI/OAuth credentials, and never imitate an official
-  client.
+  client. The one exception is opt-in (`use_oauth_token_env`): the inherited
+  `CLAUDE_CODE_OAUTH_TOKEN` from `claude setup-token` is left in the child environment, unread.
 - Tests use recorded fixtures under `tests/fixtures/`. There is no live network in tests or CI.
   Every source plugin and provider gets a test.
 - Secrets come from `.env` / environment through `${VAR}` interpolation. Redact them from errors,

@@ -166,6 +166,9 @@ class ModelSettings(BaseModel):
     max_tokens: int = 8000  # leave room for reasoning tokens on thinking models
     effort: Literal["low", "medium", "high", "xhigh", "max"] | None = None
     timeout_s: float = 120
+    # claude-code only: let the CLI read CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`)
+    # for unattended runs. Off by default: the variable is stripped like other auth overrides.
+    use_oauth_token_env: bool = False
     # stage specific
     batch_size: int = 25
     concurrency: int = 4
