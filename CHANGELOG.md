@@ -62,6 +62,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
   press in local languages, Latin American, Canadian, Australian and New Zealand tech and startup
   outlets, routed to `global-tech-ai`, `startups-vc`, `latam-tech` and `apac-tech`, with
   Australian and New Zealand startup press also in `oceania-economy` (#89).
+- German README (`README.de.md`), linked from the language switcher of every README (#83).
 
 ### Changed
 - The `latam-*` and `eu-*` profile rubrics name every covered country (all of Latin America and

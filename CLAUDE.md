@@ -4,11 +4,12 @@ Herald is an AI-curated daily briefing (Python 3.12, uv). Design: `docs/architec
 
 ## READMEs and docs/ are part of every change
 
-The READMEs are the front page; the reference lives in `docs/`. There are two READMEs and they
-must stay equivalent:
+The READMEs are the front page; the reference lives in `docs/`. `README.md` is the canonical
+English one; every other README is a full translation of it, and all of them must stay equivalent:
 
 - `README.md`: English, canonical
-- `README.pt-BR.md`: Brazilian Portuguese, a full translation of `README.md`
+- `README.pt-BR.md`: Brazilian Portuguese
+- `README.de.md`: German
 
 The reference guides are English only: `docs/getting-started.md`, `docs/configuration.md`,
 `docs/providers.md`, `docs/channels.md`, `docs/scheduling.md`, `docs/sources.md`, `docs/mcp.md`,
@@ -16,7 +17,7 @@ The reference guides are English only: `docs/getting-started.md`, `docs/configur
 material there, not in the READMEs.
 
 Whenever a change affects what a user sees or does, update the matching guide in `docs/` and, if
-the front page mentions it (headline numbers, channels, providers, quick start), both READMEs, in
+the front page mentions it (headline numbers, channels, providers, quick start), every README, in
 the same commit:
 
 - CLI commands or flags, including onboarding (`herald init`) and `herald categories`
@@ -27,15 +28,16 @@ the same commit:
 - privacy behavior
 
 Before finishing any task, check whether the READMEs and `docs/` still describe reality. Never
-let the two READMEs drift apart: same sections, same order, same examples
-(`tests/test_readme_docs.py` checks the headings and every relative link). Keep technical
-identifiers (commands, keys, file names) untranslated. If a change is internal only, say so
-instead of editing them.
+let the READMEs drift apart: same sections, same order, same examples, and the same language
+switcher line listing every README (`tests/test_readme_docs.py` checks the headings, the
+switcher and every relative link). A new translation goes in `LANGUAGES` in that test. Keep
+technical identifiers (commands, keys, file names) untranslated. If a change is internal only,
+say so instead of editing them.
 
 ## Rules
 
-- Code, identifiers, comments, commit messages and docs are in English. Only the Portuguese README
-  and the briefing output are in Portuguese.
+- Code, identifiers, comments, commit messages and docs are in English. Only the translated
+  READMEs are in other languages, and the briefing output is in Portuguese.
 - Keep the design small: no abstraction without a second user.
 - Sources:
   - respect robots.txt (on every redirect hop) and rate limits, and send the descriptive

@@ -1,11 +1,24 @@
-"""The READMEs are the front page, docs/ holds the reference: both READMEs match, no link is broken."""
+"""The READMEs are the front page, docs/ holds the reference: all READMEs match, no link is broken."""
 
 import re
 import unicodedata
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+import pytest
+
 ROOT = Path(__file__).resolve().parent.parent
+# Every README in switcher order, with the name its language goes by in the switcher line.
+LANGUAGES = {
+    "README.md": "English",
+    "README.pt-BR.md": "Português",
+    "README.es.md": "Español",
+    "README.fr.md": "Français",
+    "README.it.md": "Italiano",
+    "README.de.md": "Deutsch",
+}
+READMES = [name for name in LANGUAGES if (ROOT / name).exists()]
+TRANSLATIONS = READMES[1:]
 REPO_URL = "https://github.com/felipebossolani/herald"
 GUIDES = [
     "getting-started",
@@ -26,7 +39,7 @@ HTML_ID = re.compile(r"""<[^>]+\b(?:id|name)="([^"]+)\"""")
 
 
 def markdown_files() -> list[Path]:
-    files = [ROOT / "README.md", ROOT / "README.pt-BR.md", ROOT / "CONTRIBUTING.md"]
+    files = [ROOT / name for name in READMES] + [ROOT / "CONTRIBUTING.md"]
     return files + sorted((ROOT / "docs").rglob("*.md"))
 
 
@@ -68,13 +81,20 @@ def broken(target: Path, fragment: str) -> str | None:
     return None
 
 
-def test_Should_HaveSameSectionCount_When_ReadmesAreCompared():
-    en, pt = h2(ROOT / "README.md"), h2(ROOT / "README.pt-BR.md")
-    assert len(en) == len(pt), f"README.md has {en}, README.pt-BR.md has {pt}"
+def test_Should_KnowEveryReadme_When_TranslationsAreAdded():
+    found = {p.name for p in ROOT.glob("README*.md")}
+    assert found == set(READMES), f"add {sorted(found - set(READMES))} to LANGUAGES"
+
+
+@pytest.mark.parametrize("readme", TRANSLATIONS)
+def test_Should_HaveSameSectionCount_When_ReadmesAreCompared(readme):
+    en, other = h2(ROOT / "README.md"), h2(ROOT / readme)
+    assert len(en) == len(other), f"README.md has {en}, {readme} has {other}"
     assert len(en) >= 5
 
 
-def test_Should_LinkSameTargetsInSameOrder_When_ReadmesAreCompared():
+@pytest.mark.parametrize("readme", TRANSLATIONS)
+def test_Should_LinkSameTargetsInSameOrder_When_ReadmesAreCompared(readme):
     """Same sections in the same order means the same docs/ links, section by section."""
 
     def doc_links_per_section(path: Path) -> list[list[str]]:
@@ -84,9 +104,18 @@ def test_Should_LinkSameTargetsInSameOrder_When_ReadmesAreCompared():
             for s in sections
         ]
 
-    assert doc_links_per_section(ROOT / "README.md") == doc_links_per_section(
-        ROOT / "README.pt-BR.md"
+    assert doc_links_per_section(ROOT / "README.md") == doc_links_per_section(ROOT / readme)
+
+
+@pytest.mark.parametrize("readme", READMES)
+def test_Should_ListEveryReadmeInOrder_When_LanguageSwitcherIsRead(readme):
+    """One switcher line: this README in bold, every other README linked, in LANGUAGES order."""
+    expected = " · ".join(
+        f"<b>{LANGUAGES[name]}</b>" if name == readme else f'<a href="{name}">{LANGUAGES[name]}</a>'
+        for name in READMES
     )
+    text = (ROOT / readme).read_text(encoding="utf-8")
+    assert f'<p align="center">{expected}</p>' in text
 
 
 def test_Should_ResolveEveryRelativeLink_When_ReadmesDocsAndContributingAreRead():
@@ -114,14 +143,14 @@ def test_Should_LinkOnlyExistingFilesAndAnchors_When_SitePointsAtTheRepository()
     assert not problems, "\n".join(problems)
 
 
-def test_Should_LinkEveryGuide_When_ReadmesAreRead():
-    for readme in ("README.md", "README.pt-BR.md"):
-        text = (ROOT / readme).read_text(encoding="utf-8")
-        for guide in GUIDES:
-            assert f"](docs/{guide}.md)" in text, f"{readme} does not link docs/{guide}.md"
+@pytest.mark.parametrize("readme", READMES)
+def test_Should_LinkEveryGuide_When_ReadmesAreRead(readme):
+    text = (ROOT / readme).read_text(encoding="utf-8")
+    for guide in GUIDES:
+        assert f"](docs/{guide}.md)" in text, f"{readme} does not link docs/{guide}.md"
 
 
-def test_Should_KeepReadmeShort_When_ReferenceLivesInDocs():
-    for readme in ("README.md", "README.pt-BR.md"):
-        lines = (ROOT / readme).read_text(encoding="utf-8").count("\n")
-        assert lines < 200, f"{readme} has {lines} lines; move reference material to docs/"
+@pytest.mark.parametrize("readme", READMES)
+def test_Should_KeepReadmeShort_When_ReferenceLivesInDocs(readme):
+    lines = (ROOT / readme).read_text(encoding="utf-8").count("\n")
+    assert lines < 200, f"{readme} has {lines} lines; move reference material to docs/"

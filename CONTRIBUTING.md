@@ -46,10 +46,10 @@ your real `data/`. More in [`docs/development.md`](docs/development.md).
 - **Docs move with the code.** The READMEs are the front page and the reference lives in
   `docs/`. When a change affects what a user sees or does (commands, flags, categories, config
   keys, providers, channels, sources, setup, privacy), update the guide in `docs/` and, if the
-  front page mentions it, both `README.md` and `README.pt-BR.md`, in the same commit. The two
-  READMEs stay equivalent: same sections, same order, same examples.
-- **Language.** Code, comments, commit messages and docs are in English. Only `README.pt-BR.md`
-  and the Portuguese briefing are in Portuguese.
+  front page mentions it, `README.md` and every translated README (`README.*.md`), in the same
+  commit. The READMEs stay equivalent: same sections, same order, same examples.
+- **Language.** Code, comments, commit messages and docs are in English. Only the translated
+  READMEs (`README.*.md`) and the Portuguese briefing are in other languages.
 - **New sources.** Prefer `herald sources add <url>` (it finds the feed and checks robots.txt),
   then `herald sources validate --only <id>` in a container, and regenerate
   `docs/sources-report.md`.
