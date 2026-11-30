@@ -254,15 +254,14 @@ def spectrum_stats(ctx: RunContext, candidates: list[Item], selected: list[Story
 async def send_failure_alert(ctx: RunContext, day, error: Exception) -> None:
     """Tell the operator the briefing did not go out, instead of failing silently."""
     from ..http import redact
+    from ..i18n import LANGUAGES, alert_text
     from ..notify import alert_all
 
     # "***" from redact() would turn into emphasis in chat markup
     detail = redact(f"{type(error).__name__}: {error}")[:500].replace("***", "[redacted]")
-    text = (
-        f"**Herald: the {day} briefing failed** (run {ctx.stats.run_id}).\n\n"
-        f"{detail}\n\n"
-        f"Report: {ctx.cfg.data_dir}/reports/{ctx.stats.run_id}.txt"
-    )
+    run_id = ctx.stats.run_id
+    report = f"{ctx.cfg.data_dir}/reports/{run_id}.txt"
+    text = {lang: alert_text(lang, day, run_id, detail, report) for lang in LANGUAGES}
     try:
         await alert_all(ctx, day, text, detail)
     except Exception as e:  # never mask the original failure

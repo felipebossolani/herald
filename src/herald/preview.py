@@ -36,6 +36,7 @@ import httpx
 from .ai.base import Meter
 from .config import Config
 from .http import Fetcher
+from .i18n import alert_text
 from .models import Brief, RunStats
 from .notify import DeliveryResult
 from .store import SUBSCRIBERS_SCHEMA, Store
@@ -347,12 +348,9 @@ def preview_store(cfg: Config, sample: bool, types: list[str]) -> Store:
 # runner -------------------------------------------------------------------------------------
 
 
-def failure_text(day: date, run_id: str, data_dir: str) -> str:
-    return (
-        f"**Herald: the {day} briefing failed** (run {run_id}).\n\n"
-        f"{SAMPLE_ERROR}\n\n"
-        f"Report: {data_dir}/reports/{run_id}.txt"
-    )
+def failure_text(lang: str, day: date, run_id: str, data_dir: str) -> str:
+    report = f"{data_dir}/reports/{run_id}.txt"
+    return alert_text(lang, day, run_id, SAMPLE_ERROR, report)
 
 
 async def preview(
@@ -432,7 +430,8 @@ async def preview(
                 jobs: list[tuple[str, Any]] = []
                 if alert:
                     if channel or notifier.wants_alerts:
-                        text = failure_text(data.day, ctx.stats.run_id, cfg.data_dir)
+                        code = notifier.languages[0]
+                        text = failure_text(code, data.day, ctx.stats.run_id, cfg.data_dir)
                         jobs.append(("alert", notifier.alert(data.day, text, SAMPLE_ERROR)))
                     else:
                         out(f"\n=== {kind}: alerts are off for this channel, skipped")

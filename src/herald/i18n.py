@@ -338,6 +338,43 @@ PUSH = {
 }
 
 
+# ---- operator failure alert (chat, push, webhook) ---------------------------------------
+
+ALERT = {
+    "pt-BR": {
+        "title": "Herald: o briefing de {date} falhou",
+        "body": "**{title}** (execução {run_id}).\n\n{detail}\n\nRelatório: {report}",
+    },
+    "en": {
+        "title": "Herald: the {date} briefing failed",
+        "body": "**{title}** (run {run_id}).\n\n{detail}\n\nReport: {report}",
+    },
+    "es": {
+        "title": "Herald: falló el informe del {date}",
+        "body": "**{title}** (ejecución {run_id}).\n\n{detail}\n\nDetalles: {report}",
+    },
+    "fr": {
+        "title": "Herald : échec du briefing du {date}",
+        "body": "**{title}** (exécution {run_id}).\n\n{detail}\n\nRapport : {report}",
+    },
+    "it": {
+        "title": "Herald: il briefing del {date} non è andato a buon fine",
+        "body": "**{title}** (esecuzione {run_id}).\n\n{detail}\n\nRapporto: {report}",
+    },
+    "de": {
+        "title": "Herald: Das Briefing vom {date} ist fehlgeschlagen",
+        "body": "**{title}** (Lauf {run_id}).\n\n{detail}\n\nBericht: {report}",
+    },
+}
+
+
+def alert_text(lang: str, day: date, run_id: str, detail: str, report: str) -> str:
+    """The failed-run alert in `lang`; the date stays ISO, like the run report file names."""
+    t = pick(ALERT, lang)
+    title = t["title"].format(date=day.isoformat())
+    return t["body"].format(title=title, run_id=run_id, detail=detail, report=report)
+
+
 # ---- email ------------------------------------------------------------------------------
 
 EMAIL_FOOTER = {

@@ -106,8 +106,13 @@ async def deliver_all(ctx: RunContext, day: date, result: RunResult) -> list[Del
 ALERT_TYPES = {"telegram", "slack", "discord", "matrix", "ntfy", "pushover", "teams", "google_chat"}
 
 
-async def alert_all(ctx: RunContext, day: date, text: str, error: str = "") -> list[DeliveryResult]:
-    """Send a short operator alert (a failed run) to the channels that want alerts."""
+async def alert_all(
+    ctx: RunContext, day: date, text: str | dict[str, str], error: str = ""
+) -> list[DeliveryResult]:
+    """Send a short operator alert (a failed run) to the channels that want alerts. `text` can
+    be one text per language; each channel then gets the one in its first language."""
+    from ..i18n import pick
+
     _load_plugins()
     out: list[DeliveryResult] = []
     for conf in ctx.cfg.notifiers:
@@ -120,7 +125,8 @@ async def alert_all(ctx: RunContext, day: date, text: str, error: str = "") -> l
         if not notifier.wants_alerts:
             continue
         try:
-            res = await notifier.alert(day, text, error)
+            body = pick(text, notifier.languages[0]) if isinstance(text, dict) else text
+            res = await notifier.alert(day, body, error)
         except Exception as e:
             res = DeliveryResult(cls.type, False, redact(f"{type(e).__name__}: {e}"))
         if not res.ok:

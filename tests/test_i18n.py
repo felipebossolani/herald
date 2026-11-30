@@ -64,7 +64,8 @@ def test_Should_RejectUnknownCode_When_ANotifierPicksItsLanguages():
 
 
 @pytest.mark.parametrize(
-    "table", ["RENDER", "SITE", "PUSH", "BOT", "EMAIL_FOOTER", "EMAIL_CONFIRM", "PROMPT_NAMES"]
+    "table",
+    ["RENDER", "SITE", "PUSH", "ALERT", "BOT", "EMAIL_FOOTER", "EMAIL_CONFIRM", "PROMPT_NAMES"],
 )
 def test_Should_TranslateEveryString_When_ALanguageIsSupported(table):
     t = getattr(i18n, table)

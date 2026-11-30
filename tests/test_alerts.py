@@ -40,3 +40,24 @@ async def test_Should_RedactSecretsInAlert(tmp_path):
     text = sent[0][1]["text"]
     assert "2026-11-30" in text and "RuntimeError" in text
     assert "s3cret" not in text and "api_key=[redacted]" in text
+
+
+async def test_Should_WriteTheAlertInEachChannelsLanguage_When_RunFails(tmp_path):
+    sent: list = []
+    ctx = _ctx(tmp_path, sent)
+    ctx.cfg.notifiers[0]["languages"] = ["de", "en"]
+    ctx.cfg.notifiers[2] |= {"enabled": True, "languages": ["fr"]}
+    await send_failure_alert(ctx, date(2026, 11, 30), RuntimeError("boom"))
+    by_host = {host: json.dumps(body, ensure_ascii=False) for host, body in sent}
+    telegram, slack = by_host["api.telegram.org"], by_host["hooks.slack.example"]
+    assert "Herald: Das Briefing vom 2026-11-30 ist fehlgeschlagen" in telegram
+    assert "(Lauf test-run)" in telegram and "Bericht: " in telegram
+    assert "Herald : échec du briefing du 2026-11-30" in slack and "RuntimeError: boom" in slack
+
+
+async def test_Should_WriteTheAlertInPortuguese_When_TheChannelKeepsTheDefaultLanguage(tmp_path):
+    sent: list = []
+    ctx = _ctx(tmp_path, sent)
+    await send_failure_alert(ctx, date(2026, 11, 30), RuntimeError("boom"))
+    assert "Herald: o briefing de 2026-11-30 falhou" in sent[0][1]["text"]
+    assert "Relatório: " in sent[0][1]["text"]
