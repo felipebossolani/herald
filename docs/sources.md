@@ -33,6 +33,11 @@ Sources live in `sources/*.yaml`, grouped by region and topic. The catalog inclu
   offices from Poland, Czechia, Slovakia, Hungary, Romania, Bulgaria, Slovenia, Croatia, Ukraine
   and Moldova, plus independent Belarusian outlets in exile, in their own languages
   (`sources/europe-central-east.yaml`, routed to the `eu-*` profiles);
+- Nordic and Baltic outlets from Denmark, Sweden, Norway, Finland, Iceland, Estonia, Latvia and
+  Lithuania in the local languages plus English editions, with central banks and statistics
+  offices where a feed exists (`sources/europe-nordic-baltic.yaml`, routed to the `eu-*`
+  profiles; paywalled papers such as Dagens Nyheter, Aftenposten and Helsingin Sanomat are used
+  for headline and lede only);
 - official data from central banks, statistics offices and regulators;
 - Latin American papers of record, economic press, central banks and statistics offices of
   Argentina, Mexico, Chile, Colombia, Peru and Uruguay, plus regional outlets
