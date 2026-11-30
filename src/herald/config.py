@@ -60,6 +60,7 @@ class SourcesConfig(BaseModel):
     max_tier: int = 2
     enable: list[str] = Field(default_factory=list)
     disable: list[str] = Field(default_factory=list)
+    states: list[str] = Field(default_factory=list)  # UFs to follow; empty = every state
     tier_caps: dict[str, int] = Field(default_factory=lambda: {"1": 30, "2": 10, "3": 5})
     rate_limit: RateLimit = Field(default_factory=RateLimit)
     user_agent: str = DEFAULT_USER_AGENT

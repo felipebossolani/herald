@@ -26,6 +26,7 @@ class SourceSpec(BaseModel):
     paywall: bool = False
     lang: str = "en"
     country: str | None = None
+    state: str | None = None  # Brazilian UF (e.g. RS) for regional and state-level sources
     route: str | list[str] = "auto"
     spectrum: str | None = None
     max_items: int | None = None
@@ -60,7 +61,11 @@ def load_catalog(cfg: Config) -> list[SourceSpec]:
 
 
 def select_sources(cfg: Config, specs: list[SourceSpec]) -> list[SourceSpec]:
-    """Enabled iff explicitly enabled, or (ok/unchecked, tier <= max_tier, not disabled)."""
+    """Enabled iff explicitly enabled, or (ok/unchecked, tier <= max_tier, not disabled).
+
+    With `sources.states` set, state-tagged sources of other states are skipped and those of
+    the followed states are kept whatever their tier."""
+    states = {st.upper() for st in cfg.sources.states}
     out = []
     for s in specs:
         if s.id in cfg.sources.enable:
@@ -70,7 +75,10 @@ def select_sources(cfg: Config, specs: list[SourceSpec]) -> list[SourceSpec]:
             continue
         if s.status not in ("ok", "unchecked"):
             continue
-        if s.tier > cfg.sources.max_tier:
+        followed = bool(states) and bool(s.state) and s.state.upper() in states
+        if states and s.state and not followed:
+            continue
+        if s.tier > cfg.sources.max_tier and not followed:
             continue
         out.append(s)
     return out

@@ -9,6 +9,7 @@
     "max_tier": 2,
     "enable": [],
     "disable": [],
+    "states": [],
     "tier_caps": { "1": 30, "2": 10, "3": 5 },
     "rate_limit": { "per_host_interval_s": 1.0, "per_host_concurrency": 2, "timeout_s": 20 },
     "full_text": true
