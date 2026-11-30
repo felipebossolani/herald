@@ -69,3 +69,5 @@ job on your own machine.
 - Docker image (runtime and an isolated test stage), GitHub Actions CI, an opt-in daily
   workflow for API-key providers, cron recipe for subscription providers.
 - READMEs in English and Brazilian Portuguese.
+- Project site in English and Brazilian Portuguese (`site/`), deployed with the brand assets,
+  briefings and feeds to GitHub Pages by `.github/workflows/pages.yml`.

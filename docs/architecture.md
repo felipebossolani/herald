@@ -238,6 +238,9 @@ entry's `published` is its day at 00:00 in `timezone`; its `updated` comes from
 unchanged sources rebuild byte for byte while ids stay the page URLs. Content is escaped
 Markdown rendered to HTML; `<a href>` keeps only http(s), mailto and fragments, `<img src>`
 only https.
+`.github/workflows/pages.yml` deploys `site/` (the static project site: plain HTML and CSS,
+no JavaScript, no web fonts, no third-party requests), `docs/brand` as `brand/` and
+`docs/briefings` as `briefings/` to GitHub Pages.
 
 ### 1.11 Deliver and record
 
