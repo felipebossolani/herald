@@ -2,14 +2,22 @@
 
 Herald is an AI-curated daily briefing (Python 3.12, uv). Design: `docs/architecture.md`.
 
-## READMEs are part of every change
+## READMEs and docs/ are part of every change
 
-There are two READMEs and they must stay equivalent:
+The READMEs are the front page; the reference lives in `docs/`. There are two READMEs and they
+must stay equivalent:
 
 - `README.md`: English, canonical
 - `README.pt-BR.md`: Brazilian Portuguese, a full translation of `README.md`
 
-Update **both, in the same commit**, whenever a change affects what a user sees or does:
+The reference guides are English only: `docs/getting-started.md`, `docs/configuration.md`,
+`docs/providers.md`, `docs/channels.md`, `docs/scheduling.md`, `docs/sources.md`, `docs/mcp.md`,
+`docs/development.md`, plus `docs/architecture.md` and `docs/privacy.md`. Keep long reference
+material there, not in the READMEs.
+
+Whenever a change affects what a user sees or does, update the matching guide in `docs/` and, if
+the front page mentions it (headline numbers, channels, providers, quick start), both READMEs, in
+the same commit:
 
 - CLI commands or flags, including onboarding (`herald init`) and `herald categories`
 - categories (profiles), regions or digest groups
@@ -18,12 +26,11 @@ Update **both, in the same commit**, whenever a change affects what a user sees 
 - setup, scheduling, Docker, the GitHub Actions workflows
 - privacy behavior
 
-Before finishing any task, check whether the READMEs still describe reality. Never let the two
-drift apart: same sections, same order, same examples. Keep technical identifiers (commands,
-keys, file names) untranslated. If a change is internal only, say so instead of editing them.
-
-`docs/architecture.md` and `docs/privacy.md` stay in English and follow the same rule for their
-own topics.
+Before finishing any task, check whether the READMEs and `docs/` still describe reality. Never
+let the two READMEs drift apart: same sections, same order, same examples
+(`tests/test_readme_docs.py` checks the headings and every relative link). Keep technical
+identifiers (commands, keys, file names) untranslated. If a change is internal only, say so
+instead of editing them.
 
 ## Rules
 

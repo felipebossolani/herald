@@ -126,6 +126,9 @@ job on your own machine.
 ### Operations
 - Docker image (runtime and an isolated test stage), GitHub Actions CI, an opt-in daily
   workflow for API-key providers, cron recipe for subscription providers.
-- READMEs in English and Brazilian Portuguese.
+- READMEs in English and Brazilian Portuguese as a short front page (sample briefing, channels,
+  why Herald, a Docker quick start); the reference moved to `docs/` (getting started,
+  configuration, providers, channels, scheduling, sources, MCP, development). `CONTRIBUTING.md`,
+  issue templates and a pull request template.
 - Project site in English and Brazilian Portuguese (`site/`), deployed with the brand assets,
   briefings and feeds to GitHub Pages by `.github/workflows/pages.yml`.

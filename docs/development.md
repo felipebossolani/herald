@@ -1,0 +1,51 @@
+# Development
+
+How to run the tests, the local end-to-end harness and how to extend Herald. The contribution
+rules are in [`CONTRIBUTING.md`](../CONTRIBUTING.md); the release steps are in
+[`docs/release-checklist.md`](release-checklist.md).
+
+## Tests
+
+Tests run in an isolated container with no network access. They use recorded fixtures only:
+
+```bash
+docker build --target test -t herald:test .
+docker run --rm --network none herald:test            # ruff check + ruff format --check + pytest
+```
+
+Locally, the same checks are:
+
+```bash
+uv sync
+uv run pytest -q
+uv run ruff check src tests && uv run ruff format src tests
+```
+
+## End-to-end tests (local)
+
+`scripts/e2e-local.sh <channel|all>` starts local stand-ins from
+`docker-compose.e2e.yml` (Mailpit, a Conduit Matrix homeserver, a self-hosted ntfy server and
+`herald dev sink` with HMAC and Standard Webhooks secrets). For each channel (`email`, `matrix`,
+`ntfy`, `webhook-hmac`, `webhook-standard-webhooks`) it runs `herald notify send --sample` with
+only that notifier enabled, checks the delivery through the stand-in's API and prints PASS or
+FAIL. It needs Docker, `curl` and `openssl`, binds to 127.0.0.1 only, cleans up after itself and never runs
+in CI. Channels that need real accounts are listed in
+[`docs/release-checklist.md`](release-checklist.md).
+
+## Extending Herald
+
+**New source type:** subclass `herald.sources.base.Source`, set `type`, implement
+`async fetch(since) -> list[Item]`, decorate it with `@register` and add a fixture-based test.
+
+**New notifier:** subclass `herald.notify.Notifier` and implement `async send(briefing)`.
+
+**New AI provider:** implement `complete()` (see `herald.ai.base.LLM`) and register it in
+`make_llm`.
+
+## Release
+
+Pushing a version tag (`v1.0.0`, `v1.1.0-beta`, ...) runs `.github/workflows/release.yml`: the
+isolated tests first, then the runtime image is published to
+`ghcr.io/felipebossolani/herald:<version>` (and `:latest` for a stable version). Before tagging,
+walk through [`docs/release-checklist.md`](release-checklist.md) and add the version to
+[`CHANGELOG.md`](../CHANGELOG.md).

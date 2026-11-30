@@ -2,7 +2,8 @@
 
 Herald's `webhook` notifier POSTs `herald.event/v1` events. The envelope and both event types
 are described in [`schemas/herald-event-v1.json`](schemas/herald-event-v1.json) (JSON Schema,
-draft 2020-12); configuration is in the README section "Webhook for agents".
+draft 2020-12); configuration is in
+[Channels: Webhook for agents](channels.md#webhook-for-agents).
 
 ## Headers
 
