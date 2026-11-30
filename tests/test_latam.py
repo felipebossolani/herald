@@ -83,9 +83,9 @@ def test_Should_FollowLatam_When_OnboardingWithCategoriesFlag(tmp_path, monkeypa
 
 
 def test_Should_PlaceEveryLatamCategoryInTheDigestOrderAndLatamGroup(cfg):
-    assert set(LATAM) <= set(cfg.digest.profile_order)
+    assert set(LATAM) <= set(cfg.digest.section_order)
     assert cfg.digest.groups["latam"].profiles == [
-        p for p in cfg.digest.profile_order if p in LATAM
+        p for p in cfg.digest.section_order if p in LATAM
     ]
 
 

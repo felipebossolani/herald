@@ -76,8 +76,8 @@ def test_Should_FollowMea_When_OnboardingWithCategoriesFlag(tmp_path, monkeypatc
 
 
 def test_Should_PlaceEveryMeaProfileInTheDigestOrderAndMeaGroup(cfg):
-    assert set(MEA) <= set(cfg.digest.profile_order)
-    assert cfg.digest.groups["mea"].profiles == [p for p in cfg.digest.profile_order if p in MEA]
+    assert set(MEA) <= set(cfg.digest.section_order)
+    assert cfg.digest.groups["mea"].profiles == [p for p in cfg.digest.section_order if p in MEA]
 
 
 def test_Should_RouteEveryMeaSourceToValidProfilesWithValidTierAndStatus(cats, catalog):

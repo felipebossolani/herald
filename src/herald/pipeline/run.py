@@ -187,7 +187,7 @@ def stage_render(
             lang,
             briefs,
             ctx.profiles,
-            ctx.cfg.digest.profile_order,
+            ctx.cfg.digest.section_order,
             ctx.stats,
             upcoming,
             ctx.cfg.timezone,

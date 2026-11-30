@@ -1,8 +1,10 @@
 import json
+import logging
 
 import pytest
 
-from herald.config import interpolate, load_config, require
+from herald import config
+from herald.config import DigestConfig, interpolate, load_config, require
 
 
 def test_Should_ExpandVarsAndDefaults_When_Interpolating(monkeypatch):
@@ -35,3 +37,25 @@ def test_Should_ValidateExampleConfig():
 
     cfg = load_config(Path(__file__).parent.parent / "config.example.json")
     assert cfg.output.languages == ["pt-BR", "en"]
+
+
+def test_Should_ReadSectionOrder_When_ConfigUsesNewKey():
+    cfg = DigestConfig.model_validate({"section_order": ["br-markets", "us-markets"]})
+    assert cfg.section_order == ["br-markets", "us-markets"]
+
+
+def test_Should_ReadLegacyProfileOrderOnceWithWarning_When_ConfigUsesOldKey(monkeypatch, caplog):
+    monkeypatch.setattr(config, "_warned_profile_order", False)
+    with caplog.at_level(logging.WARNING, logger="herald.config"):
+        first = DigestConfig.model_validate({"profile_order": ["br-markets"]})
+        second = DigestConfig.model_validate({"profile_order": ["us-markets"]})
+    assert first.section_order == ["br-markets"]
+    assert second.section_order == ["us-markets"]
+    warnings = [r for r in caplog.records if "profile_order is deprecated" in r.getMessage()]
+    assert len(warnings) == 1
+
+
+def test_Should_PreferSectionOrder_When_BothKeysPresent(monkeypatch):
+    monkeypatch.setattr(config, "_warned_profile_order", True)
+    cfg = DigestConfig.model_validate({"section_order": ["new"], "profile_order": ["old"]})
+    assert cfg.section_order == ["new"]

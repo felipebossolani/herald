@@ -70,9 +70,9 @@ def test_Should_FollowTopics_When_OnboardingWithCategoriesFlag(tmp_path, monkeyp
 
 
 def test_Should_PlaceEveryTopicInTheDigestOrderAndTopicsGroup(cfg):
-    assert set(TOPICS) <= set(cfg.digest.profile_order)
+    assert set(TOPICS) <= set(cfg.digest.section_order)
     assert cfg.digest.groups["topics"].profiles == [
-        p for p in cfg.digest.profile_order if p in TOPICS
+        p for p in cfg.digest.section_order if p in TOPICS
     ]
 
 

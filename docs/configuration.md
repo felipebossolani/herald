@@ -64,7 +64,7 @@ filled in this order:
 
 The shipped profiles are the 34 categories listed in
 [Categories](#categories). To add a category, add a profile file with a
-`category:` region (`brazil`, `latam`, `us`, `europe`, `apac`, `mea`, `global`, `topics`). Then add it to `digest.profile_order` and
+`category:` region (`brazil`, `latam`, `us`, `europe`, `apac`, `mea`, `global`, `topics`). Then add it to `digest.section_order` and
 to a digest group.
 
 **Watchlists** in `config.json` cover B3/US tickers, companies, people and keywords. Matching
@@ -107,7 +107,7 @@ facts common to the coverage and attribute claims.
 | `watchlists` | Tickers, companies, people, keywords; CVM/SEC filings |
 | `prefilter`, `embeddings`, `cluster`, `routing` | The cheap relevance stage and clustering |
 | `ai.scoring`, `ai.enrichment`, `ai.pricing` | Providers, models, price table for the cost report |
-| `digest` | Briefing size (`max_items`, `"auto"` by default), per-category floor (`min_per_category`), section order, Brazil/Latin America/US/Europe/Asia-Pacific/Middle East and Africa/global/topics/sports groups (optional caps), diversity |
+| `digest` | Briefing size (`max_items`, `"auto"` by default), per-category floor (`min_per_category`), section order (`section_order`; the old `profile_order` key still works but logs a deprecation warning), Brazil/Latin America/US/Europe/Asia-Pacific/Middle East and Africa/global/topics/sports groups (optional caps), diversity |
 | `output` | Languages (`["pt-BR", "en"]`) and the primary language |
 | `history` | Repeat-suppression window and retention |
 | `calendars` | Upcoming-section providers, Copom dates, manual events |
