@@ -51,8 +51,10 @@ def test_Should_IssueNewToken_When_UnsubscribedAddressSignsUpAgain(tmp_path):
 def test_Should_KeepFtsIndexInSync_When_StoryIsRepublishedSameDay(tmp_path):
     store = Store(tmp_path / "herald.db")
     row = {"story_id": "s1", "profile": "p", "url": "u", "canonical_url": "u", "sources": []}
-    store.record_published("r1", "2026-11-29", [{**row, "headline_pt": "Antigo título"}])
-    store.record_published("r2", "2026-11-29", [{**row, "headline_pt": "Novo título"}])
+    old = {"pt-BR": {"headline": "Antigo título", "summary": ""}}
+    new = {"pt-BR": {"headline": "Novo título", "summary": ""}}
+    store.record_published("r1", "2026-11-29", [{**row, "texts": old}])
+    store.record_published("r2", "2026-11-29", [{**row, "texts": new}])
     assert store.search_history("Antigo", days=3650) == []
     assert len(store.search_history("Novo", days=3650)) == 1
     assert store.db.execute("INSERT INTO published_fts(published_fts) VALUES('integrity-check')")

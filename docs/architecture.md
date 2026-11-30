@@ -808,15 +808,20 @@ class RunStats(BaseModel):
 runs(id TEXT PK, started_at, finished_at, status, window_hours, stats_json)
 run_stages(run_id, stage, payload_json, PRIMARY KEY(run_id, stage))  -- MCP replay
 published(story_id TEXT, run_id, date, profile, url, canonical_url,
-          headline_pt, headline_en, summary_pt, summary_en,
-          sources_json, score, embedding BLOB, PRIMARY KEY(story_id, date))
-published_fts USING fts5(headline_pt, headline_en, summary_pt, summary_en,
-                         content='published')
+          sources_json, score, embedding BLOB, published_at,
+          texts_json,                       -- {lang: {headline, summary}}, every output language
+          PRIMARY KEY(story_id, date))
+published_fts USING fts5(headlines, summaries)  -- all languages of a row, same rowid
 score_cache(item_id, profile, prompt_hash, score, reason, created_at,
             PRIMARY KEY(item_id, profile, prompt_hash))
 subscribers(email PK, status, language, created_at, consent_at, consent_source, token,
             unsubscribed_at, bounced_at)   -- status: pending | active | unsubscribed | bounced
 ```
+
+A database written before per-language history (four columns `headline_pt`, `headline_en`,
+`summary_pt`, `summary_en`) is migrated in place the first time it is opened, in one
+transaction: the text moves into `texts_json` under `pt-BR` and `en`, and the index is rebuilt,
+so old stories stay searchable.
 
 Retention: `published` kept `history.retention_days`; `run_stages` kept 7
 days; `score_cache` 3 days; pending subscribers 7 days, unsubscribed and bounced records 30 days

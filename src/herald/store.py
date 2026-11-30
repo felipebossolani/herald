@@ -35,31 +35,64 @@ CREATE TABLE IF NOT EXISTS run_stages (
 );
 CREATE TABLE IF NOT EXISTS published (
     story_id TEXT, run_id TEXT, date TEXT, profile TEXT, url TEXT, canonical_url TEXT,
-    headline_pt TEXT, headline_en TEXT, summary_pt TEXT, summary_en TEXT,
-    sources_json TEXT, score REAL, embedding BLOB, published_at TEXT,
+    sources_json TEXT, score REAL, embedding BLOB, published_at TEXT, texts_json TEXT,
     PRIMARY KEY (story_id, date)
 );
 CREATE INDEX IF NOT EXISTS published_url ON published(canonical_url);
 CREATE INDEX IF NOT EXISTS published_date ON published(date);
-CREATE VIRTUAL TABLE IF NOT EXISTS published_fts USING fts5(
-    headline_pt, headline_en, summary_pt, summary_en,
-    content='published', tokenize='unicode61 remove_diacritics 2'
-);
-CREATE TRIGGER IF NOT EXISTS published_ai AFTER INSERT ON published BEGIN
-    INSERT INTO published_fts(rowid, headline_pt, headline_en, summary_pt, summary_en)
-    VALUES (new.rowid, new.headline_pt, new.headline_en, new.summary_pt, new.summary_en);
-END;
-CREATE TRIGGER IF NOT EXISTS published_ad AFTER DELETE ON published BEGIN
-    INSERT INTO published_fts(published_fts, rowid, headline_pt, headline_en, summary_pt,
-        summary_en)
-    VALUES ('delete', old.rowid, old.headline_pt, old.headline_en, old.summary_pt,
-        old.summary_en);
-END;
 CREATE TABLE IF NOT EXISTS state (key TEXT PRIMARY KEY, value TEXT);
 CREATE TABLE IF NOT EXISTS score_cache (
     item_id TEXT, profile TEXT, prompt_hash TEXT, score REAL, reason TEXT, created_at TEXT,
     PRIMARY KEY (item_id, profile, prompt_hash)
 );
+"""
+
+# Full-text index over the headlines and summaries of every language in `texts_json`
+# ({lang: {"headline", "summary"}}); one index row per published row, same rowid.
+HISTORY_INDEX = """
+CREATE VIRTUAL TABLE IF NOT EXISTS published_fts USING fts5(
+    headlines, summaries, tokenize='unicode61 remove_diacritics 2'
+);
+CREATE TRIGGER IF NOT EXISTS published_ai AFTER INSERT ON published BEGIN
+    INSERT INTO published_fts(rowid, headlines, summaries)
+    SELECT new.rowid, group_concat(json_extract(value, '$.headline'), ' '),
+        group_concat(json_extract(value, '$.summary'), ' ')
+    FROM json_each(coalesce(new.texts_json, '{}'));
+END;
+CREATE TRIGGER IF NOT EXISTS published_ad AFTER DELETE ON published BEGIN
+    DELETE FROM published_fts WHERE rowid = old.rowid;
+END;
+"""
+
+# Databases written before per-language history had four fixed columns: headline_pt/summary_pt
+# (pt-BR, or the first output language) and headline_en/summary_en (en, or the first one). Their
+# text moves into `texts_json` under `pt-BR` and `en`, and the index is rebuilt, in one
+# transaction.
+MIGRATE_LANGUAGE_COLUMNS = f"""
+BEGIN;
+DROP TRIGGER IF EXISTS published_ai;
+DROP TRIGGER IF EXISTS published_ad;
+DROP TABLE IF EXISTS published_fts;
+ALTER TABLE published ADD COLUMN texts_json TEXT;
+UPDATE published SET texts_json = CASE
+    WHEN coalesce(headline_pt, '') || coalesce(summary_pt, '') || coalesce(headline_en, '')
+        || coalesce(summary_en, '') = '' THEN '{{}}'
+    ELSE json_object(
+        'pt-BR', json_object('headline', coalesce(headline_pt, ''),
+            'summary', coalesce(summary_pt, '')),
+        'en', json_object('headline', coalesce(headline_en, ''),
+            'summary', coalesce(summary_en, '')))
+    END;
+ALTER TABLE published DROP COLUMN headline_pt;
+ALTER TABLE published DROP COLUMN headline_en;
+ALTER TABLE published DROP COLUMN summary_pt;
+ALTER TABLE published DROP COLUMN summary_en;
+{HISTORY_INDEX}
+INSERT INTO published_fts(rowid, headlines, summaries)
+    SELECT p.rowid, group_concat(json_extract(t.value, '$.headline'), ' '),
+        group_concat(json_extract(t.value, '$.summary'), ' ')
+    FROM published p, json_each(p.texts_json) t GROUP BY p.rowid;
+COMMIT;
 """
 
 
@@ -87,7 +120,14 @@ class Store:
         self.db.row_factory = sqlite3.Row
         # REPLACE must fire the FTS delete trigger, or the index keeps stale rows
         self.db.execute("PRAGMA recursive_triggers=ON")
-        self.db.executescript(SCHEMA)
+        if "headline_pt" in {r[1] for r in self.db.execute("PRAGMA table_info(published)")}:
+            try:
+                self.db.executescript(MIGRATE_LANGUAGE_COLUMNS)
+            except sqlite3.Error:
+                if self.db.in_transaction:
+                    self.db.rollback()
+                raise
+        self.db.executescript(SCHEMA + HISTORY_INDEX)
         # personal data lives in its own file so it can be kept out of caches/backups
         subs_path = ":memory:" if str(path) == ":memory:" else self.path.with_name("subscribers.db")
         self.subs = _connect(subs_path)
@@ -157,12 +197,13 @@ class Store:
 
     # history --------------------------------------------------------------
     def record_published(self, run_id: str, day: str, rows: list[dict[str, Any]]) -> None:
+        """Rows carry `texts`: {lang: {"headline", "summary"}} for each output language."""
         for r in rows:
             emb = r.get("embedding")
             self.db.execute(
                 "INSERT OR REPLACE INTO published (story_id, run_id, date, profile, url, "
-                "canonical_url, headline_pt, headline_en, summary_pt, summary_en, sources_json, "
-                "score, embedding, published_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                "canonical_url, texts_json, sources_json, score, embedding, published_at) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                 (
                     r["story_id"],
                     run_id,
@@ -170,10 +211,7 @@ class Store:
                     r["profile"],
                     r["url"],
                     r["canonical_url"],
-                    r.get("headline_pt", ""),
-                    r.get("headline_en", ""),
-                    r.get("summary_pt", ""),
-                    r.get("summary_en", ""),
+                    json.dumps(r.get("texts", {}), ensure_ascii=False),
                     json.dumps(r.get("sources", [])),
                     r.get("score"),
                     np.asarray(emb, dtype=np.float32).tobytes() if emb is not None else None,
@@ -207,8 +245,8 @@ class Store:
             return []
         fts_query = " OR ".join(f'"{t}"' for t in terms)
         sql = (
-            "SELECT p.story_id, p.date, p.profile, p.url, p.headline_pt, p.headline_en, "
-            "p.summary_pt, p.summary_en, p.score FROM published_fts f "
+            "SELECT p.story_id, p.date, p.profile, p.url, p.texts_json, p.score "
+            "FROM published_fts f "
             "JOIN published p ON p.rowid = f.rowid "
             "WHERE published_fts MATCH ? AND p.date >= ?"
         )
@@ -218,7 +256,10 @@ class Store:
             args.append(profile)
         sql += " ORDER BY bm25(published_fts) LIMIT ?"
         args.append(limit)
-        return [dict(r) for r in self.db.execute(sql, args)]
+        rows = [dict(r) for r in self.db.execute(sql, args)]
+        for r in rows:  # {lang: {"headline", "summary"}}, every language the run wrote
+            r["texts"] = json.loads(r.pop("texts_json") or "{}")
+        return rows
 
     # score cache ----------------------------------------------------------
     def cached_scores(

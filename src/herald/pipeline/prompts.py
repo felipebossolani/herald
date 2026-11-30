@@ -91,10 +91,15 @@ this JSON schema:
 {schema}"""
 
 
+def past_headline(texts: dict[str, dict[str, str]]) -> str:
+    """A stored story's headline for the prompt: English when it was written, else the first."""
+    return (texts.get("en") or next(iter(texts.values())))["headline"]
+
+
 def enrichment_user(s: Story, text: str | None, history: list[dict]) -> str:
     it = s.primary
     others = [f"- {m.source_name or m.source_id}: {m.title}" for m in s.members[1:12]]
-    past = [f"- {h['date']}: {h.get('headline_en') or h.get('headline_pt')}" for h in history]
+    past = [f"- {h['date']}: {past_headline(h['texts'])}" for h in history if h["texts"]]
     body = text or it.lede or "(only the headline is available)"
     paywall_note = " (paywalled: headline and summary only)" if it.paywall else ""
     return f"""Primary source: {it.source_name or it.source_id}{paywall_note}
