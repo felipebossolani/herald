@@ -5,8 +5,9 @@ A channel adapter (`bot/telegram.py`) passes each command sent in a private chat
 converts them with its own formatter.
 
 Subscribers are stored per (channel, chat_id) in subscribers.db with the same consent,
-export and erasure rules as email (docs/privacy.md). Double opt-in: `/start` only explains;
-nothing is stored until the person confirms with `/start confirm`.
+export and erasure rules as email (docs/privacy.md). Double opt-in: `/start` explains and
+keeps a pending record (chat id and language, deleted after 24 hours); only `/start confirm`
+from that chat within the window records consent.
 """
 
 from __future__ import annotations
@@ -77,7 +78,8 @@ TEXT = {
             "**Privacidade**\n"
             "Depois que você confirma, guardamos: o id deste chat, o idioma, as categorias "
             "que você segue, quando e onde você consentiu e, se sair, quando saiu. Não "
-            "guardamos suas mensagens: o bot lê só comandos enviados a ele.\n\n"
+            "guardamos suas mensagens: o bot lê só comandos enviados a ele. Um /start sem "
+            "confirmação guarda só o id do chat e o idioma, por até 24 horas.\n\n"
             "Ao sair (/stop), o registro fica 30 dias como prova do cancelamento e depois é "
             "apagado. /export mostra tudo o que está guardado; /delete apaga na hora."
         ),
@@ -138,7 +140,8 @@ TEXT = {
             "**Privacy**\n"
             "Once you confirm, we store: this chat's id, your language, the categories you "
             "follow, when and where you gave consent and, if you leave, when you left. We do "
-            "not store your messages: the bot only reads commands sent to it.\n\n"
+            "not store your messages: the bot only reads commands sent to it. A /start that is "
+            "not confirmed keeps only the chat id and language, for up to 24 hours.\n\n"
             "After /stop the record is kept for 30 days as proof of the opt-out, then "
             "deleted. /export shows everything stored; /delete erases it at once."
         ),
@@ -163,6 +166,12 @@ def parse(text: str) -> tuple[str, list[str]] | None:
     if not words or not words[0].startswith("/") or len(words[0]) < 2:
         return None
     return words[0][1:].split("@", 1)[0].lower(), words[1:]
+
+
+def echo(text: str) -> str:
+    """User text quoted back in a reply: letters, digits, spaces, `-` and `_` only, so it can
+    never become markup or a link in any channel."""
+    return re.sub(r"[^\w\- ]", "", text)[:40].strip() or "?"
 
 
 def enabled_categories(cfg: Config) -> dict[str, Profile]:
@@ -251,9 +260,15 @@ class Commands:
         t = TEXT[lang]
         if sub:
             return Reply(t["already"])
-        if args[:1] == ["confirm"]:
-            self.store.subscribe_chat(self.channel, chat_id, lang, f"{self.channel} /start")
-            return Reply(t["confirmed"].format(lang=lang))
+        # a deep link (t.me/<bot>?start=confirm) sends "/start confirm" straight away: it only
+        # counts when this chat was shown the consent text (pending record) first
+        if args[:1] == ["confirm"] and self.store.subscribe_chat(
+            self.channel, chat_id, f"{self.channel} /start"
+        ):
+            row = self.store.chat_subscriber(self.channel, chat_id) or {}
+            lang = row.get("language") or lang
+            return Reply(TEXT[lang]["confirmed"].format(lang=lang))
+        self.store.request_chat(self.channel, chat_id, lang)
         return Reply(t["start"], buttons=["/start confirm"])
 
     def _stop(self, chat_id: str, args: list[str], sub, lang: str) -> Reply:
@@ -294,7 +309,7 @@ class Commands:
         try:
             picked = resolve(args, cats)
         except ValueError:
-            return Reply(t["unknown"].format(value=" ".join(args)))
+            return Reply(t["unknown"].format(value=echo(" ".join(args))))
         current = sub["categories"]  # empty means "all"
         if add:  # following everything, the first /follow narrows to what was picked
             new = [c for c in cats if c in current or c in picked]

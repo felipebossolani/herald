@@ -3,6 +3,7 @@ against a fake Bot API, and personalized daily delivery to bot subscribers."""
 
 import asyncio
 import json
+import sqlite3
 from datetime import UTC, date, datetime, timedelta
 
 import httpx
@@ -68,7 +69,13 @@ def bot(cfg, store):
 
 
 def subscribe(bot, chat="1", hint="pt-br"):
+    bot.handle(chat, "/start", hint)
     return bot.handle(chat, "/start confirm", hint)
+
+
+def confirmed(store, chat_id, lang):
+    store.request_chat("telegram", chat_id, lang)
+    assert store.subscribe_chat("telegram", chat_id, "telegram /start")
 
 
 @pytest.fixture(autouse=True)
@@ -79,6 +86,7 @@ def no_sleep(monkeypatch):
         waits.append(seconds)
 
     monkeypatch.setattr(tg, "_sleep", fake_sleep)
+    monkeypatch.setattr(bot_tg, "BACKOFF_S", 0)
     return waits
 
 
@@ -99,7 +107,33 @@ def test_Should_IgnoreMessage_When_TextIsNotACommand(bot, store):
 def test_Should_ExplainAndOfferConfirmButton_When_StartWithoutConfirm(bot, store):
     reply = bot.handle("1", "/start", "pt-br")
     assert "Para se inscrever" in reply.markdown and reply.buttons == ["/start confirm"]
-    assert store.chat_subscriber("telegram", "1") is None  # nothing stored before consent
+    row = store.chat_subscriber("telegram", "1")
+    assert row["status"] == "pending" and row["consent_at"] is None
+    assert store.active_chat_subscribers("telegram", "pt-BR") == []
+
+
+def test_Should_ShowConsentText_When_DeepLinkConfirmsWithoutStart(bot, store):
+    reply = bot.handle("1", "/start confirm", "pt-br")  # t.me/<bot>?start=confirm
+    assert "Para se inscrever" in reply.markdown and reply.buttons == ["/start confirm"]
+    assert store.chat_subscriber("telegram", "1")["status"] == "pending"
+    assert "Inscrição confirmada" in bot.handle("1", "/start confirm", "pt-br").markdown
+
+
+def test_Should_RequireNewStart_When_PendingExpired(bot, store):
+    bot.handle("1", "/start", "pt-br")
+    old = (datetime.now(UTC) - timedelta(hours=25)).isoformat()
+    store.subs.execute("UPDATE chat_subscribers SET created_at=?", (old,))
+    assert "Para se inscrever" in bot.handle("1", "/start confirm").markdown
+    assert store.chat_subscriber("telegram", "1")["status"] == "pending"
+    store.subs.execute("UPDATE chat_subscribers SET created_at=?", (old,))
+    assert store.prune_subscribers() == 1 and store.chat_subscribers() == []
+
+
+def test_Should_StripMarkup_When_EchoingUserText(bot):
+    subscribe(bot, hint="en")
+    text = bot.handle("1", "/follow [x](https://evil.example) **b** <i>").markdown
+    assert "Unknown category: xhttpsevilexample b i." in text
+    assert all(c not in text.split(":", 1)[1] for c in "[]()*<>")
 
 
 def test_Should_StoreConsent_When_StartConfirm(bot, store):
@@ -350,7 +384,7 @@ def test_Should_RequireSubscribersMode_When_StartingBot(cfg):
 def test_Should_ExportAndDeleteChatSubscriber_When_OperatorUsesCli(tmp_path, capsys):
     (tmp_path / "config.json").write_text(json.dumps({"data_dir": str(tmp_path / "data")}))
     s = Store(tmp_path / "data" / "herald.db")
-    s.subscribe_chat("telegram", "42", "en", "telegram /start")
+    confirmed(s, "42", "en")
     s.close()
     args = ["--config", str(tmp_path / "config.json"), "subscribers"]
     assert cli_main([*args, "export", "telegram:42"]) == 0
@@ -372,11 +406,11 @@ def briefing(lang="pt-BR"):
 def notifier_ctx(tmp_path, fake):
     ctx = make_ctx(tmp_path, fake.transport)
     store = ctx.store
-    store.subscribe_chat("telegram", "10", "pt-BR", "telegram /start")
-    store.subscribe_chat("telegram", "20", "pt-BR", "telegram /start")
+    confirmed(store, "10", "pt-BR")
+    confirmed(store, "20", "pt-BR")
     store.update_chat("telegram", "20", categories=["tech"])
-    store.subscribe_chat("telegram", "30", "en", "telegram /start")
-    store.subscribe_chat("telegram", "40", "pt-BR", "telegram /start")
+    confirmed(store, "30", "en")
+    confirmed(store, "40", "pt-BR")
     store.unsubscribe_chat("telegram", "40")
     return ctx
 
@@ -433,3 +467,93 @@ async def test_Should_NeverAlertSubscribers_When_RunFails(tmp_path):
     n.conf["chat_id"] = "999"
     await n.alert(date(2026, 11, 30), "run failed")
     assert [m["chat_id"] for m in fake.sent] == ["999"]
+
+
+async def test_Should_StillDeliverToSubscribers_When_OperatorChatFails(tmp_path):
+    fake = FakeBotAPI(send_script=[400])
+    ctx = notifier_ctx(tmp_path, fake)
+    conf = {"bot_token": "TOKEN", "chat_id": "999", "subscribers": True}
+    res = await TelegramNotifier(conf, ctx).send(briefing())
+    assert not res.ok and "chat not found" in res.detail and "2 subscribers" in res.detail
+    assert [m["chat_id"] for m in fake.sent] == ["999", "10", "20"]
+
+
+async def test_Should_SkipPerChatWait_When_NextMessageGoesToAnotherChat(no_sleep):
+    fake = FakeBotAPI()
+    long_md = "\n\n".join(f"### Story {i}\n\n" + "texto " * 150 for i in range(10))
+    async with httpx.AsyncClient(transport=fake.transport) as client:
+        api = tg.TelegramAPI(client, "TOKEN")
+        parts = await api.send("1", long_md)
+        no_sleep.clear()
+        await api.send("2", "oi")  # another chat only waits for the global interval
+    assert parts > 1 and all(w <= tg.SEND_INTERVAL for w in no_sleep)
+
+
+async def test_Should_PaceMultiPartBriefing_When_SendingToOneChat(no_sleep):
+    fake = FakeBotAPI()
+    long_md = "\n\n".join(f"### Story {i}\n\n" + "texto " * 150 for i in range(10))
+    async with httpx.AsyncClient(transport=fake.transport) as client:
+        parts = await tg.TelegramAPI(client, "TOKEN").send("1", long_md)
+    assert len(no_sleep) == parts - 1
+    assert all(w > tg.CHAT_INTERVAL - 0.1 for w in no_sleep)
+
+
+@pytest.mark.parametrize("status", [502, 500])
+async def test_Should_NotResendMessage_When_ServerErrorAfterRequest(status):
+    fake = FakeBotAPI(send_script=[status])
+    async with httpx.AsyncClient(transport=fake.transport) as client:
+        with pytest.raises(tg.TelegramError):
+            await tg.TelegramAPI(client, "TOKEN").send("1", "oi")
+    assert len(fake.sent) == 1
+
+
+async def test_Should_NotResendMessage_When_ReadTimesOut():
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        raise httpx.ReadTimeout("timed out", request=request)
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        with pytest.raises(tg.TelegramError):
+            await tg.TelegramAPI(client, "TOKEN").send("1", "oi")
+    assert len(calls) == 1
+
+
+async def test_Should_ResendMessage_When_ConnectionFailedBeforeSending():
+    fake = FakeBotAPI()
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        if len(calls) == 1:
+            raise httpx.ConnectError("refused", request=request)
+        return fake.handler(request)
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        assert await tg.TelegramAPI(client, "TOKEN").send("1", "oi") == 1
+    assert len(calls) == 2
+
+
+async def test_Should_BackOffAndContinue_When_ResponseIsNotJson(cfg, store, no_sleep):
+    update = recorded_updates()[:1]
+    fake = FakeBotAPI(updates=["badjson", update])
+    await run_poller(cfg, store, fake, asyncio.Event())
+    assert len(fake.sent) == 1 and store.get_state("telegram.offset") == "870002"
+
+
+async def test_Should_RetryUpdate_When_StoreIsLocked(cfg, store, monkeypatch):
+    real = store.set_state
+    failures = [sqlite3.OperationalError("database is locked")]
+
+    def flaky(key, value):
+        if failures:
+            raise failures.pop()
+        real(key, value)
+
+    monkeypatch.setattr(store, "set_state", flaky)
+    update = recorded_updates()[:1]
+    fake = FakeBotAPI(updates=[update, update])  # Telegram resends the unacknowledged update
+    await run_poller(cfg, store, fake, asyncio.Event())
+    assert store.get_state("telegram.offset") == "870002"
+    assert fake.calls[-1][1]["offset"] == 870002

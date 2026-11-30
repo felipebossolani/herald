@@ -4,9 +4,11 @@ import json
 from datetime import date
 
 import httpx
+import pytest
 
 from herald.models import Brief, BriefText, SourceRef
 from herald.notify import Briefing
+from herald.notify import telegram as tg
 from herald.notify.email import EmailNotifier
 from herald.notify.markup import chunk, to_html_fragment, to_slack_mrkdwn, to_telegram_html
 from herald.notify.telegram import TelegramNotifier
@@ -25,6 +27,14 @@ Resumo com **negrito** e *itálico* & símbolos.
 ---
 *Gerado pelo Herald.*
 """
+
+
+@pytest.fixture(autouse=True)
+def no_sleep(monkeypatch):
+    async def instant(seconds):
+        return None
+
+    monkeypatch.setattr(tg, "_sleep", instant)  # Telegram pacing (1 s per chat)
 
 
 def briefing(lang="pt-BR", md=MD):

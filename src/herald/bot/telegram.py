@@ -11,6 +11,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import signal
+import sqlite3
 from typing import Any
 
 import httpx
@@ -25,6 +26,7 @@ log = logging.getLogger(__name__)
 
 POLL_TIMEOUT = 50  # seconds the Bot API holds getUpdates open when there is nothing new
 OFFSET_KEY = "telegram.offset"
+BACKOFF_S = 1.0  # doubles per consecutive error, capped at 60 s
 
 
 def bot_conf(cfg: Config) -> dict[str, Any]:
@@ -57,6 +59,8 @@ async def handle_update(api: tg.TelegramAPI, commands: Commands, update: dict[st
     hint = (message.get("from") or {}).get("language_code")
     try:
         reply = commands.handle(chat_id, message["text"], hint)
+    except sqlite3.OperationalError:  # "database is locked": poll() retries this update
+        raise
     except Exception as e:  # a bad update must not wedge the loop on the same offset
         log.error("bot command failed: %s", redact(f"{type(e).__name__}: {e}"))
         return False
@@ -78,7 +82,9 @@ async def poll(api: tg.TelegramAPI, commands: Commands, store: Store, stop: asyn
             payload = {"timeout": POLL_TIMEOUT, "allowed_updates": ["message"], "limit": 100}
             if offset:
                 payload["offset"] = offset
-            call = asyncio.create_task(api.call("getUpdates", payload, timeout=POLL_TIMEOUT + 15))
+            call = asyncio.create_task(
+                api.call("getUpdates", payload, timeout=POLL_TIMEOUT + 15, idempotent=True)
+            )
             await asyncio.wait({call, stopper}, return_when=asyncio.FIRST_COMPLETED)
             if not call.done():
                 call.cancel()
@@ -93,12 +99,20 @@ async def poll(api: tg.TelegramAPI, commands: Commands, store: Store, stop: asyn
                     raise ValueError(f"telegram getUpdates conflict: {e.description}") from None
                 errors += 1
                 log.warning("telegram getUpdates failed: %s", redact(e.description))
-                await asyncio.wait({stopper}, timeout=min(2**errors, 60))
+                await asyncio.wait({stopper}, timeout=min(BACKOFF_S * 2**errors, 60))
                 continue
-            for update in updates:
-                await handle_update(api, commands, update)
-                offset = int(update["update_id"]) + 1
-                store.set_state(OFFSET_KEY, str(offset))
+            if not isinstance(updates, list):
+                updates = []
+            try:
+                for update in updates:
+                    await handle_update(api, commands, update)
+                    after = int(update["update_id"]) + 1
+                    store.set_state(OFFSET_KEY, str(after))
+                    offset = after
+            except sqlite3.OperationalError as e:  # transient lock: refetch from the offset
+                errors += 1
+                log.warning("store busy, retrying: %s", e)
+                await asyncio.wait({stopper}, timeout=min(BACKOFF_S * 2**errors, 60))
     finally:
         stopper.cancel()
 

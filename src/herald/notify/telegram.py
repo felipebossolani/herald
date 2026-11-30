@@ -24,11 +24,15 @@ log = logging.getLogger(__name__)
 
 API = "https://api.telegram.org/bot{token}/{method}"
 LIMIT = 4000  # Telegram max is 4096; leave room for tags
-# Bot API FAQ: at most ~30 messages per second across chats, so pace sends at 20 per second
+# Bot API FAQ: at most ~30 messages per second across chats, so pace sends at 20 per second,
+# and avoid more than one message per second in a single chat (multi-part briefings)
 SEND_INTERVAL = 0.05
+CHAT_INTERVAL = 1.0
 RETRIES = 3
 MAX_WAIT = 60.0
 _sleep = asyncio.sleep  # replaced in tests
+# errors raised before the request reached Telegram: safe to resend even a sendMessage
+_NOT_SENT = (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout)
 
 
 class TelegramError(Exception):
@@ -39,36 +43,53 @@ class TelegramError(Exception):
 
 
 class TelegramAPI:
-    """Minimal Bot API client: JSON calls, retries on 429 (`retry_after`), 5xx and network
-    errors, and paced sendMessage calls."""
+    """Minimal Bot API client: JSON calls and paced sendMessage.
+
+    Retries: 429 (`retry_after`) and connection failures always; 5xx and read timeouts only for
+    `idempotent` calls (getUpdates), since a sendMessage may already have been delivered."""
 
     def __init__(
-        self, client: httpx.AsyncClient, token: str, interval: float = SEND_INTERVAL
+        self,
+        client: httpx.AsyncClient,
+        token: str,
+        interval: float = SEND_INTERVAL,
+        chat_interval: float = CHAT_INTERVAL,
     ) -> None:
         self.client = client
         self.token = token
         self.interval = interval
+        self.chat_interval = chat_interval
         self._last = 0.0
+        self._last_chat: dict[str, float] = {}
 
-    async def call(self, method: str, payload: dict[str, Any], timeout: float | None = None):
+    async def call(
+        self,
+        method: str,
+        payload: dict[str, Any],
+        timeout: float | None = None,
+        idempotent: bool = False,
+    ):
         url = API.format(token=self.token, method=method)
         kw: dict[str, Any] = {"timeout": timeout} if timeout else {}
         for attempt in range(RETRIES + 1):
             try:
                 resp = await self.client.post(url, json=payload, **kw)
             except httpx.TransportError as e:
-                if attempt == RETRIES:
+                if attempt == RETRIES or not (idempotent or isinstance(e, _NOT_SENT)):
                     raise TelegramError(method, 0, redact(f"{type(e).__name__}: {e}")) from None
                 await _sleep(2**attempt)
                 continue
-            data = (
-                resp.json()
-                if resp.headers.get("content-type", "").startswith("application/json")
-                else {}
-            )
+            data: dict[str, Any] = {}
+            if resp.headers.get("content-type", "").startswith("application/json"):
+                try:
+                    data = resp.json()
+                except ValueError:
+                    data = {"description": "invalid JSON in response"}
+                if not isinstance(data, dict):
+                    data = {"description": "unexpected response"}
             if resp.status_code == 200 and data.get("ok"):
                 return data.get("result")
-            retryable = resp.status_code == 429 or resp.status_code >= 500
+            retryable = resp.status_code == 429 or (idempotent and resp.status_code >= 500)
             if retryable and attempt < RETRIES:
                 wait = (data.get("parameters") or {}).get("retry_after") or 2**attempt
                 await _sleep(min(float(wait), MAX_WAIT))
@@ -83,7 +104,11 @@ class TelegramAPI:
         `buttons` become a one-time reply keyboard on the last message (one tap sends it)."""
         parts = chunk(to_telegram_html(markdown), LIMIT)
         for n, text in enumerate(parts, 1):
-            wait = self._last + self.interval - time.monotonic()
+            now = time.monotonic()
+            wait = max(
+                self._last + self.interval - now,
+                self._last_chat.get(chat_id, -1e9) + self.chat_interval - now,
+            )
             if wait > 0:
                 await _sleep(wait)
             payload: dict[str, Any] = {
@@ -106,7 +131,7 @@ class TelegramAPI:
                     "sendMessage", e.status, f"part {n}/{len(parts)}: {e.description}"
                 ) from None
             finally:
-                self._last = time.monotonic()
+                self._last = self._last_chat[chat_id] = time.monotonic()
         return len(parts)
 
 
@@ -145,16 +170,18 @@ class TelegramNotifier(Notifier):
         api = self._api()
         chat_id = self._chat_id()
         details: list[str] = []
+        ok = True
         if chat_id and briefing.lang in super().languages:
             try:
                 details.append(f"{await api.send(chat_id, briefing.markdown)} messages")
-            except TelegramError as e:
-                return DeliveryResult(self.type, False, redact(e.description))
-        if not self.subscribers_mode:
-            return DeliveryResult(self.type, True, details[0])
-        sent, failed = await self._send_subscribers(api, briefing)
-        details.append(f"{sent} subscribers" + (f", {failed} failed" if failed else ""))
-        return DeliveryResult(self.type, not failed, ", ".join(details))
+            except TelegramError as e:  # still deliver to subscribers below
+                ok = False
+                details.append(f"chat_id failed: {redact(e.description)}")
+        if self.subscribers_mode:
+            sent, failed = await self._send_subscribers(api, briefing)
+            details.append(f"{sent} subscribers" + (f", {failed} failed" if failed else ""))
+            ok = ok and not failed
+        return DeliveryResult(self.type, ok, ", ".join(details))
 
     async def _send_subscribers(self, api: TelegramAPI, briefing: Briefing) -> tuple[int, int]:
         from ..bot.commands import TEXT, enabled_categories, personalize

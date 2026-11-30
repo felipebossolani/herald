@@ -210,7 +210,7 @@ idioma, só com as categorias que segue.
 
 | Comando | O que faz |
 |---|---|
-| `/start` | Explica o que o bot envia e guarda, com um botão de confirmação (double opt-in). Nada é guardado antes do `/start confirm` |
+| `/start` | Explica o que o bot envia e guarda, com um botão de confirmação (double opt-in). Só um `/start confirm` do mesmo chat em até 24 horas inscreve, então um link não pula a explicação |
 | `/stop` | Cancela a inscrição |
 | `/today` | O briefing mais recente, só com as suas categorias |
 | `/categories` | As categorias que este Herald publica, marcando as que você segue |

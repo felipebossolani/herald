@@ -277,16 +277,19 @@ no JavaScript, no web fonts, no third-party requests), `docs/brand` as `brand/` 
   never other 4xx. `herald dev sink` is a stdlib receiver that verifies and validates events
   for local end-to-end tests.
 - Chat bots (`bot/`): `bot/commands.py` is a platform-neutral core (command text in, Markdown
-  reply out: `/start` double opt-in, `/stop`, `/categories`, `/follow`, `/unfollow`, `/today`,
+  reply out: `/start` double opt-in through a 24-hour `pending` record, `/stop`, `/categories`, `/follow`, `/unfollow`, `/today`,
   `/lang`, `/help`, `/privacy`, `/export`, `/delete`), so another chat channel only needs an
   adapter. `bot/telegram.py` (`herald bot telegram`) long-polls `getUpdates` with the offset
   persisted in the `state` table, passes on only bot commands from private chats, and stops on
-  SIGINT/SIGTERM. Subscribers live in `chat_subscribers` (subscribers.db), keyed by
+  SIGINT/SIGTERM. Bad responses and a locked store (both SQLite files use WAL and a busy
+  timeout, shared with the daily run) are logged and retried with backoff. Subscribers live in `chat_subscribers` (subscribers.db), keyed by
   (channel, chat_id), with language, followed categories and consent timestamps. The telegram
   notifier with `"subscribers": true` sends each active subscriber the briefing in their
   language with the sections of unfollowed categories dropped; alerts go to `chat_id` only.
-  Sends are paced (20/s) and retry 429 (`retry_after`), 5xx and network errors; a 403 (bot
-  blocked) unsubscribes that chat.
+  Sends are paced (20/s overall, 1/s per chat) and retry only 429 (`retry_after`) and
+  connection failures, never a 5xx or read timeout that may already have delivered the
+  message; a 403 (bot blocked) unsubscribes that chat. A failing `chat_id` does not stop the
+  subscriber deliveries.
 - Source health (`health.py`, `herald sources health`) reads per-source outcomes from the
   stored runs: dead = an error in each of the last 5 runs, flaky = some errors, silent = never
   any items. The run report adds a `health` line naming dead sources; `--apply` marks them

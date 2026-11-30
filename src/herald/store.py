@@ -66,19 +66,30 @@ def _now() -> str:
     return datetime.now(UTC).isoformat()
 
 
+def _connect(path: str | Path) -> sqlite3.Connection:
+    conn = sqlite3.connect(str(path), timeout=15)
+    if str(path) != ":memory:":
+        conn.execute("PRAGMA journal_mode=WAL")  # readers do not block the writer
+    return conn
+
+
+CHAT_PENDING_HOURS = 24  # how long a /start waits for its confirmation
+
+
 class Store:
     def __init__(self, path: str | Path) -> None:
         self.path = Path(path)
         if str(path) != ":memory:":
             self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.db = sqlite3.connect(str(path))
+        # the bot process and the daily run share these files: wait on locks instead of failing
+        self.db = _connect(path)
         self.db.row_factory = sqlite3.Row
         # REPLACE must fire the FTS delete trigger, or the index keeps stale rows
         self.db.execute("PRAGMA recursive_triggers=ON")
         self.db.executescript(SCHEMA)
         # personal data lives in its own file so it can be kept out of caches/backups
         subs_path = ":memory:" if str(path) == ":memory:" else self.path.with_name("subscribers.db")
-        self.subs = sqlite3.connect(str(subs_path))
+        self.subs = _connect(subs_path)
         self.subs.row_factory = sqlite3.Row
         self.subs.executescript(SUBSCRIBERS_SCHEMA)
 
@@ -315,8 +326,9 @@ class Store:
             ((now - timedelta(days=pending_days)).isoformat(), unsub_before),
         ).rowcount
         n += self.subs.execute(
-            "DELETE FROM chat_subscribers WHERE status='unsubscribed' AND unsubscribed_at < ?",
-            (unsub_before,),
+            "DELETE FROM chat_subscribers WHERE (status='unsubscribed' AND unsubscribed_at < ?) "
+            "OR (status='pending' AND created_at < ?)",
+            (unsub_before, (now - timedelta(hours=CHAT_PENDING_HOURS)).isoformat()),
         ).rowcount
         self.subs.commit()
         return n
@@ -332,19 +344,30 @@ class Store:
         out["categories"] = json.loads(out["categories"])
         return out
 
-    def subscribe_chat(self, channel: str, chat_id: str, language: str, source: str) -> bool:
-        """Record confirmed consent. False when the chat was already active (kept as is)."""
+    def request_chat(self, channel: str, chat_id: str, language: str) -> None:
+        """`/start`: the consent text was shown. Keeps a short-lived pending record that the
+        confirmation needs; an active subscription is left as is."""
         row = self.chat_subscriber(channel, chat_id)
         if row and row["status"] == "active":
-            return False
+            return
         self.subs.execute(
             "INSERT OR REPLACE INTO chat_subscribers (channel, chat_id, status, language, "
             "categories, created_at, consent_at, consent_source, unsubscribed_at) "
-            "VALUES (?,?,'active',?,'[]',?,?,?,NULL)",
-            (channel, chat_id, language, _now(), _now(), source),
+            "VALUES (?,?,'pending',?,'[]',?,NULL,NULL,NULL)",
+            (channel, chat_id, language, _now()),
         )
         self.subs.commit()
-        return True
+
+    def subscribe_chat(self, channel: str, chat_id: str, source: str) -> bool:
+        """Record consent for a chat that saw the consent text (pending, not expired)."""
+        since = (datetime.now(UTC) - timedelta(hours=CHAT_PENDING_HOURS)).isoformat()
+        cur = self.subs.execute(
+            "UPDATE chat_subscribers SET status='active', consent_at=?, consent_source=? "
+            "WHERE channel=? AND chat_id=? AND status='pending' AND created_at >= ?",
+            (_now(), source, channel, chat_id, since),
+        )
+        self.subs.commit()
+        return cur.rowcount > 0
 
     def update_chat(
         self,
