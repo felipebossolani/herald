@@ -71,7 +71,7 @@ Ligue quantos dos 12 canais quiser; cada um escolhe os próprios idiomas.
 
 ## Por que o Herald
 
-- **Brasil primeiro, o mundo também.** 38 categorias entre Brasil, América Latina, EUA, Europa,
+- **Brasil primeiro, o mundo também.** 40 categorias entre Brasil, América Latina, EUA, Europa,
   Ásia-Pacífico, Oceania, Oriente Médio e África, Canadá e o mundo, além de ciência, saúde, clima,
   cultura e startups. São cerca de 1.090 fontes catalogadas, de redações a BCB, IBGE, CVM, SEC e
   Fed; cerca de 690 delas são buscadas por padrão.

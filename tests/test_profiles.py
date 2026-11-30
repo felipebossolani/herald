@@ -30,6 +30,8 @@ EXPECTED = {
     "br-sports",
     "us-sports",
     "eu-sports",
+    "latam-sports",
+    "oceania-sports",
     "science",
     "health",
     "climate-energy",

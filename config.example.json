@@ -88,7 +88,7 @@
       "ca-politics", "ca-economy",
       "global-fintech-crypto", "global-tech-ai", "global-macro",
       "startups-vc", "climate-energy", "science", "health", "culture",
-      "br-sports", "us-sports", "eu-sports"
+      "br-sports", "latam-sports", "us-sports", "eu-sports", "oceania-sports"
     ],
     "groups": {
       "brazil": { "profiles": ["br-markets", "br-economy", "br-fintech", "br-regulatory", "br-politics", "br-tech-startups"] },
@@ -101,7 +101,7 @@
       "canada": { "profiles": ["ca-politics", "ca-economy"] },
       "global": { "profiles": ["global-fintech-crypto", "global-tech-ai", "global-macro"] },
       "topics": { "profiles": ["startups-vc", "climate-energy", "science", "health", "culture"] },
-      "sports": { "profiles": ["br-sports", "us-sports", "eu-sports"] }
+      "sports": { "profiles": ["br-sports", "latam-sports", "us-sports", "eu-sports", "oceania-sports"] }
     }
   },
 

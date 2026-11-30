@@ -29,7 +29,13 @@ def _enabled(path: Path) -> list[str]:
 
 def test_Should_ExpandRegionsSportsAndNumbers_When_Resolving(workdir):
     cats = all_categories(load_config(workdir / "config.example.json"))
-    assert resolve(["sports"], cats) == ["br-sports", "us-sports", "eu-sports"]
+    assert resolve(["sports"], cats) == [
+        "br-sports",
+        "latam-sports",
+        "us-sports",
+        "eu-sports",
+        "oceania-sports",
+    ]
     eu = resolve(["eu"], cats)
     assert "eu-politics" in eu and "eu-sports" in eu and all(c.startswith("eu-") for c in eu)
     assert resolve(["1"], cats) == [resolve(["br"], cats)[0]]
@@ -73,8 +79,10 @@ def test_Should_AddRemoveAndSetCategories_When_UsingCli(workdir, capsys):
     assert _enabled(workdir / "config.json") == [
         "br-markets",
         "br-sports",
+        "latam-sports",
         "us-sports",
         "eu-sports",
+        "oceania-sports",
     ]
     assert main(["--config", cfg, "categories", "remove", "us-sports"]) == 0
     assert "us-sports" not in _enabled(workdir / "config.json")
