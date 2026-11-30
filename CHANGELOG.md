@@ -68,6 +68,10 @@ job on your own machine.
   `/lang`, and see, export or erase their data (`/privacy`, `/export`, `/delete`). With
   `"subscribers": true` the telegram notifier sends each subscriber the briefing limited to the
   categories they follow; operator alerts still go to `chat_id` only.
+- Matrix delivery on any homeserver (client-server API): `m.text` events with an HTML
+  `formatted_body`, split under the event size limit, with a transaction id per day, language
+  and part so retries never post twice; retries on 429 (`Retry-After` / `retry_after_ms`), 5xx
+  and network errors. Gets run-failure alerts by default.
 - An alert goes to the chat channels when a run fails, including a run where the AI provider
   answers no calls.
 - `herald notify preview` prints the exact requests (or emails) each channel would send for the

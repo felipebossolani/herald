@@ -249,7 +249,7 @@ no JavaScript, no web fonts, no third-party requests), `docs/brand` as `brand/` 
 - Published stories go to the history store (powers repeat suppression,
   "previous coverage" and MCP history search).
 - A failed run sends a short operator alert (error, report path, secrets redacted) to the
-  enabled chat notifiers (telegram, slack, discord) and a `run.failed` event to each webhook
+  enabled chat notifiers (telegram, slack, discord, matrix) and a `run.failed` event to each webhook
   whose `events` include it. Email and WhatsApp only with `"alerts": true`. A WhatsApp alert
   is a text message (delivered only inside the 24-hour window) unless `alert_template` names an
   approved template whose two body variables are the date and the alert text.
@@ -264,6 +264,16 @@ no JavaScript, no web fonts, no third-party requests), `docs/brand` as `brand/` 
   131016, 131056, 133004, even as HTTP 400) get up to 3 attempts (Retry-After capped at 30 s);
   timeouts after sending are not retried. Other errors map Meta codes to a readable detail with
   masked numbers.
+- Matrix (`notify/matrix.py`) uses the client-server API:
+  `PUT <homeserver>/_matrix/client/v3/rooms/{roomId}/send/m.room.message/{txnId}`, Bearer token
+  (https only, except plain http to localhost/private hosts: `http.safe_for_token`),
+  redirects not followed. Each part is an `m.text` event with `to_plain_text` as `body` and
+  `to_html_fragment` as `formatted_body` (`org.matrix.custom.html`); parts are chunked at story
+  boundaries (12,000 chars, halved until the UTF-8 content is at most 32 KiB, half the 64 KiB
+  event limit). The txnId is `herald.<day>.<lang>.<part>.<sha256(text)[:16]>`, so retries and
+  same-text reruns are deduplicated by the homeserver; because of that, timeouts after sending
+  are retried too. 429 (Retry-After, else `retry_after_ms`, capped at 30 s), 5xx and transport
+  errors get up to 3 attempts; other errors map `errcode` to a readable detail.
 - The webhook (`notify/webhook.py`) speaks a versioned contract, `herald.event/v1`
   (`docs/schemas/herald-event-v1.json`): `{spec, id, type, created_at, data}` with a stable
   `id` per (day or run, type, language) for receiver-side dedupe. Auth is per target (HMAC
@@ -354,7 +364,7 @@ herald/
 │   │                              # brazil.py (IBGE, Câmara, Senado, CVM) us.py (SEC, FRED, FedReg, Congress)
 │   ├── calendar/                  # business days + providers.py (Copom, Focus, IBGE, FOMC, BLS, BEA, earnings)
 │   ├── bot/                       # commands.py (platform-neutral core) telegram.py (long polling)
-│   └── notify/                    # registry + telegram.py email.py (SMTP, Resend) email_html.py chat.py (Slack, Discord) webhook.py whatsapp.py markup.py
+│   └── notify/                    # registry + telegram.py email.py (SMTP, Resend) email_html.py chat.py (Slack, Discord) webhook.py whatsapp.py matrix.py markup.py
 └── tests/                         # fixtures/<group>/... recorded or documented-format responses
 ```
 

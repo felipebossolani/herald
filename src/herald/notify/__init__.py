@@ -103,7 +103,7 @@ async def deliver_all(ctx: RunContext, day: date, result: RunResult) -> list[Del
 
 # Channels that get an operator alert by default. Email goes to the subscriber list, so it
 # needs `"alerts": true`; the webhook decides through its `events` filter (`run.failed`).
-ALERT_TYPES = {"telegram", "slack", "discord"}
+ALERT_TYPES = {"telegram", "slack", "discord", "matrix"}
 
 
 async def alert_all(ctx: RunContext, day: date, text: str, error: str = "") -> list[DeliveryResult]:
