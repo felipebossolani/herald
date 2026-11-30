@@ -4,10 +4,20 @@
   "use strict";
   if (!navigator.clipboard || !window.isSecureContext) return;
 
-  var pt = (document.documentElement.lang || "").toLowerCase().indexOf("pt") === 0;
-  var DONE = pt ? "Copiado" : "Copied";
-  var FAIL = pt ? "Falhou" : "Failed";
-  var ARIA = pt ? "Copiar o código" : "Copy the code";
+  // [aria label, copied, failed] per page language; English when the language is not listed.
+  var LABELS = {
+    en: ["Copy the code", "Copied", "Failed"],
+    pt: ["Copiar o código", "Copiado", "Falhou"],
+    es: ["Copiar el código", "Copiado", "Error al copiar"],
+    fr: ["Copier le code", "Copié", "Échec de la copie"],
+    it: ["Copia il codice", "Copiato", "Copia non riuscita"],
+    de: ["Code kopieren", "Kopiert", "Kopieren fehlgeschlagen"]
+  };
+  var lang = (document.documentElement.lang || "").toLowerCase().split("-")[0];
+  var text = LABELS[lang] || LABELS.en;
+  var ARIA = text[0];
+  var DONE = text[1];
+  var FAIL = text[2];
   var SVG = "http://www.w3.org/2000/svg";
   // 16x16 outline icons drawn in currentColor: two stacked sheets, a check, a cross.
   var ICONS = {
