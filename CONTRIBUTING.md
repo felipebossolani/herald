@@ -37,8 +37,8 @@ your real `data/`. More in [`docs/development.md`](docs/development.md).
   as specifications: `test_Should_ReturnError_When_InvalidInput`.
 - **Secrets stay out of the repository.** They come from `.env` or the environment through
   `${VAR}` interpolation and are redacted from errors, reports and stored stages. Never commit a
-  real or real-looking token, even a sample from a vendor's docs; use obvious fakes such as
-  `fake-token-for-tests`.
+  real or real-looking token, even a sample from a vendor's docs; see
+  [Secrets in tests](#secrets-in-tests).
 - **AI subscriptions.** The `claude-code` and `codex` providers run the unmodified CLI as a
   subprocess with every tool disabled. Never read, store or forward CLI or OAuth credentials.
 - **Keep the design small.** No abstraction without a second user; follow the existing patterns
@@ -53,6 +53,49 @@ your real `data/`. More in [`docs/development.md`](docs/development.md).
 - **New sources.** Prefer `herald sources add <url>` (it finds the feed and checks robots.txt),
   then `herald sources validate --only <id>` in a container, and regenerate
   `docs/sources-report.md`.
+
+## Secrets in tests
+
+GitHub secret scanning alerts on anything key-shaped, fake or not, so tests never hold one:
+
+- **Generate secrets at runtime.** The `fake_secrets` fixture in `tests/conftest.py` (or
+  `FAKE_SECRETS` at module level) returns a fresh value on every call: `hex()`, `whsec()`
+  (`whsec_` + base64 of 24 random bytes), `bearer()`, `api_key("vendor")` and `alnum(n)` for
+  vendor formats with a fixed alphabet. Test signatures with a sign → verify round trip, not a
+  hardcoded expected value.
+- **Placeholders are obviously fake.** Values that only need to be passed through (tokens in
+  `tests/fakes/`, docs samples) read as `fake-<vendor>-token-for-tests` or
+  `your-<vendor>-token`. `config.example.json` and `.env.example` only use `${VAR}`.
+- **Known-answer vectors are the one exception.** Public spec test vectors live in
+  `tests/fixtures/vectors/<spec>.json` with their source URL, and each key-shaped value is
+  allowlisted in `.gitleaks.toml` by exact value and file (never a whole directory). Today that
+  is only `standard-webhooks.json`.
+
+Three checks enforce it: `tests/test_secret_scan.py` runs the `herald-*` rules of
+`.gitleaks.toml` over `tests/`, `docs/`, `scripts/`, `site/`, the READMEs and
+`config.example.json` inside the Docker gate; the `secrets` CI job runs gitleaks (default rules
+plus ours) over the commits of each push and pull request and over the current tree; and the
+pre-commit hooks run the same gitleaks before you commit and push. Set the hooks up once:
+
+```bash
+uv tool install pre-commit        # or: pipx install pre-commit
+pre-commit install --hook-type pre-commit --hook-type pre-push
+```
+
+Without the hooks, scan the working tree in a container:
+
+```bash
+docker run --rm -v "$PWD:/repo" -w /repo zricethezav/gitleaks:v8.28.0 dir . --config .gitleaks.toml --redact -v
+```
+
+**When a finding is a false positive.** Replace the value with a runtime or `fake-…` one. Add an
+allowlist entry only for a public spec vector, by exact value, scoped to its fixture file, with
+the source URL next to it. If a GitHub secret-scanning alert fires on a pushed false positive,
+close it as **Used in tests** with a comment saying what the value is and which commit removed
+it. The CI job scans new commits only because the history still holds three such resolved
+alerts (vendor sample tokens and a spec vector in tests, and a fixed default in the end-to-end
+compose file); they are closed and the values are gone from the tree. If a finding is a **real**
+secret, revoke it at the vendor first, then remove it.
 
 ## Commits and pull requests
 

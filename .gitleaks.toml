@@ -1,0 +1,51 @@
+# Secret scanning: gitleaks (CI job and pre-commit/pre-push hooks) and tests/test_secret_scan.py,
+# which runs the `herald-*` rules below over the docs and tests inside the Docker test gate.
+# Keep the regexes in the RE2/Python common subset so both engines read them the same way.
+
+title = "herald"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "herald-google-api-key"
+description = "Google API key"
+regex = '''AIza[0-9A-Za-z_\-]{35}'''
+
+[[rules]]
+id = "herald-webhook-signing-secret"
+description = "Webhook signing secret (Standard Webhooks / Svix style)"
+regex = '''whsec_[A-Za-z0-9+/]{20,}={0,2}'''
+
+[[rules]]
+id = "herald-stripe-key"
+description = "Stripe secret key"
+regex = '''sk_(?:live|test)_[0-9A-Za-z]{10,}'''
+
+[[rules]]
+id = "herald-slack-token"
+description = "Slack bot or user token"
+regex = '''xox[bp]-[0-9A-Za-z\-]{10,}'''
+
+[[rules]]
+id = "herald-github-token"
+description = "GitHub personal access token"
+regex = '''(?:ghp_[0-9A-Za-z]{36}|github_pat_[0-9A-Za-z_]{22,})'''
+
+[[rules]]
+id = "herald-aws-access-key"
+description = "AWS access key id"
+regex = '''AKIA[0-9A-Z]{16}'''
+
+[[rules]]
+id = "herald-private-key"
+description = "PEM private key"
+regex = '''-----BEGIN[ A-Z0-9]*PRIVATE KEY-----'''
+
+# The only declared exception: the public Standard Webhooks spec test vectors, by exact value and
+# only in their own file. Source: tests/fixtures/vectors/standard-webhooks.json ("source" key).
+[[allowlists]]
+description = "Standard Webhooks spec test vectors (public, not a secret)"
+condition = "AND"
+paths = ['''(?:^|/)tests/fixtures/vectors/standard-webhooks\.json$''']
+regexes = ['''^whsec_(?:MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw)$''']

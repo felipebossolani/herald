@@ -29,6 +29,8 @@ COPY README.pt-BR.md CONTRIBUTING.md CHANGELOG.md LICENSE ./
 COPY docs/*.md ./docs/
 COPY .github ./.github
 COPY site ./site
+COPY scripts ./scripts
+COPY .gitleaks.toml ./
 CMD ["sh", "-c", "uv run --no-sync ruff check src tests && uv run --no-sync ruff format --check src tests && uv run --no-sync pytest -q"]
 
 FROM base AS runtime

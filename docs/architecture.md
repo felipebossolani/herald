@@ -363,6 +363,7 @@ herald/
 ├── pyproject.toml                 # uv, Python ≥ 3.12, entry points: herald, herald-mcp
 ├── config.example.json, .env.example
 ├── Dockerfile, compose.yaml, .github/workflows/{ci,daily}.yml
+├── .gitleaks.toml, .pre-commit-config.yaml   # secret scanning: CI job, local hooks, test gate
 ├── profiles/
 │   ├── _schema.json               # default enrichment output schema
 │   └── <id>.md                    # front matter (rules) + prompt body; optional <id>.schema.json
