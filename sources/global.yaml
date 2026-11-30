@@ -150,7 +150,11 @@
   tier: 2
   paywall: false
   lang: en
-  route: global-macro
+  route:
+  - global-macro
+  - latam-politics
+  - latam-economy
+  spectrum: center
   checked_at: '2026-11-29'
   note: site HTTP 403
 - id: mercopress
@@ -162,7 +166,11 @@
   tier: 3
   paywall: false
   lang: en
-  route: global-macro
+  route:
+  - global-macro
+  - latam-politics
+  - latam-economy
+  spectrum: center
   checked_at: '2026-11-29'
   last_item_at: '2026-11-28'
 - id: el-pais-america
@@ -171,10 +179,13 @@
   type: rss
   feed_url: https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/america/portada
   status: ok
-  tier: 3
+  tier: 2
   paywall: false
   lang: es
-  route: global-macro
+  route:
+  - global-macro
+  - latam-politics
+  spectrum: center-left
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
 - id: buenos-aires-times
@@ -186,6 +197,10 @@
   tier: 3
   paywall: false
   lang: en
-  route: global-macro
+  route:
+  - global-macro
+  - latam-politics
+  - latam-economy
+  spectrum: center
   checked_at: '2026-11-29'
   last_item_at: '2026-11-28'

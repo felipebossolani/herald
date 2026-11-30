@@ -20,13 +20,21 @@ job on your own machine.
   every redirect hop; descriptive User-Agent and per-host rate limits.
 
 ### Sources and categories
-- About 990 catalogued sources (Brazil, US, Europe, Asia-Pacific, Middle East and Africa, global,
-  topics, sports), about 630 fetched with every category on. Plugins: RSS, Hacker News, Google News, Reddit, Lobsters, GitHub,
+- About 1,090 catalogued sources (Brazil, Latin America, US, Europe, Asia-Pacific, Middle East and
+  Africa, global, topics, sports), about 690 fetched with every category on. Plugins: RSS, Hacker News, Google News, Reddit, Lobsters, GitHub,
   GDELT, HTML lists, gov.br, official data and economic calendars.
 - Brazilian regional coverage (`sources/br-regional.yaml`): 60 verified regional papers, portals,
   state government news agencies, state courts (TJs) and audit courts (TCEs) across all five
   macro-regions. Regional and state-level entries carry a `state` tag (UF), and
   `sources.states` follows only the states you choose.
+- Latin America coverage (`sources/latam.yaml`, region `latam`): `latam-economy`,
+  `latam-politics` and `latam-tech`, with 61 verified papers of record, economic press and
+  regional outlets from Argentina, Mexico, Chile, Colombia, Peru and Uruguay, plus the BanRep and
+  Andina feeds; central banks and statistics offices without a feed are catalogued with their
+  status. Politics sources carry a `spectrum` label. Paywalled outlets (La Nación, Clarín, La
+  Tercera, Diario Financiero, El Tiempo, El Comercio, Gestión, El Observador) give headline and
+  lede only; scoring weighs the link to Brazil (trade, Mercosur, commodities, central banks,
+  elections). Select them with `latam`.
 - Asia-Pacific coverage (`sources/apac.yaml`, region `apac`): `apac-economy`, `apac-tech` and
   `apac-politics`, with 69 verified English-language editions from China, Hong Kong, Japan, India,
   Korea, Taiwan, Southeast Asia and Australia plus the RBA, RBI, BoJ and HKMA feeds. Paywalled
@@ -38,7 +46,7 @@ job on your own machine.
   Kenya feed. Paywalled outlets (Haaretz, Al-Monitor, News24, The Africa Report) give headline
   and lede only; scoring weighs the link to Brazil (oil, fertilisers, BRICS, Pix). Select them
   with `mea`.
-- 31 categories (profiles) in six regions plus topics and sports; chosen in `herald init` and
+- 34 categories (profiles) in seven regions plus topics and sports; chosen in `herald init` and
   changed with `herald categories`.
 - Topic categories followed across regions, with Brazilian and global sources
   (`sources/topics.yaml`): `science`, `health`, `climate-energy`, `culture` and `startups-vc`.

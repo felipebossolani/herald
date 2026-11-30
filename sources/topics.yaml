@@ -891,6 +891,7 @@
   lang: en
   route:
   - startups-vc
+  - latam-tech
   checked_at: '2026-11-30'
   last_item_at: '2026-11-27'
 - id: lavca
@@ -904,6 +905,7 @@
   lang: en
   route:
   - startups-vc
+  - latam-tech
   checked_at: '2026-11-30'
   last_item_at: '2026-11-19'
 - id: pitchbook-news
