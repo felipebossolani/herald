@@ -5,6 +5,13 @@ vendor (and a recording SMTP connection for email). For the whole preview every 
 and DNS lookup is refused, so a notifier that opens its own client fails closed instead of
 sending. Subscribers come from an in-memory copy of the store (or sample ones with `--sample`):
 the real files are opened read-only and never written.
+
+`herald notify send` runs the same selection for real (`live=True`): the network is open, each
+notifier uses a real client and SMTP connection, and only the outcome of each delivery is
+printed. Subscribers still come from the read-only copy of the store, never from samples, so a
+live send reaches only addresses and chats that really opted in (point `--data-dir` at a
+throwaway directory for a test). It exists for the release checklist and the local end-to-end
+harness (`scripts/e2e-local.sh`).
 """
 
 from __future__ import annotations
@@ -15,7 +22,7 @@ import socket
 import sqlite3
 import time
 from collections.abc import Callable, Iterator
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from email.message import EmailMessage
@@ -30,6 +37,7 @@ from .ai.base import Meter
 from .config import Config
 from .http import Fetcher
 from .models import Brief, RunStats
+from .notify import DeliveryResult
 from .store import SUBSCRIBERS_SCHEMA, Store
 
 SAMPLE = Path(__file__).with_name("preview_sample.json")
@@ -104,6 +112,7 @@ class Recorder:
 
     current: str = ""
     requests: list[Recorded] = field(default_factory=list)
+    results: list[DeliveryResult] = field(default_factory=list)
 
     def handle(self, request: httpx.Request) -> httpx.Response:
         self.requests.append(
@@ -354,10 +363,14 @@ async def preview(
     lang: str | None = None,
     sample: bool = False,
     alert: bool = False,
+    live: bool = False,
     out: Callable[[str], None] = print,
 ) -> Recorder:
-    """Run the selected notifiers offline and print every request; returns the recording."""
-    from .notify import NOTIFIERS, Briefing, DeliveryResult, _load_plugins
+    """Run the selected notifiers offline and print every request; returns the recording.
+
+    With `live` the notifiers really send (see the module docstring) and only results print.
+    """
+    from .notify import NOTIFIERS, Briefing, _load_plugins
     from .pipeline.context import RunContext
     from .pipeline.render import labels, long_date
     from .profiles import load_profiles
@@ -374,11 +387,11 @@ async def preview(
         raise ValueError(
             f"no {channel!r} notifier in the config" if channel else "no enabled notifier"
         )
-    store = preview_store(cfg, sample, sorted(NOTIFIERS))
+    store = preview_store(cfg, sample and not live, sorted(NOTIFIERS))
     data = sample_data() if sample else stored_data(cfg, store, day)
     recorder = Recorder()
     client = httpx.AsyncClient(
-        transport=httpx.MockTransport(recorder.handle),
+        transport=None if live else httpx.MockTransport(recorder.handle),
         timeout=cfg.sources.rate_limit.timeout_s,
         follow_redirects=True,
         headers={"User-Agent": cfg.sources.user_agent},
@@ -400,9 +413,12 @@ async def preview(
         dry_run=True,
     )
     what = "failure alert" if alert else f"{data.origin} {data.day}, {len(data.briefs)} stories"
-    out(f"herald notify preview: {what}; nothing is sent (network disabled)")
+    if live:
+        out(f"herald notify send: {what}; delivering for real")
+    else:
+        out(f"herald notify preview: {what}; nothing is sent (network disabled)")
     try:
-        with no_network():
+        with nullcontext() if live else no_network():
             for conf in confs:
                 kind = conf.get("type", "?")
                 cls = NOTIFIERS.get(kind)
@@ -410,7 +426,7 @@ async def preview(
                     out(f"\n=== {kind}: unknown notifier type, skipped")
                     continue
                 notifier = cls(conf, ctx)
-                if callable(getattr(notifier, "connect", None)):
+                if not live and callable(getattr(notifier, "connect", None)):
                     notifier.connect = recorder.smtp  # type: ignore[attr-defined]
                 sanitizer = Sanitizer(conf)
                 jobs: list[tuple[str, Any]] = []
@@ -438,10 +454,11 @@ async def preview(
                         res = await job
                     except Exception as e:  # reported, never fatal
                         res = DeliveryResult(kind, False, f"{type(e).__name__}: {e}")
+                    recorder.results.append(res)
                     for req in recorder.requests[first:]:
                         out("")
                         out(format_request(req, sanitizer))
-                    if len(recorder.requests) == first:
+                    if len(recorder.requests) == first and not live:
                         out("(no request)")
                     status = "ok" if res.ok else "failed"
                     out(f"\n-> {status}: {sanitizer.text(res.detail)}")

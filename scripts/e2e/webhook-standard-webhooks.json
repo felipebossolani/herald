@@ -1,0 +1,13 @@
+{
+  "data_dir": "/app/data",
+  "notifiers": [
+    {
+      "type": "webhook",
+      "enabled": true,
+      "name": "e2e-standard-webhooks",
+      "languages": ["pt-BR"],
+      "url": "http://sink-standard-webhooks:8787/",
+      "auth": { "type": "standard-webhooks", "secret": "${E2E_SW_SECRET}" }
+    }
+  ]
+}

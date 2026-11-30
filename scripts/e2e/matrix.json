@@ -1,0 +1,13 @@
+{
+  "data_dir": "/app/data",
+  "notifiers": [
+    {
+      "type": "matrix",
+      "enabled": true,
+      "languages": ["pt-BR"],
+      "homeserver": "http://conduit:6167",
+      "access_token": "${E2E_MATRIX_TOKEN}",
+      "room_id": "${E2E_MATRIX_ROOM}"
+    }
+  ]
+}

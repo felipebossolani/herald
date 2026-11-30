@@ -1,0 +1,12 @@
+{
+  "data_dir": "/app/data",
+  "notifiers": [
+    {
+      "type": "ntfy",
+      "enabled": true,
+      "languages": ["pt-BR"],
+      "server": "http://ntfy",
+      "topic": "${E2E_NTFY_TOPIC}"
+    }
+  ]
+}

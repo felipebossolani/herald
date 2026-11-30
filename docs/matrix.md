@@ -2,7 +2,8 @@
 
 The unit tests run against a fake homeserver (`tests/fakes/matrix.py`). To see real messages in a
 real room without an account anywhere, run a throwaway [Conduit](https://conduit.rs/) homeserver
-in Docker. This is a manual check; it is not part of CI.
+in Docker. This is a manual check; it is not part of CI. `scripts/e2e-local.sh matrix` runs
+the same steps automatically and checks the room (see [release-checklist.md](release-checklist.md)).
 
 ## 1. Start Conduit
 

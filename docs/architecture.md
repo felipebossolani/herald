@@ -340,6 +340,12 @@ no JavaScript, no web fonts, no third-party requests), `docs/brand` as `brand/` 
   credentials redacted (secret config values, `/bot<token>/`, `Authorization`, signature and
   token headers and query parameters) and phone numbers, chat ids and email addresses masked.
   A new notifier works without changes as long as it uses `ctx.fetcher.client`.
+  `herald notify send` is the same function with `live=True`: a real client and SMTP
+  connection, the network open, and only the outcome of each delivery printed (exit 1 when one
+  fails). `--sample` then swaps only the briefing; subscribers always come from the read-only
+  copy of the store, so a live send never mails a made-up address. It backs the local
+  end-to-end harness (`scripts/e2e-local.sh` with `docker-compose.e2e.yml`: Mailpit, Conduit,
+  ntfy and `herald dev sink`, one channel per config) and `docs/release-checklist.md`.
 - Source health (`health.py`, `herald sources health`) reads per-source outcomes from the
   stored runs: dead = an error in each of the last 5 runs, flaky = some errors, silent = never
   any items. The run report adds a `health` line naming dead sources; `--apply` marks them
@@ -368,7 +374,7 @@ herald/
 │   ├── apac.yaml                  # Asia-Pacific: English-language editions + central banks
 │   └── topics.yaml                # science, health, climate/energy, culture, startups/VC
 ├── src/herald/
-│   ├── cli.py                     # argparse: run, history, runs, sources, subscribers, bot, notify preview, dev sink
+│   ├── cli.py                     # argparse: run, history, runs, sources, subscribers, bot, notify preview|send, dev sink
 │   ├── config.py                  # pydantic models, ${VAR}, .env
 │   ├── models.py                  # Item, Story, Brief, CalendarEvent, RunStats
 │   ├── http.py                    # Fetcher: UA, robots, rate limit, retry
@@ -380,7 +386,7 @@ herald/
 │   ├── site.py                    # static site output
 │   ├── mcp_server.py
 │   ├── devsink.py                 # `herald dev sink`: local webhook receiver
-│   ├── preview.py                 # `herald notify preview`: notifiers offline (+ preview_sample.json)
+│   ├── preview.py                 # `herald notify preview` (offline) and `send` (live): notifiers + preview_sample.json
 │   ├── pipeline/
 │   │   ├── run.py context.py      # RunContext + stage functions + run()
 │   │   ├── fetch.py normalize.py prefilter.py cluster.py score.py select.py

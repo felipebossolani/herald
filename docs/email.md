@@ -69,7 +69,8 @@ after you add the domain; the shapes are:
 ## Test locally with Mailpit
 
 [Mailpit](https://mailpit.axllent.org/) is a local SMTP server with a web inbox, handy to look at
-the email before sending it to anyone. This is a manual check, not part of the test suite or CI.
+the email before sending it to anyone. This is a manual check, not part of the test suite or CI;
+`scripts/e2e-local.sh email` runs it automatically (see [release-checklist.md](release-checklist.md)).
 
 ```bash
 docker run --rm -d --name mailpit -p 8025:8025 -p 1025:1025 axllent/mailpit

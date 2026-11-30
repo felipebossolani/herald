@@ -59,13 +59,19 @@ def build_parser() -> argparse.ArgumentParser:
     bot = sub.add_parser("bot", help="interactive chat bot: subscribe, follow, /today")
     bot.add_argument("channel", choices=["telegram"])
 
-    ntf = sub.add_parser("notify", help="preview what the channels would send, offline")
-    ntf.add_argument("action", choices=["preview"])
+    ntf = sub.add_parser(
+        "notify", help="preview what the channels would send (offline), or send it for real"
+    )
+    ntf.add_argument(
+        "action", choices=["preview", "send"], help="send: deliver for real (release checks)"
+    )
     ntf.add_argument("--channel", help="only this notifier type (runs even when disabled)")
     ntf.add_argument("--date", help="stored briefing date, YYYY-MM-DD (default: the latest)")
     ntf.add_argument("--lang", help="only this language")
     ntf.add_argument(
-        "--sample", action="store_true", help="bundled sample briefing and subscribers"
+        "--sample",
+        action="store_true",
+        help="bundled sample briefing (preview also uses sample subscribers; send never does)",
     )
     ntf.add_argument("--alert", action="store_true", help="preview the failed-run alert instead")
 
@@ -191,11 +197,12 @@ def notify_command(cfg, args) -> int:
     try:
         day = date.fromisoformat(args.date) if args.date else None
         opts = {"channel": args.channel, "lang": args.lang, "sample": args.sample}
-        asyncio.run(preview(cfg, day=day, alert=args.alert, **opts))
+        live = args.action == "send"
+        recorder = asyncio.run(preview(cfg, day=day, alert=args.alert, live=live, **opts))
     except ValueError as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
-    return 0
+    return 1 if live and not all(r.ok for r in recorder.results) else 0
 
 
 def sources_command(cfg, args) -> int:
