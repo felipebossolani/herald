@@ -46,6 +46,7 @@ in CI. Channels that need real accounts are listed in
 
 Pushing a version tag (`v1.0.0`, `v1.1.0-beta`, ...) runs `.github/workflows/release.yml`: the
 isolated tests first, then the runtime image is published to
-`ghcr.io/felipebossolani/herald:<version>` (and `:latest` for a stable version). Before tagging,
+`ghcr.io/felipebossolani/herald:<version>`, plus `:beta` for a `-beta` tag and `:latest` for a
+stable version. Before tagging,
 walk through [`docs/release-checklist.md`](release-checklist.md) and add the version to
 [`CHANGELOG.md`](../CHANGELOG.md).
