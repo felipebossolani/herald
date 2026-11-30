@@ -1,0 +1,65 @@
+# Contributing to Herald
+
+Thanks for helping. Herald is small on purpose, so a few rules keep it that way.
+
+## Start with an issue
+
+Open an issue before you write code for anything bigger than a typo or a one-line fix: a new
+channel, provider, source plugin, category, config key or a change in behavior. Agreeing on the
+approach first saves both of us a rewrite. There are templates for
+[bugs](.github/ISSUE_TEMPLATE/bug_report.yml),
+[features](.github/ISSUE_TEMPLATE/feature_request.yml) and
+[new sources](.github/ISSUE_TEMPLATE/new_source.yml).
+
+## Run the tests in Docker
+
+Every change is tested in an isolated container with no network, exactly as CI does it:
+
+```bash
+docker build --target test -t herald:test .
+docker run --rm --network none herald:test   # ruff check, ruff format --check, pytest
+```
+
+Both must pass before you open a pull request. For a faster loop while you work, the same checks
+run locally with `uv sync`, `uv run pytest -q` and `uv run ruff check src tests`; the container
+is still the one that counts. Checks that need the network (`herald sources validate`, a dry run)
+go in a throwaway container from the runtime image with a temporary data volume, never against
+your real `data/`. More in [`docs/development.md`](docs/development.md).
+
+## Rules every change follows
+
+- **Publishers first.** Respect robots.txt (on every redirect hop) and rate limits, and send the
+  descriptive User-Agent. Never bypass a paywall: a paywalled source gets headline, lede and
+  metadata only. Never fetch through subscription-gated or paid endpoints, and never use an
+  unofficial client for a service.
+- **No network in tests.** Tests use recorded fixtures under `tests/fixtures/` and fakes (for
+  HTTP, `httpx.MockTransport`). Every source plugin, provider and channel gets a test. Name tests
+  as specifications: `test_Should_ReturnError_When_InvalidInput`.
+- **Secrets stay out of the repository.** They come from `.env` or the environment through
+  `${VAR}` interpolation and are redacted from errors, reports and stored stages. Never commit a
+  real or real-looking token, even a sample from a vendor's docs; use obvious fakes such as
+  `fake-token-for-tests`.
+- **AI subscriptions.** The `claude-code` and `codex` providers run the unmodified CLI as a
+  subprocess with every tool disabled. Never read, store or forward CLI or OAuth credentials.
+- **Keep the design small.** No abstraction without a second user; follow the existing patterns
+  (for example, notifiers register with `@register` in `src/herald/notify/`).
+- **Docs move with the code.** The READMEs are the front page and the reference lives in
+  `docs/`. When a change affects what a user sees or does (commands, flags, categories, config
+  keys, providers, channels, sources, setup, privacy), update the guide in `docs/` and, if the
+  front page mentions it, both `README.md` and `README.pt-BR.md`, in the same commit. The two
+  READMEs stay equivalent: same sections, same order, same examples.
+- **Language.** Code, comments, commit messages and docs are in English. Only `README.pt-BR.md`
+  and the Portuguese briefing are in Portuguese.
+- **New sources.** Prefer `herald sources add <url>` (it finds the feed and checks robots.txt),
+  then `herald sources validate --only <id>` in a container, and regenerate
+  `docs/sources-report.md`.
+
+## Commits and pull requests
+
+- [Conventional commits](https://www.conventionalcommits.org/) (`feat(notify): ...`,
+  `fix(sources): ...`, `docs: ...`), one logical change each.
+- Rebase on `main` instead of merging it into your branch.
+- In the pull request, link the issue (`Closes #123`) and say what changed, how you tested it and
+  what you left out. The [template](.github/pull_request_template.md) has the checklist.
+
+By contributing you agree that your work is released under the [MIT license](LICENSE).

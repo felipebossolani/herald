@@ -1,0 +1,42 @@
+name: Bug report
+description: Something in Herald does not work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please remove tokens, webhook URLs, phone numbers and email
+        addresses from anything you paste. `herald notify preview` output is already redacted.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: Commands and the relevant part of `config.json` (with secrets as `${VAR}`).
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Run report or logs
+      description: The run report from `data/reports/`, or the error output.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Herald version
+      description: Release tag or commit, and how you run it (Docker image, uv, GitHub Actions).
+    validations:
+      required: true
+  - type: input
+    id: area
+    attributes:
+      label: Channel, provider or source involved
+      placeholder: e.g. telegram, claude-code, bcb_focus
