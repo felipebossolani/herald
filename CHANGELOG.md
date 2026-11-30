@@ -1,0 +1,50 @@
+# Changelog
+
+All notable changes to Herald. The format follows [Keep a Changelog](https://keepachangelog.com/)
+and the project uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased] - planned as 0.1.0-beta
+
+First public beta: a daily, AI-curated briefing in Brazilian Portuguese and English, run as a
+job on your own machine.
+
+### Pipeline
+- Fetch → normalize → drop already published → pre-filter (keywords, multilingual embeddings,
+  source tier) → cluster → score (cheap model) → merge same-story duplicates → select → write
+  (strong model, both languages in one call) → render → deliver → record.
+- Same-story merge across outlets and languages with one scoring-model call per run.
+- Briefing size follows the categories you follow (`digest.max_items: "auto"`, 2 per category,
+  20–50); every category with an eligible story gets at least one slot.
+- Items with no concrete fact (question headlines, newsletter teasers) are capped at score 3.
+- Paywalled sources contribute headline, lede and metadata only; robots.txt is checked on
+  every redirect hop; descriptive User-Agent and per-host rate limits.
+
+### Sources and categories
+- About 670 catalogued sources (Brazil, US, Europe, global, sports), about 470 fetched with every
+  category on. Plugins: RSS, Hacker News, Google News, Reddit, Lobsters, GitHub, GDELT, HTML
+  lists, gov.br, official data and economic calendars.
+- 20 categories (profiles) in four regions plus sports; chosen in `herald init` and changed
+  with `herald categories`.
+- `herald sources add <url>`: finds the feed, checks robots.txt and duplicates, and lets the AI
+  propose the catalog entry for you to confirm.
+- `herald sources validate` / `report` / `health`: live status, a Markdown report, and flaky vs
+  dead sources across runs (`--apply` marks dead ones).
+
+### AI providers
+- Anthropic, OpenAI, OpenRouter, OpenCode, Gemini, Ollama, or none.
+- Subscription CLIs: `claude-code` and `codex` run the unmodified CLI as a subprocess with
+  every tool disabled. Opt-in `use_oauth_token_env` for unattended runs with
+  `claude setup-token`.
+
+### Delivery and integrations
+- Telegram, email (double opt-in, LGPD export and erasure), Slack, Discord, signed webhook,
+  static site.
+- An alert goes to the chat channels when a run fails, including a run where the AI provider
+  answers no calls.
+- MCP server (`herald-mcp`) with tools for bots (briefing, history search, categories) and for
+  agents (each pipeline stage); stdio, or streamable HTTP with a bearer token.
+
+### Operations
+- Docker image (runtime and an isolated test stage), GitHub Actions CI, an opt-in daily
+  workflow for API-key providers, cron recipe for subscription providers.
+- READMEs in English and Brazilian Portuguese.

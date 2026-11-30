@@ -213,7 +213,11 @@ docker compose run --rm herald run --dry-run --hours 12
 ```
 
 `config.json` and `.env` are mounted read-write, so `init` and `categories` can save your choices.
-History, briefings and the embedding model live in the `herald-data` volume.
+History, briefings and the embedding model live in the `herald-data` volume. Tagged releases
+also publish a ready image, `ghcr.io/felipebossolani/herald:<version>`, built by
+`.github/workflows/release.yml` after the isolated tests pass. The Docker image works with
+API-key providers only; `claude-code` and `codex` need the host, where the CLI is signed in.
+Changes per version are in [`CHANGELOG.md`](CHANGELOG.md).
 
 **GitHub Actions**: `.github/workflows/daily.yml` runs at 06:00 BRT on weekdays. To turn it on:
 - set the repository variable `HERALD_DAILY=true`;
