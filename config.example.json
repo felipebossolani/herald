@@ -135,6 +135,7 @@
     },
     { "type": "slack", "enabled": false, "languages": ["en"], "webhook_url": "${SLACK_WEBHOOK_URL}" },
     { "type": "discord", "enabled": false, "languages": ["en"], "webhook_url": "${DISCORD_WEBHOOK_URL}" },
+    { "type": "teams", "enabled": false, "languages": ["en"], "webhook_url": "${TEAMS_WEBHOOK_URL}", "interval_s": 1 },
     {
       "type": "webhook",
       "enabled": false,

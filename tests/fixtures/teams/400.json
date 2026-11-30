@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "TriggerInputSchemaMismatch",
+    "message": "The input body for trigger 'manual' of type 'Request' did not match its schema definition. Error details: 'Required property 'type' not found in JSON. Path '', line 1, position 2.'."
+  }
+}

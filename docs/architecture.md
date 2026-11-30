@@ -249,7 +249,7 @@ no JavaScript, no web fonts, no third-party requests), `docs/brand` as `brand/` 
 - Published stories go to the history store (powers repeat suppression,
   "previous coverage" and MCP history search).
 - A failed run sends a short operator alert (error, report path, secrets redacted) to the
-  enabled chat and push notifiers (telegram, slack, discord, matrix, ntfy, pushover; push at
+  enabled chat and push notifiers (telegram, slack, discord, matrix, ntfy, pushover, teams; push at
   `alert_priority`) and a `run.failed` event to each webhook
   whose `events` include it. Email and WhatsApp only with `"alerts": true`. A WhatsApp alert
   is a text message (delivered only inside the 24-hour window) unless `alert_template` names an
@@ -286,6 +286,13 @@ no JavaScript, no web fonts, no third-party requests), `docs/brand` as `brand/` 
   form to `api.pushover.net/1/messages.json` (message 1024 / title 250 / url 512 / url_title 100
   chars, priority capped at 1, 5xx retried at least 5 s apart, 429 = monthly quota, not
   retried).
+- Teams (`notify/teams.py`) posts `{"type": "message", "attachments": [Adaptive Card 1.4]}` to
+  a Workflows webhook ("Post to a channel when a webhook request is received"); retired Office
+  365 connector hosts are refused. The Markdown becomes TextBlocks (headings styled with
+  size/weight, since Teams renders no Markdown headings; links only http(s); `{{` broken so it
+  is not read as a card function). Whole sections are packed per card under 24 KB (Teams'
+  limit is 28 KB) and cards are sent `interval_s` apart so parallel flow runs keep the order.
+  Only connect errors and 429 are retried; 5xx and timeouts are not (no idempotency key).
 - The webhook (`notify/webhook.py`) speaks a versioned contract, `herald.event/v1`
   (`docs/schemas/herald-event-v1.json`): `{spec, id, type, created_at, data}` with a stable
   `id` per (day or run, type, language) for receiver-side dedupe. Auth is per target (HMAC
@@ -376,7 +383,7 @@ herald/
 │   │                              # brazil.py (IBGE, Câmara, Senado, CVM) us.py (SEC, FRED, FedReg, Congress)
 │   ├── calendar/                  # business days + providers.py (Copom, Focus, IBGE, FOMC, BLS, BEA, earnings)
 │   ├── bot/                       # commands.py (platform-neutral core) telegram.py (long polling)
-│   └── notify/                    # registry + telegram.py email.py (SMTP, Resend) email_html.py chat.py (Slack, Discord) webhook.py whatsapp.py matrix.py push.py markup.py
+│   └── notify/                    # registry + telegram.py email.py (SMTP, Resend) email_html.py chat.py (Slack, Discord) teams.py webhook.py whatsapp.py matrix.py push.py markup.py
 └── tests/                         # fixtures/<group>/... recorded or documented-format responses
 ```
 
