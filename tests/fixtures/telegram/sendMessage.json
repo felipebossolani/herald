@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "result": {
+    "message_id": 14,
+    "from": { "id": 7000000001, "is_bot": true, "first_name": "Herald", "username": "HeraldBot" },
+    "chat": { "id": 5550001, "first_name": "Ana", "type": "private" },
+    "date": 1796022031,
+    "text": "Inscrição confirmada."
+  }
+}

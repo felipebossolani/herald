@@ -154,7 +154,7 @@ channel picks its own `languages`.
 
 | Channel | You get | Config keys |
 |---|---|---|
-| `telegram` | A message from your own bot, split at story boundaries | `bot_token`, `chat_id` |
+| `telegram` | A message from your own bot, split at story boundaries; with `subscribers`, a personal briefing for everyone who subscribed to the bot ([below](#telegram-bot-for-subscribers)) | `bot_token`, `chat_id`, `subscribers`, `privacy_url` |
 | `email` | A daily email to confirmed subscribers (double opt-in, LGPD) | `smtp_host`, `smtp_port`, `starttls`/`ssl`, `username`, `password`, `from`, `unsubscribe_base_url`, `privacy_url` |
 | `slack` | A post in a channel | `webhook_url` (incoming webhook) |
 | `discord` | A post in a channel; link previews suppressed | `webhook_url` |
@@ -163,7 +163,8 @@ channel picks its own `languages`.
 | static site | HTML pages plus RSS, Atom and JSON Feed per language ([below](#static-site-and-feeds)) | `site.enabled`, `base_url`, `feed_days` |
 
 **When a run fails** you get a short alert instead of silence: Telegram, Slack and Discord
-channels that are enabled receive the error and the path of the run report, and each webhook
+channels that are enabled receive the error and the path of the run report (Telegram only at
+`chat_id`, never bot subscribers), and each webhook
 receives a `run.failed` event (drop it from its `events` to opt out). Email (your subscribers)
 and WhatsApp never get alerts unless you set `"alerts": true` on them (for WhatsApp, see the
 24-hour caveat [below](#whatsapp-official-cloud-api)); set `"alerts": false` to silence a
@@ -185,6 +186,69 @@ empty briefing.
    ```
 5. Set `"enabled": true` on the `telegram` block in `config.json`, then run `uv run herald`
    without `--dry-run`, which sends nothing.
+
+### Telegram bot for subscribers
+
+The same bot can take subscribers: anyone who opens it can subscribe, pick categories and ask
+for the latest briefing, and each subscriber gets the daily briefing in their language with only
+the categories they follow.
+
+1. Set `"subscribers": true` (and `"enabled": true`) on the `telegram` block. `chat_id` becomes
+   optional: if set, it still gets the full briefing in its `languages` plus the failure alerts.
+   Subscribers get every language in `output.languages`, whichever they chose.
+2. Start the bot, which answers commands over long polling (no public URL needed):
+   ```bash
+   uv run herald bot telegram
+   ```
+3. Run the daily briefing on the same machine (or Docker volume), since subscribers live in
+   `data/subscribers.db`. The GitHub Actions workflow does not keep that file.
+
+| Command | What it does |
+|---|---|
+| `/start` | Explains what the bot sends and stores, with a confirm button (double opt-in). Nothing is stored before `/start confirm` |
+| `/stop` | Unsubscribe |
+| `/today` | The latest briefing, limited to your categories |
+| `/categories` | The categories this Herald publishes, marked with the ones you follow |
+| `/follow <id>`, `/unfollow <id>` | Change your categories; ids or groups (`br`, `us`, `eu`, `global`, `sports`, `all`). While you follow everything, the first `/follow` narrows to what you pick |
+| `/lang pt` or `/lang en` | Language of the briefing and the replies |
+| `/privacy`, `/export`, `/delete` | What is stored, a copy of it, and erasure |
+| `/help` | The list of commands |
+
+The bot reads only commands sent to it in private chats and replies in the subscriber's
+language. If someone blocks the bot, the next delivery marks that chat unsubscribed. As the
+operator you can answer data requests with `herald subscribers export|unsubscribe|delete
+telegram:<chat_id>`. Consent and retention rules are in [`docs/privacy.md`](docs/privacy.md).
+
+To keep the bot running, use a systemd user unit, `~/.config/systemd/user/herald-bot.service`:
+
+```ini
+[Unit]
+Description=Herald Telegram bot
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/herald
+ExecStart=%h/.local/bin/uv run herald bot telegram
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target
+```
+
+```bash
+systemctl --user daemon-reload
+systemctl --user enable --now herald-bot
+loginctl enable-linger "$USER"      # keep it running after you log out
+journalctl --user -u herald-bot -f  # logs
+```
+
+Or with Docker (it shares the `herald-data` volume with the daily run):
+
+```bash
+docker compose --profile bot up -d bot
+docker compose logs -f bot
+```
 
 ### WhatsApp (official Cloud API)
 
@@ -476,7 +540,8 @@ herald sources add URL [URL...] [--yes] [--file F]           # find the feed, AI
 herald sources validate [--only ID] [--status unchecked]     # re-check feeds, update status + report
 herald sources report                                        # regenerate docs/sources-report.md
 herald sources health [--runs 14] [--apply]                  # flaky vs dead sources; --apply marks dead
-herald subscribers add|confirm|unsubscribe|list|export|delete|prune [EMAIL|TOKEN]
+herald subscribers add|confirm|unsubscribe|list|export|delete|prune [EMAIL|TOKEN|telegram:CHAT_ID]
+herald bot telegram                                          # Telegram bot for subscribers (long polling)
 herald dev sink [--port 8787] [--secret S | --standard-webhooks-secret S | --token T] [--out DIR]  # local webhook receiver
 ```
 

@@ -15,6 +15,12 @@ CREATE TABLE IF NOT EXISTS subscribers (
     email TEXT PRIMARY KEY, status TEXT NOT NULL, language TEXT, created_at TEXT,
     consent_at TEXT, consent_source TEXT, token TEXT NOT NULL, unsubscribed_at TEXT
 );
+CREATE TABLE IF NOT EXISTS chat_subscribers (
+    channel TEXT NOT NULL, chat_id TEXT NOT NULL, status TEXT NOT NULL, language TEXT,
+    categories TEXT NOT NULL DEFAULT '[]', created_at TEXT, consent_at TEXT,
+    consent_source TEXT, unsubscribed_at TEXT,
+    PRIMARY KEY (channel, chat_id)
+);
 """
 
 SCHEMA = """
@@ -48,6 +54,7 @@ CREATE TRIGGER IF NOT EXISTS published_ad AFTER DELETE ON published BEGIN
     VALUES ('delete', old.rowid, old.headline_pt, old.headline_en, old.summary_pt,
         old.summary_en);
 END;
+CREATE TABLE IF NOT EXISTS state (key TEXT PRIMARY KEY, value TEXT);
 CREATE TABLE IF NOT EXISTS score_cache (
     item_id TEXT, profile TEXT, prompt_hash TEXT, score REAL, reason TEXT, created_at TEXT,
     PRIMARY KEY (item_id, profile, prompt_hash)
@@ -301,16 +308,102 @@ class Store:
     def prune_subscribers(self, pending_days: int = 7, unsubscribed_days: int = 30) -> int:
         """Delete unconfirmed sign-ups and unsubscribed records past their retention."""
         now = datetime.now(UTC)
+        unsub_before = (now - timedelta(days=unsubscribed_days)).isoformat()
         n = self.subs.execute(
             "DELETE FROM subscribers WHERE (status='pending' AND created_at < ?) "
             "OR (status='unsubscribed' AND unsubscribed_at < ?)",
-            (
-                (now - timedelta(days=pending_days)).isoformat(),
-                (now - timedelta(days=unsubscribed_days)).isoformat(),
-            ),
+            ((now - timedelta(days=pending_days)).isoformat(), unsub_before),
+        ).rowcount
+        n += self.subs.execute(
+            "DELETE FROM chat_subscribers WHERE status='unsubscribed' AND unsubscribed_at < ?",
+            (unsub_before,),
         ).rowcount
         self.subs.commit()
         return n
+
+    # chat subscribers (bots): one row per (channel, chat_id), consent given in the chat ----
+    def chat_subscriber(self, channel: str, chat_id: str) -> dict[str, Any] | None:
+        row = self.subs.execute(
+            "SELECT * FROM chat_subscribers WHERE channel=? AND chat_id=?", (channel, chat_id)
+        ).fetchone()
+        if row is None:
+            return None
+        out = dict(row)
+        out["categories"] = json.loads(out["categories"])
+        return out
+
+    def subscribe_chat(self, channel: str, chat_id: str, language: str, source: str) -> bool:
+        """Record confirmed consent. False when the chat was already active (kept as is)."""
+        row = self.chat_subscriber(channel, chat_id)
+        if row and row["status"] == "active":
+            return False
+        self.subs.execute(
+            "INSERT OR REPLACE INTO chat_subscribers (channel, chat_id, status, language, "
+            "categories, created_at, consent_at, consent_source, unsubscribed_at) "
+            "VALUES (?,?,'active',?,'[]',?,?,?,NULL)",
+            (channel, chat_id, language, _now(), _now(), source),
+        )
+        self.subs.commit()
+        return True
+
+    def update_chat(
+        self,
+        channel: str,
+        chat_id: str,
+        language: str | None = None,
+        categories: list[str] | None = None,
+    ) -> None:
+        if language is not None:
+            self.subs.execute(
+                "UPDATE chat_subscribers SET language=? WHERE channel=? AND chat_id=?",
+                (language, channel, chat_id),
+            )
+        if categories is not None:
+            self.subs.execute(
+                "UPDATE chat_subscribers SET categories=? WHERE channel=? AND chat_id=?",
+                (json.dumps(categories), channel, chat_id),
+            )
+        self.subs.commit()
+
+    def unsubscribe_chat(self, channel: str, chat_id: str) -> bool:
+        cur = self.subs.execute(
+            "UPDATE chat_subscribers SET status='unsubscribed', unsubscribed_at=? "
+            "WHERE channel=? AND chat_id=? AND status='active'",
+            (_now(), channel, chat_id),
+        )
+        self.subs.commit()
+        return cur.rowcount > 0
+
+    def delete_chat_subscriber(self, channel: str, chat_id: str) -> bool:
+        cur = self.subs.execute(
+            "DELETE FROM chat_subscribers WHERE channel=? AND chat_id=?", (channel, chat_id)
+        )
+        self.subs.commit()
+        return cur.rowcount > 0
+
+    def active_chat_subscribers(self, channel: str, language: str) -> list[dict[str, Any]]:
+        rows = self.subs.execute(
+            "SELECT chat_id, language, categories FROM chat_subscribers "
+            "WHERE channel=? AND status='active' AND language=? ORDER BY chat_id",
+            (channel, language),
+        )
+        return [{"chat_id": r[0], "language": r[1], "categories": json.loads(r[2])} for r in rows]
+
+    def chat_subscribers(self) -> list[dict[str, Any]]:
+        rows = self.subs.execute(
+            "SELECT channel, chat_id, status, language, categories, consent_at, consent_source, "
+            "unsubscribed_at FROM chat_subscribers ORDER BY channel, chat_id"
+        )
+        return [{**dict(r), "categories": json.loads(r["categories"])} for r in rows]
+
+    # small key/value state (bot update offsets; no personal data) ------------------------
+    def get_state(self, key: str) -> str | None:
+        row = self.db.execute("SELECT value FROM state WHERE key=?", (key,)).fetchone()
+        return row[0] if row else None
+
+    def set_state(self, key: str, value: str) -> None:
+        self.db.execute("INSERT OR REPLACE INTO state VALUES (?,?)", (key, value))
+        self.db.commit()
 
     # retention ------------------------------------------------------------
     def prune(self, retention_days: int) -> None:

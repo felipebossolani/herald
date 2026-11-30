@@ -45,7 +45,9 @@ def build_parser() -> argparse.ArgumentParser:
     subs.add_argument(
         "action", choices=["add", "confirm", "unsubscribe", "list", "export", "delete", "prune"]
     )
-    subs.add_argument("value", nargs="?", help="email address or token")
+    subs.add_argument(
+        "value", nargs="?", help="email address or token, or telegram:<chat_id> for bot subscribers"
+    )
     subs.add_argument("--lang", default="pt-BR")
     subs.add_argument("--source", default="cli", help="where consent was collected")
     subs.add_argument(
@@ -53,6 +55,9 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="consent already confirmed elsewhere (double opt-in done)",
     )
+
+    bot = sub.add_parser("bot", help="interactive chat bot: subscribe, follow, /today")
+    bot.add_argument("channel", choices=["telegram"])
 
     ini = sub.add_parser("init", help="onboarding: pick the AI provider and categories")
     ini.add_argument("--provider", help="skip the question: AI provider")
@@ -104,6 +109,15 @@ def subscribers_command(cfg, args) -> int:
     if args.action in needs_value and not args.value:
         print(f"'{args.action}' needs an email or token")
         return 2
+    chat = _chat_key(args.value) if args.action in ("unsubscribe", "export", "delete") else None
+    if chat:
+        if args.action == "unsubscribe":
+            print("unsubscribed" if store.unsubscribe_chat(*chat) else "not found")
+        elif args.action == "export":
+            print(json.dumps(store.chat_subscriber(*chat), indent=2))
+        else:
+            print("deleted" if store.delete_chat_subscriber(*chat) else "not found")
+        return 0
     if args.action == "add":
         token = store.add_subscriber(args.value, args.lang, args.source, args.confirmed)
         if args.confirmed:
@@ -125,7 +139,7 @@ def subscribers_command(cfg, args) -> int:
     elif args.action == "unsubscribe":
         print("unsubscribed" if store.unsubscribe(args.value) else "not found")
     elif args.action == "list":
-        for row in store.subscribers():
+        for row in store.subscribers() + store.chat_subscribers():
             print(json.dumps(row))
     elif args.action == "export":
         print(json.dumps(store.export_subscriber(args.value), indent=2))
@@ -133,6 +147,27 @@ def subscribers_command(cfg, args) -> int:
         print("deleted" if store.delete_subscriber(args.value) else "not found")
     elif args.action == "prune":
         print(f"pruned {store.prune_subscribers()} records")
+    return 0
+
+
+def _chat_key(value: str | None) -> tuple[str, str] | None:
+    """`telegram:12345` -> ("telegram", "12345") for bot subscribers."""
+    channel, sep, chat_id = (value or "").partition(":")
+    return (channel, chat_id) if sep and channel == "telegram" and chat_id else None
+
+
+def bot_command(cfg, args) -> int:
+    from .bot.telegram import serve
+    from .pipeline.run import open_store
+
+    store = open_store(cfg)
+    try:
+        asyncio.run(serve(cfg, store))
+    except ValueError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    finally:
+        store.close()
     return 0
 
 
@@ -193,7 +228,9 @@ def sources_command(cfg, args) -> int:
     return 0
 
 
-COMMANDS = ("run", "history", "runs", "sources", "subscribers", "init", "categories", "dev")
+COMMANDS = (
+    "run", "history", "runs", "sources", "subscribers", "bot", "init", "categories", "dev",
+)  # fmt: skip
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -247,6 +284,8 @@ def main(argv: list[str] | None = None) -> int:
         return sources_command(cfg, args)
     if args.command == "subscribers":
         return subscribers_command(cfg, args)
+    if args.command == "bot":
+        return bot_command(cfg, args)
     if args.command == "runs":
         for row in open_store(cfg).list_runs():
             print(json.dumps(row))
