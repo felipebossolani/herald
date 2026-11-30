@@ -15,7 +15,7 @@ from typing import Any
 import httpx
 
 from ..config import require
-from ..http import redact
+from ..http import redact, safe_for_token
 from . import Briefing, DeliveryResult, Notifier, register
 from .markup import to_plain_text
 
@@ -75,10 +75,12 @@ class PushNotifier(Notifier):
 
     sleep = staticmethod(asyncio.sleep)
     min_delay = 1.0
-    retry_429 = True
+
+    def retryable(self, status: int) -> bool:
+        raise NotImplementedError
 
     async def post(self, url: str, secrets: list[str], **kw: Any) -> str | None:
-        """POST with bounded retries on 5xx, connect errors and (if `retry_429`) 429.
+        """POST with bounded retries on connect errors and the statuses `retryable` accepts.
 
         A timeout after the request was sent is not retried: the push may already be on the
         phone, and a retry would deliver it twice.
@@ -97,9 +99,8 @@ class PushNotifier(Notifier):
                 if resp.status_code == 200:
                     return None
                 err = describe(resp)
-                retry = resp.status_code >= 500 or (resp.status_code == 429 and self.retry_429)
-                if not retry:
-                    return hide(err, secrets)  # 3xx and 4xx: retrying will not help
+                if not self.retryable(resp.status_code):
+                    return hide(err, secrets)
                 retry_after = resp.headers.get("retry-after", "")
                 if retry_after.isdigit():
                     delay = min(max(float(retry_after), self.min_delay), RETRY_AFTER_CAP_S)
@@ -145,6 +146,11 @@ class NtfyNotifier(PushNotifier):
 
     type = "ntfy"
 
+    def retryable(self, status: int) -> bool:
+        # 429 (rate limit) and 503 (overloaded) mean "not accepted"; after other 5xx the server
+        # may already have fanned the message out, and a retry would push it twice
+        return status in (429, 503)
+
     async def send(self, briefing: Briefing) -> DeliveryResult:
         title, message, url = summary(briefing, self.ctx.cfg.site.base_url)
         payload = {"title": title, "message": message, "tags": self.conf.get("tags", ["newspaper"])}
@@ -161,8 +167,12 @@ class NtfyNotifier(PushNotifier):
         server = (self.conf.get("server") or "https://ntfy.sh").rstrip("/")
         topic = require(self.conf.get("topic"), "ntfy topic")
         token = self.conf.get("token") or ""
-        if not server.startswith(("https://", "http://")):
-            return DeliveryResult(self.type, False, "server must be an http(s) URL")
+        if not safe_for_token(server):  # the token and the topic both work as credentials
+            return DeliveryResult(
+                self.type,
+                False,
+                "server must be an https URL (plain http only for localhost or private hosts)",
+            )
         if not NTFY_TOPIC.match(topic):
             return DeliveryResult(self.type, False, "topic must be 1-64 of [-_A-Za-z0-9]")
         if token:
@@ -194,7 +204,10 @@ class PushoverNotifier(PushNotifier):
 
     type = "pushover"
     min_delay = 5.0  # Pushover: retry 5xx no sooner than 5 seconds later
-    retry_429 = False  # Pushover's 429 means the monthly quota is used up
+
+    def retryable(self, status: int) -> bool:
+        # Pushover's API asks clients to repeat on 5xx; its 429 means the monthly quota is used up
+        return status >= 500
 
     async def send(self, briefing: Briefing) -> DeliveryResult:
         title, message, url = summary(briefing, self.ctx.cfg.site.base_url)
