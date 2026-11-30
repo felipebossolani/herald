@@ -1,0 +1,737 @@
+- id: zeit-online
+  name: ZEIT ONLINE
+  site: https://www.zeit.de
+  type: rss
+  feed_url: https://newsfeed.zeit.de/index
+  status: blocked
+  tier: 1
+  paywall: true
+  lang: de
+  country: DE
+  route:
+  - eu-politics
+  - eu-economy
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: zeit-wirtschaft
+  name: ZEIT ONLINE Wirtschaft
+  site: https://www.zeit.de/wirtschaft
+  type: rss
+  feed_url: https://newsfeed.zeit.de/wirtschaft/index
+  status: blocked
+  tier: 2
+  paywall: true
+  lang: de
+  country: DE
+  route:
+  - eu-economy
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: deutschlandfunk
+  name: Deutschlandfunk Nachrichten
+  site: https://www.deutschlandfunk.de
+  type: rss
+  feed_url: https://www.deutschlandfunk.de/nachrichten-100.rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: de
+  country: DE
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: zdf-heute
+  name: ZDFheute
+  site: https://www.zdf.de/nachrichten
+  type: rss
+  feed_url: https://www.zdf.de/rss/zdf/nachrichten
+  status: ok
+  tier: 1
+  paywall: false
+  lang: de
+  country: DE
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: tagesschau-wirtschaft
+  name: tagesschau Wirtschaft
+  site: https://www.tagesschau.de/wirtschaft
+  type: rss
+  feed_url: https://www.tagesschau.de/wirtschaft/index~rss2.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: de
+  country: DE
+  route:
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: taz
+  name: taz
+  site: https://taz.de
+  type: rss
+  feed_url: https://taz.de/!p4608;rss/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: de
+  country: DE
+  route:
+  - eu-politics
+  spectrum: left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: stern
+  name: stern
+  site: https://www.stern.de
+  type: rss
+  feed_url: https://www.stern.de/feed/standard/alle-nachrichten/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: de
+  country: DE
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: manager-magazin
+  name: manager magazin
+  site: https://www.manager-magazin.de
+  type: rss
+  feed_url: https://www.manager-magazin.de/news/index.rss
+  status: ok
+  tier: 2
+  paywall: true
+  lang: de
+  country: DE
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: heise-online
+  name: heise online
+  site: https://www.heise.de
+  type: rss
+  feed_url: https://www.heise.de/rss/heise-atom.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: de
+  country: DE
+  route:
+  - eu-regulatory
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: golem
+  name: Golem.de
+  site: https://www.golem.de
+  type: rss
+  feed_url: https://www.golem.de/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: de
+  country: DE
+  route:
+  - eu-regulatory
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: netzpolitik
+  name: netzpolitik.org
+  site: https://netzpolitik.org
+  type: rss
+  feed_url: https://netzpolitik.org/feed/
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: de
+  country: DE
+  route:
+  - eu-regulatory
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: t3n
+  name: t3n
+  site: https://t3n.de
+  type: rss
+  feed_url: https://t3n.de/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: de
+  country: DE
+  route:
+  - eu-economy
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: bundesbank
+  name: Deutsche Bundesbank
+  site: https://www.bundesbank.de/de/presse
+  type: rss
+  feed_url: https://www.bundesbank.de/service/rss/de/633290/feed.rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: de
+  country: DE
+  route:
+  - eu-economy
+  - eu-markets
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: destatis
+  name: Destatis (Statistisches Bundesamt)
+  site: https://www.destatis.de/DE/Presse/Pressemitteilungen/_inhalt.html
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: de
+  country: DE
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: robots.txt disallows the /SiteGlobals/ RSS paths; no allowed feed found
+- id: bundesregierung
+  name: Bundesregierung
+  site: https://www.bundesregierung.de/breg-de/aktuelles
+  type: rss
+  feed_url: https://www.bundesregierung.de/service/rss/breg-de/1151244/feed.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: de
+  country: DE
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: bundestag
+  name: Deutscher Bundestag
+  site: https://www.bundestag.de
+  type: rss
+  feed_url: https://www.bundestag.de/static/appdata/includes/rss/aktuellethemen.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: de
+  country: DE
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: bafin
+  name: BaFin
+  site: https://www.bafin.de/DE/Aufsicht/aufsicht_node.html
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: de
+  country: DE
+  route:
+  - eu-regulatory
+  - eu-markets
+  official: true
+  checked_at: '2026-11-30'
+  note: robots.txt disallows the /SiteGlobals/ RSS paths; no allowed feed found
+- id: orf-news
+  name: ORF.at News
+  site: https://orf.at
+  type: rss
+  feed_url: https://rss.orf.at/news.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: de
+  country: AT
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: die-presse
+  name: Die Presse
+  site: https://www.diepresse.com
+  type: rss
+  feed_url: https://www.diepresse.com/rss/
+  status: ok
+  tier: 2
+  paywall: true
+  lang: de
+  country: AT
+  route:
+  - eu-politics
+  - eu-economy
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: kurier
+  name: Kurier
+  site: https://kurier.at
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: de
+  country: AT
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: HTTP 403 to the Herald User-Agent; no feed verified
+- id: salzburger-nachrichten
+  name: Salzburger Nachrichten
+  site: https://www.sn.at
+  type: rss
+  feed_url: https://www.sn.at/xml/rss
+  status: ok
+  tier: 3
+  paywall: true
+  lang: de
+  country: AT
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-12-11'
+- id: kleine-zeitung
+  name: Kleine Zeitung
+  site: https://www.kleinezeitung.at
+  type: rss
+  feed_url: https://www.kleinezeitung.at/rss/news
+  status: ok
+  tier: 2
+  paywall: true
+  lang: de
+  country: AT
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: wiener-zeitung
+  name: Wiener Zeitung
+  site: https://www.wienerzeitung.at
+  type: rss
+  feed_url: https://www.wienerzeitung.at/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: de
+  country: AT
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: oenb
+  name: Oesterreichische Nationalbank
+  site: https://www.oenb.at
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: de
+  country: AT
+  route:
+  - eu-economy
+  - eu-markets
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed linked from the site
+- id: statistik-austria
+  name: Statistik Austria
+  site: https://www.statistik.at
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: de
+  country: AT
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed linked from the site
+- id: bundeskanzleramt-at
+  name: Bundeskanzleramt Österreich
+  site: https://www.bundeskanzleramt.gv.at
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: de
+  country: AT
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed linked from the site
+- id: fma-at
+  name: FMA (Finanzmarktaufsicht Österreich)
+  site: https://www.fma.gv.at
+  type: rss
+  feed_url: https://www.fma.gv.at/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: de
+  country: AT
+  route:
+  - eu-regulatory
+  - eu-markets
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: wifo
+  name: WIFO (Österreichisches Institut für Wirtschaftsforschung)
+  site: https://www.wifo.ac.at
+  type: rss
+  feed_url: https://www.wifo.ac.at/feed/?cpt=news
+  status: ok
+  tier: 2
+  paywall: false
+  lang: de
+  country: AT
+  route:
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: vaterland-li
+  name: Liechtensteiner Vaterland
+  site: https://www.vaterland.li
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: true
+  lang: de
+  country: LI
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed linked from the site
+- id: volksblatt-li
+  name: Liechtensteiner Volksblatt
+  site: https://www.volksblatt.li
+  type: rss
+  status: dead
+  tier: 3
+  paywall: true
+  lang: de
+  country: LI
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: site unreachable; the paper stopped publishing in 2023
+- id: regierung-li
+  name: Regierung des Fürstentums Liechtenstein
+  site: https://www.regierung.li
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: de
+  country: LI
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed linked from the site; robots.txt disallows /rss
+- id: radio-li
+  name: Radio Liechtenstein
+  site: https://www.radio.li
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: de
+  country: LI
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed linked from the site
+- id: 1fltv
+  name: 1FLTV
+  site: https://1fl.li
+  type: rss
+  feed_url: https://1fl.li/wp/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: de
+  country: LI
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: lie-zeit
+  name: lie:zeit
+  site: https://www.lie-zeit.li
+  type: rss
+  feed_url: https://www.lie-zeit.li/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: de
+  country: LI
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: wirtschaftskammer-li
+  name: Wirtschaftskammer Liechtenstein
+  site: https://wirtschaftskammer.li
+  type: rss
+  feed_url: https://wirtschaftskammer.li/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: de
+  country: LI
+  route:
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-27'
+- id: nu-nl
+  name: NU.nl
+  site: https://www.nu.nl
+  type: rss
+  feed_url: https://www.nu.nl/rss/Algemeen
+  status: ok
+  tier: 1
+  paywall: false
+  lang: nl
+  country: NL
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: nu-nl-economie
+  name: NU.nl Economie
+  site: https://www.nu.nl/economie
+  type: rss
+  feed_url: https://www.nu.nl/rss/Economie
+  status: ok
+  tier: 2
+  paywall: false
+  lang: nl
+  country: NL
+  route:
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: nos-politiek
+  name: NOS Politiek
+  site: https://nos.nl/nieuws/politiek
+  type: rss
+  feed_url: https://feeds.nos.nl/nosnieuwspolitiek
+  status: ok
+  tier: 2
+  paywall: false
+  lang: nl
+  country: NL
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: nos-economie
+  name: NOS Economie
+  site: https://nos.nl/nieuws/economie
+  type: rss
+  feed_url: https://feeds.nos.nl/nosnieuwseconomie
+  status: ok
+  tier: 2
+  paywall: false
+  lang: nl
+  country: NL
+  route:
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: trouw
+  name: Trouw
+  site: https://www.trouw.nl
+  type: rss
+  feed_url: https://www.trouw.nl/voorpagina/rss.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: nl
+  country: NL
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: het-parool
+  name: Het Parool
+  site: https://www.parool.nl
+  type: rss
+  feed_url: https://www.parool.nl/voorpagina/rss.xml
+  status: ok
+  tier: 3
+  paywall: true
+  lang: nl
+  country: NL
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: algemeen-dagblad
+  name: Algemeen Dagblad
+  site: https://www.ad.nl
+  type: rss
+  feed_url: https://www.ad.nl/home/rss.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: nl
+  country: NL
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: de-telegraaf
+  name: De Telegraaf
+  site: https://www.telegraaf.nl
+  type: rss
+  feed_url: https://www.telegraaf.nl/rss
+  status: ok
+  tier: 2
+  paywall: true
+  lang: nl
+  country: NL
+  route:
+  - eu-politics
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: rtl-nieuws
+  name: RTL Nieuws
+  site: https://www.rtl.nl/nieuws
+  type: rss
+  feed_url: https://www.rtl.nl/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: nl
+  country: NL
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: dutchnews
+  name: DutchNews.nl
+  site: https://www.dutchnews.nl
+  type: rss
+  feed_url: https://www.dutchnews.nl/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: NL
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: nl-times
+  name: NL Times
+  site: https://nltimes.nl
+  type: rss
+  feed_url: https://nltimes.nl/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: NL
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: feed has no dates
+- id: tweakers
+  name: Tweakers
+  site: https://tweakers.net
+  type: rss
+  feed_url: https://tweakers.net/feeds/mixed.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: nl
+  country: NL
+  route:
+  - global-tech-ai
+  - eu-regulatory
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: dnb
+  name: De Nederlandsche Bank
+  site: https://www.dnb.nl
+  type: rss
+  feed_url: https://www.dnb.nl/nl/rss/16451/6882
+  status: ok
+  tier: 1
+  paywall: false
+  lang: nl
+  country: NL
+  route:
+  - eu-economy
+  - eu-markets
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-27'
+- id: cbs-nl
+  name: CBS (Centraal Bureau voor de Statistiek)
+  site: https://www.cbs.nl
+  type: rss
+  feed_url: https://www.cbs.nl/nl-nl/rss-feeds/alle-nieuwsberichten
+  status: ok
+  tier: 1
+  paywall: false
+  lang: nl
+  country: NL
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: rijksoverheid
+  name: Rijksoverheid
+  site: https://www.rijksoverheid.nl
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: nl
+  country: NL
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  note: feed links are generated client-side; no static feed URL to verify
+- id: afm
+  name: AFM (Autoriteit Financiële Markten)
+  site: https://www.afm.nl
+  type: rss
+  feed_url: https://www.afm.nl/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: nl
+  country: NL
+  route:
+  - eu-regulatory
+  - eu-markets
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
