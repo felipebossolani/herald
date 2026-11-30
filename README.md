@@ -1,4 +1,9 @@
-# Herald
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/lockup-dark.svg">
+    <img src="docs/brand/lockup.svg" alt="Herald" width="300">
+  </picture>
+</p>
 
 **Your morning herald.** An open-source daily briefing curated by AI. Brazil-first, with full US,
 European and global coverage of tech, AI, fintech, payments, crypto, markets, economy, politics,
@@ -43,7 +48,7 @@ total   $0.9814
 
 Design details: [`docs/architecture.md`](docs/architecture.md) · Source status:
 [`docs/sources-report.md`](docs/sources-report.md) · Privacy/LGPD:
-[`docs/privacy.md`](docs/privacy.md)
+[`docs/privacy.md`](docs/privacy.md) · Brand: [`docs/brand`](docs/brand/README.md)
 
 ## Quick start
 
