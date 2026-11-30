@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/felipebossolani/herald/tests/contracts/telegram.json",
+  "$comment": "Telegram Bot API contract, written from the official reference https://core.telegram.org/bots/api (sections: Making requests, getUpdates, Update, Message, Chat, User, MessageEntity, sendMessage, LinkPreviewOptions, ReplyKeyboardMarkup, KeyboardButton, ReplyKeyboardRemove, ResponseParameters). Only the fields Herald sends or reads are constrained; requests reject unknown fields to catch typos and deprecated parameters.",
+  "$defs": {
+    "Response": {
+      "$comment": "https://core.telegram.org/bots/api#making-requests: every response is a JSON object with `ok`; on success `result`, otherwise `description`, `error_code` and optional `parameters`.",
+      "type": "object",
+      "required": ["ok"],
+      "properties": {
+        "ok": { "type": "boolean" },
+        "result": {},
+        "description": { "type": "string" },
+        "error_code": { "type": "integer" },
+        "parameters": { "$ref": "#/$defs/ResponseParameters" }
+      },
+      "if": { "properties": { "ok": { "const": false } } },
+      "then": { "required": ["error_code", "description"] },
+      "else": { "required": ["result"] }
+    },
+    "ResponseParameters": {
+      "$comment": "https://core.telegram.org/bots/api#responseparameters",
+      "type": "object",
+      "properties": {
+        "migrate_to_chat_id": { "type": "integer" },
+        "retry_after": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "User": {
+      "$comment": "https://core.telegram.org/bots/api#user",
+      "type": "object",
+      "required": ["id", "is_bot", "first_name"],
+      "properties": {
+        "id": { "type": "integer" },
+        "is_bot": { "type": "boolean" },
+        "first_name": { "type": "string" },
+        "username": { "type": "string" },
+        "language_code": { "type": "string" }
+      }
+    },
+    "Chat": {
+      "$comment": "https://core.telegram.org/bots/api#chat",
+      "type": "object",
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "type": "integer" },
+        "type": { "enum": ["private", "group", "supergroup", "channel"] }
+      }
+    },
+    "MessageEntity": {
+      "$comment": "https://core.telegram.org/bots/api#messageentity",
+      "type": "object",
+      "required": ["type", "offset", "length"],
+      "properties": {
+        "type": {
+          "enum": [
+            "mention", "hashtag", "cashtag", "bot_command", "url", "email", "phone_number",
+            "bold", "italic", "underline", "strikethrough", "spoiler", "blockquote",
+            "expandable_blockquote", "code", "pre", "text_link", "text_mention", "custom_emoji"
+          ]
+        },
+        "offset": { "type": "integer", "minimum": 0 },
+        "length": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "Message": {
+      "$comment": "https://core.telegram.org/bots/api#message",
+      "type": "object",
+      "required": ["message_id", "date", "chat"],
+      "properties": {
+        "message_id": { "type": "integer" },
+        "from": { "$ref": "#/$defs/User" },
+        "chat": { "$ref": "#/$defs/Chat" },
+        "date": { "type": "integer" },
+        "text": { "type": "string" },
+        "entities": { "type": "array", "items": { "$ref": "#/$defs/MessageEntity" } }
+      }
+    },
+    "Update": {
+      "$comment": "https://core.telegram.org/bots/api#update: update_id plus at most one optional payload field.",
+      "type": "object",
+      "required": ["update_id"],
+      "properties": {
+        "update_id": { "type": "integer", "minimum": 0 },
+        "message": { "$ref": "#/$defs/Message" }
+      }
+    },
+    "getUpdatesRequest": {
+      "$comment": "https://core.telegram.org/bots/api#getupdates",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "offset": { "type": "integer" },
+        "limit": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "timeout": { "type": "integer", "minimum": 0 },
+        "allowed_updates": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "message", "edited_message", "channel_post", "edited_channel_post",
+              "business_connection", "business_message", "edited_business_message",
+              "deleted_business_messages", "message_reaction", "message_reaction_count",
+              "inline_query", "chosen_inline_result", "callback_query", "shipping_query",
+              "pre_checkout_query", "purchased_paid_media", "poll", "poll_answer",
+              "my_chat_member", "chat_member", "chat_join_request", "chat_boost",
+              "removed_chat_boost"
+            ]
+          }
+        }
+      }
+    },
+    "getUpdatesResponse": {
+      "$comment": "https://core.telegram.org/bots/api#getupdates: on success, an Array of Update objects.",
+      "allOf": [
+        { "$ref": "#/$defs/Response" },
+        {
+          "if": { "properties": { "ok": { "const": true } } },
+          "then": {
+            "properties": { "result": { "type": "array", "items": { "$ref": "#/$defs/Update" } } }
+          }
+        }
+      ]
+    },
+    "KeyboardButton": {
+      "$comment": "https://core.telegram.org/bots/api#keyboardbutton: `text` is sent as a message when pressed.",
+      "type": "object",
+      "required": ["text"],
+      "properties": { "text": { "type": "string", "minLength": 1 } }
+    },
+    "ReplyKeyboardMarkup": {
+      "$comment": "https://core.telegram.org/bots/api#replykeyboardmarkup",
+      "type": "object",
+      "required": ["keyboard"],
+      "additionalProperties": false,
+      "properties": {
+        "keyboard": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/KeyboardButton" } }
+        },
+        "is_persistent": { "type": "boolean" },
+        "resize_keyboard": { "type": "boolean" },
+        "one_time_keyboard": { "type": "boolean" },
+        "input_field_placeholder": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "selective": { "type": "boolean" }
+      }
+    },
+    "ReplyKeyboardRemove": {
+      "$comment": "https://core.telegram.org/bots/api#replykeyboardremove",
+      "type": "object",
+      "required": ["remove_keyboard"],
+      "additionalProperties": false,
+      "properties": {
+        "remove_keyboard": { "const": true },
+        "selective": { "type": "boolean" }
+      }
+    },
+    "LinkPreviewOptions": {
+      "$comment": "https://core.telegram.org/bots/api#linkpreviewoptions (replaces the removed disable_web_page_preview parameter)",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "is_disabled": { "type": "boolean" },
+        "url": { "type": "string" },
+        "prefer_small_media": { "type": "boolean" },
+        "prefer_large_media": { "type": "boolean" },
+        "show_above_text": { "type": "boolean" }
+      }
+    },
+    "sendMessageRequest": {
+      "$comment": "https://core.telegram.org/bots/api#sendmessage: text is 1-4096 characters after entities parsing; the raw HTML Herald sends is kept under 4096 too.",
+      "type": "object",
+      "required": ["chat_id", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "business_connection_id": { "type": "string" },
+        "chat_id": { "type": ["integer", "string"], "minLength": 1 },
+        "message_thread_id": { "type": "integer" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 4096 },
+        "parse_mode": { "enum": ["HTML", "MarkdownV2", "Markdown"] },
+        "entities": { "type": "array", "items": { "$ref": "#/$defs/MessageEntity" } },
+        "link_preview_options": { "$ref": "#/$defs/LinkPreviewOptions" },
+        "disable_notification": { "type": "boolean" },
+        "protect_content": { "type": "boolean" },
+        "allow_paid_broadcast": { "type": "boolean" },
+        "message_effect_id": { "type": "string" },
+        "reply_parameters": { "type": "object" },
+        "reply_markup": {
+          "oneOf": [
+            { "$ref": "#/$defs/ReplyKeyboardMarkup" },
+            { "$ref": "#/$defs/ReplyKeyboardRemove" }
+          ]
+        }
+      }
+    },
+    "sendMessageResponse": {
+      "$comment": "https://core.telegram.org/bots/api#sendmessage: on success, the sent Message is returned.",
+      "allOf": [
+        { "$ref": "#/$defs/Response" },
+        {
+          "if": { "properties": { "ok": { "const": true } } },
+          "then": { "properties": { "result": { "$ref": "#/$defs/Message" } } }
+        }
+      ]
+    }
+  }
+}

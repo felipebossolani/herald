@@ -276,6 +276,17 @@ no JavaScript, no web fonts, no third-party requests), `docs/brand` as `brand/` 
   Delivery retries 5xx/429/network errors 3 times with exponential backoff or `Retry-After`,
   never other 4xx. `herald dev sink` is a stdlib receiver that verifies and validates events
   for local end-to-end tests.
+- Chat bots (`bot/`): `bot/commands.py` is a platform-neutral core (command text in, Markdown
+  reply out: `/start` double opt-in, `/stop`, `/categories`, `/follow`, `/unfollow`, `/today`,
+  `/lang`, `/help`, `/privacy`, `/export`, `/delete`), so another chat channel only needs an
+  adapter. `bot/telegram.py` (`herald bot telegram`) long-polls `getUpdates` with the offset
+  persisted in the `state` table, passes on only bot commands from private chats, and stops on
+  SIGINT/SIGTERM. Subscribers live in `chat_subscribers` (subscribers.db), keyed by
+  (channel, chat_id), with language, followed categories and consent timestamps. The telegram
+  notifier with `"subscribers": true` sends each active subscriber the briefing in their
+  language with the sections of unfollowed categories dropped; alerts go to `chat_id` only.
+  Sends are paced (20/s) and retry 429 (`retry_after`), 5xx and network errors; a 403 (bot
+  blocked) unsubscribes that chat.
 - Source health (`health.py`, `herald sources health`) reads per-source outcomes from the
   stored runs: dead = an error in each of the last 5 runs, flaky = some errors, silent = never
   any items. The run report adds a `health` line naming dead sources; `--apply` marks them
@@ -302,7 +313,7 @@ herald/
 │   ├── us-markets.yaml  us-fintech.yaml  us-policy.yaml  us-politics.yaml
 │   └── tech-ai.yaml     global.yaml      communities.yaml
 ├── src/herald/
-│   ├── cli.py                     # argparse: run, history, runs, sources, subscribers, dev sink
+│   ├── cli.py                     # argparse: run, history, runs, sources, subscribers, bot, dev sink
 │   ├── config.py                  # pydantic models, ${VAR}, .env
 │   ├── models.py                  # Item, Story, Brief, CalendarEvent, RunStats
 │   ├── http.py                    # Fetcher: UA, robots, rate limit, retry
@@ -310,7 +321,7 @@ herald/
 │   ├── catalog.py                 # load + select sources/*.yaml
 │   ├── validate.py                # feed discovery, freshness check, sources report
 │   ├── profiles.py                # load profiles/*.md (+ schema)
-│   ├── store.py                   # SQLite: runs, stages, history (FTS5), score cache, subscribers
+│   ├── store.py                   # SQLite: runs, stages, history (FTS5), score cache, state, subscribers
 │   ├── site.py                    # static site output
 │   ├── mcp_server.py
 │   ├── devsink.py                 # `herald dev sink`: local webhook receiver
@@ -326,6 +337,7 @@ herald/
 │   │   └── official/              # bcb.py (Focus, SGS, Copom, normativos)
 │   │                              # brazil.py (IBGE, Câmara, Senado, CVM) us.py (SEC, FRED, FedReg, Congress)
 │   ├── calendar/                  # business days + providers.py (Copom, Focus, IBGE, FOMC, BLS, BEA, earnings)
+│   ├── bot/                       # commands.py (platform-neutral core) telegram.py (long polling)
 │   └── notify/                    # registry + telegram.py email.py chat.py (Slack, Discord) webhook.py whatsapp.py markup.py
 └── tests/                         # fixtures/<group>/... recorded or documented-format responses
 ```

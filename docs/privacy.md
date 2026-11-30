@@ -1,13 +1,14 @@
 # Privacy and LGPD
 
-This page describes how a Herald deployment handles personal data when the email notifier is
-enabled. The operator of a Herald instance is the data controller (*controlador*) under Brazil's
-LGPD (Lei nº 13.709/2018); adapt this text to your deployment and publish it at the
-`privacy_url` configured for the email notifier.
+This page describes how a Herald deployment handles personal data when the email notifier or the
+Telegram bot (`herald bot telegram` with `"subscribers": true`) is enabled. The operator of a
+Herald instance is the data controller (*controlador*) under Brazil's LGPD (Lei nº 13.709/2018);
+adapt this text to your deployment and publish it at the `privacy_url` configured for the email
+notifier and the telegram notifier (the bot links it from `/privacy`).
 
 ## What is collected
 
-Only for email subscribers:
+Email subscribers:
 
 | Field | Purpose |
 |---|---|
@@ -17,8 +18,24 @@ Only for email subscribers:
 | Token | Confirm and unsubscribe links without exposing the address |
 | `unsubscribed_at` | Honor and prove the opt-out |
 
-Herald does not use tracking pixels, click tracking, or third-party analytics. Telegram, Slack,
-Discord and webhook deliveries go to channels the operator controls and store no subscriber data.
+Telegram bot subscribers, one record per chat:
+
+| Field | Purpose |
+|---|---|
+| `channel`, `chat_id` | Deliver the briefing to that chat |
+| Language (`pt-BR` / `en`) | Choose the briefing edition and the bot's replies |
+| Categories followed | Limit the briefing to the sections the subscriber chose (empty = all) |
+| `created_at`, `consent_at`, `consent_source` | Record when and where consent was given |
+| `unsubscribed_at` | Honor and prove the opt-out |
+
+The bot does not store names, usernames, phone numbers or messages. It only reads messages that
+are bot commands sent to it in a private chat; any other message, and anything in groups, is
+skipped unread. The Telegram `language_code` is used once, to pick the reply language, and is
+not stored. The update offset kept in `herald.db` is a counter, not personal data.
+
+Herald does not use tracking pixels, click tracking, or third-party analytics. Slack, Discord,
+webhook and the Telegram `chat_id` delivery go to channels the operator controls and store no
+subscriber data.
 
 WhatsApp recipients are phone numbers the operator lists in `config.json`; Herald stores them
 nowhere else and masks them in logs and run reports. Messages go through Meta's WhatsApp
@@ -41,28 +58,39 @@ Consent (LGPD art. 7, I). Subscription is double opt-in:
 When consent was already collected and confirmed elsewhere (for example, an existing double
 opt-in list), import with `--confirmed --source "<where>"` so the record shows its origin.
 
+The Telegram bot is double opt-in too, and stores nothing before consent:
+
+1. `/start` explains what the bot sends and stores, and offers a confirm button.
+2. The button (or `/start confirm`) records consent with `consent_source` `telegram /start`.
+3. Only confirmed (`active`) chats receive briefings.
+
 ## Unsubscribe
 
 Every email has an unsubscribe link and `List-Unsubscribe` headers (one-click when an HTTP
 endpoint is configured in `unsubscribe_base_url`, `mailto:` otherwise). Opt-outs take effect
 before the next delivery: `herald subscribers unsubscribe <email-or-token>`.
 
+Bot subscribers send `/stop`. When a person blocks the bot, Telegram refuses the next delivery
+and Herald marks that chat unsubscribed.
+
 ## Data subject rights (LGPD art. 18)
 
-| Right | Command |
-|---|---|
-| Access / portability | `herald subscribers export <email>` (JSON) |
-| Correction | re-run `add` with the new language |
-| Deletion | `herald subscribers delete <email>` |
-| Revoke consent | `herald subscribers unsubscribe <email>` |
+| Right | Email | Telegram bot (in the chat) | Telegram bot (operator) |
+|---|---|---|---|
+| Access / portability | `herald subscribers export <email>` (JSON) | `/export` | `herald subscribers export telegram:<chat_id>` |
+| Correction | re-run `add` with the new language | `/lang`, `/follow`, `/unfollow` | |
+| Deletion | `herald subscribers delete <email>` | `/delete` | `herald subscribers delete telegram:<chat_id>` |
+| Revoke consent | `herald subscribers unsubscribe <email>` | `/stop` | `herald subscribers unsubscribe telegram:<chat_id>` |
+
+`/privacy` in the bot summarizes this page. Deletion removes the whole record at once.
 
 ## Retention
 
 | Record | Kept for |
 |---|---|
-| Pending (unconfirmed) sign-ups | 7 days, then deleted |
-| Unsubscribed records | 30 days (proof of opt-out), then deleted |
-| Active subscribers | while subscribed |
+| Pending (unconfirmed) email sign-ups | 7 days, then deleted (the bot stores nothing before consent) |
+| Unsubscribed records (email and bot) | 30 days (proof of opt-out), then deleted |
+| Active subscribers (email and bot) | while subscribed |
 | Published stories (no personal data) | `history.retention_days` (default 365) |
 
 Pruning runs automatically at the end of every pipeline run, or manually with
@@ -70,8 +98,9 @@ Pruning runs automatically at the end of every pipeline run, or manually with
 
 ## Storage and sharing
 
-Subscriber data lives in its own SQLite file, `<data_dir>/subscribers.db`, separate from the
+Subscriber data (email and bot) lives in its own SQLite file, `<data_dir>/subscribers.db`, separate from the
 story history (`herald.db`), so it can be excluded from caches and shared backups. The bundled
-GitHub Actions workflow does not cache it; run the email notifier from a host you control. It is
-shared only with the SMTP provider configured by the operator, for delivery. Keep the file private
+GitHub Actions workflow does not cache it; run the email notifier and the bot from a host you
+control. It is shared only with the SMTP provider configured by the operator (email addresses)
+and with Telegram (chat ids, to deliver messages), for delivery. Keep the file private
 and back it up encrypted.

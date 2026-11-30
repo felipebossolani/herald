@@ -13,6 +13,20 @@ services:
     # one-shot: run daily from cron/systemd with `docker compose run --rm herald`
     restart: "no"
 
+  # long-running Telegram bot: `docker compose --profile bot up -d bot`
+  bot:
+    build: .
+    image: herald:latest
+    env_file: .env
+    environment:
+      TZ: America/Sao_Paulo
+    volumes:
+      - ./config.json:/app/config.json:ro
+      - herald-data:/app/data
+    command: ["bot", "telegram"]
+    restart: unless-stopped
+    profiles: ["bot"]
+
   mcp:
     build: .
     image: herald:latest

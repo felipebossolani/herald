@@ -54,6 +54,11 @@ job on your own machine.
   Optional `max_body_bytes` per target: an oversized body falls back to `markdown` cut at a
   section boundary with a link to the full briefing, or is not sent.
   `herald dev sink --standard-webhooks-secret` verifies it.
+- Interactive Telegram bot (`herald bot telegram`, long polling): anyone can subscribe from the
+  chat with double opt-in (`/start`), follow and unfollow categories, ask for `/today`, switch
+  `/lang`, and see, export or erase their data (`/privacy`, `/export`, `/delete`). With
+  `"subscribers": true` the telegram notifier sends each subscriber the briefing limited to the
+  categories they follow; operator alerts still go to `chat_id` only.
 - An alert goes to the chat channels when a run fails, including a run where the AI provider
   answers no calls.
 - MCP server (`herald-mcp`) with tools for bots (briefing, history search, categories) and for

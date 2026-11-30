@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "result": [
+    {
+      "update_id": 870001,
+      "message": {
+        "message_id": 11,
+        "from": { "id": 5550001, "is_bot": false, "first_name": "Ana", "language_code": "pt-br" },
+        "chat": { "id": 5550001, "first_name": "Ana", "type": "private" },
+        "date": 1796022000,
+        "text": "/start",
+        "entities": [{ "offset": 0, "length": 6, "type": "bot_command" }]
+      }
+    },
+    {
+      "update_id": 870002,
+      "message": {
+        "message_id": 12,
+        "from": { "id": 5550001, "is_bot": false, "first_name": "Ana", "language_code": "pt-br" },
+        "chat": { "id": 5550001, "first_name": "Ana", "type": "private" },
+        "date": 1796022010,
+        "text": "my private note, not for the bot"
+      }
+    },
+    {
+      "update_id": 870003,
+      "message": {
+        "message_id": 401,
+        "from": { "id": 5550002, "is_bot": false, "first_name": "Bob", "language_code": "en" },
+        "chat": { "id": -1001234567890, "title": "Team", "type": "supergroup" },
+        "date": 1796022020,
+        "text": "/today@HeraldBot",
+        "entities": [{ "offset": 0, "length": 16, "type": "bot_command" }]
+      }
+    },
+    {
+      "update_id": 870004,
+      "message": {
+        "message_id": 13,
+        "from": { "id": 5550001, "is_bot": false, "first_name": "Ana", "language_code": "pt-br" },
+        "chat": { "id": 5550001, "first_name": "Ana", "type": "private" },
+        "date": 1796022030,
+        "text": "/start confirm",
+        "entities": [{ "offset": 0, "length": 6, "type": "bot_command" }]
+      }
+    }
+  ]
+}
