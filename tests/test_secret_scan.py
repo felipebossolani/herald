@@ -26,6 +26,7 @@ SCANNED = [
     "config.example.json",
     "README.md",
     "README.pt-BR.md",
+    "README.it.md",
     "README.de.md",
 ]
 BINARY = {".png", ".jpg", ".jpeg", ".gif", ".ico", ".webp", ".woff", ".woff2", ".pdf", ".pyc"}

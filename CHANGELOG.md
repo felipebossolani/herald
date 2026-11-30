@@ -63,6 +63,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
   outlets, routed to `global-tech-ai`, `startups-vc`, `latam-tech` and `apac-tech`, with
   Australian and New Zealand startup press also in `oceania-economy` (#89).
 - German README (`README.de.md`), linked from the language switcher of every README (#83).
+- `README.it.md`, an Italian translation of the README, linked from every README's language
+  switcher (#82).
 
 ### Changed
 - The `latam-*` and `eu-*` profile rubrics name every covered country (all of Latin America and
