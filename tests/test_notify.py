@@ -72,12 +72,12 @@ async def test_Should_PostChunkedHtmlMessages_When_SendingTelegram(tmp_path):
 
     def handler(request: httpx.Request) -> httpx.Response:
         sent.append(json.loads(request.content))
-        assert request.url.path == "/botTOKEN/sendMessage"
+        assert request.url.path == "/botfake-telegram-token-for-tests/sendMessage"
         return httpx.Response(200, json={"ok": True, "result": {}})
 
     ctx = make_ctx(tmp_path, httpx.MockTransport(handler))
     long_md = MD + "\n\n".join(f"### Story {i}\n\n" + "texto " * 150 for i in range(10))
-    n = TelegramNotifier({"bot_token": "TOKEN", "chat_id": "123"}, ctx)
+    n = TelegramNotifier({"bot_token": "fake-telegram-token-for-tests", "chat_id": "123"}, ctx)
     res = await n.send(briefing(md=long_md))
     assert res.ok and len(sent) > 1
     assert all(m["parse_mode"] == "HTML" and len(m["text"]) <= 4096 for m in sent)

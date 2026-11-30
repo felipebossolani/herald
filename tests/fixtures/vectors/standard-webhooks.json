@@ -1,0 +1,12 @@
+{
+  "$comment": "Public test vectors of the Standard Webhooks spec, copied from its reference Python library (test_sign_function, test_sign_function_binary_payload, test_invalid_signature_raises_error, test_multi_sig_payload_is_valid, test_malformed_signatures_are_skipped, test_valid_signature_with_unknown_version_fails). Not a secret: the secret is allowlisted by exact value for this file only in .gitleaks.toml. binary_payload is bytes 0..255.",
+  "source": "https://github.com/standard-webhooks/standard-webhooks/blob/main/libraries/python/tests/test_webhooks.py",
+  "secret": "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw",
+  "msg_id": "msg_p5jXN8AQM9LWM0D4loKWxJek",
+  "timestamp": 1614265330,
+  "payload": "{\"test\": 2432232314}",
+  "signature": "v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE=",
+  "binary_payload_signature": "v1,sEcZ042G8Crqgxbybb3y0eDxQR3TcfYsk11I1XULhSI=",
+  "one_char_off_signature": "v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OA=",
+  "other_signature":"v1,Ceo5qEr07ixe2NLpvHk3FH9bwy/WavXrAFQ/9tdO6mc="
+}

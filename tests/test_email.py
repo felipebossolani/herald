@@ -16,7 +16,7 @@ from tests.fakes.resend import FakeResend
 from tests.test_notify import EMAIL_CONF, MD, FakeSMTP, briefing
 
 GMAIL_CLIP_BYTES = 102 * 1024
-RESEND_CONF = {**EMAIL_CONF, "transport": "resend", "api_key": "re_test_123"}
+RESEND_CONF = {**EMAIL_CONF, "transport": "resend", "api_key": "fake-resend-api-key-for-tests"}
 
 STORY = """### Copom mantém Selic em 15% pela quarta vez
 
@@ -229,7 +229,7 @@ async def test_Should_StopTheRun_When_ResendRejectsKeyDomainOrQuota(tmp_path):
         subscribe(ctx, "a@example.com", "b@example.com", "c@example.com")
         res = await resend_notifier(ctx).send(briefing())
         assert not res.ok and len(fake.requests) == 1, reply
-        assert "3 failed" in res.detail and "re_test_123" not in res.detail
+        assert "3 failed" in res.detail and "fake-resend-api-key-for-tests" not in res.detail
         assert len(ctx.store.active_subscribers("pt-BR")) == 3
 
 

@@ -1,7 +1,9 @@
 """Generic agent webhook: herald.event/v1 envelope, auth modes, payload shaping, retries, sink."""
 
+import base64
 import http.client
 import json
+import secrets
 import threading
 from datetime import date
 
@@ -23,7 +25,7 @@ from herald.notify.webhook import (
     verify,
 )
 from herald.pipeline.run import send_failure_alert
-from tests.conftest import make_ctx
+from tests.conftest import FIXTURES, make_ctx
 from tests.fakes.webhook import FakeReceiver
 from tests.test_notify import briefing
 
@@ -81,35 +83,38 @@ async def test_Should_KeepEventIdStable_When_SameDayTypeAndLanguage(tmp_path):
 
 @pytest.mark.parametrize(
     "conf",
-    [{"secret": "s3cret"}, {"auth": {"type": "hmac", "secret": "s3cret"}}],
+    [lambda s: {"secret": s}, lambda s: {"auth": {"type": "hmac", "secret": s}}],
     ids=["legacy-secret", "auth-hmac"],
 )
-async def test_Should_SignBodyWithHmac_When_HmacAuthConfigured(tmp_path, conf):
+async def test_Should_SignBodyWithHmac_When_HmacAuthConfigured(tmp_path, fake_secrets, conf):
+    secret = fake_secrets.hex()
     rx = FakeReceiver()
-    assert (await notifier(tmp_path, rx, **conf).send(briefing())).ok
+    assert (await notifier(tmp_path, rx, **conf(secret)).send(briefing())).ok
     req = rx.requests[0]
-    assert verify("s3cret", req.headers["X-Herald-Signature"], req.content)
-    assert not verify("other", req.headers["X-Herald-Signature"], req.content)
+    assert verify(secret, req.headers["X-Herald-Signature"], req.content)
+    assert not verify(fake_secrets.hex(), req.headers["X-Herald-Signature"], req.content)
 
 
-def test_Should_RejectSignature_When_TimestampIsStale():
-    header = sign("k", b"{}", ts=1_000)
-    assert verify("k", header, b"{}", now=1_100)
-    assert not verify("k", header, b"{}", now=1_000 + 301)
-    assert not verify("k", "garbage", b"{}")
+def test_Should_RejectSignature_When_TimestampIsStale(fake_secrets):
+    key = fake_secrets.hex()
+    header = sign(key, b"{}", ts=1_000)
+    assert verify(key, header, b"{}", now=1_100)
+    assert not verify(key, header, b"{}", now=1_000 + 301)
+    assert not verify(key, "garbage", b"{}")
 
 
-async def test_Should_SendBearerTokenAndStaticHeaders_When_Configured(tmp_path):
+async def test_Should_SendBearerTokenAndStaticHeaders_When_Configured(tmp_path, fake_secrets):
+    token = fake_secrets.bearer()
     rx = FakeReceiver()
     n = notifier(
         tmp_path,
         rx,
-        auth={"type": "bearer", "token": "tok-123"},
+        auth={"type": "bearer", "token": token},
         headers={"X-Agent-Id": "herald-bot"},
     )
     assert (await n.send(briefing())).ok
     headers = rx.requests[0].headers
-    assert headers["Authorization"] == "Bearer tok-123" and headers["X-Agent-Id"] == "herald-bot"
+    assert headers["Authorization"] == f"Bearer {token}" and headers["X-Agent-Id"] == "herald-bot"
 
 
 @pytest.mark.parametrize(
@@ -162,13 +167,16 @@ async def test_Should_SendOnlyTheBriefingText_When_FormatIsMarkdownOrText(tmp_pa
     assert ("**negrito**" in got[fmt]) is (fmt == "markdown")
 
 
-async def test_Should_RetryWithExponentialBackoff_When_ServerErrorsThenSucceeds(tmp_path):
+async def test_Should_RetryWithExponentialBackoff_When_ServerErrorsThenSucceeds(
+    tmp_path, fake_secrets
+):
+    secret = fake_secrets.hex()
     rx = FakeReceiver(503, "error")
-    n = notifier(tmp_path, rx, secret="k")
+    n = notifier(tmp_path, rx, secret=secret)
     res = await n.send(briefing())
     assert res.ok and "after 3 attempts" in res.detail
     assert n.sleeps == [2.0, 4.0] and len(rx.requests) == 3
-    assert all(verify("k", r.headers["X-Herald-Signature"], r.content) for r in rx.requests)
+    assert all(verify(secret, r.headers["X-Herald-Signature"], r.content) for r in rx.requests)
 
 
 async def test_Should_HonorRetryAfter_When_RateLimited(tmp_path):
@@ -203,7 +211,7 @@ def test_Should_KeepOtherDollarSignsLiteral_When_RenderingTemplate():
     assert out == {"k": "pa$$w0rd $secret $dates", "d": "X"}
 
 
-async def test_Should_FailWithoutFollowing_When_ReceiverRedirects(tmp_path):
+async def test_Should_FailWithoutFollowing_When_ReceiverRedirects(tmp_path, fake_secrets):
     seen = []
 
     def redirect(request: httpx.Request) -> httpx.Response:
@@ -212,7 +220,7 @@ async def test_Should_FailWithoutFollowing_When_ReceiverRedirects(tmp_path):
 
     ctx = make_ctx(tmp_path, httpx.MockTransport(redirect))
     ctx.fetcher.client.follow_redirects = True  # even if the shared client follows redirects
-    n = WebhookNotifier({"url": URL, "secret": "k"}, ctx)
+    n = WebhookNotifier({"url": URL, "secret": fake_secrets.hex()}, ctx)
     res = await n.send(briefing())
     assert not res.ok and "HTTP 301" in res.detail and len(seen) == 1
 
@@ -225,29 +233,31 @@ async def test_Should_FallBackToBackoff_When_RetryAfterIsNotFinite(tmp_path, val
     assert n.sleeps == [2.0]
 
 
-def test_Should_RejectSignature_When_HeaderHasNonAscii():
-    body = b"{}"
-    assert not verify("k", sign("k", body).split("v1=")[0] + "v1=\u00e9\u00e9", body)
+def test_Should_RejectSignature_When_HeaderHasNonAscii(fake_secrets):
+    body, key = b"{}", fake_secrets.hex()
+    assert not verify(key, sign(key, body).split("v1=")[0] + "v1=\u00e9\u00e9", body)
 
 
-async def test_Should_RedactStaticHeaderValues_When_ReceiverEchoesThem(tmp_path):
+async def test_Should_RedactStaticHeaderValues_When_ReceiverEchoesThem(tmp_path, fake_secrets):
     def echo(request: httpx.Request) -> httpx.Response:
         return httpx.Response(403, text=f"bad key {request.headers['X-Api-Key']}")
 
+    key = fake_secrets.api_key("agent")
     ctx = make_ctx(tmp_path, httpx.MockTransport(echo))
-    n = WebhookNotifier({"url": URL, "headers": {"X-Api-Key": "key-777"}}, ctx)
+    n = WebhookNotifier({"url": URL, "headers": {"X-Api-Key": key}}, ctx)
     res = await n.send(briefing())
-    assert not res.ok and "key-777" not in res.detail
+    assert not res.ok and key not in res.detail
 
 
-async def test_Should_RedactTokenFromErrors_When_ReceiverEchoesIt(tmp_path):
+async def test_Should_RedactTokenFromErrors_When_ReceiverEchoesIt(tmp_path, fake_secrets):
     def echo(request: httpx.Request) -> httpx.Response:
         return httpx.Response(403, text=f"bad header {request.headers['Authorization']}")
 
+    token = fake_secrets.bearer()
     ctx = make_ctx(tmp_path, httpx.MockTransport(echo))
-    n = WebhookNotifier({"url": URL, "auth": {"type": "bearer", "token": "tok-999"}}, ctx)
+    n = WebhookNotifier({"url": URL, "auth": {"type": "bearer", "token": token}}, ctx)
     res = await n.send(briefing())
-    assert not res.ok and "tok-999" not in res.detail
+    assert not res.ok and token not in res.detail
 
 
 async def test_Should_SkipBriefing_When_EventsExcludeIt(tmp_path):
@@ -256,18 +266,17 @@ async def test_Should_SkipBriefing_When_EventsExcludeIt(tmp_path):
     assert res.ok and "skipped" in res.detail and rx.requests == []
 
 
-async def test_Should_SendRedactedRunFailedEvent_When_RunFails(tmp_path):
+async def test_Should_SendRedactedRunFailedEvent_When_RunFails(tmp_path, fake_secrets):
     rx = FakeReceiver()
     ctx = make_ctx(tmp_path, rx.transport)
     ctx.cfg.notifiers = [{"type": "webhook", "enabled": True, "url": URL, "name": "agent"}]
-    err = RuntimeError("GET https://api.example/x?api_key=s3cret failed")
+    key = fake_secrets.hex()
+    err = RuntimeError(f"GET https://api.example/x?api_key={key} failed")
     await send_failure_alert(ctx, date(2026, 11, 30), err)
     event = body(rx.requests[0])
     SCHEMA.validate(event)
     assert event["type"] == "run.failed" and event["data"]["run_id"] == "test-run"
-    assert (
-        "RuntimeError" in event["data"]["error"] and "s3cret" not in rx.requests[0].content.decode()
-    )
+    assert "RuntimeError" in event["data"]["error"] and key not in rx.requests[0].content.decode()
 
 
 @pytest.mark.parametrize(
@@ -310,9 +319,12 @@ def live_notifier(tmp_path, url: str, **conf) -> WebhookNotifier:
     return WebhookNotifier({"url": url, **conf}, ctx)
 
 
-async def test_Should_VerifyValidateAndStoreEvents_When_SinkReceivesThem(tmp_path, sink):
-    url, lines = sink(secret="s3cret")
-    n = live_notifier(tmp_path, url, secret="s3cret")
+async def test_Should_VerifyValidateAndStoreEvents_When_SinkReceivesThem(
+    tmp_path, sink, fake_secrets
+):
+    secret = fake_secrets.hex()
+    url, lines = sink(secret=secret)
+    n = live_notifier(tmp_path, url, secret=secret)
     assert (await n.send(briefing())).ok
     assert (await n.alert(date(2026, 11, 30), "boom", "RuntimeError: boom")).ok
     saved = sorted((tmp_path / "sink").glob("evt_*.json"))
@@ -323,19 +335,19 @@ async def test_Should_VerifyValidateAndStoreEvents_When_SinkReceivesThem(tmp_pat
     assert lines[1].startswith("run.failed evt_") and "RuntimeError: boom" in lines[1]
 
 
-async def test_Should_RejectWithoutRetry_When_SinkSignatureOrTokenIsWrong(tmp_path, sink):
-    url, lines = sink(secret="right")
-    res = await live_notifier(tmp_path, url, secret="wrong").send(briefing())
+async def test_Should_RejectWithoutRetry_When_SinkSignatureOrTokenIsWrong(
+    tmp_path, sink, fake_secrets
+):
+    url, lines = sink(secret=fake_secrets.hex())
+    res = await live_notifier(tmp_path, url, secret=fake_secrets.hex()).send(briefing())
     assert not res.ok and "HTTP 401" in res.detail and "signature" in lines[0]
-    url, lines = sink(token="tok")
-    res = await live_notifier(tmp_path, url, auth={"type": "bearer", "token": "bad"}).send(
-        briefing()
-    )
+    token = fake_secrets.bearer()
+    url, lines = sink(token=token)
+    wrong = {"type": "bearer", "token": fake_secrets.bearer()}
+    res = await live_notifier(tmp_path, url, auth=wrong).send(briefing())
     assert not res.ok and "HTTP 401" in res.detail
-    ok = await live_notifier(tmp_path, url, auth={"type": "bearer", "token": "tok"}).send(
-        briefing()
-    )
-    assert ok.ok
+    right = {"type": "bearer", "token": token}
+    assert (await live_notifier(tmp_path, url, auth=right).send(briefing())).ok
 
 
 async def test_Should_RejectInvalidEnvelope_When_SinkValidatesSchema(tmp_path, sink):
@@ -347,8 +359,11 @@ async def test_Should_RejectInvalidEnvelope_When_SinkValidatesSchema(tmp_path, s
 
 
 @pytest.mark.parametrize("header", ["X-Herald-Signature", "Authorization"])
-def test_Should_Answer401_When_SinkAuthHeaderHasNonAscii(sink, header):
-    url, _ = sink(secret="k") if header == "X-Herald-Signature" else sink(token="tok")
+def test_Should_Answer401_When_SinkAuthHeaderHasNonAscii(sink, fake_secrets, header):
+    if header == "X-Herald-Signature":
+        url, _ = sink(secret=fake_secrets.hex())
+    else:
+        url, _ = sink(token=fake_secrets.bearer())
     port = int(url.rstrip("/").rsplit(":", 1)[1])
     conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
     conn.request("POST", "/", body=b"{}", headers={header: "t=1,v1=\u00e9\u00e8"})
@@ -357,26 +372,22 @@ def test_Should_Answer401_When_SinkAuthHeaderHasNonAscii(sink, header):
 
 
 # --- Standard Webhooks (symmetric v1) ---
-# Test vectors from the spec's reference Python library:
-# https://github.com/standard-webhooks/standard-webhooks/blob/main/libraries/python/tests/test_webhooks.py
-# (test_sign_function, test_sign_function_binary_payload, test_invalid_signature_raises_error,
-# test_signature_verification_with_unpadded_secret, test_multi_sig_payload_is_valid,
-# test_malformed_signatures_are_skipped, test_valid_signature_with_unknown_version_fails).
-# Built from parts so no literal in the repo matches a provider signing-secret pattern (secret
-# scanners flag `whsec_<base64>`); this is the spec's public test vector, not a real secret.
-SW_SECRET = "whsec" + "_" + "MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw"
-SW_MSG_ID = "msg_p5jXN8AQM9LWM0D4loKWxJek"
-SW_TS = 1614265330
-SW_PAYLOAD = b'{"test": 2432232314}'
-SW_SIGNATURE = "v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE="
-SW_BINARY_SIGNATURE = "v1,sEcZ042G8Crqgxbybb3y0eDxQR3TcfYsk11I1XULhSI="
+# Known-answer tests use the spec's public test vectors, kept in their own fixture file (the only
+# key-shaped value in the repository, allowlisted in .gitleaks.toml). Everything else signs and
+# verifies with a secret generated at runtime.
+SW = json.loads((FIXTURES / "vectors" / "standard-webhooks.json").read_text())
+SW_SECRET = SW["secret"]
+SW_MSG_ID = SW["msg_id"]
+SW_TS = SW["timestamp"]
+SW_PAYLOAD = SW["payload"].encode()
+SW_SIGNATURE = SW["signature"]
 SW_HEADERS = {"webhook-id": SW_MSG_ID, "webhook-timestamp": str(SW_TS)}
 
 
 def test_Should_MatchSpecTestVectors_When_SigningWithStandardWebhooks():
     key = sw_key(SW_SECRET)
     assert sw_sign(key, SW_MSG_ID, SW_TS, SW_PAYLOAD) == SW_SIGNATURE
-    assert sw_sign(key, SW_MSG_ID, SW_TS, bytes(range(256))) == SW_BINARY_SIGNATURE
+    assert sw_sign(key, SW_MSG_ID, SW_TS, bytes(range(256))) == SW["binary_payload_signature"]
     assert sw_key(SW_SECRET.removeprefix("whsec_")) == key  # the prefix is optional
     assert sw_headers(key, SW_MSG_ID, SW_PAYLOAD, ts=SW_TS) == {
         **SW_HEADERS,
@@ -384,12 +395,12 @@ def test_Should_MatchSpecTestVectors_When_SigningWithStandardWebhooks():
     }
 
 
-@pytest.mark.parametrize(
-    ("unpadded", "padding"),
-    [("MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaS", "="), ("MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSwBr", "==")],
-)
-def test_Should_DecodeSecret_When_Base64PaddingIsMissing(unpadded, padding):
-    assert sw_key("whsec_" + unpadded) == sw_key("whsec_" + unpadded + padding)
+@pytest.mark.parametrize("nbytes", [22, 23], ids=["two-pad", "one-pad"])
+def test_Should_DecodeSecret_When_Base64PaddingIsMissing(nbytes):
+    padded = base64.b64encode(secrets.token_bytes(nbytes)).decode()
+    unpadded = padded.rstrip("=")
+    assert unpadded != padded
+    assert sw_key("whsec_" + unpadded) == sw_key("whsec_" + padded)
 
 
 def test_Should_VerifySpecVector_When_TimestampIsWithinTolerance():
@@ -404,12 +415,13 @@ def test_Should_VerifySpecVector_When_TimestampIsWithinTolerance():
 @pytest.mark.parametrize(
     ("signature", "ok"),
     [
-        ("v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OA=", False),  # one char off
+        (SW["one_char_off_signature"], False),
         ("v2," + SW_SIGNATURE[3:], False),  # unknown version
-        (f"v1,Ceo5qEr07ixe2NLpvHk3FH9bwy/WavXrAFQ/9tdO6mc= {SW_SIGNATURE} v2,x", True),
+        (f"{SW['other_signature']} {SW_SIGNATURE} v2,x", True),
         ("v1 v1,not-base64! v1,a,b " + SW_SIGNATURE, True),  # malformed entries are skipped
         ("", False),
     ],
+    ids=["one-char-off", "unknown-version", "multi-sig", "malformed-skipped", "empty"],
 )
 def test_Should_CheckEverySignatureEntry_When_HeaderHasAList(signature, ok):
     headers = {**SW_HEADERS, "webhook-signature": signature}
@@ -423,16 +435,19 @@ def test_Should_RejectSignature_When_StandardHeaderIsMissing(missing):
     assert not sw_verify(SW_SECRET, headers, SW_PAYLOAD, now=SW_TS)
 
 
-async def test_Should_SignWithStandardWebhooks_When_AuthTypeIsStandardWebhooks(tmp_path):
+async def test_Should_SignWithStandardWebhooks_When_AuthTypeIsStandardWebhooks(
+    tmp_path, fake_secrets
+):
+    secret = fake_secrets.whsec()
     rx = FakeReceiver(503)
-    n = notifier(tmp_path, rx, auth={"type": "standard-webhooks", "secret": SW_SECRET})
+    n = notifier(tmp_path, rx, auth={"type": "standard-webhooks", "secret": secret})
     assert (await n.send(briefing())).ok
     assert len(rx.requests) == 2
     for req in rx.requests:  # the id stays the same across retries
         assert req.headers["webhook-id"] == req.headers["X-Herald-Event-Id"]
-        assert sw_verify(SW_SECRET, req.headers, req.content)
+        assert sw_verify(secret, req.headers, req.content)
         assert "X-Herald-Signature" not in req.headers
-    assert not sw_verify("whsec_" + "A" * 32, rx.requests[0].headers, rx.requests[0].content)
+    assert not sw_verify(fake_secrets.whsec(), rx.requests[0].headers, rx.requests[0].content)
 
 
 @pytest.mark.parametrize("secret", ["not base64!", "whsec_", "${HERALD_SW_SECRET}"])
@@ -444,16 +459,16 @@ async def test_Should_FailWithoutSending_When_StandardWebhooksSecretIsBad(tmp_pa
     assert "whsec_" in res.detail or "not resolved" in res.detail
 
 
-async def test_Should_RedactStandardWebhooksSecret_When_ReceiverEchoesIt(tmp_path):
+async def test_Should_RedactStandardWebhooksSecret_When_ReceiverEchoesIt(tmp_path, fake_secrets):
+    secret = fake_secrets.whsec()
+
     def echo(request: httpx.Request) -> httpx.Response:
-        return httpx.Response(403, text=f"secret {SW_SECRET}")
+        return httpx.Response(403, text=f"secret {secret}")
 
     ctx = make_ctx(tmp_path, httpx.MockTransport(echo))
-    n = WebhookNotifier(
-        {"url": URL, "auth": {"type": "standard-webhooks", "secret": SW_SECRET}}, ctx
-    )
+    n = WebhookNotifier({"url": URL, "auth": {"type": "standard-webhooks", "secret": secret}}, ctx)
     res = await n.send(briefing())
-    assert not res.ok and SW_SECRET not in res.detail
+    assert not res.ok and secret not in res.detail
 
 
 # --- max_body_bytes ---
@@ -503,15 +518,16 @@ async def test_Should_FailWithoutSending_When_EvenTruncatedBodyIsTooLarge(tmp_pa
     assert rx.requests == []
 
 
-async def test_Should_VerifyStandardWebhooks_When_SinkHasSecret(tmp_path, sink):
-    url, lines = sink(sw_secret=SW_SECRET)
-    auth = {"type": "standard-webhooks", "secret": SW_SECRET}
+async def test_Should_VerifyStandardWebhooks_When_SinkHasSecret(tmp_path, sink, fake_secrets):
+    secret = fake_secrets.whsec()
+    url, lines = sink(sw_secret=secret)
+    auth = {"type": "standard-webhooks", "secret": secret}
     assert (await live_notifier(tmp_path, url, auth=auth).send(briefing())).ok
     assert lines[0].startswith("briefing.published evt_")
-    bad = {"type": "standard-webhooks", "secret": "whsec_" + "B" * 32}
+    bad = {"type": "standard-webhooks", "secret": fake_secrets.whsec()}
     res = await live_notifier(tmp_path, url, auth=bad).send(briefing())
     assert not res.ok and "HTTP 401" in res.detail and "Standard Webhooks" in lines[-1]
-    res = await live_notifier(tmp_path, url, secret="k").send(briefing())
+    res = await live_notifier(tmp_path, url, secret=fake_secrets.hex()).send(briefing())
     assert not res.ok and "HTTP 401" in res.detail
 
 

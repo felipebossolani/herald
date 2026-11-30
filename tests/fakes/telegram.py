@@ -48,7 +48,7 @@ class FakeBotAPI:
         updates: list[list[dict] | int | str] | None = None,
         send_script: list[int] | None = None,
         on_idle: Callable[[], None] | None = None,
-        token: str = "TOKEN",
+        token: str = "fake-telegram-token-for-tests",
     ) -> None:
         self.updates = list(updates or [])
         self.send_script = list(send_script or [])
