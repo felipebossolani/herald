@@ -1,6 +1,12 @@
 ---
 id: mea-economy
-names: { pt-BR: "Economia Oriente Médio e África", en: "Middle East and Africa Economy" }
+names:
+  pt-BR: "Economia Oriente Médio e África"
+  en: "Middle East and Africa Economy"
+  es: "Economía de Oriente Medio y África"
+  fr: "Économie du Moyen-Orient et de l'Afrique"
+  it: "Economia di Medio Oriente e Africa"
+  de: "Wirtschaft in Nahost und Afrika"
 description: >
   Middle East and Africa economies and markets: oil and gas (OPEC+, Saudi Aramco, QatarEnergy,
   ADNOC), sovereign wealth funds (PIF, ADIA, Mubadala, QIA) and their investments abroad, Gulf and

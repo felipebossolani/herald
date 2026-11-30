@@ -1,6 +1,12 @@
 ---
 id: us-politics
-names: { pt-BR: "Política EUA", en: "US Politics" }
+names:
+  pt-BR: "Política EUA"
+  en: "US Politics"
+  es: "Política de EE. UU."
+  fr: "Politique américaine"
+  it: "Politica USA"
+  de: "US-Politik"
 description: >
   US federal politics: White House, executive orders, Congress votes and legislation, Supreme Court
   rulings, elections, federal agencies' leadership, US foreign policy and trade decisions affecting

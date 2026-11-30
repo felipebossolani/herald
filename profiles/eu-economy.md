@@ -1,6 +1,12 @@
 ---
 id: eu-economy
-names: { pt-BR: "Economia Europa", en: "Europe Economy" }
+names:
+  pt-BR: "Economia Europa"
+  en: "Europe Economy"
+  es: "Economía europea"
+  fr: "Économie européenne"
+  it: "Economia europea"
+  de: "Europäische Wirtschaft"
 description: >
   European economy and central banks: ECB and Bank of England decisions, speeches and minutes,
   eurozone and UK inflation, GDP, employment, PMIs, fiscal policy and budgets, EU fiscal rules,

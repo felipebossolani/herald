@@ -1,6 +1,12 @@
 ---
 id: startups-vc
-names: { pt-BR: "Startups e Venture Capital", en: "Startups & VC" }
+names:
+  pt-BR: "Startups e Venture Capital"
+  en: "Startups & VC"
+  es: "Startups y capital riesgo"
+  fr: "Start-up et capital-risque"
+  it: "Startup e venture capital"
+  de: "Start-ups und Wagniskapital"
 description: >
   Ecossistema de startups e venture capital no Brasil, na América Latina e no mundo: rodadas de
   investimento, fundos de VC e captação de fundos, unicórnios, fusões e aquisições de startups,

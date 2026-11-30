@@ -1,6 +1,12 @@
 ---
 id: culture
-names: { pt-BR: "Cultura", en: "Culture" }
+names:
+  pt-BR: "Cultura"
+  en: "Culture"
+  es: "Cultura"
+  fr: "Culture"
+  it: "Cultura"
+  de: "Kultur"
 description: >
   Cultura no Brasil e no mundo: cinema, séries e streaming, música, literatura e mercado editorial,
   artes visuais, teatro, prêmios (Oscar, Grammy, Jabuti, Cannes), festivais, bilheteria, política

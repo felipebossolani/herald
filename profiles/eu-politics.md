@@ -1,6 +1,12 @@
 ---
 id: eu-politics
-names: { pt-BR: "Política Europa", en: "Europe Politics" }
+names:
+  pt-BR: "Política Europa"
+  en: "Europe Politics"
+  es: "Política europea"
+  fr: "Politique européenne"
+  it: "Politica europea"
+  de: "Europäische Politik"
 description: >
   European politics: EU institutions (Commission, Parliament, Council), national governments,
   elections, coalitions and parliaments in the UK, Germany, France, Italy, Spain, Poland and others,

@@ -1,0 +1,32 @@
+{
+  "pt-BR": {
+    "headline": "Copom mantém a Selic em 15% e sinaliza cautela",
+    "summary": "O Comitê de Política Monetária manteve a taxa básica em 15% ao ano pela quarta reunião seguida, segundo comunicado do Banco Central. O colegiado citou a inflação de serviços acima da meta.",
+    "why_it_matters": "Juros altos por mais tempo encarecem o crédito e pesam sobre a bolsa."
+  },
+  "en": {
+    "headline": "Brazil's central bank holds the Selic at 15% and signals caution",
+    "summary": "The Monetary Policy Committee kept the benchmark rate at 15% a year for a fourth straight meeting, the central bank said in a statement. It cited services inflation running above target.",
+    "why_it_matters": "Rates staying high for longer make credit more expensive and weigh on equities."
+  },
+  "es": {
+    "headline": "El Banco Central de Brasil mantiene la Selic en el 15% y pide cautela",
+    "summary": "El Comité de Política Monetaria mantuvo la tasa básica en el 15% anual por cuarta reunión consecutiva, según un comunicado del Banco Central. El comité citó la inflación de servicios por encima de la meta.",
+    "why_it_matters": "Unas tasas altas durante más tiempo encarecen el crédito y pesan sobre la bolsa."
+  },
+  "fr": {
+    "headline": "La banque centrale du Brésil maintient le Selic à 15 % et reste prudente",
+    "summary": "Le comité de politique monétaire a maintenu le taux directeur à 15 % par an pour la quatrième réunion consécutive, selon un communiqué de la banque centrale. Il a cité l'inflation des services, supérieure à la cible.",
+    "why_it_matters": "Des taux élevés plus longtemps renchérissent le crédit et pèsent sur la Bourse."
+  },
+  "it": {
+    "headline": "La banca centrale brasiliana lascia il Selic al 15% e invita alla prudenza",
+    "summary": "Il Comitato di politica monetaria ha mantenuto il tasso di riferimento al 15% annuo per la quarta riunione consecutiva, secondo un comunicato della banca centrale. Il comitato ha citato l'inflazione dei servizi sopra l'obiettivo.",
+    "why_it_matters": "Tassi alti più a lungo rendono il credito più caro e pesano sulla Borsa."
+  },
+  "de": {
+    "headline": "Brasiliens Zentralbank belässt den Selic bei 15 % und mahnt zur Vorsicht",
+    "summary": "Der geldpolitische Ausschuss hielt den Leitzins zum vierten Mal in Folge bei 15 % pro Jahr, teilte die Zentralbank mit. Er verwies auf die Inflation bei Dienstleistungen, die über dem Ziel liegt.",
+    "why_it_matters": "Länger hohe Zinsen verteuern Kredite und belasten die Börse."
+  }
+}

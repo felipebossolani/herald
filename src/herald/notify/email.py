@@ -26,32 +26,10 @@ import httpx
 
 from ..config import DEFAULT_USER_AGENT, require
 from ..http import redact
+from ..i18n import EMAIL_CONFIRM, EMAIL_FOOTER, pick
 from . import Briefing, DeliveryResult, Notifier, register
 from .email_html import to_email_html
 from .markup import to_plain_text
-
-FOOTER = {
-    "pt-BR": (
-        "Você recebe o Herald porque confirmou sua inscrição. "
-        '<a href="{unsub}">Cancelar inscrição</a> · <a href="{privacy}">Privacidade</a>'
-    ),
-    "en": (
-        "You receive Herald because you confirmed your subscription. "
-        '<a href="{unsub}">Unsubscribe</a> · <a href="{privacy}">Privacy</a>'
-    ),
-}
-CONFIRM = {
-    "pt-BR": (
-        "Confirme sua inscrição no Herald",
-        "Para receber o briefing diário do Herald, confirme sua inscrição:\n\n{link}\n\n"
-        "Se você não pediu isso, ignore esta mensagem; nenhum dado será usado.",
-    ),
-    "en": (
-        "Confirm your Herald subscription",
-        "To receive the Herald daily briefing, confirm your subscription:\n\n{link}\n\n"
-        "If you did not ask for this, ignore this message; your address will not be used.",
-    ),
-}
 
 RESEND_API = "https://api.resend.com/emails"
 MAX_ATTEMPTS = 3
@@ -198,7 +176,7 @@ class EmailNotifier(Notifier):
         sender_addr = parseaddr(sender)[1]
         unsub = link(self.conf.get("unsubscribe_base_url"), "unsubscribe", token, sender_addr)
         privacy = _set(self.conf.get("privacy_url")) or unsub
-        footer = FOOTER.get(briefing.lang, FOOTER["en"]).format(unsub=unsub, privacy=privacy)
+        footer = pick(EMAIL_FOOTER, briefing.lang).format(unsub=unsub, privacy=privacy)
         msg = EmailMessage()
         msg["Subject"] = briefing.title
         msg["From"] = sender
@@ -356,7 +334,7 @@ class EmailNotifier(Notifier):
 
     # double opt-in -----------------------------------------------------------
     def send_confirmation(self, email: str, token: str, lang: str) -> None:
-        subject, body = CONFIRM.get(lang, CONFIRM["en"])
+        subject, body = pick(EMAIL_CONFIRM, lang)
         sender = require(self.conf.get("from"), "email from")
         url = link(self.conf.get("unsubscribe_base_url"), "confirm", token, parseaddr(sender)[1])
         msg = EmailMessage()

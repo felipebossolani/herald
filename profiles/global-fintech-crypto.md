@@ -1,6 +1,12 @@
 ---
 id: global-fintech-crypto
-names: { pt-BR: "Fintech, Pagamentos e Cripto Global", en: "Global Fintech, Payments & Crypto" }
+names:
+  pt-BR: "Fintech, Pagamentos e Cripto Global"
+  en: "Global Fintech, Payments & Crypto"
+  es: "Fintech, pagos y cripto en el mundo"
+  fr: "Fintech, paiements et crypto dans le monde"
+  it: "Fintech, pagamenti e cripto nel mondo"
+  de: "Fintech, Zahlungen und Krypto weltweit"
 description: >
   Global fintech, payments and digital assets: Stripe, Visa, Mastercard, PayPal, Adyen, Block, Plaid,
   Revolut, Klarna, banking-as-a-service, real-time payments, stablecoins, tokenization, crypto

@@ -123,6 +123,8 @@ class RunStats(BaseModel):
     ai: dict[str, StageUsage] = Field(default_factory=dict)
     failures: list[str] = Field(default_factory=list)
     spectrum: dict[str, dict[str, int]] = Field(default_factory=dict)
+    languages: list[str] = Field(default_factory=list)  # output languages written
+    enrichment_calls_per_story: int = 0  # > 1 when the languages were split (output size)
 
     @property
     def cost_usd(self) -> float | None:

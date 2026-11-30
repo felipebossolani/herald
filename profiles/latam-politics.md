@@ -1,6 +1,12 @@
 ---
 id: latam-politics
-names: { pt-BR: "Política América Latina", en: "Latin America Politics" }
+names:
+  pt-BR: "Política América Latina"
+  en: "Latin America Politics"
+  es: "Política latinoamericana"
+  fr: "Politique en Amérique latine"
+  it: "Politica latinoamericana"
+  de: "Politik in Lateinamerika"
 description: >
   Política na América Latina: Argentina, México, Chile, Colômbia, Peru e Uruguai. Eleições,
   governos, Congresso, crises institucionais, segurança, migração e relações com o Brasil,

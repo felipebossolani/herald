@@ -1,6 +1,12 @@
 ---
 id: latam-tech
-names: { pt-BR: "Tecnologia e Fintech América Latina", en: "Latin America Tech & Fintech" }
+names:
+  pt-BR: "Tecnologia e Fintech América Latina"
+  en: "Latin America Tech & Fintech"
+  es: "Tecnología y fintech en América Latina"
+  fr: "Tech et fintech en Amérique latine"
+  it: "Tecnologia e fintech in America Latina"
+  de: "Tech und Fintech in Lateinamerika"
 description: >
   Tecnologia e fintech na América Latina fora do Brasil: Mercado Libre, Mercado Pago, Nubank no
   México e na Colômbia, neobancos, pagamentos instantâneos (Bre-B, SPEI, Transferencias 3.0), open

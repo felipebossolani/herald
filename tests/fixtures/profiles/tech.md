@@ -1,6 +1,6 @@
 ---
 id: tech
-names: { pt-BR: "Tecnologia", en: "Technology" }
+names: { pt-BR: "Tecnologia", en: "Technology", es: "Tecnología", fr: "Technologie", it: "Tecnologia", de: "Technologie" }
 description: Software, AI models, developer tools, startups and big tech.
 keywords: [AI, LLM, software, open source, GPU, startup]
 threshold: 6

@@ -1,6 +1,12 @@
 ---
 id: eu-sports
-names: { pt-BR: "Esportes Europa e mundo", en: "Europe & world sports" }
+names:
+  pt-BR: "Esportes Europa e mundo"
+  en: "Europe & world sports"
+  es: "Deportes: Europa y el mundo"
+  fr: "Sport : Europe et monde"
+  it: "Sport: Europa e mondo"
+  de: "Sport in Europa und der Welt"
 description: >
   European and international sports: Premier League, LaLiga, Serie A, Bundesliga, Ligue 1,
   Champions League, Europa League, international football (FIFA, UEFA, World Cup, Euros),

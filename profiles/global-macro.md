@@ -1,6 +1,12 @@
 ---
 id: global-macro
-names: { pt-BR: "Macro Global", en: "Global Macro" }
+names:
+  pt-BR: "Macro Global"
+  en: "Global Macro"
+  es: "Macro global"
+  fr: "Macro mondiale"
+  it: "Macro globale"
+  de: "Weltwirtschaft"
 description: >
   Global macroeconomics and geopolitics with market impact: ECB, Bank of England, Bank of Japan,
   People's Bank of China, IMF, World Bank, BIS, OECD, China's economy, Europe, commodities and oil,

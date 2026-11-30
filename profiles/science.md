@@ -1,6 +1,12 @@
 ---
 id: science
-names: { pt-BR: "Ciência", en: "Science" }
+names:
+  pt-BR: "Ciência"
+  en: "Science"
+  es: "Ciencia"
+  fr: "Sciences"
+  it: "Scienza"
+  de: "Wissenschaft"
 description: >
   Ciência no Brasil e no mundo: pesquisa publicada em periódicos revisados por pares, descobertas em
   física, astronomia, biologia, genética, paleontologia, neurociência e matemática, exploração

@@ -9,6 +9,7 @@ import logging
 import sys
 
 from .config import load_config
+from .i18n import LANGUAGES
 
 
 def _positive(value: str) -> int:
@@ -48,7 +49,7 @@ def build_parser() -> argparse.ArgumentParser:
     subs.add_argument(
         "value", nargs="?", help="email address or token, or telegram:<chat_id> for bot subscribers"
     )
-    subs.add_argument("--lang", default="pt-BR")
+    subs.add_argument("--lang", default="pt-BR", choices=LANGUAGES)
     subs.add_argument("--source", default="cli", help="where consent was collected")
     subs.add_argument(
         "--confirmed",
@@ -67,7 +68,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     ntf.add_argument("--channel", help="only this notifier type (runs even when disabled)")
     ntf.add_argument("--date", help="stored briefing date, YYYY-MM-DD (default: the latest)")
-    ntf.add_argument("--lang", help="only this language")
+    ntf.add_argument("--lang", choices=LANGUAGES, help="only this language")
     ntf.add_argument(
         "--sample",
         action="store_true",
@@ -91,7 +92,7 @@ def build_parser() -> argparse.ArgumentParser:
         nargs="*",
         help="category ids, numbers or groups (br latam us eu apac mea topics sports all)",
     )
-    cat.add_argument("--lang", default="pt-BR", choices=["pt-BR", "en"])
+    cat.add_argument("--lang", default="pt-BR", choices=LANGUAGES)
 
     src = sub.add_parser("sources", help="add sources, validate the catalog and write the report")
     src.add_argument("action", choices=["add", "validate", "report", "health"])

@@ -1,6 +1,6 @@
 ---
 id: markets
-names: { pt-BR: "Mercados", en: "Markets" }
+names: { pt-BR: "Mercados", en: "Markets", es: "Mercados", fr: "Marchés", it: "Mercati", de: "Märkte" }
 description: Brazilian markets, interest rates, Selic, Copom, Ibovespa, inflation and companies.
 keywords: [Selic, Copom, Ibovespa, juros, inflação, IPCA, dólar, B3]
 exclude: [horóscopo]

@@ -1,6 +1,12 @@
 ---
 id: climate-energy
-names: { pt-BR: "Clima e Energia", en: "Climate & Energy" }
+names:
+  pt-BR: "Clima e Energia"
+  en: "Climate & Energy"
+  es: "Clima y energía"
+  fr: "Climat et énergie"
+  it: "Clima ed energia"
+  de: "Klima und Energie"
 description: >
   Clima, meio ambiente e energia no Brasil e no mundo: emissões e metas climáticas, COP e Acordo de
   Paris, desmatamento na Amazônia e no Cerrado, eventos extremos, transição energética, renováveis

@@ -1,6 +1,12 @@
 ---
 id: mea-geopolitics
-names: { pt-BR: "Geopolítica Oriente Médio e África", en: "Middle East and Africa Geopolitics" }
+names:
+  pt-BR: "Geopolítica Oriente Médio e África"
+  en: "Middle East and Africa Geopolitics"
+  es: "Geopolítica de Oriente Medio y África"
+  fr: "Géopolitique du Moyen-Orient et de l'Afrique"
+  it: "Geopolitica di Medio Oriente e Africa"
+  de: "Geopolitik in Nahost und Afrika"
 description: >
   Middle East and Africa politics and geopolitics: Israel, Gaza and the West Bank, Lebanon, Syria,
   Iran and its nuclear programme, Iraq, Yemen and Red Sea shipping, Saudi Arabia, the UAE, Qatar,

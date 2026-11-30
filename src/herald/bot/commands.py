@@ -17,143 +17,13 @@ import re
 from dataclasses import dataclass, field
 
 from ..config import Config
-from ..onboarding import REGIONS, all_categories, enabled_ids, resolve
+from ..i18n import BOT as TEXT
+from ..i18n import BOT_LANGS as LANGS
+from ..i18n import REGIONS
+from ..onboarding import all_categories, enabled_ids, resolve
 from ..pipeline.render import briefing_files
 from ..profiles import Profile
 from ..store import Store
-
-LANGS = {"pt": "pt-BR", "pt-br": "pt-BR", "en": "en"}
-
-TEXT = {
-    "pt-BR": {
-        "start": (
-            "**Herald** envia um briefing diário com as notícias que importam, selecionado "
-            "por IA.\n\n"
-            "Para se inscrever, confirme abaixo ou envie /start confirm. Guardamos só o id "
-            "deste chat, o idioma, as categorias que você seguir e a data do consentimento "
-            "(detalhes em /privacy). Você pode sair com /stop e apagar tudo com /delete."
-        ),
-        "already": "Você já está inscrito. /help mostra os comandos.",
-        "confirmed": (
-            "Inscrição confirmada. Você vai receber o briefing diário em {lang}.\n\n"
-            "/categories para escolher os temas, /today para o briefing mais recente, "
-            "/stop para sair."
-        ),
-        "stopped": (
-            "Inscrição cancelada; você não vai receber mais briefings. O registro do "
-            "cancelamento fica guardado por 30 dias como prova; /delete apaga tudo agora."
-        ),
-        "not_subscribed": "Você não está inscrito. Envie /start para se inscrever.",
-        "categories_all": "Você segue todas as categorias deste Herald.",
-        "categories_some": "Você segue {n} de {total} categorias.",
-        "categories_hint": (
-            "Use /follow <id> ou /unfollow <id>. Grupos também valem: br, latam, us, eu, "
-            "apac, mea, global, topics, sports. Quem segue tudo e usa /follow passa a seguir "
-            "só o que escolheu; "
-            "/follow all volta para todas."
-        ),
-        "categories_public": "Categorias deste Herald (inscreva-se com /start para escolher):",
-        "following": "Agora você segue: {names}.",
-        "unknown": "Categoria desconhecida: {value}. Veja /categories.",
-        "usage_follow": "Uso: /follow <categoria>. Veja /categories.",
-        "usage_unfollow": "Uso: /unfollow <categoria>. Veja /categories.",
-        "last_category": "Pelo menos uma categoria precisa ficar. Para sair, use /stop.",
-        "today_none": "Ainda não há briefing publicado.",
-        "today_empty": "*Nada nas suas categorias hoje.*",
-        "lang_set": "Idioma definido: {lang}.",
-        "usage_lang": "Uso: /lang {options}",
-        "help": (
-            "**Comandos**\n"
-            "/start — inscrever-se (confirmação em dois passos)\n"
-            "/stop — cancelar a inscrição\n"
-            "/today — o briefing mais recente\n"
-            "/categories — categorias disponíveis e as que você segue\n"
-            "/follow <id> — seguir uma categoria\n"
-            "/unfollow <id> — deixar de seguir\n"
-            "/lang pt|en — idioma\n"
-            "/privacy — o que guardamos\n"
-            "/export — seus dados\n"
-            "/delete — apagar seus dados"
-        ),
-        "privacy": (
-            "**Privacidade**\n"
-            "Depois que você confirma, guardamos: o id deste chat, o idioma, as categorias "
-            "que você segue, quando e onde você consentiu e, se sair, quando saiu. Não "
-            "guardamos suas mensagens: o bot lê só comandos enviados a ele. Um /start sem "
-            "confirmação guarda só o id do chat e o idioma, por até 24 horas.\n\n"
-            "Ao sair (/stop), o registro fica 30 dias como prova do cancelamento e depois é "
-            "apagado. /export mostra tudo o que está guardado; /delete apaga na hora."
-        ),
-        "privacy_url": "Política completa: {url}",
-        "export": "Tudo o que o Herald guarda sobre este chat:",
-        "nothing": "Nada está guardado sobre este chat.",
-        "deleted": "Todos os dados deste chat foram apagados. Envie /start para voltar.",
-        "unknown_command": "Comando desconhecido.",
-    },
-    "en": {
-        "start": (
-            "**Herald** sends an AI-curated daily briefing with the news that matters.\n\n"
-            "To subscribe, confirm below or send /start confirm. We keep only this chat's id, "
-            "your language, the categories you follow and when you gave consent (details in "
-            "/privacy). Leave with /stop and erase everything with /delete."
-        ),
-        "already": "You are already subscribed. /help lists the commands.",
-        "confirmed": (
-            "Subscription confirmed. You will get the daily briefing in {lang}.\n\n"
-            "/categories to pick topics, /today for the latest briefing, /stop to leave."
-        ),
-        "stopped": (
-            "Unsubscribed; you will not get more briefings. The opt-out record is kept for "
-            "30 days as proof; /delete erases everything now."
-        ),
-        "not_subscribed": "You are not subscribed. Send /start to subscribe.",
-        "categories_all": "You follow every category of this Herald.",
-        "categories_some": "You follow {n} of {total} categories.",
-        "categories_hint": (
-            "Use /follow <id> or /unfollow <id>. Groups work too: br, latam, us, eu, apac, "
-            "mea, global, topics, sports. "
-            "While you follow everything, /follow narrows to what you pick; /follow all goes "
-            "back to everything."
-        ),
-        "categories_public": "Categories of this Herald (subscribe with /start to choose):",
-        "following": "You now follow: {names}.",
-        "unknown": "Unknown category: {value}. See /categories.",
-        "usage_follow": "Usage: /follow <category>. See /categories.",
-        "usage_unfollow": "Usage: /unfollow <category>. See /categories.",
-        "last_category": "At least one category must stay. To leave, use /stop.",
-        "today_none": "No briefing has been published yet.",
-        "today_empty": "*Nothing in your categories today.*",
-        "lang_set": "Language set: {lang}.",
-        "usage_lang": "Usage: /lang {options}",
-        "help": (
-            "**Commands**\n"
-            "/start — subscribe (two-step confirmation)\n"
-            "/stop — unsubscribe\n"
-            "/today — the latest briefing\n"
-            "/categories — available categories and the ones you follow\n"
-            "/follow <id> — follow a category\n"
-            "/unfollow <id> — stop following one\n"
-            "/lang pt|en — language\n"
-            "/privacy — what we store\n"
-            "/export — your data\n"
-            "/delete — erase your data"
-        ),
-        "privacy": (
-            "**Privacy**\n"
-            "Once you confirm, we store: this chat's id, your language, the categories you "
-            "follow, when and where you gave consent and, if you leave, when you left. We do "
-            "not store your messages: the bot only reads commands sent to it. A /start that is "
-            "not confirmed keeps only the chat id and language, for up to 24 hours.\n\n"
-            "After /stop the record is kept for 30 days as proof of the opt-out, then "
-            "deleted. /export shows everything stored; /delete erases it at once."
-        ),
-        "privacy_url": "Full policy: {url}",
-        "export": "Everything Herald stores about this chat:",
-        "nothing": "Nothing is stored about this chat.",
-        "deleted": "All data about this chat was erased. Send /start to come back.",
-        "unknown_command": "Unknown command.",
-    },
-}
 
 
 @dataclass
@@ -240,10 +110,15 @@ class Commands:
         }.get(cmd)
         if handler is None:
             prefix = "" if cmd in ("help", "settings") else t["unknown_command"] + "\n\n"
-            return Reply(prefix + t["help"])
+            return Reply(prefix + t["help"].format(options=self._options()))
         return handler(chat_id, args, active, lang)
 
     # helpers ----------------------------------------------------------------------------
+    def _options(self) -> str:
+        """What /lang accepts here: the short code of each offered language (pt|en|es...)."""
+        offered = [x for x in self.cfg.output.languages if x in TEXT]
+        return "|".join(x.split("-")[0].lower() for x in offered)
+
     def _language(self, sub: dict | None, hint: str | None) -> str:
         offered = [x for x in self.cfg.output.languages if x in TEXT]
         if sub and sub.get("language") in offered:
@@ -342,12 +217,11 @@ class Commands:
     def _lang(self, chat_id: str, args: list[str], sub, lang: str) -> Reply:
         t = TEXT[lang]
         offered = [x for x in self.cfg.output.languages if x in TEXT]
-        options = "|".join(x.split("-")[0].lower() for x in offered)
         if not sub:
             return Reply(t["not_subscribed"])
         new = LANGS.get(args[0].lower()) if args else None
         if new not in offered:
-            return Reply(t["usage_lang"].format(options=options))
+            return Reply(t["usage_lang"].format(options=self._options()))
         self.store.update_chat(self.channel, chat_id, language=new)
         return Reply(TEXT[new]["lang_set"].format(lang=new))
 

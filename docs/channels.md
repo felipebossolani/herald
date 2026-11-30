@@ -4,7 +4,9 @@ Every way Herald delivers the briefing, how to set each one up, how to test a ch
 account, and what happens when a run fails.
 
 Turn on one or more channels in the `notifiers` list in `config.json` (`"enabled": true`). Each
-channel picks its own `languages`.
+channel picks its own `languages` from `output.languages` (`pt-BR`, `en`, `es`, `fr`, `it`, `de`;
+see [Output languages](configuration.md#output-languages)); without `languages` it gets
+`output.primary`.
 
 | Channel | You get | Config keys |
 |---|---|---|
@@ -100,7 +102,7 @@ the categories they follow.
 | `/today` | The latest briefing, limited to your categories |
 | `/categories` | The categories this Herald publishes, marked with the ones you follow |
 | `/follow <id>`, `/unfollow <id>` | Change your categories; ids or groups (`br`, `us`, `eu`, `global`, `sports`, `all`). While you follow everything, the first `/follow` narrows to what you pick |
-| `/lang pt` or `/lang en` | Language of the briefing and the replies |
+| `/lang pt`, `/lang en`, `/lang es`, `/lang fr`, `/lang it` or `/lang de` | Language of the briefing and the replies (only the ones in `output.languages`) |
 | `/privacy`, `/export`, `/delete` | What is stored, a copy of it, and erasure |
 | `/help` | The list of commands |
 
@@ -214,7 +216,8 @@ two modes:
    ```
 
 Other keys: `api_version` (Graph API version, default `v27.0`), `template_languages` (Herald
-language to Meta code, default `{"pt-BR": "pt_BR", "en": "en_US"}`), `url_button` (default
+language to Meta code, default `{"pt-BR": "pt_BR", "en": "en_US", "es": "es", "fr": "fr",
+"it": "it", "de": "de"}`; the template needs an approved translation in each), `url_button` (default
 `false`) and `alert_template` (below). Each recipient gets every language in `languages`, so set
 one language per block.
 

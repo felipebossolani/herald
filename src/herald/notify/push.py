@@ -16,29 +16,13 @@ import httpx
 
 from ..config import require
 from ..http import redact, safe_for_token
+from ..i18n import PUSH, pick
 from . import Briefing, DeliveryResult, Notifier, register
 from .markup import to_plain_text
 
 MAX_ATTEMPTS = 3
 RETRY_AFTER_CAP_S = 30.0
 HEADLINE_LIMIT = 200
-
-TEXT = {
-    "pt-BR": {
-        "title": "Seu Herald de {date} está pronto",
-        "count": "{n} notícias. Destaques:",
-        "count_one": "1 notícia:",
-        "open": "Abrir o briefing",
-        "alert": "Herald: a execução falhou",
-    },
-    "en": {
-        "title": "Your Herald for {date} is ready",
-        "count": "{n} stories. Top:",
-        "count_one": "1 story:",
-        "open": "Open the briefing",
-        "alert": "Herald: the run failed",
-    },
-}
 
 
 def clip(text: str, limit: int) -> str:
@@ -57,7 +41,7 @@ def summary(briefing: Briefing, base_url: str | None) -> tuple[str, str, str | N
     from ..pipeline.render import long_date
 
     lang = briefing.lang
-    words = TEXT.get(lang, TEXT["en"])
+    words = pick(PUSH, lang)
     stories = sorted(
         (b for b in briefing.briefs if lang in b.text), key=lambda b: b.score or 0, reverse=True
     )
@@ -159,7 +143,7 @@ class NtfyNotifier(PushNotifier):
         return await self._publish(payload, int(self.conf.get("priority", 3)), "briefing")
 
     async def alert(self, day: date, text: str, error: str = "") -> DeliveryResult:
-        words = TEXT.get(self.languages[0], TEXT["en"])
+        words = pick(PUSH, self.languages[0])
         payload = {"title": words["alert"], "message": to_plain_text(text), "tags": ["warning"]}
         return await self._publish(payload, int(self.conf.get("alert_priority", 4)), "alert")
 
@@ -213,12 +197,12 @@ class PushoverNotifier(PushNotifier):
         title, message, url = summary(briefing, self.ctx.cfg.site.base_url)
         fields = {"title": title, "message": message}
         if url and len(url) <= PUSHOVER_URL_LIMIT:
-            words = TEXT.get(briefing.lang, TEXT["en"])
+            words = pick(PUSH, briefing.lang)
             fields |= {"url": url, "url_title": clip(words["open"], PUSHOVER_URL_TITLE_LIMIT)}
         return await self._push(fields, int(self.conf.get("priority", 0)), "briefing")
 
     async def alert(self, day: date, text: str, error: str = "") -> DeliveryResult:
-        words = TEXT.get(self.languages[0], TEXT["en"])
+        words = pick(PUSH, self.languages[0])
         fields = {"title": words["alert"], "message": to_plain_text(text)}
         return await self._push(fields, int(self.conf.get("alert_priority", 1)), "alert")
 

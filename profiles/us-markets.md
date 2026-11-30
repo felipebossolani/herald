@@ -1,6 +1,12 @@
 ---
 id: us-markets
-names: { pt-BR: "Mercados EUA", en: "US Markets" }
+names:
+  pt-BR: "Mercados EUA"
+  en: "US Markets"
+  es: "Mercados de EE. UU."
+  fr: "Marchés américains"
+  it: "Mercati USA"
+  de: "US-Märkte"
 description: >
   US financial markets: S&P 500, Nasdaq, Treasury yields, dollar, credit markets, big-bank and
   big-tech earnings, IPOs, M&A, private credit, asset managers, market structure and SEC filings

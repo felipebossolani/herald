@@ -1,6 +1,12 @@
 ---
 id: global-tech-ai
-names: { pt-BR: "Tecnologia e IA", en: "Tech & AI" }
+names:
+  pt-BR: "Tecnologia e IA"
+  en: "Tech & AI"
+  es: "Tecnología e IA"
+  fr: "Tech et IA"
+  it: "Tecnologia e IA"
+  de: "Tech und KI"
 description: >
   Global technology and artificial intelligence: new AI models and research, AI labs (OpenAI,
   Anthropic, Google DeepMind, Meta, Mistral), chips and GPUs, cloud infrastructure, developer tools,

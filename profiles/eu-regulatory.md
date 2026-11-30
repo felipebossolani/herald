@@ -1,6 +1,12 @@
 ---
 id: eu-regulatory
-names: { pt-BR: "Regulação Europa", en: "Europe Regulation" }
+names:
+  pt-BR: "Regulação Europa"
+  en: "Europe Regulation"
+  es: "Regulación en Europa"
+  fr: "Régulation en Europe"
+  it: "Regolamentazione in Europa"
+  de: "Regulierung in Europa"
 description: >
   European regulation and enforcement: EU digital rules (DMA, DSA, AI Act, GDPR, Data Act),
   competition and antitrust decisions, financial regulation (MiCA, PSD3, banking union, EBA, ESMA),

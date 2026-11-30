@@ -33,6 +33,10 @@ def format_report(stats: RunStats, tz_label: str = "") -> str:
             f"ai      {name:<10} {u.model:<22} {u.calls:>3} calls {u.input_tokens:>9,} in "
             f"({u.cached_input_tokens:,} cached) / {u.output_tokens:,} out  {cost}"
         )
+    if stats.languages:
+        calls = stats.enrichment_calls_per_story
+        per_story = f"  ({calls} enrichment call{'s' if calls != 1 else ''} per story)"
+        lines.append(f"output  {', '.join(stats.languages)}{per_story if calls else ''}")
     total = stats.cost_usd
     lines.append(f"total   {f'${total:.4f}' if total is not None else 'unknown'}")
     for pid, dist in sorted(stats.spectrum.items()):
