@@ -61,6 +61,9 @@ job on your own machine.
   categories they follow; operator alerts still go to `chat_id` only.
 - An alert goes to the chat channels when a run fails, including a run where the AI provider
   answers no calls.
+- `herald notify preview` prints the exact requests (or emails) each channel would send for the
+  latest briefing, a bundled sample (`--sample`) or the failure alert (`--alert`), with secrets
+  redacted and phone numbers, chat ids and addresses masked. Nothing leaves the machine.
 - MCP server (`herald-mcp`) with tools for bots (briefing, history search, categories) and for
   agents (each pipeline stage); stdio, or streamable HTTP with a bearer token.
 

@@ -172,6 +172,29 @@ channel. A run also counts as failed when the AI provider
 answers none of the scoring or writing calls (expired sign-in, no credit), so you never get an
 empty briefing.
 
+### Test a channel without an account
+
+`herald notify preview` prints the exact requests each enabled channel would send (method, URL,
+headers and body, or the email for SMTP) without touching the network. Every channel runs its
+normal code against a recording fake that answers like the vendor; any other connection attempt
+is refused. Tokens, signatures and webhook URLs are redacted, and phone numbers, chat ids and
+email addresses are masked, so the output is safe to paste in an issue.
+
+```bash
+# the latest stored briefing, every enabled channel
+uv run herald notify preview
+# a bundled sample briefing (and sample subscribers), one channel even if it is disabled
+WHATSAPP_TOKEN=dummy WHATSAPP_PHONE_NUMBER_ID=123 \
+  uv run herald --config config.example.json notify preview --sample --channel whatsapp
+# the failed-run alert instead of the briefing
+uv run herald notify preview --sample --alert
+```
+
+Credentials only need to be set, not valid, so you can check what WhatsApp or any other channel
+would send before you open a vendor account. Without `--sample` it reads
+`data/briefings/<date>.<lang>.md` (`--date`, default the latest), the stories of that day's run
+and a read-only copy of your subscribers; nothing is written. `--sample` ignores `--date`.
+
 ### Telegram in five minutes
 
 1. In Telegram, message **@BotFather**, send `/newbot` and pick a name. It replies with a token
@@ -542,6 +565,7 @@ herald sources report                                        # regenerate docs/s
 herald sources health [--runs 14] [--apply]                  # flaky vs dead sources; --apply marks dead
 herald subscribers add|confirm|unsubscribe|list|export|delete|prune [EMAIL|TOKEN|telegram:CHAT_ID]
 herald bot telegram                                          # Telegram bot for subscribers (long polling)
+herald notify preview [--channel TYPE] [--date YYYY-MM-DD] [--lang L] [--sample] [--alert]  # what each channel would send, offline
 herald dev sink [--port 8787] [--secret S | --standard-webhooks-secret S | --token T] [--out DIR]  # local webhook receiver
 ```
 

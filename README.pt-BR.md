@@ -176,6 +176,30 @@ assinantes) e o WhatsApp nunca recebem avisos, a menos que você coloque `"alert
 quando o provedor de IA não responde nenhuma chamada de pontuação ou de redação (login expirado,
 sem crédito), então você nunca recebe um briefing vazio.
 
+### Teste um canal sem ter conta
+
+`herald notify preview` mostra as requisições exatas que cada canal habilitado enviaria (método,
+URL, cabeçalhos e corpo, ou o e-mail no caso do SMTP) sem acessar a rede. Cada canal roda o seu
+código normal contra um fake que grava tudo e responde como o fornecedor; qualquer outra tentativa
+de conexão é recusada. Tokens, assinaturas e URLs de webhook são ocultados, e telefones, ids de
+chat e e-mails são mascarados, então dá para colar a saída numa issue.
+
+```bash
+# o último briefing guardado, todos os canais habilitados
+uv run herald notify preview
+# um briefing de exemplo embutido (e assinantes de exemplo), um canal mesmo desabilitado
+WHATSAPP_TOKEN=dummy WHATSAPP_PHONE_NUMBER_ID=123 \
+  uv run herald --config config.example.json notify preview --sample --channel whatsapp
+# o alerta de execução com falha em vez do briefing
+uv run herald notify preview --sample --alert
+```
+
+As credenciais só precisam estar preenchidas, não válidas, então você confere o que o WhatsApp ou
+qualquer outro canal enviaria antes de abrir conta no fornecedor. Sem `--sample` ele lê
+`data/briefings/<date>.<lang>.md` (`--date`, por padrão o mais recente), as notícias da execução
+daquele dia e uma cópia somente leitura dos seus assinantes; nada é gravado. `--sample` ignora
+`--date`.
+
 ### Telegram em cinco minutos
 
 1. No Telegram, fale com o **@BotFather**, mande `/newbot` e escolha um nome. Ele responde com
@@ -553,6 +577,7 @@ herald sources report                                        # regerar docs/sour
 herald sources health [--runs 14] [--apply]                  # instáveis vs mortas; --apply marca mortas
 herald subscribers add|confirm|unsubscribe|list|export|delete|prune [EMAIL|TOKEN|telegram:CHAT_ID]
 herald bot telegram                                          # bot do Telegram para assinantes (long polling)
+herald notify preview [--channel TYPE] [--date YYYY-MM-DD] [--lang L] [--sample] [--alert]  # o que cada canal enviaria, sem rede
 herald dev sink [--port 8787] [--secret S | --standard-webhooks-secret S | --token T] [--out DIR]  # receptor local de webhook
 ```
 
