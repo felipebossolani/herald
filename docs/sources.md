@@ -50,6 +50,10 @@ Sources live in `sources/*.yaml`, grouped by region and topic. The catalog inclu
   Central America (Guatemala, Belize, Honduras, El Salvador, Nicaragua, Costa Rica, Panama) and
   the Caribbean (Cuba, Dominican Republic, Puerto Rico, Jamaica, Haiti, Trinidad and Tobago),
   routed to the `latam-*` profiles (`sources/latam-central.yaml`);
+- the rest of South America: Venezuela, Ecuador, Bolivia, Paraguay, Guyana (English)
+  and Suriname (Dutch), with more Argentine, Chilean, Colombian, Peruvian and Uruguayan
+  outlets and the official sources that publish a feed, routed to the `latam-*` profiles
+  (`sources/latam-south.yaml`);
 - sports outlets from the three regions;
 - science, health, climate and energy, culture and startup/VC outlets, Brazilian and global
   (`sources/topics.yaml`);

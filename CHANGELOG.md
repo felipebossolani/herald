@@ -41,6 +41,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Germany, Austria, Liechtenstein and Netherlands coverage in `sources/europe-de-nl.yaml`:
   national and regional press in German and Dutch, tech press, the Bundesbank, DNB, CBS, FMA
   Austria, WIFO and government releases, routed to the `eu-*` profiles (#65).
+- Sources: every South American country, in `sources/latam-south.yaml` routed to the `latam-*`
+  categories (Venezuela, Ecuador, Bolivia, Paraguay, Guyana, Suriname, plus more outlets from
+  Argentina, Chile, Colombia, Peru and Uruguay) (#60).
 
 ### Changed
 - The `latam-*` and `eu-*` profile rubrics name every covered country (all of Latin America and
