@@ -7,8 +7,8 @@
 
 **Seu arauto matinal.** Um briefing diário open source, com curadoria feita por IA. O foco é o
 Brasil, com cobertura completa de EUA, Europa e mundo: tecnologia, IA, fintech, meios de
-pagamento, cripto, mercados, economia, política, regulação e esportes. Você escolhe as categorias
-que quer acompanhar. Cada edição sai em português e em inglês.
+pagamento, cripto, mercados, economia, política, regulação e esportes, além de ciência, saúde,
+clima e energia, cultura e startups. Você escolhe as categorias que quer acompanhar. Cada edição sai em português e em inglês.
 
 🇺🇸 [Read in English](README.md) · Site: [felipebossolani.github.io/herald/pt](https://felipebossolani.github.io/herald/pt/)
 
@@ -27,7 +27,7 @@ Você roda uma vez por dia com um agendador (cron, systemd, Docker, GitHub Actio
 
 ```
 06:00  o agendador dispara `herald`
-       busca ~480 fontes → normaliza → descarta o já publicado → pré-filtro (sem LLM)
+       busca ~530 fontes → normaliza → descarta o já publicado → pré-filtro (sem LLM)
        → agrupa → pontua (modelo barato) → seleciona (notas mínimas, limites, diversidade)
        → escreve (modelo forte, pt-BR + en numa chamada) → gera Markdown
        → entrega (Telegram, email, Slack, Discord, webhook, site estático) → grava histórico → sai
@@ -78,8 +78,9 @@ relevância do pré-filtro vira a nota e as entradas usam o texto do próprio fe
 
 ## 1. Escolha suas categorias
 
-Uma categoria é um tema numa região, como "Mercados Brasil" ou "Política Europa". Cada uma é um
-perfil em `profiles/`, com regras de relevância e rubrica de nota próprias. São 20:
+Uma categoria é um tema numa região, como "Mercados Brasil" ou "Política Europa", ou um tema
+acompanhado em todas as regiões, como "Ciência", com fontes brasileiras e globais. Cada uma é um
+perfil em `profiles/`, com regras de relevância e rubrica de nota próprias. São 25:
 
 | Região | Categorias |
 |---|---|
@@ -87,6 +88,7 @@ perfil em `profiles/`, com regras de relevância e rubrica de nota próprias. S�
 | Estados Unidos | `us-markets`, `us-economy-fed`, `us-politics`, `us-regulatory`, `us-sports` |
 | Europa | `eu-markets`, `eu-economy`, `eu-politics`, `eu-regulatory`, `eu-sports` |
 | Global | `global-tech-ai`, `global-fintech-crypto`, `global-macro` |
+| Temas | `science`, `health`, `climate-energy`, `culture`, `startups-vc` |
 
 Mude quando quiser:
 
@@ -100,12 +102,13 @@ herald categories set br eu-politics    # substitui a seleção inteira
 Onde um id de categoria é aceito, também valem:
 - o número mostrado pelo `list`;
 - uma região: `br`, `us`, `eu`, `global`;
+- `topics` (as cinco categorias de temas);
 - `sports` (as três categorias de esporte);
 - `all`.
 
 Fontes de categorias que você não acompanha nem são buscadas, então uma seleção menor também deixa
 a execução mais rápida. A config de exemplo acompanha as 13 categorias de negócios e política, sem
-Europa e sem esportes.
+Europa, temas ou esportes.
 
 ## 2. Escolha o provedor de IA
 
@@ -593,6 +596,8 @@ As fontes ficam em `sources/*.yaml`, agrupadas por região e tema. O catálogo i
   notícias dos governos estaduais e dos tribunais estaduais (TJs, TCEs), marcados com o `state`;
 - dados oficiais de bancos centrais, institutos de estatística e reguladores;
 - veículos de esporte das três regiões;
+- veículos de ciência, saúde, clima e energia, cultura e startups/VC, brasileiros e globais
+  (`sources/topics.yaml`);
 - comunidades.
 
 O status de cada fonte está em [`docs/sources-report.md`](docs/sources-report.md).
@@ -718,7 +723,7 @@ Para mudar `threshold` e `max_items` de um perfil, use o `config.json`.
 
 **Quantas notícias e de quais categorias.** O tamanho do briefing acompanha as categorias que
 você segue. Com `digest.max_items: "auto"` (o padrão), são duas vagas por categoria, entre 20 e
-50: 40 com as 20 categorias, 20 com cinco. Coloque um número para fixar o tamanho. As vagas são
+50: 50 com as 25 categorias, 20 com cinco. Coloque um número para fixar o tamanho. As vagas são
 preenchidas nesta ordem:
 1. A mesma notícia vinda de vários veículos, mesmo em idiomas diferentes, vira uma entrada só,
    que lista todos os veículos. O modelo de pontuação faz isso numa chamada por execução.
@@ -726,9 +731,9 @@ preenchidas nesta ordem:
    notícia acima da nota mínima.
 3. As vagas restantes vão para as maiores notas, até o `max_items` de cada categoria.
 
-Os perfis incluídos são as 20 categorias listadas em
+Os perfis incluídos são as 25 categorias listadas em
 [Escolha suas categorias](#1-escolha-suas-categorias). Para criar uma categoria, adicione um arquivo
-de perfil com a região em `category:` (`brazil`, `us`, `europe`, `global`). Depois inclua o perfil
+de perfil com a região em `category:` (`brazil`, `us`, `europe`, `global`, `topics`). Depois inclua o perfil
 em `digest.profile_order` e num grupo do digest.
 
 **Watchlists** no `config.json` cobrem tickers da B3 e dos EUA, empresas, pessoas e
@@ -771,7 +776,7 @@ padrões, está em `src/herald/config.py`.
 | `watchlists` | Tickers, empresas, pessoas, palavras-chave; documentos de CVM/SEC |
 | `prefilter`, `embeddings`, `cluster`, `routing` | A etapa barata de relevância e o agrupamento |
 | `ai.scoring`, `ai.enrichment`, `ai.pricing` | Provedores, modelos, tabela de preços do relatório |
-| `digest` | Tamanho do briefing (`max_items`, `"auto"` por padrão), mínimo por categoria (`min_per_category`), ordem das seções, grupos Brasil/EUA/Europa/mundo/esportes (limites opcionais), diversidade |
+| `digest` | Tamanho do briefing (`max_items`, `"auto"` por padrão), mínimo por categoria (`min_per_category`), ordem das seções, grupos Brasil/EUA/Europa/mundo/temas/esportes (limites opcionais), diversidade |
 | `output` | Idiomas (`["pt-BR", "en"]`) e o idioma principal |
 | `history` | Janela para não repetir notícias e retenção |
 | `calendars` | Provedores da agenda, datas do Copom, eventos manuais |

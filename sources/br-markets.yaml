@@ -52,6 +52,7 @@
   route:
   - br-markets
   - br-fintech
+  - startups-vc
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
 - id: infomoney
@@ -94,6 +95,7 @@
   - br-markets
   - br-tech-startups
   - br-fintech
+  - startups-vc
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
 - id: exame

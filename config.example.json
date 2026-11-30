@@ -82,6 +82,7 @@
       "us-markets", "us-economy-fed", "us-regulatory", "us-politics",
       "eu-markets", "eu-economy", "eu-regulatory", "eu-politics",
       "global-fintech-crypto", "global-tech-ai", "global-macro",
+      "startups-vc", "climate-energy", "science", "health", "culture",
       "br-sports", "us-sports", "eu-sports"
     ],
     "groups": {
@@ -89,6 +90,7 @@
       "us": { "profiles": ["us-markets", "us-economy-fed", "us-regulatory", "us-politics"] },
       "europe": { "profiles": ["eu-markets", "eu-economy", "eu-regulatory", "eu-politics"] },
       "global": { "profiles": ["global-fintech-crypto", "global-tech-ai", "global-macro"] },
+      "topics": { "profiles": ["startups-vc", "climate-energy", "science", "health", "culture"] },
       "sports": { "profiles": ["br-sports", "us-sports", "eu-sports"] }
     }
   },

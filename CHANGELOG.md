@@ -20,15 +20,20 @@ job on your own machine.
   every redirect hop; descriptive User-Agent and per-host rate limits.
 
 ### Sources and categories
-- About 730 catalogued sources (Brazil, US, Europe, global, sports), about 480 fetched with every
-  category on. Plugins: RSS, Hacker News, Google News, Reddit, Lobsters, GitHub, GDELT, HTML
+- About 800 catalogued sources (Brazil, US, Europe, global, topics, sports), about 530 fetched with
+  every category on. Plugins: RSS, Hacker News, Google News, Reddit, Lobsters, GitHub, GDELT, HTML
   lists, gov.br, official data and economic calendars.
 - Brazilian regional coverage (`sources/br-regional.yaml`): 60 verified regional papers, portals,
   state government news agencies, state courts (TJs) and audit courts (TCEs) across all five
   macro-regions. Regional and state-level entries carry a `state` tag (UF), and
   `sources.states` follows only the states you choose.
-- 20 categories (profiles) in four regions plus sports; chosen in `herald init` and changed
-  with `herald categories`.
+- 25 categories (profiles) in four regions plus topics and sports; chosen in `herald init` and
+  changed with `herald categories`.
+- Topic categories followed across regions, with Brazilian and global sources
+  (`sources/topics.yaml`): `science`, `health`, `climate-energy`, `culture` and `startups-vc`.
+  Each has its own scoring rubric (science and health discount press-release hype and flag
+  single unreplicated studies) and sits in the `topics` digest group; select them all with
+  `topics`.
 - `herald sources add <url>`: finds the feed, checks robots.txt and duplicates, and lets the AI
   propose the catalog entry for you to confirm.
 - `herald sources validate` / `report` / `health`: live status, a Markdown report, and flaky vs

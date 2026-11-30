@@ -1519,6 +1519,7 @@
   country: EU
   route:
   - global-tech-ai
+  - startups-vc
   checked_at: '2026-11-29'
   last_item_at: '2026-11-27'
 - id: eu-startups

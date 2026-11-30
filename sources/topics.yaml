@@ -1,0 +1,1019 @@
+- id: agencia-fapesp
+  name: Agência FAPESP
+  site: https://agencia.fapesp.br
+  type: rss
+  feed_url: https://agencia.fapesp.br/rss/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - science
+  - health
+  checked_at: '2026-11-30'
+  note: feed has no dates
+- id: folha-ciencia
+  name: Folha de S.Paulo - Ciência
+  site: https://www1.folha.uol.com.br/ciencia
+  type: rss
+  feed_url: https://feeds.folha.uol.com.br/ciencia/rss091.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route:
+  - science
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: the-conversation-br
+  name: The Conversation Brasil
+  site: https://theconversation.com/br
+  type: rss
+  feed_url: https://theconversation.com/br/articles.atom
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - science
+  - health
+  - climate-energy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: nature-news
+  name: Nature
+  site: https://www.nature.com/nature
+  type: rss
+  feed_url: https://www.nature.com/nature.rss
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  route:
+  - science
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: science-news-aaas
+  name: Science (AAAS) News
+  site: https://www.science.org/news
+  type: rss
+  feed_url: https://www.science.org/rss/news_current.xml
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  route:
+  - science
+  - health
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: quanta-magazine
+  name: Quanta Magazine
+  site: https://www.quantamagazine.org
+  type: rss
+  feed_url: https://www.quantamagazine.org/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  route:
+  - science
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-25'
+- id: new-scientist
+  name: New Scientist
+  site: https://www.newscientist.com
+  type: rss
+  feed_url: https://www.newscientist.com/feed/home/
+  status: blocked
+  tier: 2
+  paywall: true
+  lang: en
+  route:
+  - science
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: science-news-org
+  name: Science News
+  site: https://www.sciencenews.org
+  type: rss
+  feed_url: https://www.sciencenews.org/feed
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  route:
+  - science
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-25'
+- id: scientific-american
+  name: Scientific American
+  site: https://www.scientificamerican.com
+  type: rss
+  feed_url: https://www.scientificamerican.com/platform/syndication/rss/
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  route:
+  - science
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: guardian-science
+  name: The Guardian - Science
+  site: https://www.theguardian.com/science
+  type: rss
+  feed_url: https://www.theguardian.com/science/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - science
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: bbc-science
+  name: BBC Science & Environment
+  site: https://www.bbc.com/news/science_and_environment
+  type: rss
+  feed_url: https://feeds.bbci.co.uk/news/science_and_environment/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - science
+  - climate-energy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: nasa-news
+  name: NASA News Releases
+  site: https://www.nasa.gov/news
+  type: rss
+  feed_url: https://www.nasa.gov/news-release/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - science
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: esa-news
+  name: ESA - Space Science
+  site: https://www.esa.int
+  type: rss
+  feed_url: https://www.esa.int/rssfeed/TopNews
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  route:
+  - science
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-26'
+- id: agencia-fiocruz
+  name: Agência Fiocruz de Notícias
+  site: https://agencia.fiocruz.br
+  type: rss
+  feed_url: https://agencia.fiocruz.br/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - health
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: ministerio-da-saude
+  name: Ministério da Saúde - Notícias
+  site: https://www.gov.br/saude/pt-br/assuntos/noticias
+  type: rss
+  feed_url: https://www.gov.br/saude/pt-br/assuntos/noticias/noticias/RSS
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - health
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-26'
+- id: anvisa-noticias
+  name: Anvisa - Notícias
+  site: https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa
+  type: rss
+  feed_url: https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/RSS
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - health
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: ans-noticias
+  name: ANS - Notícias
+  site: https://www.gov.br/ans/pt-br/assuntos/noticias
+  type: rss
+  feed_url: https://www.gov.br/ans/RSS
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - health
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-27'
+- id: butantan
+  name: Instituto Butantan
+  site: https://butantan.gov.br
+  type: rss
+  feed_url: https://butantan.gov.br/rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - health
+  - science
+  official: true
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: folha-equilibrio-saude
+  name: Folha de S.Paulo - Equilíbrio e Saúde
+  site: https://www1.folha.uol.com.br/equilibrioesaude
+  type: rss
+  feed_url: https://feeds.folha.uol.com.br/equilibrioesaude/rss091.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route:
+  - health
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: who-news
+  name: World Health Organization
+  site: https://www.who.int/news
+  type: rss
+  feed_url: https://www.who.int/rss-feeds/news-english.xml
+  status: dead
+  tier: 1
+  paywall: false
+  lang: en
+  route:
+  - health
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-10-10'
+  note: 'stale feed: newest item 2026-10-10'
+- id: paho-news
+  name: PAHO / OPAS
+  site: https://www.paho.org
+  type: rss
+  feed_url: https://www.paho.org/en/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  route:
+  - health
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-26'
+- id: stat-news
+  name: STAT
+  site: https://www.statnews.com
+  type: rss
+  feed_url: https://www.statnews.com/feed/
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: US
+  route:
+  - health
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: cdc-newsroom
+  name: CDC Newsroom
+  site: https://www.cdc.gov/media
+  type: rss
+  feed_url: https://tools.cdc.gov/api/v2/resources/media/132608.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - health
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-17'
+- id: fda-press
+  name: FDA Press Announcements
+  site: https://www.fda.gov/news-events
+  type: rss
+  feed_url: https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - health
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-23'
+- id: nih-news
+  name: NIH News Releases
+  site: https://www.nih.gov/news-events
+  type: rss
+  feed_url: https://www.nih.gov/news-releases/feed.xml
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - health
+  - science
+  official: true
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: ecdc-news
+  name: ECDC
+  site: https://www.ecdc.europa.eu
+  type: rss
+  feed_url: https://www.ecdc.europa.eu/en/taxonomy/term/1307/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  route:
+  - health
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: bbc-health
+  name: BBC Health
+  site: https://www.bbc.com/news/health
+  type: rss
+  feed_url: https://feeds.bbci.co.uk/news/health/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - health
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: guardian-health
+  name: The Guardian - Health
+  site: https://www.theguardian.com/society/health
+  type: rss
+  feed_url: https://www.theguardian.com/society/health/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - health
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: observatorio-do-clima
+  name: Observatório do Clima
+  site: https://www.oc.eco.br
+  type: rss
+  feed_url: https://www.oc.eco.br/feed/
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - climate-energy
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: climainfo
+  name: ClimaInfo
+  site: https://climainfo.org.br
+  type: rss
+  feed_url: https://climainfo.org.br/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - climate-energy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: sumauma
+  name: Sumaúma
+  site: https://sumauma.com
+  type: rss
+  feed_url: https://sumauma.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - climate-energy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-28'
+- id: epe-noticias
+  name: EPE - Empresa de Pesquisa Energética
+  site: https://www.epe.gov.br
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - climate-energy
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: mme-noticias
+  name: Ministério de Minas e Energia - Notícias
+  site: https://www.gov.br/mme/pt-br/assuntos/noticias
+  type: rss
+  feed_url: https://www.gov.br/mme/RSS
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - climate-energy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-27'
+- id: aneel-noticias
+  name: ANEEL - Notícias
+  site: https://www.gov.br/aneel/pt-br/assuntos/noticias
+  type: rss
+  feed_url: https://www.gov.br/aneel/pt-br/assuntos/noticias/RSS
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - climate-energy
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: mma-noticias
+  name: Ministério do Meio Ambiente - Notícias
+  site: https://www.gov.br/mma/pt-br/assuntos/noticias
+  type: rss
+  feed_url: https://www.gov.br/mma/RSS
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - climate-energy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-27'
+- id: eixos
+  name: eixos (epbr)
+  site: https://eixos.com.br
+  type: rss
+  feed_url: https://eixos.com.br/feed/
+  status: ok
+  tier: 1
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route:
+  - climate-energy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: canal-solar
+  name: Canal Solar
+  site: https://canalsolar.com.br
+  type: rss
+  feed_url: https://canalsolar.com.br/feed/
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - climate-energy
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: carbon-brief
+  name: Carbon Brief
+  site: https://www.carbonbrief.org
+  type: rss
+  feed_url: https://www.carbonbrief.org/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - climate-energy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-27'
+- id: iea-news
+  name: IEA - International Energy Agency
+  site: https://www.iea.org/news
+  type: rss
+  feed_url: https://www.iea.org/api/rss/news
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  route:
+  - climate-energy
+  official: true
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: climate-home-news
+  name: Climate Home News
+  site: https://www.climatechangenews.com
+  type: rss
+  feed_url: https://www.climatechangenews.com/feed/
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  route:
+  - climate-energy
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: inside-climate-news
+  name: Inside Climate News
+  site: https://insideclimatenews.org
+  type: rss
+  feed_url: https://insideclimatenews.org/feed/
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - climate-energy
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: guardian-environment
+  name: The Guardian - Environment
+  site: https://www.theguardian.com/environment
+  type: rss
+  feed_url: https://www.theguardian.com/environment/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - climate-energy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: canary-media
+  name: Canary Media
+  site: https://www.canarymedia.com
+  type: rss
+  feed_url: https://www.canarymedia.com/rss.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - climate-energy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: unfccc-news
+  name: UNFCCC News
+  site: https://unfccc.int/news
+  type: rss
+  feed_url: https://unfccc.int/rss.xml
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: en
+  route:
+  - climate-energy
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: omelete
+  name: Omelete
+  site: https://www.omelete.com.br
+  type: rss
+  feed_url: https://www.omelete.com.br/rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - culture
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: agencia-brasil-cultura
+  name: Agência Brasil - Cultura
+  site: https://agenciabrasil.ebc.com.br/cultura
+  type: rss
+  feed_url: https://agenciabrasil.ebc.com.br/rss/cultura/feed.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - culture
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-29'
+- id: minc-noticias
+  name: Ministério da Cultura - Notícias
+  site: https://www.gov.br/cultura/pt-br/assuntos/noticias
+  type: rss
+  feed_url: https://www.gov.br/cultura/RSS
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - culture
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-28'
+- id: rolling-stone-brasil
+  name: Rolling Stone Brasil
+  site: https://rollingstone.com.br
+  type: rss
+  feed_url: https://rollingstone.com.br/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - culture
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-29'
+- id: publishnews
+  name: PublishNews
+  site: https://www.publishnews.com.br
+  type: rss
+  feed_url: https://www.publishnews.com.br/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - culture
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-27'
+- id: tela-viva
+  name: Tela Viva
+  site: https://telaviva.com.br
+  type: rss
+  feed_url: https://telaviva.com.br/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - culture
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-27'
+- id: guardian-culture
+  name: The Guardian - Culture
+  site: https://www.theguardian.com/culture
+  type: rss
+  feed_url: https://www.theguardian.com/culture/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - culture
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: bbc-entertainment-arts
+  name: BBC Entertainment & Arts
+  site: https://www.bbc.com/news/entertainment_and_arts
+  type: rss
+  feed_url: https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - culture
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: nyt-arts
+  name: The New York Times - Arts
+  site: https://www.nytimes.com/section/arts
+  type: rss
+  feed_url: https://rss.nytimes.com/services/xml/rss/nyt/Arts.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: US
+  route:
+  - culture
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: variety
+  name: Variety
+  site: https://variety.com
+  type: rss
+  feed_url: https://variety.com/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - culture
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: hollywood-reporter
+  name: The Hollywood Reporter
+  site: https://www.hollywoodreporter.com
+  type: rss
+  feed_url: https://www.hollywoodreporter.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - culture
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: deadline
+  name: Deadline
+  site: https://deadline.com
+  type: rss
+  feed_url: https://deadline.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - culture
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: pitchfork-news
+  name: Pitchfork News
+  site: https://pitchfork.com/news
+  type: rss
+  feed_url: https://pitchfork.com/rss/news/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - culture
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: billboard
+  name: Billboard
+  site: https://www.billboard.com
+  type: rss
+  feed_url: https://www.billboard.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - culture
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: artnews
+  name: ARTnews
+  site: https://www.artnews.com
+  type: rss
+  feed_url: https://www.artnews.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - culture
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: crunchbase-news
+  name: Crunchbase News
+  site: https://news.crunchbase.com
+  type: rss
+  feed_url: https://news.crunchbase.com/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: techcrunch-venture
+  name: TechCrunch Venture
+  site: https://techcrunch.com/category/venture
+  type: rss
+  feed_url: https://techcrunch.com/category/venture/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-24'
+- id: techcrunch-fundraising
+  name: TechCrunch Fundraising
+  site: https://techcrunch.com/category/fundraising
+  type: rss
+  feed_url: https://techcrunch.com/category/fundraising/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-23'
+- id: latamlist
+  name: LatamList
+  site: https://latamlist.com
+  type: rss
+  feed_url: https://latamlist.com/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  route:
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-27'
+- id: lavca
+  name: LAVCA
+  site: https://www.lavca.org
+  type: rss
+  feed_url: https://www.lavca.org/feed/
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  route:
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-19'
+- id: pitchbook-news
+  name: PitchBook News
+  site: https://pitchbook.com/news
+  type: rss
+  feed_url: https://pitchbook.com/feeds/news
+  status: blocked
+  tier: 2
+  paywall: true
+  lang: en
+  country: US
+  route:
+  - startups-vc
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: tech-eu
+  name: Tech.eu
+  site: https://tech.eu
+  type: rss
+  feed_url: https://tech.eu/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  route:
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: agencia-brasil-saude
+  name: Agência Brasil - Saúde
+  site: https://agenciabrasil.ebc.com.br/saude
+  type: rss
+  feed_url: https://agenciabrasil.ebc.com.br/rss/saude/feed.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - health
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-29'
+- id: agencia-brasil-meio-ambiente
+  name: Agência Brasil - Meio Ambiente
+  site: https://agenciabrasil.ebc.com.br/meio-ambiente
+  type: rss
+  feed_url: https://agenciabrasil.ebc.com.br/rss/meio-ambiente/feed.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - climate-energy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-29'
+- id: infoamazonia
+  name: InfoAmazonia
+  site: https://infoamazonia.org
+  type: rss
+  feed_url: https://infoamazonia.org/feed/
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - climate-energy
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: grist
+  name: Grist
+  site: https://grist.org
+  type: rss
+  feed_url: https://grist.org/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - climate-energy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: fierce-pharma
+  name: Fierce Pharma
+  site: https://www.fiercepharma.com
+  type: rss
+  feed_url: https://www.fiercepharma.com/rss/xml
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - health
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: techcrunch-startups
+  name: TechCrunch Startups
+  site: https://techcrunch.com/category/startups
+  type: rss
+  feed_url: https://techcrunch.com/category/startups/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'

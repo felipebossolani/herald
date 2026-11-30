@@ -39,6 +39,7 @@
   route:
   - br-tech-startups
   - br-fintech
+  - startups-vc
   checked_at: '2026-11-29'
   last_item_at: '2026-11-27'
 - id: startse
@@ -54,6 +55,7 @@
   route:
   - br-tech-startups
   - br-fintech
+  - startups-vc
   checked_at: '2026-11-29'
   last_item_at: '2026-11-27'
 - id: open-finance-brasil

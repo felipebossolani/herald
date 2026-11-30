@@ -112,7 +112,10 @@
   paywall: false
   lang: pt-BR
   country: BR
-  route: *id001
+  route:
+  - br-tech-startups
+  - global-tech-ai
+  - startups-vc
   options:
     list_url: https://www.distrito.me/blog
     item: .blog-list .blog-card
