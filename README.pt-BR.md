@@ -30,7 +30,7 @@ Você roda uma vez por dia com um agendador (cron, systemd, Docker, GitHub Actio
        busca ~530 fontes → normaliza → descarta o já publicado → pré-filtro (sem LLM)
        → agrupa → pontua (modelo barato) → seleciona (notas mínimas, limites, diversidade)
        → escreve (modelo forte, pt-BR + en numa chamada) → gera Markdown
-       → entrega (Telegram, email, Slack, Discord, webhook, site estático) → grava histórico → sai
+       → entrega (Telegram, email, Slack, Discord, Teams, webhook, site estático) → grava histórico → sai
 ```
 
 Todo briefing também fica salvo em `data/briefings/<data>.pt-BR.md` e `.en.md`, e toda execução
@@ -165,6 +165,7 @@ escolhe seus próprios `languages`.
 | `email` | Email diário para assinantes confirmados (double opt-in, LGPD), por SMTP ou pela API do Resend ([abaixo](#assinantes-por-email)) | `transport`, `from`, `unsubscribe_base_url`, `privacy_url`, `logo_url`; SMTP: `smtp_host`, `smtp_port`, `starttls`/`ssl`, `username`, `password`; Resend: `api_key` |
 | `slack` | Post num canal | `webhook_url` (incoming webhook) |
 | `discord` | Post num canal, sem prévia de links | `webhook_url` |
+| `teams` | Adaptive Cards num canal do Microsoft Teams por um webhook do Workflows ([abaixo](#microsoft-teams-webhook-do-workflows)) | `webhook_url`, `interval_s` |
 | `webhook` | Eventos JSON versionados para qualquer plataforma de agentes ou serviço seu ([abaixo](#webhook-para-agentes)) | `url`, `auth`, `headers`, `events`, `format`/`template` |
 | `whatsapp` | Um template aprovado (data, número de notícias, 3 principais manchetes, link opcional) ou o texto completo, pela Cloud API oficial da Meta ([abaixo](#whatsapp-cloud-api-oficial)) | `phone_number_id`, `access_token`, `recipients`, `template`, `mode` |
 | `matrix` | Uma mensagem numa sala de qualquer homeserver, formatada em HTML, dividida abaixo do limite de tamanho de evento ([abaixo](#matrix)) | `homeserver`, `access_token`, `room_id` |
@@ -173,8 +174,8 @@ escolhe seus próprios `languages`.
 | site estático | Páginas HTML mais RSS, Atom e JSON Feed por idioma ([abaixo](#site-estático-e-feeds)) | `site.enabled`, `base_url`, `feed_days` |
 
 **Quando uma execução falha**, você recebe um aviso curto em vez de silêncio: os canais Telegram,
-Slack, Discord, Matrix, ntfy e Pushover ligados recebem o erro (os canais de push com prioridade
-mais alta) e o caminho do relatório da execução (no Telegram, só o `chat_id`, nunca os
+Slack, Discord, Teams, Matrix, ntfy e Pushover ligados recebem o erro (os canais de push com
+prioridade mais alta) e o caminho do relatório da execução (no Telegram, só o `chat_id`, nunca os
 assinantes do bot), e cada webhook
 recebe um evento `run.failed` (tire-o dos `events` dele para não receber). O email (seus
 assinantes) e o WhatsApp nunca recebem avisos, a menos que você coloque `"alerts": true` neles
@@ -484,6 +485,37 @@ acabou, então não é repetido. Um timeout depois que o pedido saiu não é rep
 receber o push duas vezes, e redirecionamentos nunca são seguidos. O servidor do ntfy precisa
 usar `https://`; `http://` simples só é aceito para localhost e hosts de rede privada. Tokens,
 chaves e o tópico do ntfy ficam fora dos logs e relatórios.
+
+### Microsoft Teams (webhook do Workflows)
+
+O Herald posta Adaptive Cards num canal do Teams por um webhook do Workflows (Power Automate). Os
+antigos webhooks de conector do Office 365 (`*.webhook.office.com`, MessageCard) foram
+desativados pela Microsoft em maio de 2026; o Herald recusa essas URLs e indica criar um webhook
+do Workflows.
+
+1. No Teams, abra o canal, escolha **⋯ > Workflows** e pegue o template
+   **Post to a channel when a webhook request is received**. Escolha a equipe e o canal e
+   conclua. O Teams mostra a URL do webhook: copie. Qualquer pessoa com a URL pode postar no
+   canal, então trate-a como segredo.
+2. Coloque a URL no `.env` e ligue o bloco `teams` no `config.json`:
+   ```
+   TEAMS_WEBHOOK_URL=https://...powerplatform.com/.../triggers/manual/paths/invoke?...&sig=...
+   ```
+   ```json
+   { "type": "teams", "enabled": true, "languages": ["pt-BR"], "webhook_url": "${TEAMS_WEBHOOK_URL}" }
+   ```
+
+O Teams recusa mensagens acima de 28 KB, então o briefing costuma chegar em alguns cards, cada um
+com seções inteiras. Os cards saem com um segundo de intervalo (`interval_s`), porque cada
+chamada do webhook inicia uma execução separada do fluxo e chamadas enviadas juntas podem chegar
+fora de ordem. Os posts aparecem com a identidade do Workflows; o Teams não deixa um webhook
+escolher nome ou ícone próprios.
+
+Os avisos de falha vêm ligados por padrão (`"alerts": false` para desligar). Uma chamada do
+Workflows não é idempotente: o Herald repete só falhas de conexão e 429 (respeitando o
+`Retry-After`), nunca 5xx nem timeouts, então nenhum card é postado duas vezes. Os erros mostram o
+código de erro do fluxo (por exemplo `WorkflowNotFound` depois que o fluxo foi apagado), o `sig`
+da URL é ocultado e redirecionamentos nunca são seguidos.
 
 ### Assinantes por email
 

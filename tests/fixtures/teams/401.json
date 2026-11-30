@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "DirectApiAuthorizationRequired",
+    "message": "The request must be authenticated only by Shared Access scheme."
+  }
+}

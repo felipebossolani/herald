@@ -1,4 +1,4 @@
-"""Convert Herald's Markdown subset to channel formats (Telegram HTML, HTML, Slack mrkdwn).
+"""Convert Herald's Markdown subset to channel formats (Telegram HTML, HTML, Slack mrkdwn, Teams).
 
 The full email template is in `email_html.py`.
 """
@@ -146,3 +146,20 @@ def to_whatsapp(markdown: str) -> str:
             text = _ITALIC.sub(r"_\1_", text).replace("\x01", "*")
         out.append(_unescape_md(text))
     return "\n".join(out).strip()
+
+
+def _teams_link(m: re.Match[str]) -> str:
+    # Teams Markdown has no escape for brackets inside a link label
+    label = m.group(1).replace("\\[", "(").replace("\\]", ")")
+    url = m.group(2)
+    return f"[{label}]({url})" if re.match(r"^https?://", url, re.IGNORECASE) else label
+
+
+def to_teams_markdown(text: str) -> str:
+    """The Markdown subset Teams renders in an Adaptive Card TextBlock: **bold**, _italic_,
+    lists and http(s) links. Headings are not supported there, so callers style them."""
+    text = text.replace("{{", "{\u200b{")  # `{{DATE(...)}}` is an Adaptive Card text function
+    text = _LINK.sub(_teams_link, text)
+    text = _BOLD.sub("\x01\\1\x01", text)
+    text = _ITALIC.sub(r"_\1_", text).replace("\x01", "**")
+    return _unescape_md(text)

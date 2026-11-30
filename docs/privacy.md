@@ -36,7 +36,7 @@ skipped unread. The Telegram `language_code` is used once, to pick the reply lan
 not stored. The update offset kept in `herald.db` is a counter, not personal data.
 
 Herald does not use tracking pixels, click tracking, or third-party analytics. Slack, Discord, Matrix,
-webhook and the Telegram `chat_id` delivery go to channels the operator controls and store no
+Teams, webhook and the Telegram `chat_id` delivery go to channels the operator controls and store no
 subscriber data.
 Push notifications (ntfy, Pushover) carry only the date, the story count and three headlines;
 they pass through the ntfy server (ntfy.sh unless self-hosted) or Pushover under their own terms.

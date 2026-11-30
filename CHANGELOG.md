@@ -75,6 +75,10 @@ job on your own machine.
 - Phone push through ntfy (ntfy.sh or self-hosted, optional access token) and Pushover: date,
   story count, top 3 headlines and a link to the day's page when `site.base_url` is set.
   Run-failure alerts by default, at a higher priority.
+- Microsoft Teams (`teams`): Adaptive Cards (1.4) posted through a Workflows webhook, whole
+  sections per card under the 28 KB limit, paced one second apart; only connect errors and 429
+  are retried (Workflows calls are not idempotent). Retired Office 365 connector URLs are refused
+  with a hint. Run-failure alerts on by default.
 - An alert goes to the chat channels when a run fails, including a run where the AI provider
   answers no calls.
 - `herald notify preview` prints the exact requests (or emails) each channel would send for the

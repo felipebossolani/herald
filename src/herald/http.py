@@ -20,7 +20,9 @@ log = logging.getLogger(__name__)
 
 RETRY_STATUS = {429, 500, 502, 503, 504}
 
-_SECRET_QS = re.compile(r"([?&](?:api_key|apikey|key|token|access_token|secret)=)[^&\s'\"]+", re.I)
+_SECRET_QS = re.compile(
+    r"([?&](?:api_key|apikey|key|token|access_token|secret|sig)=)[^&\s'\"]+", re.I
+)
 _BOT_PATH = re.compile(r"/bot[^/\s]+/")
 
 

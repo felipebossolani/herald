@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/felipebossolani/herald/tests/contracts/teams.json",
+  "$comment": "Request body of POST <Teams Workflows webhook URL> (flow 'Post to a channel when a webhook request is received', trigger 'When a Teams webhook request is received'). Sources: https://learn.microsoft.com/en-us/connectors/teams/ (TeamsIncomingWebhookTrigger: type 'should always be \"message\"', attachments[].contentType 'should always be \"application/vnd.microsoft.card.adaptive\"', contentUrl 'should always be null') ; https://learn.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook ('The message size limit is 28 KB', 'HTML is ignored') ; https://learn.microsoft.com/en-us/microsoftteams/platform/task-modules-and-cards/cards/cards-format (TextBlock Markdown: bold, italic, lists, links; no headers, tables, images, preformatted text or blockquotes; msteams.width 'Full') ; https://adaptivecards.microsoft.com/?topic=TextBlock (TextBlock properties) ; https://devblogs.microsoft.com/microsoft365dev/retirement-of-office-365-connectors-within-microsoft-teams/ (MessageCard connectors retired May 2026). The 28 KB size limit is asserted by the fake on the encoded body.",
+  "type": "object",
+  "required": ["type", "attachments"],
+  "additionalProperties": false,
+  "properties": {
+    "type": { "const": "message" },
+    "attachments": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["contentType", "contentUrl", "content"],
+        "additionalProperties": false,
+        "properties": {
+          "contentType": { "const": "application/vnd.microsoft.card.adaptive" },
+          "contentUrl": { "type": "null" },
+          "content": { "$ref": "#/$defs/card" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "card": {
+      "type": "object",
+      "required": ["type", "version", "body"],
+      "additionalProperties": false,
+      "properties": {
+        "$schema": { "const": "http://adaptivecards.io/schemas/adaptive-card.json" },
+        "type": { "const": "AdaptiveCard" },
+        "version": { "enum": ["1.4", "1.5"] },
+        "msteams": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": { "width": { "const": "Full" } }
+        },
+        "body": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text_block" } }
+      }
+    },
+    "text_block": {
+      "$comment": "Only TextBlock is used. `{{` would start an Adaptive Card DATE/TIME function, and Markdown headings are not rendered in Teams, so both are rejected.",
+      "type": "object",
+      "required": ["type", "text", "wrap"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "TextBlock" },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "not": { "pattern": "(\\{\\{|^#|\\n#)" }
+        },
+        "wrap": { "const": true },
+        "size": { "enum": ["Small", "Default", "Medium", "Large", "ExtraLarge"] },
+        "weight": { "enum": ["Lighter", "Default", "Bolder"] },
+        "spacing": { "enum": ["None", "Small", "Default", "Medium", "Large", "ExtraLarge", "Padding"] },
+        "separator": { "type": "boolean" },
+        "isSubtle": { "type": "boolean" }
+      }
+    }
+  }
+}
