@@ -258,6 +258,74 @@ async def test_Should_SerializeAndSpaceRequests_When_SeveralGdeltSourcesRun(tmp_
     assert len(spacing) == 2
 
 
+async def test_Should_NotChargeQueueTimeToTheBudget_When_WaitingBehindAnotherGdeltSource(
+    tmp_path, sleeps, monkeypatch
+):
+    monkeypatch.setattr(GdeltSource, "BUDGET_S", 0.3)
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        await asyncio.sleep(0.2)  # each request fits the budget, both together do not
+        return httpx.Response(200, json={"articles": []})
+
+    ctx = make_ctx(tmp_path, httpx.MockTransport(handler))
+    got = await asyncio.gather(*(_gdelt(f"gd{i}", ctx.fetcher).fetch(HOUR_AGO) for i in range(2)))
+    assert got == [[], []]
+
+
+async def test_Should_NameTheLastError_When_GdeltBudgetRunsOut(tmp_path, sleeps, monkeypatch):
+    monkeypatch.setattr(GdeltSource, "BUDGET_S", 0.1)
+    calls = []
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(request)
+        if len(calls) == 1:
+            return httpx.Response(429, headers={"Retry-After": "0"})
+        await asyncio.sleep(1)
+        return httpx.Response(200, json={"articles": []})
+
+    ctx = make_ctx(tmp_path, httpx.MockTransport(handler))
+    with pytest.raises(TimeoutError, match=r"budget of 0s ran out during attempt 2 .*HTTP 429"):
+        await _gdelt("gd", ctx.fetcher).fetch(HOUR_AGO)
+
+
+async def test_Should_GiveUp_When_GdeltSlotIsNotFreeWithinTheQueueLimit(
+    tmp_path, sleeps, monkeypatch
+):
+    monkeypatch.setattr(GdeltSource, "QUEUE_S", 0.05)
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        await asyncio.sleep(0.3)
+        return httpx.Response(200, json={"articles": []})
+
+    ctx = make_ctx(tmp_path, httpx.MockTransport(handler))
+    first, second = await asyncio.gather(
+        _gdelt("gd0", ctx.fetcher).fetch(HOUR_AGO),
+        _gdelt("gd1", ctx.fetcher).fetch(HOUR_AGO),
+        return_exceptions=True,
+    )
+    assert first == []
+    assert isinstance(second, TimeoutError) and "request slot" in str(second)
+
+
+def test_Should_FitEveryRetryInTheBudget_When_AllAttemptsTimeOutAndWaitTheMaxRetryAfter():
+    g = GdeltSource
+    worst = g.INTERVAL_S + g.ATTEMPTS * g.TIMEOUT_S + (g.ATTEMPTS - 1) * g.MAX_RETRY_AFTER_S
+    assert worst <= g.BUDGET_S
+
+
+def test_Should_ParseRetryAfterSecondsDecimalsAndHttpDate_When_GdeltSends429(ctx):
+    src = _gdelt("gd", ctx.fetcher)
+    later = (datetime.now(UTC) + timedelta(seconds=30)).strftime("%a, %d %b %Y %H:%M:%S GMT")
+
+    def delay(value: str) -> float:
+        return src._retry_delay(httpx.Response(429, headers={"Retry-After": value}), 1)
+
+    assert delay("12") == 12
+    assert delay("1.5") == 1.5
+    assert 25 < delay(later) <= 30
+    assert delay("garbage") == GdeltSource.INTERVAL_S
+
+
 HTML = """
 <ul class="news">
   <li><a href="/noticias/1">Resolução nova sobre fundos</a><span class="d">27/11/2026</span>
