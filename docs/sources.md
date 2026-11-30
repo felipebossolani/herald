@@ -29,6 +29,10 @@ Sources live in `sources/*.yaml`, grouped by region and topic. The catalog inclu
   government releases from France, Belgium, Luxembourg, Switzerland, Monaco, Italy, Malta, San
   Marino and the Vatican (`sources/europe-fr-it.yaml`; paywalled outlets such as Le Temps,
   Corriere della Sera and Tages-Anzeiger are used for headline and lede only);
+- Central and Eastern European national press, business outlets, central banks and statistics
+  offices from Poland, Czechia, Slovakia, Hungary, Romania, Bulgaria, Slovenia, Croatia, Ukraine
+  and Moldova, plus independent Belarusian outlets in exile, in their own languages
+  (`sources/europe-central-east.yaml`, routed to the `eu-*` profiles);
 - official data from central banks, statistics offices and regulators;
 - Latin American papers of record, economic press, central banks and statistics offices of
   Argentina, Mexico, Chile, Colombia, Peru and Uruguay, plus regional outlets
