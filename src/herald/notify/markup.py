@@ -113,3 +113,24 @@ def to_plain_text(markdown: str) -> str:
         text = _ITALIC.sub(r"\1", _BOLD.sub(r"\1", text))
         out.append(_unescape_md(text))
     return "\n".join(out).strip()
+
+
+def to_whatsapp(markdown: str) -> str:
+    """WhatsApp formatting: *bold*, _italic_; links become `label (url)`."""
+    out = []
+    for line in markdown.splitlines():
+        if line.strip() == "---":
+            out.append("—")
+            continue
+        heading = re.match(r"^(#{1,6})\s+(.*)$", line)
+        text = heading.group(2) if heading else line
+        if text.startswith("- "):
+            text = "• " + text[2:]
+        text = _LINK.sub(lambda m: f"{m.group(1)} ({m.group(2)})", text)
+        if heading:
+            text = "*" + _BOLD.sub(r"\1", text) + "*"
+        else:
+            text = _BOLD.sub("\x01\\1\x01", text)
+            text = _ITALIC.sub(r"_\1_", text).replace("\x01", "*")
+        out.append(_unescape_md(text))
+    return "\n".join(out).strip()

@@ -20,6 +20,13 @@ Only for email subscribers:
 Herald does not use tracking pixels, click tracking, or third-party analytics. Telegram, Slack,
 Discord and webhook deliveries go to channels the operator controls and store no subscriber data.
 
+WhatsApp recipients are phone numbers the operator lists in `config.json`; Herald stores them
+nowhere else and masks them in logs and run reports. Messages go through Meta's WhatsApp
+Business Cloud API, so Meta processes the number and the message under its own terms. Add a
+number only after its owner explicitly agreed to receive the briefing on WhatsApp, and keep a
+record of that consent. Replies with `STOP` / `PARAR` are not processed automatically yet: the
+operator removes the number from `recipients` when someone opts out.
+
 ## Legal basis and opt-in
 
 Consent (LGPD art. 7, I). Subscription is double opt-in:

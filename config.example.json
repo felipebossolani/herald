@@ -137,6 +137,21 @@
       "events": ["briefing.published", "run.failed"],
       "format": "full",
       "timeout_s": 10
+    },
+    {
+      "type": "whatsapp",
+      "enabled": false,
+      "languages": ["pt-BR"],
+      "phone_number_id": "${WHATSAPP_PHONE_NUMBER_ID}",
+      "access_token": "${WHATSAPP_TOKEN}",
+      "recipients": ["+5511999990000"],
+      "mode": "template",
+      "template": "herald_daily",
+      "template_languages": { "pt-BR": "pt_BR", "en": "en_US" },
+      "url_button": false,
+      "alerts": false,
+      "alert_template": null,
+      "api_version": "v27.0"
     }
   ]
 }

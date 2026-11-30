@@ -163,12 +163,14 @@ escolhe seus próprios `languages`.
 | `slack` | Post num canal | `webhook_url` (incoming webhook) |
 | `discord` | Post num canal, sem prévia de links | `webhook_url` |
 | `webhook` | Eventos JSON versionados para qualquer plataforma de agentes ou serviço seu ([abaixo](#webhook-para-agentes)) | `url`, `auth`, `headers`, `events`, `format`/`template` |
+| `whatsapp` | Um template aprovado (data, número de notícias, 3 principais manchetes, link opcional) ou o texto completo, pela Cloud API oficial da Meta ([abaixo](#whatsapp-cloud-api-oficial)) | `phone_number_id`, `access_token`, `recipients`, `template`, `mode` |
 | site estático | Páginas Markdown em `docs/briefings` para o GitHub Pages | `site.enabled` |
 
 **Quando uma execução falha**, você recebe um aviso curto em vez de silêncio: os canais Telegram,
 Slack e Discord ligados recebem o erro e o caminho do relatório da execução, e cada webhook
 recebe um evento `run.failed` (tire-o dos `events` dele para não receber). O email (seus
-assinantes) nunca recebe avisos, a menos que você coloque `"alerts": true` nele; use
+assinantes) e o WhatsApp nunca recebem avisos, a menos que você coloque `"alerts": true` neles
+(no WhatsApp, veja a ressalva das 24 horas [abaixo](#whatsapp-cloud-api-oficial)); use
 `"alerts": false` para silenciar um canal. Uma execução também conta como falha
 quando o provedor de IA não responde nenhuma chamada de pontuação ou de redação (login expirado,
 sem crédito), então você nunca recebe um briefing vazio.
@@ -187,6 +189,115 @@ sem crédito), então você nunca recebe um briefing vazio.
    ```
 5. Mude o bloco `telegram` do `config.json` para `"enabled": true` e rode `uv run herald` sem
    `--dry-run`, que não envia nada.
+
+### WhatsApp (Cloud API oficial)
+
+O Herald fala só com a WhatsApp Business Cloud API oficial da Meta
+(`POST https://graph.facebook.com/<version>/<phone_number_id>/messages`). Não há automação do
+WhatsApp Web nem biblioteca não oficial: elas violam os termos de uso e fazem números serem
+banidos.
+
+**A regra das 24 horas.** Uma empresa só pode mandar mensagens livres até 24 horas depois da
+última mensagem que o destinatário mandou para ela (a janela de atendimento). Fora dessa janela,
+que é o caso normal de um briefing matinal, só passa um **template aprovado**. Por isso há dois
+modos:
+
+- `"mode": "template"` (padrão): um template curto com a data, o número de notícias, as 3
+  principais manchetes e, opcionalmente, um botão que abre a página do briefing.
+- `"mode": "text"`: o briefing completo em texto, dividido abaixo do limite de 4096 caracteres. A
+  Meta só entrega para quem escreveu para o seu número nas últimas 24 horas; os demais recebem o
+  erro 131047 (re-engagement required).
+
+**Configure a Meta (uma vez):**
+
+1. Crie uma conta Meta Business e um app do tipo *Business* em
+   [developers.facebook.com](https://developers.facebook.com/) e adicione o produto
+   **WhatsApp**. A Meta dá um **número de teste** gratuito para desenvolvimento. Ele só envia para
+   os números que você adiciona e verifica em *WhatsApp > API Setup*; qualquer outro recebe o erro 131030.
+2. Copie o **Phone number ID** em *API Setup*. O token de acesso temporário dessa página expira
+   em cerca de um dia. Para execuções diárias, crie um **System User** nas Configurações do
+   Negócio, dê a ele o app e a conta do WhatsApp e gere um token com
+   `whatsapp_business_messaging` e `whatsapp_business_management`.
+3. No WhatsApp Manager, crie um template chamado `herald_daily` na categoria *Utility* (a Meta
+   pode reclassificá-lo como *Marketing*, que custa mais) com uma tradução por idioma do
+   briefing: *English (US)* (`en_US`) e/ou *Portuguese (BR)* (`pt_BR`). O corpo precisa ter
+   exatamente cinco variáveis, nesta ordem: data, número de notícias, manchetes 1 a 3. Texto
+   sugerido:
+
+   ```
+   Your Herald briefing for {{1}} is ready: {{2}} stories.
+
+   1. {{3}}
+   2. {{4}}
+   3. {{5}}
+
+   Reply STOP to stop receiving it.
+   ```
+
+   ```
+   Seu Herald de {{1}} está pronto: {{2}} notícias.
+
+   1. {{3}}
+   2. {{4}}
+   3. {{5}}
+
+   Responda PARAR para não receber mais.
+   ```
+
+   Botão de link opcional: se você publica o site estático com `site.base_url`, adicione um botão
+   *Visit website* com URL dinâmica `<site.base_url>/{{1}}` (valor de exemplo
+   `2026-11-30.pt-BR.html`) e use `"url_button": true`. O prefixo da URL no template precisa ser
+   exatamente o `site.base_url` sem a barra final, seguido de `/`. O Herald envia só o nome da
+   página (`<data>.<idioma>.html`) e a Meta completa a URL. O `url_button` exige `site.base_url`,
+   e um template sem esse botão recusa o parâmetro extra (erro 132000). A revisão pode levar até
+   24 horas.
+4. Coloque os valores no `.env` e ligue o bloco `whatsapp` no `config.json`:
+   ```
+   WHATSAPP_TOKEN=EAAG...
+   WHATSAPP_PHONE_NUMBER_ID=106540352242922
+   ```
+   ```json
+   {
+     "type": "whatsapp", "enabled": true, "languages": ["pt-BR"],
+     "phone_number_id": "${WHATSAPP_PHONE_NUMBER_ID}", "access_token": "${WHATSAPP_TOKEN}",
+     "recipients": ["+5511999990000"], "mode": "template", "template": "herald_daily"
+   }
+   ```
+
+Outras chaves: `api_version` (versão da Graph API, padrão `v27.0`), `template_languages` (idioma
+do Herald para o código da Meta, padrão `{"pt-BR": "pt_BR", "en": "en_US"}`), `url_button`
+(padrão `false`) e `alert_template` (abaixo). Cada destinatário recebe todos os idiomas de
+`languages`, então use um idioma por bloco.
+
+**Avisos.** O WhatsApp só recebe avisos de falha com `"alerts": true`. Sem mais configuração o
+aviso é um texto livre, e a Meta o recusa (erro 131047) a menos que o destinatário tenha escrito
+para o seu número nas últimas 24 horas, o que em geral não acontece. Para avisos que sempre
+chegam, crie um segundo template *Utility*, por exemplo `herald_alert` com o texto
+`O Herald falhou em {{1}}: {{2}}. Veja o relatório da execução.`, e use
+`"alert_template": "herald_alert"`. As duas variáveis são a data e o texto do aviso (numa linha
+só, com até 500 caracteres).
+
+**Destinatários e consentimento.** Escreva os números em E.164 (`+`, código do país, DDD e número,
+como em `+5511999990000`). Só adicione um número depois que a pessoa concordou explicitamente em
+receber o briefing no WhatsApp. Guarde quando e como ela concordou. O Herald ainda não trata
+respostas `STOP` / `PARAR` automaticamente (isso vem com o bot interativo). Até lá, quando alguém
+pedir para sair, tire o número de `recipients` no mesmo dia.
+
+**Erros.** Os códigos de erro da Meta viram uma linha legível no relatório da execução: 131047
+(janela de 24 horas fechada), 131026 (não entregável), 131030 (fora da lista do número de teste),
+132001 (template inexistente ou não aprovado nesse idioma), 132000/132018 (variáveis não batem
+com o template), 190 (token expirado) e 130429 (limite de taxa). Respostas 429 e 5xx, falhas de
+conexão e os códigos transitórios da Meta (2, 4, 80007, 130429, 131000, 131016, 131056, 133004)
+são tentados de novo no máximo duas vezes com espera crescente, respeitando `Retry-After`. Um
+timeout depois que o pedido saiu não é repetido, para ninguém receber a mensagem duas vezes, e
+redirecionamentos nunca são seguidos. Os números de telefone aparecem mascarados nos logs e
+relatórios, e o token nunca é registrado.
+
+**Custo.** A Meta cobra por mensagem de template entregue, com preço que depende do país do
+destinatário e da categoria do template (utility é mais barato que marketing). Respostas livres
+dentro da janela de 24 horas contam como mensagens de serviço, e cada número tem 1.000 mensagens
+de serviço grátis por mês. O número de teste é gratuito. Veja os preços atuais em
+[WhatsApp pricing](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing).
 
 ### Assinantes por email
 
@@ -514,7 +625,7 @@ padrões, está em `src/herald/config.py`.
 | `output` | Idiomas (`["pt-BR", "en"]`) e o idioma principal |
 | `history` | Janela para não repetir notícias e retenção |
 | `calendars` | Provedores da agenda, datas do Copom, eventos manuais |
-| `site` | Site estático em Markdown para o GitHub Pages; `base_url` (a URL pública dele) liga os eventos do webhook a cada página |
+| `site` | Site estático em Markdown para o GitHub Pages; `base_url` (a URL pública dele) liga os eventos do webhook e o botão do WhatsApp a cada página |
 | `notifiers` | Canais de entrega |
 
 ## Servidor MCP

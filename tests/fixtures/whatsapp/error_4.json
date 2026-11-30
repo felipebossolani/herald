@@ -1,0 +1,12 @@
+{
+  "error": {
+    "message": "(#4) Application request limit reached",
+    "type": "OAuthException",
+    "code": 4,
+    "error_data": {
+      "messaging_product": "whatsapp",
+      "details": "The app has reached its API call rate limit."
+    },
+    "fbtrace_id": "Az8or2yhqkZfEZ-_4Qn_Bam"
+  }
+}

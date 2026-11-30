@@ -1,0 +1,14 @@
+{
+  "messaging_product": "whatsapp",
+  "contacts": [
+    {
+      "input": "+5511999990000",
+      "wa_id": "5511999990000"
+    }
+  ],
+  "messages": [
+    {
+      "id": "wamid.HBgLMTY1MDM4Nzk0MzkVAgARGBJDQjZCMzlEQUE4OTJBMTE4RTUA"
+    }
+  ]
+}

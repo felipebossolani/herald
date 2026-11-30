@@ -1,0 +1,12 @@
+{
+  "error": {
+    "message": "(#80007) Rate limit issues",
+    "type": "OAuthException",
+    "code": 80007,
+    "error_data": {
+      "messaging_product": "whatsapp",
+      "details": "The WhatsApp Business Account has reached its rate limit."
+    },
+    "fbtrace_id": "Az8or2yhqkZfEZ-_4Qn_Bam"
+  }
+}
