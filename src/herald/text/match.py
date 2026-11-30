@@ -38,7 +38,15 @@ _STOP = set(
     for w in (
         "a o as os um uma de da do das dos em no na nos nas para por com sem que e é se "
         "ao aos à às mais menos sobre após diz após entre the a an of to in on for and or "
-        "is are be with by at from as its it this that after says new"
+        "is are be with by at from as its it this that after says new "
+        # es, fr, it, de, nl, pl, sv: articles, prepositions and conjunctions only
+        "el la los las un una del al y en con por para sobre tras "
+        "le les une des du et au aux avec pour sur dans selon apres "
+        "il lo gli i di della dei delle nel nella con per su tra dopo "
+        "der die das den dem des ein eine einer und mit von zu im am auf fur nach "
+        "het een en van op voor met naar bij uit "
+        "na do od dla po przez oraz "
+        "och ett med till pa av for om efter"
     ).split()
 )
 
@@ -48,6 +56,17 @@ def shingles(text: str) -> set[str]:
     if len(words) < 3:
         return set(words)
     return {" ".join(words[i : i + 2]) for i in range(len(words) - 1)} | set(words)
+
+
+def anchors(text: str) -> set[str]:
+    """Language-neutral tokens of a headline: numbers and capitalized names or acronyms.
+
+    They survive translation ("Lagarde", "57", "Nvidia") where ordinary words do not."""
+    return {
+        fold(w)
+        for w in re.findall(r"\w+", text)
+        if (w[0].isupper() or w[0].isdigit()) and fold(w) not in _STOP
+    }
 
 
 def jaccard(a: set[str], b: set[str]) -> float:

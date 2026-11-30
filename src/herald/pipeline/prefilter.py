@@ -5,7 +5,10 @@ relevance(item, profile) = w_emb * sim + w_kw * keyword_score + w_tier * tier_sc
 - sim: cosine between item (title + lede) and the profile description, rescaled
   from the typical sentence-embedding range [SIM_FLOOR, SIM_CEIL] to [0, 1].
   Without embeddings a neutral prior is used (higher for fixed routes).
-- keyword_score: min(1, hits / 2) over the profile keywords.
+- keyword_score: min(1, hits / 2) over the profile keywords. For an item in a language the
+  profile's keywords are not written in (`keyword_languages`), a miss is not evidence: with
+  embeddings the score is max(keyword_score, sim), so a German or Polish story is ranked by
+  meaning instead of by English or Portuguese keywords.
 - tier_score: 1.0 / 0.5 / 0.0 for tiers 1 / 2 / 3.
 """
 
@@ -76,6 +79,8 @@ def prefilter(ctx: RunContext, items: list[Item]) -> list[Item]:
             else:
                 sim = 0.6 if fixed else (0.4 if route != "auto" else 0.2)
             kw = min(1.0, len(find_terms(text, p.keywords)) / 2)
+            if vec is not None and not p.speaks(it.lang):
+                kw = max(kw, sim)
             rel[pid] = round(
                 w.embedding * sim + w.keywords * kw + w.tier * TIER_SCORE.get(it.tier, 0), 4
             )

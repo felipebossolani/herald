@@ -83,6 +83,22 @@ The validator does three things:
 Only `ok` and `unchecked` sources within `sources.max_tier` are fetched. Entries marked
 `pinned: true` keep a researched status and note unless the source starts working again.
 
+## Sources in any language
+
+A source can be in any language: set its `lang` (`es`, `fr`, `de`, `pl`, `sv`, ...) and the
+briefing is still written in `output.languages`. Nothing in the pipeline ranks it lower for not
+being Portuguese or English:
+- the default embedding model is multilingual, so the pre-filter matches the item to a category
+  by meaning; category keywords only boost items in the languages they are written in
+  (`keyword_languages` in the profile front matter) and a miss does not count against other
+  languages;
+- the same story in two languages clusters together when the headlines are close translations
+  sharing names or numbers, and the LLM merge step groups looser cross-language coverage;
+- the scoring prompt judges what an item reports, never its language.
+
+Without embeddings (`embeddings.provider: "none"`) only keywords route items, so give a
+foreign-language source a fixed `route`.
+
 ## Follow your state
 
 Regional and state-level sources carry a `state` tag (a Brazilian UF

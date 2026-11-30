@@ -109,16 +109,22 @@ For each item, in order:
    `r = w_emb · cos(item, profile) + w_kw · keyword_hits + w_tier · tier_bonus`,
    where `cos` is embedding similarity between the item (title + lede) and the
    profile description. Items below `prefilter.min_relevance` (per profile)
-   drop.
+   drop. Keyword lists are written in a few languages, declared per profile in
+   `keyword_languages` (default `[en, pt]`; the Latin America profiles add `es`).
+   For an item in any other language a keyword miss is not evidence: with
+   embeddings the keyword term becomes `max(keyword_hits, cos)`, so a German or
+   Polish story is ranked by meaning, like its English version.
 6. **Per-source caps**: keep the top `caps.max_items` per source by `r`
    (tier defaults: t1 = 30, t2 = 10, t3 = 5).
 7. **Global cap**: keep at most `prefilter.max_candidates` (default 400) by `r`,
    stratified per profile so no profile starves.
 
 Embeddings: `fastembed` with a small multilingual model
-(`paraphrase-multilingual-MiniLM-L12-v2`, CPU, ~120 MB, pt-BR + en) by default,
+(`paraphrase-multilingual-MiniLM-L12-v2`, CPU, ~120 MB, 50+ languages) by default,
 or an OpenAI-compatible `/embeddings` endpoint. If embeddings are disabled the
-pre-filter falls back to keyword + tier only. Profile description embeddings
+pre-filter falls back to keyword + tier only; then an item in a language its
+profile's keywords do not cover only passes on a fixed `route` or a keyword that
+survives translation (names, tickers, acronyms). Profile description embeddings
 are computed once per run.
 
 ### 1.6 Cluster
@@ -127,7 +133,13 @@ are computed once per run.
 2. **Near-duplicate**: greedy single-pass clustering over candidates sorted by
    relevance; join a cluster when cosine(title+lede) ≥ `cluster.threshold`
    (default 0.86) **and** published within 36 h of each other. Without
-   embeddings: Jaccard over normalized title shingles ≥ 0.6.
+   embeddings: Jaccard over normalized title shingles ≥ 0.6 (stop words for
+   pt, en, es, fr, it, de, nl, pl and sv are ignored).
+   **Across languages** the multilingual model scores a story and its
+   translation lower than two same-language copies, so items whose `lang`
+   differs join at `cluster.threshold − 0.08` when their headlines also share
+   at least two anchors (names, acronyms, numbers: "Lagarde", "2"). Looser
+   cross-language pairs are merged by the LLM in §1.8.
 3. **Wire collapse**: items with the same `wire` and near-identical title
    join the same cluster regardless of outlet (§5.2).
 4. **Representative** ("best source"): canonical original (wire's own outlet
@@ -157,6 +169,9 @@ selection time by a diversity check (§1.8).
   `must_keep`).
 - Scoring results are cached in SQLite by `(cluster_rep_id, profile, prompt_hash)`
   so re-runs within the day cost nothing.
+- Items may be in any language; the prompt tells the model to judge what an item reports,
+  never its language, and each row carries its `lang`. Entries are always written in
+  `output.languages` (§1.9).
 - A fixed rule caps items with no concrete fact at 3 (question headlines, newsletter teasers,
   claims with no actor, decision, number or date), whatever their topical relevance.
 - If every scoring call fails (expired sign-in, no credit), the run fails instead of producing

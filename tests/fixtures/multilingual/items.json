@@ -1,0 +1,20 @@
+[
+  {"story": "ecb", "lang": "en", "title": "ECB cuts interest rates by a quarter point to 2%, Lagarde signals a pause"},
+  {"story": "ecb", "lang": "es", "title": "El BCE recorta los tipos de interés un cuarto de punto, al 2%, y Lagarde apunta a una pausa"},
+  {"story": "ecb", "lang": "fr", "title": "La BCE baisse ses taux d'un quart de point à 2 %, Lagarde laisse entrevoir une pause"},
+  {"story": "ecb", "lang": "de", "title": "EZB senkt den Leitzins um einen Viertelpunkt auf 2 Prozent, Lagarde deutet eine Pause an"},
+  {"story": "ecb", "lang": "it", "title": "La Bce taglia i tassi di un quarto di punto al 2%, Lagarde segnala una pausa"},
+  {"story": "ecb", "lang": "nl", "title": "ECB verlaagt de rente met een kwart procentpunt naar 2 procent, Lagarde wijst op een pauze"},
+  {"story": "ecb", "lang": "pl", "title": "EBC obniża stopy procentowe o ćwierć punktu do 2 proc., Lagarde sygnalizuje przerwę"},
+  {"story": "ecb", "lang": "sv", "title": "ECB sänker räntan med en kvarts procentenhet till 2 procent, Lagarde signalerar en paus"},
+  {"story": "nvidia", "lang": "en", "title": "Nvidia reports record quarterly revenue of $57 billion on demand for AI chips"},
+  {"story": "nvidia", "lang": "es", "title": "Nvidia registra ingresos trimestrales récord de 57.000 millones de dólares por la demanda de chips de IA"},
+  {"story": "nvidia", "lang": "fr", "title": "Nvidia annonce un chiffre d'affaires trimestriel record de 57 milliards de dollars grâce à la demande de puces d'IA"},
+  {"story": "nvidia", "lang": "de", "title": "Nvidia meldet einen Rekordumsatz von 57 Milliarden Dollar im Quartal dank der Nachfrage nach KI-Chips"},
+  {"story": "nvidia", "lang": "it", "title": "Nvidia registra un fatturato trimestrale record di 57 miliardi di dollari grazie alla domanda di chip per l'IA"},
+  {"story": "nvidia", "lang": "nl", "title": "Nvidia boekt een recordomzet van 57 miljard dollar in het kwartaal door de vraag naar AI-chips"},
+  {"story": "nvidia", "lang": "pl", "title": "Nvidia notuje rekordowe kwartalne przychody w wysokości 57 mld dolarów dzięki popytowi na chipy AI"},
+  {"story": "nvidia", "lang": "sv", "title": "Nvidia rapporterar rekordintäkter på 57 miljarder dollar för kvartalet tack vare efterfrågan på AI-chip"},
+  {"story": "boe", "lang": "en", "title": "Bank of England holds rates at 4% as UK inflation stays high"},
+  {"story": "amd", "lang": "en", "title": "AMD unveils a new AI accelerator to compete with Nvidia in data centres"}
+]

@@ -44,7 +44,9 @@ Latin America, Europe, Asia-Pacific, Middle East and Africa, topics or sports.
 
 **Profiles** live in `profiles/*.md`. Each one has:
 - YAML front matter: pre-filter keywords, exclusions, a description used for embedding
-  similarity, the score threshold and item caps;
+  similarity, the score threshold and item caps. `keyword_languages` (default `[en, pt]`) lists
+  the languages the keywords are written in; items in other languages are matched by meaning
+  instead of being penalized for missing them;
 - a body with `# Relevant`, `# Ignore`, `# Scoring rubric (0–10)` and `# Output` sections. The
   rubric decides what the model considers important.
 

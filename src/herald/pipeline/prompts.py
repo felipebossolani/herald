@@ -27,6 +27,9 @@ Section: {p.name("en")} ({p.id})
 Rules:
 - Score each item from 0 to 10 using the rubric above. Judge from the fields given; do not \
 assume facts that are not there.
+- Items may be in any language. Judge what they report, never the language they are written \
+in: an item in German, Polish or Japanese scores exactly as its English version would. The \
+briefing entry is written later in the reader's languages.
 - Reward items covered by several outlets or tied to the reader's watchlist only when they are \
 also relevant to this section.
 - Score at most 3 when the item states no concrete fact: a headline that only asks a question \
@@ -56,6 +59,7 @@ def scoring_user(rows: list[tuple[str, Story]]) -> str:
         lede = it.lede[:400] if it.lede else "(no summary)"
         lines.append(
             f"[{sid}] {it.published_at:%Y-%m-%d %H:%M}Z | {it.source_name or it.source_id}{extra}"
+            f" | lang: {it.lang}"
             f"\nTitle: {it.title}\nLede: {lede}{watch}{engagement}"
         )
     return "Items:\n\n" + "\n\n".join(lines)

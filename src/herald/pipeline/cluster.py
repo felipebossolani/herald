@@ -4,6 +4,11 @@ Greedy single pass over items sorted by relevance: an item joins the first
 cluster whose seed is similar enough (embedding cosine, or title shingle
 Jaccard without embeddings) and close enough in time. Wire copies with the
 same agency and similar titles join regardless of outlet.
+
+Multilingual embeddings score a close translation lower than a same-language copy
+(0.79-0.95 in tests/fixtures/multilingual), so items in different languages join at a
+lower cosine when their headlines also share at least two anchors (names, acronyms,
+numbers). Looser cross-language pairs are left to the LLM merge in `dedupe`.
 """
 
 from __future__ import annotations
@@ -11,11 +16,17 @@ from __future__ import annotations
 import numpy as np
 
 from ..models import Item, Story
-from ..text.match import jaccard, shingles
+from ..text.match import anchors, jaccard, shingles
 from ..text.wire import is_wire_origin
 from .context import RunContext
 
 WIRE_TITLE_JACCARD = 0.45
+CROSS_LANGUAGE_MARGIN = 0.08  # subtracted from cluster.threshold for different languages
+CROSS_LANGUAGE_ANCHORS = 2
+
+
+def _base_lang(it: Item) -> str:
+    return it.lang.split("-")[0].lower()
 
 
 def representative(members: list[Item]) -> Item:
@@ -41,7 +52,14 @@ def _similar(ctx: RunContext, a: Item, b: Item, sa: set[str], sb: set[str]) -> b
         return True
     va, vb = ctx.vectors.get(a.id), ctx.vectors.get(b.id)
     if va is not None and vb is not None:
-        return float(np.dot(va, vb)) >= ctx.cfg.cluster.threshold
+        cos = float(np.dot(va, vb))
+        if cos >= ctx.cfg.cluster.threshold:
+            return True
+        return (
+            _base_lang(a) != _base_lang(b)
+            and cos >= ctx.cfg.cluster.threshold - CROSS_LANGUAGE_MARGIN
+            and len(anchors(a.title) & anchors(b.title)) >= CROSS_LANGUAGE_ANCHORS
+        )
     return jaccard(sa, sb) >= ctx.cfg.cluster.lexical_threshold
 
 
