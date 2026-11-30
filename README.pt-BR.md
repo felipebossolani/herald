@@ -416,7 +416,7 @@ Dois transportes enviam a mesma mensagem:
 | `transport` | Chaves | Observações |
 |---|---|---|
 | `smtp` (padrão) | `smtp_host`, `smtp_port`, `starttls` ou `ssl`, `username`, `password` | Qualquer provedor ou seu próprio servidor |
-| `resend` | `api_key: "${RESEND_API_KEY}"` | API do [Resend](https://resend.com); repete 429 e 5xx com chave de idempotência, então ninguém recebe o email duas vezes |
+| `resend` | `api_key: "${RESEND_API_KEY}"` | API do [Resend](https://resend.com); repete 429, 5xx e erros de rede com chave de idempotência, então uma nova tentativa dentro da janela de idempotência de 24 horas do Resend nunca envia o email duas vezes |
 
 ```json
 { "type": "email", "enabled": true, "transport": "resend", "api_key": "${RESEND_API_KEY}",
@@ -426,10 +426,13 @@ Dois transportes enviam a mesma mensagem:
 
 **Bounces.** Quando o servidor recusa um endereço de vez (um `5xx` do SMTP como "user unknown",
 ou o Resend rejeitando o endereço em `to`), o Herald marca o assinante como `bounced` e para de
-enviar para ele; a execução continua verde e informa quantos voltaram. Recusas temporárias
-(`4xx`) são tentadas de novo na próxima execução. Se todos os endereços forem recusados de uma
-vez, o problema é o remetente (relay, domínio), então ninguém é marcado. Para reativar um
-endereço, adicione-o de novo com `--confirmed`.
+enviar para ele; a execução continua verde e informa quantos voltaram. Uma recusa temporária
+(`4xx`) não é repetida: esse endereço fica sem o email do dia, a entrega aparece como falha e o
+assinante continua ativo para a próxima execução. Recusas de política e de autenticação
+(`5.7.x`, `530`, `535`) culpam o remetente, não o endereço, então fazem a entrega falhar sem
+marcar ninguém; o mesmo vale para uma execução em que nada foi entregue. Os relatórios mostram
+só os códigos de status (como `SMTP 550 5.1.1`), nunca o texto de resposta do servidor nem
+endereços. Para reativar um endereço, adicione-o de novo com `--confirmed`.
 
 Antes do primeiro envio, configure SPF, DKIM e DMARC no domínio do `from` e teste localmente com
 o Mailpit: [`docs/email.md`](docs/email.md) tem os registros DNS e um checklist de entregabilidade.

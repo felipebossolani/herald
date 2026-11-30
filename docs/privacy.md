@@ -82,7 +82,9 @@ and Herald marks that chat unsubscribed.
 
 When the receiving server permanently refuses an address (an SMTP `5xx` recipient refusal, or
 Resend rejecting the `to` address), Herald sets the subscriber to `bounced` and records
-`bounced_at`; bounced addresses get no further email. Temporary refusals (`4xx`) change nothing.
+`bounced_at`; bounced addresses get no further email. Temporary refusals (`4xx`) and sender-side refusals
+(`5.7.x`, `530`, `535`) change nothing. Delivery reports keep only SMTP status codes; reply text
+and addresses are left out.
 Adding the address again with `--confirmed` makes it active (with a fresh token).
 
 ## Data subject rights (LGPD art. 18)

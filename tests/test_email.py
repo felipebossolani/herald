@@ -253,6 +253,8 @@ def test_Should_SendConfirmationThroughResend_When_TransportIsResend(tmp_path):
     assert body["subject"] == "Confirm your Herald subscription" and "html" not in body
     assert "action=confirm&token=TOK" in body["text"]
     assert fake.headers[0]["user-agent"].startswith("Herald/")
+    n.send_confirmation("new@example.com", "TOK", "en")  # a legit re-send is a new email
+    assert fake.headers[0]["idempotency-key"] != fake.headers[1]["idempotency-key"]
 
 
 async def test_Should_RejectUnknownTransport(tmp_path):
@@ -264,14 +266,19 @@ async def test_Should_RejectUnknownTransport(tmp_path):
 
 # SMTP bounces ----------------------------------------------------------------------------------
 class RefusingSMTP(FakeSMTP):
-    def __init__(self, refuse: dict[str, int]):
+    """`refuse`: address -> SMTP code, or (code, reply); "drop" disconnects instead."""
+
+    def __init__(self, refuse: dict):
         super().__init__()
         self.refuse = refuse
 
     def send_message(self, msg):
-        code = self.refuse.get(msg["To"])
-        if code:
-            raise smtplib.SMTPRecipientsRefused({msg["To"]: (code, b"5.1.1 user unknown")})
+        rule = self.refuse.get(msg["To"])
+        if rule == "drop":
+            raise smtplib.SMTPServerDisconnected("Connection unexpectedly closed")
+        if rule:
+            code, reply = rule if isinstance(rule, tuple) else (rule, b"5.1.1 user unknown")
+            raise smtplib.SMTPRecipientsRefused({msg["To"]: (code, reply)})
         super().send_message(msg)
 
 
@@ -279,6 +286,57 @@ def smtp_notifier(ctx, refuse):
     n = EmailNotifier(EMAIL_CONF, ctx)
     n.connect = lambda conf: RefusingSMTP(refuse)
     return n
+
+
+async def test_Should_ReportOnlyStatusCodes_When_SmtpReplyContainsTheAddress(tmp_path):
+    ctx = make_ctx(tmp_path)
+    subscribe(ctx, "a@example.com", "gone@example.com", "busy@example.com")
+    refuse = {
+        "gone@example.com": (550, b"5.1.1 <gone@example.com>: Recipient address rejected"),
+        "busy@example.com": (452, b"4.2.2 <busy@example.com> mailbox full, try later"),
+    }
+    res = await smtp_notifier(ctx, refuse).send(briefing())
+    assert "SMTP 452 4.2.2" in res.detail
+    assert "@" not in res.detail and "mailbox" not in res.detail and "rejected" not in res.detail
+
+
+async def test_Should_FailWithoutBounce_When_SmtpBlamesTheSender(tmp_path):
+    ctx = make_ctx(tmp_path)
+    subscribe(ctx, "a@example.com", "policy@example.com", "auth@example.com")
+    refuse = {
+        "policy@example.com": (554, b"5.7.1 Relay access denied"),
+        "auth@example.com": (535, b"5.7.8 Authentication credentials invalid"),
+    }
+    res = await smtp_notifier(ctx, refuse).send(briefing())
+    assert not res.ok and "2 failed" in res.detail and "bounced" not in res.detail
+    assert len(ctx.store.active_subscribers("pt-BR")) == 3
+
+
+async def test_Should_MarkNobody_When_TheOnlySubscriberIsRefused(tmp_path):
+    ctx = make_ctx(tmp_path)
+    subscribe(ctx, "only@example.com")
+    res = await smtp_notifier(ctx, {"only@example.com": 550}).send(briefing())
+    assert not res.ok and "nobody marked inactive" in res.detail
+    assert ctx.store.export_subscriber("only@example.com")["status"] == "active"
+
+
+async def test_Should_ReportAndKeepBounces_When_ReconnectFails(tmp_path):
+    ctx = make_ctx(tmp_path)
+    subscribe(ctx, "a@example.com", "gone@example.com", "z@example.com")
+    servers = []
+
+    def connect(conf):
+        if servers:
+            raise ConnectionRefusedError(111, "Connection refused")
+        servers.append(RefusingSMTP({"gone@example.com": 550, "z@example.com": "drop"}))
+        return servers[0]
+
+    n = EmailNotifier(EMAIL_CONF, ctx)
+    n.connect = connect
+    res = await n.send(briefing())
+    assert not res.ok and "reconnect failed: ConnectionRefusedError" in res.detail
+    assert "1 emails" in res.detail and "1 bounced" in res.detail
+    assert ctx.store.export_subscriber("gone@example.com")["status"] == "bounced"
 
 
 async def test_Should_MarkBounced_When_SmtpRefusesRecipientPermanently(tmp_path):

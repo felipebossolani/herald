@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import re
+import secrets
 import smtplib
 import ssl
 from collections.abc import Callable
@@ -58,6 +60,9 @@ RETRY_AFTER_CAP_S = 30.0
 RESEND_FATAL = {"daily_quota_exceeded", "monthly_quota_exceeded"}
 
 OK, BOUNCED, FAILED, FATAL = "ok", "bounced", "failed", "fatal"
+_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+_ENHANCED = re.compile(rb"\b([245]\.\d{1,3}\.\d{1,3})\b")
+SMTP_AUTH_CODES = {530, 535}  # authentication required / failed: the sender's problem
 
 
 def smtp_factory(conf: dict) -> smtplib.SMTP:
@@ -91,6 +96,23 @@ def _set(value: Any) -> str | None:
     return value if isinstance(value, str) and value and "${" not in value else None
 
 
+def mask_emails(text: str) -> str:
+    """Subscriber addresses never reach logs, alerts or run reports."""
+    return _EMAIL.sub("<address>", text)
+
+
+def smtp_status(code: int, reply: bytes | str) -> tuple[str, bool]:
+    """`("SMTP 550 5.1.1", permanent recipient failure?)`; the reply text itself is dropped.
+
+    5.7.x (policy, relay, authentication) and 530/535 blame the sender, never the address.
+    """
+    raw = reply.encode(errors="replace") if isinstance(reply, str) else bytes(reply or b"")
+    m = _ENHANCED.search(raw)
+    enhanced = m.group(1).decode() if m else ""
+    bounce = 500 <= code < 600 and code not in SMTP_AUTH_CODES and not enhanced.startswith("5.7.")
+    return f"SMTP {code} {enhanced}".strip(), bounce
+
+
 def resend_payload(msg: EmailMessage) -> dict[str, Any]:
     """The Resend request body for a message built by `EmailNotifier.build`."""
     payload: dict[str, Any] = {
@@ -108,9 +130,10 @@ def resend_payload(msg: EmailMessage) -> dict[str, Any]:
     return payload
 
 
-def idempotency_key(payload: dict[str, Any]) -> str:
-    """Same message, same key: a retry (or a re-run with identical content) is not sent twice."""
-    digest = hashlib.sha256(repr(sorted(payload.items())).encode()).hexdigest()
+def idempotency_key(payload: dict[str, Any], nonce: str = "") -> str:
+    """Same message, same key: a retry (or a re-run with identical content) is not sent twice
+    within Resend's 24-hour idempotency window. A `nonce` makes each send distinct."""
+    digest = hashlib.sha256((repr(sorted(payload.items())) + nonce).encode()).hexdigest()
     return f"herald-{digest}"
 
 
@@ -223,9 +246,9 @@ class EmailNotifier(Notifier):
         errors = [d for _, o, d in outcomes if o in (FAILED, FATAL)]
         parts = [f"{sent} emails"]
         ok = not errors
-        if bounced and not sent and len(bounced) > 1:
-            # every address refused at once points at the sender (relay, domain), not the list
-            parts.append(f"all {len(bounced)} refused; nobody marked inactive, check the sender")
+        if bounced and not sent:
+            # nothing delivered at all points at the sender (relay, domain), not the list
+            parts.append(f"{len(bounced)} refused; nobody marked inactive, check the sender")
             errors.append(next(d for _, o, d in outcomes if o == BOUNCED))
             ok = False
         elif bounced:
@@ -235,32 +258,39 @@ class EmailNotifier(Notifier):
         if errors:
             failed = sum(1 for _, o, _ in outcomes if o in (FAILED, FATAL))
             parts.append(f"{failed} failed: {errors[0]}")
-        return DeliveryResult(self.type, ok, ", ".join(parts)[:500])
+        return DeliveryResult(self.type, ok, mask_emails(", ".join(parts))[:500])
 
     # SMTP ------------------------------------------------------------------
     def _smtp_all(self, messages: list[EmailMessage]) -> list[tuple[str, str, str]]:
         server = self.connect(self.conf)
         out: list[tuple[str, str, str]] = []
         try:
-            for m in messages:
+            for i, m in enumerate(messages):
                 to = str(m["To"])
                 try:
                     try:
                         server.send_message(m)
                     except smtplib.SMTPServerDisconnected:
-                        server = self.connect(self.conf)  # reconnect once and retry
+                        try:
+                            server = self.connect(self.conf)  # reconnect once and retry
+                        except OSError as e:
+                            detail = f"reconnect failed: {type(e).__name__}"
+                            out += [(str(r["To"]), FAILED, detail) for r in messages[i:]]
+                            break
                         server.send_message(m)
                     out.append((to, OK, ""))
                 except smtplib.SMTPRecipientsRefused as e:
                     code, reply = next(iter(e.recipients.values()), (0, b""))
-                    detail = redact(f"SMTP {code} {reply!r}"[:200])
-                    out.append((to, BOUNCED if 500 <= code < 600 else FAILED, detail))
-                except smtplib.SMTPException as e:
-                    out.append((to, FAILED, redact(f"{type(e).__name__}: {e}"[:200])))
+                    status, bounce = smtp_status(code, reply)
+                    out.append((to, BOUNCED if bounce else FAILED, status))
+                except smtplib.SMTPResponseException as e:
+                    out.append((to, FAILED, smtp_status(e.smtp_code, e.smtp_error)[0]))
+                except OSError as e:  # other SMTP errors and broken sockets
+                    out.append((to, FAILED, type(e).__name__))
         finally:
             try:
                 server.quit()
-            except smtplib.SMTPException:
+            except OSError:
                 pass
         return out
 
@@ -277,7 +307,9 @@ class EmailNotifier(Notifier):
                 break
         return out
 
-    async def _resend_post(self, client: httpx.AsyncClient, payload: dict) -> tuple[str, str]:
+    async def _resend_post(
+        self, client: httpx.AsyncClient, payload: dict, nonce: str = ""
+    ) -> tuple[str, str]:
         """POST /emails with bounded retries on 429, 5xx and network errors.
 
         The Idempotency-Key makes every retry safe, even after a timeout: Resend returns the
@@ -287,7 +319,7 @@ class EmailNotifier(Notifier):
         ua = self.ctx.fetcher.user_agent if self.ctx else DEFAULT_USER_AGENT
         headers = {
             "Authorization": f"Bearer {api_key}",
-            "Idempotency-Key": idempotency_key(payload),
+            "Idempotency-Key": idempotency_key(payload, nonce),
             "User-Agent": ua,  # Resend rejects requests without one
         }
         err = "not sent"
@@ -343,4 +375,5 @@ class EmailNotifier(Notifier):
 
     async def _confirm_resend(self, msg: EmailMessage) -> tuple[str, str]:
         async with self.http_client(DEFAULT_USER_AGENT) as client:
-            return await self._resend_post(client, resend_payload(msg))
+            # a re-sent confirmation is a new email, not a retry: never deduplicate it
+            return await self._resend_post(client, resend_payload(msg), secrets.token_hex(8))
