@@ -7,16 +7,16 @@ The categories you follow, how the briefing is sized and tuned, and every sectio
 
 A category is a topic in a region, for example "Brazil Markets" or "Europe Politics", or a topic
 followed across regions, such as "Science", with Brazilian and global sources. Each one is a
-profile in `profiles/` with its own relevance rules and scoring rubric. There are 36:
+profile in `profiles/` with its own relevance rules and scoring rubric. There are 40:
 
 | Region | Categories |
 |---|---|
 | Brazil | `br-markets`, `br-economy`, `br-politics`, `br-regulatory`, `br-fintech`, `br-tech-startups`, `br-sports` |
-| Latin America | `latam-economy`, `latam-politics`, `latam-tech` |
+| Latin America | `latam-economy`, `latam-politics`, `latam-tech`, `latam-sports` |
 | United States | `us-markets`, `us-economy-fed`, `us-politics`, `us-regulatory`, `us-sports` |
 | Europe | `eu-markets`, `eu-economy`, `eu-politics`, `eu-regulatory`, `eu-sports` |
 | Asia-Pacific | `apac-economy`, `apac-tech`, `apac-politics` |
-| Oceania | `oceania-politics`, `oceania-economy` |
+| Oceania | `oceania-politics`, `oceania-economy`, `oceania-sports` |
 | Middle East and Africa | `mea-geopolitics`, `mea-economy`, `mea-fintech` |
 | Canada | `ca-politics`, `ca-economy` |
 | Global | `global-tech-ai`, `global-fintech-crypto`, `global-macro` |
@@ -26,7 +26,7 @@ Change them at any time:
 
 ```bash
 herald categories list                  # all categories, [x] = followed (--lang en for English names)
-herald categories add sports            # add the three sports categories
+herald categories add sports            # add the five sports categories
 herald categories remove us-sports
 herald categories set br eu-politics    # replace the whole selection
 ```
@@ -35,7 +35,7 @@ Wherever a category id is accepted, you can also use:
 - the number shown by `list`;
 - a region: `br`, `latam`, `us`, `eu`, `apac`, `oceania`, `mea`, `ca`, `global`;
 - `topics` (the five topic categories);
-- `sports` (the three sports categories);
+- `sports` (the five sports categories);
 - `all`.
 
 Sources whose categories you don't follow are not fetched at all, so a smaller selection also
@@ -56,7 +56,7 @@ Per-profile `threshold` and `max_items` overrides go in `config.json`.
 
 **How many stories, and from which categories.** The briefing size follows the categories you
 follow. With `digest.max_items: "auto"` (the default) you get two slots per category, between 20
-and 50: 50 with all 38 categories, 20 with five. Set a number instead to fix the size. Slots are
+and 50: 50 with all 40 categories, 20 with five. Set a number instead to fix the size. Slots are
 filled in this order:
 1. The same story from several outlets, even in different languages, is merged into one entry
    that lists every outlet. The scoring model makes this call once per run.
@@ -64,7 +64,7 @@ filled in this order:
    above its threshold.
 3. The remaining slots go to the highest scores, up to each category's `max_items`.
 
-The shipped profiles are the 38 categories listed in
+The shipped profiles are the 40 categories listed in
 [Categories](#categories). To add a category, add a profile file with a
 `category:` region (`brazil`, `latam`, `us`, `europe`, `apac`, `oceania`, `mea`, `canada`, `global`, `topics`). Then add it to `digest.section_order` and
 to a digest group.

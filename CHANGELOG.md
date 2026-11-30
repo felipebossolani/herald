@@ -10,6 +10,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
   RBA, RBNZ, Bank of England, Riksbank, Norges Bank, SNB, NBP, CNB, MNB and BNR from
   `calendars.central_bank_dates`, linked to each bank's official calendar) and `ons` (UK CPI,
   GDP, labour market and retail sales release dates from the official ONS API) (#88).
+- Sports coverage for Latin America, Canada, Australia and New Zealand and every European
+  country, plus tennis, cycling and motorsport, in `sources/sports-world.yaml`, with the new
+  `latam-sports` and `oceania-sports` categories; Canadian outlets go to `us-sports` (#87).
 - Western Balkans, Greece and Cyprus sources in `sources/europe-southeast.yaml`, routed to the
   `eu-*` profiles (#69).
 - Source coverage for Spain, Portugal, Andorra, Ireland and the United Kingdom in

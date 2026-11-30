@@ -1,0 +1,2380 @@
+# Sports beyond sources/sports.yaml: Latin America outside Brazil (latam-sports), Canada
+# (us-sports: NHL, MLS and NBA are cross-border leagues), Australia and New Zealand
+# (oceania-sports), and European national leagues, tennis, cycling and motorsport (eu-sports).
+# Every feed was validated live; failures keep their status and note.
+- id: tyc-sports
+  name: TyC Sports
+  site: https://www.tycsports.com
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: es
+  country: AR
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: clarin-deportes
+  name: Clarín Deportes
+  site: https://www.clarin.com/deportes/
+  type: rss
+  feed_url: https://www.clarin.com/rss/deportes/
+  status: ok
+  tier: 1
+  paywall: true
+  lang: es
+  country: AR
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: la-nacion-deportes
+  name: La Nación Deportes
+  site: https://www.lanacion.com.ar/deportes/
+  type: rss
+  feed_url: https://www.lanacion.com.ar/arc/outboundfeeds/rss/category/deportes/?outputType=xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: es
+  country: AR
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: infobae-deportes
+  name: Infobae Deportes
+  site: https://www.infobae.com/deportes/
+  type: rss
+  feed_url: https://www.infobae.com/arc/outboundfeeds/rss/category/deportes/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: AR
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: pagina12-deportes
+  name: Página/12 Deportes
+  site: https://www.pagina12.com.ar/secciones/deportes
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: es
+  country: AR
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found; only a site-wide feed exists (https://www.pagina12.com.ar/rss)
+- id: doble-amarilla
+  name: Doble Amarilla
+  site: https://www.dobleamarilla.com.ar
+  type: rss
+  feed_url: https://www.dobleamarilla.com.ar/atom.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: es
+  country: AR
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: bolavip-ar
+  name: Bolavip Argentina
+  site: https://bolavip.com/ar
+  type: rss
+  feed_url: https://bolavip.com/ar/rss/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: es
+  country: AR
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: record-mx
+  name: Récord
+  site: https://www.record.com.mx
+  type: rss
+  feed_url: https://www.record.com.mx/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: mediotiempo
+  name: Mediotiempo
+  site: https://www.mediotiempo.com
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: as-mexico
+  name: AS México
+  site: https://mexico.as.com
+  type: rss
+  feed_url: https://feeds.as.com/mrss-s/pages/as/site/mexico.as.com/portada/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: el-universal-deportes
+  name: El Universal Deportes
+  site: https://www.eluniversal.com.mx/deportes/
+  type: rss
+  feed_url: https://www.eluniversal.com.mx/arc/outboundfeeds/rss/category/deportes/?outputType=xml
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: milenio-deportes
+  name: Milenio Deportes
+  site: https://www.milenio.com/deportes
+  type: rss
+  feed_url: https://www.milenio.com/rss/deportes
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: espn-deportes
+  name: ESPN Deportes
+  site: https://espndeportes.espn.com
+  type: rss
+  feed_url: https://espndeportes.espn.com/espn/rss/news
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: marca-mx
+  name: Marca México
+  site: https://www.marca.com/mx/
+  type: rss
+  feed_url: https://www.marca.com/mx/rss/googlenews/portada.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: el-tiempo-deportes
+  name: El Tiempo Deportes
+  site: https://www.eltiempo.com/deportes
+  type: rss
+  feed_url: https://www.eltiempo.com/rss/deportes.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: es
+  country: CO
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: futbolred
+  name: Futbolred
+  site: https://www.futbolred.com
+  type: rss
+  feed_url: https://www.futbolred.com/rss/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: CO
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: as-colombia
+  name: AS Colombia
+  site: https://colombia.as.com
+  type: rss
+  feed_url: https://feeds.as.com/mrss-s/pages/as/site/colombia.as.com/portada/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: CO
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: el-espectador-deportes
+  name: El Espectador Deportes
+  site: https://www.elespectador.com/deportes/
+  type: rss
+  feed_url: https://www.elespectador.com/arc/outboundfeeds/discover/category/deportes/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: CO
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: antena2
+  name: Antena 2
+  site: https://www.antena2.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: es
+  country: CO
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: as-chile
+  name: AS Chile
+  site: https://chile.as.com
+  type: rss
+  feed_url: https://feeds.as.com/mrss-s/pages/as/site/chile.as.com/portada/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: CL
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: el-deportivo-cl
+  name: El Deportivo (La Tercera)
+  site: https://www.latercera.com/el-deportivo/
+  type: rss
+  feed_url: https://www.latercera.com/arc/outboundfeeds/rss/category/el-deportivo/?outputType=xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: es
+  country: CL
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: redgol
+  name: RedGol
+  site: https://redgol.cl
+  type: rss
+  feed_url: https://redgol.cl/rss/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: CL
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: en-cancha
+  name: En Cancha
+  site: https://www.encancha.cl
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: es
+  country: CL
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: biobio-deportes
+  name: BioBioChile Deportes
+  site: https://www.biobiochile.cl/lista/categorias/deportes
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: es
+  country: CL
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: cooperativa-deportes
+  name: Cooperativa Deportes
+  site: https://www.cooperativa.cl/noticias/deportes/
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: es
+  country: CL
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found; only a site-wide feed exists (https://www.cooperativa.cl/noticias/site/tax/port/all/rss____1.xml)
+- id: depor
+  name: Depor
+  site: https://depor.com
+  type: rss
+  feed_url: https://depor.com/arc/outboundfeeds/rss/?outputType=xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: es
+  country: PE
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: libero-pe
+  name: Líbero
+  site: https://libero.pe
+  type: rss
+  feed_url: https://libero.pe/rss/home.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: PE
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: el-comercio-deportes
+  name: El Comercio Deportes
+  site: https://elcomercio.pe/deporte-total/
+  type: rss
+  feed_url: https://elcomercio.pe/arc/outboundfeeds/rss/category/deporte-total/?outputType=xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: es
+  country: PE
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: rpp-deportes
+  name: RPP Deportes
+  site: https://rpp.pe/futbol
+  type: rss
+  feed_url: https://rpp.pe/feed/futbol
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: PE
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: infobae-peru-deportes
+  name: Infobae Perú Deportes
+  site: https://www.infobae.com/peru/deportes/
+  type: rss
+  feed_url: https://www.infobae.com/arc/outboundfeeds/rss/category/peru/deportes/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: es
+  country: PE
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: ovacion-uy
+  name: Ovación (El País)
+  site: https://www.elpais.com.uy/ovacion
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: es
+  country: UY
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: tenfield
+  name: Tenfield
+  site: https://www.tenfield.com.uy
+  type: rss
+  feed_url: https://www.tenfield.com.uy/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: UY
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: referi
+  name: Referí (El Observador)
+  site: https://www.elobservador.com.uy/referi
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: es
+  country: UY
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: montevideo-portal-deportes
+  name: Montevideo Portal Deportes
+  site: https://www.montevideo.com.uy/Deportes
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: es
+  country: UY
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: futbol-uy
+  name: Fútbol.uy
+  site: https://www.futbol.com.uy
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: es
+  country: UY
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: el-universo-deportes
+  name: El Universo Deportes
+  site: https://www.eluniverso.com/deportes/
+  type: rss
+  feed_url: https://www.eluniverso.com/arc/outboundfeeds/rss/category/deportes/?outputType=xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: EC
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: primicias-deportes
+  name: Primicias Deportes
+  site: https://www.primicias.ec/deportes/
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: es
+  country: EC
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found; only a site-wide feed exists (https://www.primicias.ec/rss/home.xml)
+- id: meridiano
+  name: Meridiano
+  site: https://meridiano.net
+  type: rss
+  feed_url: https://meridiano.net/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: VE
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: lider-deportes
+  name: Líder en Deportes
+  site: https://liderendeportes.com
+  type: rss
+  feed_url: https://www.liderendeportes.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: VE
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: abc-py-deportes
+  name: ABC Color Deportes
+  site: https://www.abc.com.py/deportes/
+  type: rss
+  feed_url: https://www.abc.com.py/arc/outboundfeeds/rss/deportes/?outputType=xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: PY
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: dlp-deportes-bo
+  name: Opinión Bolivia Deportes
+  site: https://www.opinion.com.bo/blog/section/deportes/
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: es
+  country: BO
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found; only a site-wide feed exists (https://www.opinion.com.bo/rss/)
+- id: conmebol
+  name: CONMEBOL
+  site: https://www.conmebol.com
+  type: rss
+  feed_url: https://www.conmebol.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: sport890
+  name: Sport 890
+  site: https://www.sport890.com.uy
+  type: rss
+  feed_url: https://www.sport890.com.uy/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: UY
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: carve-deportiva
+  name: Carve Deportiva
+  site: https://www.carve850.com.uy/deportes/
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: es
+  country: UY
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  note: site HTTP 503
+- id: auf
+  name: Asociación Uruguaya de Fútbol
+  site: https://www.auf.org.uy
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: es
+  country: UY
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: subrayado-deportes
+  name: Subrayado Deportes
+  site: https://www.subrayado.com.uy/deportes-a2
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: es
+  country: UY
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: excelsior-adrenalina
+  name: Excélsior Adrenalina
+  site: https://www.excelsior.com.mx/adrenalina
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: fox-sports-mx
+  name: FOX Sports México
+  site: https://www.foxsports.com.mx
+  type: rss
+  status: dead
+  tier: 2
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  note: 'site unreachable: ConnectError'
+- id: claro-sports
+  name: Claro Sports
+  site: https://www.clarosports.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: la-aficion
+  name: La Afición
+  site: https://www.milenio.com/aficion
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-sports
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: tsn
+  name: TSN
+  site: https://www.tsn.ca
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - us-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: sportsnet
+  name: Sportsnet
+  site: https://www.sportsnet.ca
+  type: rss
+  feed_url: https://www.sportsnet.ca/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - us-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: cbc-sports
+  name: CBC Sports
+  site: https://www.cbc.ca/sports
+  type: rss
+  status: dead
+  tier: 1
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - us-sports
+  checked_at: '2026-11-30'
+  note: 'site unreachable: ReadTimeout'
+- id: globe-and-mail-sports
+  name: The Globe and Mail Sports
+  site: https://www.theglobeandmail.com/sports/
+  type: rss
+  feed_url: https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/sports/
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: CA
+  route:
+  - us-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: toronto-star-sports
+  name: Toronto Star Sports
+  site: https://www.thestar.com/sports/
+  type: rss
+  feed_url: http://www.thestar.com/search/?f=rss&t=article&c=sports&l=50&s=start_time&sd=desc
+  status: blocked
+  tier: 2
+  paywall: true
+  lang: en
+  country: CA
+  route:
+  - us-sports
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: rds
+  name: RDS
+  site: https://www.rds.ca
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: fr
+  country: CA
+  route:
+  - us-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: tva-sports
+  name: TVA Sports
+  site: https://www.tvasports.ca
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: fr
+  country: CA
+  route:
+  - us-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: la-presse-sports
+  name: La Presse Sports
+  site: https://www.lapresse.ca/sports/
+  type: rss
+  feed_url: https://www.lapresse.ca/sports/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: CA
+  route:
+  - us-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: radio-canada-sports
+  name: Radio-Canada Sports
+  site: https://ici.radio-canada.ca/sports
+  type: rss
+  feed_url: https://ici.radio-canada.ca/rss/1000057
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: CA
+  route:
+  - us-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: the-hockey-news
+  name: The Hockey News
+  site: https://thehockeynews.com
+  type: rss
+  feed_url: https://thehockeynews.com/rss/THNHOME/full
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - us-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: daily-faceoff
+  name: Daily Faceoff
+  site: https://www.dailyfaceoff.com
+  type: rss
+  feed_url: https://www.dailyfaceoff.com/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - us-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: cfl-ca
+  name: CFL.ca
+  site: https://www.cfl.ca
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - us-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: 3downnation
+  name: 3DownNation
+  site: https://3downnation.com
+  type: rss
+  feed_url: https://3downnation.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - us-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: canadian-premier-league
+  name: Canadian Premier League
+  site: https://canpl.ca
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - us-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: montreal-gazette-sports
+  name: Montreal Gazette Sports
+  site: https://montrealgazette.com/category/sports/
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: true
+  lang: en
+  country: CA
+  route:
+  - us-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: ottawa-citizen-sports
+  name: Ottawa Citizen Sports
+  site: https://ottawacitizen.com/category/sports/
+  type: rss
+  feed_url: https://ottawacitizen.com/category/sports/feed
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: CA
+  route:
+  - us-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: toronto-sun-sports
+  name: Toronto Sun Sports
+  site: https://torontosun.com/category/sports/
+  type: rss
+  feed_url: https://torontosun.com/category/sports/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - us-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: canada-soccer
+  name: Canada Soccer
+  site: https://canadasoccer.com
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - us-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: le-journal-de-montreal-sports
+  name: Le Journal de Montréal Sports
+  site: https://www.journaldemontreal.com/sports
+  type: rss
+  feed_url: https://www.journaldemontreal.com/sports/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: CA
+  route:
+  - us-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: abc-sport-au
+  name: ABC Sport
+  site: https://www.abc.net.au/news/sport
+  type: rss
+  feed_url: https://www.abc.net.au/news/feed/2942460/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: guardian-au-sport
+  name: The Guardian Australia Sport
+  site: https://www.theguardian.com/au/sport
+  type: rss
+  feed_url: https://www.theguardian.com/au/sport/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: smh-sport
+  name: The Sydney Morning Herald Sport
+  site: https://www.smh.com.au/sport
+  type: rss
+  feed_url: https://www.smh.com.au/rss/sport.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: AU
+  route:
+  - oceania-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: the-age-sport
+  name: The Age Sport
+  site: https://www.theage.com.au/sport
+  type: rss
+  feed_url: https://www.theage.com.au/rss/sport.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: AU
+  route:
+  - oceania-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: news-com-au-sport
+  name: news.com.au Sport
+  site: https://www.news.com.au/sport
+  type: rss
+  feed_url: https://www.news.com.au/content-feeds/latest-news-sport/
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-sports
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: fox-sports-au
+  name: Fox Sports Australia
+  site: https://www.foxsports.com.au
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: the-roar
+  name: The Roar
+  site: https://www.theroar.com.au
+  type: rss
+  feed_url: https://www.theroar.com.au/feed/
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-sports
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: zero-tackle
+  name: Zero Tackle
+  site: https://www.zerotackle.com
+  type: rss
+  feed_url: https://www.zerotackle.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: afl-com-au
+  name: AFL.com.au
+  site: https://www.afl.com.au
+  type: rss
+  feed_url: https://www.afl.com.au/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: nrl-com
+  name: NRL.com
+  site: https://www.nrl.com
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: cricket-com-au
+  name: cricket.com.au
+  site: https://www.cricket.com.au
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: keepup
+  name: KeepUp (A-Leagues)
+  site: https://keepup.com.au
+  type: rss
+  feed_url: https://aleagues.com.au/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: rugby-com-au
+  name: Rugby Australia
+  site: https://www.rugby.com.au
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: espn-au
+  name: ESPN Australia
+  site: https://www.espn.com.au
+  type: rss
+  feed_url: https://www.espn.com.au/espn/rss/news
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-12-01'
+- id: sen
+  name: SEN
+  site: https://www.sen.com.au
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: rnz-sport
+  name: RNZ Sport
+  site: https://www.rnz.co.nz/news/sport
+  type: rss
+  feed_url: https://www.rnz.co.nz/rss/sport.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: NZ
+  route:
+  - oceania-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: stuff-sport
+  name: Stuff Sport
+  site: https://www.stuff.co.nz/sport
+  type: rss
+  feed_url: https://www.stuff.co.nz/rss/sport
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: NZ
+  route:
+  - oceania-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: nz-herald-sport
+  name: NZ Herald Sport
+  site: https://www.nzherald.co.nz/sport/
+  type: rss
+  feed_url: https://www.nzherald.co.nz/arc/outboundfeeds/rss/section/sport/?outputType=xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: NZ
+  route:
+  - oceania-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: 1news-sport
+  name: 1News Sport
+  site: https://www.1news.co.nz/sport/
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: NZ
+  route:
+  - oceania-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: all-blacks
+  name: All Blacks
+  site: https://www.allblacks.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: NZ
+  route:
+  - oceania-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: rugbypass
+  name: RugbyPass
+  site: https://www.rugbypass.com
+  type: rss
+  feed_url: https://www.rugbypass.com/feeds/rss/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  route:
+  - oceania-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: rte-sport
+  name: RTÉ Sport
+  site: https://www.rte.ie/sport/
+  type: rss
+  feed_url: https://www.rte.ie/feeds/rss/?index=/sport/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: IE
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: the42
+  name: The42
+  site: https://www.the42.ie
+  type: rss
+  feed_url: https://www.the42.ie/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: IE
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: irish-examiner-sport
+  name: Irish Examiner Sport
+  site: https://www.irishexaminer.com/sport/
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: true
+  lang: en
+  country: IE
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found; only a site-wide feed exists (https://www.irishexaminer.com/feed/35-top_news.xml)
+- id: sportsjoe
+  name: SportsJOE
+  site: https://www.sportsjoe.ie
+  type: rss
+  feed_url: https://www.sportsjoe.ie/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: IE
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: daily-record-sport
+  name: Daily Record Sport
+  site: https://www.dailyrecord.co.uk/sport/
+  type: rss
+  feed_url: https://www.dailyrecord.co.uk/sport/?service=rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: walesonline-sport
+  name: WalesOnline Sport
+  site: https://www.walesonline.co.uk/sport/
+  type: rss
+  feed_url: https://www.walesonline.co.uk/sport/?service=rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: belfast-telegraph-sport
+  name: Belfast Telegraph Sport
+  site: https://www.belfasttelegraph.co.uk/sport/
+  type: rss
+  feed_url: https://www.belfasttelegraph.co.uk/sport/rss/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: lequipe
+  name: L'Équipe
+  site: https://www.lequipe.fr
+  type: rss
+  feed_url: https://dwh.lequipe.fr/api/edito/rss?path=/
+  status: ok
+  tier: 1
+  paywall: true
+  lang: fr
+  country: FR
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: so-foot
+  name: So Foot
+  site: https://www.sofoot.com
+  type: rss
+  feed_url: https://www.sofoot.com/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: FR
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: eurosport-fr
+  name: Eurosport France
+  site: https://www.eurosport.fr
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: fr
+  country: FR
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: le-parisien-sports
+  name: Le Parisien Sports
+  site: https://www.leparisien.fr/sports/
+  type: rss
+  feed_url: https://feeds.leparisien.fr/leparisien/rss/sports
+  status: ok
+  tier: 2
+  paywall: true
+  lang: fr
+  country: FR
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: feed has no dates
+- id: sporza
+  name: Sporza
+  site: https://sporza.be
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: nl
+  country: BE
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: dh-sports
+  name: DH Les Sports+
+  site: https://www.dhnet.be/sports/
+  type: rss
+  feed_url: https://www.dhnet.be/arc/outboundfeeds/rss/section/sports/?outputType=xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: BE
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: rtbf-sport
+  name: RTBF Sport
+  site: https://www.rtbf.be/sport
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: fr
+  country: BE
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: walfoot
+  name: Walfoot
+  site: https://www.walfoot.be
+  type: rss
+  feed_url: https://www.walfoot.be/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: BE
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: srf-sport
+  name: SRF Sport
+  site: https://www.srf.ch/sport
+  type: rss
+  feed_url: https://www.srf.ch/sport/bnf/rss/718
+  status: ok
+  tier: 1
+  paywall: false
+  lang: de
+  country: CH
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: rts-sport
+  name: RTS Sport
+  site: https://www.rts.ch/sport/
+  type: rss
+  feed_url: https://www.rts.ch/sport/?format=rss/news
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: CH
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: blick-sport
+  name: Blick Sport
+  site: https://www.blick.ch/sport/
+  type: rss
+  feed_url: https://www.blick.ch/sport/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: de
+  country: CH
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: watson-sport
+  name: watson Sport
+  site: https://www.watson.ch/sport
+  type: rss
+  feed_url: https://www.watson.ch/api/2.0/rss/index.xml?tag=Sport
+  status: ok
+  tier: 3
+  paywall: false
+  lang: de
+  country: CH
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: sky-sport-it
+  name: Sky Sport Italia
+  site: https://sport.sky.it
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: it
+  country: IT
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: calciomercato-com
+  name: Calciomercato.com
+  site: https://www.calciomercato.com
+  type: rss
+  feed_url: https://feeds.footballco.com/calcio/feed/g8r5n1czq4mw7v2k
+  status: ok
+  tier: 2
+  paywall: false
+  lang: it
+  country: IT
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: ubitennis
+  name: Ubitennis
+  site: https://www.ubitennis.com
+  type: rss
+  feed_url: https://www.ubitennis.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: it
+  country: IT
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: times-of-malta-sport
+  name: Times of Malta Sport
+  site: https://timesofmalta.com/news/sport
+  type: rss
+  feed_url: https://sport.timesofmalta.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: MT
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: sport-es
+  name: Sport
+  site: https://www.sport.es
+  type: rss
+  feed_url: https://www.sport.es/es/rss/last-news/news.xml
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: site HTTP 406
+- id: relevo
+  name: Relevo
+  site: https://www.relevo.com
+  type: rss
+  feed_url: https://www.relevo.com/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: estadio-deportivo
+  name: Estadio Deportivo
+  site: https://www.estadiodeportivo.com
+  type: rss
+  feed_url: https://www.estadiodeportivo.com/sitemaps/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: a-bola
+  name: A Bola
+  site: https://www.abola.pt
+  type: rss
+  feed_url: https://www.abola.pt/rss-articles.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-PT
+  country: PT
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: o-jogo
+  name: O Jogo
+  site: https://www.ojogo.pt
+  type: rss
+  feed_url: https://www.ojogo.pt/rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: pt-PT
+  country: PT
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: maisfutebol
+  name: Maisfutebol
+  site: https://maisfutebol.iol.pt
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: pt-PT
+  country: PT
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: sport1
+  name: SPORT1
+  site: https://www.sport1.de
+  type: rss
+  feed_url: https://www.sport1.de/news.rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: de
+  country: DE
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: 11freunde
+  name: 11FREUNDE
+  site: https://11freunde.de
+  type: rss
+  feed_url: https://www.11freunde.de/aktuelles/index.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: de
+  country: DE
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: sportbild
+  name: SPORT BILD
+  site: https://sportbild.bild.de
+  type: rss
+  feed_url: http://sportbild.bild.de/rss/vw-startseite/vw-startseite-45028186,sort=1,view=rss2.sport.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: de
+  country: DE
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: orf-sport
+  name: ORF Sport
+  site: https://sport.orf.at
+  type: rss
+  feed_url: https://rss.orf.at/sport.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: de
+  country: AT
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: laola1
+  name: LAOLA1
+  site: https://www.laola1.at
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: de
+  country: AT
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: derstandard-sport
+  name: Der Standard Sport
+  site: https://www.derstandard.at/sport
+  type: rss
+  feed_url: https://www.derstandard.at/rss/sport
+  status: ok
+  tier: 2
+  paywall: false
+  lang: de
+  country: AT
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: kurier-sport
+  name: Kurier Sport
+  site: https://kurier.at/sport
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: de
+  country: AT
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: nos-sport
+  name: NOS Sport
+  site: https://nos.nl/sport
+  type: rss
+  feed_url: https://feeds.nos.nl/nossportalgemeen
+  status: ok
+  tier: 1
+  paywall: false
+  lang: nl
+  country: NL
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: voetbal-international
+  name: Voetbal International
+  site: https://www.vi.nl
+  type: rss
+  feed_url: https://www.vi.nl/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: nl
+  country: NL
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: voetbalzone
+  name: Voetbalzone
+  site: https://www.voetbalzone.nl
+  type: rss
+  feed_url: https://feeds.footballco.com/vz/feed/ce3iomiqfw9iej21
+  status: ok
+  tier: 2
+  paywall: false
+  lang: nl
+  country: NL
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: wielerflits
+  name: WielerFlits
+  site: https://www.wielerflits.nl
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: nl
+  country: NL
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: sportbladet
+  name: Sportbladet (Aftonbladet)
+  site: https://www.aftonbladet.se/sportbladet
+  type: rss
+  feed_url: https://rss.aftonbladet.se/rss2/small/pages/sections/sportbladet/
+  status: ok
+  tier: 1
+  paywall: true
+  lang: sv
+  country: SE
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: expressen-sport
+  name: Expressen Sport
+  site: https://www.expressen.se/sport/
+  type: rss
+  feed_url: https://feeds.expressen.se/sport/
+  status: ok
+  tier: 2
+  paywall: true
+  lang: sv
+  country: SE
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: svt-sport
+  name: SVT Sport
+  site: https://www.svt.se/sport/
+  type: rss
+  feed_url: https://www.svt.se/sport/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: sv
+  country: SE
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: dr-sporten
+  name: DR Sporten
+  site: https://www.dr.dk/sporten
+  type: rss
+  feed_url: https://www.dr.dk/nyheder/service/feeds/sporten
+  status: ok
+  tier: 1
+  paywall: false
+  lang: da
+  country: DK
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: tipsbladet
+  name: Tipsbladet
+  site: https://www.tipsbladet.dk
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: da
+  country: DK
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: bold-dk
+  name: bold.dk
+  site: https://www.bold.dk
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: da
+  country: DK
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: nrk-sport
+  name: NRK Sport
+  site: https://www.nrk.no/sport/
+  type: rss
+  feed_url: https://www.nrk.no/sport/toppsaker.rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: 'no'
+  country: 'NO'
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: vg-sport
+  name: VG Sporten
+  site: https://www.vg.no/sport
+  type: rss
+  feed_url: https://www.vg.no/rss/feed/?categories=sport
+  status: ok
+  tier: 2
+  paywall: true
+  lang: 'no'
+  country: 'NO'
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: yle-urheilu
+  name: Yle Urheilu
+  site: https://yle.fi/urheilu
+  type: rss
+  feed_url: https://yle.fi/rss/urheilu
+  status: ok
+  tier: 1
+  paywall: false
+  lang: fi
+  country: FI
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: iltalehti-urheilu
+  name: Iltalehti Urheilu
+  site: https://www.iltalehti.fi/urheilu
+  type: rss
+  feed_url: https://www.iltalehti.fi/rss/urheilu.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fi
+  country: FI
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: ruv-ithrottir
+  name: RÚV Íþróttir
+  site: https://www.ruv.is/ithrottir
+  type: rss
+  feed_url: https://www.ruv.is/rss/ithrottir
+  status: ok
+  tier: 2
+  paywall: false
+  lang: is
+  country: IS
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: err-sport
+  name: ERR Sport
+  site: https://sport.err.ee
+  type: rss
+  feed_url: https://sport.err.ee/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: et
+  country: EE
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: lsm-sports
+  name: LSM Sports
+  site: https://www.lsm.lv/sports/
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: lv
+  country: LV
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: 15min-sportas
+  name: 15min Sportas
+  site: https://www.15min.lt/sportas
+  type: rss
+  feed_url: https://www.15min.lt/rss/sportas
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: lt
+  country: LT
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: przeglad-sportowy
+  name: Przegląd Sportowy
+  site: https://przegladsportowy.onet.pl
+  type: rss
+  feed_url: https://przegladsportowy.onet.pl/.feed
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pl
+  country: PL
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: sportowe-fakty
+  name: WP SportoweFakty
+  site: https://sportowefakty.wp.pl
+  type: rss
+  feed_url: https://sportowefakty.wp.pl/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pl
+  country: PL
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: sport-pl
+  name: Sport.pl
+  site: https://www.sport.pl
+  type: rss
+  feed_url: https://www.sport.pl/pub/rss/sport.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pl
+  country: PL
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: isport
+  name: iSport.cz
+  site: https://isport.blesk.cz
+  type: rss
+  feed_url: https://isport.blesk.cz/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: cs
+  country: CZ
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: ct-sport
+  name: ČT sport
+  site: https://sport.ceskatelevize.cz
+  type: rss
+  feed_url: https://sport.ceskatelevize.cz/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: cs
+  country: CZ
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: idnes-sport
+  name: iDNES Sport
+  site: https://www.idnes.cz/sport
+  type: rss
+  feed_url: https://servis.idnes.cz/rss.aspx?c=sport
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: cs
+  country: CZ
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: sport-sk
+  name: Šport.sk
+  site: https://sport.sk
+  type: rss
+  feed_url: https://sport.aktuality.sk/api/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: sk
+  country: SK
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: nemzeti-sport
+  name: Nemzeti Sport
+  site: https://www.nemzetisport.hu
+  type: rss
+  feed_url: https://www.nemzetisport.hu/publicapi/hu/rss/nso/articles
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: hu
+  country: HU
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: gsp-ro
+  name: Gazeta Sporturilor
+  site: https://www.gsp.ro
+  type: rss
+  feed_url: https://www.gsp.ro/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: ro
+  country: RO
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: prosport
+  name: ProSport
+  site: https://www.prosport.ro
+  type: rss
+  feed_url: https://www.prosport.ro/feed
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: ro
+  country: RO
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: sportal-bg
+  name: Sportal.bg
+  site: https://www.sportal.bg
+  type: rss
+  feed_url: https://www.sportal.bg/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: bg
+  country: BG
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: ekipa24
+  name: Ekipa24
+  site: https://ekipa.svet24.si
+  type: rss
+  feed_url: https://ekipa.svet24.si/rss/site.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: sl
+  country: SI
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: sportske-novosti
+  name: Sportske novosti
+  site: https://sportske.jutarnji.hr
+  type: rss
+  feed_url: https://sportske.jutarnji.hr/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: hr
+  country: HR
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: index-sport
+  name: Index.hr Sport
+  site: https://www.index.hr/sport
+  type: rss
+  feed_url: https://www.index.hr/rss/sport
+  status: ok
+  tier: 2
+  paywall: false
+  lang: hr
+  country: HR
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: sportski-zurnal
+  name: Sportski žurnal
+  site: https://zurnal.rs
+  type: rss
+  feed_url: https://zurnal.rs/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: sr
+  country: RS
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: gazzetta-gr
+  name: Gazzetta.gr
+  site: https://www.gazzetta.gr
+  type: rss
+  feed_url: https://www.gazzetta.gr/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: el
+  country: GR
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: sport24-gr
+  name: Sport24
+  site: https://www.sport24.gr
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: el
+  country: GR
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: sdna
+  name: SDNA
+  site: https://www.sdna.gr
+  type: rss
+  feed_url: https://www.sdna.gr/rss.xml
+  status: dead
+  tier: 2
+  paywall: false
+  lang: el
+  country: GR
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2021-04-02'
+  note: 'stale feed: newest item 2021-04-02'
+- id: philenews-sport
+  name: Philenews Sport
+  site: https://www.philenews.com/athlitika/
+  type: rss
+  feed_url: https://www.philenews.com/athlitika/feed
+  status: dead
+  tier: 3
+  paywall: false
+  lang: el
+  country: CY
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-08-17'
+  note: 'stale feed: newest item 2026-08-17'
+- id: uefa-com
+  name: UEFA.com
+  site: https://www.uefa.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: atp-tour
+  name: ATP Tour
+  site: https://www.atptour.com
+  type: rss
+  feed_url: https://www.atptour.com/en/media/rss-feed/xml-feed
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: wta-tennis
+  name: WTA
+  site: https://www.wtatennis.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: tennis-com
+  name: Tennis.com
+  site: https://www.tennis.com
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: en
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: tennis365
+  name: Tennis365
+  site: https://www.tennis365.com
+  type: rss
+  feed_url: https://www.tennis365.com/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: cycling-weekly
+  name: Cycling Weekly
+  site: https://www.cyclingweekly.com
+  type: rss
+  feed_url: https://www.cyclingweekly.com/feeds/all
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: escape-collective
+  name: Escape Collective
+  site: https://escapecollective.com
+  type: rss
+  feed_url: https://escapecollective.com/feed/
+  status: ok
+  tier: 3
+  paywall: true
+  lang: en
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: racefans
+  name: RaceFans
+  site: https://www.racefans.net
+  type: rss
+  feed_url: https://www.racefans.net/feed/
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: motorsport-week
+  name: Motorsport Week
+  site: https://www.motorsportweek.com
+  type: rss
+  feed_url: https://www.motorsportweek.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: f1i
+  name: F1i.com
+  site: https://f1i.com
+  type: rss
+  feed_url: https://f1i.com/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: motogp-com
+  name: MotoGP.com
+  site: https://www.motogp.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  route:
+  - eu-sports
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found

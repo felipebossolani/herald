@@ -62,7 +62,7 @@ def test_Should_CoverCentralBanksAndThePacific_When_ScoringOceania(cats):
 
 
 def test_Should_SelectOceania_When_UsingTheOceaniaGroupOrIds(cats):
-    assert sorted(resolve(["oceania"], cats)) == sorted(OCEANIA)
+    assert sorted(resolve(["oceania"], cats)) == sorted([*OCEANIA, "oceania-sports"])
     assert resolve(["oceania-economy apac-economy"], cats) == ["oceania-economy", "apac-economy"]
     listing = render_list(cats, ["oceania-economy"], "en")
     assert "Oceania" in listing and "Oceania Economy" in listing
@@ -80,7 +80,7 @@ def test_Should_FollowOceania_When_OnboardingWithCategoriesFlag(tmp_path, monkey
         main(["--config", cfg_path, "init", "--provider", "none", "--categories", "oceania"]) == 0
     )
     out = capsys.readouterr().out
-    assert "categories (2)" in out
+    assert "categories (3)" in out
     assert int(out.split("sources to fetch:")[1].split()[0]) >= 25
 
 

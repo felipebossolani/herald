@@ -66,7 +66,9 @@ Sources live in `sources/*.yaml`, grouped by region and topic. The catalog inclu
   and Suriname (Dutch), with more Argentine, Chilean, Colombian, Peruvian and Uruguayan
   outlets and the official sources that publish a feed, routed to the `latam-*` profiles
   (`sources/latam-south.yaml`);
-- sports outlets from the three regions;
+- sports outlets from Brazil, the US and Europe (`sources/sports.yaml`), plus Latin America,
+  Canada, Australia and New Zealand, European national leagues, tennis, cycling and motorsport
+  (`sources/sports-world.yaml`);
 - science, health, climate and energy, culture and startup/VC outlets, Brazilian and global
   (`sources/topics.yaml`);
 - communities.

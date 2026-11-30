@@ -70,7 +70,7 @@ Turn on as many of the 12 channels as you like; each one picks its own languages
 
 ## Why Herald
 
-- **Brazil first, the world too.** 38 categories across Brazil, Latin America, the US, Europe,
+- **Brazil first, the world too.** 40 categories across Brazil, Latin America, the US, Europe,
   Asia-Pacific, Oceania, the Middle East and Africa, Canada and the world, plus science, health,
   climate, culture and startups. About 1,090 sources are catalogued, from newsrooms to BCB, IBGE,
   CVM, the SEC and the Fed; about 690 of them are fetched by default.

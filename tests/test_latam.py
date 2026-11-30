@@ -56,7 +56,7 @@ def test_Should_TellTheScorerToWeighBrazilRelevance(cats):
 
 
 def test_Should_SelectLatam_When_UsingTheLatamGroupOrIds(cats):
-    assert resolve(["latam"], cats) == LATAM
+    assert resolve(["latam"], cats) == sorted([*LATAM, "latam-sports"])
     assert resolve(["latam-tech br-markets"], cats) == ["latam-tech", "br-markets"]
     listing = render_list(cats, ["latam-politics"], "en")
     assert "Latin America" in listing and "Latin America Politics" in listing
@@ -66,7 +66,7 @@ def test_Should_SelectLatam_When_UsingTheLatamGroupOrIds(cats):
 def test_Should_ListLatamRightAfterBrazil(cats):
     order = resolve(["all"], cats)
     brazil = [c for c in order if cats[c].category == "brazil"]
-    assert order[len(brazil) : len(brazil) + 3] == LATAM
+    assert order[len(brazil) : len(brazil) + 4] == sorted([*LATAM, "latam-sports"])
 
 
 def test_Should_FollowLatam_When_OnboardingWithCategoriesFlag(tmp_path, monkeypatch, capsys):
@@ -78,7 +78,7 @@ def test_Should_FollowLatam_When_OnboardingWithCategoriesFlag(tmp_path, monkeypa
     cfg_path = str(tmp_path / "config.json")
     assert main(["--config", cfg_path, "init", "--provider", "none", "--categories", "latam"]) == 0
     out = capsys.readouterr().out
-    assert "categories (3)" in out
+    assert "categories (4)" in out
     assert int(out.split("sources to fetch:")[1].split()[0]) >= 40
 
 
