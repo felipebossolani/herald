@@ -12,7 +12,17 @@ draft 2020-12); configuration is in the README section "Webhook for agents".
 | `X-Herald-Event` | always | `briefing.published` or `run.failed` |
 | `X-Herald-Event-Id` | always | the envelope `id`, also for `markdown`, `text` and `template` bodies |
 | `X-Herald-Signature` | `auth.type: "hmac"` | `t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>." + raw body>` |
+| `webhook-id` | `auth.type: "standard-webhooks"` | the envelope `id` (the same on every retry) |
+| `webhook-timestamp` | `auth.type: "standard-webhooks"` | unix seconds of this attempt |
+| `webhook-signature` | `auth.type: "standard-webhooks"` | `v1,<base64 HMAC-SHA256 of "<webhook-id>.<webhook-timestamp>." + raw body>`, keyed with the base64-decoded part of the `whsec_` secret |
 | `Authorization` | `auth.type: "bearer"` | `Bearer <token>` |
+
+## Body size
+
+With `max_body_bytes` set on the notifier, a body over the cap is not sent as is. Herald sends
+the `markdown` format instead (`{id, type, title, markdown}`): the briefing's header and as many
+whole `## ` sections as fit, then a note ("7 of 12 sections") and a link to the full briefing
+when `site.base_url` is set. If not even that fits, nothing is sent and the run report says so.
 
 ## Receiver checklist
 
@@ -72,10 +82,41 @@ function verify(secret, header, rawBody, toleranceS = 300) {
 With Express, read the raw body with `express.raw({ type: "application/json" })` and pass
 `req.body` (a Buffer) to `verify`.
 
+## Verifying a Standard Webhooks signature
+
+`auth.type: "standard-webhooks"` follows the
+[Standard Webhooks spec](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md),
+so any of its [official libraries](https://github.com/standard-webhooks/standard-webhooks/tree/main/libraries)
+(or a platform that accepts it, such as OpenBot and Hermes) verifies Herald's events. By hand, in
+Python:
+
+```python
+import base64
+import hashlib
+import hmac
+import time
+
+
+def verify(secret: str, headers, body: bytes, tolerance_s: int = 300) -> bool:
+    key = base64.b64decode(secret.removeprefix("whsec_"))
+    msg_id = headers.get("webhook-id", "")
+    ts = headers.get("webhook-timestamp", "")
+    if not msg_id or not ts.isdigit() or abs(time.time() - int(ts)) > tolerance_s:
+        return False
+    mac = hmac.new(key, f"{msg_id}.{ts}.".encode() + body, hashlib.sha256).digest()
+    expected = "v1," + base64.b64encode(mac).decode()
+    return any(
+        hmac.compare_digest(expected, s) for s in headers.get("webhook-signature", "").split()
+    )
+```
+
+Generate a secret with `echo "whsec_$(openssl rand -base64 32)"`.
+
 ## Trying it locally
 
-`herald dev sink` is a small receiver that does all of the above: it checks the signature
-(`--secret`) or bearer token (`--token`), validates envelopes against the schema, prints one
+`herald dev sink` is a small receiver that does all of the above: it checks the HMAC signature
+(`--secret`), the Standard Webhooks signature (`--standard-webhooks-secret`, timing-safe, ±5
+minutes) or the bearer token (`--token`), validates envelopes against the schema, prints one
 line per event and saves each event as `<id>.json` in `--out` (a repeated `id` overwrites the
 same file).
 

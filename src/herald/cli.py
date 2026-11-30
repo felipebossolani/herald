@@ -88,6 +88,10 @@ def build_parser() -> argparse.ArgumentParser:
     dev.add_argument("--port", type=int, default=8787)
     dev.add_argument("--secret", help="require a valid X-Herald-Signature (HMAC)")
     dev.add_argument("--token", help="require Authorization: Bearer <token>")
+    dev.add_argument(
+        "--standard-webhooks-secret",
+        help="require a valid Standard Webhooks signature (whsec_ secret)",
+    )
     dev.add_argument("--out", default="herald-sink", help="directory for received events")
     return p
 
@@ -208,7 +212,14 @@ def main(argv: list[str] | None = None) -> int:
 
         from .devsink import serve
 
-        return serve(args.host, args.port, args.secret, args.token, Path(args.out))
+        return serve(
+            args.host,
+            args.port,
+            args.secret,
+            args.token,
+            Path(args.out),
+            sw_secret=args.standard_webhooks_secret,
+        )
     if args.command in ("init", "categories"):
         from pathlib import Path
 

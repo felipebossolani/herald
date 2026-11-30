@@ -44,6 +44,12 @@ job on your own machine.
   stable `id` for dedupe; per-target `events`, HMAC / bearer / static-header auth, `format`
   (`full`, `markdown`, `text`) or a JSON `template`; timeout and up to 3 retries with backoff on
   5xx/429/network errors. `herald dev sink` is a local receiver for end-to-end tests.
+- Webhook `auth.type: "standard-webhooks"`: `webhook-id` / `webhook-timestamp` /
+  `webhook-signature` per the Standard Webhooks spec with a `whsec_` secret, so OpenBot webhook
+  routines and Hermes routes accept Herald's events (push recipes in `docs/integrations/`).
+  Optional `max_body_bytes` per target: an oversized body falls back to `markdown` cut at a
+  section boundary with a link to the full briefing, or is not sent.
+  `herald dev sink --standard-webhooks-secret` verifies it.
 - An alert goes to the chat channels when a run fails, including a run where the AI provider
   answers no calls.
 - MCP server (`herald-mcp`) with tools for bots (briefing, history search, categories) and for

@@ -12,7 +12,16 @@ from jsonschema import Draft202012Validator
 from herald.devsink import load_schema, make_sink
 from herald.notify import alert_all
 from herald.notify.markup import to_plain_text
-from herald.notify.webhook import TEMPLATE_VARS, WebhookNotifier, sign, verify
+from herald.notify.webhook import (
+    TEMPLATE_VARS,
+    WebhookNotifier,
+    sign,
+    sw_headers,
+    sw_key,
+    sw_sign,
+    sw_verify,
+    verify,
+)
 from herald.pipeline.run import send_failure_alert
 from tests.conftest import make_ctx
 from tests.fakes.webhook import FakeReceiver
@@ -345,3 +354,165 @@ def test_Should_Answer401_When_SinkAuthHeaderHasNonAscii(sink, header):
     conn.request("POST", "/", body=b"{}", headers={header: "t=1,v1=\u00e9\u00e8"})
     assert conn.getresponse().status == 401
     conn.close()
+
+
+# --- Standard Webhooks (symmetric v1) ---
+# Test vectors from the spec's reference Python library:
+# https://github.com/standard-webhooks/standard-webhooks/blob/main/libraries/python/tests/test_webhooks.py
+# (test_sign_function, test_sign_function_binary_payload, test_invalid_signature_raises_error,
+# test_signature_verification_with_unpadded_secret, test_multi_sig_payload_is_valid,
+# test_malformed_signatures_are_skipped, test_valid_signature_with_unknown_version_fails).
+SW_SECRET = "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw"
+SW_MSG_ID = "msg_p5jXN8AQM9LWM0D4loKWxJek"
+SW_TS = 1614265330
+SW_PAYLOAD = b'{"test": 2432232314}'
+SW_SIGNATURE = "v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE="
+SW_BINARY_SIGNATURE = "v1,sEcZ042G8Crqgxbybb3y0eDxQR3TcfYsk11I1XULhSI="
+SW_HEADERS = {"webhook-id": SW_MSG_ID, "webhook-timestamp": str(SW_TS)}
+
+
+def test_Should_MatchSpecTestVectors_When_SigningWithStandardWebhooks():
+    key = sw_key(SW_SECRET)
+    assert sw_sign(key, SW_MSG_ID, SW_TS, SW_PAYLOAD) == SW_SIGNATURE
+    assert sw_sign(key, SW_MSG_ID, SW_TS, bytes(range(256))) == SW_BINARY_SIGNATURE
+    assert sw_key(SW_SECRET.removeprefix("whsec_")) == key  # the prefix is optional
+    assert sw_headers(key, SW_MSG_ID, SW_PAYLOAD, ts=SW_TS) == {
+        **SW_HEADERS,
+        "webhook-signature": SW_SIGNATURE,
+    }
+
+
+@pytest.mark.parametrize(
+    ("unpadded", "padding"),
+    [("MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaS", "="), ("MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSwBr", "==")],
+)
+def test_Should_DecodeSecret_When_Base64PaddingIsMissing(unpadded, padding):
+    assert sw_key("whsec_" + unpadded) == sw_key("whsec_" + unpadded + padding)
+
+
+def test_Should_VerifySpecVector_When_TimestampIsWithinTolerance():
+    headers = {**SW_HEADERS, "webhook-signature": SW_SIGNATURE}
+    assert sw_verify(SW_SECRET, headers, SW_PAYLOAD, now=SW_TS)
+    assert sw_verify(SW_SECRET, headers, SW_PAYLOAD, now=SW_TS + 300)
+    assert not sw_verify(SW_SECRET, headers, SW_PAYLOAD, now=SW_TS + 301)
+    assert not sw_verify(SW_SECRET, headers, SW_PAYLOAD, now=SW_TS - 301)
+    assert not sw_verify(SW_SECRET, headers, SW_PAYLOAD + b" ", now=SW_TS)
+
+
+@pytest.mark.parametrize(
+    ("signature", "ok"),
+    [
+        ("v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OA=", False),  # one char off
+        ("v2," + SW_SIGNATURE[3:], False),  # unknown version
+        (f"v1,Ceo5qEr07ixe2NLpvHk3FH9bwy/WavXrAFQ/9tdO6mc= {SW_SIGNATURE} v2,x", True),
+        ("v1 v1,not-base64! v1,a,b " + SW_SIGNATURE, True),  # malformed entries are skipped
+        ("", False),
+    ],
+)
+def test_Should_CheckEverySignatureEntry_When_HeaderHasAList(signature, ok):
+    headers = {**SW_HEADERS, "webhook-signature": signature}
+    assert sw_verify(SW_SECRET, headers, SW_PAYLOAD, now=SW_TS) is ok
+
+
+@pytest.mark.parametrize("missing", ["webhook-id", "webhook-timestamp", "webhook-signature"])
+def test_Should_RejectSignature_When_StandardHeaderIsMissing(missing):
+    headers = {**SW_HEADERS, "webhook-signature": SW_SIGNATURE}
+    del headers[missing]
+    assert not sw_verify(SW_SECRET, headers, SW_PAYLOAD, now=SW_TS)
+
+
+async def test_Should_SignWithStandardWebhooks_When_AuthTypeIsStandardWebhooks(tmp_path):
+    rx = FakeReceiver(503)
+    n = notifier(tmp_path, rx, auth={"type": "standard-webhooks", "secret": SW_SECRET})
+    assert (await n.send(briefing())).ok
+    assert len(rx.requests) == 2
+    for req in rx.requests:  # the id stays the same across retries
+        assert req.headers["webhook-id"] == req.headers["X-Herald-Event-Id"]
+        assert sw_verify(SW_SECRET, req.headers, req.content)
+        assert "X-Herald-Signature" not in req.headers
+    assert not sw_verify("whsec_" + "A" * 32, rx.requests[0].headers, rx.requests[0].content)
+
+
+@pytest.mark.parametrize("secret", ["not base64!", "whsec_", "${HERALD_SW_SECRET}"])
+async def test_Should_FailWithoutSending_When_StandardWebhooksSecretIsBad(tmp_path, secret):
+    rx = FakeReceiver()
+    n = notifier(tmp_path, rx, auth={"type": "standard-webhooks", "secret": secret})
+    res = await n.send(briefing())
+    assert not res.ok and rx.requests == []
+    assert "whsec_" in res.detail or "not resolved" in res.detail
+
+
+async def test_Should_RedactStandardWebhooksSecret_When_ReceiverEchoesIt(tmp_path):
+    def echo(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(403, text=f"secret {SW_SECRET}")
+
+    ctx = make_ctx(tmp_path, httpx.MockTransport(echo))
+    n = WebhookNotifier(
+        {"url": URL, "auth": {"type": "standard-webhooks", "secret": SW_SECRET}}, ctx
+    )
+    res = await n.send(briefing())
+    assert not res.ok and SW_SECRET not in res.detail
+
+
+# --- max_body_bytes ---
+
+BIG_MD = "# Herald — 30/11\n\nIntro.\n\n" + "\n\n".join(
+    f"## Section {i}\n\n### Story {i}\n\n" + "x" * 3000 for i in range(30)
+)
+
+
+async def test_Should_FallBackToTruncatedMarkdown_When_BodyExceedsMaxBodyBytes(tmp_path):
+    rx = FakeReceiver()
+    n = notifier(tmp_path, rx, max_body_bytes=65536)
+    n.ctx.cfg.site.base_url = "https://me.github.io/herald"
+    res = await n.send(briefing("en", md=BIG_MD))
+    assert res.ok, res.detail
+    req = rx.requests[0]
+    assert len(req.content) <= 65536
+    got = body(req)
+    assert set(got) == {"id", "type", "title", "markdown"}
+    md = got["markdown"]
+    assert md.startswith("# Herald — 30/11\n\nIntro.")
+    assert "[Full briefing](https://me.github.io/herald/2026-11-30.en.html)" in md
+    shown = md.count("## Section ")
+    assert 0 < shown < 30 and f"{shown} of 30 sections" in md
+    assert md.split("\n\n---\n\n")[0].endswith("x" * 3000)  # whole sections only
+
+
+async def test_Should_KeepFullEnvelope_When_BodyFitsMaxBodyBytes(tmp_path):
+    rx = FakeReceiver()
+    assert (await notifier(tmp_path, rx, max_body_bytes=65536).send(briefing())).ok
+    assert body(rx.requests[0])["spec"] == "herald.event/v1"
+
+
+async def test_Should_TruncateWithoutLink_When_BaseUrlIsUnset(tmp_path):
+    rx = FakeReceiver()
+    res = await notifier(tmp_path, rx, max_body_bytes=20000).send(briefing("pt-BR", md=BIG_MD))
+    assert res.ok, res.detail
+    md = body(rx.requests[0])["markdown"]
+    assert "de 30 seções" in md and "](" not in md
+    assert len(rx.requests[0].content) <= 20000
+
+
+async def test_Should_FailWithoutSending_When_EvenTruncatedBodyIsTooLarge(tmp_path):
+    rx = FakeReceiver()
+    res = await notifier(tmp_path, rx, max_body_bytes=200).send(briefing(md=BIG_MD))
+    assert not res.ok and "max_body_bytes 200" in res.detail and "not sent" in res.detail
+    assert rx.requests == []
+
+
+async def test_Should_VerifyStandardWebhooks_When_SinkHasSecret(tmp_path, sink):
+    url, lines = sink(sw_secret=SW_SECRET)
+    auth = {"type": "standard-webhooks", "secret": SW_SECRET}
+    assert (await live_notifier(tmp_path, url, auth=auth).send(briefing())).ok
+    assert lines[0].startswith("briefing.published evt_")
+    bad = {"type": "standard-webhooks", "secret": "whsec_" + "B" * 32}
+    res = await live_notifier(tmp_path, url, auth=bad).send(briefing())
+    assert not res.ok and "HTTP 401" in res.detail and "Standard Webhooks" in lines[-1]
+    res = await live_notifier(tmp_path, url, secret="k").send(briefing())
+    assert not res.ok and "HTTP 401" in res.detail
+
+
+def test_Should_RefuseToStart_When_SinkStandardWebhooksSecretIsMalformed(tmp_path):
+    with pytest.raises(ValueError, match="whsec_"):
+        make_sink(port=0, out=tmp_path / "sink", sw_secret="whsec_")

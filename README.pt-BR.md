@@ -356,6 +356,9 @@ Cada entrega (`"format": "full"`, o padrão) é um envelope:
   levam o tipo e o id em qualquer formato.
 - **Autenticação:** `{"type": "hmac", "secret": ...}` adiciona
   `X-Herald-Signature: t=<ts>,v1=<hex>`, um HMAC-SHA256 de `"<ts>." + body`;
+  `{"type": "standard-webhooks", "secret": "whsec_..."}` assina conforme o
+  [Standard Webhooks](https://www.standardwebhooks.com/) (`webhook-id` = o `id` do evento,
+  `webhook-timestamp`, `webhook-signature: v1,<base64>`), aceito pelo OpenBot e pelo Hermes;
   `{"type": "bearer", "token": ...}` envia `Authorization: Bearer <token>`; `headers` adiciona
   cabeçalhos fixos. Os valores vêm do `.env` como `${VAR}`. Se algum ainda for um `${VAR}` não
   resolvido, nada é enviado e o relatório da execução diz qual variável falta. Um `secret` no
@@ -367,6 +370,10 @@ Cada entrega (`"format": "full"`, o padrão) é um envelope:
   fica como está (escreva `$date`, não `${date}`, que é lido como variável de ambiente). O
   resultado precisa ser JSON válido, senão a entrega falha. `$url` e `data.url` apontam para a página do briefing
   quando `site.base_url` está definido.
+- **Limite de tamanho:** `max_body_bytes` (opcional, por destino; o OpenBot aceita 65536). Um
+  corpo maior vai no formato `markdown`, cortado no limite de uma seção e terminando com um link
+  para o briefing completo quando `site.base_url` está definido; se nem assim couber, nada é
+  enviado e o relatório da execução diz por quê.
 - **Entrega:** `timeout_s` (padrão 10). Até 3 novas tentativas com espera exponencial (2, 4,
   8 s, ou o `Retry-After` do receptor) em 5xx, 429 e erros de rede; nunca em outros 4xx.
   Redirecionamentos não são seguidos: um 3xx conta como falha. Falhas
@@ -381,7 +388,8 @@ uv run herald dev sink --port 8787 --secret "$HERALD_WEBHOOK_SECRET" --out heral
 # HERALD_WEBHOOK_URL=http://127.0.0.1:8787/ no .env, depois: uv run herald
 ```
 
-Ele confere a assinatura (ou `--token` para bearer), valida o envelope, imprime uma linha por
+Ele confere a assinatura (`--standard-webhooks-secret` para Standard Webhooks, `--token` para
+bearer), valida o envelope, imprime uma linha por
 evento e salva cada um como JSON em `--out`.
 
 Receitas passo a passo para plataformas de agentes (OpenBot, Hermes, OpenClaw, Claude Desktop /
@@ -437,7 +445,7 @@ herald sources validate [--only ID] [--status unchecked]     # rechecar feeds, a
 herald sources report                                        # regerar docs/sources-report.md
 herald sources health [--runs 14] [--apply]                  # instáveis vs mortas; --apply marca mortas
 herald subscribers add|confirm|unsubscribe|list|export|delete|prune [EMAIL|TOKEN]
-herald dev sink [--port 8787] [--secret S | --token T] [--out DIR]  # receptor local de webhook
+herald dev sink [--port 8787] [--secret S | --standard-webhooks-secret S | --token T] [--out DIR]  # receptor local de webhook
 ```
 
 Notícias já publicadas não se repetem nos dias seguintes. `herald --hours 12` é atalho para
