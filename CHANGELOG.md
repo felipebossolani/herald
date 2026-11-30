@@ -72,6 +72,9 @@ job on your own machine.
   `formatted_body`, split under the event size limit, with a transaction id per day, language
   and part so retries never post twice; retries on 429 (`Retry-After` / `retry_after_ms`), 5xx
   and network errors. Gets run-failure alerts by default.
+- Phone push through ntfy (ntfy.sh or self-hosted, optional access token) and Pushover: date,
+  story count, top 3 headlines and a link to the day's page when `site.base_url` is set.
+  Run-failure alerts by default, at a higher priority.
 - An alert goes to the chat channels when a run fails, including a run where the AI provider
   answers no calls.
 - `herald notify preview` prints the exact requests (or emails) each channel would send for the

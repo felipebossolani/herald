@@ -168,11 +168,14 @@ escolhe seus próprios `languages`.
 | `webhook` | Eventos JSON versionados para qualquer plataforma de agentes ou serviço seu ([abaixo](#webhook-para-agentes)) | `url`, `auth`, `headers`, `events`, `format`/`template` |
 | `whatsapp` | Um template aprovado (data, número de notícias, 3 principais manchetes, link opcional) ou o texto completo, pela Cloud API oficial da Meta ([abaixo](#whatsapp-cloud-api-oficial)) | `phone_number_id`, `access_token`, `recipients`, `template`, `mode` |
 | `matrix` | Uma mensagem numa sala de qualquer homeserver, formatada em HTML, dividida abaixo do limite de tamanho de evento ([abaixo](#matrix)) | `homeserver`, `access_token`, `room_id` |
+| `ntfy` | Um push no celular: data, número de notícias, 3 principais manchetes, link para a página ([abaixo](#push-no-celular-ntfy-e-pushover)) | `server`, `topic`, `token`, `priority` |
+| `pushover` | O mesmo push pelo Pushover ([abaixo](#push-no-celular-ntfy-e-pushover)) | `token`, `user`, `device`, `priority` |
 | site estático | Páginas HTML mais RSS, Atom e JSON Feed por idioma ([abaixo](#site-estático-e-feeds)) | `site.enabled`, `base_url`, `feed_days` |
 
 **Quando uma execução falha**, você recebe um aviso curto em vez de silêncio: os canais Telegram,
-Slack, Discord e Matrix ligados recebem o erro e o caminho do relatório da execução (no
-Telegram, só o `chat_id`, nunca os assinantes do bot), e cada webhook
+Slack, Discord, Matrix, ntfy e Pushover ligados recebem o erro (os canais de push com prioridade
+mais alta) e o caminho do relatório da execução (no Telegram, só o `chat_id`, nunca os
+assinantes do bot), e cada webhook
 recebe um evento `run.failed` (tire-o dos `events` dele para não receber). O email (seus
 assinantes) e o WhatsApp nunca recebem avisos, a menos que você coloque `"alerts": true` neles
 (no WhatsApp, veja a ressalva das 24 horas [abaixo](#whatsapp-cloud-api-oficial)); use
@@ -428,6 +431,57 @@ criptografia. O Matrix recebe avisos de falha por padrão
 (`"alerts": false` desliga). Salas criptografadas não são suportadas: use uma sala sem
 criptografia de ponta a ponta. Para testar com um homeserver local, veja
 [`docs/matrix.md`](docs/matrix.md).
+
+### Push no celular (ntfy e Pushover)
+
+A opção mais leve: um push curto por idioma quando o briefing fica pronto, como
+"Seu Herald de segunda-feira, 30 de novembro de 2026 está pronto" com o número de notícias e as 3
+principais manchetes. Com `site.base_url` definido, tocar nele abre a página do dia.
+
+**ntfy.** Instale o app do ntfy, assine um tópico e coloque o mesmo tópico no bloco `ntfy`. No
+servidor público (`https://ntfy.sh`, o padrão) qualquer pessoa que saiba o nome do tópico pode
+lê-lo, então escolha um nome longo e aleatório e guarde-o no `.env`. Para o seu próprio
+servidor, defina `server` e, se ele exigir login, um access token (`tk_...`) em `NTFY_TOKEN`. O
+Herald envia JSON para a raiz do servidor (`topic`, `title`, `message`, `click`, `tags`,
+`priority`).
+
+```
+NTFY_TOPIC=herald-7f3a9c2e1b
+NTFY_TOKEN=
+```
+```json
+{
+  "type": "ntfy", "enabled": true, "languages": ["pt-BR"],
+  "server": "https://ntfy.sh", "topic": "${NTFY_TOPIC}", "token": "${NTFY_TOKEN:-}",
+  "priority": 3, "alert_priority": 4
+}
+```
+
+**Pushover.** Crie uma aplicação em [pushover.net](https://pushover.net/apps/build) para obter
+um API token e copie a sua user key no painel (os dois têm 30 letras e dígitos). O Herald envia
+para `https://api.pushover.net/1/messages.json` o título, a mensagem (cortada em 1024
+caracteres) e, com `site.base_url`, o link da página. `device` limita o push a um dos seus
+aparelhos, e `sound` escolhe o som.
+
+```
+PUSHOVER_TOKEN=azGDORePK8gMaC0QOYAMyEEuzJnyUi
+PUSHOVER_USER=uQiRzpo4DXghDmr9QzzfQu27cmVRsG
+```
+```json
+{
+  "type": "pushover", "enabled": true, "languages": ["pt-BR"],
+  "token": "${PUSHOVER_TOKEN}", "user": "${PUSHOVER_USER}", "priority": 0, "alert_priority": 1
+}
+```
+
+Os dois recebem avisos de falha por padrão, com `alert_priority` (ntfy `4`, alta; Pushover `1`,
+alta); `"alerts": false` desliga. A prioridade de emergência do Pushover (`2`) não é usada,
+porque exige confirmação de recebimento. Respostas 5xx e falhas de conexão são tentadas de novo
+no máximo duas vezes (o Pushover espera pelo menos 5 segundos, como a API dele pede), e o 429 do
+ntfy também, respeitando `Retry-After`. O 429 do Pushover significa que a cota mensal acabou,
+então não é repetido. Um timeout depois que o pedido saiu não é repetido, para ninguém receber o
+push duas vezes, e redirecionamentos nunca são seguidos. Tokens, chaves e o tópico do ntfy ficam
+fora dos logs e relatórios.
 
 ### Assinantes por email
 
@@ -852,7 +906,7 @@ padrões, está em `src/herald/config.py`.
 | `output` | Idiomas (`["pt-BR", "en"]`) e o idioma principal |
 | `history` | Janela para não repetir notícias e retenção |
 | `calendars` | Provedores da agenda, datas do Copom, eventos manuais |
-| `site` | Site estático em HTML e feeds; `base_url` (a URL pública dele) liga os feeds e aponta os eventos do webhook e o botão do WhatsApp para cada página; `feed_days` |
+| `site` | Site estático em HTML e feeds; `base_url` (a URL pública dele) liga os feeds e aponta os eventos do webhook, o botão do WhatsApp e as notificações push para cada página; `feed_days` |
 | `notifiers` | Canais de entrega |
 
 ## Servidor MCP

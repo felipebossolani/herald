@@ -38,6 +38,8 @@ not stored. The update offset kept in `herald.db` is a counter, not personal dat
 Herald does not use tracking pixels, click tracking, or third-party analytics. Slack, Discord, Matrix,
 webhook and the Telegram `chat_id` delivery go to channels the operator controls and store no
 subscriber data.
+Push notifications (ntfy, Pushover) carry only the date, the story count and three headlines;
+they pass through the ntfy server (ntfy.sh unless self-hosted) or Pushover under their own terms.
 
 WhatsApp recipients are phone numbers the operator lists in `config.json`; Herald stores them
 nowhere else and masks them in logs and run reports. Messages go through Meta's WhatsApp
