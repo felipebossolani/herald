@@ -391,6 +391,7 @@ herald/
 │   ├── tech-ai.yaml     global.yaml      communities.yaml
 │   ├── apac.yaml                  # Asia-Pacific: English-language editions + central banks
 │   ├── mea.yaml                   # Middle East and Africa: news, energy, fintech + central banks
+│   ├── europe-southeast.yaml      # Western Balkans, Greece, Cyprus: press + official feeds
 │   └── topics.yaml                # science, health, climate/energy, culture, startups/VC
 ├── src/herald/
 │   ├── cli.py                     # argparse: run, history, runs, sources, subscribers, bot, notify preview|send, dev sink

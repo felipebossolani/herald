@@ -16,6 +16,11 @@ Sources live in `sources/*.yaml`, grouped by region and topic. The catalog inclu
   South Africa, Nigeria and Kenya, fintech and startup press, and the Central Bank of Kenya
   (`sources/mea.yaml`; paywalled outlets such as Haaretz and Al-Monitor are used for headline and
   lede only);
+- Western Balkans, Greece and Cyprus: national press in Greek, Serbian, Bosnian, Macedonian and
+  Albanian, English-language outlets, business press and the official feeds that exist (central
+  bank, statistics office, government) for Serbia, Bosnia and Herzegovina, Montenegro, North
+  Macedonia, Albania, Kosovo, Greece and Cyprus, routed to the `eu-*` profiles
+  (`sources/europe-southeast.yaml`; Kathimerini and Phileleftheros are headline and lede only);
 - official data from central banks, statistics offices and regulators;
 - Latin American papers of record, economic press, central banks and statistics offices of
   Argentina, Mexico, Chile, Colombia, Peru and Uruguay, plus regional outlets
