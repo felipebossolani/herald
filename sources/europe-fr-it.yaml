@@ -1,0 +1,1502 @@
+- id: les-echos
+  name: Les Echos
+  site: https://www.lesechos.fr
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: true
+  lang: fr
+  country: FR
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: le-parisien
+  name: Le Parisien
+  site: https://www.leparisien.fr
+  type: rss
+  feed_url: https://feeds.leparisien.fr/leparisien/rss
+  status: ok
+  tier: 2
+  paywall: true
+  lang: fr
+  country: FR
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: feed has no dates
+- id: la-croix
+  name: La Croix
+  site: https://www.la-croix.com
+  type: rss
+  feed_url: https://www.la-croix.com/RSS/UNIVERS
+  status: ok
+  tier: 2
+  paywall: true
+  lang: fr
+  country: FR
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: l-humanite
+  name: L'Humanité
+  site: https://www.humanite.fr
+  type: rss
+  feed_url: https://www.humanite.fr/feed
+  status: ok
+  tier: 2
+  paywall: true
+  lang: fr
+  country: FR
+  route:
+  - eu-politics
+  spectrum: left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: l-opinion
+  name: L'Opinion
+  site: https://www.lopinion.fr
+  type: rss
+  feed_url: https://www.lopinion.fr/index.rss
+  status: ok
+  tier: 2
+  paywall: true
+  lang: fr
+  country: FR
+  route:
+  - eu-politics
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: le-point
+  name: Le Point
+  site: https://www.lepoint.fr
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: true
+  lang: fr
+  country: FR
+  route:
+  - eu-politics
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: l-express
+  name: L'Express
+  site: https://www.lexpress.fr
+  type: rss
+  feed_url: https://www.lexpress.fr/arc/outboundfeeds/rss/alaune.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: fr
+  country: FR
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: ouest-france
+  name: Ouest-France
+  site: https://www.ouest-france.fr
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: fr
+  country: FR
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: 20-minutes-fr
+  name: 20 Minutes
+  site: https://www.20minutes.fr
+  type: rss
+  feed_url: https://www.20minutes.fr/feeds/rss-une.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: FR
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: public-senat
+  name: Public Sénat
+  site: https://www.publicsenat.fr
+  type: rss
+  feed_url: https://www.publicsenat.fr/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: FR
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: bfm-business
+  name: BFM Business
+  site: https://www.bfmtv.com/economie/
+  type: rss
+  feed_url: https://www.bfmtv.com/rss/economie/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: FR
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: challenges
+  name: Challenges
+  site: https://www.challenges.fr
+  type: rss
+  feed_url: https://www.challenges.fr/rss.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: fr
+  country: FR
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: l-usine-nouvelle
+  name: L'Usine Nouvelle
+  site: https://www.usinenouvelle.com
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: true
+  lang: fr
+  country: FR
+  route:
+  - eu-economy
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: numerama
+  name: Numerama
+  site: https://www.numerama.com
+  type: rss
+  feed_url: https://www.numerama.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: FR
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: 01net
+  name: 01net
+  site: https://www.01net.com
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: fr
+  country: FR
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: journal-du-net
+  name: Journal du Net
+  site: https://www.journaldunet.com
+  type: rss
+  feed_url: https://www.journaldunet.com/rss/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: FR
+  route:
+  - global-tech-ai
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: maddyness
+  name: Maddyness
+  site: https://www.maddyness.com
+  type: rss
+  feed_url: https://www.maddyness.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: FR
+  route:
+  - global-tech-ai
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: banque-de-france
+  name: Banque de France
+  site: https://www.banque-france.fr/fr
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: fr
+  country: FR
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: insee
+  name: Insee - Informations rapides
+  site: https://www.insee.fr/fr/accueil
+  type: rss
+  feed_url: https://www.insee.fr/fr/flux/1
+  status: ok
+  tier: 1
+  paywall: false
+  lang: fr
+  country: FR
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: amf-france
+  name: AMF (Autorité des marchés financiers)
+  site: https://www.amf-france.org/fr
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: fr
+  country: FR
+  route:
+  - eu-regulatory
+  - eu-markets
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: vie-publique
+  name: Vie-publique.fr
+  site: https://www.vie-publique.fr
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: fr
+  country: FR
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: elysee
+  name: Élysée - Actualités
+  site: https://www.elysee.fr
+  type: rss
+  feed_url: https://www.elysee.fr/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: FR
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-29'
+- id: le-soir
+  name: Le Soir
+  site: https://www.lesoir.be
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: true
+  lang: fr
+  country: BE
+  route:
+  - eu-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: rtbf-info
+  name: RTBF Info
+  site: https://www.rtbf.be/info
+  type: rss
+  feed_url: https://rss.rtbf.be/article/rss/highlight_rtbf_info.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: fr
+  country: BE
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: la-libre
+  name: La Libre Belgique
+  site: https://www.lalibre.be
+  type: rss
+  feed_url: https://www.lalibre.be/arc/outboundfeeds/rss/?outputType=xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: fr
+  country: BE
+  route:
+  - eu-politics
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: l-echo
+  name: L'Echo
+  site: https://www.lecho.be
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: true
+  lang: fr
+  country: BE
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: de-tijd
+  name: De Tijd
+  site: https://www.tijd.be
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: true
+  lang: nl
+  country: BE
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: de-standaard
+  name: De Standaard
+  site: https://www.standaard.be
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: true
+  lang: nl
+  country: BE
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: brussels-times
+  name: The Brussels Times
+  site: https://www.brusselstimes.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: BE
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: nbb
+  name: National Bank of Belgium
+  site: https://www.nbb.be/fr
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: fr
+  country: BE
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: statbel
+  name: Statbel
+  site: https://statbel.fgov.be/fr
+  type: rss
+  feed_url: https://statbel.fgov.be/fr/rss.xml
+  status: dead
+  tier: 2
+  paywall: false
+  lang: fr
+  country: BE
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2022-06-15'
+  note: 'stale feed: newest item 2022-06-15'
+- id: rtl-today
+  name: RTL Today (Luxembourg)
+  site: https://today.rtl.lu
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: LU
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: lessentiel
+  name: L'essentiel
+  site: https://www.lessentiel.lu/fr
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: fr
+  country: LU
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: luxemburger-wort
+  name: Luxemburger Wort
+  site: https://www.wort.lu
+  type: rss
+  feed_url: https://www.wort.lu/rss
+  status: ok
+  tier: 1
+  paywall: true
+  lang: de
+  country: LU
+  route:
+  - eu-politics
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: luxembourg-times
+  name: Luxembourg Times
+  site: https://www.luxtimes.lu
+  type: rss
+  feed_url: https://www.luxtimes.lu/rss
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: LU
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: paperjam
+  name: Paperjam
+  site: https://paperjam.lu
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: fr
+  country: LU
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: virgule
+  name: Virgule.lu
+  site: https://www.virgule.lu
+  type: rss
+  feed_url: https://www.virgule.lu/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: LU
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: gouvernement-lu
+  name: Gouvernement du Luxembourg - Actualités
+  site: https://gouvernement.lu/fr/actualites/toutes_actualites.html
+  type: rss
+  feed_url: https://gouvernement.lu/fr/actualites/toutes_actualites.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: LU
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: bcl
+  name: Banque centrale du Luxembourg
+  site: https://www.bcl.lu/fr
+  type: rss
+  feed_url: https://www.bcl.lu/fr/support/rss/00_rssfeed.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: LU
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: srf-news
+  name: SRF News
+  site: https://www.srf.ch/news
+  type: rss
+  feed_url: https://www.srf.ch/news/bnf/rss/1646
+  status: ok
+  tier: 1
+  paywall: false
+  lang: de
+  country: CH
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: rts-info
+  name: RTS Info
+  site: https://www.rts.ch/info
+  type: rss
+  feed_url: https://www.rts.ch/info/?format=rss/news
+  status: ok
+  tier: 1
+  paywall: false
+  lang: fr
+  country: CH
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: rsi-news
+  name: RSI News
+  site: https://www.rsi.ch/info
+  type: rss
+  feed_url: https://www.rsi.ch/info/?f=rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: it
+  country: CH
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: swissinfo-fr
+  name: Swissinfo (français)
+  site: https://www.swissinfo.ch/fre
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: fr
+  country: CH
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: swissinfo-en
+  name: Swissinfo
+  site: https://www.swissinfo.ch/eng
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: CH
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: le-temps
+  name: Le Temps
+  site: https://www.letemps.ch
+  type: rss
+  feed_url: https://www.letemps.ch/articles.rss
+  status: ok
+  tier: 1
+  paywall: true
+  lang: fr
+  country: CH
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: tages-anzeiger
+  name: Tages-Anzeiger
+  site: https://www.tagesanzeiger.ch
+  type: rss
+  feed_url: https://www.tagesanzeiger.ch/rss.html
+  status: ok
+  tier: 1
+  paywall: true
+  lang: de
+  country: CH
+  route:
+  - eu-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: watson-ch
+  name: watson
+  site: https://www.watson.ch
+  type: rss
+  feed_url: https://www.watson.ch/api/1.0/rss/index.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: de
+  country: CH
+  route:
+  - eu-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: 20-minuten
+  name: 20 Minuten
+  site: https://www.20min.ch
+  type: rss
+  feed_url: https://partner-feeds.20min.ch/rss/20minuten
+  status: ok
+  tier: 3
+  paywall: false
+  lang: de
+  country: CH
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: finews-ch
+  name: finews.ch
+  site: https://www.finews.ch
+  type: rss
+  status: dead
+  tier: 2
+  paywall: false
+  lang: de
+  country: CH
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  note: 'site unreachable: ConnectError'
+- id: cash-ch
+  name: cash.ch
+  site: https://www.cash.ch
+  type: rss
+  feed_url: https://www.cash.ch/rss-article.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: de
+  country: CH
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: handelszeitung
+  name: Handelszeitung
+  site: https://www.handelszeitung.ch
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: true
+  lang: de
+  country: CH
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: netzwoche
+  name: Netzwoche
+  site: https://www.netzwoche.ch
+  type: rss
+  feed_url: https://www.netzwoche.ch/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: de
+  country: CH
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: snb
+  name: Swiss National Bank
+  site: https://www.snb.ch/en
+  type: rss
+  feed_url: https://www.snb.ch/public/en/rss/news
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: CH
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: finma
+  name: FINMA
+  site: https://www.finma.ch/en
+  type: rss
+  feed_url: https://www.finma.ch/en/rss/news/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: CH
+  route:
+  - eu-regulatory
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-25'
+- id: admin-ch
+  name: Swiss Federal Council - Media releases
+  site: https://www.admin.ch/gov/de/start/dokumentation/medienmitteilungen.html
+  type: rss
+  feed_url: https://www.newsd.admin.ch/newsd/feeds/rss?lang=de&org-nr=1&kind=M
+  status: ok
+  tier: 2
+  paywall: false
+  lang: de
+  country: CH
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: monaco-matin
+  name: Monaco-Matin
+  site: https://www.monacomatin.mc
+  type: rss
+  feed_url: https://www.nicematin.com/monaco/rss
+  status: ok
+  tier: 3
+  paywall: true
+  lang: fr
+  country: MC
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: monaco-tribune
+  name: Monaco Tribune
+  site: https://www.monaco-tribune.com
+  type: rss
+  feed_url: https://www.monaco-tribune.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: MC
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-26'
+- id: monaco-hebdo
+  name: Monaco Hebdo
+  site: https://www.monacohebdo.mc
+  type: rss
+  status: dead
+  tier: 3
+  paywall: false
+  lang: fr
+  country: MC
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: 'site unreachable: ConnectError'
+- id: gouv-mc
+  name: Gouvernement Princier de Monaco
+  site: https://www.gouv.mc
+  type: rss
+  feed_url: https://www.gouv.mc/rss/feed/portail-gouv-actualites-fr
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: MC
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: corriere-della-sera
+  name: Corriere della Sera
+  site: https://www.corriere.it
+  type: rss
+  feed_url: https://www.corriere.it/feed-hp/homepage.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: it
+  country: IT
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: corriere-economia
+  name: Corriere della Sera - Economia
+  site: https://www.corriere.it/economia/
+  type: rss
+  feed_url: https://www.corriere.it/economia/feed.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: it
+  country: IT
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  note: feed has no dates
+- id: la-repubblica
+  name: la Repubblica
+  site: https://www.repubblica.it
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: true
+  lang: it
+  country: IT
+  route:
+  - eu-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: il-post
+  name: Il Post
+  site: https://www.ilpost.it
+  type: rss
+  feed_url: https://www.ilpost.it/feed
+  status: ok
+  tier: 1
+  paywall: false
+  lang: it
+  country: IT
+  route:
+  - eu-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: il-fatto-quotidiano
+  name: Il Fatto Quotidiano
+  site: https://www.ilfattoquotidiano.it/politica-palazzo/
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: it
+  country: IT
+  route:
+  - eu-politics
+  spectrum: left
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: il-giornale
+  name: il Giornale
+  site: https://www.ilgiornale.it
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: it
+  country: IT
+  route:
+  - eu-politics
+  spectrum: right
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: il-foglio
+  name: Il Foglio
+  site: https://www.ilfoglio.it
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: true
+  lang: it
+  country: IT
+  route:
+  - eu-politics
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: il-manifesto
+  name: il manifesto
+  site: https://ilmanifesto.it
+  type: rss
+  feed_url: https://ilmanifesto.it/feed
+  status: ok
+  tier: 3
+  paywall: true
+  lang: it
+  country: IT
+  route:
+  - eu-politics
+  spectrum: left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: avvenire
+  name: Avvenire
+  site: https://www.avvenire.it
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: it
+  country: IT
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: rainews
+  name: RaiNews
+  site: https://www.rainews.it
+  type: rss
+  feed_url: https://www.rainews.it/rss/tutti
+  status: ok
+  tier: 1
+  paywall: false
+  lang: it
+  country: IT
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: sky-tg24
+  name: Sky TG24
+  site: https://tg24.sky.it
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: it
+  country: IT
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: agi
+  name: AGI
+  site: https://www.agi.it
+  type: rss
+  feed_url: https://www.agi.it/politica/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: it
+  country: IT
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: open-online
+  name: Open
+  site: https://www.open.online
+  type: rss
+  feed_url: https://www.open.online/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: it
+  country: IT
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: milano-finanza
+  name: Milano Finanza
+  site: https://www.milanofinanza.it
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: true
+  lang: it
+  country: IT
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: il-sole-24-ore-finanza
+  name: Il Sole 24 Ore - Finanza
+  site: https://www.ilsole24ore.com/sez/finanza
+  type: rss
+  feed_url: https://www.ilsole24ore.com/rss/finanza.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: it
+  country: IT
+  route:
+  - eu-markets
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-27'
+- id: wired-italia
+  name: Wired Italia
+  site: https://www.wired.it
+  type: rss
+  feed_url: https://www.wired.it/feed/rss
+  status: dead
+  tier: 2
+  paywall: false
+  lang: it
+  country: IT
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-07-01'
+  note: 'stale feed: newest item 2026-07-01'
+- id: startupitalia
+  name: StartupItalia
+  site: https://startupitalia.eu
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: it
+  country: IT
+  route:
+  - global-tech-ai
+  - startups-vc
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: banca-d-italia
+  name: Banca d'Italia
+  site: https://www.bancaditalia.it
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: it
+  country: IT
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: istat
+  name: Istat
+  site: https://www.istat.it
+  type: rss
+  feed_url: https://www.istat.it/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: it
+  country: IT
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: governo-it
+  name: Governo italiano - Notizie
+  site: https://www.governo.it
+  type: rss
+  feed_url: https://www.governo.it/feed/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: it
+  country: IT
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: consob
+  name: Consob
+  site: https://www.consob.it
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: it
+  country: IT
+  route:
+  - eu-regulatory
+  - eu-markets
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: times-of-malta
+  name: Times of Malta
+  site: https://timesofmalta.com
+  type: rss
+  feed_url: https://timesofmalta.com/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: MT
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: maltatoday
+  name: MaltaToday
+  site: https://www.maltatoday.com.mt
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: MT
+  route:
+  - eu-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: malta-independent
+  name: The Malta Independent
+  site: https://www.independent.com.mt
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: MT
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: newsbook-mt
+  name: Newsbook
+  site: https://newsbook.com.mt
+  type: rss
+  status: dead
+  tier: 3
+  paywall: false
+  lang: mt
+  country: MT
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: 'site unreachable: ConnectTimeout'
+- id: lovin-malta
+  name: Lovin Malta
+  site: https://lovinmalta.com
+  type: rss
+  feed_url: https://lovinmalta.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: MT
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: central-bank-of-malta
+  name: Central Bank of Malta
+  site: https://www.centralbankmalta.org
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: MT
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: nso-malta
+  name: National Statistics Office Malta
+  site: https://nso.gov.mt
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  country: MT
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: san-marino-rtv
+  name: San Marino RTV
+  site: https://www.sanmarinortv.sm
+  type: rss
+  feed_url: https://www.sanmarinortv.sm/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: it
+  country: SM
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: libertas-sm
+  name: Libertas
+  site: https://www.libertas.sm
+  type: rss
+  feed_url: https://www.libertas.sm/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: it
+  country: SM
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: giornale-sm
+  name: GiornaleSM
+  site: https://www.giornalesm.com
+  type: rss
+  feed_url: https://www.giornalesm.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: it
+  country: SM
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: san-marino-fixing
+  name: San Marino Fixing
+  site: https://www.sanmarinofixing.com
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: it
+  country: SM
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: vatican-news-it
+  name: Vatican News (italiano)
+  site: https://www.vaticannews.va/it.html
+  type: rss
+  feed_url: https://www.vaticannews.va/it.rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: it
+  country: VA
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: vatican-news-fr
+  name: Vatican News (français)
+  site: https://www.vaticannews.va/fr.html
+  type: rss
+  feed_url: https://www.vaticannews.va/fr.rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: VA
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: vatican-news-en
+  name: Vatican News
+  site: https://www.vaticannews.va/en.html
+  type: rss
+  feed_url: https://www.vaticannews.va/en.rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: VA
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: holy-see-press-office
+  name: Holy See Press Office - Bollettino
+  site: https://press.vatican.va/content/salastampa/it.html
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: it
+  country: VA
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: osservatore-romano
+  name: L'Osservatore Romano
+  site: https://www.osservatoreromano.va/it.html
+  type: rss
+  feed_url: https://www.osservatoreromano.va/it.rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: it
+  country: VA
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: agenzia-fides
+  name: Agenzia Fides
+  site: https://www.fides.org/it
+  type: rss
+  feed_url: https://www.fides.org/it/news/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: it
+  country: VA
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: vrt-nws
+  name: VRT NWS
+  site: https://www.vrt.be/vrtnws/nl/
+  type: rss
+  feed_url: https://www.vrt.be/vrtnws/nl.rss.articles.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: nl
+  country: BE
+  route: &id001
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: hln
+  name: Het Laatste Nieuws
+  site: https://www.hln.be
+  type: rss
+  feed_url: https://www.hln.be/home/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: nl
+  country: BE
+  route: *id001
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: 7sur7
+  name: 7sur7
+  site: https://www.7sur7.be
+  type: rss
+  feed_url: https://www.7sur7.be/home/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: BE
+  route: *id001
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: belga-news-agency
+  name: Belga News Agency
+  site: https://www.belganewsagency.eu
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: BE
+  route: *id001
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: tvm-news
+  name: TVMnews
+  site: https://tvmnews.mt/en/
+  type: rss
+  status: dead
+  tier: 2
+  paywall: false
+  lang: en
+  country: MT
+  route: *id001
+  checked_at: '2026-11-30'
+  note: 'site unreachable: ConnectTimeout'
+- id: the-shift-news
+  name: The Shift News
+  site: https://theshiftnews.com
+  type: rss
+  feed_url: https://theshiftnews.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: MT
+  route: *id001
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: business-now-mt
+  name: Business Now
+  site: https://businessnow.mt
+  type: rss
+  feed_url: https://businessnow.mt/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: MT
+  route:
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'

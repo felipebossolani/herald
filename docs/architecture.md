@@ -392,6 +392,7 @@ herald/
 │   ├── br-news.yaml     br-regional.yaml   # regional papers + state governments, TJs, TCEs
 │   ├── latam.yaml                 # AR, MX, CL, CO, PE, UY papers, central banks, regional press
 │   ├── latam-central.yaml         # more Mexico, Central America and the Caribbean
+│   ├── europe-fr-it.yaml          # FR, BE, LU, CH, MC, IT, MT, SM, VA: local-language press + official
 │   ├── us-markets.yaml  us-fintech.yaml  us-policy.yaml  us-politics.yaml
 │   ├── tech-ai.yaml     global.yaml      communities.yaml
 │   ├── apac.yaml                  # Asia-Pacific: English-language editions + central banks
