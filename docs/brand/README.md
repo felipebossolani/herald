@@ -1,0 +1,156 @@
+# Herald brand guide (v1)
+
+Herald is named after the town herald who read the news aloud in the square at dawn. The identity
+borrows from that and from the printed page: serif newspaper type, ink on paper, generous
+whitespace and one warm accent, the sun coming up.
+
+The `-dark` files are drawn in paper colour for dark backgrounds, so they only show on this page
+in a dark theme.
+
+## Mark
+
+<img src="mark.svg" alt="Herald mark" width="128"> <img src="mark-dark.svg" alt="Herald mark, dark" width="128">
+
+A bracketed-serif **H**. Its crossbar is the horizon and the sun rises inside it. That is the
+whole idea, so there are no rays, glows or extra lines.
+
+| File | Use |
+|---|---|
+| [`mark.svg`](mark.svg) | Mark on light backgrounds (ink + sunrise) |
+| [`mark-dark.svg`](mark-dark.svg) | Mark on dark backgrounds (paper + sunrise) |
+| [`favicon.svg`](favicon.svg) | 16 to 32 px: browser tab, app and bot avatars. An ink tile with a simplified H drawn on the 16 px pixel grid. |
+
+<img src="favicon.svg" alt="Favicon" width="32"> <img src="favicon.svg" alt="Favicon at 16 px" width="16">
+
+## Wordmark and lockup
+
+<img src="wordmark.svg" alt="Herald wordmark" width="240">
+
+<img src="lockup.svg" alt="Herald lockup" width="320">
+
+<img src="lockup-dark.svg" alt="Herald lockup, dark" width="320">
+
+| File | Use |
+|---|---|
+| [`wordmark.svg`](wordmark.svg) | The name alone, when the mark is already nearby |
+| [`lockup.svg`](lockup.svg) | Mark + wordmark, the default sign-off (README, site header, email) |
+| [`lockup-dark.svg`](lockup-dark.svg) | The same on dark backgrounds |
+
+The wordmark is set in Source Serif 4 Display Semibold and converted to outlines, so it never
+depends on an installed font. In the lockup, the cap height of the wordmark is 80% of the mark's
+H and the caps are centred on it.
+
+## Social card
+
+<img src="social-card.svg" alt="Herald social card" width="640">
+
+[`social-card.svg`](social-card.svg) is 1280 × 640, the GitHub social preview size. All type is
+converted to outlines. GitHub only accepts PNG/JPG uploads, so export it once (for example
+`rsvg-convert -w 1280 social-card.svg -o social-card.png`) and upload it in the repository
+settings.
+
+## Clear space and minimum size
+
+- **Clear space:** keep at least **X** free on every side of the mark or lockup, where X is the
+  height of the sun (9 units on the mark's 64-unit grid, about 14% of the H's height). The SVG
+  files already include part of it as padding. Keep no other text, logo or rule inside it.
+- **Minimum size:**
+  - mark: 24 px tall. Below that, use `favicon.svg`, which is drawn for 16 and 32 px.
+  - lockup: 120 px wide.
+  - wordmark: 64 px wide.
+
+## Misuse
+
+Don't:
+
+- recolour the sun, or use any colour that is not in the palette;
+- add gradients, shadows, glows, outlines, sparkles or rays;
+- stretch, skew, rotate or re-space the mark or the letters;
+- put the light mark on a dark or busy background (use the `-dark` file), or the mark on a photo;
+- rebuild the wordmark in another typeface, or retype it in live text;
+- move the sun outside the H, or separate the H from its sun;
+- add "AI-powered" or any other badge to the logo.
+
+## Palette
+
+Source of truth: [`palette.json`](palette.json).
+
+| Name | Hex | Role |
+|---|---|---|
+| ink | `#1a1a1a` | Text and mark on light; dark background |
+| paper | `#f6f1e7` | Default background; text and mark on dark |
+| sunrise | `#e2572b` | The one accent: the sun, rules, highlights, large text |
+| ember | `#b8431c` | Accent for small text and links on paper |
+| press | `#5c574f` | Secondary text on paper |
+| fog | `#a39e94` | Secondary text on ink |
+
+Contrast (WCAG 2.1). AA needs 4.5:1 for body text and 3:1 for large text (24 px+, or 18.66 px+
+bold) and for graphics.
+
+| Foreground | on paper | on ink |
+|---|---|---|
+| ink | 15.46 (AAA) | n/a |
+| paper | n/a | 15.46 (AAA) |
+| sunrise | 3.31 (large text and graphics only) | 4.67 (AA) |
+| ember | 4.84 (AA) | 3.20 (large only) |
+| press | 6.36 (AA) | 2.43 (fail) |
+| fog | 2.37 (fail) | 6.53 (AA) |
+
+So use sunrise for the mark, rules and big headlines on paper, and ember for small accent text
+and links on paper. On ink, sunrise is safe at any size.
+
+## Typography
+
+Both families are open source under the SIL Open Font License. Reference them, don't vendor them.
+
+- **Source Serif 4** (display and body): headlines, the briefing itself, the wordmark.
+  <https://github.com/adobe-fonts/source-serif> ·
+  <https://fonts.google.com/specimen/Source+Serif+4>. Use the Display optical size at 32 px and
+  up and Semibold for headlines.
+- **IBM Plex Sans** (UI): labels, buttons, tables, metadata, small caps kickers.
+  <https://github.com/IBM/plex> · <https://fonts.google.com/specimen/IBM+Plex+Sans>
+
+Fallback stacks:
+
+```css
+--font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+--font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+```
+
+## Headline and tagline
+
+Each language was written on its own, not translated from the other. ★ marks the recommendation.
+
+**English**
+
+| | Headline | Tagline |
+|---|---|---|
+| ★ | The news, before the coffee cools. | Herald reads hundreds of sources so you can read one page. |
+| | Your morning, read aloud. | Every story that matters, once, with its sources. |
+| | What happened while you slept. | A daily briefing that keeps the facts and drops the noise. |
+
+**Português (Brasil)**
+
+| | Headline | Tagline |
+|---|---|---|
+| ★ | O que importa, antes do primeiro café. | O Herald lê centenas de fontes para você ler uma página só. |
+| | Bom dia. Eis as notícias. | Cada notícia uma vez, com a fonte do lado. |
+| | Sua manhã, anunciada. | Fato primeiro, opinião nenhuma. |
+
+## Voice and tone
+
+Herald speaks like a good morning editor: brief, factual, calm, a little warm.
+
+| Do | Don't |
+|---|---|
+| Lead with the fact: who, what, how much. | Open with hype ("huge", "game-changer", "you won't believe"). |
+| Use short sentences and plain words. | Say "AI-powered", "revolutionary" or "unlock". |
+| Name the source and link to it. | State things the sources don't say, or guess at motives. |
+| Write each language natively, with its own idioms. | Translate word for word, or mix languages in one sentence. |
+| Say "nothing important happened" when that is the case. | Pad a slow day, add emoji, or use exclamation marks. |
+
+## Applied in this repository
+
+- README header (`README.md`, `README.pt-BR.md`): the lockup with light and dark variants.
+- GitHub social preview: `social-card.svg`, exported to PNG and uploaded by the maintainer.
+- Telegram bot avatar: use `favicon.svg` exported at 512 px.

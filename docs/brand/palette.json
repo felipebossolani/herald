@@ -1,0 +1,26 @@
+{
+  "ink": {
+    "hex": "#1a1a1a",
+    "role": "Text and the mark on light backgrounds; background of dark surfaces."
+  },
+  "paper": {
+    "hex": "#f6f1e7",
+    "role": "Default background; text and the mark on dark surfaces."
+  },
+  "sunrise": {
+    "hex": "#e2572b",
+    "role": "The one accent: the sun in the mark, rules and highlights. Text only when large (24 px+, or 18.66 px+ bold) on paper, or any size on ink."
+  },
+  "ember": {
+    "hex": "#b8431c",
+    "role": "Accent for small text and links on paper (the AA-safe sibling of sunrise)."
+  },
+  "press": {
+    "hex": "#5c574f",
+    "role": "Secondary text on paper: captions, bylines, metadata."
+  },
+  "fog": {
+    "hex": "#a39e94",
+    "role": "Secondary text on ink."
+  }
+}
