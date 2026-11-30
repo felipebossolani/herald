@@ -139,7 +139,9 @@ def test_Should_LoadNothingFromOtherHosts_When_PageIsOpened():
     for source in sorted(SITE.rglob("*.html")):
         p = parse(source)
         for src in p.scripts:  # the only JavaScript is the local copy button
-            assert src and resolve(source, src) == (SITE / "copy.js").resolve(), f"{source}: {src!r}"
+            assert src and resolve(source, src) == (SITE / "copy.js").resolve(), (
+                f"{source}: {src!r}"
+            )
         for tag, rel, url in p.links:
             if tag != "a" and rel not in {"canonical", "alternate"}:  # loaded: local only
                 assert not urlsplit(url).scheme, f"{source}: {url}"
