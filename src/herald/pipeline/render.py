@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import date, datetime, time
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from ..models import Brief, CalendarEvent, RunStats
@@ -63,6 +64,12 @@ PT_MONTHS = [
     "novembro",
     "dezembro",
 ]
+
+
+def briefing_files(cfg) -> list[Path]:
+    """Rendered briefings, newest first (data/briefings/<date>.<lang>.md)."""
+    out_dir = cfg.path(cfg.data_dir) / "briefings"
+    return sorted(out_dir.glob("*.md"), reverse=True) if out_dir.exists() else []
 
 
 def labels(lang: str) -> dict[str, str]:

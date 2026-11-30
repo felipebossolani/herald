@@ -25,6 +25,7 @@ from mcp.server.fastmcp import FastMCP
 from .config import load_config
 from .models import Brief, Item, RunStats, Story
 from .pipeline import run as pipeline
+from .pipeline.render import briefing_files
 from .pipeline.report import format_report
 
 mcp = FastMCP("herald")
@@ -223,12 +224,6 @@ def herald_history_search(
 
 
 # ---- bot tools -------------------------------------------------------------------------
-
-
-def briefing_files(cfg) -> list[Path]:
-    """Rendered briefings, newest first (data/briefings/<date>.<lang>.md)."""
-    out_dir = cfg.path(cfg.data_dir) / "briefings"
-    return sorted(out_dir.glob("*.md"), reverse=True) if out_dir.exists() else []
 
 
 def split_sections(md: str) -> tuple[str, dict[str, str]]:
