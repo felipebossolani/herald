@@ -8,6 +8,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 ### Added
 - Western Balkans, Greece and Cyprus sources in `sources/europe-southeast.yaml`, routed to the
   `eu-*` profiles (#69).
+- Source coverage for Spain, Portugal, Andorra, Ireland and the United Kingdom in
+  `sources/europe-iberia-uk.yaml`: regional and national press, Catalan-language outlets,
+  ONS, the FCA, HM Treasury, GOV.UK and the Portuguese government, routed to the
+  `eu-*` profiles (#66).
 
 ### Changed
 - GitHub Actions moved off the deprecated Node.js 20 runtime: `checkout` v7, `cache` v6,

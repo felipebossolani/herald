@@ -1,0 +1,915 @@
+- id: 20minutos
+  name: 20minutos
+  site: https://www.20minutos.es
+  type: rss
+  feed_url: https://www.20minutos.es/rss/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - eu-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: el-periodico
+  name: El Periódico
+  site: https://www.elperiodico.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - eu-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  note: site HTTP 406
+- id: la-voz-de-galicia
+  name: La Voz de Galicia
+  site: https://www.lavozdegalicia.es
+  type: rss
+  feed_url: https://www.lavozdegalicia.es/index.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: el-correo
+  name: El Correo
+  site: https://www.elcorreo.com
+  type: rss
+  feed_url: https://www.elcorreo.com/rss/2.0/portada
+  status: ok
+  tier: 3
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: heraldo
+  name: Heraldo de Aragón
+  site: https://www.heraldo.es
+  type: rss
+  feed_url: https://www.heraldo.es/rss/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: ara-cat
+  name: Ara
+  site: https://www.ara.cat
+  type: rss
+  feed_url: https://www.ara.cat/rss/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ca
+  country: ES
+  route:
+  - eu-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: vilaweb
+  name: VilaWeb
+  site: https://www.vilaweb.cat
+  type: rss
+  feed_url: https://www.vilaweb.cat/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ca
+  country: ES
+  route:
+  - eu-politics
+  spectrum: left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: el-espanol
+  name: El Español
+  site: https://www.elespanol.com
+  type: rss
+  feed_url: https://www.elespanol.com/rss/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - eu-politics
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: la-razon
+  name: La Razón
+  site: https://www.larazon.es
+  type: rss
+  feed_url: https://www.larazon.es/?outputType=xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - eu-politics
+  spectrum: right
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: europa-press
+  name: Europa Press
+  site: https://www.europapress.es
+  type: rss
+  feed_url: https://www.europapress.es/rss/rss.aspx
+  status: ok
+  tier: 1
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: europa-press-economia
+  name: Europa Press Economía
+  site: https://www.europapress.es/economia/
+  type: rss
+  feed_url: https://www.europapress.es/rss/rss.aspx?ch=00136
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: el-pais-espana
+  name: El País España
+  site: https://elpais.com/espana/
+  type: rss
+  feed_url: https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/espana/portada
+  status: ok
+  tier: 1
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - eu-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: el-pais-economia
+  name: El País Economía
+  site: https://elpais.com/economia/
+  type: rss
+  feed_url: https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/economia/portada
+  status: ok
+  tier: 1
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: el-mundo-economia
+  name: El Mundo Economía
+  site: https://www.elmundo.es/economia.html
+  type: rss
+  feed_url: https://e00-elmundo.uecdn.es/elmundo/rss/economia.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: el-confidencial-economia
+  name: El Confidencial Economía
+  site: https://www.elconfidencial.com/economia/
+  type: rss
+  feed_url: https://rss.elconfidencial.com/economia/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: el-economista
+  name: elEconomista
+  site: https://www.eleconomista.es
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: xataka
+  name: Xataka
+  site: https://www.xataka.com
+  type: rss
+  feed_url: https://www.xataka.com/feedburner.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - eu-regulatory
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: rtve-noticias
+  name: RTVE Noticias
+  site: https://www.rtve.es/noticias/
+  type: rss
+  feed_url: https://api2.rtve.es/rss/temas_noticias.xml
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: ine-es
+  name: INE (Spain)
+  site: https://www.ine.es
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: la-moncloa
+  name: La Moncloa
+  site: https://www.lamoncloa.gob.es
+  type: rss
+  status: dead
+  tier: 1
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  note: 'site unreachable: ConnectTimeout'
+- id: cnmv
+  name: CNMV
+  site: https://www.cnmv.es
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - eu-regulatory
+  - eu-markets
+  official: true
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: expresso
+  name: Expresso
+  site: https://expresso.pt
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: true
+  lang: pt-PT
+  country: PT
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: jornal-de-noticias
+  name: Jornal de Notícias
+  site: https://www.jn.pt
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: pt-PT
+  country: PT
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: diario-de-noticias
+  name: Diário de Notícias
+  site: https://www.dn.pt
+  type: rss
+  feed_url: https://www.dn.pt/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-PT
+  country: PT
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: correio-da-manha
+  name: Correio da Manhã
+  site: https://www.cmjornal.pt
+  type: rss
+  feed_url: https://www.cmjornal.pt/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-PT
+  country: PT
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: tsf
+  name: TSF
+  site: https://www.tsf.pt
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: pt-PT
+  country: PT
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: sic-noticias
+  name: SIC Notícias
+  site: https://sicnoticias.pt
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: pt-PT
+  country: PT
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: dinheiro-vivo
+  name: Dinheiro Vivo
+  site: https://www.dinheirovivo.pt
+  type: rss
+  feed_url: https://www.dinheirovivo.pt/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-PT
+  country: PT
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: jornal-economico
+  name: Jornal Económico
+  site: https://jornaleconomico.sapo.pt
+  type: rss
+  feed_url: https://jornaleconomico.sapo.pt/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-PT
+  country: PT
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: exame-informatica
+  name: Exame Informática
+  site: https://visao.pt/exameinformatica/
+  type: rss
+  status: dead
+  tier: 3
+  paywall: false
+  lang: pt-PT
+  country: PT
+  route:
+  - eu-regulatory
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2025-07-11'
+  note: 'stale feed: newest item 2025-07-11'
+- id: banco-de-portugal
+  name: Banco de Portugal
+  site: https://www.bportugal.pt
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: pt-PT
+  country: PT
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: ine-pt
+  name: INE (Portugal)
+  site: https://www.ine.pt
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: pt-PT
+  country: PT
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: governo-pt
+  name: Governo de Portugal
+  site: https://www.portugal.gov.pt
+  type: rss
+  feed_url: https://www.portugal.gov.pt/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-PT
+  country: PT
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: diari-andorra
+  name: Diari d'Andorra
+  site: https://www.diariandorra.ad
+  type: rss
+  feed_url: https://www.diariandorra.ad/rss/home.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ca
+  country: AD
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: bondia
+  name: Bondia
+  site: https://www.bondia.ad
+  type: rss
+  feed_url: https://www.bondia.ad/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ca
+  country: AD
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: altaveu
+  name: Altaveu
+  site: https://www.altaveu.com
+  type: rss
+  feed_url: https://www.altaveu.com/uploads/feeds/feed_altaveu_ca.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ca
+  country: AD
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: el-periodic-andorra
+  name: El Periòdic d'Andorra
+  site: https://www.elperiodic.ad
+  type: rss
+  status: dead
+  tier: 3
+  paywall: false
+  lang: ca
+  country: AD
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  note: 'site unreachable: ConnectTimeout'
+- id: ara-andorra
+  name: Ara Andorra
+  site: https://www.ara.ad
+  type: rss
+  feed_url: https://www.ara.ad/rss/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ca
+  country: AD
+  route:
+  - eu-politics
+  - eu-economy
+  checked_at: '2026-11-30'
+  note: feed has no dates
+- id: govern-andorra
+  name: Govern d'Andorra
+  site: https://www.govern.ad
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: ca
+  country: AD
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: irish-independent
+  name: Irish Independent
+  site: https://www.independent.ie
+  type: rss
+  feed_url: https://www.independent.ie/rss/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: IE
+  route:
+  - eu-politics
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: thejournal-ie
+  name: TheJournal.ie
+  site: https://www.thejournal.ie
+  type: rss
+  feed_url: https://www.thejournal.ie/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: IE
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: irish-examiner
+  name: Irish Examiner
+  site: https://www.irishexaminer.com
+  type: rss
+  feed_url: https://www.irishexaminer.com/feed/35-top_news.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: IE
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: business-post
+  name: Business Post
+  site: https://www.businesspost.ie
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: true
+  lang: en
+  country: IE
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: rte-business
+  name: RTÉ Business
+  site: https://www.rte.ie/news/business/
+  type: rss
+  feed_url: https://www.rte.ie/feeds/rss/?index=/news/business/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: IE
+  route:
+  - eu-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: breakingnews-ie
+  name: BreakingNews.ie
+  site: https://www.breakingnews.ie
+  type: rss
+  status: dead
+  tier: 3
+  paywall: false
+  lang: en
+  country: IE
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-09-01'
+  note: 'stale feed: newest item 2026-09-01'
+- id: irish-tech-news
+  name: Irish Tech News
+  site: https://irishtechnews.ie
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  country: IE
+  route:
+  - eu-regulatory
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: central-bank-ireland
+  name: Central Bank of Ireland
+  site: https://www.centralbank.ie
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: en
+  country: IE
+  route:
+  - eu-economy
+  - eu-regulatory
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: cso-ireland
+  name: CSO Ireland
+  site: https://www.cso.ie
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  country: IE
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: gov-ie
+  name: gov.ie
+  site: https://www.gov.ie
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  country: IE
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: independent-uk
+  name: The Independent
+  site: https://www.independent.co.uk
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: city-am
+  name: City A.M.
+  site: https://www.cityam.com
+  type: rss
+  feed_url: https://www.cityam.com/feed/
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-economy
+  - eu-markets
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: scotsman
+  name: The Scotsman
+  site: https://www.scotsman.com
+  type: rss
+  feed_url: https://www.scotsman.com/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: herald-scotland
+  name: The Herald (Scotland)
+  site: https://www.heraldscotland.com
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: true
+  lang: en
+  country: GB
+  route:
+  - eu-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: walesonline
+  name: WalesOnline
+  site: https://www.walesonline.co.uk
+  type: rss
+  feed_url: https://www.walesonline.co.uk/news/?service=rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: belfast-telegraph
+  name: Belfast Telegraph
+  site: https://www.belfasttelegraph.co.uk
+  type: rss
+  feed_url: https://www.belfasttelegraph.co.uk/rss/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: bbc-scotland
+  name: BBC News Scotland
+  site: https://www.bbc.co.uk/news/scotland
+  type: rss
+  feed_url: https://feeds.bbci.co.uk/news/scotland/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: new-statesman
+  name: New Statesman
+  site: https://www.newstatesman.com
+  type: rss
+  feed_url: https://www.newstatesman.com/feed
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: GB
+  route:
+  - eu-politics
+  spectrum: left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: spectator
+  name: The Spectator
+  site: https://www.spectator.co.uk
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: true
+  lang: en
+  country: GB
+  route:
+  - eu-politics
+  spectrum: right
+  checked_at: '2026-11-30'
+  note: HTTP 401
+- id: guardian-technology
+  name: The Guardian Technology
+  site: https://www.theguardian.com/uk/technology
+  type: rss
+  feed_url: https://www.theguardian.com/uk/technology/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-regulatory
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: ons
+  name: Office for National Statistics
+  site: https://www.ons.gov.uk
+  type: rss
+  feed_url: https://www.ons.gov.uk/releasecalendar?rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-27'
+- id: gov-uk-news
+  name: GOV.UK News
+  site: https://www.gov.uk/search/news-and-communications
+  type: rss
+  feed_url: https://www.gov.uk/search/news-and-communications.atom
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-politics
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: hm-treasury
+  name: HM Treasury
+  site: https://www.gov.uk/government/organisations/hm-treasury
+  type: rss
+  feed_url: https://www.gov.uk/government/organisations/hm-treasury.atom
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-economy
+  - eu-markets
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: fca-news
+  name: Financial Conduct Authority
+  site: https://www.fca.org.uk/news
+  type: rss
+  feed_url: https://www.fca.org.uk/news/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - eu-regulatory
+  - eu-markets
+  official: true
+  checked_at: '2026-11-30'
+  note: feed has no dates
