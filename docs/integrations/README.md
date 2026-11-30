@@ -53,8 +53,8 @@ Every HTTP request must send `Authorization: Bearer <HERALD_MCP_TOKEN>`. Keep it
 and put a reverse proxy with TLS in front if the platform runs on another machine.
 
 **Webhook.** One `webhook` notifier per target, in `config.json` under `notifiers`. Secrets go in
-`.env` and are referenced as `${VAR}`. Events, auth modes and formats are in the README section
-"Webhook for agents"; the receiver side is in [`../webhooks.md`](../webhooks.md).
+`.env` and are referenced as `${VAR}`. Events, auth modes and formats are in
+[Channels: Webhook for agents](../channels.md#webhook-for-agents); the receiver side is in [`../webhooks.md`](../webhooks.md).
 
 ## Testing without the platform
 

@@ -1,7 +1,7 @@
 # Email delivery and deliverability
 
 How to get the Herald email into the inbox instead of the spam folder. The notifier itself is
-described in the README (*Email subscribers*); consent and retention rules are in
+described in [Channels: Email subscribers](channels.md#email-subscribers); consent and retention rules are in
 [`privacy.md`](privacy.md).
 
 ## Choose a sending domain

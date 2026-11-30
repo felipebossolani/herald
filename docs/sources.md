@@ -1,0 +1,143 @@
+# Sources
+
+What Herald reads, how to add a source, the plugin types, optional API credentials and how
+sources that stop working are handled.
+
+## The catalog
+
+Sources live in `sources/*.yaml`, grouped by region and topic. The catalog includes:
+- Brazilian, US and European outlets (national papers, broadcasters, business and tech press);
+- Brazilian regional papers and portals from every macro-region, plus state governments' news
+  agencies and state courts (TJs, TCEs), tagged with their `state`;
+- Asia-Pacific English-language editions from China, Hong Kong, Japan, India, Korea, Taiwan,
+  Southeast Asia and Australia, plus the region's central banks (`sources/apac.yaml`; paywalled
+  outlets such as Nikkei Asia, SCMP and AFR are used for headline and lede only);
+- Middle East and Africa English-language outlets from the Gulf, Israel, Iran, Turkey, Egypt,
+  South Africa, Nigeria and Kenya, fintech and startup press, and the Central Bank of Kenya
+  (`sources/mea.yaml`; paywalled outlets such as Haaretz and Al-Monitor are used for headline and
+  lede only);
+- official data from central banks, statistics offices and regulators;
+- Latin American papers of record, economic press, central banks and statistics offices of
+  Argentina, Mexico, Chile, Colombia, Peru and Uruguay, plus regional outlets
+  (`sources/latam.yaml`);
+- sports outlets from the three regions;
+- science, health, climate and energy, culture and startup/VC outlets, Brazilian and global
+  (`sources/topics.yaml`);
+- communities.
+
+Live status for each source is in [`docs/sources-report.md`](sources-report.md).
+
+## Adding a source
+
+**The quick way: give Herald the site.**
+
+```bash
+uv run herald sources add https://www.nexojornal.com.br https://example.com/feed/
+```
+
+For each URL, Herald:
+1. finds the feed (the URL itself, the page's RSS autodiscovery, then common paths such as
+   `/feed`);
+2. checks robots.txt and refuses sources that disallow it or are already in the catalog;
+3. reads the latest headlines.
+
+The configured AI provider (`ai.scoring`) then proposes:
+- the name and country;
+- the `tier`;
+- `paywall`;
+- the `route` (only category ids that exist, otherwise `auto`);
+- the catalog file.
+
+You see the entry and confirm before it is appended. `--yes` skips the question and `--file`
+picks the catalog file. Without an AI provider the entry gets defaults from the feed to edit by
+hand. A `paywall: true` suggestion carries a note to verify it.
+
+**By hand:** put an entry in the file that fits:
+
+```yaml
+- id: my-outlet
+  name: My Outlet
+  site: https://myoutlet.com.br
+  type: rss
+  feed_url: https://myoutlet.com.br/feed/   # optional: the validator can discover it from `site`
+  status: unchecked
+  tier: 2                       # 1 always fetched, 2 capped harder, 3 disabled by default
+  paywall: false                # true: headline + lede + metadata only, never the article page
+  lang: pt-BR
+  state: RS                     # optional: Brazilian UF, for `sources.states`
+  route: [br-markets, br-economy]   # fixed profile, list of candidates, or "auto"
+```
+
+Then validate it:
+
+```bash
+uv run herald sources validate --only my-outlet
+```
+
+The validator does three things:
+- finds the feed when only `site` is set;
+- checks that the feed is alive and recent;
+- writes the `status` (`ok`, `no_feed`, `dead`, `scrape_needed`, `blocked`, `unchecked`) and
+  updates `docs/sources-report.md`.
+
+Only `ok` and `unchecked` sources within `sources.max_tier` are fetched. Entries marked
+`pinned: true` keep a researched status and note unless the source starts working again.
+
+## Follow your state
+
+Regional and state-level sources carry a `state` tag (a Brazilian UF
+such as `RS`). Set `sources.states` in config.json, for example `"states": ["RS", "SC"]`, and
+Herald fetches the tagged sources of those states (including tier 3 local portals) and skips
+the tagged sources of every other state. Untagged sources are not affected. The default, `[]`,
+keeps every state within `max_tier`.
+
+## Sources that stop working
+
+Some feeds fail now and then (rate limits, timeouts); that is
+noise. `herald sources health` reads the outcome of each source in the last runs and sorts them
+into healthy, flaky (some errors), silent (never any items) and dead (an error in each of the last
+5 runs). The run report names dead sources on a `health` line. `--apply` marks them `dead` in the
+catalog, so they stop being fetched; pinned entries are left alone, and `herald sources validate`
+brings a source back once it works again.
+
+## Plugins and options
+
+**Useful RSS options** (under `options:`):
+- `feeds`: extra feed URLs for the same source;
+- `timezone`: for dates without an offset;
+- `allow_undated`: for feeds without item dates.
+
+**Sites without a feed** use `html_list` with CSS selectors:
+
+```yaml
+  type: html_list
+  options:
+    list_url: https://portal.febraban.org.br/
+    item: article.fbr-card
+    title: .fbr-card__title
+    date: time.fbr-card__date
+    date_format: '%d/%m/%Y'
+```
+
+**Plugin types:**
+- Feeds and pages: `rss` (with full-text extraction for non-paywalled sources), `html_list`.
+- Communities: `hackernews`, `lobsters`, `reddit` (official OAuth API), `github_trending`,
+  `github_releases`, `google_news`, `gdelt`.
+- Official data: `bcb_focus`, `bcb_sgs`, `bcb_copom`, `bcb_normativos`, `ibge_releases`,
+  `camara`, `senado`, `cvm_filings`, `sec_edgar`, `fred`, `federal_register`, `congress`.
+
+Herald respects robots.txt and rate limits on every redirect hop, and sends a descriptive
+User-Agent. It never bypasses paywalls. Sources that refuse automated access are marked `blocked`
+and left alone.
+
+## Optional API credentials
+
+| Variable | Unlocks |
+|---|---|
+| `FRED_API_KEY` | FRED series, plus BLS/BEA release dates in the upcoming section |
+| `CONGRESS_API_KEY` | US Congress bills |
+| `SEC_USER_AGENT` | SEC 8-K filings (must contain your contact details, as SEC requires) |
+| `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET` | Reddit via the official API |
+| `GITHUB_TOKEN` | Higher GitHub API rate limits |
+
+Without them the affected sources are skipped and reported as `skipped`.
