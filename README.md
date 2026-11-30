@@ -21,7 +21,7 @@ run it once a day with a scheduler (cron, systemd, Docker, GitHub Actions).
 
 ```
 06:00  scheduler starts `herald`
-       fetch ~280 sources → normalize → drop already published → pre-filter (no LLM)
+       fetch ~470 sources → normalize → drop already published → pre-filter (no LLM)
        → cluster → score (cheap model) → select (thresholds, caps, diversity)
        → write (strong model, pt-BR + en in one call) → render Markdown
        → deliver (Telegram, email, Slack, Discord, webhook, static site) → record history → exit
@@ -218,6 +218,7 @@ herald categories list|set|add|remove [ID ...]               # the categories yo
 herald --hours 6                                             # catch up on the last 6 hours
 herald history "Copom" [--days 30] [--profile br-economy]   # search past briefings
 herald runs                                                  # recent runs
+herald sources add URL [URL...] [--yes] [--file F]           # find the feed, AI fills the entry, confirm
 herald sources validate [--only ID] [--status unchecked]     # re-check feeds, update status + report
 herald sources report                                        # regenerate docs/sources-report.md
 herald subscribers add|confirm|unsubscribe|list|export|delete|prune [EMAIL|TOKEN]
@@ -234,8 +235,32 @@ Sources live in `sources/*.yaml`, grouped by region and topic. The catalog inclu
 - sports outlets from the three regions;
 - communities.
 
-Live status for each source is in [`docs/sources-report.md`](docs/sources-report.md). To add one,
-put an entry in the file that fits:
+Live status for each source is in [`docs/sources-report.md`](docs/sources-report.md).
+
+**The quick way: give Herald the site.**
+
+```bash
+uv run herald sources add https://www.nexojornal.com.br https://example.com/feed/
+```
+
+For each URL, Herald:
+1. finds the feed (the URL itself, the page's RSS autodiscovery, then common paths such as
+   `/feed`);
+2. checks robots.txt and refuses sources that disallow it or are already in the catalog;
+3. reads the latest headlines.
+
+The configured AI provider (`ai.scoring`) then proposes:
+- the name and country;
+- the `tier`;
+- `paywall`;
+- the `route` (only category ids that exist, otherwise `auto`);
+- the catalog file.
+
+You see the entry and confirm before it is appended. `--yes` skips the question and `--file`
+picks the catalog file. Without an AI provider the entry gets defaults from the feed to edit by
+hand. A `paywall: true` suggestion carries a note to verify it.
+
+**By hand:** put an entry in the file that fits:
 
 ```yaml
 - id: my-outlet

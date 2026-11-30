@@ -51,7 +51,8 @@ own topics.
   Live checks that need the network go in a throwaway container from the runtime image, with a
   temporary data volume. Examples are `herald sources validate` and dry runs. Never point them at
   the host's `data/`.
-- New sources: verify the feed live, check robots.txt and the source's `route` profile ids, then
+- New sources: prefer `herald sources add <url>` (it discovers the feed and checks robots.txt);
+  otherwise verify the feed live, check robots.txt and the source's `route` profile ids, then
   run `herald sources validate --only <id>` in the container and regenerate
   `docs/sources-report.md`.
 - Use conventional commits, one logical change each.

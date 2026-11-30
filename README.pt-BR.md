@@ -22,7 +22,7 @@ Você roda uma vez por dia com um agendador (cron, systemd, Docker, GitHub Actio
 
 ```
 06:00  o agendador dispara `herald`
-       busca ~280 fontes → normaliza → descarta o já publicado → pré-filtro (sem LLM)
+       busca ~470 fontes → normaliza → descarta o já publicado → pré-filtro (sem LLM)
        → agrupa → pontua (modelo barato) → seleciona (notas mínimas, limites, diversidade)
        → escreve (modelo forte, pt-BR + en numa chamada) → gera Markdown
        → entrega (Telegram, email, Slack, Discord, webhook, site estático) → grava histórico → sai
@@ -221,6 +221,7 @@ herald categories list|set|add|remove [ID ...]               # as categorias que
 herald --hours 6                                             # o que saiu nas últimas 6 horas
 herald history "Copom" [--days 30] [--profile br-economy]   # busca nos briefings anteriores
 herald runs                                                  # execuções recentes
+herald sources add URL [URL...] [--yes] [--file F]           # acha o feed, a IA preenche a entrada, confirma
 herald sources validate [--only ID] [--status unchecked]     # rechecar feeds, atualizar status + relatório
 herald sources report                                        # regerar docs/sources-report.md
 herald subscribers add|confirm|unsubscribe|list|export|delete|prune [EMAIL|TOKEN]
@@ -238,8 +239,32 @@ As fontes ficam em `sources/*.yaml`, agrupadas por região e tema. O catálogo i
 - veículos de esporte das três regiões;
 - comunidades.
 
-O status de cada fonte está em [`docs/sources-report.md`](docs/sources-report.md). Para adicionar
-uma, acrescente uma entrada no arquivo que fizer sentido:
+O status de cada fonte está em [`docs/sources-report.md`](docs/sources-report.md).
+
+**O jeito rápido: passe o site para o Herald.**
+
+```bash
+uv run herald sources add https://www.nexojornal.com.br https://example.com/feed/
+```
+
+Para cada URL, o Herald:
+1. acha o feed (a própria URL, o autodiscovery de RSS da página e depois caminhos comuns como
+   `/feed`);
+2. confere o robots.txt e recusa fontes que proíbem o acesso ou que já estão no catálogo;
+3. lê as manchetes mais recentes.
+
+Depois, o provider de IA configurado (`ai.scoring`) propõe:
+- o nome e o país;
+- o `tier`;
+- `paywall`;
+- o `route` (só ids de categorias que existem; senão, `auto`);
+- o arquivo do catálogo.
+
+Você vê a entrada e confirma antes de ela ser gravada. `--yes` pula a pergunta e `--file`
+escolhe o arquivo do catálogo. Sem provider de IA, a entrada recebe valores padrão tirados do
+feed, para você editar. Uma sugestão de `paywall: true` vem com uma nota pedindo conferência.
+
+**À mão:** acrescente uma entrada no arquivo que fizer sentido:
 
 ```yaml
 - id: meu-portal

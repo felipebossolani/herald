@@ -69,8 +69,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     cat.add_argument("--lang", default="pt-BR", choices=["pt-BR", "en"])
 
-    src = sub.add_parser("sources", help="validate the source catalog and write the report")
-    src.add_argument("action", choices=["validate", "report"])
+    src = sub.add_parser("sources", help="add sources, validate the catalog and write the report")
+    src.add_argument("action", choices=["add", "validate", "report"])
+    src.add_argument("urls", nargs="*", help="add: site or feed URLs")
+    src.add_argument("--yes", action="store_true", help="add: save without asking")
+    src.add_argument("--file", help="add: catalog file to append to (default: AI suggestion)")
     src.add_argument("--only", action="append", help="validate only these source ids")
     src.add_argument("--status", action="append", help="validate only entries with this status")
     src.add_argument("--report", default="docs/sources-report.md")
@@ -125,6 +128,14 @@ def sources_command(cfg, args) -> int:
     from .http import Fetcher
     from .validate import apply_results, render_report, validate_specs
 
+    if args.action == "add":
+        from .addsource import add_command
+
+        try:
+            return add_command(cfg, args.urls, yes=args.yes, file=args.file)
+        except (ValueError, EOFError, KeyboardInterrupt) as e:
+            print(f"error: {e}" if str(e) else "aborted", file=sys.stderr)
+            return 2
     specs = load_catalog(cfg)
     if args.action == "validate":
         todo = [

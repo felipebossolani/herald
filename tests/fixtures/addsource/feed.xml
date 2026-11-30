@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>Folha do Mercado</title>
+  <link>https://folhadomercado.example</link>
+  <language>pt-BR</language>
+  <item><title>Copom mantém Selic e sinaliza cortes em 2027</title><link>https://folhadomercado.example/a</link><pubDate>{date}</pubDate></item>
+  <item><title>Ibovespa sobe com alívio fiscal</title><link>https://folhadomercado.example/b</link><pubDate>{date}</pubDate></item>
+  <item><title>Dólar recua a R$ 5,50</title><link>https://folhadomercado.example/c</link><pubDate>{date}</pubDate></item>
+</channel>
+</rss>
