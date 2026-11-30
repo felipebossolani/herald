@@ -6,6 +6,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Calendars: `central_banks` (rate decisions of Banxico, BCCh, BanRep, BCRP, Bank of Canada,
+  RBA, RBNZ, Bank of England, Riksbank, Norges Bank, SNB, NBP, CNB, MNB and BNR from
+  `calendars.central_bank_dates`, linked to each bank's official calendar) and `ons` (UK CPI,
+  GDP, labour market and retail sales release dates from the official ONS API) (#88).
 - Western Balkans, Greece and Cyprus sources in `sources/europe-southeast.yaml`, routed to the
   `eu-*` profiles (#69).
 - Source coverage for Spain, Portugal, Andorra, Ireland and the United Kingdom in

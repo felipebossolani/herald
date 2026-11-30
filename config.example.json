@@ -108,6 +108,7 @@
     "days_ahead": 7,
     "fred_api_key": "${FRED_API_KEY}",
     "copom_dates": [],
+    "central_bank_dates": {},
     "manual": []
   },
 

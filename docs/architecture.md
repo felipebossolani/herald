@@ -420,7 +420,7 @@ herald/
 │   │   ├── rss.py hackernews.py google_news.py community.py html_list.py
 │   │   └── official/              # bcb.py (Focus, SGS, Copom, normativos)
 │   │                              # brazil.py (IBGE, Câmara, Senado, CVM) us.py (SEC, FRED, FedReg, Congress)
-│   ├── calendar/                  # business days + providers.py (Copom, Focus, IBGE, FOMC, BLS, BEA, earnings)
+│   ├── calendar/                  # business days + providers.py (Copom, Focus, IBGE, FOMC, BLS, BEA, central banks, ONS, earnings)
 │   ├── bot/                       # commands.py (platform-neutral core) telegram.py (long polling)
 │   └── notify/                    # registry + telegram.py email.py (SMTP, Resend) email_html.py chat.py (Slack, Discord) teams.py google_chat.py webhook.py whatsapp.py matrix.py push.py markup.py
 └── tests/                         # fixtures/<group>/... recorded or documented-format responses
@@ -557,7 +557,7 @@ class CalendarProvider(Protocol):
 ```
 
 `CalendarEvent(date, time | None, tz, country, kind, title, source_url)`.
-Kinds: `copom`, `fomc`, `ipca`, `ibge`, `focus`, `cpi`, `jobs`, `gdp`, `pce`,
+Kinds: `copom`, `fomc`, `rate_decision`, `ipca`, `ibge`, `focus`, `cpi`, `jobs`, `gdp`, `pce`, `retail`,
 `earnings`. Rendered as the "Agenda / Upcoming" section, never scored.
 
 ---
@@ -733,7 +733,10 @@ the brief credits the wire.
   FOMC dates (parsed from the Fed calendar page), IBGE release calendar API (IPCA,
   PIB, PNAD), Focus every Monday (computed, shifted on B3 holidays), BLS (CPI,
   payrolls, PPI, JOLTS) and BEA (GDP, PCE) via FRED release dates (bls.gov blocks
-  automated clients), earnings from configured manual entries (no free reliable API).
+  automated clients), other central banks' rate decisions (configured per bank and linked
+  to its official calendar page; none publishes a machine-readable schedule), UK CPI, GDP,
+  labour market and retail sales from the ONS release calendar API, earnings from
+  configured manual entries (no free reliable API).
   Missing data is omitted, never guessed.
 
 ---
