@@ -1,0 +1,18 @@
+# Local secret scanning, same rules as CI (.gitleaks.toml). Setup in CONTRIBUTING.md:
+#   pre-commit install --hook-type pre-commit --hook-type pre-push
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.28.0
+    hooks:
+      # staged changes, before each commit
+      - id: gitleaks
+        stages: [pre-commit]
+      # the commits about to be pushed
+      - id: gitleaks
+        alias: gitleaks-push
+        name: gitleaks (commits being pushed)
+        stages: [pre-push]
+        pass_filenames: false
+        entry: >-
+          sh -c 'gitleaks git --config .gitleaks.toml --redact --no-banner -v
+          --log-opts="$PRE_COMMIT_FROM_REF..$PRE_COMMIT_TO_REF" .'

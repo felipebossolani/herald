@@ -21,6 +21,31 @@ uv run pytest -q
 uv run ruff check src tests && uv run ruff format src tests
 ```
 
+## Secret scanning
+
+No key-shaped literal is committed, not even a fake one. Tests take secrets from the
+`fake_secrets` fixture in `tests/conftest.py`, generated at runtime; the only exception is the
+public Standard Webhooks test vectors in `tests/fixtures/vectors/standard-webhooks.json`,
+allowlisted by exact value in `.gitleaks.toml`. Three layers check it:
+
+- `tests/test_secret_scan.py` runs the `herald-*` rules of `.gitleaks.toml` over `tests/`,
+  `docs/`, `scripts/`, `site/`, the READMEs and `config.example.json`, so the Docker gate fails
+  on a leak without gitleaks installed.
+- The `secrets` job in `.github/workflows/ci.yml` runs a pinned, checksum-verified gitleaks
+  (default rules plus ours) over the commits a push or pull request adds and over the tree. It
+  does not scan the whole history, which holds three resolved false positives.
+- `.pre-commit-config.yaml` runs gitleaks on staged changes before a commit and on the outgoing
+  commits before a push:
+
+```bash
+uv tool install pre-commit
+pre-commit install --hook-type pre-commit --hook-type pre-push
+docker run --rm -v "$PWD:/repo" -w /repo zricethezav/gitleaks:v8.28.0 dir . --config .gitleaks.toml --redact -v
+```
+
+The conventions and how to triage a false positive are in
+[`CONTRIBUTING.md`](../CONTRIBUTING.md#secrets-in-tests).
+
 ## End-to-end tests (local)
 
 `scripts/e2e-local.sh <channel|all>` starts local stand-ins from
