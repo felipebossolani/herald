@@ -325,7 +325,8 @@ herald/
 │   ├── br-markets.yaml  br-fintech.yaml  br-tech.yaml  br-politics.yaml  br-official.yaml
 │   ├── br-news.yaml     br-regional.yaml   # regional papers + state governments, TJs, TCEs
 │   ├── us-markets.yaml  us-fintech.yaml  us-policy.yaml  us-politics.yaml
-│   └── tech-ai.yaml     global.yaml      communities.yaml
+│   ├── tech-ai.yaml     global.yaml      communities.yaml
+│   └── topics.yaml                # science, health, climate/energy, culture, startups/VC
 ├── src/herald/
 │   ├── cli.py                     # argparse: run, history, runs, sources, subscribers, bot, notify preview, dev sink
 │   ├── config.py                  # pydantic models, ${VAR}, .env
@@ -419,7 +420,9 @@ Resolution is cheap and deterministic: compute `r` for each candidate
 classification call.
 
 **Categories.** A category is a profile; its front matter `category:` holds the
-region (`brazil`, `us`, `europe`, `global`). The categories a deployment follows
+region (`brazil`, `us`, `europe`, `global`) or `topics` for subjects followed across regions
+(`science`, `health`, `climate-energy`, `culture`, `startups-vc`), whose sources mix Brazilian and
+global outlets. The categories a deployment follows
 are `profiles.enabled` in `config.json`, written by `herald init` and
 `herald categories` (`onboarding.py`, which edits the raw JSON so `${VAR}`
 placeholders survive). Only enabled profiles are candidates. A source whose

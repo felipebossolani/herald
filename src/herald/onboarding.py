@@ -21,6 +21,7 @@ REGIONS = {
     "us": {"pt-BR": "Estados Unidos", "en": "United States"},
     "europe": {"pt-BR": "Europa", "en": "Europe"},
     "global": {"pt-BR": "Global", "en": "Global"},
+    "topics": {"pt-BR": "Temas", "en": "Topics"},  # cross-region subjects (science, culture...)
 }
 # Shortcuts accepted wherever category ids are: a region selects all its categories.
 SHORTCUTS = {"br": "brazil", "eu": "europe", "world": "global"}
@@ -157,7 +158,9 @@ def init(
     set_env(env_path, "HERALD_AI_PROVIDER", provider)
 
     if categories is None:
-        say("\nCategories (choose numbers, ids or groups: br, us, eu, global, sports, all)\n")
+        say(
+            "\nCategories (choose numbers, ids or groups: br, us, eu, global, topics, sports, all)\n"
+        )
         say(render_list(cats, enabled_ids(cfg, cats)))
         answer = ask("\nselect [Enter keeps the marked ones]: ").strip()
         categories = [answer] if answer else enabled_ids(cfg, cats)

@@ -1183,7 +1183,9 @@
   paywall: false
   lang: en
   country: US
-  route: us-regulatory
+  route:
+  - us-regulatory
+  - health
   checked_at: '2026-11-29'
   last_item_at: '2026-11-25'
 - id: tax-foundation

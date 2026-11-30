@@ -30,6 +30,11 @@ EXPECTED = {
     "br-sports",
     "us-sports",
     "eu-sports",
+    "science",
+    "health",
+    "climate-energy",
+    "culture",
+    "startups-vc",
 }
 
 
