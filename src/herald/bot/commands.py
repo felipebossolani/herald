@@ -48,7 +48,7 @@ TEXT = {
         "categories_some": "Você segue {n} de {total} categorias.",
         "categories_hint": (
             "Use /follow <id> ou /unfollow <id>. Grupos também valem: br, us, eu, global, "
-            "sports. Quem segue tudo e usa /follow passa a seguir só o que escolheu; "
+            "topics, sports. Quem segue tudo e usa /follow passa a seguir só o que escolheu; "
             "/follow all volta para todas."
         ),
         "categories_public": "Categorias deste Herald (inscreva-se com /start para escolher):",
@@ -109,7 +109,7 @@ TEXT = {
         "categories_all": "You follow every category of this Herald.",
         "categories_some": "You follow {n} of {total} categories.",
         "categories_hint": (
-            "Use /follow <id> or /unfollow <id>. Groups work too: br, us, eu, global, sports. "
+            "Use /follow <id> or /unfollow <id>. Groups work too: br, us, eu, global, topics, sports. "
             "While you follow everything, /follow narrows to what you pick; /follow all goes "
             "back to everything."
         ),
