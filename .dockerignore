@@ -4,6 +4,7 @@
 config.json
 data
 docs
+!docs/brand
 __pycache__
 .pytest_cache
 .ruff_cache
