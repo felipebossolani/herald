@@ -1,8 +1,8 @@
-# v1 release checklist
+# Release checklist
 
-Every delivery path is proven on its own before v1: one channel, a real run, nothing else in the
-loop. Some paths are covered by the local end-to-end harness; the rest need the owner's real
-accounts. Tracking issue: #21.
+Every delivery path is proven on its own before a release that changes it: one channel, a real
+run, nothing else in the loop. Some paths are covered by the local end-to-end harness; the rest
+need the owner's real accounts. Tracking issue: #21.
 
 ## How each check runs
 
