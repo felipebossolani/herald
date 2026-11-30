@@ -65,6 +65,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - German README (`README.de.md`), linked from the language switcher of every README (#83).
 - `README.it.md`, an Italian translation of the README, linked from every README's language
   switcher (#82).
+- `README.fr.md`, a French translation of the README, linked from every README's language
+  switcher (#81).
 
 ### Changed
 - The `latam-*` and `eu-*` profile rubrics name every covered country (all of Latin America and

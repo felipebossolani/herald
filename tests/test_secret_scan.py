@@ -26,6 +26,7 @@ SCANNED = [
     "config.example.json",
     "README.md",
     "README.pt-BR.md",
+    "README.fr.md",
     "README.it.md",
     "README.de.md",
 ]

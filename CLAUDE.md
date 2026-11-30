@@ -9,6 +9,7 @@ English one; every other README is a full translation of it, and all of them mus
 
 - `README.md`: English, canonical
 - `README.pt-BR.md`: Brazilian Portuguese
+- `README.fr.md`: French
 - `README.it.md`: Italian
 - `README.de.md`: German
 
