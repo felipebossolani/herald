@@ -23,6 +23,7 @@ Telegram bot subscribers, one record per chat:
 | Field | Purpose |
 |---|---|
 | `channel`, `chat_id` | Deliver the briefing to that chat |
+| Status (`pending` / `active` / `unsubscribed`) | Require the confirmation and honor opt-outs |
 | Language (`pt-BR` / `en`) | Choose the briefing edition and the bot's replies |
 | Categories followed | Limit the briefing to the sections the subscriber chose (empty = all) |
 | `created_at`, `consent_at`, `consent_source` | Record when and where consent was given |
@@ -58,10 +59,13 @@ Consent (LGPD art. 7, I). Subscription is double opt-in:
 When consent was already collected and confirmed elsewhere (for example, an existing double
 opt-in list), import with `--confirmed --source "<where>"` so the record shows its origin.
 
-The Telegram bot is double opt-in too, and stores nothing before consent:
+The Telegram bot is double opt-in too:
 
-1. `/start` explains what the bot sends and stores, and offers a confirm button.
-2. The button (or `/start confirm`) records consent with `consent_source` `telegram /start`.
+1. `/start` explains what the bot sends and stores, and offers a confirm button. It keeps a
+   `pending` record (chat id and language only) for up to 24 hours.
+2. The button (or `/start confirm`) from that chat within those 24 hours records consent with
+   `consent_source` `telegram /start`. A `/start confirm` without the pending record (for
+   example from a `t.me/<bot>?start=confirm` link) only shows the explanation again.
 3. Only confirmed (`active`) chats receive briefings.
 
 ## Unsubscribe
@@ -88,7 +92,8 @@ and Herald marks that chat unsubscribed.
 
 | Record | Kept for |
 |---|---|
-| Pending (unconfirmed) email sign-ups | 7 days, then deleted (the bot stores nothing before consent) |
+| Pending (unconfirmed) email sign-ups | 7 days, then deleted |
+| Pending bot `/start` (chat id and language only) | 24 hours, then deleted |
 | Unsubscribed records (email and bot) | 30 days (proof of opt-out), then deleted |
 | Active subscribers (email and bot) | while subscribed |
 | Published stories (no personal data) | `history.retention_days` (default 365) |

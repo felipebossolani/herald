@@ -205,7 +205,7 @@ the categories they follow.
 
 | Command | What it does |
 |---|---|
-| `/start` | Explains what the bot sends and stores, with a confirm button (double opt-in). Nothing is stored before `/start confirm` |
+| `/start` | Explains what the bot sends and stores, with a confirm button (double opt-in). Only `/start confirm` from the same chat within 24 hours subscribes, so a link cannot skip the explanation |
 | `/stop` | Unsubscribe |
 | `/today` | The latest briefing, limited to your categories |
 | `/categories` | The categories this Herald publishes, marked with the ones you follow |

@@ -45,7 +45,7 @@ class FakeBotAPI:
 
     def __init__(
         self,
-        updates: list[list[dict] | int] | None = None,
+        updates: list[list[dict] | int | str] | None = None,
         send_script: list[int] | None = None,
         on_idle: Callable[[], None] | None = None,
         token: str = "TOKEN",
@@ -74,6 +74,10 @@ class FakeBotAPI:
                     self.on_idle()
                 return httpx.Response(200, json={"ok": True, "result": []})
             step = self.updates.pop(0)
+            if step == "badjson":
+                return httpx.Response(
+                    200, content=b"{not json", headers={"Content-Type": "application/json"}
+                )
             if isinstance(step, int):
                 return error(step)
             return httpx.Response(200, json={"ok": True, "result": step})
