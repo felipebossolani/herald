@@ -102,6 +102,15 @@ class Store:
         )
         return [dict(r) for r in rows]
 
+    def recent_run_stats(self, limit: int) -> list[dict[str, Any]]:
+        """Stored stats of the latest `limit` runs that did fetch (not skipped days)."""
+        rows = self.db.execute(
+            "SELECT stats_json FROM runs WHERE status IN ('ok','partial','error') "
+            "ORDER BY started_at DESC LIMIT ?",
+            (limit,),
+        )
+        return [json.loads(r[0]) for r in rows]
+
     def get_run(self, run_id: str) -> dict[str, Any] | None:
         row = self.db.execute("SELECT stats_json FROM runs WHERE id=?", (run_id,)).fetchone()
         return json.loads(row[0]) if row else None

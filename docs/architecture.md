@@ -157,6 +157,10 @@ selection time by a diversity check (§1.8).
   `must_keep`).
 - Scoring results are cached in SQLite by `(cluster_rep_id, profile, prompt_hash)`
   so re-runs within the day cost nothing.
+- A fixed rule caps items with no concrete fact at 3 (question headlines, newsletter teasers,
+  claims with no actor, decision, number or date), whatever their topical relevance.
+- If every scoring call fails (expired sign-in, no credit), the run fails instead of producing
+  an empty briefing; the same holds when enrichment fails for every selected story.
 
 ### 1.8 Select
 
@@ -231,6 +235,13 @@ GitHub Pages.
   notifier failure is logged and reported, not fatal.
 - Published stories go to the history store (powers repeat suppression,
   "previous coverage" and MCP history search).
+- A failed run sends a short operator alert (error, report path, secrets redacted) to the
+  enabled chat notifiers (telegram, slack, discord). Email and webhook only with
+  `"alerts": true`, since email goes to subscribers and the webhook has a briefing schema.
+- Source health (`health.py`, `herald sources health`) reads per-source outcomes from the
+  stored runs: dead = an error in each of the last 5 runs, flaky = some errors, silent = never
+  any items. The run report adds a `health` line naming dead sources; `--apply` marks them
+  `dead` in the catalog (pinned entries kept).
 - `--dry-run`: runs fetch → render, writes files, **no delivery and no history
   write**. Combined with `scoring.provider = "none"` it skips all LLM calls
   (pre-filter relevance becomes the score) for zero-cost smoke tests.

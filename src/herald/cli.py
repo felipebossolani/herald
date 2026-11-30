@@ -70,10 +70,14 @@ def build_parser() -> argparse.ArgumentParser:
     cat.add_argument("--lang", default="pt-BR", choices=["pt-BR", "en"])
 
     src = sub.add_parser("sources", help="add sources, validate the catalog and write the report")
-    src.add_argument("action", choices=["add", "validate", "report"])
+    src.add_argument("action", choices=["add", "validate", "report", "health"])
     src.add_argument("urls", nargs="*", help="add: site or feed URLs")
     src.add_argument("--yes", action="store_true", help="add: save without asking")
     src.add_argument("--file", help="add: catalog file to append to (default: AI suggestion)")
+    src.add_argument("--runs", type=_positive, default=14, help="health: runs to look back")
+    src.add_argument(
+        "--apply", action="store_true", help="health: mark dead sources as `dead` in the catalog"
+    )
     src.add_argument("--only", action="append", help="validate only these source ids")
     src.add_argument("--status", action="append", help="validate only entries with this status")
     src.add_argument("--report", default="docs/sources-report.md")
@@ -136,6 +140,21 @@ def sources_command(cfg, args) -> int:
         except (ValueError, EOFError, KeyboardInterrupt) as e:
             print(f"error: {e}" if str(e) else "aborted", file=sys.stderr)
             return 2
+    if args.action == "health":
+        from .health import dead_sources, mark_dead, render_health, source_health
+        from .pipeline.run import open_store
+
+        store = open_store(cfg)
+        health = source_health(store.recent_run_stats(args.runs))
+        store.close()
+        if not health:
+            print("no runs recorded yet")
+            return 0
+        print(render_health(health, args.runs))
+        if args.apply:
+            changed = mark_dead(cfg, dead_sources(health), date.today())
+            print(f"marked dead: {', '.join(changed) or 'none'}")
+        return 0
     specs = load_catalog(cfg)
     if args.action == "validate":
         todo = [

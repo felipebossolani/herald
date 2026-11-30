@@ -91,3 +91,31 @@ async def deliver_all(ctx: RunContext, day: date, result: RunResult) -> list[Del
                 ctx.stats.failures.append(f"deliver {cls.type}/{lang}: {res.detail}"[:300])
             out.append(res)
     return out
+
+
+# Channels that can carry an operator alert. Email goes to the subscriber list and the
+# webhook has a briefing schema, so neither gets alerts unless `"alerts": true` is set.
+ALERT_TYPES = {"telegram", "slack", "discord"}
+
+
+async def alert_all(ctx: RunContext, day: date, text: str) -> list[DeliveryResult]:
+    """Send a short operator alert (a failed run) to the enabled chat channels."""
+    _load_plugins()
+    out: list[DeliveryResult] = []
+    for conf in ctx.cfg.notifiers:
+        if not conf.get("enabled", False):
+            continue
+        if not conf.get("alerts", conf.get("type") in ALERT_TYPES):
+            continue
+        cls = NOTIFIERS.get(conf.get("type", ""))
+        if cls is None:
+            continue
+        lang = (conf.get("languages") or [ctx.cfg.output.primary])[0]
+        try:
+            res = await cls(conf, ctx).send(Briefing(day, lang, text, [], "Herald"))
+        except Exception as e:
+            res = DeliveryResult(cls.type, False, redact(f"{type(e).__name__}: {e}"))
+        if not res.ok:
+            log.warning("alert %s failed: %s", cls.type, res.detail)
+        out.append(res)
+    return out

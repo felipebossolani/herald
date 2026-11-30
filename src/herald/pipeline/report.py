@@ -11,6 +11,7 @@ FUNNEL = [
     "prefiltered",
     "clusters",
     "scored",
+    "merged",
     "selected",
     "enriched",
 ]

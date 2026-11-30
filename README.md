@@ -156,6 +156,13 @@ channel picks its own `languages`.
 | `webhook` | A signed JSON POST to your URL | `url`, optional `secret` (HMAC-SHA256 in `X-Herald-Signature: t=<ts>,v1=<hex>` over `"<ts>.<body>"`) |
 | static site | Markdown pages under `docs/briefings` for GitHub Pages | `site.enabled` |
 
+**When a run fails** you get a short alert instead of silence: Telegram, Slack and Discord
+channels that are enabled receive the error and the path of the run report. Email (your
+subscribers) and the webhook never get alerts unless you set `"alerts": true` on them; set
+`"alerts": false` to silence a chat channel. A run also counts as failed when the AI provider
+answers none of the scoring or writing calls (expired sign-in, no credit), so you never get an
+empty briefing.
+
 ### Telegram in five minutes
 
 1. In Telegram, message **@BotFather**, send `/newbot` and pick a name. It replies with a token
@@ -227,6 +234,7 @@ herald runs                                                  # recent runs
 herald sources add URL [URL...] [--yes] [--file F]           # find the feed, AI fills the entry, confirm
 herald sources validate [--only ID] [--status unchecked]     # re-check feeds, update status + report
 herald sources report                                        # regenerate docs/sources-report.md
+herald sources health [--runs 14] [--apply]                  # flaky vs dead sources; --apply marks dead
 herald subscribers add|confirm|unsubscribe|list|export|delete|prune [EMAIL|TOKEN]
 ```
 
@@ -295,6 +303,13 @@ The validator does three things:
 
 Only `ok` and `unchecked` sources within `sources.max_tier` are fetched. Entries marked
 `pinned: true` keep a researched status and note unless the source starts working again.
+
+**Sources that stop working.** Some feeds fail now and then (rate limits, timeouts); that is
+noise. `herald sources health` reads the outcome of each source in the last runs and sorts them
+into healthy, flaky (some errors), silent (never any items) and dead (an error in each of the last
+5 runs). The run report names dead sources on a `health` line. `--apply` marks them `dead` in the
+catalog, so they stop being fetched; pinned entries are left alone, and `herald sources validate`
+brings a source back once it works again.
 
 **Useful RSS options** (under `options:`):
 - `feeds`: extra feed URLs for the same source;

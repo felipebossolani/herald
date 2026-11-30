@@ -253,6 +253,38 @@ def spectrum_stats(ctx: RunContext, candidates: list[Item], selected: list[Story
             }
 
 
+async def send_failure_alert(ctx: RunContext, day, error: Exception) -> None:
+    """Tell the operator the briefing did not go out, instead of failing silently."""
+    from ..http import redact
+    from ..notify import alert_all
+
+    # "***" from redact() would turn into emphasis in chat markup
+    detail = redact(f"{type(error).__name__}: {error}")[:500].replace("***", "[redacted]")
+    text = (
+        f"**Herald: the {day} briefing failed** (run {ctx.stats.run_id}).\n\n"
+        f"{detail}\n\n"
+        f"Report: {ctx.cfg.data_dir}/reports/{ctx.stats.run_id}.txt"
+    )
+    try:
+        await alert_all(ctx, day, text)
+    except Exception as e:  # never mask the original failure
+        log.warning("failure alert not sent: %s", e)
+
+
+def health_warning(ctx: RunContext) -> str:
+    """One report line naming sources that failed every one of the last runs."""
+    from ..health import DEAD_STREAK, dead_sources, source_health
+
+    dead = dead_sources(source_health(ctx.store.recent_run_stats(DEAD_STREAK)))
+    if not dead:
+        return ""
+    ids = ", ".join(h.source_id for h in dead[:10]) + (" ..." if len(dead) > 10 else "")
+    return (
+        f"\nhealth  {len(dead)} sources failed the last {DEAD_STREAK} runs: {ids} "
+        "(see `herald sources health`)"
+    )
+
+
 async def run(
     cfg: Config,
     *,
@@ -282,8 +314,16 @@ async def run(
             candidates = stage_prefilter(ctx, fetched)
             stories = stage_cluster(ctx, candidates)
             stories = await stage_score(ctx, stories)
+            if stories and ctx.scoring_enabled and not ctx.stats.funnel.get("scored"):
+                raise RuntimeError(
+                    "scoring failed for every story: check the AI provider (key, sign-in, limits)"
+                )
             selected = await stage_select(ctx, stories, candidates)
             briefs = await stage_enrich(ctx, selected)
+            if selected and not briefs:
+                raise RuntimeError(
+                    "enrichment failed for every selected story: check the AI provider"
+                )
             result.upcoming = await upcoming_events(ctx, day)
             result.briefs = briefs
             result.markdown, result.paths = stage_render(ctx, briefs, result.upcoming)
@@ -300,11 +340,14 @@ async def run(
         except Exception as e:
             ctx.stats.status = "error"
             ctx.stats.failures.append(f"{type(e).__name__}: {e}")
+            if deliver and not dry_run:
+                await send_failure_alert(ctx, day, e)
             raise
         finally:
             ctx.stats.finished_at = datetime.now(UTC)
             result.report = format_report(ctx.stats, cfg.timezone)
             ctx.store.save_run(ctx.stats.run_id, ctx.stats.model_dump(mode="json"))
+            result.report += health_warning(ctx)
             report_path = cfg.path(cfg.data_dir) / "reports" / f"{ctx.stats.run_id}.txt"
             report_path.parent.mkdir(parents=True, exist_ok=True)
             report_path.write_text(result.report + "\n", encoding="utf-8")

@@ -160,6 +160,13 @@ escolhe seus próprios `languages`.
 | `webhook` | POST JSON assinado para a sua URL | `url`, `secret` opcional (HMAC-SHA256 em `X-Herald-Signature: t=<ts>,v1=<hex>` sobre `"<ts>.<body>"`) |
 | site estático | Páginas Markdown em `docs/briefings` para o GitHub Pages | `site.enabled` |
 
+**Quando uma execução falha**, você recebe um aviso curto em vez de silêncio: os canais Telegram,
+Slack e Discord ligados recebem o erro e o caminho do relatório da execução. O email (seus
+assinantes) e o webhook nunca recebem avisos, a menos que você coloque `"alerts": true` neles;
+use `"alerts": false` para silenciar um canal de chat. Uma execução também conta como falha
+quando o provedor de IA não responde nenhuma chamada de pontuação ou de redação (login expirado,
+sem crédito), então você nunca recebe um briefing vazio.
+
 ### Telegram em cinco minutos
 
 1. No Telegram, fale com o **@BotFather**, mande `/newbot` e escolha um nome. Ele responde com
@@ -231,6 +238,7 @@ herald runs                                                  # execuções recen
 herald sources add URL [URL...] [--yes] [--file F]           # acha o feed, a IA preenche a entrada, confirma
 herald sources validate [--only ID] [--status unchecked]     # rechecar feeds, atualizar status + relatório
 herald sources report                                        # regerar docs/sources-report.md
+herald sources health [--runs 14] [--apply]                  # instáveis vs mortas; --apply marca mortas
 herald subscribers add|confirm|unsubscribe|list|export|delete|prune [EMAIL|TOKEN]
 ```
 
@@ -301,6 +309,14 @@ O validador faz três coisas:
 Só entram na execução as fontes `ok` e `unchecked` dentro de `sources.max_tier`. Entradas com
 `pinned: true` mantêm o status e a nota de pesquisa manual, a menos que a fonte volte a
 funcionar.
+
+**Fontes que param de funcionar.** Alguns feeds falham de vez em quando (limite de requisições,
+tempo esgotado); isso é ruído. O `herald sources health` lê o resultado de cada fonte nas últimas
+execuções e separa em saudáveis, instáveis (alguns erros), silenciosas (nunca trazem nada) e
+mortas (erro em cada uma das últimas 5 execuções). O relatório da execução cita as mortas numa
+linha `health`. O `--apply` marca essas fontes como `dead` no catálogo, e elas deixam de ser
+buscadas; entradas `pinned` ficam como estão, e o `herald sources validate` traz a fonte de volta
+quando ela voltar a funcionar.
 
 **Opções úteis de RSS** (em `options:`):
 - `feeds`: feeds extras da mesma fonte;
