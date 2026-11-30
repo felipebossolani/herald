@@ -42,6 +42,10 @@ Sources live in `sources/*.yaml`, grouped by region and topic. The catalog inclu
   the Bundesbank, DNB, CBS, FMA Austria and government releases (`sources/europe-de-nl.yaml`;
   paywalled outlets such as manager magazin, Die Presse and De Telegraaf are used for headline
   and lede only);
+- Canadian English and French outlets: national papers and broadcasters, Quebec and provincial
+  majors, business and tech press, plus the Bank of Canada, Statistics Canada and federal and
+  provincial government releases (`sources/canada.yaml`; paywalled outlets such as The Globe and
+  Mail and Le Devoir are used for headline and lede only);
 - official data from central banks, statistics offices and regulators;
 - Latin American papers of record, economic press, central banks and statistics offices of
   Argentina, Mexico, Chile, Colombia, Peru and Uruguay, plus regional outlets

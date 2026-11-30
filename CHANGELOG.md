@@ -44,6 +44,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Sources: every South American country, in `sources/latam-south.yaml` routed to the `latam-*`
   categories (Venezuela, Ecuador, Bolivia, Paraguay, Guyana, Suriname, plus more outlets from
   Argentina, Chile, Colombia, Peru and Uruguay) (#60).
+- Canada region (`canada`, shortcut `ca`): `ca-politics` and `ca-economy`, with English and
+  French sources in `sources/canada.yaml`, including the Bank of Canada, Statistics Canada and
+  government releases (#62).
 
 ### Changed
 - The `latam-*` and `eu-*` profile rubrics name every covered country (all of Latin America and

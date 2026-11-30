@@ -41,6 +41,8 @@ EXPECTED = {
     "mea-geopolitics",
     "mea-economy",
     "mea-fintech",
+    "ca-politics",
+    "ca-economy",
     "latam-politics",
     "latam-economy",
     "latam-tech",

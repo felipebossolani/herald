@@ -84,6 +84,7 @@
       "eu-markets", "eu-economy", "eu-regulatory", "eu-politics",
       "apac-economy", "apac-tech", "apac-politics",
       "mea-geopolitics", "mea-economy", "mea-fintech",
+      "ca-politics", "ca-economy",
       "global-fintech-crypto", "global-tech-ai", "global-macro",
       "startups-vc", "climate-energy", "science", "health", "culture",
       "br-sports", "us-sports", "eu-sports"
@@ -95,6 +96,7 @@
       "europe": { "profiles": ["eu-markets", "eu-economy", "eu-regulatory", "eu-politics"] },
       "apac": { "profiles": ["apac-economy", "apac-tech", "apac-politics"] },
       "mea": { "profiles": ["mea-geopolitics", "mea-economy", "mea-fintech"] },
+      "canada": { "profiles": ["ca-politics", "ca-economy"] },
       "global": { "profiles": ["global-fintech-crypto", "global-tech-ai", "global-macro"] },
       "topics": { "profiles": ["startups-vc", "climate-energy", "science", "health", "culture"] },
       "sports": { "profiles": ["br-sports", "us-sports", "eu-sports"] }

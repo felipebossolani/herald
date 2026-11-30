@@ -1,0 +1,747 @@
+- id: cbc-canada
+  name: CBC News - Canada
+  site: https://www.cbc.ca/news/canada
+  type: rss
+  feed_url: https://www.cbc.ca/webfeed/rss/rss-canada
+  status: dead
+  tier: 1
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: 'site unreachable: ReadTimeout'
+- id: cbc-politics
+  name: CBC News - Politics
+  site: https://www.cbc.ca/news/politics
+  type: rss
+  feed_url: https://www.cbc.ca/webfeed/rss/rss-politics
+  status: dead
+  tier: 1
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: 'site unreachable: ReadTimeout'
+- id: cbc-business
+  name: CBC News - Business
+  site: https://www.cbc.ca/news/business
+  type: rss
+  feed_url: https://www.cbc.ca/webfeed/rss/rss-business
+  status: dead
+  tier: 1
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-economy
+  checked_at: '2026-11-30'
+  note: 'site unreachable: ReadTimeout'
+- id: globe-and-mail-politics
+  name: The Globe and Mail - Politics
+  site: https://www.theglobeandmail.com/politics/
+  type: rss
+  feed_url: https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/politics/
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: globe-and-mail-business
+  name: The Globe and Mail - Business
+  site: https://www.theglobeandmail.com/business/
+  type: rss
+  feed_url: https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/business/
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: CA
+  route:
+  - ca-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: globe-and-mail-economy
+  name: The Globe and Mail - Economy
+  site: https://www.theglobeandmail.com/business/economy/
+  type: rss
+  feed_url: https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/business/economy/
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: CA
+  route:
+  - ca-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: national-post-politics
+  name: National Post - Politics
+  site: https://nationalpost.com/category/news/politics/
+  type: rss
+  feed_url: https://nationalpost.com/category/news/politics/feed
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: national-post-canada
+  name: National Post - Canada
+  site: https://nationalpost.com/category/news/canada/
+  type: rss
+  feed_url: https://nationalpost.com/category/news/canada/feed
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: financial-post
+  name: Financial Post
+  site: https://financialpost.com/
+  type: rss
+  feed_url: https://financialpost.com/feed
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-economy
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: global-news-politics
+  name: Global News - Politics
+  site: https://globalnews.ca/politics/
+  type: rss
+  feed_url: https://globalnews.ca/politics/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: global-news-canada
+  name: Global News - Canada
+  site: https://globalnews.ca/canada/
+  type: rss
+  feed_url: https://globalnews.ca/canada/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: global-news-money
+  name: Global News - Money
+  site: https://globalnews.ca/money/
+  type: rss
+  feed_url: https://globalnews.ca/money/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-27'
+- id: ctv-news-politics
+  name: CTV News - Politics
+  site: https://www.ctvnews.ca/politics/
+  type: rss
+  feed_url: https://www.ctvnews.ca/rss/ctvnews-ca-politics-public-rss-1.822302
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: macleans
+  name: Maclean's
+  site: https://macleans.ca/
+  type: rss
+  feed_url: https://macleans.ca/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  - ca-economy
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: toronto-star-politics
+  name: Toronto Star - Politics
+  site: https://www.thestar.com/politics/
+  type: rss
+  feed_url: http://www.thestar.com/search/?f=rss&t=article&c=politics&l=50&s=start_time&sd=desc
+  status: blocked
+  tier: 1
+  paywall: true
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: hill-times
+  name: The Hill Times
+  site: https://www.hilltimes.com/
+  type: rss
+  feed_url: https://www.hilltimes.com/feed/
+  status: no_feed
+  tier: 2
+  paywall: true
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: ipolitics
+  name: iPolitics
+  site: https://www.ipolitics.ca/
+  type: rss
+  feed_url: https://www.ipolitics.ca/feed
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: policy-options
+  name: Policy Options (IRPP)
+  site: https://policyoptions.irpp.org/
+  type: rss
+  feed_url: https://policyoptions.irpp.org/feed/
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  - ca-economy
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: the-logic
+  name: The Logic
+  site: https://thelogic.co/
+  type: rss
+  feed_url: https://thelogic.co/feed/
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: CA
+  route:
+  - ca-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: betakit
+  name: BetaKit
+  site: https://betakit.com/
+  type: rss
+  feed_url: https://betakit.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: the-tyee
+  name: The Tyee
+  site: https://thetyee.ca/
+  type: rss
+  feed_url: https://thetyee.ca/rss2.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  spectrum: left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: the-narwhal
+  name: The Narwhal
+  site: https://thenarwhal.ca/
+  type: rss
+  feed_url: https://thenarwhal.ca/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  - ca-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: canadian-affairs
+  name: Canadian Affairs
+  site: https://www.canadianaffairs.news/
+  type: rss
+  feed_url: https://www.canadianaffairs.news/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: vancouver-sun
+  name: Vancouver Sun
+  site: https://vancouversun.com/
+  type: rss
+  feed_url: https://vancouversun.com/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  - ca-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: calgary-herald
+  name: Calgary Herald
+  site: https://calgaryherald.com/
+  type: rss
+  feed_url: https://calgaryherald.com/feed
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  - ca-economy
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: edmonton-journal
+  name: Edmonton Journal
+  site: https://edmontonjournal.com/
+  type: rss
+  feed_url: https://edmontonjournal.com/feed
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  - ca-economy
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: ottawa-citizen
+  name: Ottawa Citizen
+  site: https://ottawacitizen.com/
+  type: rss
+  feed_url: https://ottawacitizen.com/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: montreal-gazette
+  name: Montreal Gazette
+  site: https://montrealgazette.com/
+  type: rss
+  feed_url: https://montrealgazette.com/feed
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: winnipeg-free-press
+  name: Winnipeg Free Press
+  site: https://www.winnipegfreepress.com/
+  type: rss
+  feed_url: https://www.winnipegfreepress.com/feed
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: radio-canada-politique
+  name: Radio-Canada - Politique
+  site: https://ici.radio-canada.ca/info/politique
+  type: rss
+  feed_url: https://ici.radio-canada.ca/rss/4175
+  status: ok
+  tier: 1
+  paywall: false
+  lang: fr
+  country: CA
+  route:
+  - ca-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: radio-canada-economie
+  name: Radio-Canada - Économie
+  site: https://ici.radio-canada.ca/economie
+  type: rss
+  feed_url: https://ici.radio-canada.ca/rss/5717
+  status: ok
+  tier: 1
+  paywall: false
+  lang: fr
+  country: CA
+  route:
+  - ca-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: radio-canada-info
+  name: Radio-Canada - Info
+  site: https://ici.radio-canada.ca/info
+  type: rss
+  feed_url: https://ici.radio-canada.ca/rss/4159
+  status: ok
+  tier: 1
+  paywall: false
+  lang: fr
+  country: CA
+  route:
+  - ca-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: la-presse-politique
+  name: La Presse - Politique
+  site: https://www.lapresse.ca/actualites/politique/
+  type: rss
+  feed_url: https://www.lapresse.ca/actualites/politique/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: fr
+  country: CA
+  route:
+  - ca-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: la-presse-affaires
+  name: La Presse - Affaires
+  site: https://www.lapresse.ca/affaires/
+  type: rss
+  feed_url: https://www.lapresse.ca/affaires/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: fr
+  country: CA
+  route:
+  - ca-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: le-devoir-politique
+  name: Le Devoir - Politique
+  site: https://www.ledevoir.com/politique
+  type: rss
+  feed_url: https://www.ledevoir.com/rss/section/politique.xml?id=51
+  status: ok
+  tier: 1
+  paywall: true
+  lang: fr
+  country: CA
+  route:
+  - ca-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: le-devoir-economie
+  name: Le Devoir - Économie
+  site: https://www.ledevoir.com/economie
+  type: rss
+  feed_url: https://www.ledevoir.com/rss/section/economie.xml?id=49
+  status: ok
+  tier: 1
+  paywall: true
+  lang: fr
+  country: CA
+  route:
+  - ca-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: journal-de-montreal
+  name: Le Journal de Montréal
+  site: https://www.journaldemontreal.com/
+  type: rss
+  feed_url: https://www.journaldemontreal.com/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: CA
+  route:
+  - ca-politics
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: lactualite
+  name: L'actualité
+  site: https://lactualite.com/
+  type: rss
+  feed_url: https://lactualite.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: CA
+  route:
+  - ca-politics
+  - ca-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: les-affaires
+  name: Les Affaires
+  site: https://www.lesaffaires.com/
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: true
+  lang: fr
+  country: CA
+  route:
+  - ca-economy
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: bank-of-canada-press
+  name: Bank of Canada - Press Releases
+  site: https://www.bankofcanada.ca/press/press-releases/
+  type: rss
+  feed_url: https://www.bankofcanada.ca/content_type/press-releases/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-16'
+- id: bank-of-canada-publications
+  name: Bank of Canada - Publications
+  site: https://www.bankofcanada.ca/publications/
+  type: rss
+  feed_url: https://www.bankofcanada.ca/content_type/publications/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-19'
+- id: banque-du-canada-communiques
+  name: Banque du Canada - Communiqués
+  site: https://www.banqueducanada.ca/presse/communiques/
+  type: rss
+  feed_url: https://www.banqueducanada.ca/content_type/communiques/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: fr
+  country: CA
+  route:
+  - ca-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-16'
+- id: statcan-the-daily
+  name: Statistics Canada - The Daily
+  site: https://www150.statcan.gc.ca/n1/dai-quo/index-eng.htm
+  type: rss
+  feed_url: https://www150.statcan.gc.ca/n1/rss/dai-quo/0-eng.atom
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: statcan-le-quotidien
+  name: Statistique Canada - Le Quotidien
+  site: https://www150.statcan.gc.ca/n1/dai-quo/index-fra.htm
+  type: rss
+  feed_url: https://www150.statcan.gc.ca/n1/rss/dai-quo/0-fra.atom
+  status: ok
+  tier: 1
+  paywall: false
+  lang: fr
+  country: CA
+  route:
+  - ca-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: canada-finance-news
+  name: Department of Finance Canada - News
+  site: https://www.canada.ca/en/department-finance/news.html
+  type: rss
+  feed_url: https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentfinance&sort=publishedDate&orderBy=desc&pick=50&format=atom&atomtitle=Department%20of%20Finance
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: canada-pmo-news
+  name: Prime Minister of Canada - News
+  site: https://www.pm.gc.ca/en/news
+  type: rss
+  feed_url: https://www.pm.gc.ca/en/news/rss.xml
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: canada-gc-news
+  name: Government of Canada - News
+  site: https://www.canada.ca/en/news.html
+  type: rss
+  feed_url: https://api.io.canada.ca/io-server/gc/news/en/v2?sort=publishedDate&orderBy=desc&pick=50&format=atom&atomtitle=Canada.ca
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: ontario-newsroom
+  name: Ontario Newsroom
+  site: https://news.ontario.ca/en
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  - ca-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: quebec-gouvernement-nouvelles
+  name: Gouvernement du Québec - Nouvelles
+  site: https://www.quebec.ca/
+  type: rss
+  feed_url: https://www.quebec.ca/fil-de-presse.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: CA
+  route:
+  - ca-politics
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: bc-gov-news
+  name: BC Gov News
+  site: https://news.gov.bc.ca/
+  type: rss
+  feed_url: https://news.gov.bc.ca/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: alberta-news
+  name: Government of Alberta - News
+  site: https://www.alberta.ca/news
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - ca-politics
+  official: true
+  checked_at: '2026-11-30'
+  note: site HTTP 403
