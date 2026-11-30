@@ -162,10 +162,21 @@ selection time by a diversity check (§1.8).
 
 1. Drop clusters below the profile `threshold` (except `must_keep` with score ≥ 4).
 2. Sort by `score`, tie-break by outlet count then tier.
-3. Apply caps: per profile (`profiles.<id>.max_items`), per category group
-   (`digest.groups`), then global `digest.max_items` (default 30).
-4. Diversity: skip a story whose centroid embedding has cosine ≥ `digest.diversity_threshold`
-   (default 0.8) with a story already selected (another angle of the same event).
+3. **Merge same-story duplicates** (`pipeline/dedupe.py`): one call to the scoring model
+   lists the eligible headlines (up to 150) and returns groups that report the same event,
+   across outlets and languages. Each group collapses into its top-scored story, which keeps
+   every outlet as a member ("also in"). Embeddings alone cannot do this: on real runs the
+   same story told in two languages scores cosine 0.63–0.70, while two different matches of
+   one league reach 0.76. Without an AI provider, or on an invalid reply, stories pass
+   through unchanged.
+4. **Floor:** every enabled category with an eligible story gets up to
+   `digest.min_per_category` (default 1) slots, so a busy category cannot crowd out a quiet one.
+5. **Fill** the remaining slots by score, within the per-profile caps
+   (`profiles.<id>.max_items`) and the optional per-group caps (`digest.groups.<g>.max_items`).
+6. Total: `digest.max_items`, an integer or `"auto"` (default): two per enabled category,
+   between 20 and 50.
+7. Diversity: skip a story whose centroid embedding has cosine ≥ `digest.diversity_threshold`
+   (default 0.8) with a story already selected (a near-identical angle).
 
 ### 1.9 Enrich (LLM, strong model)
 
@@ -462,9 +473,10 @@ Secrets are only referenced, never stored in `config.json`.
   },
 
   "digest": {
-    "max_items": 30,
+    "max_items": "auto",
+    "min_per_category": 1,
     "profile_order": ["br-markets", "br-economy", "br-politics"],
-    "groups": { "brazil": { "profiles": ["br-markets", "br-economy"], "max_items": 12 } }
+    "groups": { "brazil": { "profiles": ["br-markets", "br-economy"] } }
   },
 
   "output": { "languages": ["pt-BR", "en"], "primary": "pt-BR" },

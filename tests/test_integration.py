@@ -74,7 +74,7 @@ async def run_once(cfg, store):
         fetched = await pipeline.stage_fetch(ctx)
         cands = pipeline.stage_prefilter(ctx, fetched)
         stories = await pipeline.stage_score(ctx, pipeline.stage_cluster(ctx, cands))
-        selected = pipeline.stage_select(ctx, stories, cands)
+        selected = await pipeline.stage_select(ctx, stories, cands)
         briefs = await pipeline.stage_enrich(ctx, selected)
         md, paths = pipeline.stage_render(ctx, briefs)
         pipeline.record_history(ctx, selected, briefs)

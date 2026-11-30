@@ -122,7 +122,7 @@ async def herald_select(
         for pid, t in (thresholds or {}).items():
             if pid in ctx.profiles:
                 ctx.profiles[pid].threshold = t
-        selected = pipeline.stage_select(ctx, _load(ctx, "scored", Story))
+        selected = await pipeline.stage_select(ctx, _load(ctx, "scored", Story))
         return _summary(
             ctx,
             selected=[

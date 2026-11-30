@@ -36,6 +36,8 @@ class FakeLLM:
 
     async def complete(self, system: str, user: str, **kw) -> Completion:
         self.calls.append((system, user))
+        if '"groups"' in system:  # dedupe: nothing to merge
+            return Completion(text='{"groups": []}', usage=Usage(100, 10, 0), model=self.model)
         if '"scores"' in system:
             rows = []
             for sid, title in re.findall(r"^\[(s\d+)\].*?\nTitle: (.*)$", user, re.M):

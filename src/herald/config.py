@@ -203,11 +203,14 @@ class AIConfig(BaseModel):
 
 class DigestGroup(BaseModel):
     profiles: list[str]
-    max_items: int
+    max_items: int | None = None  # optional cap for the whole section group
 
 
 class DigestConfig(BaseModel):
-    max_items: int = 30
+    # "auto": two per enabled category, between 20 and 50
+    max_items: int | Literal["auto"] = "auto"
+    # every enabled category with an eligible story gets at least this many
+    min_per_category: int = 1
     profile_order: list[str] = Field(default_factory=list)
     groups: dict[str, DigestGroup] = Field(default_factory=dict)
     watchlist_min_score: float = 4.0

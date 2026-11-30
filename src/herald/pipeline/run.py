@@ -23,6 +23,7 @@ from ..store import Store
 from ..text.embed import make_embedder
 from .cluster import centroid, cluster
 from .context import RunContext
+from .dedupe import dedupe
 from .enrich import enrich
 from .fetch import fetch_all
 from .normalize import drop_seen, normalize
@@ -153,9 +154,10 @@ async def stage_score(ctx: RunContext, stories: list[Story]) -> list[Story]:
     return stories
 
 
-def stage_select(
+async def stage_select(
     ctx: RunContext, stories: list[Story], candidates: list[Item] | None = None
 ) -> list[Story]:
+    stories = await dedupe(ctx, stories)
     # embeddings are not persisted between MCP calls; diversity needs them
     ctx.embed_items([m for s in stories for m in s.members], lambda i: f"{i.title}. {i.lede[:300]}")
     selected = select(ctx, stories)
@@ -280,7 +282,7 @@ async def run(
             candidates = stage_prefilter(ctx, fetched)
             stories = stage_cluster(ctx, candidates)
             stories = await stage_score(ctx, stories)
-            selected = stage_select(ctx, stories, candidates)
+            selected = await stage_select(ctx, stories, candidates)
             briefs = await stage_enrich(ctx, selected)
             result.upcoming = await upcoming_events(ctx, day)
             result.briefs = briefs

@@ -345,6 +345,16 @@ Sem elas, as fontes afetadas são puladas e aparecem como `skipped` no relatóri
 
 Para mudar `threshold` e `max_items` de um perfil, use o `config.json`.
 
+**Quantas notícias e de quais categorias.** O tamanho do briefing acompanha as categorias que
+você segue. Com `digest.max_items: "auto"` (o padrão), são duas vagas por categoria, entre 20 e
+50: 40 com as 20 categorias, 20 com cinco. Coloque um número para fixar o tamanho. As vagas são
+preenchidas nesta ordem:
+1. A mesma notícia vinda de vários veículos, mesmo em idiomas diferentes, vira uma entrada só,
+   que lista todos os veículos. O modelo de pontuação faz isso numa chamada por execução.
+2. Cada categoria que você segue ganha `digest.min_per_category` vagas (padrão 1), se tiver uma
+   notícia acima da nota mínima.
+3. As vagas restantes vão para as maiores notas, até o `max_items` de cada categoria.
+
 Os perfis incluídos são as 20 categorias listadas em
 [Escolha suas categorias](#1-escolha-suas-categorias). Para criar uma categoria, adicione um arquivo
 de perfil com a região em `category:` (`brazil`, `us`, `europe`, `global`). Depois inclua o perfil
@@ -390,7 +400,7 @@ padrões, está em `src/herald/config.py`.
 | `watchlists` | Tickers, empresas, pessoas, palavras-chave; documentos de CVM/SEC |
 | `prefilter`, `embeddings`, `cluster`, `routing` | A etapa barata de relevância e o agrupamento |
 | `ai.scoring`, `ai.enrichment`, `ai.pricing` | Provedores, modelos, tabela de preços do relatório |
-| `digest` | Limite global, ordem das seções, grupos Brasil/EUA/Europa/mundo/esportes com limites, diversidade |
+| `digest` | Tamanho do briefing (`max_items`, `"auto"` por padrão), mínimo por categoria (`min_per_category`), ordem das seções, grupos Brasil/EUA/Europa/mundo/esportes (limites opcionais), diversidade |
 | `output` | Idiomas (`["pt-BR", "en"]`) e o idioma principal |
 | `history` | Janela para não repetir notícias e retenção |
 | `calendars` | Provedores da agenda, datas do Copom, eventos manuais |

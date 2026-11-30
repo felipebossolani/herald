@@ -340,6 +340,16 @@ Without them the affected sources are skipped and reported as `skipped`.
 
 Per-profile `threshold` and `max_items` overrides go in `config.json`.
 
+**How many stories, and from which categories.** The briefing size follows the categories you
+follow. With `digest.max_items: "auto"` (the default) you get two slots per category, between 20
+and 50: 40 with all 20 categories, 20 with five. Set a number instead to fix the size. Slots are
+filled in this order:
+1. The same story from several outlets, even in different languages, is merged into one entry
+   that lists every outlet. The scoring model makes this call once per run.
+2. Every category you follow gets `digest.min_per_category` slots (default 1), if it has a story
+   above its threshold.
+3. The remaining slots go to the highest scores, up to each category's `max_items`.
+
 The shipped profiles are the 20 categories listed in
 [Choose your categories](#1-choose-your-categories). To add a category, add a profile file with a
 `category:` region (`brazil`, `us`, `europe`, `global`). Then add it to `digest.profile_order` and
@@ -385,7 +395,7 @@ facts common to the coverage and attribute claims.
 | `watchlists` | Tickers, companies, people, keywords; CVM/SEC filings |
 | `prefilter`, `embeddings`, `cluster`, `routing` | The cheap relevance stage and clustering |
 | `ai.scoring`, `ai.enrichment`, `ai.pricing` | Providers, models, price table for the cost report |
-| `digest` | Global cap, section order, Brazil/US/Europe/global/sports groups with caps, diversity |
+| `digest` | Briefing size (`max_items`, `"auto"` by default), per-category floor (`min_per_category`), section order, Brazil/US/Europe/global/sports groups (optional caps), diversity |
 | `output` | Languages (`["pt-BR", "en"]`) and the primary language |
 | `history` | Repeat-suppression window and retention |
 | `calendars` | Upcoming-section providers, Copom dates, manual events |
