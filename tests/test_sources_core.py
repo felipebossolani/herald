@@ -34,6 +34,16 @@ async def test_Should_ParseItemsWithDatesAndLede_When_FetchingRss(tmp_path):
         assert "<" not in it.lede
 
 
+async def test_Should_DecodeBrotli_When_ServerSendsBrRegardlessOfAcceptEncoding(tmp_path):
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = fixture_bytes("rss/infomoney.xml.br")
+        return httpx.Response(200, content=body, headers={"Content-Encoding": "br"})
+
+    ctx = make_ctx(tmp_path, httpx.MockTransport(handler))
+    src = RSSSource(spec("istoe", feed_url="https://feed.test/rss"), ctx.fetcher)
+    assert len(await src.fetch(LONG_AGO)) == 6
+
+
 async def test_Should_DropOldEntries_When_OutsideWindow(tmp_path):
     ctx = make_ctx(tmp_path, transport({"https://feed.test/": fixture_bytes("rss/infomoney.xml")}))
     src = RSSSource(spec("infomoney", feed_url="https://feed.test/rss"), ctx.fetcher)
