@@ -397,6 +397,7 @@ herald/
 │   ├── us-markets.yaml  us-fintech.yaml  us-policy.yaml  us-politics.yaml
 │   ├── tech-ai.yaml     global.yaml      communities.yaml
 │   ├── apac.yaml                  # Asia-Pacific: English-language editions + central banks
+│   ├── oceania.yaml               # AU, NZ and Pacific islands: press, RBA, government releases
 │   ├── mea.yaml                   # Middle East and Africa: news, energy, fintech + central banks
 │   ├── europe-southeast.yaml      # Western Balkans, Greece, Cyprus: press + official feeds
 │   ├── europe-iberia-uk.yaml      # ES, PT, AD, IE, GB national + regional press, official sources
@@ -498,6 +499,7 @@ classification call.
 
 **Categories.** A category is a profile; its front matter `category:` holds the
 region (`brazil`, `latam`, `us`, `europe`, `apac`, `mea`, `canada`, `global`) or `topics` for subjects followed across regions
+region (`brazil`, `latam`, `us`, `europe`, `apac`, `oceania`, `mea`, `global`) or `topics` for subjects followed across regions
 (`science`, `health`, `climate-energy`, `culture`, `startups-vc`), whose sources mix Brazilian and
 global outlets. The categories a deployment follows
 are `profiles.enabled` in `config.json`, written by `herald init` and

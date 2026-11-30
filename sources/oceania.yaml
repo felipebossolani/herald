@@ -1,0 +1,1125 @@
+- id: abc-au-politics
+  name: ABC News (Australia) - Politics
+  site: https://www.abc.net.au/news/politics
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: guardian-au-politics
+  name: The Guardian - Australian politics
+  site: https://www.theguardian.com/australia-news/australian-politics
+  type: rss
+  feed_url: https://www.theguardian.com/australia-news/australian-politics/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: sbs-news
+  name: SBS News
+  site: https://www.sbs.com.au/news
+  type: rss
+  feed_url: https://www.sbs.com.au/news/topic/latest/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: smh-federal-politics
+  name: The Sydney Morning Herald - Federal politics
+  site: https://www.smh.com.au/politics/federal
+  type: rss
+  feed_url: https://www.smh.com.au/rss/politics/federal.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: AU
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: the-age
+  name: The Age
+  site: https://www.theage.com.au
+  type: rss
+  feed_url: https://www.theage.com.au/rss/feed.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: AU
+  route:
+  - oceania-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: brisbane-times
+  name: Brisbane Times
+  site: https://www.brisbanetimes.com.au
+  type: rss
+  feed_url: https://www.brisbanetimes.com.au/rss/feed.xml
+  status: ok
+  tier: 3
+  paywall: true
+  lang: en
+  country: AU
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: watoday
+  name: WAtoday
+  site: https://www.watoday.com.au
+  type: rss
+  feed_url: https://www.watoday.com.au/rss/feed.xml
+  status: ok
+  tier: 3
+  paywall: true
+  lang: en
+  country: AU
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: the-australian
+  name: The Australian
+  site: https://www.theaustralian.com.au
+  type: rss
+  feed_url: https://www.theaustralian.com.au/feed/
+  status: blocked
+  tier: 1
+  paywall: true
+  lang: en
+  country: AU
+  route:
+  - oceania-politics
+  - oceania-economy
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: news-com-au
+  name: news.com.au - National
+  site: https://www.news.com.au/national
+  type: rss
+  feed_url: https://www.news.com.au/content-feeds/latest-news-national/
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-politics
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: canberra-times
+  name: The Canberra Times
+  site: https://www.canberratimes.com.au
+  type: rss
+  feed_url: https://www.canberratimes.com.au/rss.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: AU
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: crikey
+  name: Crikey
+  site: https://www.crikey.com.au
+  type: rss
+  feed_url: https://www.crikey.com.au/feed/
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: AU
+  route:
+  - oceania-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: the-new-daily
+  name: The New Daily
+  site: https://www.thenewdaily.com.au
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-politics
+  - oceania-economy
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: indaily
+  name: InDaily (Adelaide)
+  site: https://www.indailysa.com.au
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: inside-story
+  name: Inside Story
+  site: https://insidestory.org.au
+  type: rss
+  feed_url: https://insidestory.org.au/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: michael-west-media
+  name: Michael West Media
+  site: https://michaelwest.com.au
+  type: rss
+  feed_url: https://michaelwest.com.au/feed/
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-politics
+  - oceania-economy
+  spectrum: left
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: aap-news
+  name: Australian Associated Press
+  site: https://www.aap.com.au
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: stockhead
+  name: Stockhead
+  site: https://stockhead.com.au
+  type: rss
+  feed_url: https://stockhead.com.au/feed/
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-economy
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: motley-fool-au
+  name: The Motley Fool Australia
+  site: https://www.fool.com.au
+  type: rss
+  feed_url: https://www.fool.com.au/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: market-index-au
+  name: Market Index (ASX news)
+  site: https://www.marketindex.com.au/news
+  type: rss
+  feed_url: https://www.marketindex.com.au/news/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: business-news-wa
+  name: Business News (Western Australia)
+  site: https://www.businessnews.com.au
+  type: rss
+  feed_url: https://www.businessnews.com.au/rssfeed/latest.rss
+  status: ok
+  tier: 3
+  paywall: true
+  lang: en
+  country: AU
+  route:
+  - oceania-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: smart-company
+  name: SmartCompany
+  site: https://www.smartcompany.com.au
+  type: rss
+  feed_url: https://www.smartcompany.com.au/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: rba-speeches
+  name: Reserve Bank of Australia - Speeches
+  site: https://www.rba.gov.au/speeches/
+  type: rss
+  feed_url: https://www.rba.gov.au/rss/rss-cb-speeches.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: abs-releases
+  name: Australian Bureau of Statistics - Releases
+  site: https://www.abs.gov.au/statistics
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: treasury-au-ministers
+  name: Australian Treasury Ministers - Media Releases
+  site: https://ministers.treasury.gov.au
+  type: rss
+  feed_url: https://ministers.treasury.gov.au/rss.xml
+  status: dead
+  tier: 1
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2023-05-11'
+  note: 'stale feed: newest item 2023-05-11'
+- id: pm-au-media
+  name: Prime Minister of Australia - Media
+  site: https://www.pm.gov.au/media
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-politics
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: asx-media-releases
+  name: ASX - Media Releases
+  site: https://www.asx.com.au/about/media-centre/media-releases
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: site HTTP 404
+- id: asic-media-releases
+  name: ASIC - Media Releases
+  site: https://asic.gov.au/newsroom/media-releases/
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: apra-news
+  name: APRA - News
+  site: https://www.apra.gov.au/news-and-publications
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: accc-media-releases
+  name: ACCC - Media Releases
+  site: https://www.accc.gov.au/media-releases
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: nsw-gov-news
+  name: NSW Government - News
+  site: https://www.nsw.gov.au/media-releases
+  type: rss
+  status: scrape_needed
+  tier: 3
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-politics
+  official: true
+  checked_at: '2026-11-30'
+  note: site HTTP 404
+- id: vic-premier
+  name: Premier of Victoria - Media Releases
+  site: https://www.premier.vic.gov.au
+  type: rss
+  status: scrape_needed
+  tier: 3
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-politics
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: qld-ministerial-statements
+  name: Queensland Ministerial Media Statements
+  site: https://statements.qld.gov.au
+  type: rss
+  status: scrape_needed
+  tier: 3
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-politics
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: rnz-political
+  name: RNZ - Politics
+  site: https://www.rnz.co.nz/news/political
+  type: rss
+  feed_url: https://www.rnz.co.nz/rss/political.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: NZ
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: rnz-business
+  name: RNZ - Business
+  site: https://www.rnz.co.nz/news/business
+  type: rss
+  feed_url: https://www.rnz.co.nz/rss/business.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: NZ
+  route:
+  - oceania-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: nz-herald
+  name: The New Zealand Herald
+  site: https://www.nzherald.co.nz
+  type: rss
+  feed_url: https://www.nzherald.co.nz/arc/outboundfeeds/rss/curated/78/?outputType=xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: NZ
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: nz-herald-business
+  name: The New Zealand Herald - Business
+  site: https://www.nzherald.co.nz/business/
+  type: rss
+  feed_url: https://www.nzherald.co.nz/arc/outboundfeeds/rss/section/business/?outputType=xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: NZ
+  route:
+  - oceania-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: stuff-nz
+  name: Stuff
+  site: https://www.stuff.co.nz
+  type: rss
+  feed_url: https://www.stuff.co.nz/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: NZ
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: the-spinoff
+  name: The Spinoff
+  site: https://thespinoff.co.nz
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: NZ
+  route:
+  - oceania-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: newsroom-nz
+  name: Newsroom
+  site: https://newsroom.co.nz
+  type: rss
+  feed_url: https://newsroom.co.nz/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: NZ
+  route:
+  - oceania-politics
+  - oceania-economy
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: 1news-nz
+  name: 1News
+  site: https://www.1news.co.nz
+  type: rss
+  feed_url: https://www.1news.co.nz/arc/outboundfeeds/rss/?outputType=xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: NZ
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: otago-daily-times
+  name: Otago Daily Times
+  site: https://www.odt.co.nz
+  type: rss
+  feed_url: https://www.odt.co.nz/sitemaps/odt/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: NZ
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: interest-co-nz
+  name: interest.co.nz
+  site: https://www.interest.co.nz
+  type: rss
+  feed_url: https://www.interest.co.nz/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: NZ
+  route:
+  - oceania-economy
+  checked_at: '2026-11-30'
+  note: feed has no dates
+- id: businessdesk-nz
+  name: BusinessDesk
+  site: https://businessdesk.co.nz
+  type: rss
+  feed_url: https://businessdesk.co.nz/feed
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: NZ
+  route:
+  - oceania-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: stats-nz
+  name: Stats NZ - News
+  site: https://www.stats.govt.nz/news
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: en
+  country: NZ
+  route:
+  - oceania-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: beehive-releases
+  name: New Zealand Government - Releases (Beehive)
+  site: https://www.beehive.govt.nz/releases
+  type: rss
+  feed_url: https://www.beehive.govt.nz/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: NZ
+  route:
+  - oceania-politics
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: nz-treasury-news
+  name: New Zealand Treasury - News
+  site: https://www.treasury.govt.nz/news-and-events
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: en
+  country: NZ
+  route:
+  - oceania-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: rnz-pacific
+  name: RNZ Pacific
+  site: https://www.rnz.co.nz/international/pacific-news
+  type: rss
+  feed_url: https://www.rnz.co.nz/rss/pacific.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: abc-pacific
+  name: ABC Pacific
+  site: https://www.abc.net.au/pacific
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: islands-business
+  name: Islands Business
+  site: https://islandsbusiness.com
+  type: rss
+  feed_url: https://islandsbusiness.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: FJ
+  route:
+  - oceania-politics
+  - oceania-economy
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: pina-pacnews
+  name: PINA - Pacific Islands News Association
+  site: https://pina.com.fj
+  type: rss
+  feed_url: https://pina.com.fj/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: FJ
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: devpolicy-blog
+  name: Devpolicy Blog (ANU)
+  site: https://devpolicy.org
+  type: rss
+  feed_url: https://devpolicy.org/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - oceania-politics
+  - oceania-economy
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: fiji-times
+  name: The Fiji Times
+  site: https://www.fijitimes.com.fj
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: FJ
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: fbc-news
+  name: FBC News
+  site: https://www.fbcnews.com.fj
+  type: rss
+  feed_url: https://www.fbcnews.com.fj/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: FJ
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: fiji-village
+  name: Fiji Village
+  site: https://www.fijivillage.com
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: en
+  country: FJ
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: fiji-sun
+  name: Fiji Sun
+  site: https://fijisun.com.fj
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: en
+  country: FJ
+  route:
+  - oceania-politics
+  - oceania-economy
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: rbf-news
+  name: Reserve Bank of Fiji - Press Releases
+  site: https://www.rbf.gov.fj
+  type: rss
+  feed_url: https://www.rbf.gov.fj/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: FJ
+  route:
+  - oceania-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: post-courier
+  name: Post-Courier (PNG)
+  site: https://www.postcourier.com.pg
+  type: rss
+  feed_url: https://www.postcourier.com.pg/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: PG
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: the-national-png
+  name: The National (PNG)
+  site: https://www.thenational.com.pg
+  type: rss
+  feed_url: https://www.thenational.com.pg/feed/
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: PG
+  route:
+  - oceania-politics
+  - oceania-economy
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: png-business-news
+  name: PNG Business News
+  site: https://www.pngbusinessnews.com
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: en
+  country: PG
+  route:
+  - oceania-economy
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: emtv-png
+  name: EMTV Online
+  site: https://emtv.com.pg
+  type: rss
+  status: dead
+  tier: 3
+  paywall: false
+  lang: en
+  country: PG
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: 'site unreachable: ConnectError'
+- id: samoa-observer
+  name: Samoa Observer
+  site: https://www.samoaobserver.ws
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: WS
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: talamua
+  name: Talamua Online
+  site: https://talamua.com
+  type: rss
+  feed_url: https://talamua.com/?feed=rss2
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: WS
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: samoa-global-news
+  name: Samoa Global News
+  site: https://samoaglobalnews.com
+  type: rss
+  feed_url: https://samoaglobalnews.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: WS
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: matangi-tonga
+  name: Matangi Tonga
+  site: https://matangitonga.to
+  type: rss
+  feed_url: https://matangitonga.to/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: TO
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-26'
+- id: kaniva-tonga
+  name: Kaniva Tonga
+  site: https://kanivatonga.co.nz
+  type: rss
+  feed_url: https://kanivatonga.co.nz/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: TO
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: solomon-star
+  name: Solomon Star
+  site: https://www.solomonstarnews.com
+  type: rss
+  feed_url: https://www.solomonstarnews.com/feed/
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  country: SB
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: island-sun-sb
+  name: Island Sun
+  site: https://theislandsun.com.sb
+  type: rss
+  feed_url: https://theislandsun.com.sb/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: SB
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: sibc
+  name: SIBC (Solomon Islands Broadcasting Corporation)
+  site: https://www.sibconline.com.sb
+  type: rss
+  feed_url: https://www.sibconline.com.sb/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: SB
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: vanuatu-daily-post
+  name: Vanuatu Daily Post
+  site: https://www.dailypost.vu
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: en
+  country: VU
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: newsline-samoa
+  name: Newsline Samoa
+  site: https://newslinesamoa.com
+  type: rss
+  feed_url: https://newslinesamoa.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: WS
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-26'
+- id: tonga-government
+  name: Government of Tonga - News
+  site: https://www.gov.to
+  type: rss
+  feed_url: https://www.gov.to/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: TO
+  route:
+  - oceania-politics
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-03'
+- id: solomon-times
+  name: Solomon Times
+  site: https://www.solomontimes.com
+  type: rss
+  feed_url: https://www.solomontimes.com/rss/latest-news.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: SB
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: solomons-government
+  name: Solomon Islands Government - News
+  site: https://solomons.gov.sb
+  type: rss
+  status: scrape_needed
+  tier: 3
+  paywall: false
+  lang: en
+  country: SB
+  route:
+  - oceania-politics
+  official: true
+  checked_at: '2026-11-30'
+  note: site HTTP 307
+- id: in-depth-solomons
+  name: In-depth Solomons
+  site: https://indepthsolomons.com.sb
+  type: rss
+  feed_url: https://indepthsolomons.com.sb/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: SB
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: bank-of-png
+  name: Bank of Papua New Guinea - News
+  site: https://www.bankpng.gov.pg
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: PG
+  route:
+  - oceania-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: fiji-government
+  name: Fijian Government - Media Releases
+  site: https://www.fiji.gov.fj
+  type: rss
+  status: dead
+  tier: 2
+  paywall: false
+  lang: en
+  country: FJ
+  route:
+  - oceania-politics
+  official: true
+  checked_at: '2026-11-30'
+  note: 'site unreachable: ConnectTimeout'
+- id: rnz-national
+  name: RNZ - National
+  site: https://www.rnz.co.nz/news/national
+  type: rss
+  feed_url: https://www.rnz.co.nz/rss/national.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: NZ
+  route:
+  - oceania-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
