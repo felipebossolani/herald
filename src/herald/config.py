@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 from pathlib import Path
@@ -12,6 +13,9 @@ from dotenv import load_dotenv
 from pydantic import BaseModel, Field, model_validator
 
 from . import __version__
+
+log = logging.getLogger(__name__)
+_warned_profile_order = False  # the deprecation warning is logged once per process
 
 _VAR = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)(?::-([^}]*))?\}")
 
@@ -215,11 +219,25 @@ class DigestConfig(BaseModel):
     max_items: int | Literal["auto"] = "auto"
     # every enabled category with an eligible story gets at least this many
     min_per_category: int = 1
-    profile_order: list[str] = Field(default_factory=list)
+    section_order: list[str] = Field(default_factory=list)
     groups: dict[str, DigestGroup] = Field(default_factory=dict)
     watchlist_min_score: float = 4.0
     # skip a story whose embedding is this similar to one already selected (other angle)
     diversity_threshold: float = 0.8
+
+    @model_validator(mode="before")
+    @classmethod
+    def _deprecated_profile_order(cls, data: Any) -> Any:
+        """Read the old `profile_order` key as an alias of `section_order`."""
+        if isinstance(data, dict) and "profile_order" in data:
+            global _warned_profile_order
+            if not _warned_profile_order:
+                _warned_profile_order = True
+                log.warning("digest.profile_order is deprecated; rename it to digest.section_order")
+            data = dict(data)
+            legacy = data.pop("profile_order")
+            data.setdefault("section_order", legacy)
+        return data
 
 
 class OutputConfig(BaseModel):

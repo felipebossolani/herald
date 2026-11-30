@@ -625,7 +625,7 @@ Secrets are only referenced, never stored in `config.json`.
   "digest": {
     "max_items": "auto",
     "min_per_category": 1,
-    "profile_order": ["br-markets", "br-economy", "br-politics"],
+    "section_order": ["br-markets", "br-economy", "br-politics"],
     "groups": { "brazil": { "profiles": ["br-markets", "br-economy"] } }
   },
 

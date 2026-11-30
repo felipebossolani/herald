@@ -81,7 +81,7 @@ def test_Should_RouteEveryCatalogEntryToExistingProfiles(cfg, profiles):
 
 
 def test_Should_ReferenceKnownProfilesInDigestConfig(cfg, profiles):
-    assert set(cfg.digest.profile_order) == EXPECTED
+    assert set(cfg.digest.section_order) == EXPECTED
     for g in cfg.digest.groups.values():
         assert set(g.profiles) <= EXPECTED
 

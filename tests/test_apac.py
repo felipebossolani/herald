@@ -71,8 +71,8 @@ def test_Should_FollowApac_When_OnboardingWithCategoriesFlag(tmp_path, monkeypat
 
 
 def test_Should_PlaceEveryApacProfileInTheDigestOrderAndApacGroup(cfg):
-    assert set(APAC) <= set(cfg.digest.profile_order)
-    assert cfg.digest.groups["apac"].profiles == [p for p in cfg.digest.profile_order if p in APAC]
+    assert set(APAC) <= set(cfg.digest.section_order)
+    assert cfg.digest.groups["apac"].profiles == [p for p in cfg.digest.section_order if p in APAC]
 
 
 def test_Should_RouteEveryApacSourceToValidProfilesWithValidTierAndStatus(cats, catalog):

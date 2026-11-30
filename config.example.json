@@ -77,7 +77,7 @@
     "min_per_category": 1,
     "watchlist_min_score": 4.0,
     "diversity_threshold": 0.8,
-    "profile_order": [
+    "section_order": [
       "br-markets", "br-economy", "br-fintech", "br-regulatory", "br-politics", "br-tech-startups",
       "latam-economy", "latam-politics", "latam-tech",
       "us-markets", "us-economy-fed", "us-regulatory", "us-politics",

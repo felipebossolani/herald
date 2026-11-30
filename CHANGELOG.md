@@ -21,6 +21,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Sources in any language: profile `keyword_languages` keeps English/Portuguese keywords from
   down-ranking items in other languages, translated headlines that share names or numbers
   cluster across languages, and the scoring prompt judges content, not language (#59).
+- `digest.profile_order` is now `digest.section_order`; the old key is still read as a deprecated
+  alias and logs a one-time warning (#79).
 
 ## [0.2.0-beta] - 2026-11-30
 
