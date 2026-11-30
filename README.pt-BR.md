@@ -167,11 +167,12 @@ escolhe seus próprios `languages`.
 | `discord` | Post num canal, sem prévia de links | `webhook_url` |
 | `webhook` | Eventos JSON versionados para qualquer plataforma de agentes ou serviço seu ([abaixo](#webhook-para-agentes)) | `url`, `auth`, `headers`, `events`, `format`/`template` |
 | `whatsapp` | Um template aprovado (data, número de notícias, 3 principais manchetes, link opcional) ou o texto completo, pela Cloud API oficial da Meta ([abaixo](#whatsapp-cloud-api-oficial)) | `phone_number_id`, `access_token`, `recipients`, `template`, `mode` |
+| `matrix` | Uma mensagem numa sala de qualquer homeserver, formatada em HTML, dividida abaixo do limite de tamanho de evento ([abaixo](#matrix)) | `homeserver`, `access_token`, `room_id` |
 | site estático | Páginas HTML mais RSS, Atom e JSON Feed por idioma ([abaixo](#site-estático-e-feeds)) | `site.enabled`, `base_url`, `feed_days` |
 
 **Quando uma execução falha**, você recebe um aviso curto em vez de silêncio: os canais Telegram,
-Slack e Discord ligados recebem o erro e o caminho do relatório da execução (no Telegram, só o
-`chat_id`, nunca os assinantes do bot), e cada webhook
+Slack, Discord e Matrix ligados recebem o erro e o caminho do relatório da execução (no
+Telegram, só o `chat_id`, nunca os assinantes do bot), e cada webhook
 recebe um evento `run.failed` (tire-o dos `events` dele para não receber). O email (seus
 assinantes) e o WhatsApp nunca recebem avisos, a menos que você coloque `"alerts": true` neles
 (no WhatsApp, veja a ressalva das 24 horas [abaixo](#whatsapp-cloud-api-oficial)); use
@@ -392,6 +393,41 @@ destinatário e da categoria do template (utility é mais barato que marketing).
 dentro da janela de 24 horas contam como mensagens de serviço, e cada número tem 1.000 mensagens
 de serviço grátis por mês. O número de teste é gratuito. Veja os preços atuais em
 [WhatsApp pricing](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing).
+
+### Matrix
+
+O Herald publica numa sala Matrix de qualquer homeserver pela API cliente-servidor
+(`PUT /_matrix/client/v3/rooms/{roomId}/send/m.room.message/{txnId}`). Cada mensagem é um evento
+`m.text` com `formatted_body` em HTML e `body` em texto puro. Um briefing longo é dividido entre
+notícias, para cada evento ficar bem abaixo do limite de 64 KiB por evento do Matrix.
+
+1. Crie um usuário para o bot no seu homeserver, entre uma vez com ele e copie o access token
+   (no Element: *Settings > Help & About > Access Token*). Uma conta só para o bot é melhor que a
+   sua, porque o token pode fazer tudo o que essa conta faz.
+2. Convide o bot para a sala e entre nela com ele. Copie o **room ID**, que começa com `!`
+   (no Element: *Room settings > Advanced*). Um alias como `#news:example.org` não é aceito.
+3. Coloque o token no `.env` e ligue o bloco `matrix` no `config.json`:
+   ```
+   MATRIX_TOKEN=syt_...
+   ```
+   ```json
+   {
+     "type": "matrix", "enabled": true, "languages": ["pt-BR"],
+     "homeserver": "https://matrix.org", "access_token": "${MATRIX_TOKEN}",
+     "room_id": "!abcdefghijklmnop:matrix.org"
+   }
+   ```
+
+O transaction id de cada evento vem do dia, do idioma, da parte e do texto. Um pedido repetido,
+ou uma nova execução do mesmo briefing, é descartado pelo homeserver em vez de publicado duas
+vezes. Respostas 429 (respeitando `Retry-After` ou `retry_after_ms`), respostas 5xx, timeouts e
+falhas de conexão são tentados de novo no máximo duas vezes. Redirecionamentos nunca são
+seguidos, e o token nunca é registrado. O homeserver precisa usar `https://`; `http://` simples
+só é aceito para localhost e hosts de rede privada, para o token nunca atravessar a internet sem
+criptografia. O Matrix recebe avisos de falha por padrão
+(`"alerts": false` desliga). Salas criptografadas não são suportadas: use uma sala sem
+criptografia de ponta a ponta. Para testar com um homeserver local, veja
+[`docs/matrix.md`](docs/matrix.md).
 
 ### Assinantes por email
 

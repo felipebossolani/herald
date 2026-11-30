@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import ipaddress
 import logging
 import random
 import re
@@ -26,6 +27,25 @@ _BOT_PATH = re.compile(r"/bot[^/\s]+/")
 def redact(text: str) -> str:
     """Remove API keys and bot tokens from URLs embedded in error messages."""
     return _BOT_PATH.sub("/bot***/", _SECRET_QS.sub(r"\1***", text))
+
+
+def safe_for_token(url: str) -> bool:
+    """True when a bearer token may be sent to `url`: https anywhere, plain http only to
+    localhost, loopback, private or link-local addresses, `.local` / `.internal` names and
+    single-label hosts (Docker service names), never in cleartext over the internet."""
+    parts = urlsplit(url)
+    host = parts.hostname or ""
+    if parts.scheme == "https":
+        return bool(host)
+    if parts.scheme != "http" or not host:
+        return False
+    if host == "localhost" or host.endswith((".localhost", ".local", ".internal")):
+        return True
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        return "." not in host
+    return ip.is_private or ip.is_loopback or ip.is_link_local
 
 
 class RobotsDisallowed(Exception):

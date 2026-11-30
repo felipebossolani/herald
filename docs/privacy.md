@@ -35,7 +35,7 @@ are bot commands sent to it in a private chat; any other message, and anything i
 skipped unread. The Telegram `language_code` is used once, to pick the reply language, and is
 not stored. The update offset kept in `herald.db` is a counter, not personal data.
 
-Herald does not use tracking pixels, click tracking, or third-party analytics. Slack, Discord,
+Herald does not use tracking pixels, click tracking, or third-party analytics. Slack, Discord, Matrix,
 webhook and the Telegram `chat_id` delivery go to channels the operator controls and store no
 subscriber data.
 

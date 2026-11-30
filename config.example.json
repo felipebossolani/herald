@@ -160,6 +160,15 @@
       "alerts": false,
       "alert_template": null,
       "api_version": "v27.0"
+    },
+    {
+      "type": "matrix",
+      "enabled": false,
+      "languages": ["pt-BR"],
+      "homeserver": "https://matrix.org",
+      "access_token": "${MATRIX_TOKEN}",
+      "room_id": "!abcdefghijklmnop:matrix.org",
+      "alerts": true
     }
   ]
 }

@@ -163,11 +163,12 @@ channel picks its own `languages`.
 | `discord` | A post in a channel; link previews suppressed | `webhook_url` |
 | `webhook` | Versioned JSON events for any agent platform or your own service ([below](#webhook-for-agents)) | `url`, `auth`, `headers`, `events`, `format`/`template` |
 | `whatsapp` | An approved template (date, story count, top 3 headlines, optional link) or the full text, through Meta's official Cloud API ([below](#whatsapp-official-cloud-api)) | `phone_number_id`, `access_token`, `recipients`, `template`, `mode` |
+| `matrix` | A message in a room on any homeserver, HTML formatted, split under the event size limit ([below](#matrix)) | `homeserver`, `access_token`, `room_id` |
 | static site | HTML pages plus RSS, Atom and JSON Feed per language ([below](#static-site-and-feeds)) | `site.enabled`, `base_url`, `feed_days` |
 
-**When a run fails** you get a short alert instead of silence: Telegram, Slack and Discord
-channels that are enabled receive the error and the path of the run report (Telegram only at
-`chat_id`, never bot subscribers), and each webhook
+**When a run fails** you get a short alert instead of silence: Telegram, Slack, Discord and
+Matrix channels that are enabled receive the error and the path of the run report (Telegram only
+at `chat_id`, never bot subscribers), and each webhook
 receives a `run.failed` event (drop it from its `events` to opt out). Email (your subscribers)
 and WhatsApp never get alerts unless you set `"alerts": true` on them (for WhatsApp, see the
 24-hour caveat [below](#whatsapp-official-cloud-api)); set `"alerts": false` to silence a
@@ -383,6 +384,39 @@ replies inside the 24-hour window count as service messages, and each number get
 service messages a month. The test number is free. See
 [WhatsApp pricing](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing)
 for current rates.
+
+### Matrix
+
+Herald posts to a Matrix room on any homeserver through the client-server API
+(`PUT /_matrix/client/v3/rooms/{roomId}/send/m.room.message/{txnId}`). Each message is an
+`m.text` event with an HTML `formatted_body` and a plain-text `body`. A long briefing is split at
+story boundaries, so each event stays well under Matrix's 64 KiB event limit.
+
+1. Create a user for the bot on your homeserver, log in once, and copy its access token (in
+   Element: *Settings > Help & About > Access Token*). A dedicated bot account is better than
+   your own, because the token can do anything that account can.
+2. Invite the bot to the room and join with it. Copy the **room ID**, which starts with `!`
+   (in Element: *Room settings > Advanced*). An alias like `#news:example.org` is not accepted.
+3. Add the token to `.env` and enable the `matrix` block in `config.json`:
+   ```
+   MATRIX_TOKEN=syt_...
+   ```
+   ```json
+   {
+     "type": "matrix", "enabled": true, "languages": ["pt-BR"],
+     "homeserver": "https://matrix.org", "access_token": "${MATRIX_TOKEN}",
+     "room_id": "!abcdefghijklmnop:matrix.org"
+   }
+   ```
+
+Each event's transaction id comes from the day, language, part and text. A retried request, or a
+rerun of the same briefing, is deduplicated by the homeserver instead of posted twice. 429
+answers (honoring `Retry-After` or `retry_after_ms`), 5xx answers, timeouts and connection
+failures are retried at most twice. Redirects are never followed, and the token is never logged.
+The homeserver must use `https://`; plain `http://` is accepted only for localhost and
+private-network hosts, so the token never crosses the internet in cleartext. Matrix gets run-failure alerts by default (`"alerts": false` turns them off). Encrypted rooms are
+not supported: use a room without end-to-end encryption. To try it against a local homeserver,
+see [`docs/matrix.md`](docs/matrix.md).
 
 ### Email subscribers
 
