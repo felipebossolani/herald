@@ -77,14 +77,45 @@ SEC 8-Ks fetched.
 - IBGE releases;
 - FOMC;
 - BLS/BEA releases;
+- other central banks' rate decisions (`central_banks`, dates from config);
+- UK releases from the ONS release calendar API (`ons`: CPI, GDP, labour market, retail sales);
 - manual events such as earnings.
+
+`central_banks` and `ons` are off by default; add them to `calendars.enabled`.
 
 ```json
 "calendars": {
+  "enabled": ["copom", "focus", "ibge", "fomc", "bls", "bea", "central_banks", "ons", "earnings"],
   "copom_dates": ["2027-01-27", "2027-03-17"],
+  "central_bank_dates": {"cnb": ["2027-02-04", "2027-03-25"], "boe": ["2027-02-04"]},
   "manual": [{"date": "2027-02-05", "country": "BR", "kind": "earnings", "title": "Itaú (ITUB4): 4Q26 results"}]
 }
 ```
+
+None of these central banks publishes its decision schedule in a machine-readable format, so
+copy the dates from the official page. Each event links back to it. Unknown ids fail the
+provider (reported in the run report) instead of being guessed.
+
+| Id | Bank | Official schedule |
+|---|---|---|
+| `banxico` | Banco de México | [Anuncios de política monetaria](https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/anuncios-politica-monetaria-t.html) |
+| `bcch` | Banco Central de Chile | [Calendario de Política Monetaria y Financiera](https://www.bcentral.cl/web/banco-central/noticias-y-publicaciones/prensa/calendario-de-politica-monetaria-y-financiera) |
+| `banrep` | Banco de la República (Colombia) | [Calendario Junta Directiva](https://www.banrep.gov.co/es/calendario-junta-directiva) |
+| `bcrp` | Banco Central de Reserva del Perú | [bcrp.gob.pe](https://www.bcrp.gob.pe/) (schedule in its *Notas Informativas*) |
+| `boc` | Bank of Canada | [Policy interest rate](https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/) |
+| `rba` | Reserve Bank of Australia | [Board meeting schedules](https://www.rba.gov.au/schedules-events/board-meeting-schedules.html) |
+| `rbnz` | Reserve Bank of New Zealand | [OCR decision dates](https://www.rbnz.govt.nz/news-and-events/how-we-release-information/ocr-decision-dates-and-financial-stability-report-dates-to-feb-2028) |
+| `boe` | Bank of England | [Upcoming MPC dates](https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates) |
+| `riksbank` | Sveriges Riksbank | [Calendar](https://www.riksbank.se/en-gb/press-and-published/calendar/) |
+| `norges_bank` | Norges Bank | [Monetary policy meetings](https://www.norges-bank.no/en/topics/Monetary-policy/Monetary-policy-meetings/) |
+| `snb` | Swiss National Bank | [Time schedule](https://www.snb.ch/en/services-events/digital-services/event-schedule) |
+| `nbp` | Narodowy Bank Polski | [Schedule of MPC meetings](https://nbp.pl/en/monetary-policy/schedule-of-mpc-meetings) |
+| `cnb` | Czech National Bank | [Bank Board](https://www.cnb.cz/en/about_cnb/bank-board/) |
+| `mnb` | Magyar Nemzeti Bank | [The Monetary Council](https://www.mnb.hu/en/monetary-policy/the-monetary-council) |
+| `bnr` | Banca Națională a României | [NBR Board meetings calendar](https://www.bnr.ro/en/2528-nbr-board-meetings-calendar) |
+
+BCRA (Argentina) is not listed: it currently runs a monetary-aggregates regime and publishes no
+schedule of rate decisions.
 
 **Politics** draws on outlets across the spectrum. Each politics source carries a `spectrum`
 label, and every run reports the label mix of candidates and selected stories. Entries report
@@ -143,6 +174,6 @@ Brazilian Portuguese and English; six languages are supported:
 | `digest` | Briefing size (`max_items`, `"auto"` by default), per-category floor (`min_per_category`), section order (`section_order`; the old `profile_order` key still works but logs a deprecation warning), Brazil/Latin America/US/Europe/Asia-Pacific/Middle East and Africa/global/topics/sports groups (optional caps), diversity |
 | `output` | Briefing languages (`["pt-BR", "en"]` by default; also `es`, `fr`, `it`, `de`) and the primary language ([below](#output-languages)) |
 | `history` | Repeat-suppression window and retention |
-| `calendars` | Upcoming-section providers, Copom dates, manual events |
+| `calendars` | Upcoming-section providers, Copom and other central-bank dates, manual events |
 | `site` | Static HTML site and feeds; `base_url` (its public URL) turns on the feeds and links webhook events, the WhatsApp button and the push notifications to each page; `feed_days` |
 | `notifiers` | Delivery channels |

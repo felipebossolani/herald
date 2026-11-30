@@ -280,6 +280,8 @@ class CalendarsConfig(BaseModel):
     days_ahead: int = 7
     fred_api_key: str | None = None
     copom_dates: list[str] = Field(default_factory=list)  # decision days, YYYY-MM-DD
+    # rate-decision days per bank id (see calendar.providers.CENTRAL_BANKS), YYYY-MM-DD
+    central_bank_dates: dict[str, list[str]] = Field(default_factory=dict)
     # extra events: {date, time?, country, kind, title, source_url?}; kind "earnings" etc.
     manual: list[dict[str, Any]] = Field(default_factory=list)
 

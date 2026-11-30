@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import re
 from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 from selectolax.lexbor import LexborHTMLParser
 
@@ -14,6 +15,7 @@ from . import CalendarProvider, is_business_day, next_business_day, register
 IBGE_CAL = "https://servicodados.ibge.gov.br/api/v3/calendario/"
 FOMC_PAGE = "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
 FRED_RELEASE_DATES = "https://api.stlouisfed.org/fred/releases/dates"
+ONS_RELEASES = "https://api.beta.ons.gov.uk/v1/search/releases"
 
 MONTHS = {
     m: i
@@ -66,6 +68,125 @@ class Copom(CalendarProvider):
                     source_url="https://www.bcb.gov.br/controleinflacao/calendarioreunioescopom",
                 )
             )
+        return out
+
+
+# bank id -> (name, country, tz, official page that publishes the decision schedule).
+# None of these banks publishes its schedule in a machine-readable format (several of the pages
+# block automated clients), so the dates come from config, copied from these pages, as for Copom.
+CENTRAL_BANKS: dict[str, tuple[str, str, str, str]] = {
+    "banxico": (
+        "Banxico",
+        "MX",
+        "America/Mexico_City",
+        "https://www.banxico.org.mx/publicaciones-y-prensa/"
+        "anuncios-de-las-decisiones-de-politica-monetaria/anuncios-politica-monetaria-t.html",
+    ),
+    "bcch": (
+        "BCCh",
+        "CL",
+        "America/Santiago",
+        "https://www.bcentral.cl/web/banco-central/noticias-y-publicaciones/prensa/"
+        "calendario-de-politica-monetaria-y-financiera",
+    ),
+    "banrep": (
+        "BanRep",
+        "CO",
+        "America/Bogota",
+        "https://www.banrep.gov.co/es/calendario-junta-directiva",
+    ),
+    "bcrp": ("BCRP", "PE", "America/Lima", "https://www.bcrp.gob.pe/"),
+    "boc": (
+        "Bank of Canada",
+        "CA",
+        "America/Toronto",
+        "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
+    ),
+    "rba": (
+        "RBA",
+        "AU",
+        "Australia/Sydney",
+        "https://www.rba.gov.au/schedules-events/board-meeting-schedules.html",
+    ),
+    "rbnz": (
+        "RBNZ",
+        "NZ",
+        "Pacific/Auckland",
+        "https://www.rbnz.govt.nz/news-and-events/how-we-release-information/"
+        "ocr-decision-dates-and-financial-stability-report-dates-to-feb-2028",
+    ),
+    "boe": (
+        "Bank of England",
+        "GB",
+        "Europe/London",
+        "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
+    ),
+    "riksbank": (
+        "Riksbank",
+        "SE",
+        "Europe/Stockholm",
+        "https://www.riksbank.se/en-gb/press-and-published/calendar/",
+    ),
+    "norges_bank": (
+        "Norges Bank",
+        "NO",
+        "Europe/Oslo",
+        "https://www.norges-bank.no/en/topics/Monetary-policy/Monetary-policy-meetings/",
+    ),
+    "snb": (
+        "SNB",
+        "CH",
+        "Europe/Zurich",
+        "https://www.snb.ch/en/services-events/digital-services/event-schedule",
+    ),
+    "nbp": (
+        "NBP",
+        "PL",
+        "Europe/Warsaw",
+        "https://nbp.pl/en/monetary-policy/schedule-of-mpc-meetings",
+    ),
+    "cnb": ("CNB", "CZ", "Europe/Prague", "https://www.cnb.cz/en/about_cnb/bank-board/"),
+    "mnb": (
+        "MNB",
+        "HU",
+        "Europe/Budapest",
+        "https://www.mnb.hu/en/monetary-policy/the-monetary-council",
+    ),
+    "bnr": (
+        "BNR",
+        "RO",
+        "Europe/Bucharest",
+        "https://www.bnr.ro/en/2528-nbr-board-meetings-calendar",
+    ),
+}
+
+
+@register
+class CentralBanks(CalendarProvider):
+    """Rate decisions of other central banks, from calendars.central_bank_dates
+    ({"boe": ["2027-02-04", ...]}), copied from each bank's official calendar page."""
+
+    name = "central_banks"
+
+    async def upcoming(self, start: date, days: int) -> list[CalendarEvent]:
+        configured = self.ctx.cfg.calendars.central_bank_dates
+        unknown = sorted(set(configured) - set(CENTRAL_BANKS))
+        if unknown:
+            raise ValueError(f"unknown central bank id(s): {', '.join(unknown)}")
+        out = []
+        for bank, dates in configured.items():
+            name, country, tz, url = CENTRAL_BANKS[bank]
+            for d in dates:
+                out.append(
+                    CalendarEvent(
+                        date=date.fromisoformat(d),
+                        tz=tz,
+                        country=country,
+                        kind="rate_decision",
+                        title=f"{name}: rate decision",
+                        source_url=url,
+                    )
+                )
         return out
 
 
@@ -182,6 +303,62 @@ class FOMC(CalendarProvider):
                     kind="fomc",
                     title="FOMC: rate decision",
                     source_url=FOMC_PAGE,
+                )
+            )
+        return out
+
+
+@register
+class ONS(CalendarProvider):
+    """UK release calendar from the ONS API (official, keyless JSON), filtered to CPI, GDP,
+    the labour market and retail sales. Cancelled releases and time-series companions are
+    dropped."""
+
+    name = "ons"
+    LONDON = ZoneInfo("Europe/London")
+    PREFIXES = (
+        ("Consumer price inflation, UK:", "cpi"),
+        ("GDP monthly estimate, UK:", "gdp"),
+        ("GDP first quarterly estimate, UK:", "gdp"),
+        ("GDP quarterly national accounts, UK:", "gdp"),
+        ("UK Labour Market:", "jobs"),
+        ("Retail sales, Great Britain:", "retail"),
+    )
+
+    async def upcoming(self, start: date, days: int) -> list[CalendarEvent]:
+        data = await self.ctx.fetcher.get_json(
+            ONS_RELEASES,
+            params={
+                "release-type": "type-upcoming",
+                "fromDate": start.isoformat(),
+                "toDate": (start + timedelta(days=days)).isoformat(),
+                "sort": "release_date_asc",
+                "limit": 100,
+            },
+        )
+        return self.parse(data)
+
+    def parse(self, data: dict) -> list[CalendarEvent]:
+        out = []
+        for r in data.get("releases") or []:
+            desc = r.get("description") or {}
+            title = (desc.get("title") or "").strip()
+            if desc.get("cancelled") or re.search(r"time ?series", title):
+                continue
+            kind = next((k for p, k in self.PREFIXES if title.startswith(p)), None)
+            if not kind or not desc.get("release_date"):
+                continue
+            when = datetime.fromisoformat(desc["release_date"].replace("Z", "+00:00"))
+            local = when.astimezone(self.LONDON)
+            out.append(
+                CalendarEvent(
+                    date=local.date(),
+                    time=local.strftime("%H:%M"),
+                    tz="Europe/London",
+                    country="GB",
+                    kind=kind,
+                    title=f"ONS: {title}",
+                    source_url=f"https://www.ons.gov.uk{r['uri']}" if r.get("uri") else None,
                 )
             )
         return out
