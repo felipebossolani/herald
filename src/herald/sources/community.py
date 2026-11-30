@@ -7,6 +7,7 @@ import logging
 import os
 import re
 from datetime import UTC, datetime, timedelta
+from email.utils import parsedate_to_datetime
 from urllib.parse import urljoin
 
 import httpx
@@ -219,16 +220,19 @@ class GdeltSource(Source):
     GDELT asks for at most one request every 5 seconds, so every gdelt source in a run shares
     one request slot: requests are serialized and spaced INTERVAL_S apart, a 429 waits for its
     Retry-After before a bounded retry, and a source's BUDGET_S starts once it holds the slot
-    (queueing behind the other gdelt sources does not count against it)."""
+    (queueing behind the other gdelt sources does not count against it, but a source gives up
+    after QUEUE_S without the slot, so the fetch stage stays bounded)."""
 
     type = "gdelt"
     API = "https://api.gdeltproject.org/api/v2/doc/doc"
     INTERVAL_S = 6.0
-    TIMEOUT_S = 45.0  # GDELT is slow on broad queries
+    TIMEOUT_S = 40.0  # GDELT is slow on broad queries
     ATTEMPTS = 3
-    MAX_RETRY_AFTER_S = 60.0  # a longer Retry-After gives up instead of waiting
+    MAX_RETRY_AFTER_S = 20.0  # a longer Retry-After gives up instead of waiting
+    # worst case INTERVAL_S + ATTEMPTS * TIMEOUT_S + (ATTEMPTS - 1) * MAX_RETRY_AFTER_S = 166 s
     BUDGET_S = 180.0
-    fetch_timeout_s = None  # bounded by BUDGET_S once the slot is held
+    QUEUE_S = 240.0
+    fetch_timeout_s = None  # bounded by QUEUE_S + BUDGET_S instead
     _lock: asyncio.Lock | None = None
     _loop: asyncio.AbstractEventLoop | None = None
     _last = 0.0
@@ -242,37 +246,68 @@ class GdeltSource(Source):
         return GdeltSource._lock
 
     def _retry_delay(self, resp: httpx.Response, attempt: int) -> float:
+        """Retry-After as seconds (decimals allowed) or an HTTP-date; else a linear backoff."""
         ra = resp.headers.get("Retry-After", "").strip()
-        return float(ra) if ra.isdigit() else self.INTERVAL_S * attempt
+        if re.fullmatch(r"\d+(\.\d+)?", ra):
+            return float(ra)
+        try:
+            when = parsedate_to_datetime(ra)
+        except (TypeError, ValueError):
+            return self.INTERVAL_S * attempt
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=UTC)
+        return max(0.0, (when - datetime.now(UTC)).total_seconds())
 
     async def _paced_get(self, params: dict) -> httpx.Response:
+        lock = self._slot()
+        try:
+            async with asyncio.timeout(self.QUEUE_S):
+                await lock.acquire()
+        except TimeoutError:
+            raise TimeoutError(
+                f"gave up after {self.QUEUE_S:.0f}s waiting for the shared GDELT request slot"
+            ) from None
+        try:
+            return await self._attempts(params)
+        finally:
+            lock.release()
+
+    async def _attempts(self, params: dict) -> httpx.Response:
         loop = asyncio.get_running_loop()
-        async with self._slot(), asyncio.timeout(self.BUDGET_S):
-            attempt = 0
-            while True:
-                attempt += 1
-                wait = GdeltSource._last + self.INTERVAL_S - loop.time()
-                if wait > 0:
-                    await self._sleep(wait)
-                try:
-                    return await self.fetcher.get(
-                        self.API, params=params, retries=0, timeout=self.TIMEOUT_S
-                    )
-                except httpx.HTTPStatusError as e:
-                    delay = self._retry_delay(e.response, attempt)
-                    if e.response.status_code != 429 or attempt >= self.ATTEMPTS:
-                        raise
-                    if delay > self.MAX_RETRY_AFTER_S:
-                        raise
-                except httpx.TimeoutException:
-                    if attempt >= self.ATTEMPTS:
-                        raise
-                    delay = 0.0
-                finally:
-                    GdeltSource._last = loop.time()
-                log.info("gdelt %s: retry %d in %.0fs", self.spec.id, attempt, delay)
-                if delay > 0:
-                    await self._sleep(delay)
+        attempt, last, delay = 0, "none", 0.0
+        try:
+            async with asyncio.timeout(self.BUDGET_S):
+                while True:
+                    wait = max(delay, GdeltSource._last + self.INTERVAL_S - loop.time())
+                    if wait > 0:
+                        await self._sleep(wait)
+                    attempt += 1
+                    try:
+                        return await self.fetcher.get(
+                            self.API, params=params, retries=0, timeout=self.TIMEOUT_S
+                        )
+                    except httpx.HTTPStatusError as e:
+                        last = f"HTTP {e.response.status_code}"
+                        delay = self._retry_delay(e.response, attempt)
+                        if (
+                            e.response.status_code != 429
+                            or attempt >= self.ATTEMPTS
+                            or delay > self.MAX_RETRY_AFTER_S
+                        ):
+                            raise
+                    except httpx.TimeoutException as e:
+                        last = type(e).__name__
+                        if attempt >= self.ATTEMPTS:
+                            raise
+                        delay = 0.0
+                    finally:
+                        GdeltSource._last = loop.time()
+                    log.info("gdelt %s: %s, retry in %.0fs", self.spec.id, last, delay)
+        except TimeoutError:
+            raise TimeoutError(
+                f"GDELT budget of {self.BUDGET_S:.0f}s ran out during attempt {attempt}"
+                f" (last error: {last})"
+            ) from None
 
     async def fetch(self, since: datetime) -> list[Item]:
         o = self.spec.options
