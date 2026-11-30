@@ -43,6 +43,10 @@ job on your own machine.
 ### Delivery and integrations
 - Telegram, email (double opt-in, LGPD export and erasure), Slack, Discord, generic agent
   webhook, static site with RSS 2.0, Atom 1.0 and JSON Feed 1.1 per language.
+- Email: branded, table-based HTML template (inline styles, dark mode, preheader, PNG or text
+  logo, plain-text alternative), `transport: "resend"` next to SMTP with idempotent retries,
+  one-click `List-Unsubscribe-Post` only over HTTPS, and bounce handling (permanent refusals
+  mark the subscriber `bounced`). SPF/DKIM/DMARC and deliverability guide in `docs/email.md`.
 - Generic agent webhook: versioned `herald.event/v1` envelope (JSON Schema in
   `docs/schemas/herald-event-v1.json`) with `briefing.published` and `run.failed` events and a
   stable `id` for dedupe; per-target `events`, HMAC / bearer / static-header auth, `format`

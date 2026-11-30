@@ -155,7 +155,7 @@ channel picks its own `languages`.
 | Channel | You get | Config keys |
 |---|---|---|
 | `telegram` | A message from your own bot, split at story boundaries; with `subscribers`, a personal briefing for everyone who subscribed to the bot ([below](#telegram-bot-for-subscribers)) | `bot_token`, `chat_id`, `subscribers`, `privacy_url` |
-| `email` | A daily email to confirmed subscribers (double opt-in, LGPD) | `smtp_host`, `smtp_port`, `starttls`/`ssl`, `username`, `password`, `from`, `unsubscribe_base_url`, `privacy_url` |
+| `email` | A daily email to confirmed subscribers (double opt-in, LGPD), over SMTP or the Resend API ([below](#email-subscribers)) | `transport`, `from`, `unsubscribe_base_url`, `privacy_url`, `logo_url`; SMTP: `smtp_host`, `smtp_port`, `starttls`/`ssl`, `username`, `password`; Resend: `api_key` |
 | `slack` | A post in a channel | `webhook_url` (incoming webhook) |
 | `discord` | A post in a channel; link previews suppressed | `webhook_url` |
 | `webhook` | Versioned JSON events for any agent platform or your own service ([below](#webhook-for-agents)) | `url`, `auth`, `headers`, `events`, `format`/`template` |
@@ -393,6 +393,36 @@ uv run herald subscribers list|export|unsubscribe|delete|prune
 
 See [`docs/privacy.md`](docs/privacy.md) for consent, unsubscribe and retention rules.
 
+The email is a responsive HTML page in the Herald look (serif type on paper, one warm accent)
+that reads well in Gmail, Outlook and Apple Mail, light or dark, with a plain-text alternative
+and a preview line made of the first headlines. The logo is a PNG: set `logo_url`, or publish
+the [static site](#static-site-and-feeds) with `site.base_url` and Herald uses the copy it puts
+next to the briefings. Without either, the email shows the name as text. Every email carries an
+unsubscribe link and `List-Unsubscribe` headers; with an `https://` `unsubscribe_base_url`,
+Gmail and Yahoo show a one-click unsubscribe button (RFC 8058).
+
+Two transports send the same message:
+
+| `transport` | Keys | Notes |
+|---|---|---|
+| `smtp` (default) | `smtp_host`, `smtp_port`, `starttls` or `ssl`, `username`, `password` | Any provider or your own server |
+| `resend` | `api_key: "${RESEND_API_KEY}"` | [Resend](https://resend.com) API; retries 429 and 5xx with an idempotency key, so nobody gets the email twice |
+
+```json
+{ "type": "email", "enabled": true, "transport": "resend", "api_key": "${RESEND_API_KEY}",
+  "from": "Herald <briefing@news.example.com>",
+  "unsubscribe_base_url": "${HERALD_UNSUBSCRIBE_URL}", "privacy_url": "https://example.com/privacy" }
+```
+
+**Bounces.** When the server refuses an address for good (an SMTP `5xx` such as "user unknown",
+or Resend rejecting the `to` address), Herald marks the subscriber `bounced` and stops mailing
+it; the run stays green and says how many bounced. Temporary refusals (`4xx`) are retried on the
+next run. If every address is refused at once, the problem is the sender (relay, domain), so
+nobody is marked. To bring an address back, add it again with `--confirmed`.
+
+Before the first send, set up SPF, DKIM and DMARC for the `from` domain and test locally with
+Mailpit: [`docs/email.md`](docs/email.md) has the DNS records and a deliverability checklist.
+
 ### Webhook for agents
 
 The `webhook` channel POSTs versioned JSON events that any agent platform (or your own service)
@@ -479,7 +509,8 @@ Code, n8n) are in [`docs/integrations/README.md`](docs/integrations/README.md).
 
 With `site.enabled`, every briefing is also published to `site.dir` (default `docs/briefings`)
 as plain HTML that any static host can serve: one page per day and language
-(`2026-11-30.en.html`), its Markdown source (`2026-11-30.en.md`) and an `index.html` archive.
+(`2026-11-30.en.html`), its Markdown source (`2026-11-30.en.md`) and an `index.html` archive,
+plus the PNG logos the email uses (`email-logo.png`, `email-logo-dark.png`).
 
 Set `site.base_url` to the public URL of that folder and each language also gets three feeds,
 one entry per day, with the latest `site.feed_days` briefings (default 30):

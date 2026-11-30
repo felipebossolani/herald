@@ -1,21 +1,32 @@
-"""Email delivery over SMTP to opted-in subscribers, with per-recipient unsubscribe links.
+"""Email delivery to opted-in subscribers, over SMTP or the Resend API.
 
-LGPD: only subscribers with status 'active' (confirmed opt-in) receive the briefing; every
-message carries an unsubscribe link and List-Unsubscribe headers. See docs/privacy.md.
+Both transports send the same message, built once by `EmailNotifier.build`: the branded HTML
+(`email_html.py`), a plain-text alternative, a per-recipient unsubscribe link and the
+List-Unsubscribe headers (one-click, RFC 8058, when an HTTPS endpoint is configured).
+
+LGPD: only subscribers with status 'active' (confirmed opt-in) receive the briefing. A permanent
+failure (an SMTP 5xx recipient refusal, or Resend rejecting the address) marks the subscriber
+'bounced', so it is not mailed again. See docs/privacy.md.
 """
 
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import smtplib
 import ssl
 from collections.abc import Callable
 from email.message import EmailMessage
 from email.utils import make_msgid, parseaddr
+from typing import Any
 
-from ..config import require
+import httpx
+
+from ..config import DEFAULT_USER_AGENT, require
+from ..http import redact
 from . import Briefing, DeliveryResult, Notifier, register
-from .markup import to_email_html
+from .email_html import to_email_html
+from .markup import to_plain_text
 
 FOOTER = {
     "pt-BR": (
@@ -39,6 +50,14 @@ CONFIRM = {
         "If you did not ask for this, ignore this message; your address will not be used.",
     ),
 }
+
+RESEND_API = "https://api.resend.com/emails"
+MAX_ATTEMPTS = 3
+RETRY_AFTER_CAP_S = 30.0
+# Resend errors that no retry fixes and that hit every recipient alike: stop the run.
+RESEND_FATAL = {"daily_quota_exceeded", "monthly_quota_exceeded"}
+
+OK, BOUNCED, FAILED, FATAL = "ok", "bounced", "failed", "fatal"
 
 
 def smtp_factory(conf: dict) -> smtplib.SMTP:
@@ -67,21 +86,95 @@ def link(base: str | None, action: str, token: str, fallback_mailto: str) -> str
     return f"mailto:{fallback_mailto}?subject={action}%20{token}"
 
 
+def _set(value: Any) -> str | None:
+    """A config string that is present and not an unresolved `${VAR}`."""
+    return value if isinstance(value, str) and value and "${" not in value else None
+
+
+def resend_payload(msg: EmailMessage) -> dict[str, Any]:
+    """The Resend request body for a message built by `EmailNotifier.build`."""
+    payload: dict[str, Any] = {
+        "from": msg["From"],
+        "to": [msg["To"]],
+        "subject": msg["Subject"],
+        "text": msg.get_body(("plain",)).get_content(),
+    }
+    html = msg.get_body(("html",))
+    if html is not None:
+        payload["html"] = html.get_content()
+    headers = {h: str(msg[h]) for h in ("List-Unsubscribe", "List-Unsubscribe-Post") if msg[h]}
+    if headers:
+        payload["headers"] = headers
+    return payload
+
+
+def idempotency_key(payload: dict[str, Any]) -> str:
+    """Same message, same key: a retry (or a re-run with identical content) is not sent twice."""
+    digest = hashlib.sha256(repr(sorted(payload.items())).encode()).hexdigest()
+    return f"herald-{digest}"
+
+
+def describe_resend(resp: httpx.Response) -> tuple[str, str]:
+    """`(error name, "HTTP 422 validation_error: message")` from a Resend error body."""
+    try:
+        data = resp.json()
+    except ValueError:
+        data = None
+    if not isinstance(data, dict) or not isinstance(data.get("name"), str):
+        return "", redact(f"HTTP {resp.status_code}: {resp.text[:200]}")
+    name, message = data["name"], str(data.get("message", ""))
+    return name, redact(f"HTTP {resp.status_code} {name}: {message}"[:300])
+
+
+def invalid_recipient(resp: httpx.Response, name: str) -> bool:
+    """Resend rejects a malformed or undeliverable `to` address with a validation error."""
+    if resp.status_code not in (400, 422) or name not in ("validation_error", "invalid_to_address"):
+        return False
+    try:
+        message = str(resp.json().get("message", "")).lower()
+    except (ValueError, AttributeError):
+        return False
+    return "`to`" in message or " to field" in message or "recipient" in message
+
+
 @register
 class EmailNotifier(Notifier):
-    """conf: smtp_host, smtp_port, starttls|ssl, username, password, from,
-    unsubscribe_base_url, privacy_url, languages."""
+    """conf: transport (smtp | resend), from, unsubscribe_base_url, privacy_url, logo_url,
+    languages; smtp: smtp_host, smtp_port, starttls|ssl, username, password; resend: api_key."""
 
     type = "email"
     connect: Callable[[dict], smtplib.SMTP] = staticmethod(smtp_factory)
+    sleep = staticmethod(asyncio.sleep)
+    # only for `send_confirmation`, which runs from the CLI without a pipeline context
+    http_client: Callable[[str], httpx.AsyncClient] = staticmethod(
+        lambda ua: httpx.AsyncClient(timeout=30, headers={"User-Agent": ua})
+    )
+
+    @property
+    def transport(self) -> str:
+        return self.conf.get("transport", "smtp")
+
+    def logos(self) -> tuple[str | None, str | None]:
+        """A hosted PNG (Gmail strips SVG): `logo_url`, else the copy the static site publishes
+        next to the briefings; without either the template uses a text wordmark."""
+        from ..site import EMAIL_LOGOS
+
+        url = _set(self.conf.get("logo_url"))
+        if url:
+            return url, None
+        site = self.ctx.cfg.site if self.ctx else None
+        if site and site.enabled and _set(site.base_url):
+            base = site.base_url.rstrip("/")  # type: ignore[union-attr]
+            return f"{base}/{EMAIL_LOGOS[0]}", f"{base}/{EMAIL_LOGOS[1]}"
+        return None, None
 
     def build(self, briefing: Briefing, to: str, token: str) -> EmailMessage:
+        from ..pipeline.render import long_date
+
         sender = require(self.conf.get("from"), "email from")
         sender_addr = parseaddr(sender)[1]
         unsub = link(self.conf.get("unsubscribe_base_url"), "unsubscribe", token, sender_addr)
-        privacy = self.conf.get("privacy_url")
-        if not privacy or "${" in privacy:
-            privacy = unsub
+        privacy = _set(self.conf.get("privacy_url")) or unsub
         footer = FOOTER.get(briefing.lang, FOOTER["en"]).format(unsub=unsub, privacy=privacy)
         msg = EmailMessage()
         msg["Subject"] = briefing.title
@@ -93,44 +186,143 @@ class EmailNotifier(Notifier):
             if unsub.startswith("http")
             else ""
         )
-        if unsub.startswith("http"):
+        if unsub.startswith("https:"):  # RFC 8058 requires HTTPS for one-click
             msg["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"
         plain_footer = footer.split("<a")[0].strip() + f"\n{unsub}"
-        msg.set_content(f"{briefing.markdown}\n\n--\n{plain_footer}\n")
-        msg.add_alternative(to_email_html(briefing.markdown, footer), subtype="html")
+        msg.set_content(f"{to_plain_text(briefing.markdown)}\n\n--\n{plain_footer}\n")
+        logo, logo_dark = self.logos()
+        html = to_email_html(
+            briefing.markdown,
+            footer,
+            lang=briefing.lang,
+            title=briefing.title,
+            kicker=long_date(briefing.day, briefing.lang),
+            logo_url=logo,
+            logo_dark_url=logo_dark,
+        )
+        msg.add_alternative(html, subtype="html")
         return msg
 
     async def send(self, briefing: Briefing) -> DeliveryResult:
+        if self.transport not in ("smtp", "resend"):
+            return DeliveryResult(self.type, False, f"unknown transport: {self.transport}")
         recipients = self.ctx.store.active_subscribers(briefing.lang)
         if not recipients:
             return DeliveryResult(self.type, True, "no active subscribers for this language")
         messages = [self.build(briefing, email, token) for email, token in recipients]
+        if self.transport == "resend":
+            outcomes = await self._resend_all(messages, self.ctx.fetcher.client)
+        else:
+            outcomes = await asyncio.to_thread(self._smtp_all, messages)
+        return self._report(outcomes)
 
-        def deliver() -> tuple[int, list[str]]:
-            server = self.connect(self.conf)
-            sent, failed = 0, []
-            try:
-                for m in messages:
+    def _report(self, outcomes: list[tuple[str, str, str]]) -> DeliveryResult:
+        """outcomes: (address, OK | BOUNCED | FAILED | FATAL, error detail)."""
+        sent = sum(1 for _, o, _ in outcomes if o == OK)
+        bounced = [a for a, o, _ in outcomes if o == BOUNCED]
+        errors = [d for _, o, d in outcomes if o in (FAILED, FATAL)]
+        parts = [f"{sent} emails"]
+        ok = not errors
+        if bounced and not sent and len(bounced) > 1:
+            # every address refused at once points at the sender (relay, domain), not the list
+            parts.append(f"all {len(bounced)} refused; nobody marked inactive, check the sender")
+            errors.append(next(d for _, o, d in outcomes if o == BOUNCED))
+            ok = False
+        elif bounced:
+            for address in bounced:
+                self.ctx.store.mark_bounced(address)
+            parts.append(f"{len(bounced)} bounced (marked inactive)")
+        if errors:
+            failed = sum(1 for _, o, _ in outcomes if o in (FAILED, FATAL))
+            parts.append(f"{failed} failed: {errors[0]}")
+        return DeliveryResult(self.type, ok, ", ".join(parts)[:500])
+
+    # SMTP ------------------------------------------------------------------
+    def _smtp_all(self, messages: list[EmailMessage]) -> list[tuple[str, str, str]]:
+        server = self.connect(self.conf)
+        out: list[tuple[str, str, str]] = []
+        try:
+            for m in messages:
+                to = str(m["To"])
+                try:
                     try:
                         server.send_message(m)
-                        sent += 1
-                    except smtplib.SMTPRecipientsRefused:
-                        failed.append(m["To"])
                     except smtplib.SMTPServerDisconnected:
                         server = self.connect(self.conf)  # reconnect once and retry
                         server.send_message(m)
-                        sent += 1
-            finally:
-                try:
-                    server.quit()
-                except smtplib.SMTPException:
-                    pass
-            return sent, failed
+                    out.append((to, OK, ""))
+                except smtplib.SMTPRecipientsRefused as e:
+                    code, reply = next(iter(e.recipients.values()), (0, b""))
+                    detail = redact(f"SMTP {code} {reply!r}"[:200])
+                    out.append((to, BOUNCED if 500 <= code < 600 else FAILED, detail))
+                except smtplib.SMTPException as e:
+                    out.append((to, FAILED, redact(f"{type(e).__name__}: {e}"[:200])))
+        finally:
+            try:
+                server.quit()
+            except smtplib.SMTPException:
+                pass
+        return out
 
-        sent, failed = await asyncio.to_thread(deliver)
-        detail = f"{sent} emails" + (f", {len(failed)} refused" if failed else "")
-        return DeliveryResult(self.type, not failed, detail)
+    # Resend ----------------------------------------------------------------
+    async def _resend_all(
+        self, messages: list[EmailMessage], client: httpx.AsyncClient
+    ) -> list[tuple[str, str, str]]:
+        out: list[tuple[str, str, str]] = []
+        for i, m in enumerate(messages):
+            outcome, detail = await self._resend_post(client, resend_payload(m))
+            out.append((str(m["To"]), outcome, detail))
+            if outcome == FATAL:  # bad key, unverified domain, quota: same for everyone
+                out += [(str(r["To"]), FAILED, "not sent") for r in messages[i + 1 :]]
+                break
+        return out
 
+    async def _resend_post(self, client: httpx.AsyncClient, payload: dict) -> tuple[str, str]:
+        """POST /emails with bounded retries on 429, 5xx and network errors.
+
+        The Idempotency-Key makes every retry safe, even after a timeout: Resend returns the
+        first response instead of sending the email again.
+        """
+        api_key = require(self.conf.get("api_key"), "email api_key")
+        ua = self.ctx.fetcher.user_agent if self.ctx else DEFAULT_USER_AGENT
+        headers = {
+            "Authorization": f"Bearer {api_key}",
+            "Idempotency-Key": idempotency_key(payload),
+            "User-Agent": ua,  # Resend rejects requests without one
+        }
+        err = "not sent"
+        for attempt in range(1, MAX_ATTEMPTS + 1):
+            delay = float(2 ** (attempt - 1))
+            try:
+                resp = await client.post(
+                    RESEND_API, json=payload, headers=headers, follow_redirects=False
+                )
+            except httpx.HTTPError as e:
+                err = redact(f"{type(e).__name__}: {e}")
+            else:
+                if resp.status_code == 200:
+                    return OK, ""
+                name, err = describe_resend(resp)
+                err = err.replace(api_key, "***")
+                if invalid_recipient(resp, name):
+                    return BOUNCED, err
+                if resp.status_code in (401, 403) or name in RESEND_FATAL:
+                    return FATAL, err
+                transient = (
+                    resp.status_code == 429
+                    or resp.status_code >= 500
+                    or name == "concurrent_idempotent_requests"
+                )
+                if not transient:
+                    return FAILED, err  # 3xx and other 4xx: retrying will not help
+                retry_after = resp.headers.get("retry-after", "")
+                if retry_after.isdigit():
+                    delay = min(float(retry_after), RETRY_AFTER_CAP_S)
+            if attempt < MAX_ATTEMPTS:
+                await self.sleep(delay)
+        return FAILED, f"{err} (gave up after {MAX_ATTEMPTS} attempts)"
+
+    # double opt-in -----------------------------------------------------------
     def send_confirmation(self, email: str, token: str, lang: str) -> None:
         subject, body = CONFIRM.get(lang, CONFIRM["en"])
         sender = require(self.conf.get("from"), "email from")
@@ -138,8 +330,17 @@ class EmailNotifier(Notifier):
         msg = EmailMessage()
         msg["Subject"], msg["From"], msg["To"] = subject, sender, email
         msg.set_content(body.format(link=url))
+        if self.transport == "resend":
+            outcome, detail = asyncio.run(self._confirm_resend(msg))
+            if outcome != OK:
+                raise RuntimeError(f"confirmation email not sent: {detail}")
+            return
         server = self.connect(self.conf)
         try:
             server.send_message(msg)
         finally:
             server.quit()
+
+    async def _confirm_resend(self, msg: EmailMessage) -> tuple[str, str]:
+        async with self.http_client(DEFAULT_USER_AGENT) as client:
+            return await self._resend_post(client, resend_payload(msg))

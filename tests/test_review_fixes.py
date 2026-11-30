@@ -6,7 +6,8 @@ from datetime import UTC, date, datetime, timedelta
 from herald.http import redact
 from herald.models import CalendarEvent
 from herald.notify.email import EmailNotifier
-from herald.notify.markup import to_email_html, to_slack_mrkdwn
+from herald.notify.email_html import to_email_html
+from herald.notify.markup import to_slack_mrkdwn
 from herald.pipeline.normalize import drop_seen
 from herald.pipeline.render import localize
 from herald.sources.base import clean_text
@@ -92,7 +93,7 @@ def test_Should_ConvertEventTimeToBriefingTimezone():
     assert localize(ev, "America/Sao_Paulo").time == "16:00"
 
 
-async def test_Should_ContinueAndReportRefused_When_OneRecipientFails(tmp_path):
+async def test_Should_ContinueAndMarkBounced_When_OneRecipientIsRefused(tmp_path):
     ctx = make_ctx(tmp_path)
     for e in ("a@example.com", "bad@example.com", "c@example.com"):
         ctx.store.add_subscriber(e, "pt-BR", "t", confirmed=True)
@@ -112,7 +113,9 @@ async def test_Should_ContinueAndReportRefused_When_OneRecipientFails(tmp_path):
     n.connect = lambda conf: Picky()
     res = await n.send(briefing())
     assert sorted(Picky.sent) == ["a@example.com", "c@example.com"]
-    assert not res.ok and "1 refused" in res.detail
+    # a permanent (5xx) refusal is a bounce: handled, reported, not a failed delivery
+    assert res.ok and "1 bounced" in res.detail
+    assert ctx.store.export_subscriber("bad@example.com")["status"] == "bounced"
 
 
 async def test_Should_RefuseUnsignedDelivery_When_WebhookSecretUnresolved(tmp_path):

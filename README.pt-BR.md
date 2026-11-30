@@ -159,7 +159,7 @@ escolhe seus próprios `languages`.
 | Canal | O que você recebe | Chaves de config |
 |---|---|---|
 | `telegram` | Mensagem de um bot seu, dividida entre notícias; com `subscribers`, um briefing pessoal para cada pessoa inscrita no bot ([abaixo](#bot-do-telegram-para-assinantes)) | `bot_token`, `chat_id`, `subscribers`, `privacy_url` |
-| `email` | Email diário para assinantes confirmados (double opt-in, LGPD) | `smtp_host`, `smtp_port`, `starttls`/`ssl`, `username`, `password`, `from`, `unsubscribe_base_url`, `privacy_url` |
+| `email` | Email diário para assinantes confirmados (double opt-in, LGPD), por SMTP ou pela API do Resend ([abaixo](#assinantes-por-email)) | `transport`, `from`, `unsubscribe_base_url`, `privacy_url`, `logo_url`; SMTP: `smtp_host`, `smtp_port`, `starttls`/`ssl`, `username`, `password`; Resend: `api_key` |
 | `slack` | Post num canal | `webhook_url` (incoming webhook) |
 | `discord` | Post num canal, sem prévia de links | `webhook_url` |
 | `webhook` | Eventos JSON versionados para qualquer plataforma de agentes ou serviço seu ([abaixo](#webhook-para-agentes)) | `url`, `auth`, `headers`, `events`, `format`/`template` |
@@ -402,6 +402,38 @@ uv run herald subscribers list|export|unsubscribe|delete|prune
 
 Regras de consentimento, descadastro e retenção em [`docs/privacy.md`](docs/privacy.md).
 
+O email é uma página HTML responsiva com a cara do Herald (tipo serifado sobre papel, um único
+destaque quente), que fica bem no Gmail, no Outlook e no Apple Mail, no modo claro ou escuro, com
+alternativa em texto puro e uma linha de prévia feita das primeiras manchetes. O logo é um PNG:
+defina `logo_url`, ou publique o [site estático](#site-estático-e-feeds) com `site.base_url` e o
+Herald usa a cópia que ele põe junto dos briefings. Sem nenhum dos dois, o email mostra o nome em
+texto. Todo email traz um link de descadastro e os cabeçalhos `List-Unsubscribe`; com um
+`unsubscribe_base_url` em `https://`, Gmail e Yahoo mostram o botão de descadastro em um clique
+(RFC 8058).
+
+Dois transportes enviam a mesma mensagem:
+
+| `transport` | Chaves | Observações |
+|---|---|---|
+| `smtp` (padrão) | `smtp_host`, `smtp_port`, `starttls` ou `ssl`, `username`, `password` | Qualquer provedor ou seu próprio servidor |
+| `resend` | `api_key: "${RESEND_API_KEY}"` | API do [Resend](https://resend.com); repete 429 e 5xx com chave de idempotência, então ninguém recebe o email duas vezes |
+
+```json
+{ "type": "email", "enabled": true, "transport": "resend", "api_key": "${RESEND_API_KEY}",
+  "from": "Herald <briefing@news.example.com>",
+  "unsubscribe_base_url": "${HERALD_UNSUBSCRIBE_URL}", "privacy_url": "https://example.com/privacy" }
+```
+
+**Bounces.** Quando o servidor recusa um endereço de vez (um `5xx` do SMTP como "user unknown",
+ou o Resend rejeitando o endereço em `to`), o Herald marca o assinante como `bounced` e para de
+enviar para ele; a execução continua verde e informa quantos voltaram. Recusas temporárias
+(`4xx`) são tentadas de novo na próxima execução. Se todos os endereços forem recusados de uma
+vez, o problema é o remetente (relay, domínio), então ninguém é marcado. Para reativar um
+endereço, adicione-o de novo com `--confirmed`.
+
+Antes do primeiro envio, configure SPF, DKIM e DMARC no domínio do `from` e teste localmente com
+o Mailpit: [`docs/email.md`](docs/email.md) tem os registros DNS e um checklist de entregabilidade.
+
 ### Webhook para agentes
 
 O canal `webhook` faz POST de eventos JSON versionados que qualquer plataforma de agentes (ou um
@@ -491,7 +523,8 @@ Claude Code, n8n) estão em [`docs/integrations/README.md`](docs/integrations/RE
 Com `site.enabled`, cada briefing também é publicado em `site.dir` (padrão `docs/briefings`)
 como HTML simples, que qualquer hospedagem estática serve: uma página por dia e idioma
 (`2026-11-30.pt-BR.html`), o Markdown de origem (`2026-11-30.pt-BR.md`) e um arquivo
-`index.html` com o histórico.
+`index.html` com o histórico, além dos logos em PNG que o email usa (`email-logo.png`,
+`email-logo-dark.png`).
 
 Defina `site.base_url` com a URL pública dessa pasta e cada idioma ganha também três feeds, com
 uma entrada por dia e os últimos `site.feed_days` briefings (padrão 30):
