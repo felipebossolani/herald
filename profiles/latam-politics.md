@@ -11,6 +11,7 @@ keywords: [elecciones, elección, presidente, presidenta, gobierno, Congreso, Se
   oposición, protestas, Milei, Sheinbaum, Kast, Boric, Petro, Orsi, Mercosur, Mercosul,
   Itamaraty, Lula, OEA, CELAC, Venezuela, Maduro, narcotráfico, migración, eleição, election,
   Latin America]
+keyword_languages: [es, pt, en]
 exclude: ["re:\\b(horóscopo|lotería|quiniela|farándula|telenovela)\\b", patrocinado]
 threshold: 6.0
 max_items: 4

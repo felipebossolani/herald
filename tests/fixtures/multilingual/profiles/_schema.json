@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["headline", "summary", "why_it_matters"],
+  "properties": {
+    "headline": {
+      "type": "string",
+      "maxLength": 110,
+      "description": "Factual headline, no clickbait, no trailing period."
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 520,
+      "description": "Two or three sentences: what happened, key numbers with baseline, who said it."
+    },
+    "why_it_matters": {
+      "type": "string",
+      "maxLength": 260,
+      "description": "One sentence on the concrete consequence for the section's reader; empty string if the source does not support one."
+    }
+  }
+}

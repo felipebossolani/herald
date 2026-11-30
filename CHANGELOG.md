@@ -10,6 +10,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
   `upload-artifact` v7, `configure-pages` v6, `upload-pages-artifact` v5, `deploy-pages` v5,
   `setup-uv` v10.4.0 and the Docker actions (`setup-buildx` v4, `login` v4, `metadata` v6,
   `build-push` v7) (#56).
+- Sources in any language: profile `keyword_languages` keeps English/Portuguese keywords from
+  down-ranking items in other languages, translated headlines that share names or numbers
+  cluster across languages, and the scoring prompt judges content, not language (#59).
 
 ## [0.2.0-beta] - 2026-11-30
 

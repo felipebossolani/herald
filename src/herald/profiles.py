@@ -24,6 +24,9 @@ class Profile(BaseModel):
     keywords: list[str] = Field(default_factory=list)
     exclude: list[str] = Field(default_factory=list)
     require_any: list[str] = Field(default_factory=list)
+    # languages the keyword lists are written in; items in other languages are not
+    # penalized for missing keywords (the pre-filter uses semantic similarity instead)
+    keyword_languages: list[str] = Field(default_factory=lambda: ["en", "pt"])
     threshold: float = 6.0
     max_items: int = 6
     min_relevance: float | None = None
@@ -33,6 +36,11 @@ class Profile(BaseModel):
     output_schema: dict[str, Any] = Field(default_factory=dict)
 
     model_config = {"populate_by_name": True, "coerce_numbers_to_str": True}
+
+    def speaks(self, lang: str) -> bool:
+        """True when the keyword lists cover `lang` ("pt-BR" matches "pt")."""
+        base = lang.split("-")[0].lower()
+        return any(k.split("-")[0].lower() == base for k in self.keyword_languages)
 
     def name(self, lang: str) -> str:
         return self.names.get(lang) or self.names.get("en") or self.id

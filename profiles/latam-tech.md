@@ -11,6 +11,7 @@ keywords: [fintech, Mercado Libre, Mercado Pago, Nubank, Ualá, Clip, Stori, Kla
   pagos inmediatos, Bre-B, SPEI, CoDi, open finance, finanzas abiertas, criptomonedas, stablecoin,
   startup, ronda de inversión, unicornio, venture capital, inteligencia artificial, ciberseguridad,
   Ley Fintech, CNBV, CMF, Superintendencia Financiera, payments, digital bank]
+keyword_languages: [es, pt, en]
 exclude: ["re:\\b(horóscopo|lotería|cupón|oferta|descuento)\\b", patrocinado, "re:\\bcómo comprar\\b"]
 threshold: 6.0
 max_items: 4

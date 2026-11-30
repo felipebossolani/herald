@@ -11,6 +11,7 @@ keywords: [banco central, BCRA, Banxico, Banco Central de Chile, BanRep, BCRP, B
   tipo de cambio, cepo, reservas, FMI, deuda, bonos, riesgo país, déficit fiscal, presupuesto,
   exportaciones, importaciones, aranceles, cobre, litio, petróleo, soja, Vaca Muerta, Pemex, YPF,
   Codelco, Ecopetrol, Merval, BMV, IPSA, Mercosur, inflation, central bank, rate decision]
+keyword_languages: [es, pt, en]
 exclude: ["re:\\b(horóscopo|lotería|quiniela|farándula)\\b", patrocinado]
 threshold: 6.0
 max_items: 4
