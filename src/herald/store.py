@@ -120,13 +120,14 @@ class Store:
         self.db.row_factory = sqlite3.Row
         # REPLACE must fire the FTS delete trigger, or the index keeps stale rows
         self.db.execute("PRAGMA recursive_triggers=ON")
-        if "headline_pt" in {r[1] for r in self.db.execute("PRAGMA table_info(published)")}:
+        if self._legacy_history():
             try:
                 self.db.executescript(MIGRATE_LANGUAGE_COLUMNS)
             except sqlite3.Error:
                 if self.db.in_transaction:
                     self.db.rollback()
-                raise
+                if self._legacy_history():  # not just another process migrating first
+                    raise
         self.db.executescript(SCHEMA + HISTORY_INDEX)
         # personal data lives in its own file so it can be kept out of caches/backups
         subs_path = ":memory:" if str(path) == ":memory:" else self.path.with_name("subscribers.db")
@@ -137,6 +138,9 @@ class Store:
         if "bounced_at" not in columns:  # databases created before bounce handling
             self.subs.execute("ALTER TABLE subscribers ADD COLUMN bounced_at TEXT")
             self.subs.commit()
+
+    def _legacy_history(self) -> bool:
+        return "headline_pt" in {r[1] for r in self.db.execute("PRAGMA table_info(published)")}
 
     def close(self) -> None:
         self.db.close()

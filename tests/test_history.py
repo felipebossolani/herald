@@ -62,6 +62,16 @@ def test_Should_OpenAgain_When_TheDatabaseWasAlreadyMigrated(tmp_path):
     assert len(store.search_history("Selic", days=3650)) == 1 and fts_ok(store)
 
 
+def test_Should_Open_When_AnotherProcessMigratedFirst(tmp_path, monkeypatch):
+    path = legacy_db(tmp_path)
+    Store(path).close()  # the other process (the bot, say) won the race
+    answers = iter([True])  # this one still saw the old columns before taking the lock
+    real = Store._legacy_history
+    monkeypatch.setattr(Store, "_legacy_history", lambda self: next(answers, None) or real(self))
+    store = Store(path)
+    assert len(store.search_history("Selic", days=3650)) == 1 and fts_ok(store)
+
+
 def test_Should_KeepIndexInSync_When_MigratedRowsArePruned(tmp_path):
     store = Store(legacy_db(tmp_path))
     store.prune(retention_days=0)
