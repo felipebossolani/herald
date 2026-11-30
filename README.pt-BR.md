@@ -252,11 +252,13 @@ Cada entrega (`"format": "full"`, o padrão) é um envelope:
 - **Formato:** `"full"` (o envelope), `"markdown"` ou `"text"` (`{id, type, title, markdown}`
   ou `{..., text}`), ou um `template` para plataformas que querem um formato próprio, como
   `"template": "{\"message\": \"$text\"}"`. Variáveis: `$date`, `$language`, `$title`,
-  `$markdown`, `$text`, `$url`, `$count`, inseridas já escapadas para JSON; o resultado precisa
-  ser JSON válido, senão a entrega falha. `$url` e `data.url` apontam para a página do briefing
+  `$markdown`, `$text`, `$url`, `$count`, inseridas já escapadas para JSON; qualquer outro `$`
+  fica como está (escreva `$date`, não `${date}`, que é lido como variável de ambiente). O
+  resultado precisa ser JSON válido, senão a entrega falha. `$url` e `data.url` apontam para a página do briefing
   quando `site.base_url` está definido.
 - **Entrega:** `timeout_s` (padrão 10). Até 3 novas tentativas com espera exponencial (2, 4,
-  8 s, ou o `Retry-After` do receptor) em 5xx, 429 e erros de rede; nunca em outros 4xx. Falhas
+  8 s, ou o `Retry-After` do receptor) em 5xx, 429 e erros de rede; nunca em outros 4xx.
+  Redirecionamentos não são seguidos: um 3xx conta como falha. Falhas
   vão para o relatório da execução.
 
 O JSON Schema está em [`docs/schemas/herald-event-v1.json`](docs/schemas/herald-event-v1.json);
@@ -321,6 +323,7 @@ herald sources validate [--only ID] [--status unchecked]     # rechecar feeds, a
 herald sources report                                        # regerar docs/sources-report.md
 herald sources health [--runs 14] [--apply]                  # instáveis vs mortas; --apply marca mortas
 herald subscribers add|confirm|unsubscribe|list|export|delete|prune [EMAIL|TOKEN]
+herald dev sink [--port 8787] [--secret S | --token T] [--out DIR]  # receptor local de webhook
 ```
 
 Notícias já publicadas não se repetem nos dias seguintes. `herald --hours 12` é atalho para

@@ -1,5 +1,6 @@
 """Generic agent webhook: herald.event/v1 envelope, auth modes, payload shaping, retries, sink."""
 
+import http.client
 import json
 import threading
 from datetime import date
@@ -11,7 +12,7 @@ from jsonschema import Draft202012Validator
 from herald.devsink import load_schema, make_sink
 from herald.notify import alert_all
 from herald.notify.markup import to_plain_text
-from herald.notify.webhook import WebhookNotifier, sign, verify
+from herald.notify.webhook import TEMPLATE_VARS, WebhookNotifier, sign, verify
 from herald.pipeline.run import send_failure_alert
 from tests.conftest import make_ctx
 from tests.fakes.webhook import FakeReceiver
@@ -134,8 +135,7 @@ async def test_Should_RenderJsonTemplate_When_TemplateConfigured(tmp_path):
     ("tmpl", "error"),
     [
         ('{"message": "$text"', "not valid JSON"),
-        ('{"message": "$secret"}', "unknown variable $secret"),
-        ('{"message": "$"}', "template is invalid"),
+        ('{"message": "${HERALD_MISSING}"}', "template not resolved: ${HERALD_MISSING}"),
     ],
 )
 async def test_Should_FailWithoutSending_When_TemplateIsBad(tmp_path, tmpl, error):
@@ -184,6 +184,51 @@ async def test_Should_NotRetry_When_ClientError(tmp_path, status):
     res = await n.send(briefing())
     assert not res.ok and f"HTTP {status}" in res.detail
     assert len(rx.requests) == 1 and n.sleeps == []
+
+
+def test_Should_KeepOtherDollarSignsLiteral_When_RenderingTemplate():
+    # e.g. an env value with `$` interpolated into the template by the config loader
+    tmpl = '{"k": "pa$$w0rd $secret $dates", "d": "$date"}'
+    n = WebhookNotifier({"url": URL, "template": tmpl}, None)
+    out = json.loads(n._body("run.failed", "evt_x", {}, {v: "X" for v in TEMPLATE_VARS}))
+    assert out == {"k": "pa$$w0rd $secret $dates", "d": "X"}
+
+
+async def test_Should_FailWithoutFollowing_When_ReceiverRedirects(tmp_path):
+    seen = []
+
+    def redirect(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        return httpx.Response(301, headers={"Location": "https://elsewhere.example/"})
+
+    ctx = make_ctx(tmp_path, httpx.MockTransport(redirect))
+    ctx.fetcher.client.follow_redirects = True  # even if the shared client follows redirects
+    n = WebhookNotifier({"url": URL, "secret": "k"}, ctx)
+    res = await n.send(briefing())
+    assert not res.ok and "HTTP 301" in res.detail and len(seen) == 1
+
+
+@pytest.mark.parametrize("value", ["nan", "inf", "-inf"])
+async def test_Should_FallBackToBackoff_When_RetryAfterIsNotFinite(tmp_path, value):
+    rx = FakeReceiver(429, retry_after=value)
+    n = notifier(tmp_path, rx)
+    assert (await n.send(briefing())).ok
+    assert n.sleeps == [2.0]
+
+
+def test_Should_RejectSignature_When_HeaderHasNonAscii():
+    body = b"{}"
+    assert not verify("k", sign("k", body).split("v1=")[0] + "v1=\u00e9\u00e9", body)
+
+
+async def test_Should_RedactStaticHeaderValues_When_ReceiverEchoesThem(tmp_path):
+    def echo(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(403, text=f"bad key {request.headers['X-Api-Key']}")
+
+    ctx = make_ctx(tmp_path, httpx.MockTransport(echo))
+    n = WebhookNotifier({"url": URL, "headers": {"X-Api-Key": "key-777"}}, ctx)
+    res = await n.send(briefing())
+    assert not res.ok and "key-777" not in res.detail
 
 
 async def test_Should_RedactTokenFromErrors_When_ReceiverEchoesIt(tmp_path):
@@ -290,3 +335,13 @@ async def test_Should_RejectInvalidEnvelope_When_SinkValidatesSchema(tmp_path, s
         resp = await client.post(url, json={"spec": "herald.event/v1", "id": "x"})
     assert resp.status_code == 400 and "schema" in resp.json()["detail"]
     assert list((tmp_path / "sink").iterdir()) == []
+
+
+@pytest.mark.parametrize("header", ["X-Herald-Signature", "Authorization"])
+def test_Should_Answer401_When_SinkAuthHeaderHasNonAscii(sink, header):
+    url, _ = sink(secret="k") if header == "X-Herald-Signature" else sink(token="tok")
+    port = int(url.rstrip("/").rsplit(":", 1)[1])
+    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+    conn.request("POST", "/", body=b"{}", headers={header: "t=1,v1=\u00e9\u00e8"})
+    assert conn.getresponse().status == 401
+    conn.close()
