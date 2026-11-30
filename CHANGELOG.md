@@ -41,7 +41,7 @@ the topic categories, a project site and a hardened release process.
   `--alert`), redacted and offline (#40, closes #28).
 - `herald notify send` delivers the same selection for real, and `scripts/e2e-local.sh` with
   `docker-compose.e2e.yml` checks email, Matrix, ntfy and both signed webhooks end to end
-  against local stand-ins; v1 checklist in `docs/release-checklist.md` (#46).
+  against local stand-ins; release checklist in `docs/release-checklist.md` (#46).
 
 ### Coverage and categories
 - Brazilian regional outlets and state-level official sources (`sources/br-regional.yaml`), a
