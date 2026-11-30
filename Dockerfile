@@ -24,6 +24,8 @@ FROM base AS test
 RUN uv sync --frozen --extra embed
 COPY tests ./tests
 COPY docs/brand ./docs/brand
+COPY docs/integrations ./docs/integrations
+COPY README.pt-BR.md ./
 CMD ["sh", "-c", "uv run --no-sync ruff check src tests && uv run --no-sync ruff format --check src tests && uv run --no-sync pytest -q"]
 
 FROM base AS runtime
