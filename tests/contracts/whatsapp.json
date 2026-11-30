@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/felipebossolani/herald/tests/contracts/whatsapp.json",
+  "$comment": "Request body of POST https://graph.facebook.com/<version>/<phone_number_id>/messages. Sources: https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/message-api ; https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/text-messages ; https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview ; https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/components ; https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes",
+  "type": "object",
+  "required": ["messaging_product", "recipient_type", "to", "type"],
+  "properties": {
+    "messaging_product": { "const": "whatsapp" },
+    "recipient_type": { "const": "individual" },
+    "to": {
+      "$comment": "Recipient phone number; Herald sends E.164 (the docs' examples use +16505551234).",
+      "type": "string",
+      "pattern": "^\\+[1-9][0-9]{7,14}$"
+    },
+    "type": { "enum": ["template", "text"] }
+  },
+  "oneOf": [
+    {
+      "properties": { "type": { "const": "text" }, "text": { "$ref": "#/$defs/text" } },
+      "required": ["text"],
+      "not": { "required": ["template"] }
+    },
+    {
+      "properties": {
+        "type": { "const": "template" },
+        "template": { "$ref": "#/$defs/template" }
+      },
+      "required": ["template"],
+      "not": { "required": ["text"] }
+    }
+  ],
+  "$defs": {
+    "text": {
+      "$comment": "https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/text-messages : body is 'Maximum 4096 characters'; preview_url renders a preview of the first URL.",
+      "type": "object",
+      "required": ["body"],
+      "additionalProperties": false,
+      "properties": {
+        "body": { "type": "string", "minLength": 1, "maxLength": 4096 },
+        "preview_url": { "type": "boolean" }
+      }
+    },
+    "template": {
+      "$comment": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview : name (max 512 chars, lowercase and underscores), language.code such as en_US / pt_BR, components with positional parameters.",
+      "type": "object",
+      "required": ["name", "language"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z0-9_]{1,512}$" },
+        "language": {
+          "type": "object",
+          "required": ["code"],
+          "additionalProperties": false,
+          "properties": {
+            "code": { "type": "string", "pattern": "^[a-z]{2,3}(_[A-Z]{2})?$" }
+          }
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "oneOf": [{ "$ref": "#/$defs/body" }, { "$ref": "#/$defs/url_button" }]
+          }
+        }
+      }
+    },
+    "param_text": {
+      "$comment": "https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes (132018, 132012): parameter text cannot contain newlines, tabs or more than 4 consecutive spaces. The whole body, template text included, is at most 1024 characters (templates/components), so each value is kept short.",
+      "type": "object",
+      "required": ["type", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "text" },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "^(?![\\s\\S]*[\\n\\t])(?![\\s\\S]* {5}).+$"
+        }
+      }
+    },
+    "body": {
+      "type": "object",
+      "required": ["type", "parameters"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "body" },
+        "parameters": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/param_text" }
+        }
+      }
+    },
+    "url_button": {
+      "$comment": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/components : a URL button has one variable appended at the end of its URL (max 2000 chars); sent as type button, sub_type url, index as a string.",
+      "type": "object",
+      "required": ["type", "sub_type", "index", "parameters"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "button" },
+        "sub_type": { "const": "url" },
+        "index": { "type": "string", "pattern": "^[0-9]$" },
+        "parameters": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["type", "text"],
+            "additionalProperties": false,
+            "properties": {
+              "type": { "const": "text" },
+              "text": { "type": "string", "minLength": 1, "maxLength": 2000 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

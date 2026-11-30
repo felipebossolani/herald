@@ -237,7 +237,20 @@ GitHub Pages.
   "previous coverage" and MCP history search).
 - A failed run sends a short operator alert (error, report path, secrets redacted) to the
   enabled chat notifiers (telegram, slack, discord) and a `run.failed` event to each webhook
-  whose `events` include it. Email only with `"alerts": true`, since it goes to subscribers.
+  whose `events` include it. Email and WhatsApp only with `"alerts": true`. A WhatsApp alert
+  is a text message (delivered only inside the 24-hour window) unless `alert_template` names an
+  approved template whose two body variables are the date and the alert text.
+- WhatsApp (`notify/whatsapp.py`) uses only the official Cloud API
+  (`POST graph.facebook.com/<api_version>/<phone_number_id>/messages`, Bearer token, redirects
+  not followed). `mode: template` (default) sends an approved template with five body
+  parameters (date, story count, top 3 headlines by score; whitespace collapsed, 180 chars max
+  each) plus, with `url_button: true` and `site.base_url`, a URL button suffix
+  `<date>.<lang>.html`. `mode: text` sends the full briefing in WhatsApp formatting, chunked
+  under 4096 chars, and works only inside the recipient's 24-hour window. Recipients must be
+  E.164. 429, 5xx, connect errors and Meta's transient codes (2, 4, 80007, 130429, 131000,
+  131016, 131056, 133004, even as HTTP 400) get up to 3 attempts (Retry-After capped at 30 s);
+  timeouts after sending are not retried. Other errors map Meta codes to a readable detail with
+  masked numbers.
 - The webhook (`notify/webhook.py`) speaks a versioned contract, `herald.event/v1`
   (`docs/schemas/herald-event-v1.json`): `{spec, id, type, created_at, data}` with a stable
   `id` per (day or run, type, language) for receiver-side dedupe. Auth is per target (HMAC
@@ -296,7 +309,7 @@ herald/
 │   │   └── official/              # bcb.py (Focus, SGS, Copom, normativos)
 │   │                              # brazil.py (IBGE, Câmara, Senado, CVM) us.py (SEC, FRED, FedReg, Congress)
 │   ├── calendar/                  # business days + providers.py (Copom, Focus, IBGE, FOMC, BLS, BEA, earnings)
-│   └── notify/                    # registry + telegram.py email.py chat.py (Slack, Discord) webhook.py markup.py
+│   └── notify/                    # registry + telegram.py email.py chat.py (Slack, Discord) webhook.py whatsapp.py markup.py
 └── tests/                         # fixtures/<group>/... recorded or documented-format responses
 ```
 

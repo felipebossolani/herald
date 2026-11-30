@@ -1,0 +1,12 @@
+{
+  "error": {
+    "message": "(#132018) Template validation error",
+    "type": "OAuthException",
+    "code": 132018,
+    "error_data": {
+      "messaging_product": "whatsapp",
+      "details": "There's an issue with the parameters in your template."
+    },
+    "fbtrace_id": "Az8or2yhqkZfEZ-_4Qn_Bam"
+  }
+}

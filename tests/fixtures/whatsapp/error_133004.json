@@ -1,0 +1,12 @@
+{
+  "error": {
+    "message": "(#133004) Server Temporarily Unavailable",
+    "type": "OAuthException",
+    "code": 133004,
+    "error_data": {
+      "messaging_product": "whatsapp",
+      "details": "Server is temporarily unavailable."
+    },
+    "fbtrace_id": "Az8or2yhqkZfEZ-_4Qn_Bam"
+  }
+}

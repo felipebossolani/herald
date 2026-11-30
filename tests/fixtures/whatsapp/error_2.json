@@ -1,0 +1,12 @@
+{
+  "error": {
+    "message": "(#2) Temporary API error",
+    "type": "OAuthException",
+    "code": 2,
+    "error_data": {
+      "messaging_product": "whatsapp",
+      "details": "Temporary due to downtime or due to being overloaded."
+    },
+    "fbtrace_id": "Az8or2yhqkZfEZ-_4Qn_Bam"
+  }
+}
