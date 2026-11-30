@@ -655,9 +655,21 @@ days; `score_cache` 3 days; pending subscribers 7 days and unsubscribed records 
 
 ## 7. MCP server
 
-`herald-mcp` (stdio, official `mcp` SDK). Each stage tool takes a `run_id`,
-reads the previous stage from `run_stages`, writes its own, so an agent can
-re-run a single stage with different parameters.
+`herald-mcp` (official `mcp` SDK) serves stdio by default, or streamable HTTP with
+`--http` (`/mcp`, bound to 127.0.0.1:8765 by default). HTTP refuses to start without
+`HERALD_MCP_TOKEN` and checks `Authorization: Bearer` on every request in a small ASGI guard
+(constant-time compare).
+
+Bot tools read the rendered files and the config; they never run the pipeline:
+
+| Tool | Purpose |
+|---|---|
+| `herald_briefing(date?, language, category?)` | latest (or dated) `data/briefings/<date>.<lang>.md`, whole or one `##` section |
+| `herald_categories(language)` | every profile, region, followed flag |
+| `herald_follow(categories)` / `herald_unfollow(categories)` | edit `profiles.enabled` (same code as `herald categories`) |
+
+Each stage tool takes a `run_id`, reads the previous stage from `run_stages`, writes its own,
+so an agent can re-run a single stage with different parameters.
 
 | Tool | Purpose |
 |---|---|

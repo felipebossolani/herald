@@ -1,13 +1,23 @@
-"""MCP server: pipeline stages (resumable per run_id) and history search.
+"""MCP server for agents and chat bots.
 
-Run with `herald-mcp` (stdio). Config path from HERALD_CONFIG (default ./config.json).
+- Bot tools: the latest briefing (whole or one category), history search, the categories
+  followed (list, follow, unfollow).
+- Pipeline tools: each stage, resumable per run_id, for agents that drive a run.
+
+`herald-mcp` serves stdio. `herald-mcp --http` serves streamable HTTP on 127.0.0.1:8765 (`/mcp`)
+and requires `Authorization: Bearer $HERALD_MCP_TOKEN`. Config path from HERALD_CONFIG
+(default ./config.json).
 """
 
 from __future__ import annotations
 
+import argparse
+import hmac
 import os
+import re
 from contextlib import asynccontextmanager
 from datetime import timedelta
+from pathlib import Path
 from typing import Any
 
 from mcp.server.fastmcp import FastMCP
@@ -212,12 +222,142 @@ def herald_history_search(
         store.close()
 
 
-def main() -> None:
+# ---- bot tools -------------------------------------------------------------------------
+
+
+def briefing_files(cfg) -> list[Path]:
+    """Rendered briefings, newest first (data/briefings/<date>.<lang>.md)."""
+    out_dir = cfg.path(cfg.data_dir) / "briefings"
+    return sorted(out_dir.glob("*.md"), reverse=True) if out_dir.exists() else []
+
+
+def split_sections(md: str) -> tuple[str, dict[str, str]]:
+    """Header text and the `## Section` blocks of a rendered briefing, keyed by title."""
+    body = re.sub(r"\A---\n.*?\n---\n", "", md, flags=re.S)
+    parts = re.split(r"(?m)^## ", body)
+    sections = {}
+    for part in parts[1:]:
+        title, _, rest = part.partition("\n")
+        sections[title.strip()] = rest.strip()
+    return parts[0].strip(), sections
+
+
+@mcp.tool()
+def herald_briefing(
+    date: str | None = None, language: str = "pt-BR", category: str | None = None
+) -> dict:
+    """The latest briefing (or the one for `date`, YYYY-MM-DD) as Markdown.
+
+    `category` limits it to one section: a category id such as `br-markets` or its name.
+    """
+    cfg = _cfg()
+    files = [f for f in briefing_files(cfg) if f.name.endswith(f".{language}.md")]
+    if date:
+        files = [f for f in files if f.name.startswith(date)]
+    if not files:
+        raise ValueError(f"no {language} briefing found" + (f" for {date}" if date else ""))
+    md = files[0].read_text(encoding="utf-8")
+    day = files[0].name.split(".")[0]
+    header, sections = split_sections(md)
+    if category:
+        from .onboarding import all_categories
+
+        prof = all_categories(cfg).get(category)
+        title = prof.name(language) if prof else category
+        match = next((k for k in sections if k.lower() == title.lower()), None)
+        if match is None:
+            return {"date": day, "category": category, "markdown": "", "sections": list(sections)}
+        return {"date": day, "category": match, "markdown": f"## {match}\n\n{sections[match]}"}
+    return {"date": day, "sections": list(sections), "markdown": md}
+
+
+def _config_path() -> Path:
+    return Path(os.environ.get("HERALD_CONFIG", "config.json"))
+
+
+@mcp.tool()
+def herald_categories(language: str = "pt-BR") -> list[dict]:
+    """Every category with its region and whether this deployment follows it."""
+    from .onboarding import all_categories, enabled_ids
+
+    cfg = _cfg()
+    cats = all_categories(cfg)
+    on = set(enabled_ids(cfg, cats))
+    return [
+        {"id": c, "name": p.name(language), "region": p.category or "global", "followed": c in on}
+        for c, p in cats.items()
+    ]
+
+
+def _change_categories(action: str, categories: list[str]) -> dict:
+    import contextlib
+    import io
+
+    from .onboarding import categories_command
+
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        categories_command(_config_path(), action, categories, "en")
+    return {"result": out.getvalue().strip()}
+
+
+@mcp.tool()
+def herald_follow(categories: list[str]) -> dict:
+    """Follow more categories: ids, or groups such as `br`, `eu`, `sports`. Next run onward."""
+    return _change_categories("add", categories)
+
+
+@mcp.tool()
+def herald_unfollow(categories: list[str]) -> dict:
+    """Stop following categories (at least one must stay). Takes effect on the next run."""
+    return _change_categories("remove", categories)
+
+
+# ---- transports ------------------------------------------------------------------------
+
+
+def bearer_guard(app, token: str):
+    """ASGI middleware: reject HTTP requests without `Authorization: Bearer <token>`."""
+    expected = f"Bearer {token}".encode()
+
+    async def guarded(scope, receive, send):
+        if scope["type"] == "http":
+            got = dict(scope.get("headers") or []).get(b"authorization", b"")
+            if not hmac.compare_digest(got, expected):
+                await send(
+                    {
+                        "type": "http.response.start",
+                        "status": 401,
+                        "headers": [(b"content-type", b"text/plain")],
+                    }
+                )
+                await send({"type": "http.response.body", "body": b"unauthorized"})
+                return
+        await app(scope, receive, send)
+
+    return guarded
+
+
+def main(argv: list[str] | None = None) -> None:
     import logging
 
+    p = argparse.ArgumentParser(prog="herald-mcp", description="Herald MCP server")
+    p.add_argument("--http", action="store_true", help="serve streamable HTTP instead of stdio")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=8765)
+    args = p.parse_args(argv)
     # request URLs can carry API keys (FRED, Congress) or bot tokens: keep httpx quiet
     logging.getLogger("httpx").setLevel(logging.WARNING)
-    mcp.run()
+    if not args.http:
+        mcp.run()
+        return
+    _cfg()  # loads .env next to the config
+    token = os.environ.get("HERALD_MCP_TOKEN", "")
+    if len(token) < 16:
+        raise SystemExit("set HERALD_MCP_TOKEN (16+ characters) to serve MCP over HTTP")
+    import uvicorn
+
+    uvicorn.run(bearer_guard(mcp.streamable_http_app(), token), host=args.host, port=args.port)
 
 
 if __name__ == "__main__":

@@ -409,18 +409,66 @@ padrões, está em `src/herald/config.py`.
 
 ## Servidor MCP
 
-O `herald-mcp` (stdio) expõe cada etapa do pipeline e a busca no histórico. Um agente pode rodar
-uma etapa, inspecionar, mudar uma nota mínima e continuar:
+O `herald-mcp` deixa bots de conversa e agentes usarem o Herald. Funciona com OpenClaw, Hermes,
+Claude Desktop e Claude Code.
 
-- etapas: `herald_fetch`, `herald_prefilter`, `herald_cluster`, `herald_score`, `herald_select`,
-  `herald_enrich`, `herald_render`;
-- execuções: `herald_run`, `herald_get_run`, `herald_list_runs`;
-- histórico: `herald_history_search`.
+**Ferramentas para bots:**
+
+| Ferramenta | O que faz |
+|---|---|
+| `herald_briefing(date?, language?, category?)` | O briefing mais recente, ou o de um dia; inteiro ou de uma categoria |
+| `herald_history_search(query, days?)` | Busca nas notícias já publicadas |
+| `herald_categories()` | Todas as categorias e se você segue cada uma |
+| `herald_follow(categories)` / `herald_unfollow(categories)` | Muda o que você segue (ids ou grupos como `br`, `sports`) |
+
+**Ferramentas para agentes** que conduzem uma execução passo a passo: `herald_fetch`,
+`herald_prefilter`, `herald_cluster`, `herald_score`, `herald_select`, `herald_enrich`,
+`herald_render`, `herald_run`, `herald_get_run` e `herald_list_runs`.
+
+**Dois transportes:**
+- stdio (padrão), para um bot na mesma máquina: o próprio bot inicia o `herald-mcp`;
+- HTTP, para um bot em outro lugar: `herald-mcp --http [--host 127.0.0.1] [--port 8765]` serve
+  `http://HOST:PORTA/mcp`. Ele não inicia sem `HERALD_MCP_TOKEN` (16+ caracteres, no `.env`), e
+  toda requisição precisa enviar `Authorization: Bearer <token>`. Mantenha em `127.0.0.1`, atrás
+  de um proxy reverso com TLS, se o bot estiver em outra máquina.
+
+**OpenClaw:**
+
+```bash
+# mesma máquina (stdio)
+openclaw mcp set herald '{"command":"/caminho/para/herald/.venv/bin/herald-mcp",
+  "env":{"HERALD_CONFIG":"/caminho/para/herald/config.json"}}'
+# remoto (HTTP); HERALD_MCP_TOKEN precisa estar no ambiente do OpenClaw
+openclaw mcp set herald '{"url":"https://herald.example.com/mcp","transport":"streamable-http",
+  "headers":{"Authorization":"Bearer ${HERALD_MCP_TOKEN}"}}'
+openclaw mcp doctor herald --probe
+```
+
+**Hermes** (`~/.hermes/config.yaml`, depois `/reload mcp`):
+
+```yaml
+mcp_servers:
+  herald:
+    command: "/caminho/para/herald/.venv/bin/herald-mcp"
+    env:
+      HERALD_CONFIG: "/caminho/para/herald/config.json"
+  # ou remoto:
+  # herald:
+  #   url: "https://herald.example.com/mcp"
+  #   headers:
+  #     Authorization: "Bearer ${HERALD_MCP_TOKEN}"   # token no ~/.hermes/.env
+```
+
+**Claude Desktop / Claude Code:**
 
 ```json
-{ "mcpServers": { "herald": { "command": "uv", "args": ["--directory", "/caminho/para/herald", "run", "herald-mcp"],
+{ "mcpServers": { "herald": { "command": "/caminho/para/herald/.venv/bin/herald-mcp",
   "env": { "HERALD_CONFIG": "/caminho/para/herald/config.json" } } } }
 ```
+
+Para entregar o briefing por um bot num horário fixo, agende no bot uma tarefa que chame
+`herald_briefing` e mande o resultado no canal dele. A execução do Herald precisa terminar antes
+desse horário.
 
 ## Desenvolvimento
 
