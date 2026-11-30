@@ -183,6 +183,6 @@ Herald speaks like a good morning editor: brief, factual, calm, a little warm.
 
 ## Applied in this repository
 
-- README header (`README.md`, `README.pt-BR.md`): the lockup with light and dark variants.
+- README header (`README.md` and every `README.*.md`): the lockup with light and dark variants.
 - GitHub social preview: `social-card.svg`, exported to PNG and uploaded by the maintainer.
 - Telegram bot avatar: use `favicon.svg` exported at 512 px.
