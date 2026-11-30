@@ -8,7 +8,7 @@ import httpx
 from herald.models import Brief, BriefText, SourceRef
 from herald.notify import Briefing
 from herald.notify.email import EmailNotifier
-from herald.notify.markup import chunk, to_slack_mrkdwn, to_telegram_html
+from herald.notify.markup import chunk, to_html_fragment, to_slack_mrkdwn, to_telegram_html
 from herald.notify.telegram import TelegramNotifier
 from tests.conftest import make_ctx
 
@@ -211,3 +211,17 @@ async def test_Should_SignPayloadWithHmac_When_SecretConfigured(tmp_path):
     assert sig == expected
     data = json.loads(got["body"])["data"]
     assert data["language"] == "pt-BR" and data["sections"][0]["stories"][0]["headline"] == "h"
+
+
+def test_Should_NeutralizeUnsafeUrlsOnlyInTags_When_RenderingHtmlFragment():
+    out = to_html_fragment(
+        "[ok](https://a.test/x) [bad](javascript:alert(1)) [ent](&#106;avascript:x)\n\n"
+        "![chart](https://img.test/c.png) ![plain](http://img.test/p.png) "
+        "![data](data:image/png;base64,AAAA)\n\n"
+        'Literal text: use href="javascript:x" or src="data:x" in your HTML.'
+    )
+    assert '<a href="https://a.test/x">ok</a>' in out
+    assert '<a href="#">bad</a>' in out and '<a href="#">ent</a>' in out
+    assert 'src="https://img.test/c.png"' in out
+    assert "img.test/p.png" not in out and "base64" not in out  # non-https images dropped
+    assert 'use href="javascript:x" or src="data:x" in your HTML.' in out  # text untouched

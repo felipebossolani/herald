@@ -415,8 +415,12 @@ one entry per day, with the latest `site.feed_days` briefings (default 30):
 For example, `https://you.github.io/herald/briefings/en/feed.xml`. Every page links its feeds
 from `<head>`, so feed readers find them from the page address. Without `base_url` there are no
 feeds, since feeds need absolute links. Pages and feeds are rebuilt from the Markdown sources on
-every run, so the output is the same for the same briefings. The daily GitHub Actions workflow
-commits the folder.
+every run; delete a `.md` file and its page goes too. An entry's update time changes only when
+its text changes (tracked in `.feed-state.json`), so readers don't see old days as new. The
+folder also gets a `.nojekyll`: when it is the root of a GitHub Pages branch deploy, Pages then
+serves the files as they are instead of rendering the `.md` files over the `.html` pages (with
+a parent folder such as `/docs` as the source, put a `.nojekyll` there). The daily GitHub
+Actions workflow commits the folder.
 
 ## 4. Schedule it
 

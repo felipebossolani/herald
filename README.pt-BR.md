@@ -423,8 +423,12 @@ uma entrada por dia e os últimos `site.feed_days` briefings (padrão 30):
 Por exemplo, `https://voce.github.io/herald/briefings/pt-BR/feed.xml`. Cada página aponta para
 os seus feeds no `<head>`, então leitores de feed os encontram pelo endereço da página. Sem
 `base_url` não há feeds, porque feed precisa de links absolutos. Páginas e feeds são refeitos a
-partir do Markdown a cada execução, então a saída é a mesma para os mesmos briefings. O workflow
-diário do GitHub Actions faz o commit da pasta.
+partir do Markdown a cada execução; apague um `.md` e a página dele some junto. A data de
+atualização de uma entrada só muda quando o texto muda (controlado em `.feed-state.json`), então
+o leitor não vê dias antigos como novos. A pasta também ganha um `.nojekyll`: quando ela é a raiz
+de um deploy por branch do GitHub Pages, o Pages serve os arquivos como estão, em vez de
+renderizar os `.md` por cima das páginas `.html` (se a origem for uma pasta acima, como `/docs`,
+coloque um `.nojekyll` lá). O workflow diário do GitHub Actions faz o commit da pasta.
 
 ## 4. Agende
 
