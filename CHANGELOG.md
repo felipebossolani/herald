@@ -20,6 +20,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
   `de`), alongside pt-BR and English, which stay the default. Labels, dates, categories,
   regions, the site, email, push and bot replies are translated; unknown language codes are
   rejected; the run report shows the enrichment calls per story (#58).
+- Sources: `sources/europe-fr-it.yaml` covers France, Belgium, Luxembourg, Switzerland, Monaco,
+  Italy, Malta, San Marino and the Vatican in the local languages, with central banks, statistics
+  offices and government releases, routed to the `eu-*` profiles (#64).
 
 ### Changed
 - GitHub Actions moved off the deprecated Node.js 20 runtime: `checkout` v7, `cache` v6,

@@ -25,6 +25,10 @@ Sources live in `sources/*.yaml`, grouped by region and topic. The catalog inclu
   Catalan, European Portuguese and English), plus ONS, the FCA, HM Treasury,
   GOV.UK and the Portuguese government (`sources/europe-iberia-uk.yaml`; paywalled outlets such as
   New Statesman are used for headline and lede only);
+- French-, Italian-, German- and Dutch-language press, central banks, statistics offices and
+  government releases from France, Belgium, Luxembourg, Switzerland, Monaco, Italy, Malta, San
+  Marino and the Vatican (`sources/europe-fr-it.yaml`; paywalled outlets such as Le Temps,
+  Corriere della Sera and Tages-Anzeiger are used for headline and lede only);
 - official data from central banks, statistics offices and regulators;
 - Latin American papers of record, economic press, central banks and statistics offices of
   Argentina, Mexico, Chile, Colombia, Peru and Uruguay, plus regional outlets
