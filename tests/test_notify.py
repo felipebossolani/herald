@@ -194,7 +194,7 @@ async def test_Should_SignPayloadWithHmac_When_SecretConfigured(tmp_path):
     import hashlib
     import hmac
 
-    from herald.notify.chat import WebhookNotifier
+    from herald.notify.webhook import WebhookNotifier
 
     got = {}
 
@@ -209,5 +209,5 @@ async def test_Should_SignPayloadWithHmac_When_SecretConfigured(tmp_path):
     ts, sig = (part.split("=", 1)[1] for part in got["sig"].split(","))
     expected = hmac.new(b"s3cret", ts.encode() + b"." + got["body"], hashlib.sha256).hexdigest()
     assert sig == expected
-    payload = json.loads(got["body"])
-    assert payload["language"] == "pt-BR" and payload["stories"][0]["headline"] == "h"
+    data = json.loads(got["body"])["data"]
+    assert data["language"] == "pt-BR" and data["sections"][0]["stories"][0]["headline"] == "h"

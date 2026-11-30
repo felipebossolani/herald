@@ -47,6 +47,14 @@ class Notifier:
     async def send(self, briefing: Briefing) -> DeliveryResult:
         raise NotImplementedError
 
+    @property
+    def wants_alerts(self) -> bool:
+        return bool(self.conf.get("alerts", self.type in ALERT_TYPES))
+
+    async def alert(self, day: date, text: str, error: str = "") -> DeliveryResult:
+        """Operator alert for a failed run; chat channels just post the text."""
+        return await self.send(Briefing(day, self.languages[0], text, [], "Herald"))
+
 
 NOTIFIERS: dict[str, type[Notifier]] = {}
 
@@ -93,26 +101,26 @@ async def deliver_all(ctx: RunContext, day: date, result: RunResult) -> list[Del
     return out
 
 
-# Channels that can carry an operator alert. Email goes to the subscriber list and the
-# webhook has a briefing schema, so neither gets alerts unless `"alerts": true` is set.
+# Channels that get an operator alert by default. Email goes to the subscriber list, so it
+# needs `"alerts": true`; the webhook decides through its `events` filter (`run.failed`).
 ALERT_TYPES = {"telegram", "slack", "discord"}
 
 
-async def alert_all(ctx: RunContext, day: date, text: str) -> list[DeliveryResult]:
-    """Send a short operator alert (a failed run) to the enabled chat channels."""
+async def alert_all(ctx: RunContext, day: date, text: str, error: str = "") -> list[DeliveryResult]:
+    """Send a short operator alert (a failed run) to the channels that want alerts."""
     _load_plugins()
     out: list[DeliveryResult] = []
     for conf in ctx.cfg.notifiers:
         if not conf.get("enabled", False):
             continue
-        if not conf.get("alerts", conf.get("type") in ALERT_TYPES):
-            continue
         cls = NOTIFIERS.get(conf.get("type", ""))
         if cls is None:
             continue
-        lang = (conf.get("languages") or [ctx.cfg.output.primary])[0]
+        notifier = cls(conf, ctx)
+        if not notifier.wants_alerts:
+            continue
         try:
-            res = await cls(conf, ctx).send(Briefing(day, lang, text, [], "Herald"))
+            res = await notifier.alert(day, text, error)
         except Exception as e:
             res = DeliveryResult(cls.type, False, redact(f"{type(e).__name__}: {e}"))
         if not res.ok:

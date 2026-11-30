@@ -251,6 +251,7 @@ class ScheduleConfig(BaseModel):
 class SiteConfig(BaseModel):
     enabled: bool = False
     dir: str = "docs/briefings"
+    base_url: str | None = None  # public URL of `dir`; fills the webhook's `url` / `$url`
 
 
 class Config(BaseModel):

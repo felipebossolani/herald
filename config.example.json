@@ -102,7 +102,7 @@
     "manual": []
   },
 
-  "site": { "enabled": false, "dir": "docs/briefings" },
+  "site": { "enabled": false, "dir": "docs/briefings", "base_url": null },
 
   "notifiers": [
     {
@@ -130,9 +130,13 @@
     {
       "type": "webhook",
       "enabled": false,
+      "name": "agent",
       "languages": ["pt-BR", "en"],
       "url": "${HERALD_WEBHOOK_URL}",
-      "secret": "${HERALD_WEBHOOK_SECRET}"
+      "auth": { "type": "hmac", "secret": "${HERALD_WEBHOOK_SECRET}" },
+      "events": ["briefing.published", "run.failed"],
+      "format": "full",
+      "timeout_s": 10
     }
   ]
 }

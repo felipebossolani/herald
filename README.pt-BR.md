@@ -162,13 +162,14 @@ escolhe seus próprios `languages`.
 | `email` | Email diário para assinantes confirmados (double opt-in, LGPD) | `smtp_host`, `smtp_port`, `starttls`/`ssl`, `username`, `password`, `from`, `unsubscribe_base_url`, `privacy_url` |
 | `slack` | Post num canal | `webhook_url` (incoming webhook) |
 | `discord` | Post num canal, sem prévia de links | `webhook_url` |
-| `webhook` | POST JSON assinado para a sua URL | `url`, `secret` opcional (HMAC-SHA256 em `X-Herald-Signature: t=<ts>,v1=<hex>` sobre `"<ts>.<body>"`) |
+| `webhook` | Eventos JSON versionados para qualquer plataforma de agentes ou serviço seu ([abaixo](#webhook-para-agentes)) | `url`, `auth`, `headers`, `events`, `format`/`template` |
 | site estático | Páginas Markdown em `docs/briefings` para o GitHub Pages | `site.enabled` |
 
 **Quando uma execução falha**, você recebe um aviso curto em vez de silêncio: os canais Telegram,
-Slack e Discord ligados recebem o erro e o caminho do relatório da execução. O email (seus
-assinantes) e o webhook nunca recebem avisos, a menos que você coloque `"alerts": true` neles;
-use `"alerts": false` para silenciar um canal de chat. Uma execução também conta como falha
+Slack e Discord ligados recebem o erro e o caminho do relatório da execução, e cada webhook
+recebe um evento `run.failed` (tire-o dos `events` dele para não receber). O email (seus
+assinantes) nunca recebe avisos, a menos que você coloque `"alerts": true` nele; use
+`"alerts": false` para silenciar um canal. Uma execução também conta como falha
 quando o provedor de IA não responde nenhuma chamada de pontuação ou de redação (login expirado,
 sem crédito), então você nunca recebe um briefing vazio.
 
@@ -198,6 +199,77 @@ uv run herald subscribers list|export|unsubscribe|delete|prune
 ```
 
 Regras de consentimento, descadastro e retenção em [`docs/privacy.md`](docs/privacy.md).
+
+### Webhook para agentes
+
+O canal `webhook` faz POST de eventos JSON versionados que qualquer plataforma de agentes (ou um
+serviço seu) consegue consumir. Crie uma entrada por destino; cada uma tem seus próprios
+`languages`, `events`, autenticação e formato.
+
+```json
+{
+  "type": "webhook",
+  "enabled": true,
+  "name": "agent",
+  "languages": ["en"],
+  "url": "${HERALD_WEBHOOK_URL}",
+  "auth": { "type": "hmac", "secret": "${HERALD_WEBHOOK_SECRET}" },
+  "events": ["briefing.published", "run.failed"],
+  "format": "full"
+}
+```
+
+Cada entrega (`"format": "full"`, o padrão) é um envelope:
+
+```json
+{
+  "spec": "herald.event/v1",
+  "id": "evt_3f1c...",
+  "type": "briefing.published",
+  "created_at": "2026-11-30T09:00:12Z",
+  "data": {
+    "date": "2026-11-30", "language": "en", "title": "Herald — Monday, November 30, 2026",
+    "url": null, "markdown": "# Herald — ...", "story_count": 12,
+    "sections": [{ "profile": "markets-br", "name": "Brazil markets", "stories": [
+      { "score": 8.5, "headline": "...", "summary": "...", "why_it_matters": "...",
+        "sources": [{ "name": "Valor", "url": "https://...", "paywall": true }] }
+    ] }]
+  }
+}
+```
+
+- **Eventos:** `briefing.published` (um por idioma) e `run.failed` (`date`, `language`, `run_id`
+  e o erro com os segredos removidos). `events` tem os dois por padrão.
+- **`id`** é o mesmo para o mesmo dia, tipo e idioma (no `run.failed`: a mesma execução), então
+  descarte eventos cujo `id` você já viu. Os cabeçalhos `X-Herald-Event` e `X-Herald-Event-Id`
+  levam o tipo e o id em qualquer formato.
+- **Autenticação:** `{"type": "hmac", "secret": ...}` adiciona
+  `X-Herald-Signature: t=<ts>,v1=<hex>`, um HMAC-SHA256 de `"<ts>." + body`;
+  `{"type": "bearer", "token": ...}` envia `Authorization: Bearer <token>`; `headers` adiciona
+  cabeçalhos fixos. Os valores vêm do `.env` como `${VAR}`. Se algum ainda for um `${VAR}` não
+  resolvido, nada é enviado e o relatório da execução diz qual variável falta. Um `secret` no
+  nível de cima (configs antigas) continua significando HMAC.
+- **Formato:** `"full"` (o envelope), `"markdown"` ou `"text"` (`{id, type, title, markdown}`
+  ou `{..., text}`), ou um `template` para plataformas que querem um formato próprio, como
+  `"template": "{\"message\": \"$text\"}"`. Variáveis: `$date`, `$language`, `$title`,
+  `$markdown`, `$text`, `$url`, `$count`, inseridas já escapadas para JSON; o resultado precisa
+  ser JSON válido, senão a entrega falha. `$url` e `data.url` apontam para a página do briefing
+  quando `site.base_url` está definido.
+- **Entrega:** `timeout_s` (padrão 10). Até 3 novas tentativas com espera exponencial (2, 4,
+  8 s, ou o `Retry-After` do receptor) em 5xx, 429 e erros de rede; nunca em outros 4xx. Falhas
+  vão para o relatório da execução.
+
+O JSON Schema está em [`docs/schemas/herald-event-v1.json`](docs/schemas/herald-event-v1.json);
+a verificação da assinatura em Python e Node está em [`docs/webhooks.md`](docs/webhooks.md). Para
+testar sem nenhuma plataforma de agentes, rode o receptor local e aponte a `url` para ele:
+
+```bash
+uv run herald dev sink --port 8787 --secret "$HERALD_WEBHOOK_SECRET" --out herald-sink
+# HERALD_WEBHOOK_URL=http://127.0.0.1:8787/ no .env, depois: uv run herald
+```
+
+Ele confere a assinatura (ou `--token` para bearer), valida o envelope, imprime uma linha por
+evento e salva cada um como JSON em `--out`.
 
 ## 4. Agende
 
@@ -436,7 +508,7 @@ padrões, está em `src/herald/config.py`.
 | `output` | Idiomas (`["pt-BR", "en"]`) e o idioma principal |
 | `history` | Janela para não repetir notícias e retenção |
 | `calendars` | Provedores da agenda, datas do Copom, eventos manuais |
-| `site` | Site estático em Markdown para o GitHub Pages |
+| `site` | Site estático em Markdown para o GitHub Pages; `base_url` (a URL pública dele) liga os eventos do webhook a cada página |
 | `notifiers` | Canais de entrega |
 
 ## Servidor MCP

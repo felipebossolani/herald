@@ -81,6 +81,14 @@ def build_parser() -> argparse.ArgumentParser:
     src.add_argument("--only", action="append", help="validate only these source ids")
     src.add_argument("--status", action="append", help="validate only entries with this status")
     src.add_argument("--report", default="docs/sources-report.md")
+
+    dev = sub.add_parser("dev", help="developer tools")
+    dev.add_argument("action", choices=["sink"], help="sink: local webhook receiver")
+    dev.add_argument("--host", default="127.0.0.1")
+    dev.add_argument("--port", type=int, default=8787)
+    dev.add_argument("--secret", help="require a valid X-Herald-Signature (HMAC)")
+    dev.add_argument("--token", help="require Authorization: Bearer <token>")
+    dev.add_argument("--out", default="herald-sink", help="directory for received events")
     return p
 
 
@@ -181,7 +189,7 @@ def sources_command(cfg, args) -> int:
     return 0
 
 
-COMMANDS = ("run", "history", "runs", "sources", "subscribers", "init", "categories")
+COMMANDS = ("run", "history", "runs", "sources", "subscribers", "init", "categories", "dev")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -195,6 +203,12 @@ def main(argv: list[str] | None = None) -> int:
         level=args.log_level, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
     )
     logging.getLogger("httpx").setLevel(logging.WARNING)
+    if args.command == "dev":
+        from pathlib import Path
+
+        from .devsink import serve
+
+        return serve(args.host, args.port, args.secret, args.token, Path(args.out))
     if args.command in ("init", "categories"):
         from pathlib import Path
 

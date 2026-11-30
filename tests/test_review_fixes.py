@@ -116,7 +116,7 @@ async def test_Should_ContinueAndReportRefused_When_OneRecipientFails(tmp_path):
 
 
 async def test_Should_RefuseUnsignedDelivery_When_WebhookSecretUnresolved(tmp_path):
-    from herald.notify.chat import WebhookNotifier
+    from herald.notify.webhook import WebhookNotifier
 
     ctx = make_ctx(tmp_path)
     res = await WebhookNotifier({"url": "https://x.test", "secret": "${MISSING}"}, ctx).send(

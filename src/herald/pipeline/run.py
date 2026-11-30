@@ -266,7 +266,7 @@ async def send_failure_alert(ctx: RunContext, day, error: Exception) -> None:
         f"Report: {ctx.cfg.data_dir}/reports/{ctx.stats.run_id}.txt"
     )
     try:
-        await alert_all(ctx, day, text)
+        await alert_all(ctx, day, text, detail)
     except Exception as e:  # never mask the original failure
         log.warning("failure alert not sent: %s", e)
 
