@@ -35,6 +35,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
   business outlets, central banks and statistics offices of Poland, Czechia, Slovakia, Hungary,
   Romania, Bulgaria, Slovenia, Croatia, Ukraine and Moldova, plus independent Belarusian outlets
   in exile, routed to the `eu-*` profiles (#68).
+- Nordic and Baltic coverage: `sources/europe-nordic-baltic.yaml` with national press in the
+  local languages, English editions, central banks and statistics offices of Denmark, Sweden,
+  Norway, Finland, Iceland, Estonia, Latvia and Lithuania, routed to the `eu-*` profiles (#67).
 
 ### Changed
 - The `latam-*` and `eu-*` profile rubrics name every covered country (all of Latin America and
