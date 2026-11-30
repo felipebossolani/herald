@@ -102,7 +102,7 @@
     "manual": []
   },
 
-  "site": { "enabled": false, "dir": "docs/briefings", "base_url": null },
+  "site": { "enabled": false, "dir": "docs/briefings", "base_url": null, "feed_days": 30 },
 
   "notifiers": [
     {

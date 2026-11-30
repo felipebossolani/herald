@@ -1,0 +1,157 @@
+"""Static site: HTML pages, index and the RSS 2.0 / Atom 1.0 / JSON Feed 1.1 feeds."""
+
+import json
+import xml.etree.ElementTree as ET
+from datetime import date, timedelta
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+
+import jsonschema
+
+from herald.site import publish_site, rebuild
+from tests.conftest import make_config
+
+ATOM = "{http://www.w3.org/2005/Atom}"
+BASE = "https://me.github.io/herald/"
+CONTRACT = json.loads((Path(__file__).parent / "contracts" / "jsonfeed-1.1.json").read_text())
+
+
+def briefing(day: date, lang: str = "en", extra: str = "") -> str:
+    return (
+        f"# Herald — {day.isoformat()}\n\n2 stories selected.\n\n## Markets\n\n"
+        f"### Copom holds the Selic at 15% & signals a pause <b>{extra}</b>\n\n"
+        "Summary with [the source](https://example.com/a?x=1&y=2) and "
+        "[a trap](javascript:alert(1)).\n"
+    )
+
+
+def site(tmp_path, days: int = 3, langs=("pt-BR", "en"), **site_cfg):
+    cfg = make_config(tmp_path, site={"enabled": True, "dir": "out", "base_url": BASE, **site_cfg})
+    start = date(2026, 11, 1)
+    for i in range(days):
+        day = start + timedelta(days=i)
+        publish_site(cfg, day, {lang: briefing(day, lang) for lang in langs})
+    return cfg, tmp_path / "out"
+
+
+def test_Should_WriteFeedsPerLanguage_When_BaseUrlIsSet(tmp_path):
+    _, out = site(tmp_path)
+    for lang in ("pt-BR", "en"):
+        for name in ("feed.xml", "atom.xml", "feed.json"):
+            assert (out / lang / name).is_file()
+
+
+def test_Should_WriteNoFeeds_When_BaseUrlIsMissing(tmp_path):
+    _, out = site(tmp_path, base_url=None)
+    assert (out / "2026-11-01.en.html").is_file()
+    assert not (out / "en").exists()
+    assert "feed.xml" not in (out / "index.html").read_text()
+
+
+def test_Should_ProduceValidRss2_When_Published(tmp_path):
+    _, out = site(tmp_path)
+    root = ET.parse(out / "en" / "feed.xml").getroot()
+    assert root.tag == "rss" and root.get("version") == "2.0"
+    channel = root.find("channel")
+    for required in ("title", "link", "description"):  # RSS 2.0 required channel elements
+        assert channel.findtext(required)
+    assert channel.findtext("link") == BASE
+    assert channel.find(f"{ATOM}link").get("href") == BASE + "en/feed.xml"
+    items = channel.findall("item")
+    assert [i.findtext("link") for i in items] == [
+        BASE + f"2026-11-0{d}.en.html" for d in (3, 2, 1)
+    ]
+    first = items[0]
+    assert first.find("guid").get("isPermaLink") == "true"
+    assert parsedate_to_datetime(first.findtext("pubDate")).date() == date(2026, 11, 3)
+    assert "Copom holds the Selic at 15% &amp; signals" in first.findtext("description")
+
+
+def test_Should_ProduceValidAtom_When_Published(tmp_path):
+    _, out = site(tmp_path)
+    root = ET.parse(out / "pt-BR" / "atom.xml").getroot()
+    assert root.tag == f"{ATOM}feed"
+    for required in ("id", "title", "updated"):  # RFC 4287 §4.1.1
+        assert root.findtext(f"{ATOM}{required}")
+    assert root.findtext(f"{ATOM}author/{ATOM}name") == "Herald"
+    self_link = [x for x in root.findall(f"{ATOM}link") if x.get("rel") == "self"]
+    assert self_link[0].get("href") == BASE + "pt-BR/atom.xml"
+    entries = root.findall(f"{ATOM}entry")
+    assert len(entries) == 3
+    for entry in entries:
+        for required in ("id", "title", "updated"):  # RFC 4287 §4.1.2
+            assert entry.findtext(f"{ATOM}{required}")
+        assert entry.find(f"{ATOM}link").get("href").startswith(BASE)
+        assert entry.find(f"{ATOM}content").get("type") == "html"
+    assert root.findtext(f"{ATOM}updated") == entries[0].findtext(f"{ATOM}updated")
+    assert root.findtext(f"{ATOM}updated").startswith("2026-11-03T00:00:00-03:00")
+
+
+def test_Should_MatchJsonFeed11Contract_When_Published(tmp_path):
+    _, out = site(tmp_path)
+    feed = json.loads((out / "en" / "feed.json").read_text())
+    jsonschema.validate(feed, CONTRACT)
+    assert feed["feed_url"] == BASE + "en/feed.json"
+    assert feed["home_page_url"] == BASE
+    assert feed["items"][0]["id"] == BASE + "2026-11-03.en.html"
+
+
+def test_Should_KeepOnlyTheLatestDays_When_FeedDaysIsSet(tmp_path):
+    _, out = site(tmp_path, days=5, feed_days=2)
+    feed = json.loads((out / "en" / "feed.json").read_text())
+    assert [i["date_published"][:10] for i in feed["items"]] == ["2026-11-05", "2026-11-04"]
+    rss_items = ET.parse(out / "en" / "feed.xml").getroot().findall("channel/item")
+    assert len(rss_items) == 2
+    assert (out / "2026-11-01.en.html").is_file()  # pages stay; only feeds are trimmed
+
+
+def test_Should_EscapeMarkupAndUnsafeLinks_When_RenderingContent(tmp_path):
+    cfg = make_config(tmp_path, site={"enabled": True, "dir": "out", "base_url": BASE})
+    day = date(2026, 11, 2)
+    publish_site(cfg, day, {"en": briefing(day, extra="<script>x</script>\x07")})
+    out = tmp_path / "out"
+    page = (out / "2026-11-02.en.html").read_text()
+    assert "<script>" not in page and "&lt;script&gt;" in page
+    assert "javascript:" not in page
+    assert 'href="https://example.com/a?x=1&amp;y=2"' in page
+    content = ET.parse(out / "en" / "atom.xml").getroot().find(f"{ATOM}entry/{ATOM}content")
+    assert "&lt;script&gt;" in content.text  # escaped HTML inside an escaped XML text node
+    item = json.loads((out / "en" / "feed.json").read_text())["items"][0]
+    assert "<script>" not in item["content_html"] and "javascript:" not in item["content_html"]
+
+
+def test_Should_ProduceIdenticalOutput_When_RebuiltTwice(tmp_path):
+    cfg, out = site(tmp_path)
+    before = {p: p.read_bytes() for p in sorted(out.rglob("*")) if p.is_file()}
+    rebuild(cfg)
+    after = {p: p.read_bytes() for p in sorted(out.rglob("*")) if p.is_file()}
+    assert before == after
+
+
+def test_Should_LinkFeedsFromHead_When_RenderingPages(tmp_path):
+    _, out = site(tmp_path)
+    page = (out / "2026-11-01.pt-BR.html").read_text()
+    head = page.split("</head>")[0]
+    assert '<html lang="pt-BR">' in page
+    assert 'type="application/rss+xml" hreflang="pt-BR"' in head
+    assert f'href="{BASE}pt-BR/atom.xml"' in head
+    assert 'type="application/feed+json" hreflang="pt-BR" ' in head
+    assert "en/feed.xml" not in head  # a page links only its own language
+    index_head = (out / "index.html").read_text().split("</head>")[0]
+    assert f'href="{BASE}en/feed.json"' in index_head
+    assert f'href="{BASE}pt-BR/feed.xml"' in index_head
+
+
+def test_Should_MigrateFrontMatterSources_When_Rebuilding(tmp_path):
+    cfg = make_config(tmp_path, site={"enabled": True, "dir": "out", "base_url": BASE})
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "2026-10-30.en.md").write_text(
+        '---\ntitle: "Herald — Friday"\ndate: 2026-10-30\nlang: en\n---\n\nBody.\n'
+    )
+    (out / "index.md").write_text("---\ntitle: Herald\n---\n")
+    rebuild(cfg)
+    assert (out / "2026-10-30.en.md").read_text().startswith("# Herald — Friday\n")
+    assert not (out / "index.md").exists()
+    feed = json.loads((out / "en" / "feed.json").read_text())
+    assert feed["items"][0]["title"] == "Herald — Friday"

@@ -226,8 +226,14 @@ Fontes / Sources: [Best](url) · também em / also covered by: A, B, C
 ```
 
 Output written to `<data-dir>/briefings/YYYY-MM-DD.<lang>.md`. When
-`site.enabled`, also written to `docs/briefings/` with front matter for
-GitHub Pages.
+`site.enabled`, also published to `site.dir` (`docs/briefings/`) by `site.py`: the
+Markdown source (no front matter, so Jekyll leaves it alone), an HTML page per day and
+language and an `index.html`. With `site.base_url` set, each language gets
+`<lang>/feed.xml` (RSS 2.0), `<lang>/atom.xml` (Atom 1.0) and `<lang>/feed.json`
+(JSON Feed 1.1) with the latest `site.feed_days` briefings, built with the stdlib
+(ElementTree, json). Everything is rebuilt from the sources on each run with no wall-clock
+timestamps (an entry's date is its day at 00:00 in `timezone`), so the output is
+deterministic. Content is escaped Markdown rendered to HTML, with non-http(s) links dropped.
 
 ### 1.11 Deliver and record
 
@@ -521,7 +527,7 @@ Secrets are only referenced, never stored in `config.json`.
   "history": { "repeat_window_days": 3, "retention_days": 365 },
   "calendars": { "enabled": ["copom", "focus", "ibge", "fomc", "bls", "bea", "earnings"], "days_ahead": 7 },
 
-  "site": { "enabled": false, "dir": "docs/briefings" },
+  "site": { "enabled": false, "dir": "docs/briefings", "base_url": null, "feed_days": 30 },
   "notifiers": [
     { "type": "telegram", "enabled": false, "languages": ["pt-BR"], "bot_token": "${TELEGRAM_BOT_TOKEN}", "chat_id": "${TELEGRAM_CHAT_ID}" },
     { "type": "email", "enabled": false, "languages": ["pt-BR"], "smtp_host": "${SMTP_HOST}", "smtp_port": 587, "username": "${SMTP_USER}", "password": "${SMTP_PASSWORD}", "from": "${SMTP_FROM}" }

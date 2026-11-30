@@ -252,6 +252,7 @@ class SiteConfig(BaseModel):
     enabled: bool = False
     dir: str = "docs/briefings"
     base_url: str | None = None  # public URL of `dir`; fills the webhook's `url` / `$url`
+    feed_days: int = Field(30, ge=1)  # briefings kept in feed.xml / atom.xml / feed.json
 
 
 class Config(BaseModel):

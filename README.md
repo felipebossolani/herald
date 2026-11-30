@@ -160,7 +160,7 @@ channel picks its own `languages`.
 | `discord` | A post in a channel; link previews suppressed | `webhook_url` |
 | `webhook` | Versioned JSON events for any agent platform or your own service ([below](#webhook-for-agents)) | `url`, `auth`, `headers`, `events`, `format`/`template` |
 | `whatsapp` | An approved template (date, story count, top 3 headlines, optional link) or the full text, through Meta's official Cloud API ([below](#whatsapp-official-cloud-api)) | `phone_number_id`, `access_token`, `recipients`, `template`, `mode` |
-| static site | Markdown pages under `docs/briefings` for GitHub Pages | `site.enabled` |
+| static site | HTML pages plus RSS, Atom and JSON Feed per language ([below](#static-site-and-feeds)) | `site.enabled`, `base_url`, `feed_days` |
 
 **When a run fails** you get a short alert instead of silence: Telegram, Slack and Discord
 channels that are enabled receive the error and the path of the run report, and each webhook
@@ -387,6 +387,36 @@ event and saves each one as JSON in `--out`.
 
 Step-by-step recipes for agent platforms (OpenBot, Hermes, OpenClaw, Claude Desktop / Claude
 Code, n8n) are in [`docs/integrations/README.md`](docs/integrations/README.md).
+
+### Static site and feeds
+
+With `site.enabled`, every briefing is also published to `site.dir` (default `docs/briefings`)
+as plain HTML that any static host can serve: one page per day and language
+(`2026-11-30.en.html`), its Markdown source (`2026-11-30.en.md`) and an `index.html` archive.
+
+Set `site.base_url` to the public URL of that folder and each language also gets three feeds,
+one entry per day, with the latest `site.feed_days` briefings (default 30):
+
+| File | Format |
+|---|---|
+| `<lang>/feed.xml` | RSS 2.0 |
+| `<lang>/atom.xml` | Atom 1.0 |
+| `<lang>/feed.json` | JSON Feed 1.1 |
+
+```json
+"site": {
+  "enabled": true,
+  "dir": "docs/briefings",
+  "base_url": "https://you.github.io/herald/briefings",
+  "feed_days": 30
+}
+```
+
+For example, `https://you.github.io/herald/briefings/en/feed.xml`. Every page links its feeds
+from `<head>`, so feed readers find them from the page address. Without `base_url` there are no
+feeds, since feeds need absolute links. Pages and feeds are rebuilt from the Markdown sources on
+every run, so the output is the same for the same briefings. The daily GitHub Actions workflow
+commits the folder.
 
 ## 4. Schedule it
 
@@ -623,7 +653,7 @@ facts common to the coverage and attribute claims.
 | `output` | Languages (`["pt-BR", "en"]`) and the primary language |
 | `history` | Repeat-suppression window and retention |
 | `calendars` | Upcoming-section providers, Copom dates, manual events |
-| `site` | Static Markdown site for GitHub Pages; `base_url` (its public URL) links webhook events and the WhatsApp button to each page |
+| `site` | Static HTML site and feeds; `base_url` (its public URL) turns on the feeds and links webhook events and the WhatsApp button to each page; `feed_days` |
 | `notifiers` | Delivery channels |
 
 ## MCP server
