@@ -4,10 +4,12 @@ GitHub Trending is a recorded page. Reddit, Lobsters and GDELT fixtures are hand
 the documented formats (Reddit needs OAuth, Lobsters disallows generic agents in robots.txt,
 GDELT rate-limited the recording host)."""
 
+import asyncio
 import json
 from datetime import UTC, datetime, timedelta
 
 import httpx
+import pytest
 
 from herald.sources.community import (
     GdeltSource,
@@ -178,6 +180,82 @@ async def test_Should_BuildThemeQuery_When_FetchingGdelt(tmp_path):
     )
     await src.fetch(NOW - timedelta(hours=24))
     assert captured["q"] == "sourcecountry:BR (theme:ECON_INFLATION OR theme:ELECTION)"
+
+
+def _gdelt(id: str, fetcher) -> GdeltSource:
+    return GdeltSource(spec(id, type="gdelt", options={"sourcecountry": "BR"}), fetcher)
+
+
+@pytest.fixture
+def sleeps(monkeypatch):
+    """Record GDELT waits instead of sleeping."""
+    recorded: list[float] = []
+
+    async def fake_sleep(seconds: float) -> None:
+        recorded.append(seconds)
+
+    monkeypatch.setattr(GdeltSource, "_sleep", staticmethod(fake_sleep))
+    return recorded
+
+
+async def test_Should_WaitRetryAfterAndRetry_When_GdeltReturns429(tmp_path, sleeps):
+    calls = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(request)
+        if len(calls) == 1:
+            return httpx.Response(429, headers={"Retry-After": "17"}, text="slow down")
+        return httpx.Response(200, json={"articles": []})
+
+    ctx = make_ctx(tmp_path, httpx.MockTransport(handler))
+    assert await _gdelt("gd", ctx.fetcher).fetch(HOUR_AGO) == []
+    assert len(calls) == 2
+    assert 17 in sleeps
+
+
+async def test_Should_GiveUp_When_GdeltRetryAfterExceedsTheCap(tmp_path, sleeps):
+    calls = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(request)
+        return httpx.Response(429, headers={"Retry-After": "3600"})
+
+    ctx = make_ctx(tmp_path, httpx.MockTransport(handler))
+    with pytest.raises(httpx.HTTPStatusError):
+        await _gdelt("gd", ctx.fetcher).fetch(HOUR_AGO)
+    assert len(calls) == 1
+    assert 3600 not in sleeps
+
+
+async def test_Should_StopAfterBoundedAttempts_When_GdeltKeepsTimingOut(tmp_path, sleeps):
+    timeouts = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        timeouts.append(request.extensions["timeout"]["read"])
+        raise httpx.ReadTimeout("timed out", request=request)
+
+    ctx = make_ctx(tmp_path, httpx.MockTransport(handler))
+    with pytest.raises(httpx.TimeoutException):
+        await _gdelt("gd", ctx.fetcher).fetch(HOUR_AGO)
+    assert timeouts == [GdeltSource.TIMEOUT_S] * GdeltSource.ATTEMPTS
+
+
+async def test_Should_SerializeAndSpaceRequests_When_SeveralGdeltSourcesRun(tmp_path, sleeps):
+    in_flight = peak = 0
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        nonlocal in_flight, peak
+        in_flight += 1
+        peak = max(peak, in_flight)
+        await asyncio.sleep(0.01)
+        in_flight -= 1
+        return httpx.Response(200, json={"articles": []})
+
+    ctx = make_ctx(tmp_path, httpx.MockTransport(handler))
+    await asyncio.gather(*(_gdelt(f"gd{i}", ctx.fetcher).fetch(HOUR_AGO) for i in range(3)))
+    assert peak == 1
+    spacing = [s for s in sleeps if s > GdeltSource.INTERVAL_S - 1]
+    assert len(spacing) == 2
 
 
 HTML = """

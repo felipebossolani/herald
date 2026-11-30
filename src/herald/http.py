@@ -98,6 +98,7 @@ class Fetcher:
         headers: dict | None = None,
         retries: int = 2,
         check_robots: bool = True,
+        timeout: float | None = None,
     ) -> httpx.Response:
         """GET with robots.txt check, per-host pacing and retries on 429/5xx."""
         if check_robots and not await self._allowed(url):
@@ -109,7 +110,7 @@ class Fetcher:
             async with self._sems[host]:
                 await self._pace(host)
                 try:
-                    resp = await self._get_following(url, params, hdrs, check_robots)
+                    resp = await self._get_following(url, params, hdrs, check_robots, timeout)
                 except (httpx.TransportError, httpx.TimeoutException):
                     if attempt >= retries:
                         raise
@@ -129,10 +130,18 @@ class Fetcher:
         return resp
 
     async def _get_following(
-        self, url: str, params: dict | None, headers: dict, check_robots: bool
+        self,
+        url: str,
+        params: dict | None,
+        headers: dict,
+        check_robots: bool,
+        timeout: float | None = None,
     ) -> httpx.Response:
         """Follow redirects by hand so every hop is checked against its own robots.txt."""
-        resp = await self.client.get(url, params=params, headers=headers, follow_redirects=False)
+        kw = {"timeout": timeout} if timeout else {}
+        resp = await self.client.get(
+            url, params=params, headers=headers, follow_redirects=False, **kw
+        )
         for _ in range(5):
             if not resp.is_redirect:
                 return resp
@@ -143,7 +152,7 @@ class Fetcher:
             )
             if check_robots and not await self._allowed(nxt):
                 raise RobotsDisallowed(nxt)
-            resp = await self.client.get(nxt, headers=headers, follow_redirects=False)
+            resp = await self.client.get(nxt, headers=headers, follow_redirects=False, **kw)
         return resp
 
     async def get_json(self, url: str, **kw) -> dict | list:

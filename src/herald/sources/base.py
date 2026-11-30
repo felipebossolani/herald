@@ -18,6 +18,8 @@ class Source:
     """Base class for plugins. Subclasses set `type` and implement `fetch`."""
 
     type: ClassVar[str]
+    # wall-clock budget the fetch stage gives one source; None lets the plugin bound itself
+    fetch_timeout_s: ClassVar[float | None] = 120
 
     def __init__(
         self, spec: SourceSpec, fetcher: Fetcher, watchlists: Watchlists | None = None
