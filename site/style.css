@@ -101,7 +101,8 @@ a:hover {
 
 .lang {
   display: flex;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -939,7 +940,11 @@ main {
   }
 
   .topline {
-    justify-content: flex-end;
+    justify-content: center;
+  }
+
+  .lang {
+    justify-content: center;
   }
 
   .sections {

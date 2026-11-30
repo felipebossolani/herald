@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Per iniziare · Herald</title>
+  <meta name="description" content="Avvia Herald con Docker o uv, con una chiave API o con il tuo abbonamento a Claude o ChatGPT, e ricevi il tuo primo briefing.">
+  <link rel="canonical" href="https://felipebossolani.github.io/herald/it/get-started/">
+  <link rel="alternate" hreflang="en" href="https://felipebossolani.github.io/herald/get-started/">
+  <link rel="alternate" hreflang="pt-BR" href="https://felipebossolani.github.io/herald/pt/get-started/">
+  <link rel="alternate" hreflang="es" href="https://felipebossolani.github.io/herald/es/get-started/">
+  <link rel="alternate" hreflang="fr" href="https://felipebossolani.github.io/herald/fr/get-started/">
+  <link rel="alternate" hreflang="it" href="https://felipebossolani.github.io/herald/it/get-started/">
+  <link rel="alternate" hreflang="de" href="https://felipebossolani.github.io/herald/de/get-started/">
+  <link rel="alternate" hreflang="x-default" href="https://felipebossolani.github.io/herald/get-started/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Per iniziare · Herald">
+  <meta property="og:description" content="Avvia Herald con Docker o uv, con una chiave API o con il tuo abbonamento a Claude o ChatGPT, e ricevi il tuo primo briefing.">
+  <meta property="og:url" content="https://felipebossolani.github.io/herald/it/get-started/">
+  <meta property="og:image" content="https://felipebossolani.github.io/herald/social-card.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Herald: le notizie, il tempo di un caffè.">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="../../brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../copy.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Vai al contenuto</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Briefing quotidiano · Sei lingue · Open source</span>
+      <ul class="lang" aria-label="Lingua">
+        <li><a href="../../get-started/" hreflang="en" lang="en">English</a></li>
+        <li><a href="../../pt/get-started/" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+        <li><a href="../../es/get-started/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="../../fr/get-started/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="../../it/get-started/" hreflang="it" lang="it" aria-current="true">Italiano</a></li>
+        <li><a href="../../de/get-started/" hreflang="de" lang="de">Deutsch</a></li>
+      </ul>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="../../it/"><img src="../../brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Sezioni">
+      <ul class="sections">
+      <li><a href="../../it/">Home</a></li>
+      <li><a href="../../it/story/">La storia</a></li>
+      <li><a href="../../it/how-it-works/">Come funziona</a></li>
+      <li><a href="../../it/get-started/" aria-current="page">Per iniziare</a></li>
+      </ul>
+    </nav>
+    <main id="main">
+      <header class="article-head">
+        <p class="kicker">Per iniziare</p>
+        <h1>Dal clone al tuo primo briefing.</h1>
+        <p class="standfirst">Ti serve Docker, oppure Python 3.12 con uv, e una di queste tre cose: una chiave API di un servizio di IA, un abbonamento a Claude o ChatGPT, o niente di tutto ciò per una prova.</p>
+      </header>
+
+      <div class="with-aside">
+        <ol class="steps">
+          <li>
+            <div>
+              <h2>Scarica il codice</h2>
+<pre><code>git clone https://github.com/felipebossolani/herald
+cd herald</code></pre>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h2>Rispondi a due domande</h2>
+<pre><code>cp config.example.json config.json
+cp .env.example .env
+docker compose build
+docker compose run --rm herald init</code></pre>
+              <p><code>init</code> ti chiede quale provider di IA usare e quali categorie seguire. Se il provider richiede una chiave, mettila in <code>.env</code>.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h2>Fai una prova a vuoto</h2>
+<pre><code>docker compose run --rm herald run --dry-run --hours 12</code></pre>
+              <p>Scrive il briefing nel volume <code>herald-data</code>, non invia nulla e non registra nulla. Leggilo, aggiusta le categorie, rilancialo.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h2>Attiva un canale e pianificalo</h2>
+              <p>Attiva Telegram, WhatsApp, email, Slack, Discord, Teams, Google Chat, il webhook o il sito statico in <code>config.json</code>, poi lascia che cron lo avvii nelle mattine dei giorni feriali:</p>
+<pre><code>0 6 * * 1-5  cd ~/herald &amp;&amp; docker compose run --rm herald</code></pre>
+            </div>
+          </li>
+        </ol>
+        <aside class="aside">
+          <p class="pullquote">Usi il tuo abbonamento a Claude o ChatGPT?</p>
+          <p>L’immagine Docker funziona con le chiavi API. <code>claude-code</code> e <code>codex</code> eseguono la CLI in cui hai fatto l’accesso, quindi avvia Herald su quella stessa macchina, con uv:</p>
+<pre><code>uv sync --extra embed
+uv run herald init
+uv run herald --dry-run</code></pre>
+          <p>Ancora niente chiavi? <code>HERALD_AI_PROVIDER=none uv run herald --dry-run</code> compone un briefing senza alcun modello.</p>
+        </aside>
+      </div>
+
+      <section class="block" aria-labelledby="docs-title">
+        <div class="section-head"><h2 id="docs-title">Approfondisci nella documentazione</h2><p>Italiano · <a href="https://github.com/felipebossolani/herald#quick-start" hreflang="en">English</a></p></div>
+        <div class="columns">
+          <ul class="links">
+            <li><a href="https://github.com/felipebossolani/herald#quick-start">Avvio rapido (in inglese)</a></li>
+            <li><a href="https://github.com/felipebossolani/herald/blob/main/docs/configuration.md#categories">Scegli le tue categorie (in inglese)</a></li>
+            <li><a href="https://github.com/felipebossolani/herald/blob/main/docs/providers.md">Scegli un provider di IA (in inglese)</a></li>
+            <li><a href="https://github.com/felipebossolani/herald/blob/main/docs/providers.md#using-a-claude-or-chatgpt-subscription-claude-code-codex">Usare un abbonamento a Claude o ChatGPT (in inglese)</a></li>
+            <li><a href="https://github.com/felipebossolani/herald/blob/main/docs/channels.md">Ricevere il briefing: i canali (in inglese)</a></li>
+          </ul>
+          <ul class="links">
+            <li><a href="https://github.com/felipebossolani/herald/blob/main/docs/scheduling.md">Pianificarlo: cron, Docker, GitHub Actions (in inglese)</a></li>
+            <li><a href="https://github.com/felipebossolani/herald/blob/main/docs/mcp.md">Server MCP per agenti e bot (in inglese)</a></li>
+            <li><a href="https://github.com/felipebossolani/herald/blob/main/docs/sources.md#adding-a-source">Aggiungere una fonte (in inglese)</a></li>
+            <li><a href="https://github.com/felipebossolani/herald/blob/main/docs/architecture.md">Architettura (in inglese)</a></li>
+            <li><a href="https://github.com/felipebossolani/herald/blob/main/docs/privacy.md">Privacy e LGPD (in inglese)</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    <footer class="colophon">
+      <img src="../../brand/mark.svg" alt="" width="40" height="40">
+      <div><p>Herald è open source con licenza MIT. © Felipe Bossolani.</p><p>Questo sito non usa cookie, non ha analytics e non carica nulla da altri server.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Codice su GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

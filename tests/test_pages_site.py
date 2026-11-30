@@ -1,4 +1,4 @@
-"""The GitHub Pages site under site/: both languages, working links, metadata, no tracking."""
+"""The GitHub Pages site under site/: every language, working links, metadata, no tracking."""
 
 from html.parser import HTMLParser
 from pathlib import Path
@@ -10,7 +10,16 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 BRAND = ROOT / "docs" / "brand"  # copied to brand/ in the Pages artifact by pages.yml
 PAGES = ["", "story/", "how-it-works/", "get-started/"]
-LANGS = {"en": "", "pt-BR": "pt/"}
+BASE = "https://felipebossolani.github.io/herald/"
+LANGS = {"en": "", "pt-BR": "pt/", "es": "es/", "fr": "fr/", "it": "it/", "de": "de/"}
+LOCALES = {
+    "en": "en_US",
+    "pt-BR": "pt_BR",
+    "es": "es_ES",
+    "fr": "fr_FR",
+    "it": "it_IT",
+    "de": "de_DE",
+}
 TRACKERS = [
     "google-analytics.com",
     "googletagmanager.com",
@@ -38,6 +47,8 @@ class Page(HTMLParser):
         self.lang = ""
         self.title = ""
         self.meta: dict[str, str] = {}
+        self.locale_alternates: list[str] = []
+        self.hreflang: dict[str, str] = {}  # <link rel="alternate" hreflang> -> href
         self.links: list[tuple[str, str, str]] = []  # (tag, rel, url)
         self.switch: dict[str, str] = {}  # hreflang -> href inside ul.lang
         self.scripts: list[str] = []  # src of each <script>, "" if inline
@@ -53,8 +64,12 @@ class Page(HTMLParser):
             self._in_title = True
         elif tag == "meta":
             key = a.get("property") or a.get("name")
-            if key:
+            if key == "og:locale:alternate":
+                self.locale_alternates.append(a.get("content", ""))
+            elif key:
                 self.meta[key] = a.get("content", "")
+        elif tag == "link" and a.get("rel") == "alternate" and a.get("hreflang"):
+            self.hreflang[a["hreflang"]] = a.get("href", "")
         elif tag == "ul" and "lang" in a.get("class", "").split():
             self._in_switch = True
         elif tag == "script":
@@ -100,7 +115,7 @@ ALL = [(lang, page) for lang in LANGS for page in PAGES]
 
 
 @pytest.mark.parametrize(("lang", "page"), ALL)
-def test_Should_ExistInBothLanguages_When_SiteIsBuilt(lang, page):
+def test_Should_ExistInEveryLanguage_When_SiteIsBuilt(lang, page):
     assert page_file(lang, page).is_file()
     assert parse(page_file(lang, page)).lang == lang
 
@@ -113,7 +128,28 @@ def test_Should_HaveTitleDescriptionAndOpenGraph_When_PageIsShared(lang, page):
     for key in ("og:title", "og:description", "og:url", "og:image", "og:type", "og:locale"):
         assert p.meta.get(key), key
     assert p.meta["og:image"].startswith("https://")
-    assert p.meta["og:locale"] == {"en": "en_US", "pt-BR": "pt_BR"}[lang]
+    assert p.meta["og:url"] == BASE + LANGS[lang] + page
+    assert p.meta["og:locale"] == LOCALES[lang]
+    assert sorted(p.locale_alternates) == sorted(v for k, v in LOCALES.items() if k != lang)
+
+
+@pytest.mark.parametrize(("lang", "page"), ALL)
+def test_Should_ListEveryLanguageAsAlternate_When_SearchEngineReadsThePage(lang, page):
+    p = parse(page_file(lang, page))
+    expected = {other: BASE + LANGS[other] + page for other in LANGS}
+    expected["x-default"] = BASE + page
+    assert p.hreflang == expected
+    canonical = [url for tag, rel, url in p.links if tag == "link" and rel == "canonical"]
+    assert canonical == [BASE + LANGS[lang] + page]
+
+
+@pytest.mark.parametrize(("lang", "page"), ALL)
+def test_Should_KeepTheCodeBlocksOfTheEnglishPage_When_PageIsTranslated(lang, page):
+    def blocks(path: Path) -> list[str]:
+        text = path.read_text(encoding="utf-8")
+        return [part.split("</pre>")[0] for part in text.split("<pre>")[1:]]
+
+    assert blocks(page_file(lang, page)) == blocks(page_file("en", page))
 
 
 @pytest.mark.parametrize(("lang", "page"), ALL)
@@ -160,6 +196,8 @@ def test_Should_ContainNoTrackerHosts_When_AnyFileIsScanned():
 def test_Should_OfferACopyButton_When_PageHasACodeBlock():
     script = (SITE / "copy.js").read_text(encoding="utf-8")
     assert "navigator.clipboard" in script and "fetch(" not in script
+    for lang in LANGS:  # a localized label for every site language
+        assert f"  {lang.split('-')[0]}: [" in script, lang
     pages = [parse(source) for source in sorted(SITE.rglob("*.html"))]
     assert any(p.code_blocks for p in pages)
     for source, p in zip(sorted(SITE.rglob("*.html")), pages, strict=True):

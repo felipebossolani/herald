@@ -27,6 +27,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Sources: `sources/europe-fr-it.yaml` covers France, Belgium, Luxembourg, Switzerland, Monaco,
   Italy, Malta, San Marino and the Vatican in the local languages, with central banks, statistics
   offices and government releases, routed to the `eu-*` profiles (#64).
+- Project site in Spanish, French, Italian and German (`site/es/`, `site/fr/`, `site/it/`,
+  `site/de/`), a six-language switcher and hreflang alternates on every page, localized copy
+  buttons, and the 0.3 features (six briefing languages, sources in any language, Canada and
+  Oceania) on the home and how-it-works pages (#84).
 
 ### Changed
 - GitHub Actions moved off the deprecated Node.js 20 runtime: `checkout` v7, `cache` v6,

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comment ça marche · Herald</title>
+  <meta name="description" content="Le pipeline de Herald en un schéma : d’environ 4 000 articles collectés à une seule page, avec un modèle appelé uniquement pour noter et rédiger.">
+  <link rel="canonical" href="https://felipebossolani.github.io/herald/fr/how-it-works/">
+  <link rel="alternate" hreflang="en" href="https://felipebossolani.github.io/herald/how-it-works/">
+  <link rel="alternate" hreflang="pt-BR" href="https://felipebossolani.github.io/herald/pt/how-it-works/">
+  <link rel="alternate" hreflang="es" href="https://felipebossolani.github.io/herald/es/how-it-works/">
+  <link rel="alternate" hreflang="fr" href="https://felipebossolani.github.io/herald/fr/how-it-works/">
+  <link rel="alternate" hreflang="it" href="https://felipebossolani.github.io/herald/it/how-it-works/">
+  <link rel="alternate" hreflang="de" href="https://felipebossolani.github.io/herald/de/how-it-works/">
+  <link rel="alternate" hreflang="x-default" href="https://felipebossolani.github.io/herald/how-it-works/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Comment ça marche · Herald">
+  <meta property="og:description" content="Le pipeline de Herald en un schéma : d’environ 4 000 articles collectés à une seule page, avec un modèle appelé uniquement pour noter et rédiger.">
+  <meta property="og:url" content="https://felipebossolani.github.io/herald/fr/how-it-works/">
+  <meta property="og:image" content="https://felipebossolani.github.io/herald/social-card.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Herald : l’essentiel, avant que le café refroidisse.">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="../../brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../copy.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Briefing quotidien · Six langues · Open source</span>
+      <ul class="lang" aria-label="Langue">
+        <li><a href="../../how-it-works/" hreflang="en" lang="en">English</a></li>
+        <li><a href="../../pt/how-it-works/" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+        <li><a href="../../es/how-it-works/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="../../fr/how-it-works/" hreflang="fr" lang="fr" aria-current="true">Français</a></li>
+        <li><a href="../../it/how-it-works/" hreflang="it" lang="it">Italiano</a></li>
+        <li><a href="../../de/how-it-works/" hreflang="de" lang="de">Deutsch</a></li>
+      </ul>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="../../fr/"><img src="../../brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Rubriques">
+      <ul class="sections">
+      <li><a href="../../fr/">Accueil</a></li>
+      <li><a href="../../fr/story/">L’histoire</a></li>
+      <li><a href="../../fr/how-it-works/" aria-current="page">Comment ça marche</a></li>
+      <li><a href="../../fr/get-started/">Démarrer</a></li>
+      </ul>
+    </nav>
+    <main id="main">
+      <header class="article-head">
+        <p class="kicker">Comment ça marche</p>
+        <h1>De quatre mille articles à une seule page.</h1>
+        <p class="standfirst">Herald est une tâche, pas un serveur. Une fois par jour, il rassemble les dernières 24 heures, compose le briefing, le livre, puis s’arrête. L’essentiel du travail est fait avant le moindre appel à un modèle.</p>
+      </header>
+
+      <section class="block" aria-labelledby="pipe-title">
+        <div class="section-head"><h2 id="pipe-title">Le pipeline de Herald</h2><p>6 h, du lundi au vendredi</p></div>
+        <ul class="legend"><li>Code seul, sans modèle</li><li class="ai">Appelle un modèle d’IA</li></ul>
+        <figure class="diagram">
+        <svg class="wide" viewBox="0 0 880 540" width="880" height="540" role="img" aria-labelledby="pipe-w-t pipe-w-d">
+          <title id="pipe-w-t">Le pipeline de Herald</title>
+          <desc id="pipe-w-d">Articles restants après chaque étape d’une exécution type : 4 112 collectés, 30 rédigés. Seules la notation et la rédaction appellent un modèle.</desc>
+          <text x="0" y="32" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#b8431c" letter-spacing="1">01</text><text x="34" y="32" font-family="Source Serif 4, Charter, Bitstream Charter, Georgia, serif" font-size="19" font-weight="600" fill="#1a1a1a">Collecte</text><text x="34" y="51" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#5c574f">~690 sources, robots.txt vérifié</text><rect x="330" y="20" width="480.0" height="22" fill="#1a1a1a"/><text x="820.0" y="36" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#1a1a1a">4 112</text>
+          <text x="0" y="90" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#b8431c" letter-spacing="1">02</text><text x="34" y="90" font-family="Source Serif 4, Charter, Bitstream Charter, Georgia, serif" font-size="19" font-weight="600" fill="#1a1a1a">Normalisation</text><text x="34" y="109" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#5c574f">texte nettoyé, langue, URL canonique</text><rect x="330" y="78" width="469.3" height="22" fill="#1a1a1a"/><text x="809.3" y="94" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#1a1a1a">4 020</text>
+          <line x1="0" x2="880" y1="68" y2="68" stroke="#d9d1c1" stroke-width="1"/>
+          <text x="0" y="148" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#b8431c" letter-spacing="1">03</text><text x="34" y="148" font-family="Source Serif 4, Charter, Bitstream Charter, Georgia, serif" font-size="19" font-weight="600" fill="#1a1a1a">Écarter le déjà publié</text><text x="34" y="167" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#5c574f">historique des briefings passés</text><rect x="330" y="136" width="451.8" height="22" fill="#1a1a1a"/><text x="791.8" y="152" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#1a1a1a">3 870</text>
+          <line x1="0" x2="880" y1="126" y2="126" stroke="#d9d1c1" stroke-width="1"/>
+          <text x="0" y="206" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#b8431c" letter-spacing="1">04</text><text x="34" y="206" font-family="Source Serif 4, Charter, Bitstream Charter, Georgia, serif" font-size="19" font-weight="600" fill="#1a1a1a">Préfiltre</text><text x="34" y="225" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#5c574f">règles de catégorie, sans modèle</text><rect x="330" y="194" width="45.8" height="22" fill="#1a1a1a"/><text x="385.8" y="210" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#1a1a1a">392</text>
+          <line x1="0" x2="880" y1="184" y2="184" stroke="#d9d1c1" stroke-width="1"/>
+          <text x="0" y="264" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#b8431c" letter-spacing="1">05</text><text x="34" y="264" font-family="Source Serif 4, Charter, Bitstream Charter, Georgia, serif" font-size="19" font-weight="600" fill="#1a1a1a">Regroupement</text><text x="34" y="283" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#5c574f">même info, plusieurs médias</text><rect x="330" y="252" width="31.3" height="22" fill="#1a1a1a"/><text x="371.3" y="268" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#1a1a1a">268</text>
+          <line x1="0" x2="880" y1="242" y2="242" stroke="#d9d1c1" stroke-width="1"/>
+          <text x="0" y="322" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#b8431c" letter-spacing="1">06</text><text x="34" y="322" font-family="Source Serif 4, Charter, Bitstream Charter, Georgia, serif" font-size="19" font-weight="600" fill="#1a1a1a">Notation</text><text x="34" y="341" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#5c574f">modèle bon marché, grille de catégorie</text><rect x="330" y="310" width="31.3" height="22" fill="#e2572b"/><text x="371.3" y="326" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#1a1a1a">268</text>
+          <line x1="0" x2="880" y1="300" y2="300" stroke="#d9d1c1" stroke-width="1"/>
+          <text x="0" y="380" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#b8431c" letter-spacing="1">07</text><text x="34" y="380" font-family="Source Serif 4, Charter, Bitstream Charter, Georgia, serif" font-size="19" font-weight="600" fill="#1a1a1a">Sélection</text><text x="34" y="399" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#5c574f">seuils, plafonds, diversité</text><rect x="330" y="368" width="3.5" height="22" fill="#1a1a1a"/><text x="343.5" y="384" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#1a1a1a">30</text>
+          <line x1="0" x2="880" y1="358" y2="358" stroke="#d9d1c1" stroke-width="1"/>
+          <text x="0" y="438" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#b8431c" letter-spacing="1">08</text><text x="34" y="438" font-family="Source Serif 4, Charter, Bitstream Charter, Georgia, serif" font-size="19" font-weight="600" fill="#1a1a1a">Rédaction</text><text x="34" y="457" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#5c574f">modèle puissant, jusqu’à six langues</text><rect x="330" y="426" width="3.5" height="22" fill="#e2572b"/><text x="343.5" y="442" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#1a1a1a">30</text>
+          <line x1="0" x2="880" y1="416" y2="416" stroke="#d9d1c1" stroke-width="1"/>
+          <line x1="0" x2="880" y1="474" y2="474" stroke="#1a1a1a" stroke-width="2"/>
+          <text x="0" y="504" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#b8431c" letter-spacing="1">09</text><text x="34" y="504" font-family="Source Serif 4, Charter, Bitstream Charter, Georgia, serif" font-size="19" font-weight="600" fill="#1a1a1a">Livraison</text><text x="330" y="504" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1a1a1a">Telegram · WhatsApp · e-mail · Slack · Discord · Teams · Google Chat</text><text x="330" y="524" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1a1a1a">Matrix · ntfy · Pushover · webhook · site et flux</text>
+        </svg>
+        <svg class="narrow" viewBox="0 0 360 640" width="360" height="640" role="img" aria-labelledby="pipe-n-t pipe-n-d">
+          <title id="pipe-n-t">Le pipeline de Herald</title>
+          <desc id="pipe-n-d">Articles restants après chaque étape d’une exécution type : 4 112 collectés, 30 rédigés. Seules la notation et la rédaction appellent un modèle.</desc>
+          <text x="0" y="30" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#b8431c" letter-spacing="1">01</text><text x="30" y="30" font-family="Source Serif 4, Charter, Bitstream Charter, Georgia, serif" font-size="18" font-weight="600" fill="#1a1a1a">Collecte</text><text x="360" y="30" text-anchor="end" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#1a1a1a">4 112</text><rect x="30" y="40" width="330.0" height="14" fill="#1a1a1a"/><text x="30" y="70" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#5c574f">~690 sources, robots.txt vérifié</text>
+          <text x="0" y="96" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#b8431c" letter-spacing="1">02</text><text x="30" y="96" font-family="Source Serif 4, Charter, Bitstream Charter, Georgia, serif" font-size="18" font-weight="600" fill="#1a1a1a">Normalisation</text><text x="360" y="96" text-anchor="end" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#1a1a1a">4 020</text><rect x="30" y="106" width="322.6" height="14" fill="#1a1a1a"/><text x="30" y="136" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#5c574f">texte nettoyé, langue, URL canonique</text>
+          <line x1="0" x2="360" y1="76" y2="76" stroke="#d9d1c1" stroke-width="1"/>
+          <text x="0" y="162" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#b8431c" letter-spacing="1">03</text><text x="30" y="162" font-family="Source Serif 4, Charter, Bitstream Charter, Georgia, serif" font-size="18" font-weight="600" fill="#1a1a1a">Écarter le déjà publié</text><text x="360" y="162" text-anchor="end" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#1a1a1a">3 870</text><rect x="30" y="172" width="310.6" height="14" fill="#1a1a1a"/><text x="30" y="202" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#5c574f">historique des briefings passés</text>
+          <line x1="0" x2="360" y1="142" y2="142" stroke="#d9d1c1" stroke-width="1"/>
+          <text x="0" y="228" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#b8431c" letter-spacing="1">04</text><text x="30" y="228" font-family="Source Serif 4, Charter, Bitstream Charter, Georgia, serif" font-size="18" font-weight="600" fill="#1a1a1a">Préfiltre</text><text x="360" y="228" text-anchor="end" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#1a1a1a">392</text><rect x="30" y="238" width="31.5" height="14" fill="#1a1a1a"/><text x="30" y="268" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#5c574f">règles de catégorie, sans modèle</text>
+          <line x1="0" x2="360" y1="208" y2="208" stroke="#d9d1c1" stroke-width="1"/>
+          <text x="0" y="294" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#b8431c" letter-spacing="1">05</text><text x="30" y="294" font-family="Source Serif 4, Charter, Bitstream Charter, Georgia, serif" font-size="18" font-weight="600" fill="#1a1a1a">Regroupement</text><text x="360" y="294" text-anchor="end" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#1a1a1a">268</text><rect x="30" y="304" width="21.5" height="14" fill="#1a1a1a"/><text x="30" y="334" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#5c574f">même info, plusieurs médias</text>
+          <line x1="0" x2="360" y1="274" y2="274" stroke="#d9d1c1" stroke-width="1"/>
+          <text x="0" y="360" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#b8431c" letter-spacing="1">06</text><text x="30" y="360" font-family="Source Serif 4, Charter, Bitstream Charter, Georgia, serif" font-size="18" font-weight="600" fill="#1a1a1a">Notation</text><text x="360" y="360" text-anchor="end" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#1a1a1a">268</text><rect x="30" y="370" width="21.5" height="14" fill="#e2572b"/><text x="30" y="400" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#5c574f">modèle bon marché, grille de catégorie</text>
+          <line x1="0" x2="360" y1="340" y2="340" stroke="#d9d1c1" stroke-width="1"/>
+          <text x="0" y="426" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#b8431c" letter-spacing="1">07</text><text x="30" y="426" font-family="Source Serif 4, Charter, Bitstream Charter, Georgia, serif" font-size="18" font-weight="600" fill="#1a1a1a">Sélection</text><text x="360" y="426" text-anchor="end" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#1a1a1a">30</text><rect x="30" y="436" width="3.0" height="14" fill="#1a1a1a"/><text x="30" y="466" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#5c574f">seuils, plafonds, diversité</text>
+          <line x1="0" x2="360" y1="406" y2="406" stroke="#d9d1c1" stroke-width="1"/>
+          <text x="0" y="492" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#b8431c" letter-spacing="1">08</text><text x="30" y="492" font-family="Source Serif 4, Charter, Bitstream Charter, Georgia, serif" font-size="18" font-weight="600" fill="#1a1a1a">Rédaction</text><text x="360" y="492" text-anchor="end" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#1a1a1a">30</text><rect x="30" y="502" width="3.0" height="14" fill="#e2572b"/><text x="30" y="532" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#5c574f">modèle puissant, jusqu’à six langues</text>
+          <line x1="0" x2="360" y1="472" y2="472" stroke="#d9d1c1" stroke-width="1"/>
+          <line x1="0" x2="360" y1="538" y2="538" stroke="#1a1a1a" stroke-width="2"/>
+          <text x="0" y="566" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#b8431c" letter-spacing="1">09</text><text x="30" y="566" font-family="Source Serif 4, Charter, Bitstream Charter, Georgia, serif" font-size="18" font-weight="600" fill="#1a1a1a">Livraison</text>
+          <text x="30" y="590" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#1a1a1a">Telegram · WhatsApp · e-mail · Slack</text>
+          <text x="30" y="609" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#1a1a1a">Discord · Teams · Google Chat · Matrix</text>
+          <text x="30" y="628" font-family="IBM Plex Sans, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#1a1a1a">ntfy · Pushover · webhook · site et flux</text>
+        </svg>
+          <figcaption class="meta">Articles restants après chaque étape d’une exécution type. Chiffres indicatifs ; vos catégories et vos sources les font varier.</figcaption>
+        </figure>
+      </section>
+
+      <section class="block" aria-labelledby="stages-title">
+        <div class="section-head"><h2 id="stages-title">Étape par étape</h2><p>Détails dans <a href="https://github.com/felipebossolani/herald/blob/main/docs/architecture.md">docs/architecture.md</a></p></div>
+        <ol class="stages">
+          <li><h3><span>01</span>Collecte</h3><p>Environ 690 sources : flux d’actualité, newsletters, API officielles (BCB, IBGE, CVM, SEC, FRED, Federal Register, Congress) et signaux communautaires. Les sources peuvent être dans n’importe quelle langue. Chaque requête vérifie robots.txt et attend son tour.</p></li>
+          <li><h3><span>02</span>Normalisation</h3><p>Nettoie titres et texte, détecte la langue, résout les URL canoniques, reconnaît les dépêches d’agence reprises par plusieurs médias.</p></li>
+          <li><h3><span>03</span>Écarter le déjà publié</h3><p>Herald se souvient de ce qui est déjà parti : l’information d’hier ne revient pas, sauf s’il y a du nouveau.</p></li>
+          <li><h3><span>04</span>Préfiltre</h3><p>Les règles de chaque catégorie évaluent la pertinence sans aucun modèle, et des mots-clés dans une langue ne pénalisent jamais une information racontée dans une autre. La plupart des articles s’arrêtent ici, sans rien coûter.</p></li>
+          <li><h3><span>05</span>Regroupement</h3><p>Des embeddings multilingues calculés en local réunissent dans un même groupe la même information, racontée par différents médias dans différentes langues.</p></li>
+          <li><h3><span>06</span>Notation</h3><p>Un modèle bon marché note chaque information selon la grille de sa catégorie, en jugeant le contenu, jamais la langue. Les articles sans fait concret voient leur note plafonnée.</p></li>
+          <li><h3><span>07</span>Sélection</h3><p>Des seuils, des plafonds par catégorie et des règles de diversité retiennent les informations du jour.</p></li>
+          <li><h3><span>08</span>Rédaction</h3><p>Un modèle puissant rédige le titre, le résumé et pourquoi c’est important, dans chaque langue choisie : portugais, anglais, espagnol, français, italien ou allemand. Les sources sont ajoutées par le code.</p></li>
+          <li><h3><span>09</span>Livraison et archivage</h3><p>Chaque canal activé reçoit le briefing dans ses langues ; l’historique est enregistré ; la tâche s’arrête.</p></li>
+        </ol>
+      </section>
+
+      <section class="block" aria-labelledby="lang-title">
+        <div class="section-head"><h2 id="lang-title">Toutes les langues en entrée, six en sortie</h2><p>Portugais · Anglais · Espagnol · Français · Italien · Allemand</p></div>
+        <div class="prose">
+          <p>Les sources peuvent être dans n’importe quelle langue. La normalisation enregistre la langue de chaque article, le préfiltre ne favorise aucune langue, et le regroupement réunit la même information, qu’elle soit racontée en grec, en japonais ou en français. La notation juge le contenu, pas la langue dans laquelle il arrive.</p>
+          <p>Le modèle puissant rédige chaque information dans toutes les langues que vous avez activées, et chaque canal reçoit le briefing dans ses propres langues. La couverture s’étend désormais au Canada et à l’Océanie, qui ont leurs propres régions, à tous les pays d’Amérique du Sud, au Mexique, à l’Amérique centrale et aux Caraïbes, et à l’Europe pays par pays.</p>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="report-title">
+        <div class="section-head"><h2 id="report-title">Après chaque exécution</h2><p>data/reports/</p></div>
+        <div class="prose">
+          <p>Chaque exécution produit un rapport : l’entonnoir, les sources en échec et le coût de chaque appel à un modèle. Les sources défaillantes apparaissent dans <code>herald sources health</code>, et une exécution qui échoue vous envoie une courte alerte au lieu d’un briefing vide.</p>
+        </div>
+        <div class="report">
+          <pre><code>Herald run 20261130T090002-1a2b3c  window=24h  status=ok  (America/Sao_Paulo)
+funnel  fetched 4,112 → normalized 4,020 → unseen 3,870 → prefiltered 392
+        → clusters 268 → scored 268 → selected 30 → enriched 30
+sources 3 skipped · 21 empty · 4 error · 262 ok
+ai      scoring    claude-haiku-5-5   12 calls   71,204 in / 11,890 out  $0.0127
+ai      enrichment claude-opus-5-5    30 calls  118,330 in / 24,770 out  $0.9687
+total   $0.9814</code></pre>
+        </div>
+        <p class="actions"><a class="button" href="../../fr/get-started/">Démarrer</a></p>
+      </section>
+    </main>
+    <footer class="colophon">
+      <img src="../../brand/mark.svg" alt="" width="40" height="40">
+      <div><p>Herald est open source, sous licence MIT. © Felipe Bossolani.</p><p>Ce site ne dépose aucun cookie, n’a aucune mesure d’audience et ne charge rien depuis d’autres serveurs.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Code source sur GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

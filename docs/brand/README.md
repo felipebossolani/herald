@@ -137,6 +137,38 @@ Each language was written on its own, not translated from the other. ★ marks t
 | | Bom dia. Eis as notícias. | Cada notícia uma vez, com a fonte do lado. |
 | | Sua manhã, anunciada. | Fato primeiro, opinião nenhuma. |
 
+**Español**
+
+| | Headline | Tagline |
+|---|---|---|
+| ★ | Lo esencial, antes del primer café. | Herald lee cientos de fuentes para que tú leas una sola página. |
+| | Las noticias, antes de que se enfríe el café. | Cada noticia una vez, con sus fuentes al lado. |
+| | Lo que importa, antes del café. | Una sola página cada mañana, con las fuentes a la vista. |
+
+**Français**
+
+| | Headline | Tagline |
+|---|---|---|
+| ★ | L’essentiel, avant que le café refroidisse. | Herald lit des centaines de sources pour que vous n’ayez qu’une page à lire. |
+| | L’actualité, le temps d’un café. | Chaque information une fois, sa source à côté. |
+| | Ce qui s’est passé pendant votre sommeil. | Les faits du jour, sans le bruit. |
+
+**Italiano**
+
+| | Headline | Tagline |
+|---|---|---|
+| ★ | Le notizie, il tempo di un caffè. | Herald legge centinaia di fonti, a te basta una pagina. |
+| | Quello che conta, prima del caffè. | Ogni notizia una volta sola, con la sua fonte accanto. |
+| | Buongiorno. Ecco le notizie. | Prima i fatti, il rumore resta fuori. |
+
+**Deutsch**
+
+| | Headline | Tagline |
+|---|---|---|
+| ★ | Das Wichtigste, bevor der Kaffee kalt wird. | Herald liest Hunderte Quellen, damit Sie nur eine Seite lesen. |
+| | Die Welt am Morgen, auf einer Seite. | Jede Meldung einmal, mit ihren Quellen. |
+| | Was geschah, während Sie schliefen. | Ein tägliches Briefing: die Fakten, ohne das Rauschen. |
+
 ## Voice and tone
 
 Herald speaks like a good morning editor: brief, factual, calm, a little warm.
