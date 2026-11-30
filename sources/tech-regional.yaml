@@ -1,0 +1,1047 @@
+- id: maddyness
+  name: Maddyness
+  site: https://www.maddyness.com
+  type: rss
+  feed_url: https://www.maddyness.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: FR
+  route:
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: frenchweb
+  name: FrenchWeb
+  site: https://www.frenchweb.fr
+  type: rss
+  feed_url: https://www.frenchweb.fr/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: FR
+  route:
+  - startups-vc
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: journal-du-net
+  name: Journal du Net
+  site: https://www.journaldunet.com
+  type: rss
+  feed_url: https://www.journaldunet.com/rss/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: FR
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: numerama
+  name: Numerama
+  site: https://www.numerama.com
+  type: rss
+  feed_url: https://www.numerama.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: FR
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: 01net
+  name: 01net
+  site: https://www.01net.com
+  type: rss
+  feed_url: https://www.01net.com/actualites/feed/
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: fr
+  country: FR
+  route:
+  - global-tech-ai
+  options:
+    feed_candidates:
+    - https://www.01net.com/actualites/feed/
+    - https://www.01net.com/feed/
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: silicon-fr
+  name: Silicon.fr
+  site: https://www.silicon.fr
+  type: rss
+  feed_url: https://www.silicon.fr/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: FR
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: usine-digitale
+  name: L'Usine Digitale
+  site: https://www.usine-digitale.fr
+  type: rss
+  feed_url: https://www.usine-digitale.fr/rss
+  status: blocked
+  tier: 2
+  paywall: true
+  lang: fr
+  country: FR
+  route:
+  - global-tech-ai
+  - startups-vc
+  options:
+    feed_candidates:
+    - https://www.usine-digitale.fr/rss
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: deutsche-startups
+  name: deutsche-startups.de
+  site: https://www.deutsche-startups.de
+  type: rss
+  feed_url: https://www.deutsche-startups.de/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: de
+  country: DE
+  route:
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: t3n
+  name: t3n
+  site: https://t3n.de
+  type: rss
+  feed_url: https://t3n.de/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: de
+  country: DE
+  route:
+  - global-tech-ai
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: heise-online
+  name: heise online
+  site: https://www.heise.de
+  type: rss
+  feed_url: https://www.heise.de/rss/heise-atom.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: de
+  country: DE
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: golem
+  name: Golem.de
+  site: https://www.golem.de
+  type: rss
+  feed_url: https://rss.golem.de/rss.php?feed=ATOM1.0
+  status: ok
+  tier: 2
+  paywall: false
+  lang: de
+  country: DE
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: netzpolitik
+  name: netzpolitik.org
+  site: https://netzpolitik.org
+  type: rss
+  feed_url: https://netzpolitik.org/feed/
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: de
+  country: DE
+  route:
+  - global-tech-ai
+  options:
+    feed_candidates:
+    - https://netzpolitik.org/feed/
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: trending-topics
+  name: Trending Topics
+  site: https://www.trendingtopics.eu
+  type: rss
+  feed_url: https://www.trendingtopics.eu/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: de
+  country: AT
+  route:
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: startupticker
+  name: Startupticker.ch
+  site: https://www.startupticker.ch
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: en
+  country: CH
+  route:
+  - startups-vc
+  options:
+    feed_candidates:
+    - https://www.startupticker.ch/en/rss
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: tweakers
+  name: Tweakers
+  site: https://tweakers.net
+  type: rss
+  feed_url: https://tweakers.net/feeds/mixed.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: nl
+  country: NL
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: emerce
+  name: Emerce
+  site: https://www.emerce.nl
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: nl
+  country: NL
+  route:
+  - global-tech-ai
+  - startups-vc
+  options:
+    feed_candidates:
+    - https://www.emerce.nl/rss
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: silicon-canals
+  name: Silicon Canals
+  site: https://siliconcanals.com
+  type: rss
+  feed_url: https://siliconcanals.com/feed/
+  status: dead
+  tier: 2
+  paywall: false
+  lang: en
+  country: NL
+  route:
+  - startups-vc
+  options:
+    feed_candidates:
+    - https://siliconcanals.com/feed/
+  checked_at: '2026-11-30'
+  last_item_at: '2026-09-22'
+  note: 'stale feed: newest item 2026-09-22'
+- id: data-news
+  name: Data News
+  site: https://datanews.knack.be
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: nl
+  country: BE
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  note: site HTTP 405
+- id: techzine
+  name: Techzine
+  site: https://www.techzine.eu
+  type: rss
+  feed_url: https://www.techzine.eu/feed/
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  country: NL
+  route:
+  - global-tech-ai
+  options:
+    feed_candidates:
+    - https://www.techzine.eu/feed/
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: arcticstartup
+  name: ArcticStartup
+  site: https://arcticstartup.com
+  type: rss
+  feed_url: https://arcticstartup.com/feed/
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: FI
+  route:
+  - startups-vc
+  options:
+    feed_candidates:
+    - https://arcticstartup.com/feed/
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: breakit
+  name: Breakit
+  site: https://www.breakit.se
+  type: rss
+  feed_url: https://www.breakit.se/feed/artiklar
+  status: ok
+  tier: 2
+  paywall: true
+  lang: sv
+  country: SE
+  route:
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: kode24
+  name: kode24
+  site: https://www.kode24.no
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: 'no'
+  country: 'NO'
+  route:
+  - global-tech-ai
+  options:
+    feed_candidates:
+    - https://www.kode24.no/rss
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: shifter-no
+  name: Shifter
+  site: https://www.shifter.no
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: 'no'
+  country: 'NO'
+  route:
+  - startups-vc
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: version2
+  name: Version2
+  site: https://www.version2.dk
+  type: rss
+  feed_url: https://www.version2.dk/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: da
+  country: DK
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: ny-teknik
+  name: Ny Teknik
+  site: https://www.nyteknik.se
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: true
+  lang: sv
+  country: SE
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: startupitalia
+  name: StartupItalia
+  site: https://startupitalia.eu
+  type: rss
+  feed_url: https://startupitalia.eu/feed
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: it
+  country: IT
+  route:
+  - startups-vc
+  options:
+    feed_candidates:
+    - https://startupitalia.eu/feed
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: economyup
+  name: EconomyUp
+  site: https://www.economyup.it
+  type: rss
+  feed_url: https://www.economyup.it/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: it
+  country: IT
+  route:
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: wired-italia
+  name: Wired Italia
+  site: https://www.wired.it
+  type: rss
+  feed_url: https://www.wired.it/feed/rss
+  status: dead
+  tier: 2
+  paywall: false
+  lang: it
+  country: IT
+  route:
+  - global-tech-ai
+  options:
+    feed_candidates:
+    - https://www.wired.it/feed/rss
+  checked_at: '2026-11-30'
+  last_item_at: '2026-07-01'
+  note: 'stale feed: newest item 2026-07-01'
+- id: el-referente
+  name: El Referente
+  site: https://www.elreferente.es
+  type: rss
+  feed_url: https://www.elreferente.es/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: hipertextual
+  name: Hipertextual
+  site: https://hipertextual.com
+  type: rss
+  feed_url: https://hipertextual.com/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: genbeta
+  name: Genbeta
+  site: https://www.genbeta.com
+  type: rss
+  feed_url: https://www.genbeta.com/feedburner.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: es
+  country: ES
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: shifter-pt
+  name: Shifter
+  site: https://shifter.pt
+  type: rss
+  feed_url: https://shifter.pt/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-PT
+  country: PT
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-25'
+- id: pplware
+  name: Pplware
+  site: https://pplware.sapo.pt
+  type: rss
+  feed_url: https://pplware.sapo.pt/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-PT
+  country: PT
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: spidersweb
+  name: Spider's Web
+  site: https://spidersweb.pl
+  type: rss
+  feed_url: https://spidersweb.pl/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pl
+  country: PL
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: antyweb
+  name: Antyweb
+  site: https://antyweb.pl
+  type: rss
+  feed_url: https://antyweb.pl/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pl
+  country: PL
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: mamstartup
+  name: MamStartup
+  site: https://mamstartup.pl
+  type: rss
+  feed_url: https://mamstartup.pl/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pl
+  country: PL
+  route:
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: czechcrunch
+  name: CzechCrunch
+  site: https://cc.cz
+  type: rss
+  feed_url: https://cc.cz/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: cs
+  country: CZ
+  route:
+  - startups-vc
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: lupa-cz
+  name: Lupa.cz
+  site: https://www.lupa.cz
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: cs
+  country: CZ
+  route:
+  - global-tech-ai
+  options:
+    feed_candidates:
+    - https://www.lupa.cz/rss/clanky/
+  checked_at: '2026-11-30'
+  note: site HTTP 446
+- id: start-up-ro
+  name: start-up.ro
+  site: https://www.start-up.ro
+  type: rss
+  feed_url: https://www.start-up.ro/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ro
+  country: RO
+  route:
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: computer-weekly
+  name: Computer Weekly
+  site: https://www.computerweekly.com
+  type: rss
+  feed_url: https://www.computerweekly.com/rss/All-Computer-Weekly-content.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: businesscloud
+  name: BusinessCloud
+  site: https://businesscloud.co.uk
+  type: rss
+  feed_url: https://businesscloud.co.uk/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: computing-uk
+  name: Computing
+  site: https://www.computing.co.uk
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: fayerwayer
+  name: FayerWayer
+  site: https://www.fayerwayer.com
+  type: rss
+  feed_url: https://www.fayerwayer.com/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: es
+  country: CL
+  route:
+  - latam-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: iproup
+  name: iProUP
+  site: https://www.iproup.com
+  type: rss
+  feed_url: https://www.iproup.com/rss/home
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: AR
+  route:
+  - latam-tech
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: infotechnology
+  name: Infotechnology
+  site: https://www.infotechnology.com
+  type: rss
+  status: dead
+  tier: 3
+  paywall: false
+  lang: es
+  country: AR
+  route:
+  - latam-tech
+  checked_at: '2026-11-30'
+  note: 'site unreachable: ConnectError'
+- id: redusers
+  name: RedUSERS
+  site: https://www.redusers.com
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: es
+  country: AR
+  route:
+  - latam-tech
+  options:
+    feed_candidates:
+    - https://www.redusers.com/noticias/feed/
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: impacto-tic
+  name: Impacto TIC
+  site: https://impactotic.co
+  type: rss
+  feed_url: https://impactotic.co/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: es
+  country: CO
+  route:
+  - latam-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: enter-co
+  name: ENTER.CO
+  site: https://www.enter.co
+  type: rss
+  feed_url: https://www.enter.co/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: es
+  country: CO
+  route:
+  - latam-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: pisapapeles
+  name: Pisapapeles
+  site: https://pisapapeles.net
+  type: rss
+  feed_url: https://pisapapeles.net/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: startupeable
+  name: Startupeable
+  site: https://startupeable.com
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: es
+  route:
+  - latam-tech
+  - startups-vc
+  options:
+    feed_candidates:
+    - https://startupeable.com/feed/
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: emprendedores-news
+  name: Emprendedores News
+  site: https://emprendedoresnews.com
+  type: rss
+  feed_url: https://emprendedoresnews.com/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: es
+  country: AR
+  route:
+  - latam-tech
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-29'
+- id: tekiosmag
+  name: TekiosMag
+  site: https://tekiosmag.com
+  type: rss
+  feed_url: https://tekiosmag.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: es
+  country: CO
+  route:
+  - latam-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: trendtic
+  name: TrendTIC
+  site: https://www.trendtic.cl
+  type: rss
+  feed_url: https://www.trendtic.cl/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: es
+  country: CL
+  route:
+  - latam-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: ecosistema-startup
+  name: Ecosistema Startup
+  site: https://ecosistemastartup.com
+  type: rss
+  feed_url: https://ecosistemastartup.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: es
+  route:
+  - latam-tech
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: betakit
+  name: BetaKit
+  site: https://betakit.com
+  type: rss
+  feed_url: https://betakit.com/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - startups-vc
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: the-logic
+  name: The Logic
+  site: https://thelogic.co
+  type: rss
+  feed_url: https://thelogic.co/feed/
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: CA
+  route:
+  - startups-vc
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: mobilesyrup
+  name: MobileSyrup
+  site: https://mobilesyrup.com
+  type: rss
+  feed_url: https://mobilesyrup.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - global-tech-ai
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: it-world-canada
+  name: IT World Canada
+  site: https://www.itworldcanada.com
+  type: rss
+  feed_url: https://www.itworldcanada.com/feed
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - global-tech-ai
+  options:
+    feed_candidates:
+    - https://www.itworldcanada.com/feed
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: techcouver
+  name: Techcouver
+  site: https://techcouver.com
+  type: rss
+  feed_url: https://techcouver.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: canadian-startup-news
+  name: Canadian Startup News
+  site: https://canadianstartupnews.com
+  type: rss
+  status: dead
+  tier: 3
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - startups-vc
+  options:
+    feed_candidates:
+    - https://canadianstartupnews.com/feed/
+  checked_at: '2026-11-30'
+  note: 'site unreachable: ConnectError'
+- id: smartcompany
+  name: SmartCompany
+  site: https://www.smartcompany.com.au
+  type: rss
+  feed_url: https://www.smartcompany.com.au/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - apac-tech
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: startup-daily
+  name: Startup Daily
+  site: https://www.startupdaily.net
+  type: rss
+  feed_url: https://www.startupdaily.net/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - apac-tech
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: itnews-au
+  name: iTnews
+  site: https://www.itnews.com.au
+  type: rss
+  feed_url: https://www.itnews.com.au/RSS/rss.ashx
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - apac-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: innovationaus
+  name: InnovationAus
+  site: https://www.innovationaus.com
+  type: rss
+  feed_url: https://www.innovationaus.com/feed/
+  status: blocked
+  tier: 2
+  paywall: true
+  lang: en
+  country: AU
+  route:
+  - apac-tech
+  options:
+    feed_candidates:
+    - https://www.innovationaus.com/feed/
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: information-age
+  name: Information Age (ACS)
+  site: https://ia.acs.org.au
+  type: rss
+  feed_url: https://ia.acs.org.au/articles.rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - apac-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: itbrief-au
+  name: IT Brief Australia
+  site: https://itbrief.com.au
+  type: rss
+  feed_url: https://itbrief.com.au/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - apac-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: cut-through-venture
+  name: Cut Through Venture
+  site: https://www.cutthrough.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - apac-tech
+  - startups-vc
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: idealog
+  name: Idealog
+  site: https://www.idealog.co.nz
+  type: rss
+  feed_url: https://www.idealog.co.nz/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: NZ
+  route:
+  - apac-tech
+  - startups-vc
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: itbrief-nz
+  name: IT Brief New Zealand
+  site: https://itbrief.co.nz
+  type: rss
+  feed_url: https://itbrief.co.nz/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: NZ
+  route:
+  - apac-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: reseller-news-nz
+  name: Reseller News
+  site: https://www.reseller.co.nz
+  type: rss
+  feed_url: https://www.reseller.co.nz/feed/
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  country: NZ
+  route:
+  - apac-tech
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: nzherald-tech
+  name: NZ Herald technology
+  site: https://www.nzherald.co.nz/business/technology/
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: en
+  country: NZ
+  route:
+  - apac-tech
+  checked_at: '2026-11-30'
+  note: site HTTP 404
