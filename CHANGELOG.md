@@ -93,6 +93,9 @@ job on your own machine.
 - `herald notify preview` prints the exact requests (or emails) each channel would send for the
   latest briefing, a bundled sample (`--sample`) or the failure alert (`--alert`), with secrets
   redacted and phone numbers, chat ids and addresses masked. Nothing leaves the machine.
+- `herald notify send` delivers the same selection for real (exit 1 on a failed delivery), and
+  `scripts/e2e-local.sh` checks email, Matrix, ntfy and both signed webhooks end to end against
+  local stand-ins (`docker-compose.e2e.yml`). The v1 checklist is `docs/release-checklist.md`.
 - MCP server (`herald-mcp`) with tools for bots (briefing, history search, categories) and for
   agents (each pipeline stage); stdio, or streamable HTTP with a bearer token.
 

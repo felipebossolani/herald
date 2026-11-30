@@ -206,6 +206,11 @@ would send before you open a vendor account. Without `--sample` it reads
 `data/briefings/<date>.<lang>.md` (`--date`, default the latest), the stories of that day's run
 and a read-only copy of your subscribers; nothing is written. `--sample` ignores `--date`.
 
+`herald notify send` takes the same options and delivers for real, printing only the outcome of
+each delivery (exit code 1 when one fails). With `--sample` it sends the sample briefing but never
+sample subscribers: recipients come from your store, so use a throwaway `--data-dir` for a test.
+The per-channel steps for a release are in [`docs/release-checklist.md`](docs/release-checklist.md).
+
 ### Telegram in five minutes
 
 1. In Telegram, message **@BotFather**, send `/newbot` and pick a name. It replies with a token
@@ -754,6 +759,7 @@ herald sources health [--runs 14] [--apply]                  # flaky vs dead sou
 herald subscribers add|confirm|unsubscribe|list|export|delete|prune [EMAIL|TOKEN|telegram:CHAT_ID]
 herald bot telegram                                          # Telegram bot for subscribers (long polling)
 herald notify preview [--channel TYPE] [--date YYYY-MM-DD] [--lang L] [--sample] [--alert]  # what each channel would send, offline
+herald notify send [--channel TYPE] [--date YYYY-MM-DD] [--lang L] [--sample] [--alert]     # send it for real (release checks)
 herald dev sink [--port 8787] [--secret S | --standard-webhooks-secret S | --token T] [--out DIR]  # local webhook receiver
 ```
 
@@ -1036,6 +1042,15 @@ uv sync
 uv run pytest -q
 uv run ruff check src tests && uv run ruff format src tests
 ```
+
+**End-to-end tests (local).** `scripts/e2e-local.sh <channel|all>` starts local stand-ins from
+`docker-compose.e2e.yml` (Mailpit, a Conduit Matrix homeserver, a self-hosted ntfy server and
+`herald dev sink` with HMAC and Standard Webhooks secrets). For each channel (`email`, `matrix`,
+`ntfy`, `webhook-hmac`, `webhook-standard-webhooks`) it runs `herald notify send --sample` with
+only that notifier enabled, checks the delivery through the stand-in's API and prints PASS or
+FAIL. It needs Docker, `curl` and `openssl`, binds to 127.0.0.1 only, cleans up after itself and never runs
+in CI. Channels that need real accounts are listed in
+[`docs/release-checklist.md`](docs/release-checklist.md).
 
 **New source type:** subclass `herald.sources.base.Source`, set `type`, implement
 `async fetch(since) -> list[Item]`, decorate it with `@register` and add a fixture-based test.

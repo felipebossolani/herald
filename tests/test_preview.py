@@ -224,3 +224,47 @@ def test_Should_ExitZero_When_PreviewingFromTheCli(tmp_path, monkeypatch, capsys
     assert "POST https://slack-webhook-url.example.net/***" in capsys.readouterr().out
     assert main([*argv, "--channel", "pigeon"]) == 2
     assert main(["--config", str(path), "--data-dir", data, "notify", "preview"]) == 2
+
+
+class FakeSMTP:
+    """Our own stand-in for the SMTP connection a live send opens."""
+
+    sent: list = []
+
+    def send_message(self, msg, *args, **kwargs):
+        FakeSMTP.sent.append(msg)
+        return {}
+
+    def quit(self):
+        pass
+
+
+async def test_Should_SendToStoredSubscribersOnly_When_LiveWithTheSample(tmp_path, monkeypatch):
+    from herald.notify.email import EmailNotifier
+
+    cfg, _ = sample_config(tmp_path, monkeypatch, enable=False)
+    seed_store(tmp_path / "data")
+    FakeSMTP.sent = []
+    monkeypatch.setattr(EmailNotifier, "connect", staticmethod(lambda conf: FakeSMTP()))
+    lines: list[str] = []
+
+    recorder = await preview(cfg, sample=True, channel="email", live=True, out=lines.append)
+
+    assert [str(m["To"]) for m in FakeSMTP.sent] == ["ana@example.org"]  # no sample readers
+    assert "Copom" in FakeSMTP.sent[0].get_body(("plain",)).get_content()  # sample briefing
+    assert recorder.requests == [] and [r.ok for r in recorder.results] == [True]
+    assert "delivering for real" in lines[0] and "\n-> ok: 1 emails" in lines
+
+
+def test_Should_ExitOne_When_ALiveSendFails(tmp_path, monkeypatch, capsys):
+    sample_config(tmp_path, monkeypatch, enable=False)
+    raw = json.loads(EXAMPLE.read_text())
+    raw["profiles"] = {**raw.get("profiles", {}), "dir": str(ROOT / "profiles")}
+    matrix = next(c for c in raw["notifiers"] if c["type"] == "matrix")
+    matrix["room_id"] = "#alias:matrix.org"  # refused before any request is made
+    path = tmp_path / "config.json"
+    path.write_text(json.dumps(raw))
+    argv = ["--config", str(path), "--data-dir", str(tmp_path / "data"), "notify", "send"]
+
+    assert main([*argv, "--sample", "--channel", "matrix"]) == 1
+    assert "-> failed: room_id must be a room ID" in capsys.readouterr().out

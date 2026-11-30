@@ -211,6 +211,12 @@ qualquer outro canal enviaria antes de abrir conta no fornecedor. Sem `--sample`
 daquele dia e uma cópia somente leitura dos seus assinantes; nada é gravado. `--sample` ignora
 `--date`.
 
+`herald notify send` aceita as mesmas opções e entrega de verdade, mostrando só o resultado de
+cada entrega (código de saída 1 quando alguma falha). Com `--sample` ele envia o briefing de
+exemplo, mas nunca assinantes de exemplo: os destinatários vêm do seu banco, então use um
+`--data-dir` descartável para testar. Os passos por canal para um lançamento estão em
+[`docs/release-checklist.md`](docs/release-checklist.md).
+
 ### Telegram em cinco minutos
 
 1. No Telegram, fale com o **@BotFather**, mande `/newbot` e escolha um nome. Ele responde com
@@ -774,6 +780,7 @@ herald sources health [--runs 14] [--apply]                  # instáveis vs mor
 herald subscribers add|confirm|unsubscribe|list|export|delete|prune [EMAIL|TOKEN|telegram:CHAT_ID]
 herald bot telegram                                          # bot do Telegram para assinantes (long polling)
 herald notify preview [--channel TYPE] [--date YYYY-MM-DD] [--lang L] [--sample] [--alert]  # o que cada canal enviaria, sem rede
+herald notify send [--channel TYPE] [--date YYYY-MM-DD] [--lang L] [--sample] [--alert]     # envia de verdade (checagens de lançamento)
 herald dev sink [--port 8787] [--secret S | --standard-webhooks-secret S | --token T] [--out DIR]  # receptor local de webhook
 ```
 
@@ -1059,6 +1066,15 @@ uv sync
 uv run pytest -q
 uv run ruff check src tests && uv run ruff format src tests
 ```
+
+**Testes de ponta a ponta (locais).** `scripts/e2e-local.sh <channel|all>` sobe substitutos
+locais a partir do `docker-compose.e2e.yml` (Mailpit, um homeserver Matrix Conduit, um servidor
+ntfy próprio e o `herald dev sink` com segredos HMAC e Standard Webhooks). Para cada canal
+(`email`, `matrix`, `ntfy`, `webhook-hmac`, `webhook-standard-webhooks`) ele roda
+`herald notify send --sample` com só aquele canal habilitado, confere a entrega pela API do
+substituto e mostra PASS ou FAIL. Ele precisa de Docker, `curl` e `openssl`, escuta só em 127.0.0.1, limpa
+tudo ao terminar e nunca roda na CI. Os canais que exigem contas reais estão listados em
+[`docs/release-checklist.md`](docs/release-checklist.md).
 
 **Novo tipo de fonte:** crie uma subclasse de `herald.sources.base.Source`, defina `type`,
 implemente `async fetch(since) -> list[Item]`, decore com `@register` e adicione um teste com

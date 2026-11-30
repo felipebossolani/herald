@@ -1,0 +1,13 @@
+{
+  "data_dir": "/app/data",
+  "notifiers": [
+    {
+      "type": "webhook",
+      "enabled": true,
+      "name": "e2e-hmac",
+      "languages": ["pt-BR"],
+      "url": "http://sink-hmac:8787/",
+      "auth": { "type": "hmac", "secret": "${E2E_HMAC_SECRET}" }
+    }
+  ]
+}

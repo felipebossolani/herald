@@ -1,0 +1,16 @@
+{
+  "data_dir": "/app/data",
+  "notifiers": [
+    {
+      "type": "email",
+      "enabled": true,
+      "languages": ["pt-BR"],
+      "transport": "smtp",
+      "smtp_host": "mailpit",
+      "smtp_port": 1025,
+      "starttls": false,
+      "from": "Herald <herald@example.com>",
+      "unsubscribe_base_url": "https://example.com/unsubscribe"
+    }
+  ]
+}
