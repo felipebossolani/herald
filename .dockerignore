@@ -6,6 +6,7 @@ data
 docs
 !docs/brand
 !docs/schemas
+!docs/integrations
 __pycache__
 .pytest_cache
 .ruff_cache
