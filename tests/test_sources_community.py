@@ -157,7 +157,8 @@ def test_Should_UseDomainAsOutletAndDropOld_When_ParsingGdelt(ctx):
     src = GdeltSource(
         spec("gd", type="gdelt", lang="pt-BR", options={"sourcecountry": "BR"}), ctx.fetcher
     )
-    items = src.parse(data, NOW - timedelta(hours=24))
+    recorded_at = datetime(2026, 11, 29, 16, 0, tzinfo=UTC)  # fixture seendates are fixed
+    items = src.parse(data, recorded_at - timedelta(hours=24))
     assert len(items) == 2
     assert items[0].source_name == "exemplo-noticias.com.br (GDELT)"
 
