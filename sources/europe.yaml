@@ -1430,7 +1430,7 @@
   site: https://www.pravda.com.ua/eng
   type: rss
   feed_url: https://www.pravda.com.ua/eng/rss/
-  status: dead
+  status: blocked
   tier: 2
   paywall: false
   lang: en
@@ -1526,7 +1526,7 @@
   site: https://www.eu-startups.com
   type: rss
   feed_url: https://www.eu-startups.com/feed/
-  status: dead
+  status: blocked
   tier: 2
   paywall: false
   lang: en
