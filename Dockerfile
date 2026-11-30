@@ -22,6 +22,7 @@ RUN uv sync --frozen --no-dev --extra embed
 FROM base AS test
 RUN uv sync --frozen --extra embed
 COPY tests ./tests
+COPY docs/brand ./docs/brand
 CMD ["sh", "-c", "uv run --no-sync ruff check src tests && uv run --no-sync ruff format --check src tests && uv run --no-sync pytest -q"]
 
 FROM base AS runtime
