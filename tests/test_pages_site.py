@@ -1,0 +1,151 @@
+"""The GitHub Pages site under site/: both languages, working links, metadata, no tracking."""
+
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
+BRAND = ROOT / "docs" / "brand"  # copied to brand/ in the Pages artifact by pages.yml
+PAGES = ["", "story/", "how-it-works/", "get-started/"]
+LANGS = {"en": "", "pt-BR": "pt/"}
+TRACKERS = [
+    "google-analytics.com",
+    "googletagmanager.com",
+    "doubleclick.net",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "facebook.net",
+    "connect.facebook",
+    "hotjar",
+    "plausible.io",
+    "segment.com",
+    "segment.io",
+    "mixpanel",
+    "clarity.ms",
+    "cloudflareinsights",
+    "umami",
+    "matomo",
+    "posthog",
+]
+
+
+class Page(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.lang = ""
+        self.title = ""
+        self.meta: dict[str, str] = {}
+        self.links: list[tuple[str, str, str]] = []  # (tag, rel, url)
+        self.switch: dict[str, str] = {}  # hreflang -> href inside ul.lang
+        self.scripts = 0
+        self._in_title = False
+        self._in_switch = False
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "html":
+            self.lang = a.get("lang", "")
+        elif tag == "title":
+            self._in_title = True
+        elif tag == "meta":
+            key = a.get("property") or a.get("name")
+            if key:
+                self.meta[key] = a.get("content", "")
+        elif tag == "ul" and "lang" in a.get("class", "").split():
+            self._in_switch = True
+        elif tag == "script":
+            self.scripts += 1
+        if tag == "a" and self._in_switch and a.get("hreflang"):
+            self.switch[a["hreflang"]] = a["href"]
+        for attr in ("href", "src"):
+            if a.get(attr):
+                self.links.append((tag, a.get("rel") or "", a[attr]))
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self._in_title = False
+        elif tag == "ul":
+            self._in_switch = False
+
+    def handle_data(self, data):
+        if self._in_title:
+            self.title += data
+
+
+def parse(path: Path) -> Page:
+    p = Page()
+    p.feed(path.read_text(encoding="utf-8"))
+    return p
+
+
+def page_file(lang: str, page: str) -> Path:
+    return SITE / LANGS[lang] / page / "index.html"
+
+
+def resolve(source: Path, url: str) -> Path:
+    target = (source.parent / urlsplit(url).path).resolve()
+    rel = target.relative_to(SITE.resolve()) if target.is_relative_to(SITE.resolve()) else None
+    if rel is not None and rel.parts and rel.parts[0] == "brand":
+        target = BRAND.joinpath(*rel.parts[1:])
+    return target / "index.html" if url.endswith("/") or target.is_dir() else target
+
+
+ALL = [(lang, page) for lang in LANGS for page in PAGES]
+
+
+@pytest.mark.parametrize(("lang", "page"), ALL)
+def test_Should_ExistInBothLanguages_When_SiteIsBuilt(lang, page):
+    assert page_file(lang, page).is_file()
+    assert parse(page_file(lang, page)).lang == lang
+
+
+@pytest.mark.parametrize(("lang", "page"), ALL)
+def test_Should_HaveTitleDescriptionAndOpenGraph_When_PageIsShared(lang, page):
+    p = parse(page_file(lang, page))
+    assert p.title.strip()
+    assert len(p.meta.get("description", "")) > 50
+    for key in ("og:title", "og:description", "og:url", "og:image", "og:type", "og:locale"):
+        assert p.meta.get(key), key
+    assert p.meta["og:image"].startswith("https://")
+    assert p.meta["og:locale"] == {"en": "en_US", "pt-BR": "pt_BR"}[lang]
+
+
+@pytest.mark.parametrize(("lang", "page"), ALL)
+def test_Should_SwitchToTheSamePageInTheOtherLanguage_When_LanguageLinkIsFollowed(lang, page):
+    source = page_file(lang, page)
+    switch = parse(source).switch
+    assert set(switch) == set(LANGS)
+    for other in LANGS:
+        assert resolve(source, switch[other]) == page_file(other, page).resolve()
+
+
+@pytest.mark.parametrize(("lang", "page"), ALL)
+def test_Should_ResolveEveryInternalLink_When_PageIsServed(lang, page):
+    source = page_file(lang, page)
+    for _, _, url in parse(source).links:
+        parts = urlsplit(url)
+        if parts.scheme or url.startswith("#"):
+            continue
+        assert resolve(source, url).is_file(), f"{source.relative_to(SITE)}: {url}"
+
+
+def test_Should_LoadNothingFromOtherHosts_When_PageIsOpened():
+    for source in sorted(SITE.rglob("*.html")):
+        p = parse(source)
+        assert p.scripts == 0, source  # no JavaScript at all
+        for tag, rel, url in p.links:
+            if tag != "a" and rel not in {"canonical", "alternate"}:  # loaded: local only
+                assert not urlsplit(url).scheme, f"{source}: {url}"
+
+
+def test_Should_ContainNoTrackerHosts_When_AnyFileIsScanned():
+    for source in sorted(SITE.rglob("*")):
+        if source.suffix not in {".html", ".css"}:
+            continue
+        text = source.read_text(encoding="utf-8").lower()
+        for host in TRACKERS:
+            assert host not in text, f"{source}: {host}"
+        assert "document.cookie" not in text and "localstorage" not in text

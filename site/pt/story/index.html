@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A história · Herald</title>
+  <meta name="description" content="Por que o Herald existe e as regras que ele segue: respeito a quem publica, privacidade por padrão, sua máquina e sua assinatura de IA.">
+  <link rel="canonical" href="https://felipebossolani.github.io/herald/pt/story/">
+  <link rel="alternate" hreflang="en" href="https://felipebossolani.github.io/herald/story/">
+  <link rel="alternate" hreflang="pt-BR" href="https://felipebossolani.github.io/herald/pt/story/">
+  <link rel="alternate" hreflang="x-default" href="https://felipebossolani.github.io/herald/story/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="A história · Herald">
+  <meta property="og:description" content="Por que o Herald existe e as regras que ele segue: respeito a quem publica, privacidade por padrão, sua máquina e sua assinatura de IA.">
+  <meta property="og:url" content="https://felipebossolani.github.io/herald/pt/story/">
+  <meta property="og:image" content="https://felipebossolani.github.io/herald/social-card.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Herald: o que importa, antes do primeiro café.">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="../../brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Briefing diário · Português e inglês · Código aberto</span>
+      <ul class="lang" aria-label="Idioma">
+        <li><a href="../../story/" hreflang="en" lang="en">English</a></li>
+        <li><a href="../../pt/story/" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português</a></li>
+      </ul>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="../../pt/"><img src="../../brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Seções">
+      <ul class="sections">
+      <li><a href="../../pt/">Início</a></li>
+      <li><a href="../../pt/story/" aria-current="page">A história</a></li>
+      <li><a href="../../pt/how-it-works/">Como funciona</a></li>
+      <li><a href="../../pt/get-started/">Comece</a></li>
+      </ul>
+    </nav>
+    <main id="main">
+      <header class="article-head">
+        <p class="kicker">A história</p>
+        <h1>Uma voz na praça, uma vez por manhã.</h1>
+        <p class="standfirst">A mesma notícia chega até você vinte vezes por dia. O Herald lê uma vez, fica com os fatos e entrega uma página só, com as fontes junto.</p>
+      </header>
+
+      <div class="with-aside">
+        <div class="prose">
+          <p class="dropcap">Nas cidades antigas, o arauto ia até a praça logo cedo e lia as notícias em voz alta: o que a câmara tinha decidido, quanto custava o trigo, quem estava chegando e quando. Uma voz, uma vez, para todo mundo. Depois cada um seguia o seu dia.</p>
+          <p>Hoje o problema é o contrário. Newsletter, alerta, feed e comunicado oficial chegam todos ao mesmo tempo, e a mesma decisão do Banco Central volta reescrita por cada veículo que a cobre. Quase tudo se repete. Uma parte importa de verdade, e é fácil deixar passar.</p>
+          <p>O Herald é um programa pequeno que faz o trabalho do arauto. Toda manhã ele lê algumas centenas de fontes e descarta a maior parte antes de gastar um único token. Junta a mesma notícia contada por vários veículos, pede a um modelo barato que dê nota ao que sobrou e deixa um modelo forte escrever entradas curtas e factuais em português e em inglês. Quem coloca os links é o código: o modelo nunca escolhe nem inventa uma fonte.</p>
+          <p>Ele é código aberto, roda na sua máquina e usa a IA que você já tem. Estas são as regras que ele segue.</p>
+        </div>
+        <aside class="aside">
+          <p class="pullquote">Cada notícia uma vez, com a fonte do lado.</p>
+          <p>O Herald começa pelo fato: quem, o quê, quanto. Quando nada importante aconteceu, ele diz isso em vez de encher a página.</p>
+        </aside>
+      </div>
+
+      <section class="block" aria-label="Princípios">
+        <ol class="tenets">
+          <li>
+            <div>
+              <h2>Respeito a quem apura a notícia</h2>
+              <ul>
+                <li>Lê o robots.txt a cada redirecionamento, e obedece.</li>
+                <li>Espaça os acessos a cada site e se identifica com um User-Agent claro.</li>
+                <li>Nunca passa de um paywall. Fonte fechada entra só com título, linha fina e metadados, e o briefing avisa.</li>
+                <li>Nunca busca conteúdo por endpoints pagos ou restritos a assinantes, e toda entrada leva de volta a quem publicou.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h2>Privacidade como padrão</h2>
+              <ul>
+                <li>Sem telemetria, sem analytics, sem conta. Este site também não grava cookies.</li>
+                <li>O email só vai para quem confirmou. Sair da lista é um clique; exportar e apagar dados pela LGPD é um comando.</li>
+                <li>Os segredos vêm do seu ambiente e são removidos de erros, relatórios e etapas gravadas.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h2>Roda na sua máquina</h2>
+              <ul>
+                <li>É uma tarefa, não um servidor: cron, systemd, Docker ou GitHub Actions dispara, ele entrega e encerra.</li>
+                <li>O histórico fica num arquivo SQLite local, e os embeddings de texto são calculados ali mesmo.</li>
+                <li>Não existe servidor do Herald para onde mandar nada: ele só conversa com as suas fontes, o seu provedor de IA e os seus canais.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h2>Com a sua assinatura de IA</h2>
+              <ul>
+                <li>Com <code>claude-code</code> ou <code>codex</code>, o Herald roda o CLI original em que você fez login, numa pasta vazia e com todas as ferramentas desligadas. Texto vindo de um feed não consegue fazê-lo agir.</li>
+                <li>Ele nunca lê, guarda nem repassa suas credenciais, e nunca se passa por um cliente oficial.</li>
+                <li>Prefere chave de API, um modelo local pelo Ollama ou nenhum modelo? Os três funcionam.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h2>Fato, com fonte</h2>
+              <ul>
+                <li>Frases curtas e palavras simples. Sem exagero, sem ponto de exclamação, sem adivinhar intenção.</li>
+                <li>Nada vai além do que as fontes dizem, e elas ficam a um clique.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </main>
+    <footer class="colophon">
+      <img src="../../brand/mark.svg" alt="" width="40" height="40">
+      <div><p>O Herald é código aberto, sob a licença MIT. © Felipe Bossolani.</p><p>Este site não grava cookies, não tem analytics e não carrega nada de outros servidores.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Código no GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

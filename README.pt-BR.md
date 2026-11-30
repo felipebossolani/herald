@@ -10,7 +10,7 @@ Brasil, com cobertura completa de EUA, Europa e mundo: tecnologia, IA, fintech, 
 pagamento, cripto, mercados, economia, política, regulação e esportes. Você escolhe as categorias
 que quer acompanhar. Cada edição sai em português e em inglês.
 
-🇺🇸 [Read in English](README.md)
+🇺🇸 [Read in English](README.md) · Site: [felipebossolani.github.io/herald/pt](https://felipebossolani.github.io/herald/pt/)
 
 O Herald lê algumas centenas de fontes: sites de notícia, newsletters e dados oficiais de BCB,
 IBGE, CVM, SEC, Fed e outros. Ele descarta a maior parte sem gastar um token, junta a mesma
@@ -429,6 +429,11 @@ o leitor não vê dias antigos como novos. A pasta também ganha um `.nojekyll`:
 de um deploy por branch do GitHub Pages, o Pages serve os arquivos como estão, em vez de
 renderizar os `.md` por cima das páginas `.html` (se a origem for uma pasta acima, como `/docs`,
 coloque um `.nojekyll` lá). O workflow diário do GitHub Actions faz o commit da pasta.
+
+**GitHub Pages.** O `.github/workflows/pages.yml` publica o site do projeto (`site/`), os
+arquivos da marca e o `docs/briefings` (como `briefings/`) a cada push na `main` que mexa neles
+e depois de cada execução diária. Ative uma vez em Settings → Pages → Source: "GitHub
+Actions" e defina `base_url` como `https://<usuario>.github.io/<repo>/briefings`.
 
 ## 4. Agende
 
