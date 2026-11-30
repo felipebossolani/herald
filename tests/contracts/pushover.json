@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/felipebossolani/herald/tests/contracts/pushover.json",
+  "$comment": "Form fields of POST https://api.pushover.net/1/messages.json (application/x-www-form-urlencoded; the fake decodes them into this object). Sources: https://pushover.net/api#messages (token, user, message required; title, url, url_title, priority, device, sound optional) ; https://pushover.net/api#limits (message 1024 characters, title 250, url 512, url_title 100) ; https://pushover.net/api#priority (-2..2; 2 needs retry and expire, which Herald never sends) ; https://pushover.net/api#registration and https://pushover.net/api#identifiers (30 characters of [A-Za-z0-9]) ; https://pushover.net/api#response",
+  "type": "object",
+  "required": ["token", "user", "message"],
+  "additionalProperties": false,
+  "properties": {
+    "token": { "type": "string", "pattern": "^[A-Za-z0-9]{30}$" },
+    "user": { "type": "string", "pattern": "^[A-Za-z0-9]{30}$" },
+    "message": { "type": "string", "minLength": 1, "maxLength": 1024 },
+    "title": { "type": "string", "minLength": 1, "maxLength": 250 },
+    "url": { "type": "string", "pattern": "^https?://", "maxLength": 512 },
+    "url_title": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "priority": { "enum": ["-2", "-1", "0", "1"] },
+    "device": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,25}$" },
+    "sound": { "type": "string", "minLength": 1 }
+  },
+  "dependentRequired": { "url_title": ["url"] }
+}

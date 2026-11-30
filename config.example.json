@@ -169,6 +169,28 @@
       "access_token": "${MATRIX_TOKEN}",
       "room_id": "!abcdefghijklmnop:matrix.org",
       "alerts": true
+    },
+    {
+      "type": "ntfy",
+      "enabled": false,
+      "languages": ["pt-BR"],
+      "server": "https://ntfy.sh",
+      "topic": "${NTFY_TOPIC}",
+      "token": "${NTFY_TOKEN:-}",
+      "priority": 3,
+      "alert_priority": 4,
+      "tags": ["newspaper"],
+      "alerts": true
+    },
+    {
+      "type": "pushover",
+      "enabled": false,
+      "languages": ["pt-BR"],
+      "token": "${PUSHOVER_TOKEN}",
+      "user": "${PUSHOVER_USER}",
+      "priority": 0,
+      "alert_priority": 1,
+      "alerts": true
     }
   ]
 }

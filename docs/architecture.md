@@ -249,7 +249,8 @@ no JavaScript, no web fonts, no third-party requests), `docs/brand` as `brand/` 
 - Published stories go to the history store (powers repeat suppression,
   "previous coverage" and MCP history search).
 - A failed run sends a short operator alert (error, report path, secrets redacted) to the
-  enabled chat notifiers (telegram, slack, discord, matrix) and a `run.failed` event to each webhook
+  enabled chat and push notifiers (telegram, slack, discord, matrix, ntfy, pushover; push at
+  `alert_priority`) and a `run.failed` event to each webhook
   whose `events` include it. Email and WhatsApp only with `"alerts": true`. A WhatsApp alert
   is a text message (delivered only inside the 24-hour window) unless `alert_template` names an
   approved template whose two body variables are the date and the alert text.
@@ -274,6 +275,14 @@ no JavaScript, no web fonts, no third-party requests), `docs/brand` as `brand/` 
   same-text reruns are deduplicated by the homeserver; because of that, timeouts after sending
   are retried too. 429 (Retry-After, else `retry_after_ms`, capped at 30 s), 5xx and transport
   errors get up to 3 attempts; other errors map `errcode` to a readable detail.
+- Push (`notify/push.py`): ntfy and Pushover share one summary (localized title with the
+  long date, story count, top 3 headlines by score, `<site.base_url>/<date>.<lang>.html` when
+  set) and one POST helper (redirects not followed; 5xx and connect errors get up to 3
+  attempts; timeouts after sending are not retried; tokens, keys and the ntfy topic masked).
+  ntfy posts JSON to the server root (default `https://ntfy.sh`, optional Bearer token), message
+  cut at 4096 bytes, priority 1-5, 429 retried with Retry-After. Pushover posts a form to
+  `api.pushover.net/1/messages.json` (message 1024 / title 250 / url 512 / url_title 100 chars,
+  priority capped at 1, retries at least 5 s apart, 429 = monthly quota, not retried).
 - The webhook (`notify/webhook.py`) speaks a versioned contract, `herald.event/v1`
   (`docs/schemas/herald-event-v1.json`): `{spec, id, type, created_at, data}` with a stable
   `id` per (day or run, type, language) for receiver-side dedupe. Auth is per target (HMAC
@@ -364,7 +373,7 @@ herald/
 │   │                              # brazil.py (IBGE, Câmara, Senado, CVM) us.py (SEC, FRED, FedReg, Congress)
 │   ├── calendar/                  # business days + providers.py (Copom, Focus, IBGE, FOMC, BLS, BEA, earnings)
 │   ├── bot/                       # commands.py (platform-neutral core) telegram.py (long polling)
-│   └── notify/                    # registry + telegram.py email.py (SMTP, Resend) email_html.py chat.py (Slack, Discord) webhook.py whatsapp.py matrix.py markup.py
+│   └── notify/                    # registry + telegram.py email.py (SMTP, Resend) email_html.py chat.py (Slack, Discord) webhook.py whatsapp.py matrix.py push.py markup.py
 └── tests/                         # fixtures/<group>/... recorded or documented-format responses
 ```
 

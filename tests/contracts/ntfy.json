@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/felipebossolani/herald/tests/contracts/ntfy.json",
+  "$comment": "JSON body of POST <server>/ (publish as JSON, posted to the server root, not the topic URL). Sources: https://docs.ntfy.sh/publish/#publish-as-json (fields; topic is the only required one) ; https://docs.ntfy.sh/publish/#message-priority (1 min .. 5 max, 3 default) ; https://docs.ntfy.sh/publish/#picking-a-topic ([-_A-Za-z0-9], up to 64 chars) ; https://docs.ntfy.sh/publish/#limitations (message up to 4,096 bytes, else an attachment; title limited to 1 KB and all tags to 512 bytes, else HTTP 400; the byte limits are checked by the fake) ; https://docs.ntfy.sh/publish/#access-tokens (Authorization: Bearer tk_...)",
+  "type": "object",
+  "required": ["topic", "title", "message", "priority"],
+  "additionalProperties": false,
+  "properties": {
+    "topic": { "type": "string", "pattern": "^[-_A-Za-z0-9]{1,64}$" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 1024 },
+    "message": { "type": "string", "minLength": 1, "maxLength": 4096 },
+    "priority": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "tags": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "click": { "type": "string", "pattern": "^https?://" }
+  }
+}

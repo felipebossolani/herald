@@ -164,11 +164,14 @@ channel picks its own `languages`.
 | `webhook` | Versioned JSON events for any agent platform or your own service ([below](#webhook-for-agents)) | `url`, `auth`, `headers`, `events`, `format`/`template` |
 | `whatsapp` | An approved template (date, story count, top 3 headlines, optional link) or the full text, through Meta's official Cloud API ([below](#whatsapp-official-cloud-api)) | `phone_number_id`, `access_token`, `recipients`, `template`, `mode` |
 | `matrix` | A message in a room on any homeserver, HTML formatted, split under the event size limit ([below](#matrix)) | `homeserver`, `access_token`, `room_id` |
+| `ntfy` | A phone push: date, story count, top 3 headlines, a link to the page ([below](#phone-push-ntfy-and-pushover)) | `server`, `topic`, `token`, `priority` |
+| `pushover` | The same push through Pushover ([below](#phone-push-ntfy-and-pushover)) | `token`, `user`, `device`, `priority` |
 | static site | HTML pages plus RSS, Atom and JSON Feed per language ([below](#static-site-and-feeds)) | `site.enabled`, `base_url`, `feed_days` |
 
-**When a run fails** you get a short alert instead of silence: Telegram, Slack, Discord and
-Matrix channels that are enabled receive the error and the path of the run report (Telegram only
-at `chat_id`, never bot subscribers), and each webhook
+**When a run fails** you get a short alert instead of silence: Telegram, Slack, Discord, Matrix,
+ntfy and Pushover channels that are enabled receive the error (the push channels at a higher
+priority) and the path of the run report (Telegram only at `chat_id`, never bot subscribers),
+and each webhook
 receives a `run.failed` event (drop it from its `events` to opt out). Email (your subscribers)
 and WhatsApp never get alerts unless you set `"alerts": true` on them (for WhatsApp, see the
 24-hour caveat [below](#whatsapp-official-cloud-api)); set `"alerts": false` to silence a
@@ -417,6 +420,55 @@ The homeserver must use `https://`; plain `http://` is accepted only for localho
 private-network hosts, so the token never crosses the internet in cleartext. Matrix gets run-failure alerts by default (`"alerts": false` turns them off). Encrypted rooms are
 not supported: use a room without end-to-end encryption. To try it against a local homeserver,
 see [`docs/matrix.md`](docs/matrix.md).
+
+### Phone push (ntfy and Pushover)
+
+The lightest option: one short push per language when the briefing is ready, such as
+"Your Herald for Monday, November 30, 2026 is ready" with the story count and the top 3
+headlines. With `site.base_url` set, tapping it opens the day's page.
+
+**ntfy.** Install the ntfy app, subscribe to a topic, and put the same topic in the `ntfy`
+block. On the public server (`https://ntfy.sh`, the default) anyone who knows the topic name can
+read it, so pick a long, random one and keep it in `.env`. For your own server, set `server`
+and, if it requires a login, an access token (`tk_...`) in `NTFY_TOKEN`. Herald posts JSON to
+the server root (`topic`, `title`, `message`, `click`, `tags`, `priority`).
+
+```
+NTFY_TOPIC=herald-7f3a9c2e1b
+NTFY_TOKEN=
+```
+```json
+{
+  "type": "ntfy", "enabled": true, "languages": ["pt-BR"],
+  "server": "https://ntfy.sh", "topic": "${NTFY_TOPIC}", "token": "${NTFY_TOKEN:-}",
+  "priority": 3, "alert_priority": 4
+}
+```
+
+**Pushover.** Create an application at [pushover.net](https://pushover.net/apps/build) to get
+an API token, and copy your user key from the dashboard (both are 30 letters and digits). Herald
+posts to `https://api.pushover.net/1/messages.json` with the title, the message (cut at 1024
+characters) and, with `site.base_url`, the page link. `device` limits the push to one of your
+devices, and `sound` picks a sound.
+
+```
+PUSHOVER_TOKEN=azGDORePK8gMaC0QOYAMyEEuzJnyUi
+PUSHOVER_USER=uQiRzpo4DXghDmr9QzzfQu27cmVRsG
+```
+```json
+{
+  "type": "pushover", "enabled": true, "languages": ["pt-BR"],
+  "token": "${PUSHOVER_TOKEN}", "user": "${PUSHOVER_USER}", "priority": 0, "alert_priority": 1
+}
+```
+
+Both get run-failure alerts by default, at `alert_priority` (ntfy `4`, high; Pushover `1`,
+high); `"alerts": false` turns them off. Pushover's emergency priority (`2`) is not used, because
+it needs acknowledgment receipts. 5xx answers and connection failures are retried at most twice
+(Pushover waits at least 5 seconds, as its API asks), and ntfy's 429 too, honoring `Retry-After`.
+Pushover's 429 means the monthly quota is used up, so it is not retried. A timeout after the
+request was sent is not retried, so nobody gets the push twice, and redirects are never followed.
+Tokens, keys and the ntfy topic are kept out of logs and reports.
 
 ### Email subscribers
 
@@ -834,7 +886,7 @@ facts common to the coverage and attribute claims.
 | `output` | Languages (`["pt-BR", "en"]`) and the primary language |
 | `history` | Repeat-suppression window and retention |
 | `calendars` | Upcoming-section providers, Copom dates, manual events |
-| `site` | Static HTML site and feeds; `base_url` (its public URL) turns on the feeds and links webhook events and the WhatsApp button to each page; `feed_days` |
+| `site` | Static HTML site and feeds; `base_url` (its public URL) turns on the feeds and links webhook events, the WhatsApp button and the push notifications to each page; `feed_days` |
 | `notifiers` | Delivery channels |
 
 ## MCP server
