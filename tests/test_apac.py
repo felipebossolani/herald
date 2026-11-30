@@ -78,7 +78,9 @@ def test_Should_PlaceEveryApacProfileInTheDigestOrderAndApacGroup(cfg):
 def test_Should_RouteEveryApacSourceToValidProfilesWithValidTierAndStatus(cats, catalog):
     statuses = {"ok", "no_feed", "dead", "scrape_needed", "blocked", "unchecked"}
     regional = [s for s in catalog if s.file == "apac.yaml"]
-    assert 50 <= sum(s.status == "ok" for s in regional) <= 70
+    for pid in APAC:
+        ok = sum(s.status == "ok" and pid in s.route for s in regional)
+        assert ok >= 10, (pid, ok)
     for s in regional:
         assert isinstance(s.route, list) and s.route, s.id
         assert all(r in cats for r in s.route), s.id
