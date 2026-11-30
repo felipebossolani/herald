@@ -12,8 +12,8 @@ without polling.
 
 | Platform | Pull via MCP | Push via webhook | Status |
 |---|---|---|---|
-| [OpenBot](openbot.md) | stdio or streamable HTTP + bearer | not yet (OpenBot needs its own HMAC scheme); daily routine over MCP instead | MCP verified (2026-11-29) |
-| [Hermes Agent](hermes.md) | stdio or streamable HTTP + bearer | webhook route (static token) | documented |
+| [OpenBot](openbot.md) | stdio or streamable HTTP + bearer | webhook routine (Standard Webhooks, 64 KiB cap) | MCP verified (2026-11-29); push documented |
+| [Hermes Agent](hermes.md) | stdio or streamable HTTP + bearer | webhook route (Standard Webhooks) | documented |
 | [OpenClaw](openclaw.md) | stdio or streamable HTTP + bearer | gateway hooks (bearer) | documented |
 | [Claude Desktop and Claude Code](claude.md) | stdio or streamable HTTP + bearer | routine API trigger (Claude Code) | documented |
 | [n8n](n8n.md) | MCP Client Tool node (HTTP + bearer) | Webhook node (header auth) | documented |
@@ -58,8 +58,9 @@ and put a reverse proxy with TLS in front if the platform runs on another machin
 
 ## Testing without the platform
 
-Point the same notifier at `herald dev sink` first. It checks the HMAC signature (`--secret`) or
-bearer token (`--token`), validates envelopes against the schema, and saves every body it gets:
+Point the same notifier at `herald dev sink` first. It checks the HMAC signature (`--secret`), the
+Standard Webhooks signature (`--standard-webhooks-secret`) or the bearer token (`--token`),
+validates envelopes against the schema, and saves every body it gets:
 
 ```bash
 uv run herald dev sink --port 8787 --token "$HERALD_WEBHOOK_TOKEN" --out herald-sink
@@ -68,8 +69,8 @@ uv run herald dev sink --port 8787 --token "$HERALD_WEBHOOK_TOKEN" --out herald-
 uv run herald --data-dir /tmp/herald-try run --hours 6
 ```
 
-Then replay a saved body to the platform, without running Herald again (bearer or no auth; an
-HMAC signature has a timestamp and expires after five minutes):
+Then replay a saved body to the platform, without running Herald again (bearer or no auth; HMAC
+and Standard Webhooks signatures have a timestamp and expire after five minutes):
 
 ```bash
 curl -i -X POST "$PLATFORM_WEBHOOK_URL" \

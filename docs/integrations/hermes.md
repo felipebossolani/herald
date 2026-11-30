@@ -66,17 +66,29 @@ gateway runs.
 
 ## Push: webhook
 
-**1. Enable the webhook adapter** in `~/.hermes/.env`:
+Herald signs with [Standard Webhooks](https://www.standardwebhooks.com/) (`webhook-id`,
+`webhook-timestamp`, `webhook-signature`), one of the schemes Hermes checks.
+
+**1. Create a signing secret.** Standard Webhooks secrets are `whsec_` plus base64. Hermes
+base64-decodes a `whsec_` secret and Herald does the same, so both sides use the same key:
+
+```bash
+echo "whsec_$(openssl rand -base64 32)"
+```
+
+**2. Enable the webhook adapter** in `~/.hermes/.env`, with that value as the secret:
 
 ```bash
 WEBHOOK_ENABLED=true
 WEBHOOK_PORT=8644
-WEBHOOK_SECRET=<openssl rand -hex 32>
+WEBHOOK_SECRET=<the whsec_... value from step 1>
 ```
 
-**2. Add a route** for Herald in `~/.hermes/config.yaml`. The route URL is
+**3. Add a route** for Herald in `~/.hermes/config.yaml`. The route URL is
 `http://HOST:8644/webhooks/herald`. `prompt` is a template over the JSON body (`{data.title}`
-reads `data.title` from Herald's envelope), and `deliver` picks where the answer goes:
+reads `data.title` from Herald's envelope), `deliver` picks where the answer goes, and
+`signature: generic` pins the route to signed requests (generic HMAC or Standard Webhooks), so
+a static token is rejected:
 
 ```yaml
 platforms:
@@ -85,6 +97,7 @@ platforms:
     extra:
       routes:
         herald:
+          signature: "generic"
           prompt: "Herald published {data.title} ({data.story_count} stories). Pick the five items that matter most for me, one line each, with links:\n\n{data.markdown}"
           deliver: "telegram"
 ```
@@ -92,11 +105,9 @@ platforms:
 The route uses `WEBHOOK_SECRET` as its secret. Hermes refuses to start a route without one; a
 route-level `secret:` overrides it.
 
-**3. Point Herald at the route.** Herald signs with its own `X-Herald-Signature` header, which is
-not one of the schemes Hermes checks. Hermes also accepts a static token in `X-Gitlab-Token`,
-compared with the route secret, so send the secret that way. In Herald's `.env`:
+**4. Point Herald at the route.** In Herald's `.env`:
 `HERMES_WEBHOOK_URL=http://127.0.0.1:8644/webhooks/herald` and `HERMES_WEBHOOK_SECRET` (the same
-value as `WEBHOOK_SECRET`).
+`whsec_` value as `WEBHOOK_SECRET`). Hermes rejects bodies over 1 MB, so cap Herald there too:
 
 <!-- herald-config -->
 ```json
@@ -106,15 +117,18 @@ value as `WEBHOOK_SECRET`).
   "name": "hermes",
   "languages": ["en"],
   "url": "${HERMES_WEBHOOK_URL}",
-  "headers": { "X-Gitlab-Token": "${HERMES_WEBHOOK_SECRET}" },
+  "auth": { "type": "standard-webhooks", "secret": "${HERMES_WEBHOOK_SECRET}" },
   "events": ["briefing.published"],
-  "format": "full"
+  "format": "full",
+  "max_body_bytes": 1048576
 }
 ```
 
-A static token is not a body signature: anyone who sees the header can replay it. Keep Hermes on
-`127.0.0.1` or behind TLS. If your Hermes version lets you pin a route's scheme (`signature:`),
-pin it to the token scheme; check your version's docs for the value.
+A briefing rarely comes near 1 MB. If one does, Herald sends the `markdown` format instead
+(`{id, type, title, markdown}`, cut at a section boundary), so the `{data.*}` fields are missing
+from the prompt for that delivery; `{markdown}` holds the text.
+
+Hermes checks the timestamp within ±5 minutes, so keep both clocks in sync (NTP).
 
 ## Troubleshooting
 
@@ -122,8 +136,8 @@ pin it to the token scheme; check your version's docs for the value.
 |---|---|
 | `/reload mcp` reports a connection error | `herald-mcp --http` not running, URL not ending in `/mcp`, or `HERALD_MCP_TOKEN` missing from `~/.hermes/.env` |
 | Herald tools missing in chat | a name in `tools.include` is misspelled, so nothing matches |
-| Run report: `webhook:hermes HTTP 404` | Hermes answers 404 both for an unknown route and for a bad token: check the route name and that both secrets match |
-| `HTTP 413` | body over 1 MB (`max_body_bytes`); use `"format": "text"` and `{text}` in the prompt |
+| Run report: `webhook:hermes HTTP 404` | Hermes answers 404 both for an unknown route and for a bad signature: check the route name, that both secrets are the same `whsec_` value, and both clocks |
+| `HTTP 413` | body over Hermes' `max_body_bytes` (1 MB by default); set Herald's `max_body_bytes` to the same value |
 | `HTTP 429` | more than 30 requests a minute on the route; Herald retries with backoff |
 | The agent answers but nothing arrives | `deliver` defaults to `log`; set it to your channel |
 | The prompt is cut | keep the prompt to the fields you need; `{__raw__}` (the whole body) is capped at 4000 characters |
@@ -133,18 +147,14 @@ the Herald MCP tools; the briefing is already in the payload.
 
 ## Testing without Hermes
 
-The sink does not check `X-Gitlab-Token`, so run it without auth just to see the payload:
+The sink checks Standard Webhooks signatures with the same secret:
 
 ```bash
-uv run herald dev sink --port 8787 --out herald-sink
+uv run herald dev sink --port 8787 --standard-webhooks-secret "$HERMES_WEBHOOK_SECRET" --out herald-sink
 # HERMES_WEBHOOK_URL=http://127.0.0.1:8787/ in .env
 uv run herald --data-dir /tmp/herald-try run --hours 6
 ```
 
-It validates the envelope and saves it as `herald-sink/evt_<id>.json`. Replay it to Hermes:
-
-```bash
-curl -i -X POST http://127.0.0.1:8644/webhooks/herald \
-  -H "Content-Type: application/json" -H "X-Gitlab-Token: $HERMES_WEBHOOK_SECRET" \
-  --data-binary @herald-sink/evt_<id>.json
-```
+It verifies the signature (timing-safe, ±5 minutes), validates the envelope and saves it as
+`herald-sink/evt_<id>.json`. A saved body cannot be replayed to Hermes with `curl`: the signature
+covers the timestamp and expires after five minutes. Point Herald at Hermes and run again instead.

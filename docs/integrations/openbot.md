@@ -1,7 +1,8 @@
 # OpenBot
 
 Status: **MCP verified** (2026-11-29, OpenBot v0.81.1, streamable HTTP with a bearer header).
-Webhook push: **not supported yet** (see below); use a scheduled routine instead.
+Webhook push: **documented** (Standard Webhooks signing; follows the official docs, not yet run
+against a real install).
 
 Official docs used (OpenBot's docs live in its repository):
 [webhooks](https://github.com/nightly-labs/openbot/blob/main/docs/webhooks.md),
@@ -15,6 +16,8 @@ Official docs used (OpenBot's docs live in its repository):
   one category of it or past stories, and can change what you follow.
 - **Daily delivery:** an OpenBot routine runs at a fixed time, asks for the briefing and sends
   the answer where you choose.
+- **Push:** when Herald publishes, it POSTs a signed event to an OpenBot webhook routine, which
+  acts on it right away.
 
 ## Pull: MCP
 
@@ -56,20 +59,49 @@ Create a **Routine** for the agent above:
 
 This uses only the MCP connection above, so it needs nothing from the webhook.
 
-## Push: webhook (not supported yet)
+## Push: webhook
 
-OpenBot has webhook-triggered routines, but Herald cannot call them yet:
+OpenBot webhook routines accept [Standard Webhooks](https://www.standardwebhooks.com/)
+signatures (`webhook-id`, `webhook-timestamp`, `webhook-signature`), which Herald sends with
+`auth.type: "standard-webhooks"`. The routine runs as soon as Herald publishes, with the whole
+event as its input.
 
-- OpenBot accepts only HMAC-signed requests: either its own headers (`X-OpenBot-Timestamp`,
-  `X-OpenBot-Delivery-Id`, `X-OpenBot-Signature: sha256=<hex>` over
-  `<timestamp>.<deliveryId>.<body>`) or the Standard Webhooks headers (`webhook-id`,
-  `webhook-timestamp`, `webhook-signature`). There is no bearer token option.
-- Herald's `webhook` notifier signs with `X-Herald-Signature` (`t=<ts>,v1=<hex>` over
-  `<ts>.<body>`) or sends a bearer token, so OpenBot answers 401.
-- OpenBot also caps the body at 64 KiB and expects `{"type": ..., "occurredAt"?: ..., "data"?: ...}`.
+**1. Create the routine.** In the editor of the agent (or channel) that should act, set **When
+to run** to **Webhook**, optionally the event type `briefing.published`, and save. OpenBot shows
+the routine URL and a signing secret (`whsec_` plus base64) **once**: copy both. Secrets from
+older OpenBot versions are base64url; regenerate one for Herald.
 
-Until Herald can sign in one of those schemes, use the scheduled routine above. This page will
-get the webhook recipe once it can.
+Instruction, for example: "A Herald event arrived. If it is briefing.published, send me the five
+items that matter most, one line each, with links."
+
+**2. Point Herald at the routine.** In Herald's `.env`: `OPENBOT_WEBHOOK_URL` (the routine URL)
+and `OPENBOT_WEBHOOK_SECRET` (the `whsec_` secret). OpenBot rejects bodies over 64 KiB, so cap
+Herald there:
+
+<!-- herald-config -->
+```json
+{
+  "type": "webhook",
+  "enabled": true,
+  "name": "openbot",
+  "languages": ["en"],
+  "url": "${OPENBOT_WEBHOOK_URL}",
+  "auth": { "type": "standard-webhooks", "secret": "${OPENBOT_WEBHOOK_SECRET}" },
+  "events": ["briefing.published"],
+  "format": "full",
+  "max_body_bytes": 65536
+}
+```
+
+OpenBot needs a JSON object with a string `type`, which Herald's envelope has; the routine gets
+the whole body as the event's `data`. A full briefing can pass 64 KiB. When it does, Herald sends
+the `markdown` format instead (`{id, type, title, markdown}`), cut at a section boundary and ending
+with a link to the full briefing when `site.base_url` is set. If even the header does not fit,
+nothing is sent and the run report says so.
+
+OpenBot checks the timestamp within 5 minutes of its clock, so keep both clocks in sync (NTP). It
+answers `202` when the routine starts (or the event is filtered out) and `200` for a repeated
+`webhook-id`, so Herald's retries never run the routine twice.
 
 ## Troubleshooting
 
@@ -81,6 +113,10 @@ get the webhook recipe once it can.
 | The agent does not see Herald's tools | the server is not assigned to that agent |
 | `herald_briefing` says no briefing found | Herald has not run yet today, or the routine runs before Herald finishes; move the routine later |
 | The routine answers in the wrong language | pass `language` explicitly: "Call herald_briefing with language en" |
+| Run report: `webhook:openbot HTTP 401` | the secret differs from the routine's, it is an old base64url secret (regenerate it), or the clocks are more than 5 minutes apart |
+| Run report: `webhook:openbot HTTP 404` | the routine was deleted, switched to Schedule, or its URL changed (switching to Webhook again or signing in to another account) |
+| Run report: `webhook:openbot HTTP 413` | body over 64 KiB (set `max_body_bytes: 65536`), or the instruction plus the event pass 100,000 characters: shorten the instruction |
+| Run report: `auth.secret must be whsec_<base64>` | the secret is not the `whsec_` value OpenBot showed |
 
 ## Testing without OpenBot
 
@@ -92,4 +128,14 @@ npx @modelcontextprotocol/inspector
 # header Authorization: Bearer <HERALD_MCP_TOKEN>; then list tools and call herald_briefing
 ```
 
-`herald dev sink` only applies to webhook push, which OpenBot cannot receive from Herald yet.
+For the push side, point the notifier at `herald dev sink` first. It checks the Standard
+Webhooks signature with the same secret (timing-safe, ±5 minutes) and saves each body:
+
+```bash
+uv run herald dev sink --port 8787 --standard-webhooks-secret "$OPENBOT_WEBHOOK_SECRET" --out herald-sink
+# OPENBOT_WEBHOOK_URL=http://127.0.0.1:8787/ in .env
+uv run herald --data-dir /tmp/herald-try run --hours 6
+```
+
+Check that the saved body is under 64 KiB. A saved body cannot be replayed to OpenBot with
+`curl`: the signature covers the timestamp and expires after five minutes.

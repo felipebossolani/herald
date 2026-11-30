@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import base64
 import json
 import re
 import tomllib
@@ -15,7 +16,14 @@ from jsonschema import Draft202012Validator
 from herald import mcp_server
 from herald.config import Config, interpolate
 from herald.devsink import load_schema
-from herald.notify.webhook import EVENTS, FORMATS, SIGNATURE_HEADER, WebhookNotifier, verify
+from herald.notify.webhook import (
+    EVENTS,
+    FORMATS,
+    SIGNATURE_HEADER,
+    WebhookNotifier,
+    sw_verify,
+    verify,
+)
 from tests.conftest import make_ctx
 from tests.fakes.webhook import FakeReceiver
 from tests.test_notify import briefing
@@ -27,7 +35,7 @@ MARKER = "<!-- herald-config -->"
 PARSERS = {"json": json.loads, "yaml": yaml.safe_load, "toml": tomllib.loads}
 WEBHOOK_KEYS = {
     "type", "enabled", "name", "languages", "url", "auth", "headers", "events", "format",
-    "template", "timeout_s", "alerts",
+    "template", "timeout_s", "alerts", "max_body_bytes",
 }  # fmt: skip
 SCHEMA = Draft202012Validator(load_schema())
 _FENCE = re.compile(r"^```(\w*)\n(.*?)^```", re.M | re.S)
@@ -77,10 +85,17 @@ async def test_Should_DeliverValidEvents_When_HeraldConfigSnippetIsUsed(
 ):
     _, lang, body, _ = snippet
     assert lang == "json", "Herald config is JSON"
+    # Standard Webhooks secrets must be whsec_ + base64
+    whsec = {
+        n for raw in notifier_entries(body) if (raw.get("auth") or {}).get("type") == "standard-webhooks"
+        for n in _ENV.findall(raw["auth"].get("secret", ""))
+    }  # fmt: skip
     for name in set(_ENV.findall(body)):
         value = f"test-{name.lower()}-0123456789"
         if name.endswith("_URL"):
             value = f"https://agent.example/{value}"
+        if name in whsec:
+            value = "whsec_" + base64.b64encode(name.encode()).decode()
         monkeypatch.setenv(name, value)
     for raw in notifier_entries(body):
         assert raw["type"] == "webhook"
@@ -100,6 +115,10 @@ async def test_Should_DeliverValidEvents_When_HeraldConfigSnippetIsUsed(
             if auth.get("type") == "hmac":
                 sig = request.headers[SIGNATURE_HEADER]
                 assert verify(auth["secret"], sig, request.content)
+            if auth.get("type") == "standard-webhooks":
+                assert sw_verify(auth["secret"], request.headers, request.content)
+            if conf.get("max_body_bytes"):
+                assert len(request.content) <= conf["max_body_bytes"]
             if auth.get("type") == "bearer":
                 assert request.headers["Authorization"] == f"Bearer {auth['token']}"
 
