@@ -15,6 +15,7 @@ RUN uv sync --frozen --no-dev --extra embed --no-install-project
 COPY src ./src
 COPY profiles ./profiles
 COPY sources ./sources
+COPY docs/schemas ./docs/schemas
 COPY config.example.json .env.example ./
 RUN uv sync --frozen --no-dev --extra embed
 

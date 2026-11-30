@@ -37,12 +37,27 @@ job on your own machine.
   `claude setup-token`.
 
 ### Delivery and integrations
-- Telegram, email (double opt-in, LGPD export and erasure), Slack, Discord, signed webhook,
-  static site.
+- Telegram, email (double opt-in, LGPD export and erasure), Slack, Discord, generic agent
+  webhook, static site.
+- Generic agent webhook: versioned `herald.event/v1` envelope (JSON Schema in
+  `docs/schemas/herald-event-v1.json`) with `briefing.published` and `run.failed` events and a
+  stable `id` for dedupe; per-target `events`, HMAC / bearer / static-header auth, `format`
+  (`full`, `markdown`, `text`) or a JSON `template`; timeout and up to 3 retries with backoff on
+  5xx/429/network errors. `herald dev sink` is a local receiver for end-to-end tests.
 - An alert goes to the chat channels when a run fails, including a run where the AI provider
   answers no calls.
 - MCP server (`herald-mcp`) with tools for bots (briefing, history search, categories) and for
   agents (each pipeline stage); stdio, or streamable HTTP with a bearer token.
+
+### Breaking changes
+- The webhook body is now the `herald.event/v1` envelope. The old top-level fields moved under
+  `data`, and stories are grouped in `data.sections[].stories` (the per-story `profile` is the
+  section's `profile`). Set `"format": "markdown"` or a `template` if your receiver wants a
+  simpler body.
+- Webhooks now receive `run.failed` events by default (before, only with `"alerts": true`).
+  Set `"events": ["briefing.published"]` to keep the old behavior.
+- `url` + `secret` configs keep working: a top-level `secret` still means HMAC signing with the
+  same `X-Herald-Signature` header.
 
 ### Operations
 - Docker image (runtime and an isolated test stage), GitHub Actions CI, an opt-in daily

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/felipebossolani/herald/blob/main/docs/schemas/herald-event-v1.json",
+  "title": "Herald event envelope (herald.event/v1)",
+  "description": "Body of a Herald webhook delivery with \"format\": \"full\". New optional fields may be added within v1; receivers must ignore fields they do not know.",
+  "type": "object",
+  "required": ["spec", "id", "type", "created_at", "data"],
+  "properties": {
+    "spec": { "const": "herald.event/v1" },
+    "id": {
+      "type": "string",
+      "pattern": "^evt_[0-9a-f]{32}$",
+      "description": "Stable per (day, type, language) for briefing.published and per (run, type, language) for run.failed. Use it to drop duplicates."
+    },
+    "type": { "enum": ["briefing.published", "run.failed"] },
+    "created_at": { "type": "string", "format": "date-time" },
+    "data": { "type": "object" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "briefing.published" } } },
+      "then": { "properties": { "data": { "$ref": "#/$defs/briefing" } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "run.failed" } } },
+      "then": { "properties": { "data": { "$ref": "#/$defs/runFailed" } } }
+    }
+  ],
+  "$defs": {
+    "briefing": {
+      "type": "object",
+      "required": ["date", "language", "title", "url", "markdown", "story_count", "sections"],
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "language": { "type": "string", "examples": ["pt-BR", "en"] },
+        "title": { "type": "string" },
+        "url": {
+          "type": ["string", "null"],
+          "description": "Public page of this briefing when site.base_url is set, else null."
+        },
+        "markdown": { "type": "string" },
+        "story_count": { "type": "integer", "minimum": 0 },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["profile", "name", "stories"],
+            "properties": {
+              "profile": { "type": "string", "description": "Category (profile) id." },
+              "name": { "type": "string", "description": "Category name in this language." },
+              "stories": { "type": "array", "items": { "$ref": "#/$defs/story" } }
+            }
+          }
+        }
+      }
+    },
+    "story": {
+      "type": "object",
+      "required": ["score", "headline", "summary", "why_it_matters", "sources"],
+      "properties": {
+        "score": { "type": ["number", "null"] },
+        "headline": { "type": "string" },
+        "summary": { "type": "string" },
+        "why_it_matters": { "type": "string" },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "url", "paywall"],
+            "properties": {
+              "name": { "type": "string" },
+              "url": { "type": "string" },
+              "paywall": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "runFailed": {
+      "type": "object",
+      "required": ["date", "language", "run_id", "error"],
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "language": { "type": "string" },
+        "run_id": { "type": "string" },
+        "error": { "type": "string", "description": "Error message with secrets redacted." }
+      }
+    }
+  }
+}

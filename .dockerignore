@@ -5,6 +5,7 @@ config.json
 data
 docs
 !docs/brand
+!docs/schemas
 __pycache__
 .pytest_cache
 .ruff_cache

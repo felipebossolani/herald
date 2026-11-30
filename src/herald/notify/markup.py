@@ -98,3 +98,18 @@ def to_slack_mrkdwn(markdown: str) -> str:
             text = _ITALIC.sub(r"_\1_", text).replace("\x01", "*")
         out.append(_unescape_md(text))
     return "\n".join(out).strip()
+
+
+def to_plain_text(markdown: str) -> str:
+    """Plain text for channels without markup: links become `label (url)`."""
+    out = []
+    for line in markdown.splitlines():
+        if line.strip() == "---":
+            out.append("—")
+            continue
+        heading = re.match(r"^(#{1,6})\s+(.*)$", line)
+        text = heading.group(2) if heading else line
+        text = _LINK.sub(lambda m: f"{m.group(1)} ({m.group(2)})", text)
+        text = _ITALIC.sub(r"\1", _BOLD.sub(r"\1", text))
+        out.append(_unescape_md(text))
+    return "\n".join(out).strip()

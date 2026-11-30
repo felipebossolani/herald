@@ -236,8 +236,16 @@ GitHub Pages.
 - Published stories go to the history store (powers repeat suppression,
   "previous coverage" and MCP history search).
 - A failed run sends a short operator alert (error, report path, secrets redacted) to the
-  enabled chat notifiers (telegram, slack, discord). Email and webhook only with
-  `"alerts": true`, since email goes to subscribers and the webhook has a briefing schema.
+  enabled chat notifiers (telegram, slack, discord) and a `run.failed` event to each webhook
+  whose `events` include it. Email only with `"alerts": true`, since it goes to subscribers.
+- The webhook (`notify/webhook.py`) speaks a versioned contract, `herald.event/v1`
+  (`docs/schemas/herald-event-v1.json`): `{spec, id, type, created_at, data}` with a stable
+  `id` per (day or run, type, language) for receiver-side dedupe. Auth is per target (HMAC
+  signature, bearer token, static headers; an unresolved `${VAR}` blocks the send). Payloads
+  can be reshaped with `format` or a `string.Template` whose output must parse as JSON.
+  Delivery retries 5xx/429/network errors 3 times with exponential backoff or `Retry-After`,
+  never other 4xx. `herald dev sink` is a stdlib receiver that verifies and validates events
+  for local end-to-end tests.
 - Source health (`health.py`, `herald sources health`) reads per-source outcomes from the
   stored runs: dead = an error in each of the last 5 runs, flaky = some errors, silent = never
   any items. The run report adds a `health` line naming dead sources; `--apply` marks them
@@ -263,7 +271,7 @@ herald/
 │   ├── us-markets.yaml  us-fintech.yaml  us-policy.yaml  us-politics.yaml
 │   └── tech-ai.yaml     global.yaml      communities.yaml
 ├── src/herald/
-│   ├── cli.py                     # argparse: run, history, runs, sources, subscribers
+│   ├── cli.py                     # argparse: run, history, runs, sources, subscribers, dev sink
 │   ├── config.py                  # pydantic models, ${VAR}, .env
 │   ├── models.py                  # Item, Story, Brief, CalendarEvent, RunStats
 │   ├── http.py                    # Fetcher: UA, robots, rate limit, retry
@@ -274,6 +282,7 @@ herald/
 │   ├── store.py                   # SQLite: runs, stages, history (FTS5), score cache, subscribers
 │   ├── site.py                    # static site output
 │   ├── mcp_server.py
+│   ├── devsink.py                 # `herald dev sink`: local webhook receiver
 │   ├── pipeline/
 │   │   ├── run.py context.py      # RunContext + stage functions + run()
 │   │   ├── fetch.py normalize.py prefilter.py cluster.py score.py select.py
@@ -286,7 +295,7 @@ herald/
 │   │   └── official/              # bcb.py (Focus, SGS, Copom, normativos)
 │   │                              # brazil.py (IBGE, Câmara, Senado, CVM) us.py (SEC, FRED, FedReg, Congress)
 │   ├── calendar/                  # business days + providers.py (Copom, Focus, IBGE, FOMC, BLS, BEA, earnings)
-│   └── notify/                    # registry + telegram.py email.py chat.py (Slack, Discord, webhook) markup.py
+│   └── notify/                    # registry + telegram.py email.py chat.py (Slack, Discord) webhook.py markup.py
 └── tests/                         # fixtures/<group>/... recorded or documented-format responses
 ```
 
@@ -306,6 +315,7 @@ Dependencies (each justified):
 | `mcp` | MCP server |
 | `holidays` | BR/B3 and US business-day calendars |
 | `markdown` (Step 6) | HTML email body |
+| `jsonschema` | `herald dev sink` validates webhook envelopes; already installed through `mcp` |
 
 Dev: `pytest`, `pytest-asyncio`, `ruff`. HTTP is faked with `httpx.MockTransport` replaying
 fixtures.

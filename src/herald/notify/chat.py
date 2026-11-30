@@ -1,12 +1,9 @@
-"""Slack and Discord incoming webhooks, and a generic signed JSON webhook."""
+"""Slack and Discord incoming webhooks."""
 
 from __future__ import annotations
 
-import hashlib
-import hmac
 import json
 import re
-import time
 
 from ..config import require
 from . import Briefing, DeliveryResult, Notifier, register
@@ -64,44 +61,3 @@ class DiscordNotifier(Notifier):
             if err:
                 return DeliveryResult(self.type, False, err)
         return DeliveryResult(self.type, True, f"{len(parts)} messages")
-
-
-@register
-class WebhookNotifier(Notifier):
-    """conf: url, secret (optional, HMAC-SHA256 in X-Herald-Signature: t=<ts>,v1=<hex>).
-
-    Payload: {date, language, title, markdown, stories: [{profile, score, headline, summary,
-    why_it_matters, sources: [{name, url}]}]}
-    """
-
-    type = "webhook"
-
-    async def send(self, briefing: Briefing) -> DeliveryResult:
-        url = require(self.conf.get("url"), "webhook url")
-        payload = {
-            "date": briefing.day.isoformat(),
-            "language": briefing.lang,
-            "title": briefing.title,
-            "markdown": briefing.markdown,
-            "stories": [
-                {
-                    "profile": b.profile,
-                    "score": b.score,
-                    **b.text[briefing.lang].model_dump(),
-                    "sources": [s.model_dump() for s in b.sources],
-                }
-                for b in briefing.briefs
-                if briefing.lang in b.text
-            ],
-        }
-        headers = {}
-        body = _json(payload)
-        secret = self.conf.get("secret")
-        if secret and "${" in secret:
-            return DeliveryResult(self.type, False, f"webhook secret not resolved: {secret}")
-        if secret:
-            ts = str(int(time.time()))
-            sig = hmac.new(secret.encode(), ts.encode() + b"." + body, hashlib.sha256).hexdigest()
-            headers["X-Herald-Signature"] = f"t={ts},v1={sig}"
-        err = await _post(self, url, body, headers)
-        return DeliveryResult(self.type, err is None, err or "delivered")
