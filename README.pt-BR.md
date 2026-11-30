@@ -1,4 +1,9 @@
-# Herald
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/lockup-dark.svg">
+    <img src="docs/brand/lockup.svg" alt="Herald" width="300">
+  </picture>
+</p>
 
 **Seu arauto matinal.** Um briefing diário open source, com curadoria feita por IA. O foco é o
 Brasil, com cobertura completa de EUA, Europa e mundo: tecnologia, IA, fintech, meios de
@@ -44,7 +49,7 @@ total   $0.9814
 
 Detalhes de arquitetura: [`docs/architecture.md`](docs/architecture.md) · Status das fontes:
 [`docs/sources-report.md`](docs/sources-report.md) · Privacidade/LGPD:
-[`docs/privacy.md`](docs/privacy.md)
+[`docs/privacy.md`](docs/privacy.md) · Marca: [`docs/brand`](docs/brand/README.md)
 
 ## Começo rápido
 
