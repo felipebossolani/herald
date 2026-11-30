@@ -369,6 +369,7 @@ herald/
 ├── sources/                       # catalog: one YAML file per group
 │   ├── br-markets.yaml  br-fintech.yaml  br-tech.yaml  br-politics.yaml  br-official.yaml
 │   ├── br-news.yaml     br-regional.yaml   # regional papers + state governments, TJs, TCEs
+│   ├── latam.yaml                 # AR, MX, CL, CO, PE, UY papers, central banks, regional press
 │   ├── us-markets.yaml  us-fintech.yaml  us-policy.yaml  us-politics.yaml
 │   ├── tech-ai.yaml     global.yaml      communities.yaml
 │   ├── apac.yaml                  # Asia-Pacific: English-language editions + central banks
@@ -467,7 +468,7 @@ Resolution is cheap and deterministic: compute `r` for each candidate
 classification call.
 
 **Categories.** A category is a profile; its front matter `category:` holds the
-region (`brazil`, `us`, `europe`, `apac`, `mea`, `global`) or `topics` for subjects followed across regions
+region (`brazil`, `latam`, `us`, `europe`, `apac`, `mea`, `global`) or `topics` for subjects followed across regions
 (`science`, `health`, `climate-energy`, `culture`, `startups-vc`), whose sources mix Brazilian and
 global outlets. The categories a deployment follows
 are `profiles.enabled` in `config.json`, written by `herald init` and

@@ -18,6 +18,7 @@ from .profiles import Profile, parse_profile
 
 REGIONS = {
     "brazil": {"pt-BR": "Brasil", "en": "Brazil"},
+    "latam": {"pt-BR": "América Latina", "en": "Latin America"},
     "us": {"pt-BR": "Estados Unidos", "en": "United States"},
     "europe": {"pt-BR": "Europa", "en": "Europe"},
     "apac": {"pt-BR": "Ásia-Pacífico", "en": "Asia-Pacific"},
@@ -161,7 +162,8 @@ def init(
 
     if categories is None:
         say(
-            "\nCategories (choose numbers, ids or groups: br, us, eu, apac, mea, global, topics, sports, all)\n"
+            "\nCategories (choose numbers, ids or groups: "
+            "br, latam, us, eu, apac, mea, global, topics, sports, all)\n"
         )
         say(render_list(cats, enabled_ids(cfg, cats)))
         answer = ask("\nselect [Enter keeps the marked ones]: ").strip()

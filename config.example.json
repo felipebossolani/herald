@@ -79,6 +79,7 @@
     "diversity_threshold": 0.8,
     "profile_order": [
       "br-markets", "br-economy", "br-fintech", "br-regulatory", "br-politics", "br-tech-startups",
+      "latam-economy", "latam-politics", "latam-tech",
       "us-markets", "us-economy-fed", "us-regulatory", "us-politics",
       "eu-markets", "eu-economy", "eu-regulatory", "eu-politics",
       "apac-economy", "apac-tech", "apac-politics",
@@ -89,6 +90,7 @@
     ],
     "groups": {
       "brazil": { "profiles": ["br-markets", "br-economy", "br-fintech", "br-regulatory", "br-politics", "br-tech-startups"] },
+      "latam": { "profiles": ["latam-economy", "latam-politics", "latam-tech"] },
       "us": { "profiles": ["us-markets", "us-economy-fed", "us-regulatory", "us-politics"] },
       "europe": { "profiles": ["eu-markets", "eu-economy", "eu-regulatory", "eu-politics"] },
       "apac": { "profiles": ["apac-economy", "apac-tech", "apac-politics"] },

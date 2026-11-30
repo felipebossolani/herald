@@ -1,0 +1,1406 @@
+# Latin America (issue #12): papers of record, economic press, central banks and statistics
+# offices of Argentina, Mexico, Chile, Colombia, Peru and Uruguay, plus regional outlets.
+# Paywalled outlets (paywall: true) contribute headline, lede and metadata only.
+- id: la-nacion-ar
+  name: La Nación (Argentina)
+  site: https://www.lanacion.com.ar
+  type: rss
+  feed_url: https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: es
+  country: AR
+  route:
+  - latam-politics
+  - latam-economy
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: la-nacion-ar-economia
+  name: La Nación Economía
+  site: https://www.lanacion.com.ar
+  type: rss
+  feed_url: https://www.lanacion.com.ar/arc/outboundfeeds/rss/category/economia/?outputType=xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: es
+  country: AR
+  route:
+  - latam-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: clarin-politica
+  name: Clarín Política
+  site: https://www.clarin.com
+  type: rss
+  feed_url: https://www.clarin.com/rss/politica/
+  status: ok
+  tier: 1
+  paywall: true
+  lang: es
+  country: AR
+  route:
+  - latam-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: clarin-economia
+  name: Clarín Economía
+  site: https://www.clarin.com
+  type: rss
+  feed_url: https://www.clarin.com/rss/economia/
+  status: ok
+  tier: 1
+  paywall: true
+  lang: es
+  country: AR
+  route:
+  - latam-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: ambito-economia
+  name: Ámbito Economía
+  site: https://www.ambito.com
+  type: rss
+  feed_url: https://www.ambito.com/rss/pages/economia.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: es
+  country: AR
+  route:
+  - latam-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: ambito-finanzas
+  name: Ámbito Finanzas
+  site: https://www.ambito.com
+  type: rss
+  feed_url: https://www.ambito.com/rss/pages/finanzas.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: AR
+  route:
+  - latam-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: infobae
+  name: Infobae
+  site: https://www.infobae.com
+  type: rss
+  feed_url: https://www.infobae.com/arc/outboundfeeds/rss/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: es
+  country: AR
+  route:
+  - latam-politics
+  - latam-economy
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: infobae-economia
+  name: Infobae Economía
+  site: https://www.infobae.com
+  type: rss
+  feed_url: https://www.infobae.com/arc/outboundfeeds/rss/category/economia/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: AR
+  route:
+  - latam-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: pagina-12
+  name: Página/12
+  site: https://www.pagina12.com.ar
+  type: rss
+  feed_url: https://www.pagina12.com.ar/arc/outboundfeeds/rss/?outputType=xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: es
+  country: AR
+  route:
+  - latam-politics
+  - latam-economy
+  spectrum: left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: perfil-ar
+  name: Perfil
+  site: https://www.perfil.com
+  type: rss
+  feed_url: https://www.perfil.com/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: AR
+  route:
+  - latam-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: el-cronista
+  name: El Cronista
+  site: https://www.cronista.com
+  type: rss
+  feed_url: https://www.cronista.com/files/rss/news.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: es
+  country: AR
+  route:
+  - latam-economy
+  - latam-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: eldiarioar
+  name: elDiarioAR
+  site: https://www.eldiarioar.com
+  type: rss
+  feed_url: https://www.eldiarioar.com/rss/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: AR
+  route:
+  - latam-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: chequeado
+  name: Chequeado
+  site: https://chequeado.com
+  type: rss
+  feed_url: https://chequeado.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: AR
+  route:
+  - latam-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-26'
+- id: el-economista-ar
+  name: El Economista (Argentina)
+  site: https://www.eleconomista.com.ar
+  type: rss
+  feed_url: https://eleconomista.com.ar/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: AR
+  route:
+  - latam-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: el-financiero-mx
+  name: El Financiero
+  site: https://www.elfinanciero.com.mx
+  type: rss
+  feed_url: https://www.elfinanciero.com.mx/arc/outboundfeeds/rss/?outputType=xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-economy
+  - latam-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: el-financiero-mx-economia
+  name: El Financiero Economía
+  site: https://www.elfinanciero.com.mx
+  type: rss
+  feed_url: https://www.elfinanciero.com.mx/arc/outboundfeeds/rss/category/economia/?outputType=xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: el-economista-mx
+  name: El Economista (México)
+  site: https://www.eleconomista.com.mx
+  type: rss
+  feed_url: https://www.eleconomista.com.mx/rss/ultimas-noticias
+  status: ok
+  tier: 1
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-economy
+  - latam-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: la-jornada
+  name: La Jornada
+  site: https://www.jornada.com.mx
+  type: rss
+  feed_url: https://www.jornada.com.mx/rss/edicion.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-politics
+  spectrum: left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: expansion-mx
+  name: Expansión
+  site: https://expansion.mx
+  type: rss
+  feed_url: https://expansion.mx/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-economy
+  - latam-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: expansion-mx-tecnologia
+  name: Expansión Tecnología
+  site: https://expansion.mx
+  type: rss
+  feed_url: https://expansion.mx/rss/tecnologia
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-29'
+- id: excelsior
+  name: Excélsior
+  site: https://www.excelsior.com.mx
+  type: rss
+  feed_url: https://www.excelsior.com.mx/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-politics
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: el-sol-de-mexico
+  name: El Sol de México
+  site: https://www.elsoldemexico.com.mx
+  type: rss
+  feed_url: https://www.elsoldemexico.com.mx/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: heraldo-de-mexico
+  name: El Heraldo de México
+  site: https://heraldodemexico.com.mx
+  type: rss
+  feed_url: https://heraldodemexico.com.mx/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: mexico-news-daily
+  name: Mexico News Daily
+  site: https://mexiconewsdaily.com
+  type: rss
+  feed_url: https://mexiconewsdaily.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: MX
+  route:
+  - latam-politics
+  - latam-economy
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-29'
+- id: la-tercera-politica
+  name: La Tercera Política
+  site: https://www.latercera.com
+  type: rss
+  feed_url: https://www.latercera.com/arc/outboundfeeds/rss/category/politica/?outputType=xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: es
+  country: CL
+  route:
+  - latam-politics
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: la-tercera-pulso
+  name: La Tercera Pulso
+  site: https://www.latercera.com
+  type: rss
+  feed_url: https://www.latercera.com/arc/outboundfeeds/rss/category/pulso/?outputType=xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: es
+  country: CL
+  route:
+  - latam-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: diario-financiero
+  name: Diario Financiero
+  site: https://www.df.cl
+  type: rss
+  feed_url: https://www.df.cl/noticias/site/list/port/rss.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: es
+  country: CL
+  route:
+  - latam-economy
+  - latam-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: cooperativa
+  name: Cooperativa
+  site: https://www.cooperativa.cl
+  type: rss
+  feed_url: https://www.cooperativa.cl/noticias/site/tax/port/all/rss____1.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: CL
+  route:
+  - latam-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: ciper-chile
+  name: CIPER Chile
+  site: https://www.ciperchile.cl
+  type: rss
+  feed_url: https://www.ciperchile.cl/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: CL
+  route:
+  - latam-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-28'
+- id: ex-ante
+  name: Ex-Ante
+  site: https://www.ex-ante.cl
+  type: rss
+  feed_url: https://www.ex-ante.cl/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: CL
+  route:
+  - latam-politics
+  - latam-economy
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: the-clinic
+  name: The Clinic
+  site: https://www.theclinic.cl
+  type: rss
+  feed_url: https://www.theclinic.cl/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: es
+  country: CL
+  route:
+  - latam-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: el-tiempo-politica
+  name: El Tiempo Política
+  site: https://www.eltiempo.com
+  type: rss
+  feed_url: https://www.eltiempo.com/rss/politica.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: es
+  country: CO
+  route:
+  - latam-politics
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: el-tiempo-economia
+  name: El Tiempo Economía
+  site: https://www.eltiempo.com
+  type: rss
+  feed_url: https://www.eltiempo.com/rss/economia.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: es
+  country: CO
+  route:
+  - latam-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: portafolio
+  name: Portafolio
+  site: https://www.portafolio.co
+  type: rss
+  feed_url: https://www.portafolio.co/rss.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: es
+  country: CO
+  route:
+  - latam-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: la-republica-co
+  name: La República (Colombia)
+  site: https://www.larepublica.co
+  type: rss
+  feed_url: https://www.larepublica.co/rss
+  status: ok
+  tier: 1
+  paywall: true
+  lang: es
+  country: CO
+  route:
+  - latam-economy
+  - latam-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: semana-co
+  name: Semana
+  site: https://www.semana.com
+  type: rss
+  feed_url: https://www.semana.com/arc/outboundfeeds/rss/?outputType=xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: es
+  country: CO
+  route:
+  - latam-politics
+  spectrum: right
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: valora-analitik
+  name: Valora Analitik
+  site: https://www.valoraanalitik.com
+  type: rss
+  feed_url: https://www.valoraanalitik.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: CO
+  route:
+  - latam-economy
+  - latam-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: la-silla-vacia
+  name: La Silla Vacía
+  site: https://www.lasillavacia.com
+  type: rss
+  feed_url: https://www.lasillavacia.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: CO
+  route:
+  - latam-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: cambio-colombia
+  name: Cambio
+  site: https://cambiocolombia.com
+  type: rss
+  feed_url: https://cambiocolombia.com/feeds/articulos/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: CO
+  route:
+  - latam-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: razon-publica
+  name: Razón Pública
+  site: https://razonpublica.com
+  type: rss
+  feed_url: https://razonpublica.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: es
+  country: CO
+  route:
+  - latam-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: banrep
+  name: Banco de la República (BanRep)
+  site: https://www.banrep.gov.co
+  type: rss
+  feed_url: https://www.banrep.gov.co/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: es
+  country: CO
+  route:
+  - latam-economy
+  spectrum: official
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-27'
+- id: el-comercio-pe-politica
+  name: El Comercio Política
+  site: https://elcomercio.pe
+  type: rss
+  feed_url: https://elcomercio.pe/arc/outboundfeeds/rss/category/politica/?outputType=xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: es
+  country: PE
+  route:
+  - latam-politics
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: gestion
+  name: Gestión
+  site: https://gestion.pe
+  type: rss
+  feed_url: https://gestion.pe/arc/outboundfeeds/rss/?outputType=xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: es
+  country: PE
+  route:
+  - latam-economy
+  - latam-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: la-republica-pe
+  name: La República (Perú)
+  site: https://larepublica.pe
+  type: rss
+  feed_url: https://larepublica.pe/rss/home.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: es
+  country: PE
+  route:
+  - latam-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: rpp
+  name: RPP Noticias
+  site: https://rpp.pe
+  type: rss
+  feed_url: https://rpp.pe/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: es
+  country: PE
+  route:
+  - latam-politics
+  - latam-economy
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: semana-economica
+  name: Semana Económica
+  site: https://semanaeconomica.com
+  type: rss
+  feed_url: https://semanaeconomica.com/feed
+  status: ok
+  tier: 2
+  paywall: true
+  lang: es
+  country: PE
+  route:
+  - latam-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: diario-correo
+  name: Diario Correo
+  site: https://diariocorreo.pe
+  type: rss
+  feed_url: https://diariocorreo.pe/arc/outboundfeeds/rss/?outputType=xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: PE
+  route:
+  - latam-politics
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: andina
+  name: Andina (agencia estatal)
+  site: https://andina.pe
+  type: rss
+  feed_url: https://andina.pe/agencia/rss.aspx
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: PE
+  route:
+  - latam-politics
+  - latam-economy
+  spectrum: official
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: wayka
+  name: Wayka
+  site: https://wayka.pe
+  type: rss
+  feed_url: https://wayka.pe/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: es
+  country: PE
+  route:
+  - latam-politics
+  spectrum: left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-26'
+- id: la-diaria
+  name: la diaria
+  site: https://ladiaria.com.uy
+  type: rss
+  feed_url: https://ladiaria.com.uy/feeds/articulos/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: es
+  country: UY
+  route:
+  - latam-politics
+  - latam-economy
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: el-observador-uy
+  name: El Observador
+  site: https://www.elobservador.com.uy
+  type: rss
+  feed_url: https://www.elobservador.com.uy/rss/pages/home.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: es
+  country: UY
+  route:
+  - latam-politics
+  - latam-economy
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: montevideo-portal
+  name: Montevideo Portal
+  site: https://www.montevideo.com.uy
+  type: rss
+  feed_url: https://www.montevideo.com.uy/anxml.aspx?59
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: UY
+  route:
+  - latam-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: teledoce
+  name: Teledoce
+  site: https://www.teledoce.com
+  type: rss
+  feed_url: https://www.teledoce.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: UY
+  route:
+  - latam-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: brecha
+  name: Brecha
+  site: https://www.brecha.com.uy
+  type: rss
+  feed_url: https://brecha.com.uy/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: es
+  country: UY
+  route:
+  - latam-politics
+  spectrum: left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-27'
+- id: bloomberg-linea
+  name: Bloomberg Línea
+  site: https://www.bloomberglinea.com
+  type: rss
+  feed_url: https://www.bloomberglinea.com/arc/outboundfeeds/rss/?outputType=xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: es
+  route:
+  - latam-economy
+  - latam-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: bloomberg-linea-tecnologia
+  name: Bloomberg Línea Tecnología
+  site: https://www.bloomberglinea.com
+  type: rss
+  feed_url: https://www.bloomberglinea.com/arc/outboundfeeds/rss/category/tecnologia/?outputType=xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: es
+  route:
+  - latam-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-27'
+- id: bbc-mundo
+  name: BBC News Mundo
+  site: https://feeds.bbci.co.uk
+  type: rss
+  feed_url: https://feeds.bbci.co.uk/mundo/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  route:
+  - latam-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: france24-america-latina
+  name: France 24 América Latina
+  site: https://www.france24.com
+  type: rss
+  feed_url: https://www.france24.com/es/am%C3%A9rica-latina/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  route:
+  - latam-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-29'
+- id: latin-america-reports
+  name: Latin America Reports
+  site: https://latinamericareports.com
+  type: rss
+  feed_url: https://latinamericareports.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  route:
+  - latam-politics
+  - latam-economy
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-26'
+- id: dpl-news
+  name: DPL News
+  site: https://dplnews.com
+  type: rss
+  feed_url: https://dplnews.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  route:
+  - latam-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: bcra
+  name: Banco Central de la República Argentina (BCRA)
+  site: https://www.bcra.gob.ar
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: es
+  country: AR
+  route:
+  - latam-economy
+  official: true
+  pinned: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: indec
+  name: INDEC
+  site: https://www.indec.gob.ar
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: es
+  country: AR
+  route:
+  - latam-economy
+  official: true
+  pinned: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: iprofesional
+  name: iProfesional
+  site: https://www.iprofesional.com
+  type: rss
+  feed_url: https://www.iprofesional.com/rss/home
+  status: ok
+  tier: 2
+  paywall: false
+  lang: es
+  country: AR
+  route:
+  - latam-economy
+  - latam-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: banxico
+  name: Banco de México (Banxico)
+  site: https://www.banxico.org.mx
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-economy
+  official: true
+  pinned: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found; the rsscb service answers HTTP 400
+- id: inegi
+  name: INEGI
+  site: https://www.inegi.org.mx
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-economy
+  official: true
+  pinned: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: el-universal-mx
+  name: El Universal (México)
+  site: https://www.eluniversal.com.mx
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-politics
+  - latam-economy
+  spectrum: center
+  pinned: true
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: milenio
+  name: Milenio
+  site: https://www.milenio.com
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-politics
+  spectrum: center
+  pinned: true
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: proceso
+  name: Proceso
+  site: https://www.proceso.com.mx
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-politics
+  spectrum: center-left
+  pinned: true
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: sin-embargo
+  name: SinEmbargo
+  site: https://www.sinembargo.mx
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-politics
+  spectrum: center-left
+  pinned: true
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: animal-politico
+  name: Animal Político
+  site: https://animalpolitico.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-politics
+  spectrum: center-left
+  pinned: true
+  checked_at: '2026-11-30'
+  note: feed answers HTTP 504
+- id: aristegui-noticias
+  name: Aristegui Noticias
+  site: https://aristeguinoticias.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-politics
+  spectrum: center-left
+  pinned: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: forbes-mexico
+  name: Forbes México
+  site: https://www.forbes.com.mx
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: es
+  country: MX
+  route:
+  - latam-economy
+  - latam-tech
+  pinned: true
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: banco-central-de-chile
+  name: Banco Central de Chile (BCCh)
+  site: https://www.bcentral.cl
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: es
+  country: CL
+  route:
+  - latam-economy
+  official: true
+  pinned: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: ine-chile
+  name: INE Chile
+  site: https://www.ine.gob.cl
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: es
+  country: CL
+  route:
+  - latam-economy
+  official: true
+  pinned: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: emol
+  name: Emol (El Mercurio)
+  site: https://www.emol.com
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: true
+  lang: es
+  country: CL
+  route:
+  - latam-politics
+  - latam-economy
+  spectrum: right
+  pinned: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: el-mostrador
+  name: El Mostrador
+  site: https://www.elmostrador.cl
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: es
+  country: CL
+  route:
+  - latam-politics
+  spectrum: center-left
+  pinned: true
+  checked_at: '2026-11-30'
+  note: feed URLs answer HTTP 404
+- id: biobiochile
+  name: BioBioChile
+  site: https://www.biobiochile.cl
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: es
+  country: CL
+  route:
+  - latam-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: the only feed (FeedBurner) stopped updating on 2026-11-11
+  pinned: true
+- id: dane
+  name: DANE
+  site: https://www.dane.gov.co
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: es
+  country: CO
+  route:
+  - latam-economy
+  official: true
+  pinned: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: el-espectador
+  name: El Espectador
+  site: https://www.elespectador.com
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: es
+  country: CO
+  route:
+  - latam-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found; section feeds answer HTTP 404
+  pinned: true
+- id: el-colombiano
+  name: El Colombiano
+  site: https://www.elcolombiano.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: es
+  country: CO
+  route:
+  - latam-politics
+  spectrum: center-right
+  pinned: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: forbes-colombia
+  name: Forbes Colombia
+  site: https://forbes.co
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: es
+  country: CO
+  route:
+  - latam-economy
+  - latam-tech
+  pinned: true
+  checked_at: '2026-11-30'
+  note: HTTP 401
+- id: bcrp
+  name: Banco Central de Reserva del Perú (BCRP)
+  site: https://www.bcrp.gob.pe
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: es
+  country: PE
+  route:
+  - latam-economy
+  official: true
+  pinned: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: inei
+  name: INEI
+  site: https://www.inei.gob.pe
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: es
+  country: PE
+  route:
+  - latam-economy
+  official: true
+  pinned: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: peru21
+  name: Perú21
+  site: https://peru21.pe
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: es
+  country: PE
+  route:
+  - latam-politics
+  spectrum: right
+  pinned: true
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: expreso-pe
+  name: Expreso
+  site: https://www.expreso.com.pe
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: es
+  country: PE
+  route:
+  - latam-politics
+  spectrum: right
+  pinned: true
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: ojo-publico
+  name: OjoPúblico
+  site: https://ojo-publico.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: es
+  country: PE
+  route:
+  - latam-politics
+  spectrum: center-left
+  pinned: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: el-peruano
+  name: El Peruano (diario oficial)
+  site: https://elperuano.pe
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: es
+  country: PE
+  route:
+  - latam-politics
+  - latam-economy
+  spectrum: official
+  official: true
+  pinned: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: el-pais-uy
+  name: El País (Uruguay)
+  site: https://www.elpais.com.uy
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: true
+  lang: es
+  country: UY
+  route:
+  - latam-politics
+  - latam-economy
+  spectrum: center-right
+  pinned: true
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: busqueda-uy
+  name: Búsqueda
+  site: https://www.busqueda.com.uy
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: true
+  lang: es
+  country: UY
+  route:
+  - latam-politics
+  - latam-economy
+  spectrum: center-right
+  pinned: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: bcu
+  name: Banco Central del Uruguay (BCU)
+  site: https://www.bcu.gub.uy
+  type: rss
+  status: dead
+  tier: 1
+  paywall: false
+  lang: es
+  country: UY
+  route:
+  - latam-economy
+  official: true
+  pinned: true
+  checked_at: '2026-11-30'
+  note: 'site unreachable: ConnectError'
+- id: cepal
+  name: CEPAL (ECLAC)
+  site: https://www.cepal.org
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: es
+  route:
+  - latam-economy
+  official: true
+  pinned: true
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: bnamericas
+  name: BNamericas
+  site: https://www.bnamericas.com
+  type: rss
+  status: blocked
+  tier: 2
+  paywall: true
+  lang: es
+  route:
+  - latam-economy
+  - latam-tech
+  pinned: true
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: contxto
+  name: Contxto
+  site: https://contxto.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: es
+  route:
+  - latam-tech
+  pinned: true
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: finnovista
+  name: Finnovista
+  site: https://www.finnovista.com
+  type: rss
+  status: dead
+  tier: 3
+  paywall: false
+  lang: es
+  route:
+  - latam-tech
+  checked_at: '2026-11-30'
+  note: 'stale feed: newest item 2021-12-16'
+  pinned: true

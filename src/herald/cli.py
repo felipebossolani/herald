@@ -80,7 +80,8 @@ def build_parser() -> argparse.ArgumentParser:
     ini.add_argument(
         "--categories",
         nargs="+",
-        help="skip the question: ids, numbers or groups (br us eu apac mea topics sports all)",
+        help="skip the question: ids, numbers or groups "
+        "(br latam us eu apac mea topics sports all)",
     )
 
     cat = sub.add_parser("categories", help="list or change the categories you follow")
@@ -88,7 +89,7 @@ def build_parser() -> argparse.ArgumentParser:
     cat.add_argument(
         "values",
         nargs="*",
-        help="category ids, numbers or groups (br us eu apac mea topics sports all)",
+        help="category ids, numbers or groups (br latam us eu apac mea topics sports all)",
     )
     cat.add_argument("--lang", default="pt-BR", choices=["pt-BR", "en"])
 
