@@ -312,8 +312,8 @@ characters) and, with `site.base_url`, the page link. `device` limits the push t
 devices, and `sound` picks a sound.
 
 ```
-PUSHOVER_TOKEN=azGDORePK8gMaC0QOYAMyEEuzJnyUi
-PUSHOVER_USER=uQiRzpo4DXghDmr9QzzfQu27cmVRsG
+PUSHOVER_TOKEN=your-pushover-app-token
+PUSHOVER_USER=your-pushover-user-key
 ```
 ```json
 {

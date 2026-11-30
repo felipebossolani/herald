@@ -52,7 +52,7 @@ FAILURES = {"connect_error": httpx.ConnectError, "read_timeout": httpx.ReadTimeo
 class FakeResend:
     """`script` is consumed one reply per request; when empty every request succeeds."""
 
-    api_key: str = "re_test_123"
+    api_key: str = "fake-resend-api-key-for-tests"
     script: list[str] = field(default_factory=list)
     requests: list[dict] = field(default_factory=list)
     headers: list[dict] = field(default_factory=list)

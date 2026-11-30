@@ -54,7 +54,7 @@ FAILURES = {"connect_error": httpx.ConnectError, "read_timeout": httpx.ReadTimeo
 class FakeGraph:
     """`script` is consumed one reply per request; when empty every request succeeds."""
 
-    token: str = "TEST-TOKEN"
+    token: str = "fake-whatsapp-token-for-tests"
     phone_number_id: str = "106540352242922"
     version: str = "v27.0"
     script: list[str] = field(default_factory=list)

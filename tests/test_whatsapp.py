@@ -15,7 +15,7 @@ CONF = {
     "type": "whatsapp",
     "enabled": True,
     "phone_number_id": "106540352242922",
-    "access_token": "TEST-TOKEN",
+    "access_token": "fake-whatsapp-token-for-tests",
     "recipients": ["+5511999990000"],
     "template": "herald_daily",
 }
@@ -156,7 +156,7 @@ async def test_Should_ReportClearMetaError_When_RequestIsRejected(tmp_path, repl
     res = await n.send(briefing())
     assert not res.ok and expected in res.detail
     assert len(fake.requests) == 1 and n.sleeps == []  # no retry on client errors
-    assert "5511999990000" not in res.detail and "TEST-TOKEN" not in res.detail
+    assert "5511999990000" not in res.detail and "fake-whatsapp-token-for-tests" not in res.detail
 
 
 async def test_Should_RetryHonoringRetryAfter_When_RateLimited(tmp_path):

@@ -1,9 +1,12 @@
-"""Shared test helpers: fake LLM, in-memory store, fixture paths. No live network."""
+"""Shared test helpers: fake LLM, in-memory store, fixture paths, runtime secrets. No network."""
 
 from __future__ import annotations
 
+import base64
 import json
 import re
+import secrets
+import string
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -24,6 +27,45 @@ FIXTURES = Path(__file__).parent / "fixtures"
 
 def fixture_bytes(rel: str) -> bytes:
     return (FIXTURES / rel).read_bytes()
+
+
+class FakeSecrets:
+    """Secrets built at runtime, so no key-shaped literal is ever committed (see CONTRIBUTING.md).
+
+    Every call returns a fresh value; tests check sign -> verify round trips instead of known
+    answers. The one exception is tests/fixtures/vectors/standard-webhooks.json.
+    """
+
+    @staticmethod
+    def hex(nbytes: int = 16) -> str:
+        return secrets.token_hex(nbytes)
+
+    @staticmethod
+    def whsec() -> str:
+        """A Standard Webhooks secret: `whsec_` + base64 of 24 random bytes."""
+        return "whsec_" + base64.b64encode(secrets.token_bytes(24)).decode()
+
+    @staticmethod
+    def bearer() -> str:
+        return "fake-bearer-" + secrets.token_urlsafe(24)
+
+    @staticmethod
+    def api_key(vendor: str = "vendor") -> str:
+        return f"fake-{vendor}-key-{secrets.token_hex(12)}"
+
+    @staticmethod
+    def alnum(length: int) -> str:
+        """For vendor formats with a fixed alphabet, such as Pushover's 30 letters and digits."""
+        alphabet = string.ascii_letters + string.digits
+        return "".join(secrets.choice(alphabet) for _ in range(length))
+
+
+FAKE_SECRETS = FakeSecrets()
+
+
+@pytest.fixture
+def fake_secrets() -> FakeSecrets:
+    return FAKE_SECRETS
 
 
 class FakeLLM:

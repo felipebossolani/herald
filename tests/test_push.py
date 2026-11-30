@@ -7,7 +7,7 @@ import pytest
 from herald.models import Brief, BriefText, SourceRef
 from herald.notify import Briefing, alert_all
 from herald.notify.push import NtfyNotifier, PushoverNotifier, summary
-from tests.conftest import make_ctx
+from tests.conftest import FAKE_SECRETS, make_ctx
 from tests.fakes.ntfy import VALIDATOR as NTFY_CONTRACT
 from tests.fakes.ntfy import FakeNtfy
 from tests.fakes.pushover import VALIDATOR as PUSHOVER_CONTRACT
@@ -15,8 +15,8 @@ from tests.fakes.pushover import FakePushover
 
 DAY = date(2026, 11, 30)
 NTFY = {"type": "ntfy", "enabled": True, "topic": "herald-test-7f3a"}
-APP_TOKEN = "azGDORePK8gMaC0QOYAMyEEuzJnyUi"
-USER_KEY = "uQiRzpo4DXghDmr9QzzfQu27cmVRsG"
+APP_TOKEN = FAKE_SECRETS.alnum(30)  # Pushover format: 30 letters and digits
+USER_KEY = FAKE_SECRETS.alnum(30)
 PUSHOVER = {"type": "pushover", "enabled": True, "token": APP_TOKEN, "user": USER_KEY}
 ALERT = "**Herald: the 2026-11-30 briefing failed** (run x).\n\nRuntimeError: boom"
 
@@ -97,7 +97,7 @@ async def test_Should_OmitClick_When_SiteBaseUrlIsNotSet(tmp_path):
 
 
 async def test_Should_UseSelfHostedServerAndBearerToken_When_Configured(tmp_path):
-    fake = FakeNtfy(host="ntfy.example.org", token="tk_AgQdq7mVBoFD37zQVN29RhuMzNIz2")
+    fake = FakeNtfy(host="ntfy.example.org", token="tk_" + FAKE_SECRETS.alnum(29))
     conf = {**NTFY, "server": "https://ntfy.example.org/", "token": fake.token, "priority": 2}
     res = await make(NtfyNotifier, tmp_path, fake, conf).send(briefing())
     assert res.ok, res.detail
@@ -149,13 +149,14 @@ async def test_Should_RetryHonoringRetryAfter_When_NtfyRateLimits(tmp_path):
     ],
 )
 async def test_Should_ReportNtfyErrorWithoutRetry_When_Rejected(tmp_path, reply, expected):
-    fake = FakeNtfy(token="tk_secret")
-    n = make(NtfyNotifier, tmp_path, fake, {**NTFY, "token": "tk_secret"})
+    token = "tk_" + FAKE_SECRETS.alnum(29)
+    fake = FakeNtfy(token=token)
+    n = make(NtfyNotifier, tmp_path, fake, {**NTFY, "token": token})
     fake.script = [reply]
     res = await n.send(briefing())
     assert not res.ok and expected in res.detail
     assert len(fake.requests) == 1 and n.sleeps == []
-    assert "tk_secret" not in res.detail and "herald-test-7f3a" not in res.detail
+    assert token not in res.detail and "herald-test-7f3a" not in res.detail
 
 
 async def test_Should_NotRetry_When_TimeoutAfterPushWasSent(tmp_path):

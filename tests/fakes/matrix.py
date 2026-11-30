@@ -50,7 +50,7 @@ FAILURES = {"connect_error": httpx.ConnectError, "read_timeout": httpx.ReadTimeo
 class FakeHomeserver:
     """`script` is consumed one reply per request; when empty every request succeeds."""
 
-    token: str = "syt_TEST_TOKEN"
+    token: str = "fake-matrix-token-for-tests"
     host: str = "matrix.example.org"
     room_id: str = "!cURbafjkfsMDVwdRDQ:example.org"
     script: list[str] = field(default_factory=list)

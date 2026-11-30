@@ -20,7 +20,7 @@ ROOT = Path(__file__).parent.parent
 CONTRACT = json.loads((ROOT / "contracts" / "teams.json").read_text())
 VALIDATOR = Draft202012Validator(CONTRACT)
 MAX_BYTES = 28 * 1024
-SIG = "s3cr3tSIGvalue"
+SIG = "fake-teams-sig-for-tests"
 URL = (
     "https://default0c1b.2a.environment.api.powerplatform.com:443/powerautomate/automations/"
     "direct/workflows/0c1b2a3d4e5f/triggers/manual/paths/invoke"

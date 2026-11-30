@@ -21,8 +21,8 @@ ROOT = Path(__file__).parent.parent
 CONTRACT = json.loads((ROOT / "contracts" / "google_chat.json").read_text())
 VALIDATOR = Draft202012Validator(CONTRACT)
 MAX_BYTES = 32_000
-KEY = "fake-chat-webhook-key-for-tests-0000"  # not key-shaped, so secret scanners stay quiet
-TOKEN = "s3cr3t-T0KEN-value%3D"
+KEY = "fake-chat-webhook-key-for-tests-0000"
+TOKEN = "fake-chat-token-for-tests%3D"
 URL = f"https://chat.googleapis.com/v1/spaces/AAAAo6I1cFw/messages?key={KEY}&token={TOKEN}"
 
 

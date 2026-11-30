@@ -305,7 +305,7 @@ async def run_poller(cfg, store, fake: FakeBotAPI, stop: asyncio.Event):
     fake.on_idle = stop.set
     commands = Commands(cfg, store, "telegram")
     async with httpx.AsyncClient(transport=fake.transport) as client:
-        api = tg.TelegramAPI(client, "TOKEN", interval=0)
+        api = tg.TelegramAPI(client, "fake-telegram-token-for-tests", interval=0)
         await asyncio.wait_for(bot_tg.poll(api, commands, store, stop), 5)
 
 
@@ -418,7 +418,7 @@ def notifier_ctx(tmp_path, fake):
 async def test_Should_SendPersonalizedBriefing_When_SubscribersMode(tmp_path):
     fake = FakeBotAPI()
     ctx = notifier_ctx(tmp_path, fake)
-    n = TelegramNotifier({"bot_token": "TOKEN", "subscribers": True}, ctx)
+    n = TelegramNotifier({"bot_token": "fake-telegram-token-for-tests", "subscribers": True}, ctx)
     assert n.languages == ["pt-BR", "en"]
     res = await n.send(briefing())
     assert res.ok and res.detail == "2 subscribers"
@@ -432,7 +432,12 @@ async def test_Should_SendPersonalizedBriefing_When_SubscribersMode(tmp_path):
 async def test_Should_AlsoSendFullBriefingToChatId_When_ConfiguredWithSubscribers(tmp_path):
     fake = FakeBotAPI()
     ctx = notifier_ctx(tmp_path, fake)
-    conf = {"bot_token": "TOKEN", "chat_id": "999", "languages": ["en"], "subscribers": True}
+    conf = {
+        "bot_token": "fake-telegram-token-for-tests",
+        "chat_id": "999",
+        "languages": ["en"],
+        "subscribers": True,
+    }
     n = TelegramNotifier(conf, ctx)
     assert n.languages == ["pt-BR", "en"]  # every language a subscriber can pick
     res = await n.send(briefing("en"))
@@ -445,7 +450,9 @@ async def test_Should_AlsoSendFullBriefingToChatId_When_ConfiguredWithSubscriber
 async def test_Should_UnsubscribeChat_When_UserBlockedTheBot(tmp_path):
     fake = FakeBotAPI(send_script=[403])
     ctx = notifier_ctx(tmp_path, fake)
-    res = await TelegramNotifier({"bot_token": "TOKEN", "subscribers": True}, ctx).send(briefing())
+    res = await TelegramNotifier(
+        {"bot_token": "fake-telegram-token-for-tests", "subscribers": True}, ctx
+    ).send(briefing())
     assert res.ok and res.detail == "1 subscribers"
     assert ctx.store.chat_subscriber("telegram", "10")["status"] == "unsubscribed"
 
@@ -453,7 +460,9 @@ async def test_Should_UnsubscribeChat_When_UserBlockedTheBot(tmp_path):
 async def test_Should_RetryAfter_When_RateLimitedDuringDelivery(tmp_path, no_sleep):
     fake = FakeBotAPI(send_script=[429, 400])
     ctx = notifier_ctx(tmp_path, fake)
-    res = await TelegramNotifier({"bot_token": "TOKEN", "subscribers": True}, ctx).send(briefing())
+    res = await TelegramNotifier(
+        {"bot_token": "fake-telegram-token-for-tests", "subscribers": True}, ctx
+    ).send(briefing())
     assert 3 in no_sleep
     assert not res.ok and res.detail == "1 subscribers, 1 failed"
 
@@ -461,7 +470,7 @@ async def test_Should_RetryAfter_When_RateLimitedDuringDelivery(tmp_path, no_sle
 async def test_Should_NeverAlertSubscribers_When_RunFails(tmp_path):
     fake = FakeBotAPI()
     ctx = notifier_ctx(tmp_path, fake)
-    n = TelegramNotifier({"bot_token": "TOKEN", "subscribers": True}, ctx)
+    n = TelegramNotifier({"bot_token": "fake-telegram-token-for-tests", "subscribers": True}, ctx)
     res = await n.alert(date(2026, 11, 30), "run failed")
     assert res.ok and "skipped" in res.detail and fake.sent == []
     n.conf["chat_id"] = "999"
@@ -472,7 +481,7 @@ async def test_Should_NeverAlertSubscribers_When_RunFails(tmp_path):
 async def test_Should_StillDeliverToSubscribers_When_OperatorChatFails(tmp_path):
     fake = FakeBotAPI(send_script=[400])
     ctx = notifier_ctx(tmp_path, fake)
-    conf = {"bot_token": "TOKEN", "chat_id": "999", "subscribers": True}
+    conf = {"bot_token": "fake-telegram-token-for-tests", "chat_id": "999", "subscribers": True}
     res = await TelegramNotifier(conf, ctx).send(briefing())
     assert not res.ok and "chat not found" in res.detail and "2 subscribers" in res.detail
     assert [m["chat_id"] for m in fake.sent] == ["999", "10", "20"]
@@ -482,7 +491,7 @@ async def test_Should_SkipPerChatWait_When_NextMessageGoesToAnotherChat(no_sleep
     fake = FakeBotAPI()
     long_md = "\n\n".join(f"### Story {i}\n\n" + "texto " * 150 for i in range(10))
     async with httpx.AsyncClient(transport=fake.transport) as client:
-        api = tg.TelegramAPI(client, "TOKEN")
+        api = tg.TelegramAPI(client, "fake-telegram-token-for-tests")
         parts = await api.send("1", long_md)
         no_sleep.clear()
         await api.send("2", "oi")  # another chat only waits for the global interval
@@ -493,7 +502,7 @@ async def test_Should_PaceMultiPartBriefing_When_SendingToOneChat(no_sleep):
     fake = FakeBotAPI()
     long_md = "\n\n".join(f"### Story {i}\n\n" + "texto " * 150 for i in range(10))
     async with httpx.AsyncClient(transport=fake.transport) as client:
-        parts = await tg.TelegramAPI(client, "TOKEN").send("1", long_md)
+        parts = await tg.TelegramAPI(client, "fake-telegram-token-for-tests").send("1", long_md)
     assert len(no_sleep) == parts - 1
     assert all(w > tg.CHAT_INTERVAL - 0.1 for w in no_sleep)
 
@@ -503,7 +512,7 @@ async def test_Should_NotResendMessage_When_ServerErrorAfterRequest(status):
     fake = FakeBotAPI(send_script=[status])
     async with httpx.AsyncClient(transport=fake.transport) as client:
         with pytest.raises(tg.TelegramError):
-            await tg.TelegramAPI(client, "TOKEN").send("1", "oi")
+            await tg.TelegramAPI(client, "fake-telegram-token-for-tests").send("1", "oi")
     assert len(fake.sent) == 1
 
 
@@ -516,7 +525,7 @@ async def test_Should_NotResendMessage_When_ReadTimesOut():
 
     async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
         with pytest.raises(tg.TelegramError):
-            await tg.TelegramAPI(client, "TOKEN").send("1", "oi")
+            await tg.TelegramAPI(client, "fake-telegram-token-for-tests").send("1", "oi")
     assert len(calls) == 1
 
 
@@ -531,7 +540,7 @@ async def test_Should_ResendMessage_When_ConnectionFailedBeforeSending():
         return fake.handler(request)
 
     async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
-        assert await tg.TelegramAPI(client, "TOKEN").send("1", "oi") == 1
+        assert await tg.TelegramAPI(client, "fake-telegram-token-for-tests").send("1", "oi") == 1
     assert len(calls) == 2
 
 

@@ -13,7 +13,7 @@ CONF = {
     "type": "matrix",
     "enabled": True,
     "homeserver": "https://matrix.example.org/",
-    "access_token": "syt_TEST_TOKEN",
+    "access_token": "fake-matrix-token-for-tests",
     "room_id": "!cURbafjkfsMDVwdRDQ:example.org",
 }
 DAY = date(2026, 11, 30)
@@ -135,7 +135,7 @@ async def test_Should_ReportClearErrorWithoutRetry_When_RequestIsRejected(
     res = await n.send(briefing())
     assert not res.ok and expected in res.detail
     assert len(fake.requests) == 1 and n.sleeps == []
-    assert "syt_TEST_TOKEN" not in res.detail
+    assert "fake-matrix-token-for-tests" not in res.detail
 
 
 async def test_Should_ReportRawBody_When_ErrorIsNotAMatrixError(tmp_path):
