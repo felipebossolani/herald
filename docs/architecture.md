@@ -396,6 +396,7 @@ herald/
 │   ├── latam-south.yaml           # rest of South America: VE, EC, BO, PY, GY, SR + more AR/CL/CO/PE/UY
 │   ├── us-markets.yaml  us-fintech.yaml  us-policy.yaml  us-politics.yaml
 │   ├── tech-ai.yaml     global.yaml      communities.yaml
+│   ├── tech-regional.yaml         # Europe, LatAm, Canada, AU/NZ tech and startup press
 │   ├── apac.yaml                  # Asia-Pacific: English-language editions + central banks
 │   ├── oceania.yaml               # AU, NZ and Pacific islands: press, RBA, government releases
 │   ├── mea.yaml                   # Middle East and Africa: news, energy, fintech + central banks

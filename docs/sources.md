@@ -50,6 +50,9 @@ Sources live in `sources/*.yaml`, grouped by region and topic. The catalog inclu
   majors, business and tech press, plus the Bank of Canada, Statistics Canada and federal and
   provincial government releases (`sources/canada.yaml`; paywalled outlets such as The Globe and
   Mail and Le Devoir are used for headline and lede only);
+- regional tech and startup press: European national tech outlets in local languages, Latin
+  American, Canadian, Australian and New Zealand tech and startup outlets, routed to the tech and
+  startup profiles (`sources/tech-regional.yaml`; The Logic and Breakit are headline and lede only);
 - official data from central banks, statistics offices and regulators;
 - Latin American papers of record, economic press, central banks and statistics offices of
   Argentina, Mexico, Chile, Colombia, Peru and Uruguay, plus regional outlets

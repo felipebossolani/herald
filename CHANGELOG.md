@@ -51,6 +51,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
   state press, RBA, ASX news, New Zealand press and government releases, and Pacific outlets from
   Fiji, Samoa, Tonga and Solomon Islands (`sources/oceania.yaml`); Australian and New Zealand
   entries of `sources/apac.yaml` also feed it (#63).
+- Regional tech and startup press in `sources/tech-regional.yaml`: European national tech
+  press in local languages, Latin American, Canadian, Australian and New Zealand tech and startup
+  outlets, routed to `global-tech-ai`, `startups-vc`, `latam-tech` and `apac-tech` (#89).
 
 ### Changed
 - The `latam-*` and `eu-*` profile rubrics name every covered country (all of Latin America and
