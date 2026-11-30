@@ -92,9 +92,9 @@ Você só precisa do Docker. Prepare uma pasta para a configuração, uma vez s�
 
 ```bash
 mkdir -p herald/data && cd herald
-docker run --rm --entrypoint cat ghcr.io/felipebossolani/herald /app/config.example.json > config.json
-docker run --rm --entrypoint cat ghcr.io/felipebossolani/herald /app/.env.example > .env
-alias herald='docker run --rm -it -v "$PWD/config.json:/app/config.json" -v "$PWD/.env:/app/.env" -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald'
+docker run --rm --entrypoint cat ghcr.io/felipebossolani/herald:beta /app/config.example.json > config.json
+docker run --rm --entrypoint cat ghcr.io/felipebossolani/herald:beta /app/.env.example > .env
+alias herald='docker run --rm -it -v "$PWD/config.json:/app/config.json" -v "$PWD/.env:/app/.env" -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta'
 ```
 
 Depois, três comandos:

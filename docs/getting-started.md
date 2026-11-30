@@ -48,15 +48,15 @@ Design details: [`docs/architecture.md`](architecture.md) · Source status:
 
 ## Run the Docker image
 
-Tagged releases publish a ready image, `ghcr.io/felipebossolani/herald` (`latest` is the newest
-stable release; every version also has its own tag, such as `:1.0.0`). Nothing to install but
-Docker:
+Tagged releases publish a ready image, `ghcr.io/felipebossolani/herald`. Herald is in beta:
+`:beta` is the newest beta release, and every version also has its own tag, such as
+`:0.2.0-beta` (`:latest` arrives with the first stable release). Nothing to install but Docker:
 
 ```bash
 mkdir -p herald/data && cd herald
-docker run --rm --entrypoint cat ghcr.io/felipebossolani/herald /app/config.example.json > config.json
-docker run --rm --entrypoint cat ghcr.io/felipebossolani/herald /app/.env.example > .env
-alias herald='docker run --rm -it -v "$PWD/config.json:/app/config.json" -v "$PWD/.env:/app/.env" -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald'
+docker run --rm --entrypoint cat ghcr.io/felipebossolani/herald:beta /app/config.example.json > config.json
+docker run --rm --entrypoint cat ghcr.io/felipebossolani/herald:beta /app/.env.example > .env
+alias herald='docker run --rm -it -v "$PWD/config.json:/app/config.json" -v "$PWD/.env:/app/.env" -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta'
 
 herald init        # pick the AI provider and categories; then put the provider's key in .env
 herald --dry-run   # builds today's briefing in data/briefings/, sends nothing
