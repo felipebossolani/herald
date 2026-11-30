@@ -5,6 +5,12 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- GitHub Actions moved off the deprecated Node.js 20 runtime: `checkout` v7, `cache` v6,
+  `upload-artifact` v7, `configure-pages` v6, `upload-pages-artifact` v5, `deploy-pages` v5,
+  `setup-uv` v10.4.0 and the Docker actions (`setup-buildx` v4, `login` v4, `metadata` v6,
+  `build-push` v7) (#56).
+
 ## [0.2.0-beta] - 2026-11-30
 
 Second beta (epic #22): agent integrations, eight new delivery channels, three new regions and
