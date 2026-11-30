@@ -18,6 +18,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
   Jamaica, Haiti and Trinidad and Tobago (#61).
 
 ### Changed
+- The `latam-*` and `eu-*` profile rubrics name every covered country (all of Latin America and
+  the Caribbean, all of Europe) and judge a story from a small country by its reach, so it scores
+  on regional impact, markets, elections or central-bank moves without lowering the bar (#94).
 - GitHub Actions moved off the deprecated Node.js 20 runtime: `checkout` v7, `cache` v6,
   `upload-artifact` v7, `configure-pages` v6, `upload-pages-artifact` v5, `deploy-pages` v5,
   `setup-uv` v10.4.0 and the Docker actions (`setup-buildx` v4, `login` v4, `metadata` v6,

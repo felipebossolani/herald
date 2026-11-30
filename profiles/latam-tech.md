@@ -2,15 +2,17 @@
 id: latam-tech
 names: { pt-BR: "Tecnologia e Fintech América Latina", en: "Latin America Tech & Fintech" }
 description: >
-  Tecnologia e fintech na América Latina fora do Brasil: Mercado Libre, Mercado Pago, Nubank no
-  México e na Colômbia, neobancos, pagamentos instantâneos (Bre-B, SPEI, Transferencias 3.0), open
-  finance, cripto e stablecoins, startups, rodadas de investimento, regulação de fintech e IA.
-  Latin American tech, fintech, payments, digital banks, startups, funding and regulation.
+  Tecnologia e fintech na América Latina e no Caribe fora do Brasil: Mercado Libre, Mercado Pago,
+  Nubank no México e na Colômbia, neobancos, pagamentos instantâneos (Bre-B, SPEI, Transferencias
+  3.0, SINPE Móvil), remessas digitais, open finance, cripto e stablecoins (incluindo o bitcoin em
+  El Salvador), startups, rodadas de investimento, regulação de fintech e IA. Latin American and
+  Caribbean tech, fintech, payments, digital banks, startups, funding and regulation.
 keywords: [fintech, Mercado Libre, Mercado Pago, Nubank, Ualá, Clip, Stori, Klar, Rappi, Kavak,
-  Nequi, Bancolombia, Yape, Plin, neobanco, banco digital, billetera digital, pagos digitales,
-  pagos inmediatos, Bre-B, SPEI, CoDi, open finance, finanzas abiertas, criptomonedas, stablecoin,
-  startup, ronda de inversión, unicornio, venture capital, inteligencia artificial, ciberseguridad,
-  Ley Fintech, CNBV, CMF, Superintendencia Financiera, payments, digital bank]
+  Nequi, Bancolombia, Yape, Plin, Tigo Money, SINPE Móvil, neobanco, banco digital, billetera
+  digital, pagos digitales, pagos inmediatos, Bre-B, SPEI, CoDi, open finance, finanzas abiertas,
+  remesas digitales, criptomonedas, bitcoin, stablecoin, startup, ronda de inversión, unicornio,
+  venture capital, inteligencia artificial, ciberseguridad, centro de datos, Ley Fintech, CNBV,
+  CMF, Superintendencia Financiera, payments, digital bank, remittances]
 keyword_languages: [es, pt, en]
 exclude: ["re:\\b(horóscopo|lotería|cupón|oferta|descuento)\\b", patrocinado, "re:\\bcómo comprar\\b"]
 threshold: 6.0
@@ -18,14 +20,19 @@ max_items: 4
 category: latam
 ---
 # Relevant
+Every Latin American and Caribbean country is in scope: Mexico, the South American countries,
+Central America and the Caribbean. Brazil itself belongs to the br-* categories.
 - Strategy, results, licenses, IPOs, M&A and large funding rounds of Latin American fintechs,
   digital banks, payment companies and tech firms (Mercado Libre, Nubank's foreign operations,
   Ualá, Rappi, Kavak and peers).
 - Instant payments and open finance outside Brazil (Colombia's Bre-B, Mexico's SPEI and CoDi,
-  Peru's interoperability), often modelled on Pix; regulators' fintech, crypto and AI rules.
+  Costa Rica's SINPE Móvil, Peru's interoperability), often modelled on Pix; regulators' fintech,
+  crypto and AI rules; state crypto policies such as El Salvador's bitcoin law.
+- Digital remittances and cross-border payments that serve Mexico, Central America and the
+  Caribbean.
 - Brazilian companies expanding in the region and regional companies entering Brazil.
 - Venture capital trends, notable startup shutdowns and layoffs, big tech investment in the region
-  (data centers, cloud, AI).
+  (data centers, cloud, AI, subsea cables).
 
 # Ignore
 - Product promotions, gadget reviews, how-to articles, sponsored content.
@@ -40,6 +47,11 @@ category: latam
 - 5–6: Mid-size rounds and partnerships, product launches with market impact.
 - 3–4: Minor launches and executive changes.
 - 0–2: Noise.
+Judge a story from a smaller market (Central America, the Caribbean, Paraguay, Bolivia, Ecuador,
+Uruguay) by its reach, not by the market's size. It earns 7 or more only when it sets a regional
+precedent (a first-of-its-kind payment system, crypto or AI law), involves a regional leader or a
+Brazilian company, or changes remittance or payment flows across borders. Without such a reach it
+stays at 5 or below.
 Score higher when the story involves Brazilian companies, Pix-like systems, or competitors that
 operate in Brazil.
 
