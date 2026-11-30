@@ -1,0 +1,49 @@
+name: New source
+description: Suggest a news site, newsletter or official data source for the catalog.
+labels: ["source"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The quickest check is `herald sources add <url>`: it finds the feed, checks robots.txt
+        and proposes the catalog entry. Paste its output below if you ran it.
+  - type: input
+    id: site
+    attributes:
+      label: Site
+      placeholder: https://example.com
+    validations:
+      required: true
+  - type: input
+    id: feed
+    attributes:
+      label: Feed or official API, if you know it
+  - type: input
+    id: categories
+    attributes:
+      label: Categories it fits
+      description: Category ids from `herald categories list`, such as br-economy or latam-politics.
+    validations:
+      required: true
+  - type: dropdown
+    id: paywall
+    attributes:
+      label: Paywall
+      options:
+        - "No"
+        - "Yes (headline, lede and metadata only)"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it belongs
+      description: What it covers that the catalog does not (see docs/sources-report.md).
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Ground rules
+      options:
+        - label: Its robots.txt allows automated access, and it needs no paid or subscription-gated endpoint.
+          required: true

@@ -1,0 +1,30 @@
+name: Feature request
+description: A new channel, provider, category, option or behavior.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you are trying to do and why Herald does not cover it today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What Herald should do. For a new channel or provider, link its official API docs.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Ground rules
+      options:
+        - label: It uses only official APIs, respects robots.txt and paywalls, and needs no unofficial client.
+          required: true
+        - label: I am willing to open a pull request for it.
