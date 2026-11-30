@@ -20,6 +20,7 @@ REGIONS = {
     "brazil": {"pt-BR": "Brasil", "en": "Brazil"},
     "us": {"pt-BR": "Estados Unidos", "en": "United States"},
     "europe": {"pt-BR": "Europa", "en": "Europe"},
+    "apac": {"pt-BR": "Ásia-Pacífico", "en": "Asia-Pacific"},
     "global": {"pt-BR": "Global", "en": "Global"},
     "topics": {"pt-BR": "Temas", "en": "Topics"},  # cross-region subjects (science, culture...)
 }
@@ -159,7 +160,7 @@ def init(
 
     if categories is None:
         say(
-            "\nCategories (choose numbers, ids or groups: br, us, eu, global, topics, sports, all)\n"
+            "\nCategories (choose numbers, ids or groups: br, us, eu, apac, global, topics, sports, all)\n"
         )
         say(render_list(cats, enabled_ids(cfg, cats)))
         answer = ask("\nselect [Enter keeps the marked ones]: ").strip()

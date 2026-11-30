@@ -20,14 +20,19 @@ job on your own machine.
   every redirect hop; descriptive User-Agent and per-host rate limits.
 
 ### Sources and categories
-- About 800 catalogued sources (Brazil, US, Europe, global, topics, sports), about 530 fetched with
-  every category on. Plugins: RSS, Hacker News, Google News, Reddit, Lobsters, GitHub, GDELT, HTML
-  lists, gov.br, official data and economic calendars.
+- About 900 catalogued sources (Brazil, US, Europe, Asia-Pacific, global, topics, sports), about 590
+  fetched with every category on. Plugins: RSS, Hacker News, Google News, Reddit, Lobsters, GitHub,
+  GDELT, HTML lists, gov.br, official data and economic calendars.
 - Brazilian regional coverage (`sources/br-regional.yaml`): 60 verified regional papers, portals,
   state government news agencies, state courts (TJs) and audit courts (TCEs) across all five
   macro-regions. Regional and state-level entries carry a `state` tag (UF), and
   `sources.states` follows only the states you choose.
-- 25 categories (profiles) in four regions plus topics and sports; chosen in `herald init` and
+- Asia-Pacific coverage (`sources/apac.yaml`, region `apac`): `apac-economy`, `apac-tech` and
+  `apac-politics`, with 69 verified English-language editions from China, Hong Kong, Japan, India,
+  Korea, Taiwan, Southeast Asia and Australia plus the RBA, RBI, BoJ and HKMA feeds. Paywalled
+  outlets (Nikkei Asia, SCMP, AFR, DigiTimes) give headline and lede only; scoring weighs the
+  link to Brazil (commodity demand, trade, BRICS). Select them with `apac`.
+- 28 categories (profiles) in five regions plus topics and sports; chosen in `herald init` and
   changed with `herald categories`.
 - Topic categories followed across regions, with Brazilian and global sources
   (`sources/topics.yaml`): `science`, `health`, `climate-energy`, `culture` and `startups-vc`.

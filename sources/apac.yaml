@@ -1,0 +1,1532 @@
+- id: scmp-china
+  name: South China Morning Post - China
+  site: https://www.scmp.com/news/china
+  type: rss
+  feed_url: https://www.scmp.com/rss/4/feed
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: HK
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: scmp-business
+  name: South China Morning Post - Business
+  site: https://www.scmp.com/business
+  type: rss
+  feed_url: https://www.scmp.com/rss/92/feed
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: HK
+  route:
+  - apac-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: scmp-tech
+  name: South China Morning Post - Tech
+  site: https://www.scmp.com/tech
+  type: rss
+  feed_url: https://www.scmp.com/rss/36/feed
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: HK
+  route:
+  - apac-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: scmp-asia
+  name: South China Morning Post - Asia
+  site: https://www.scmp.com/news/asia
+  type: rss
+  feed_url: https://www.scmp.com/rss/3/feed
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: HK
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: caixin-global
+  name: Caixin Global
+  site: https://www.caixinglobal.com
+  type: rss
+  feed_url: https://www.caixinglobal.com/rss/
+  status: blocked
+  tier: 1
+  paywall: true
+  lang: en
+  country: CN
+  route:
+  - apac-economy
+  - apac-tech
+  options:
+    feed_candidates:
+    - https://www.caixinglobal.com/rss/
+    - https://gateway.caixin.com/api/data/global/feedlyRss.xml
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: china-daily-business
+  name: China Daily - Business
+  site: https://www.chinadaily.com.cn/business
+  type: rss
+  feed_url: https://www.chinadaily.com.cn/rss/bizchina_rss.xml
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: en
+  country: CN
+  route:
+  - apac-economy
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: global-times
+  name: Global Times
+  site: https://www.globaltimes.cn
+  type: rss
+  feed_url: https://www.globaltimes.cn/rss/outbrain.xml
+  status: dead
+  tier: 3
+  paywall: false
+  lang: en
+  country: CN
+  route:
+  - apac-politics
+  checked_at: '2026-11-30'
+  last_item_at: '2026-10-09'
+  note: 'stale feed: newest item 2026-10-09'
+- id: sixth-tone
+  name: Sixth Tone
+  site: https://www.sixthtone.com
+  type: rss
+  feed_url: https://www.sixthtone.com/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: CN
+  route:
+  - apac-politics
+  - apac-tech
+  checked_at: '2026-11-30'
+  note: feed has no dates
+- id: hong-kong-free-press
+  name: Hong Kong Free Press
+  site: https://hongkongfp.com
+  type: rss
+  feed_url: https://hongkongfp.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: HK
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: the-hindu-business
+  name: The Hindu - Business
+  site: https://www.thehindu.com/business
+  type: rss
+  feed_url: https://www.thehindu.com/business/feeder/default.rss
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: IN
+  route:
+  - apac-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: the-hindu-national
+  name: The Hindu - National
+  site: https://www.thehindu.com/news/national
+  type: rss
+  feed_url: https://www.thehindu.com/news/national/feeder/default.rss
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: IN
+  route:
+  - apac-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: the-hindu-international
+  name: The Hindu - International
+  site: https://www.thehindu.com/news/international
+  type: rss
+  feed_url: https://www.thehindu.com/news/international/feeder/default.rss
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: IN
+  route:
+  - apac-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: mint-markets
+  name: Mint - Markets
+  site: https://www.livemint.com/market
+  type: rss
+  feed_url: https://www.livemint.com/rss/markets
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: IN
+  route:
+  - apac-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: mint-economy
+  name: Mint - Economy
+  site: https://www.livemint.com/economy
+  type: rss
+  feed_url: https://www.livemint.com/rss/economy
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: IN
+  route:
+  - apac-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: mint-technology
+  name: Mint - Technology
+  site: https://www.livemint.com/technology
+  type: rss
+  feed_url: https://www.livemint.com/rss/technology
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: IN
+  route:
+  - apac-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: economic-times-markets
+  name: The Economic Times - Markets
+  site: https://economictimes.indiatimes.com/markets
+  type: rss
+  feed_url: https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: IN
+  route:
+  - apac-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: economic-times-economy
+  name: The Economic Times - Economy
+  site: https://economictimes.indiatimes.com/news/economy
+  type: rss
+  feed_url: https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: IN
+  route:
+  - apac-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: economic-times-tech
+  name: The Economic Times - Tech
+  site: https://economictimes.indiatimes.com/tech
+  type: rss
+  feed_url: https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: IN
+  route:
+  - apac-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: business-standard-economy
+  name: Business Standard - Economy
+  site: https://www.business-standard.com/economy
+  type: rss
+  feed_url: https://www.business-standard.com/rss/economy-102.rss
+  status: blocked
+  tier: 2
+  paywall: true
+  lang: en
+  country: IN
+  route:
+  - apac-economy
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: moneycontrol-business
+  name: Moneycontrol - Business
+  site: https://www.moneycontrol.com/news/business
+  type: rss
+  feed_url: https://www.moneycontrol.com/rss/business.xml
+  status: dead
+  tier: 2
+  paywall: false
+  lang: en
+  country: IN
+  route:
+  - apac-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2024-04-23'
+  note: 'stale feed: newest item 2024-04-23'
+- id: indian-express-india
+  name: The Indian Express - India
+  site: https://indianexpress.com/section/india
+  type: rss
+  feed_url: https://indianexpress.com/section/india/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: IN
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: medianama
+  name: MediaNama
+  site: https://www.medianama.com
+  type: rss
+  feed_url: https://www.medianama.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: IN
+  route:
+  - apac-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: inc42
+  name: Inc42
+  site: https://inc42.com
+  type: rss
+  feed_url: https://inc42.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: IN
+  route:
+  - apac-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: entrackr
+  name: Entrackr
+  site: https://entrackr.com
+  type: rss
+  feed_url: https://entrackr.com/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: IN
+  route:
+  - apac-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: dawn
+  name: Dawn
+  site: https://www.dawn.com
+  type: rss
+  feed_url: https://www.dawn.com/feeds/home
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: PK
+  route:
+  - apac-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: straits-times-asia
+  name: The Straits Times - Asia
+  site: https://www.straitstimes.com/asia
+  type: rss
+  feed_url: https://www.straitstimes.com/news/asia/rss.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: SG
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: straits-times-business
+  name: The Straits Times - Business
+  site: https://www.straitstimes.com/business
+  type: rss
+  feed_url: https://www.straitstimes.com/news/business/rss.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: SG
+  route:
+  - apac-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: straits-times-tech
+  name: The Straits Times - Tech
+  site: https://www.straitstimes.com/tech
+  type: rss
+  feed_url: https://www.straitstimes.com/news/tech/rss.xml
+  status: no_feed
+  tier: 2
+  paywall: true
+  lang: en
+  country: SG
+  route:
+  - apac-tech
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: business-times-sg
+  name: The Business Times (Singapore)
+  site: https://www.businesstimes.com.sg
+  type: rss
+  feed_url: https://www.businesstimes.com.sg/rss/top-stories
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: SG
+  route:
+  - apac-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: cna-asia
+  name: CNA - Asia
+  site: https://www.channelnewsasia.com/asia
+  type: rss
+  feed_url: https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: SG
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: cna-business
+  name: CNA - Business
+  site: https://www.channelnewsasia.com/business
+  type: rss
+  feed_url: https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6936
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: SG
+  route:
+  - apac-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: korea-herald
+  name: The Korea Herald
+  site: https://www.koreaherald.com
+  type: rss
+  feed_url: https://www.koreaherald.com/rss/newsAll
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: KR
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: korea-joongang-daily
+  name: Korea JoongAng Daily
+  site: https://koreajoongangdaily.joins.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: KR
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center-right
+  options:
+    feed_candidates:
+    - https://koreajoongangdaily.joins.com/xmls/joins
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: hankyoreh-english
+  name: The Hankyoreh (English)
+  site: https://english.hani.co.kr
+  type: rss
+  feed_url: https://english.hani.co.kr/rss/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: KR
+  route:
+  - apac-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  note: feed has no dates
+- id: yonhap-news
+  name: Yonhap News Agency - Top News
+  site: https://en.yna.co.kr
+  type: rss
+  feed_url: https://en.yna.co.kr/RSS/news.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: KR
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: yonhap-north-korea
+  name: Yonhap News Agency - North Korea
+  site: https://en.yna.co.kr/nk
+  type: rss
+  feed_url: https://en.yna.co.kr/RSS/nk.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: KR
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: japan-times-news
+  name: The Japan Times - News
+  site: https://www.japantimes.co.jp/news
+  type: rss
+  feed_url: https://www.japantimes.co.jp/news/feed/
+  status: blocked
+  tier: 1
+  paywall: true
+  lang: en
+  country: JP
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: japan-times-business
+  name: The Japan Times - Business
+  site: https://www.japantimes.co.jp/business
+  type: rss
+  feed_url: https://www.japantimes.co.jp/business/feed/
+  status: blocked
+  tier: 1
+  paywall: true
+  lang: en
+  country: JP
+  route:
+  - apac-economy
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: focus-taiwan
+  name: Focus Taiwan (CNA)
+  site: https://focustaiwan.tw
+  type: rss
+  feed_url: https://feeds.feedburner.com/rsscna/engnews
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: TW
+  route:
+  - apac-politics
+  - apac-economy
+  - apac-tech
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: taipei-times
+  name: Taipei Times
+  site: https://www.taipeitimes.com
+  type: rss
+  feed_url: https://www.taipeitimes.com/xml/index.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: TW
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: abc-au-just-in
+  name: ABC News (Australia) - Just In
+  site: https://www.abc.net.au/news/justin
+  type: rss
+  feed_url: https://www.abc.net.au/news/feed/51120/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: abc-au-business
+  name: ABC News (Australia) - Business
+  site: https://www.abc.net.au/news/business
+  type: rss
+  feed_url: https://www.abc.net.au/news/feed/51892/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - apac-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: guardian-australia
+  name: The Guardian - Australia
+  site: https://www.theguardian.com/australia-news
+  type: rss
+  feed_url: https://www.theguardian.com/australia-news/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - apac-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: afr
+  name: The Australian Financial Review
+  site: https://www.afr.com
+  type: rss
+  feed_url: https://www.afr.com/rss/feed.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: AU
+  route:
+  - apac-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: smh-business
+  name: The Sydney Morning Herald - Business
+  site: https://www.smh.com.au/business
+  type: rss
+  feed_url: https://www.smh.com.au/rss/business.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: AU
+  route:
+  - apac-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: rnz-world
+  name: RNZ - World
+  site: https://www.rnz.co.nz/news/world
+  type: rss
+  feed_url: https://www.rnz.co.nz/rss/world.xml
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: en
+  country: NZ
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: the-diplomat
+  name: The Diplomat
+  site: https://thediplomat.com
+  type: rss
+  feed_url: https://thediplomat.com/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: east-asia-forum
+  name: East Asia Forum
+  site: https://eastasiaforum.org
+  type: rss
+  feed_url: https://eastasiaforum.org/feed/
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: lowy-interpreter
+  name: The Interpreter (Lowy Institute)
+  site: https://www.lowyinstitute.org/the-interpreter
+  type: rss
+  feed_url: https://www.lowyinstitute.org/the-interpreter/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: asia-times
+  name: Asia Times
+  site: https://asiatimes.com
+  type: rss
+  feed_url: https://asiatimes.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: HK
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-29'
+- id: inquirer
+  name: Philippine Daily Inquirer
+  site: https://www.inquirer.net
+  type: rss
+  feed_url: https://www.inquirer.net/fullfeed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: PH
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: rappler
+  name: Rappler
+  site: https://www.rappler.com
+  type: rss
+  feed_url: https://www.rappler.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: PH
+  route:
+  - apac-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: vnexpress-international
+  name: VnExpress International
+  site: https://e.vnexpress.net
+  type: rss
+  feed_url: https://e.vnexpress.net/rss/news.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: VN
+  route:
+  - apac-politics
+  - apac-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: bangkok-post-business
+  name: Bangkok Post - Business
+  site: https://www.bangkokpost.com/business
+  type: rss
+  feed_url: https://www.bangkokpost.com/rss/data/business.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: TH
+  route:
+  - apac-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: bangkok-post-news
+  name: Bangkok Post - Top Stories
+  site: https://www.bangkokpost.com
+  type: rss
+  feed_url: https://www.bangkokpost.com/rss/data/topstories.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: TH
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: jakarta-globe
+  name: Jakarta Globe
+  site: https://jakartaglobe.id
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: ID
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center
+  options:
+    feed_candidates:
+    - https://jakartaglobe.id/rss
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: the-star-malaysia-business
+  name: The Star (Malaysia) - Business
+  site: https://www.thestar.com.my/business
+  type: rss
+  feed_url: https://www.thestar.com.my/rss/Business/Business-News
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: MY
+  route:
+  - apac-economy
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: rest-of-world-asia
+  name: Rest of World - Asia
+  site: https://restofworld.org/region/asia/
+  type: rss
+  feed_url: https://restofworld.org/region/asia/feed/
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  route:
+  - apac-tech
+  options:
+    feed_candidates:
+    - https://restofworld.org/region/east-asia/feed/
+    - https://restofworld.org/region/south-asia/feed/
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: digitimes-asia
+  name: DigiTimes Asia
+  site: https://www.digitimes.com
+  type: rss
+  feed_url: https://www.digitimes.com/rss/daily.xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: TW
+  route:
+  - apac-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: trendforce-news
+  name: TrendForce News
+  site: https://www.trendforce.com/news/
+  type: rss
+  feed_url: https://www.trendforce.com/news/feed/
+  status: dead
+  tier: 2
+  paywall: false
+  lang: en
+  country: TW
+  route:
+  - apac-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-07-01'
+  note: 'stale feed: newest item 2026-07-01'
+- id: technode
+  name: TechNode
+  site: https://technode.com
+  type: rss
+  feed_url: https://technode.com/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: CN
+  route:
+  - apac-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: pandaily
+  name: Pandaily
+  site: https://pandaily.com
+  type: rss
+  feed_url: https://pandaily.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: CN
+  route:
+  - apac-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: kr-asia
+  name: KrASIA
+  site: https://kr-asia.com
+  type: rss
+  feed_url: https://kr-asia.com/feed
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: SG
+  route:
+  - apac-tech
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: tech-in-asia
+  name: Tech in Asia
+  site: https://www.techinasia.com
+  type: rss
+  feed_url: https://www.techinasia.com/feed
+  status: blocked
+  tier: 2
+  paywall: true
+  lang: en
+  country: SG
+  route:
+  - apac-tech
+  checked_at: '2026-11-30'
+  note: HTTP 403
+- id: e27
+  name: e27
+  site: https://e27.co
+  type: rss
+  feed_url: https://e27.co/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: SG
+  route:
+  - apac-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: rba-media-releases
+  name: Reserve Bank of Australia - Media Releases
+  site: https://www.rba.gov.au/media-releases/
+  type: rss
+  feed_url: https://www.rba.gov.au/rss/rss-cb-media-releases.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - apac-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-05'
+- id: rbi-press-releases
+  name: Reserve Bank of India - Press Releases
+  site: https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx
+  type: rss
+  feed_url: https://www.rbi.org.in/pressreleases_rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: IN
+  route:
+  - apac-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: boj-whats-new
+  name: Bank of Japan - What's New
+  site: https://www.boj.or.jp/en/
+  type: rss
+  feed_url: https://www.boj.or.jp/en/rss/whatsnew.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: JP
+  route:
+  - apac-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: pboc-news
+  name: People's Bank of China - News
+  site: http://www.pbc.gov.cn/en/3688110/3688172/index.html
+  type: rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  country: CN
+  route:
+  - apac-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: robots.txt disallows the site page
+- id: bok-press-releases
+  name: Bank of Korea - Press Releases
+  site: https://www.bok.or.kr/eng/main/main.do
+  type: rss
+  feed_url: https://www.bok.or.kr/eng/bbs/E0000634/news.rss?menuNo=400069
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  country: KR
+  route:
+  - apac-economy
+  official: true
+  options:
+    feed_candidates:
+    - https://www.bok.or.kr/eng/bbs/E0000634/news.rss?menuNo=400069
+  checked_at: '2026-11-30'
+  note: robots.txt disallows this URL
+- id: hkma-press-releases
+  name: Hong Kong Monetary Authority - Press Releases
+  site: https://www.hkma.gov.hk/eng/news-and-media/press-releases/
+  type: rss
+  feed_url: https://www.hkma.gov.hk/eng/other-information/rss/rss_press-release.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: HK
+  route:
+  - apac-economy
+  official: true
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-29'
+- id: mas-media-releases
+  name: Monetary Authority of Singapore - Media Releases
+  site: https://www.mas.gov.sg/news
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: en
+  country: SG
+  route:
+  - apac-economy
+  official: true
+  options:
+    feed_candidates:
+    - https://www.mas.gov.sg/rss
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: rbnz-news
+  name: Reserve Bank of New Zealand - News
+  site: https://www.rbnz.govt.nz/news
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  country: NZ
+  route:
+  - apac-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: nhk-world
+  name: NHK World-Japan
+  site: https://www3.nhk.or.jp/nhkworld/en/news/
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: en
+  country: JP
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center
+  options:
+    feed_candidates:
+    - https://www3.nhk.or.jp/nhkworld/en/news/rss.xml
+    - https://www3.nhk.or.jp/nhkworld/data/en/news/all.xml
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: yonhap-economy
+  name: Yonhap News Agency - Economy
+  site: https://en.yna.co.kr/economy/index
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: en
+  country: KR
+  route:
+  - apac-economy
+  - apac-tech
+  options:
+    feed_candidates:
+    - https://en.yna.co.kr/RSS/market.xml
+    - https://en.yna.co.kr/RSS/business.xml
+    - https://en.yna.co.kr/RSS/industry.xml
+    - https://en.yna.co.kr/RSS/finance.xml
+  checked_at: '2026-11-30'
+  note: site HTTP 404
+- id: kyodo-news
+  name: Kyodo News
+  site: https://english.kyodonews.net
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: true
+  lang: en
+  country: JP
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center
+  options:
+    feed_candidates:
+    - https://english.kyodonews.net/rss/news.xml
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: times-of-india-business
+  name: The Times of India - Business
+  site: https://timesofindia.indiatimes.com/business
+  type: rss
+  feed_url: https://timesofindia.indiatimes.com/rssfeeds/1898055.cms
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: IN
+  route:
+  - apac-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: times-of-india-india
+  name: The Times of India - India
+  site: https://timesofindia.indiatimes.com/india
+  type: rss
+  feed_url: https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: IN
+  route:
+  - apac-politics
+  spectrum: center-right
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: hindustan-times-business
+  name: Hindustan Times - Business
+  site: https://www.hindustantimes.com/business
+  type: rss
+  feed_url: https://www.hindustantimes.com/feeds/rss/business/rssfeed.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: IN
+  route:
+  - apac-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: theprint
+  name: ThePrint
+  site: https://theprint.in
+  type: rss
+  feed_url: https://theprint.in/feed/
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: IN
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: scroll-in
+  name: Scroll.in
+  site: https://scroll.in
+  type: rss
+  feed_url: https://feeds.feedburner.com/ScrollinArticles.rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: IN
+  route:
+  - apac-politics
+  spectrum: left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: sebi-press
+  name: SEBI - Press Releases
+  site: https://www.sebi.gov.in
+  type: rss
+  feed_url: https://www.sebi.gov.in/sebirss.xml
+  status: dead
+  tier: 2
+  paywall: false
+  lang: en
+  country: IN
+  route:
+  - apac-economy
+  official: true
+  checked_at: '2026-11-30'
+  note: 'site unreachable: ConnectTimeout'
+- id: korea-times
+  name: The Korea Times
+  site: https://www.koreatimes.co.kr
+  type: rss
+  feed_url: https://www.koreatimes.co.kr/www/rss/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: KR
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: nk-news
+  name: NK News
+  site: https://www.nknews.org
+  type: rss
+  feed_url: https://www.nknews.org/feed/
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: KR
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: mainichi-english
+  name: The Mainichi (English)
+  site: https://mainichi.jp/english/
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: JP
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center-left
+  options:
+    feed_candidates:
+    - https://mainichi.jp/rss/etc/mainichi-english.rss
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: nippon-com
+  name: Nippon.com
+  site: https://www.nippon.com/en/
+  type: rss
+  feed_url: https://www.nippon.com/en/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: JP
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-29'
+- id: guardian-asia-pacific
+  name: The Guardian - Asia Pacific
+  site: https://www.theguardian.com/world/asia-pacific
+  type: rss
+  feed_url: https://www.theguardian.com/world/asia-pacific/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - apac-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: guardian-china
+  name: The Guardian - China
+  site: https://www.theguardian.com/world/china
+  type: rss
+  feed_url: https://www.theguardian.com/world/china/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - apac-politics
+  spectrum: center-left
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: bbc-asia
+  name: BBC News - Asia
+  site: https://www.bbc.com/news/world/asia
+  type: rss
+  feed_url: https://feeds.bbci.co.uk/news/world/asia/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: conversation-au
+  name: The Conversation (Australia)
+  site: https://theconversation.com/au
+  type: rss
+  feed_url: https://theconversation.com/au/articles.atom
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: AU
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: free-malaysia-today
+  name: Free Malaysia Today
+  site: https://www.freemalaysiatoday.com
+  type: rss
+  feed_url: https://www.freemalaysiatoday.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: MY
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: china-briefing
+  name: China Briefing (Dezan Shira)
+  site: https://www.china-briefing.com/news/
+  type: rss
+  feed_url: https://www.china-briefing.com/news/feed/
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: CN
+  route:
+  - apac-economy
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: china-media-project
+  name: China Media Project
+  site: https://chinamediaproject.org
+  type: rss
+  feed_url: https://chinamediaproject.org/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: HK
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-05'
+- id: yicai-global
+  name: Yicai Global
+  site: https://www.yicaiglobal.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: CN
+  route:
+  - apac-economy
+  - apac-tech
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: eetimes-asia
+  name: EE Times Asia
+  site: https://www.eetasia.com
+  type: rss
+  feed_url: https://www.eetasia.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: HK
+  route:
+  - apac-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: taiwan-news
+  name: Taiwan News
+  site: https://www.taiwannews.com.tw/en
+  type: rss
+  status: blocked
+  tier: 3
+  paywall: false
+  lang: en
+  country: TW
+  route:
+  - apac-politics
+  - apac-tech
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: site HTTP 403
+- id: vnexpress-business
+  name: VnExpress International - Business
+  site: https://e.vnexpress.net/news/business
+  type: rss
+  feed_url: https://e.vnexpress.net/rss/business.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: VN
+  route:
+  - apac-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: antara-english
+  name: ANTARA News (English)
+  site: https://en.antaranews.com
+  type: rss
+  feed_url: https://en.antaranews.com/rss/news.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: ID
+  route:
+  - apac-politics
+  - apac-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: jakarta-post
+  name: The Jakarta Post
+  site: https://www.thejakartapost.com
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: true
+  lang: en
+  country: ID
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: nation-thailand
+  name: Nation Thailand
+  site: https://www.nationthailand.com
+  type: rss
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: en
+  country: TH
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
+- id: ndtv-profit
+  name: NDTV Profit
+  site: https://www.ndtvprofit.com
+  type: rss
+  feed_url: https://feeds.feedburner.com/ndtvprofit-latest
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: IN
+  route:
+  - apac-economy
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'
+- id: yourstory
+  name: YourStory
+  site: https://yourstory.com
+  type: rss
+  feed_url: https://yourstory.com/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: IN
+  route:
+  - apac-tech
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-30'

@@ -6,7 +6,7 @@
 </p>
 
 **Your morning herald.** An open-source daily briefing curated by AI. Brazil-first, with full US,
-European and global coverage of tech, AI, fintech, payments, crypto, markets, economy, politics,
+European, Asia-Pacific and global coverage of tech, AI, fintech, payments, crypto, markets, economy, politics,
 regulation and sports, plus science, health, climate and energy, culture and startups. You pick the categories you follow. Every edition comes in Brazilian
 Portuguese and English.
 
@@ -26,7 +26,7 @@ run it once a day with a scheduler (cron, systemd, Docker, GitHub Actions).
 
 ```
 06:00  scheduler starts `herald`
-       fetch ~530 sources → normalize → drop already published → pre-filter (no LLM)
+       fetch ~590 sources → normalize → drop already published → pre-filter (no LLM)
        → cluster → score (cheap model) → select (thresholds, caps, diversity)
        → write (strong model, pt-BR + en in one call) → render Markdown
        → deliver (Telegram, email, Slack, Discord, Teams, Google Chat, webhook, static site)
@@ -79,13 +79,14 @@ Pre-filter relevance becomes the score and entries use the feed text.
 
 A category is a topic in a region, for example "Brazil Markets" or "Europe Politics", or a topic
 followed across regions, such as "Science", with Brazilian and global sources. Each one is a
-profile in `profiles/` with its own relevance rules and scoring rubric. There are 25:
+profile in `profiles/` with its own relevance rules and scoring rubric. There are 28:
 
 | Region | Categories |
 |---|---|
 | Brazil | `br-markets`, `br-economy`, `br-politics`, `br-regulatory`, `br-fintech`, `br-tech-startups`, `br-sports` |
 | United States | `us-markets`, `us-economy-fed`, `us-politics`, `us-regulatory`, `us-sports` |
 | Europe | `eu-markets`, `eu-economy`, `eu-politics`, `eu-regulatory`, `eu-sports` |
+| Asia-Pacific | `apac-economy`, `apac-tech`, `apac-politics` |
 | Global | `global-tech-ai`, `global-fintech-crypto`, `global-macro` |
 | Topics | `science`, `health`, `climate-energy`, `culture`, `startups-vc` |
 
@@ -100,14 +101,14 @@ herald categories set br eu-politics    # replace the whole selection
 
 Wherever a category id is accepted, you can also use:
 - the number shown by `list`;
-- a region: `br`, `us`, `eu`, `global`;
+- a region: `br`, `us`, `eu`, `apac`, `global`;
 - `topics` (the five topic categories);
 - `sports` (the three sports categories);
 - `all`.
 
 Sources whose categories you don't follow are not fetched at all, so a smaller selection also
 means a faster run. The example config follows the 13 business and politics categories, with no
-Europe, topics or sports.
+Europe, Asia-Pacific, topics or sports.
 
 ## 2. Choose an AI provider
 
@@ -765,6 +766,9 @@ Sources live in `sources/*.yaml`, grouped by region and topic. The catalog inclu
 - Brazilian, US and European outlets (national papers, broadcasters, business and tech press);
 - Brazilian regional papers and portals from every macro-region, plus state governments' news
   agencies and state courts (TJs, TCEs), tagged with their `state`;
+- Asia-Pacific English-language editions from China, Hong Kong, Japan, India, Korea, Taiwan,
+  Southeast Asia and Australia, plus the region's central banks (`sources/apac.yaml`; paywalled
+  outlets such as Nikkei Asia, SCMP and AFR are used for headline and lede only);
 - official data from central banks, statistics offices and regulators;
 - sports outlets from the three regions;
 - science, health, climate and energy, culture and startup/VC outlets, Brazilian and global
@@ -892,7 +896,7 @@ Per-profile `threshold` and `max_items` overrides go in `config.json`.
 
 **How many stories, and from which categories.** The briefing size follows the categories you
 follow. With `digest.max_items: "auto"` (the default) you get two slots per category, between 20
-and 50: 50 with all 25 categories, 20 with five. Set a number instead to fix the size. Slots are
+and 50: 50 with all 28 categories, 20 with five. Set a number instead to fix the size. Slots are
 filled in this order:
 1. The same story from several outlets, even in different languages, is merged into one entry
    that lists every outlet. The scoring model makes this call once per run.
@@ -900,9 +904,9 @@ filled in this order:
    above its threshold.
 3. The remaining slots go to the highest scores, up to each category's `max_items`.
 
-The shipped profiles are the 25 categories listed in
+The shipped profiles are the 28 categories listed in
 [Choose your categories](#1-choose-your-categories). To add a category, add a profile file with a
-`category:` region (`brazil`, `us`, `europe`, `global`, `topics`). Then add it to `digest.profile_order` and
+`category:` region (`brazil`, `us`, `europe`, `apac`, `global`, `topics`). Then add it to `digest.profile_order` and
 to a digest group.
 
 **Watchlists** in `config.json` cover B3/US tickers, companies, people and keywords. Matching
@@ -945,7 +949,7 @@ facts common to the coverage and attribute claims.
 | `watchlists` | Tickers, companies, people, keywords; CVM/SEC filings |
 | `prefilter`, `embeddings`, `cluster`, `routing` | The cheap relevance stage and clustering |
 | `ai.scoring`, `ai.enrichment`, `ai.pricing` | Providers, models, price table for the cost report |
-| `digest` | Briefing size (`max_items`, `"auto"` by default), per-category floor (`min_per_category`), section order, Brazil/US/Europe/global/topics/sports groups (optional caps), diversity |
+| `digest` | Briefing size (`max_items`, `"auto"` by default), per-category floor (`min_per_category`), section order, Brazil/US/Europe/Asia-Pacific/global/topics/sports groups (optional caps), diversity |
 | `output` | Languages (`["pt-BR", "en"]`) and the primary language |
 | `history` | Repeat-suppression window and retention |
 | `calendars` | Upcoming-section providers, Copom dates, manual events |
