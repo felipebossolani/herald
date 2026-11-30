@@ -29,6 +29,10 @@ Sources live in `sources/*.yaml`, grouped by region and topic. The catalog inclu
 - Latin American papers of record, economic press, central banks and statistics offices of
   Argentina, Mexico, Chile, Colombia, Peru and Uruguay, plus regional outlets
   (`sources/latam.yaml`);
+- more Mexican outlets and official sources, plus national press and official sources from
+  Central America (Guatemala, Belize, Honduras, El Salvador, Nicaragua, Costa Rica, Panama) and
+  the Caribbean (Cuba, Dominican Republic, Puerto Rico, Jamaica, Haiti, Trinidad and Tobago),
+  routed to the `latam-*` profiles (`sources/latam-central.yaml`);
 - sports outlets from the three regions;
 - science, health, climate and energy, culture and startup/VC outlets, Brazilian and global
   (`sources/topics.yaml`);
