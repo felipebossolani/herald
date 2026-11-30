@@ -31,6 +31,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
   `site/de/`), a six-language switcher and hreflang alternates on every page, localized copy
   buttons, and the 0.3 features (six briefing languages, sources in any language, Canada and
   Oceania) on the home and how-it-works pages (#84).
+- Central and Eastern Europe coverage: `sources/europe-central-east.yaml` with national press,
+  business outlets, central banks and statistics offices of Poland, Czechia, Slovakia, Hungary,
+  Romania, Bulgaria, Slovenia, Croatia, Ukraine and Moldova, plus independent Belarusian outlets
+  in exile, routed to the `eu-*` profiles (#68).
 
 ### Changed
 - The `latam-*` and `eu-*` profile rubrics name every covered country (all of Latin America and

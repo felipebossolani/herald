@@ -399,6 +399,7 @@ herald/
 │   ├── mea.yaml                   # Middle East and Africa: news, energy, fintech + central banks
 │   ├── europe-southeast.yaml      # Western Balkans, Greece, Cyprus: press + official feeds
 │   ├── europe-iberia-uk.yaml      # ES, PT, AD, IE, GB national + regional press, official sources
+│   ├── europe-central-east.yaml   # PL, CZ, SK, HU, RO, BG, SI, HR, UA, MD, BY (exile) press + central banks
 │   └── topics.yaml                # science, health, climate/energy, culture, startups/VC
 ├── src/herald/
 │   ├── cli.py                     # argparse: run, history, runs, sources, subscribers, bot, notify preview|send, dev sink
