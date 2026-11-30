@@ -47,6 +47,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Canada region (`canada`, shortcut `ca`): `ca-politics` and `ca-economy`, with English and
   French sources in `sources/canada.yaml`, including the Bank of Canada, Statistics Canada and
   government releases (#62).
+- Oceania region (`oceania`): `oceania-politics`, `oceania-economy`, with Australian national and
+  state press, RBA, ASX news, New Zealand press and government releases, and Pacific outlets from
+  Fiji, Samoa, Tonga and Solomon Islands (`sources/oceania.yaml`); Australian and New Zealand
+  entries of `sources/apac.yaml` also feed it (#63).
 
 ### Changed
 - The `latam-*` and `eu-*` profile rubrics name every covered country (all of Latin America and

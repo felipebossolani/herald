@@ -12,6 +12,10 @@ Sources live in `sources/*.yaml`, grouped by region and topic. The catalog inclu
 - Asia-Pacific English-language editions from China, Hong Kong, Japan, India, Korea, Taiwan,
   Southeast Asia and Australia, plus the region's central banks (`sources/apac.yaml`; paywalled
   outlets such as Nikkei Asia, SCMP and AFR are used for headline and lede only);
+- Oceania: Australian national and state press, business and ASX news, the RBA and government
+  releases, New Zealand papers, broadcasters and Beehive releases, and Pacific outlets and
+  official sources from Fiji, Samoa, Tonga and Solomon Islands (`sources/oceania.yaml`; the
+  Australian and New Zealand entries of `sources/apac.yaml` feed it too);
 - Middle East and Africa English-language outlets from the Gulf, Israel, Iran, Turkey, Egypt,
   South Africa, Nigeria and Kenya, fintech and startup press, and the Central Bank of Kenya
   (`sources/mea.yaml`; paywalled outlets such as Haaretz and Al-Monitor are used for headline and

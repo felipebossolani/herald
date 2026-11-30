@@ -603,6 +603,7 @@
   country: AU
   route:
   - apac-politics
+  - oceania-politics
   spectrum: center
   checked_at: '2026-11-30'
   last_item_at: '2026-11-30'
@@ -618,6 +619,7 @@
   country: AU
   route:
   - apac-economy
+  - oceania-economy
   checked_at: '2026-11-30'
   last_item_at: '2026-11-30'
 - id: guardian-australia
@@ -632,6 +634,7 @@
   country: AU
   route:
   - apac-politics
+  - oceania-politics
   spectrum: center-left
   checked_at: '2026-11-30'
   last_item_at: '2026-11-30'
@@ -647,6 +650,7 @@
   country: AU
   route:
   - apac-economy
+  - oceania-economy
   checked_at: '2026-11-30'
   last_item_at: '2026-11-30'
 - id: smh-business
@@ -661,6 +665,7 @@
   country: AU
   route:
   - apac-economy
+  - oceania-economy
   checked_at: '2026-11-30'
   last_item_at: '2026-11-30'
 - id: rnz-world
@@ -675,6 +680,7 @@
   country: NZ
   route:
   - apac-politics
+  - oceania-politics
   spectrum: center
   checked_at: '2026-11-30'
   note: no RSS/Atom feed found
@@ -720,6 +726,7 @@
   country: AU
   route:
   - apac-politics
+  - oceania-politics
   spectrum: center
   checked_at: '2026-11-30'
   last_item_at: '2026-11-30'
@@ -973,6 +980,7 @@
   country: AU
   route:
   - apac-economy
+  - oceania-economy
   official: true
   checked_at: '2026-11-30'
   last_item_at: '2026-11-05'
@@ -1081,6 +1089,7 @@
   country: NZ
   route:
   - apac-economy
+  - oceania-economy
   official: true
   checked_at: '2026-11-30'
   note: site HTTP 403
@@ -1352,6 +1361,8 @@
   route:
   - apac-politics
   - apac-economy
+  - oceania-politics
+  - oceania-economy
   spectrum: center
   checked_at: '2026-11-30'
   last_item_at: '2026-11-30'

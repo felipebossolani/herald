@@ -154,7 +154,7 @@ def init(
     if categories is None:
         say(
             "\nCategories (choose numbers, ids or groups: "
-            "br, latam, us, eu, apac, mea, ca, global, topics, sports, all)\n"
+            "br, latam, us, eu, apac, oceania, mea, ca, global, topics, sports, all)\n"
         )
         say(render_list(cats, enabled_ids(cfg, cats)))
         answer = ask("\nselect [Enter keeps the marked ones]: ").strip()

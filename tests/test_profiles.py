@@ -46,6 +46,8 @@ EXPECTED = {
     "latam-politics",
     "latam-economy",
     "latam-tech",
+    "oceania-politics",
+    "oceania-economy",
 }
 
 
