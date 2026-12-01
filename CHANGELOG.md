@@ -5,6 +5,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- The Reddit source requests its OAuth token inside the fetch concurrency limit, like every
+  other source request, so under full load it waits for a slot instead of timing out (#133).
+
 ## [0.3.4-beta] - 2026-12-01
 
 Patch beta: connector fixes found while proving each channel end to end before launch, and the

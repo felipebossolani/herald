@@ -37,7 +37,7 @@ class RedditSource(Source):
             return RedditSource._token
         cid = require(os.environ.get("REDDIT_CLIENT_ID"), "REDDIT_CLIENT_ID")
         secret = require(os.environ.get("REDDIT_CLIENT_SECRET"), "REDDIT_CLIENT_SECRET")
-        resp = await self.fetcher.client.post(
+        resp = await self.fetcher.post(
             "https://www.reddit.com/api/v1/access_token",
             data={"grant_type": "client_credentials"},
             auth=httpx.BasicAuth(cid, secret),
