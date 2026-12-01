@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email delivery and deliverability · Herald docs</title>
+  <meta name="description" content="How to get the Herald email into the inbox instead of the spam folder. The notifier itself is described in Channels: Email subscribers; consent and…">
+  <link rel="canonical" href="https://herald.day/docs/email/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Email delivery and deliverability · Herald docs">
+  <meta property="og:description" content="How to get the Herald email into the inbox instead of the spam folder. The notifier itself is described in Channels: Email subscribers; consent and…">
+  <meta property="og:url" content="https://herald.day/docs/email/">
+  <meta property="og:image" content="https://herald.day/og/en/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Email delivery and deliverability · Herald docs">
+  <meta name="twitter:description" content="How to get the Herald email into the inbox instead of the spam folder. The notifier itself is described in Channels: Email subscribers; consent and…">
+  <meta name="twitter:image" content="https://herald.day/og/en/docs.png">
+  <meta name="twitter:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/copy.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://herald.day/docs/"}, {"@type": "ListItem", "position": 3, "name": "Email deliverability", "item": "https://herald.day/docs/email/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentation · English only · Open source</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Language: </span><span class="code" aria-hidden="true">EN</span><span class="name">English</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Language">
+          <li><a href="/docs/email/" hreflang="en" lang="en" aria-current="true"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Sections">
+      <ul class="sections">
+      <li><a href="/">Home</a></li>
+      <li><a href="/story/">The story</a></li>
+      <li><a href="/how-it-works/">How it works</a></li>
+      <li><a href="/get-started/">Get started</a></li>
+      <li><a href="/docs/" aria-current="page">Docs</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>All docs <span>Email deliverability</span></summary>
+        <nav aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/">Configuration</a></li>
+<li><a href="/docs/providers/">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/">Channels</a></li>
+<li><a href="/docs/email/" aria-current="page">Email deliverability</a></li>
+<li><a href="/docs/webhooks/">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/">Privacy and LGPD</a></li>
+<li><a href="/docs/development/">Development</a></li>
+<li><a href="/docs/release-checklist/">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/">Configuration</a></li>
+<li><a href="/docs/providers/">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/">Channels</a></li>
+<li><a href="/docs/email/" aria-current="page">Email deliverability</a></li>
+<li><a href="/docs/webhooks/">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/">Privacy and LGPD</a></li>
+<li><a href="/docs/development/">Development</a></li>
+<li><a href="/docs/release-checklist/">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Delivery</p>
+<h1 id="email-delivery-and-deliverability">Email delivery and deliverability</h1>
+        </header>
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#choose-a-sending-domain">Choose a sending domain</a></li>
+<li><a href="#spf-dkim-and-dmarc">SPF, DKIM and DMARC</a></li>
+<li><a href="#deliverability-checklist">Deliverability checklist</a></li>
+<li><a href="#what-the-template-does-for-you">What the template does for you</a></li>
+<li><a href="#test-locally-with-mailpit">Test locally with Mailpit</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>How to get the Herald email into the inbox instead of the spam folder. The notifier itself is
+described in <a href="/docs/channels/#email-subscribers">Channels: Email subscribers</a>; consent and retention rules are in
+<a href="/docs/privacy/"><code>privacy.md</code></a>.</p>
+<h2 id="choose-a-sending-domain"><a class="anchor" href="#choose-a-sending-domain">Choose a sending domain</a></h2>
+<p>Send from a domain you control, never from a free mailbox (<code>@gmail.com</code>, <code>@outlook.com</code>): those
+domains publish strict DMARC policies, so mail &quot;from&quot; them sent through anyone else's servers is
+rejected. A subdomain such as <code>news.example.com</code> keeps the briefing's reputation separate from
+your personal or company mail.</p>
+<h2 id="spf-dkim-and-dmarc"><a class="anchor" href="#spf-dkim-and-dmarc">SPF, DKIM and DMARC</a></h2>
+<p>Gmail and Yahoo require all three from bulk senders (since February 2024), and other providers
+weigh them heavily. Your provider (Resend, your SMTP service) shows the exact values to publish
+after you add the domain; the shapes are:</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Record</th>
+<th>Name</th>
+<th>Type</th>
+<th>Value (example)</th>
+<th>What it proves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SPF</td>
+<td><code>news.example.com</code> (or the provider's bounce subdomain, e.g. <code>send.news.example.com</code>)</td>
+<td>TXT</td>
+<td><code>v=spf1 include:&lt;provider's SPF domain&gt; ~all</code></td>
+<td>The server is allowed to send for the domain</td>
+</tr>
+<tr>
+<td>DKIM</td>
+<td><code>&lt;selector&gt;._domainkey.news.example.com</code></td>
+<td>TXT or CNAME</td>
+<td>the provider's public key</td>
+<td>The message was signed by the domain and not changed</td>
+</tr>
+<tr>
+<td>DMARC</td>
+<td><code>_dmarc.news.example.com</code></td>
+<td>TXT</td>
+<td><code>v=DMARC1; p=none; rua=mailto:dmarc@example.com; adkim=r; aspf=r</code></td>
+<td>What receivers do when SPF/DKIM fail, and where to send reports</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>One SPF record per name.</strong> If the domain already has one, add the new <code>include:</code> to it;
+two <code>v=spf1</code> records make both invalid. SPF allows at most 10 DNS lookups.</li>
+<li><strong>DMARC alignment.</strong> DMARC passes when SPF or DKIM passes <em>for the domain in <code>From</code></em>. With
+Resend and most API providers, DKIM is signed with your domain, so DKIM alignment is what
+counts.</li>
+<li><strong>Tighten DMARC gradually.</strong> Start with <code>p=none</code> and read the aggregate reports (<code>rua</code>) for a
+couple of weeks; when only your senders appear, move to <code>p=quarantine</code>, then <code>p=reject</code>.</li>
+<li>Check the records with <code>dig TXT _dmarc.news.example.com +short</code> (and the same for the SPF and
+DKIM names), or with the provider's domain verification page.</li>
+</ul>
+<h2 id="deliverability-checklist"><a class="anchor" href="#deliverability-checklist">Deliverability checklist</a></h2>
+<ul>
+<li>[ ] <code>from</code> uses your own (sub)domain, and SPF, DKIM and DMARC pass for it.</li>
+<li>[ ] Reverse DNS (PTR) matches the sending host, if you run your own SMTP server.</li>
+<li>[ ] <code>unsubscribe_base_url</code> is an <code>https://</code> endpoint you run that accepts both <code>GET</code> (the link
+in the footer) and <code>POST</code> with <code>List-Unsubscribe=One-Click</code> (the button Gmail and Yahoo
+show, RFC 8058), and calls <code>herald subscribers unsubscribe &lt;token&gt;</code>. Without it, Herald
+falls back to a <code>mailto:</code> unsubscribe, which large providers accept but rank lower.</li>
+<li>[ ] <code>privacy_url</code> points to your published privacy notice.</li>
+<li>[ ] Only double opt-in addresses (Herald enforces this): never import a bought or scraped list.</li>
+<li>[ ] Bounced addresses stay inactive (Herald marks them on permanent refusals); with Resend,
+also check the dashboard for asynchronous bounces and complaints and remove those
+addresses with <code>herald subscribers unsubscribe</code>.</li>
+<li>[ ] Spam complaint rate below 0.3% (Gmail's limit; aim for under 0.1%). Watch it in
+<a href="https://postmaster.google.com/">Google Postmaster Tools</a>.</li>
+<li>[ ] Ramp up a new domain: a few dozen recipients in the first days, then grow.</li>
+<li>[ ] Send at a steady time every day; sudden spikes look like spam.</li>
+<li>[ ] Test before going live: send to <a href="https://www.mail-tester.com/">mail-tester.com</a> and to
+your own Gmail, Outlook and Apple Mail accounts, in light and dark mode.</li>
+</ul>
+<h2 id="what-the-template-does-for-you"><a class="anchor" href="#what-the-template-does-for-you">What the template does for you</a></h2>
+<ul>
+<li>Table layout with inline styles, a 600 px column and an Outlook (MSO) wrapper; no scripts, no
+web fonts, no tracking pixels, no click tracking.</li>
+<li>Light and dark palettes from the brand (<code>prefers-color-scheme</code> and Outlook.com's dark mode);
+clients that invert colours on their own still keep readable contrast.</li>
+<li>A hidden preheader with the first headlines, so the inbox preview is useful.</li>
+<li>A plain-text alternative (links as <code>label (url)</code>).</li>
+<li>The HTML stays well under Gmail's 102 KB clipping limit for a normal briefing.</li>
+<li>The logo is a PNG (Gmail does not show SVG): <code>logo_url</code>, or <code>email-logo.png</code> /
+<code>email-logo-dark.png</code> that the static site writes next to the briefings when <code>site.enabled</code>
+and <code>site.base_url</code> are set. Without either, the name is set in text.</li>
+</ul>
+<h2 id="test-locally-with-mailpit"><a class="anchor" href="#test-locally-with-mailpit">Test locally with Mailpit</a></h2>
+<p><a href="https://mailpit.axllent.org/">Mailpit</a> is a local SMTP server with a web inbox, handy to look at
+the email before sending it to anyone. This is a manual check, not part of the test suite or CI;
+<code>scripts/e2e-local.sh email</code> runs it automatically (see <a href="/docs/release-checklist/">release-checklist.md</a>).</p>
+<pre><code class="language-bash">docker run --rm -d --name mailpit -p 8025:8025 -p 1025:1025 axllent/mailpit
+</code></pre>
+<p>Point the email notifier at it in a throwaway config (keep the real one untouched):</p>
+<pre><code class="language-json">{ &quot;type&quot;: &quot;email&quot;, &quot;enabled&quot;: true, &quot;languages&quot;: [&quot;pt-BR&quot;], &quot;transport&quot;: &quot;smtp&quot;,
+  &quot;smtp_host&quot;: &quot;127.0.0.1&quot;, &quot;smtp_port&quot;: 1025, &quot;starttls&quot;: false,
+  &quot;from&quot;: &quot;Herald &lt;herald@example.com&gt;&quot;,
+  &quot;unsubscribe_base_url&quot;: &quot;https://example.com/unsubscribe&quot; }
+</code></pre>
+<p>Add yourself with <code>herald subscribers add you@example.com --lang pt-BR --confirmed</code>, run
+<code>herald run</code> with a temporary <code>data_dir</code>, then open <a href="http://localhost:8025">http://localhost:8025</a>. Mailpit shows the
+HTML, the plain-text part, the headers (<code>List-Unsubscribe</code>, <code>List-Unsubscribe-Post</code>) and an HTML
+compatibility report per client. Stop it with <code>docker stop mailpit</code>.</p>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/email.md">Edit this page on GitHub</a></p>
+          <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/channels/" rel="prev"><span>Previous</span>Channels</a><a class="next" href="/docs/webhooks/" rel="next"><span>Next</span>Receiving webhooks</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>Herald is open source under the MIT license. © Felipe Bossolani.</p><p>This site sets no cookies, has no analytics and loads nothing from other hosts.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Source on GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

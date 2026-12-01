@@ -1,5 +1,7 @@
 # Hermes Agent (Nous Research)
 
+<!-- description: Connect Herald to Hermes Agent: read the briefing over MCP in any chat, deliver it on a schedule, or push each new briefing to a Hermes webhook route. -->
+
 Status: **documented** (follows the official docs; not yet run against a real install).
 
 Official docs used:

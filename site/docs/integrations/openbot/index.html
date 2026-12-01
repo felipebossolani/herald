@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenBot · Herald docs</title>
+  <meta name="description" content="Connect Herald to OpenBot: an agent with Herald&#x27;s MCP tools, a daily delivery routine, and a signed webhook event each time a briefing is published.">
+  <link rel="canonical" href="https://herald.day/docs/integrations/openbot/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="OpenBot · Herald docs">
+  <meta property="og:description" content="Connect Herald to OpenBot: an agent with Herald&#x27;s MCP tools, a daily delivery routine, and a signed webhook event each time a briefing is published.">
+  <meta property="og:url" content="https://herald.day/docs/integrations/openbot/">
+  <meta property="og:image" content="https://herald.day/og/en/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenBot · Herald docs">
+  <meta name="twitter:description" content="Connect Herald to OpenBot: an agent with Herald&#x27;s MCP tools, a daily delivery routine, and a signed webhook event each time a briefing is published.">
+  <meta name="twitter:image" content="https://herald.day/og/en/docs.png">
+  <meta name="twitter:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/copy.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://herald.day/docs/"}, {"@type": "ListItem", "position": 3, "name": "Agent platform recipes", "item": "https://herald.day/docs/integrations/"}, {"@type": "ListItem", "position": 4, "name": "OpenBot", "item": "https://herald.day/docs/integrations/openbot/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentation · English only · Open source</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Language: </span><span class="code" aria-hidden="true">EN</span><span class="name">English</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Language">
+          <li><a href="/docs/integrations/openbot/" hreflang="en" lang="en" aria-current="true"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Sections">
+      <ul class="sections">
+      <li><a href="/">Home</a></li>
+      <li><a href="/story/">The story</a></li>
+      <li><a href="/how-it-works/">How it works</a></li>
+      <li><a href="/get-started/">Get started</a></li>
+      <li><a href="/docs/" aria-current="page">Docs</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>All docs <span>OpenBot</span></summary>
+        <nav aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/">Configuration</a></li>
+<li><a href="/docs/providers/">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/">Channels</a></li>
+<li><a href="/docs/email/">Email deliverability</a></li>
+<li><a href="/docs/webhooks/">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/" aria-current="page">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/">Privacy and LGPD</a></li>
+<li><a href="/docs/development/">Development</a></li>
+<li><a href="/docs/release-checklist/">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/">Configuration</a></li>
+<li><a href="/docs/providers/">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/">Channels</a></li>
+<li><a href="/docs/email/">Email deliverability</a></li>
+<li><a href="/docs/webhooks/">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/" aria-current="page">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/">Privacy and LGPD</a></li>
+<li><a href="/docs/development/">Development</a></li>
+<li><a href="/docs/release-checklist/">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Agents</p>
+<h1 id="openbot">OpenBot</h1>
+        </header>
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#what-you-get">What you get</a></li>
+<li><a href="#pull-mcp">Pull: MCP</a></li>
+<li><a href="#daily-delivery-scheduled-routine">Daily delivery: scheduled routine</a></li>
+<li><a href="#push-webhook">Push: webhook</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#testing-without-openbot">Testing without OpenBot</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>Status: <strong>MCP verified</strong> (2026-11-29, OpenBot v0.81.1, streamable HTTP with a bearer header).
+Webhook push: <strong>documented</strong> (Standard Webhooks signing; follows the official docs, not yet run
+against a real install).</p>
+<p>Official docs used (OpenBot's docs live in its repository):
+<a href="https://github.com/nightly-labs/openbot/blob/main/docs/webhooks.md">webhooks</a>,
+<a href="https://github.com/nightly-labs/openbot/blob/main/docs/architecture/integrations.md">integrations</a>,
+<a href="https://github.com/nightly-labs/openbot/blob/main/docs/glossary.md">glossary</a>,
+<a href="https://github.com/nightly-labs/openbot/releases">releases</a>.</p>
+<h2 id="what-you-get"><a class="anchor" href="#what-you-get">What you get</a></h2>
+<ul>
+<li><strong>Pull:</strong> an OpenBot agent with Herald's MCP tools answers questions about today's briefing,
+one category of it or past stories, and can change what you follow.</li>
+<li><strong>Daily delivery:</strong> an OpenBot routine runs at a fixed time, asks for the briefing and sends
+the answer where you choose.</li>
+<li><strong>Push:</strong> when Herald publishes, it POSTs a signed event to an OpenBot webhook routine, which
+acts on it right away.</li>
+</ul>
+<h2 id="pull-mcp"><a class="anchor" href="#pull-mcp">Pull: MCP</a></h2>
+<p><strong>1. Serve Herald over HTTP.</strong> In Herald's <code>.env</code>, set <code>HERALD_MCP_TOKEN</code> (16+ characters,
+<code>openssl rand -hex 32</code>), then:</p>
+<pre><code class="language-bash">uv run herald-mcp --http            # http://127.0.0.1:8765/mcp
+</code></pre>
+<p>If OpenBot runs on the same machine as Herald you can use STDIO instead: command
+<code>/path/to/herald/.venv/bin/herald-mcp</code>, environment <code>HERALD_CONFIG=/path/to/herald/config.json</code>.</p>
+<p><strong>2. Add the server in OpenBot.</strong> Use <strong>Add MCP server</strong>:</p>
+<ul>
+<li>Transport: <strong>Streamable HTTP</strong></li>
+<li>URL: <code>http://127.0.0.1:8765/mcp</code></li>
+<li>Header: <code>Authorization</code> = <code>Bearer &lt;HERALD_MCP_TOKEN&gt;</code></li>
+</ul>
+<p>This is the combination verified on 2026-11-29. OpenBot masks stored header values for workspace
+members.</p>
+<p><strong>3. Give the tools to an agent.</strong> MCP servers are assigned per agent. Give Herald to the agent
+that should use it, and tell it which tools to use, read-only first: <code>herald_briefing</code>,
+<code>herald_categories</code>, <code>herald_history_search</code>. Add <code>herald_follow</code> / <code>herald_unfollow</code> only for an
+agent that may change what you follow. OpenBot's docs do not describe a per-tool allow list (only
+per-server assignment); check your version's docs.</p>
+<p>Then ask the agent: &quot;Use herald_briefing for today's Brazilian markets section.&quot;</p>
+<h2 id="daily-delivery-scheduled-routine"><a class="anchor" href="#daily-delivery-scheduled-routine">Daily delivery: scheduled routine</a></h2>
+<p>Create a <strong>Routine</strong> for the agent above:</p>
+<ul>
+<li>Schedule: daily, at a time after Herald's run finishes, with your timezone</li>
+<li>Instruction: &quot;Call herald_briefing and send me the five items that matter most, one line each,
+with links.&quot;</li>
+<li><strong>Send answers to:</strong> the channel or chat where you want it</li>
+</ul>
+<p>This uses only the MCP connection above, so it needs nothing from the webhook.</p>
+<h2 id="push-webhook"><a class="anchor" href="#push-webhook">Push: webhook</a></h2>
+<p>OpenBot webhook routines accept <a href="https://www.standardwebhooks.com/">Standard Webhooks</a>
+signatures (<code>webhook-id</code>, <code>webhook-timestamp</code>, <code>webhook-signature</code>), which Herald sends with
+<code>auth.type: &quot;standard-webhooks&quot;</code>. The routine runs as soon as Herald publishes, with the whole
+event as its input.</p>
+<p><strong>1. Create the routine.</strong> In the editor of the agent (or channel) that should act, set <strong>When
+to run</strong> to <strong>Webhook</strong>, optionally the event type <code>briefing.published</code>, and save. OpenBot shows
+the routine URL and a signing secret (<code>whsec_</code> plus base64) <strong>once</strong>: copy both. Secrets from
+older OpenBot versions are base64url; regenerate one for Herald.</p>
+<p>Instruction, for example: &quot;A Herald event arrived. If it is briefing.published, send me the five
+items that matter most, one line each, with links.&quot;</p>
+<p><strong>2. Point Herald at the routine.</strong> In Herald's <code>.env</code>: <code>OPENBOT_WEBHOOK_URL</code> (the routine URL)
+and <code>OPENBOT_WEBHOOK_SECRET</code> (the <code>whsec_</code> secret). OpenBot rejects bodies over 64 KiB, so cap
+Herald there:</p>
+<!-- herald-config -->
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;webhook&quot;,
+  &quot;enabled&quot;: true,
+  &quot;name&quot;: &quot;openbot&quot;,
+  &quot;languages&quot;: [&quot;en&quot;],
+  &quot;url&quot;: &quot;${OPENBOT_WEBHOOK_URL}&quot;,
+  &quot;auth&quot;: { &quot;type&quot;: &quot;standard-webhooks&quot;, &quot;secret&quot;: &quot;${OPENBOT_WEBHOOK_SECRET}&quot; },
+  &quot;events&quot;: [&quot;briefing.published&quot;],
+  &quot;format&quot;: &quot;full&quot;,
+  &quot;max_body_bytes&quot;: 65536
+}
+</code></pre>
+<p>OpenBot needs a JSON object with a string <code>type</code>, which Herald's envelope has; the routine gets
+the whole body as the event's <code>data</code>. A full briefing can pass 64 KiB. When it does, Herald sends
+the <code>markdown</code> format instead (<code>{id, type, title, markdown}</code>), cut at a section boundary and ending
+with a link to the full briefing when <code>site.base_url</code> is set. If even the header does not fit,
+nothing is sent and the run report says so.</p>
+<p>OpenBot checks the timestamp within 5 minutes of its clock, so keep both clocks in sync (NTP). It
+answers <code>202</code> when the routine starts (or the event is filtered out) and <code>200</code> for a repeated
+<code>webhook-id</code>, so Herald's retries never run the routine twice.</p>
+<h2 id="troubleshooting"><a class="anchor" href="#troubleshooting">Troubleshooting</a></h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenBot cannot connect to the server</td>
+<td><code>herald-mcp --http</code> not running, or the URL does not end in <code>/mcp</code></td>
+</tr>
+<tr>
+<td>401 from Herald</td>
+<td>the header is missing <code>Bearer </code> or the token differs from <code>HERALD_MCP_TOKEN</code> in Herald's <code>.env</code></td>
+</tr>
+<tr>
+<td><code>herald-mcp --http</code> exits at start</td>
+<td><code>HERALD_MCP_TOKEN</code> unset or shorter than 16 characters</td>
+</tr>
+<tr>
+<td>The agent does not see Herald's tools</td>
+<td>the server is not assigned to that agent</td>
+</tr>
+<tr>
+<td><code>herald_briefing</code> says no briefing found</td>
+<td>Herald has not run yet today, or the routine runs before Herald finishes; move the routine later</td>
+</tr>
+<tr>
+<td>The routine answers in the wrong language</td>
+<td>pass <code>language</code> explicitly: &quot;Call herald_briefing with language en&quot;</td>
+</tr>
+<tr>
+<td>Run report: <code>webhook:openbot HTTP 401</code></td>
+<td>the secret differs from the routine's, it is an old base64url secret (regenerate it), or the clocks are more than 5 minutes apart</td>
+</tr>
+<tr>
+<td>Run report: <code>webhook:openbot HTTP 404</code></td>
+<td>the routine was deleted, switched to Schedule, or its URL changed (switching to Webhook again or signing in to another account)</td>
+</tr>
+<tr>
+<td>Run report: <code>webhook:openbot HTTP 413</code></td>
+<td>body over 64 KiB (set <code>max_body_bytes: 65536</code>), or the instruction plus the event pass 100,000 characters: shorten the instruction</td>
+</tr>
+<tr>
+<td>Run report: <code>auth.secret must be whsec_&lt;base64&gt;</code></td>
+<td>the secret is not the <code>whsec_</code> value OpenBot showed</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="testing-without-openbot"><a class="anchor" href="#testing-without-openbot">Testing without OpenBot</a></h2>
+<p>Check the MCP side with the MCP Inspector before adding the server to OpenBot:</p>
+<pre><code class="language-bash">npx @modelcontextprotocol/inspector
+# Transport: Streamable HTTP, URL: http://127.0.0.1:8765/mcp,
+# header Authorization: Bearer &lt;HERALD_MCP_TOKEN&gt;; then list tools and call herald_briefing
+</code></pre>
+<p>For the push side, point the notifier at <code>herald dev sink</code> first. It checks the Standard
+Webhooks signature with the same secret (timing-safe, ±5 minutes) and saves each body:</p>
+<pre><code class="language-bash">uv run herald dev sink --port 8787 --standard-webhooks-secret &quot;$OPENBOT_WEBHOOK_SECRET&quot; --out herald-sink
+# OPENBOT_WEBHOOK_URL=http://127.0.0.1:8787/ in .env
+uv run herald --data-dir /tmp/herald-try run --hours 6
+</code></pre>
+<p>Check that the saved body is under 64 KiB. A saved body cannot be replayed to OpenBot with
+<code>curl</code>: the signature covers the timestamp and expires after five minutes.</p>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/integrations/openbot.md">Edit this page on GitHub</a></p>
+          <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/integrations/n8n/" rel="prev"><span>Previous</span>n8n</a><a class="next" href="/docs/integrations/openclaw/" rel="next"><span>Next</span>OpenClaw</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>Herald is open source under the MIT license. © Felipe Bossolani.</p><p>This site sets no cookies, has no analytics and loads nothing from other hosts.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Source on GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

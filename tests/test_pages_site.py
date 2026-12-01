@@ -221,7 +221,8 @@ def test_Should_GiveEveryPageAndLanguageADifferentCard_When_SiteIsShared():
     assert len(digests) == len(ALL)
     for page in PAGES:  # one alt per language, not the English one everywhere
         assert len({pages[lang, page].meta["og:image:alt"] for lang in LANGS}) == len(LANGS)
-    assert {card_file(lang, page) for lang, page in ALL} == set(OG_CARDS.rglob("*.png"))
+    docs = OG_CARDS / "en" / "docs.png"  # shared by the docs pages, see test_docs_site.py
+    assert {card_file(lang, page) for lang, page in ALL} | {docs} == set(OG_CARDS.rglob("*.png"))
 
 
 def test_Should_OfferNoShareCard_When_PageIsNotFound():
@@ -383,7 +384,13 @@ def test_Should_ListEveryPageWithItsAlternates_When_SitemapIsRead():
     urls = ET.parse(SITE / "sitemap.xml").getroot().findall("s:url", SITEMAP)
     by_loc = {u.findtext("s:loc", namespaces=SITEMAP): u for u in urls}
     assert len(by_loc) == len(urls)
-    assert set(by_loc) == {BASE + LANGS[lang] + page for lang, page in ALL}
+    docs = {  # English-only reference pages, built by scripts/build_docs.py
+        BASE + p.parent.relative_to(SITE).as_posix() + "/"
+        for p in (SITE / "docs").rglob("index.html")
+    }
+    assert set(by_loc) == {BASE + LANGS[lang] + page for lang, page in ALL} | docs
+    for url in docs:
+        assert not by_loc[url].findall("x:link", SITEMAP), url  # no translations
     for lang, page in ALL:
         links = by_loc[BASE + LANGS[lang] + page].findall("x:link", SITEMAP)
         assert all(link.get("rel") == "alternate" for link in links)

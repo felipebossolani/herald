@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy and LGPD · Herald docs</title>
+  <meta name="description" content="This page describes how a Herald deployment handles personal data when the email notifier or the Telegram bot (herald bot telegram with &quot;subscribers&quot;…">
+  <link rel="canonical" href="https://herald.day/docs/privacy/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Privacy and LGPD · Herald docs">
+  <meta property="og:description" content="This page describes how a Herald deployment handles personal data when the email notifier or the Telegram bot (herald bot telegram with &quot;subscribers&quot;…">
+  <meta property="og:url" content="https://herald.day/docs/privacy/">
+  <meta property="og:image" content="https://herald.day/og/en/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy and LGPD · Herald docs">
+  <meta name="twitter:description" content="This page describes how a Herald deployment handles personal data when the email notifier or the Telegram bot (herald bot telegram with &quot;subscribers&quot;…">
+  <meta name="twitter:image" content="https://herald.day/og/en/docs.png">
+  <meta name="twitter:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://herald.day/docs/"}, {"@type": "ListItem", "position": 3, "name": "Privacy and LGPD", "item": "https://herald.day/docs/privacy/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentation · English only · Open source</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Language: </span><span class="code" aria-hidden="true">EN</span><span class="name">English</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Language">
+          <li><a href="/docs/privacy/" hreflang="en" lang="en" aria-current="true"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Sections">
+      <ul class="sections">
+      <li><a href="/">Home</a></li>
+      <li><a href="/story/">The story</a></li>
+      <li><a href="/how-it-works/">How it works</a></li>
+      <li><a href="/get-started/">Get started</a></li>
+      <li><a href="/docs/" aria-current="page">Docs</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>All docs <span>Privacy and LGPD</span></summary>
+        <nav aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/">Configuration</a></li>
+<li><a href="/docs/providers/">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/">Channels</a></li>
+<li><a href="/docs/email/">Email deliverability</a></li>
+<li><a href="/docs/webhooks/">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/" aria-current="page">Privacy and LGPD</a></li>
+<li><a href="/docs/development/">Development</a></li>
+<li><a href="/docs/release-checklist/">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/">Configuration</a></li>
+<li><a href="/docs/providers/">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/">Channels</a></li>
+<li><a href="/docs/email/">Email deliverability</a></li>
+<li><a href="/docs/webhooks/">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/" aria-current="page">Privacy and LGPD</a></li>
+<li><a href="/docs/development/">Development</a></li>
+<li><a href="/docs/release-checklist/">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Project</p>
+<h1 id="privacy-and-lgpd">Privacy and LGPD</h1>
+        </header>
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#what-is-collected">What is collected</a></li>
+<li><a href="#legal-basis-and-opt-in">Legal basis and opt-in</a></li>
+<li><a href="#unsubscribe">Unsubscribe</a></li>
+<li><a href="#bounces">Bounces</a></li>
+<li><a href="#data-subject-rights-lgpd-art-18">Data subject rights (LGPD art. 18)</a></li>
+<li><a href="#retention">Retention</a></li>
+<li><a href="#storage-and-sharing">Storage and sharing</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>This page describes how a Herald deployment handles personal data when the email notifier or the
+Telegram bot (<code>herald bot telegram</code> with <code>&quot;subscribers&quot;: true</code>) is enabled. The operator of a
+Herald instance is the data controller (<em>controlador</em>) under Brazil's LGPD (Lei nº 13.709/2018);
+adapt this text to your deployment and publish it at the <code>privacy_url</code> configured for the email
+notifier and the telegram notifier (the bot links it from <code>/privacy</code>).</p>
+<h2 id="what-is-collected"><a class="anchor" href="#what-is-collected">What is collected</a></h2>
+<p>Email subscribers:</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Email address</td>
+<td>Deliver the briefing</td>
+</tr>
+<tr>
+<td>Language (<code>pt-BR</code> / <code>en</code>)</td>
+<td>Choose the briefing edition</td>
+</tr>
+<tr>
+<td><code>created_at</code>, <code>consent_at</code>, <code>consent_source</code></td>
+<td>Record when and where consent was given</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>Confirm and unsubscribe links without exposing the address</td>
+</tr>
+<tr>
+<td><code>unsubscribed_at</code></td>
+<td>Honor and prove the opt-out</td>
+</tr>
+<tr>
+<td><code>bounced_at</code></td>
+<td>Stop mailing an address the receiving server permanently refused</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Telegram bot subscribers, one record per chat:</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>channel</code>, <code>chat_id</code></td>
+<td>Deliver the briefing to that chat</td>
+</tr>
+<tr>
+<td>Status (<code>pending</code> / <code>active</code> / <code>unsubscribed</code>)</td>
+<td>Require the confirmation and honor opt-outs</td>
+</tr>
+<tr>
+<td>Language (<code>pt-BR</code> / <code>en</code>)</td>
+<td>Choose the briefing edition and the bot's replies</td>
+</tr>
+<tr>
+<td>Categories followed</td>
+<td>Limit the briefing to the sections the subscriber chose (empty = all)</td>
+</tr>
+<tr>
+<td><code>created_at</code>, <code>consent_at</code>, <code>consent_source</code></td>
+<td>Record when and where consent was given</td>
+</tr>
+<tr>
+<td><code>unsubscribed_at</code></td>
+<td>Honor and prove the opt-out</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The bot does not store names, usernames, phone numbers or messages. It only reads messages that
+are bot commands sent to it in a private chat; any other message, and anything in groups, is
+skipped unread. The Telegram <code>language_code</code> is used once, to pick the reply language, and is
+not stored. The update offset kept in <code>herald.db</code> is a counter, not personal data.</p>
+<p>Herald does not use tracking pixels, click tracking, or third-party analytics. Slack, Discord, Matrix,
+Teams, Google Chat, webhook and the Telegram <code>chat_id</code> delivery go to channels the operator controls and store no
+subscriber data.
+Push notifications (ntfy, Pushover) carry only the date, the story count and three headlines;
+they pass through the ntfy server (ntfy.sh unless self-hosted) or Pushover under their own terms.</p>
+<p>WhatsApp recipients are phone numbers the operator lists in <code>config.json</code>; Herald stores them
+nowhere else and masks them in logs and run reports. Messages go through Meta's WhatsApp
+Business Cloud API, so Meta processes the number and the message under its own terms. Add a
+number only after its owner explicitly agreed to receive the briefing on WhatsApp, and keep a
+record of that consent. Replies with <code>STOP</code> / <code>PARAR</code> are not processed automatically yet: the
+operator removes the number from <code>recipients</code> when someone opts out.</p>
+<h2 id="legal-basis-and-opt-in"><a class="anchor" href="#legal-basis-and-opt-in">Legal basis and opt-in</a></h2>
+<p>Consent (LGPD art. 7, I). Subscription is double opt-in:</p>
+<ol>
+<li><code>herald subscribers add someone@example.com --lang pt-BR --source &quot;site form&quot;</code> stores the
+address as <code>pending</code> and sends a confirmation message.</li>
+<li>The subscriber confirms through the link (operator endpoint that calls
+<code>herald subscribers confirm &lt;token&gt;</code>) or by replying, in which case the operator runs the same
+command.</li>
+<li>Only <code>active</code> subscribers receive briefings.</li>
+</ol>
+<p>When consent was already collected and confirmed elsewhere (for example, an existing double
+opt-in list), import with <code>--confirmed --source &quot;&lt;where&gt;&quot;</code> so the record shows its origin.</p>
+<p>The Telegram bot is double opt-in too:</p>
+<ol>
+<li><code>/start</code> explains what the bot sends and stores, and offers a confirm button. It keeps a
+<code>pending</code> record (chat id and language only) for up to 24 hours.</li>
+<li>The button (or <code>/start confirm</code>) from that chat within those 24 hours records consent with
+<code>consent_source</code> <code>telegram /start</code>. A <code>/start confirm</code> without the pending record (for
+example from a <code>t.me/&lt;bot&gt;?start=confirm</code> link) only shows the explanation again.</li>
+<li>Only confirmed (<code>active</code>) chats receive briefings.</li>
+</ol>
+<h2 id="unsubscribe"><a class="anchor" href="#unsubscribe">Unsubscribe</a></h2>
+<p>Every email has an unsubscribe link and <code>List-Unsubscribe</code> headers (one-click when an HTTP
+endpoint is configured in <code>unsubscribe_base_url</code>, <code>mailto:</code> otherwise). Opt-outs take effect
+before the next delivery: <code>herald subscribers unsubscribe &lt;email-or-token&gt;</code>.</p>
+<p>Bot subscribers send <code>/stop</code>. When a person blocks the bot, Telegram refuses the next delivery
+and Herald marks that chat unsubscribed.</p>
+<h2 id="bounces"><a class="anchor" href="#bounces">Bounces</a></h2>
+<p>When the receiving server permanently refuses an address (an SMTP <code>5xx</code> recipient refusal, or
+Resend rejecting the <code>to</code> address), Herald sets the subscriber to <code>bounced</code> and records
+<code>bounced_at</code>; bounced addresses get no further email. Temporary refusals (<code>4xx</code>) and sender-side refusals
+(<code>5.7.x</code>, <code>530</code>, <code>535</code>) change nothing. Delivery reports keep only SMTP status codes; reply text
+and addresses are left out.
+Adding the address again with <code>--confirmed</code> makes it active (with a fresh token).</p>
+<h2 id="data-subject-rights-lgpd-art-18"><a class="anchor" href="#data-subject-rights-lgpd-art-18">Data subject rights (LGPD art. 18)</a></h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Right</th>
+<th>Email</th>
+<th>Telegram bot (in the chat)</th>
+<th>Telegram bot (operator)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Access / portability</td>
+<td><code>herald subscribers export &lt;email&gt;</code> (JSON)</td>
+<td><code>/export</code></td>
+<td><code>herald subscribers export telegram:&lt;chat_id&gt;</code></td>
+</tr>
+<tr>
+<td>Correction</td>
+<td>re-run <code>add</code> with the new language</td>
+<td><code>/lang</code>, <code>/follow</code>, <code>/unfollow</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Deletion</td>
+<td><code>herald subscribers delete &lt;email&gt;</code></td>
+<td><code>/delete</code></td>
+<td><code>herald subscribers delete telegram:&lt;chat_id&gt;</code></td>
+</tr>
+<tr>
+<td>Revoke consent</td>
+<td><code>herald subscribers unsubscribe &lt;email&gt;</code></td>
+<td><code>/stop</code></td>
+<td><code>herald subscribers unsubscribe telegram:&lt;chat_id&gt;</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code>/privacy</code> in the bot summarizes this page. Deletion removes the whole record at once.</p>
+<h2 id="retention"><a class="anchor" href="#retention">Retention</a></h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Record</th>
+<th>Kept for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pending (unconfirmed) email sign-ups</td>
+<td>7 days, then deleted</td>
+</tr>
+<tr>
+<td>Pending bot <code>/start</code> (chat id and language only)</td>
+<td>24 hours, then deleted</td>
+</tr>
+<tr>
+<td>Unsubscribed records (email and bot)</td>
+<td>30 days (proof of opt-out), then deleted</td>
+</tr>
+<tr>
+<td>Bounced email records</td>
+<td>30 days, then deleted</td>
+</tr>
+<tr>
+<td>Active subscribers (email and bot)</td>
+<td>while subscribed</td>
+</tr>
+<tr>
+<td>Published stories (no personal data)</td>
+<td><code>history.retention_days</code> (default 365)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Pruning runs automatically at the end of every pipeline run, or manually with
+<code>herald subscribers prune</code>.</p>
+<h2 id="storage-and-sharing"><a class="anchor" href="#storage-and-sharing">Storage and sharing</a></h2>
+<p>Subscriber data (email and bot) lives in its own SQLite file, <code>&lt;data_dir&gt;/subscribers.db</code>, separate from the
+story history (<code>herald.db</code>), so it can be excluded from caches and shared backups. The bundled
+GitHub Actions workflow does not cache it; run the email notifier and the bot from a host you
+control. It is shared only with the email provider configured by the operator (the SMTP server,
+or Resend with <code>transport: &quot;resend&quot;</code>; email addresses) and with Telegram (chat ids, to deliver
+messages), for delivery; each processes the data under its own terms. Keep the file private
+and back it up encrypted.</p>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/privacy.md">Edit this page on GitHub</a></p>
+          <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/architecture/" rel="prev"><span>Previous</span>Architecture</a><a class="next" href="/docs/development/" rel="next"><span>Next</span>Development</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>Herald is open source under the MIT license. © Felipe Bossolani.</p><p>This site sets no cookies, has no analytics and loads nothing from other hosts.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Source on GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Channels · Herald docs</title>
+  <meta name="description" content="Every way Herald delivers the briefing, how to set each one up, how to test a channel without an account, and what happens when a run fails.">
+  <link rel="canonical" href="https://herald.day/docs/channels/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Channels · Herald docs">
+  <meta property="og:description" content="Every way Herald delivers the briefing, how to set each one up, how to test a channel without an account, and what happens when a run fails.">
+  <meta property="og:url" content="https://herald.day/docs/channels/">
+  <meta property="og:image" content="https://herald.day/og/en/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Channels · Herald docs">
+  <meta name="twitter:description" content="Every way Herald delivers the briefing, how to set each one up, how to test a channel without an account, and what happens when a run fails.">
+  <meta name="twitter:image" content="https://herald.day/og/en/docs.png">
+  <meta name="twitter:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/copy.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://herald.day/docs/"}, {"@type": "ListItem", "position": 3, "name": "Channels", "item": "https://herald.day/docs/channels/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentation · English only · Open source</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Language: </span><span class="code" aria-hidden="true">EN</span><span class="name">English</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Language">
+          <li><a href="/docs/channels/" hreflang="en" lang="en" aria-current="true"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Sections">
+      <ul class="sections">
+      <li><a href="/">Home</a></li>
+      <li><a href="/story/">The story</a></li>
+      <li><a href="/how-it-works/">How it works</a></li>
+      <li><a href="/get-started/">Get started</a></li>
+      <li><a href="/docs/" aria-current="page">Docs</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>All docs <span>Channels</span></summary>
+        <nav aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/">Configuration</a></li>
+<li><a href="/docs/providers/">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/" aria-current="page">Channels</a></li>
+<li><a href="/docs/email/">Email deliverability</a></li>
+<li><a href="/docs/webhooks/">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/">Privacy and LGPD</a></li>
+<li><a href="/docs/development/">Development</a></li>
+<li><a href="/docs/release-checklist/">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/">Configuration</a></li>
+<li><a href="/docs/providers/">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/" aria-current="page">Channels</a></li>
+<li><a href="/docs/email/">Email deliverability</a></li>
+<li><a href="/docs/webhooks/">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/">Privacy and LGPD</a></li>
+<li><a href="/docs/development/">Development</a></li>
+<li><a href="/docs/release-checklist/">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Delivery</p>
+<h1 id="channels">Channels</h1>
+        </header>
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#when-a-run-fails">When a run fails</a></li>
+<li><a href="#test-a-channel-without-an-account">Test a channel without an account</a></li>
+<li><a href="#telegram-in-five-minutes">Telegram in five minutes</a></li>
+<li><a href="#telegram-bot-for-subscribers">Telegram bot for subscribers</a></li>
+<li><a href="#whatsapp-official-cloud-api">WhatsApp (official Cloud API)</a></li>
+<li><a href="#matrix">Matrix</a></li>
+<li><a href="#phone-push-ntfy-and-pushover">Phone push (ntfy and Pushover)</a></li>
+<li><a href="#slack-and-discord">Slack and Discord</a></li>
+<li><a href="#microsoft-teams-workflows-webhook">Microsoft Teams (Workflows webhook)</a></li>
+<li><a href="#google-chat-space-webhook">Google Chat (space webhook)</a></li>
+<li><a href="#email-subscribers">Email subscribers</a></li>
+<li><a href="#webhook-for-agents">Webhook for agents</a></li>
+<li><a href="#static-site-and-feeds">Static site and feeds</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>Every way Herald delivers the briefing, how to set each one up, how to test a channel without an
+account, and what happens when a run fails.</p>
+<p>Turn on one or more channels in the <code>notifiers</code> list in <code>config.json</code> (<code>&quot;enabled&quot;: true</code>). Each
+channel picks its own <code>languages</code> from <code>output.languages</code> (<code>pt-BR</code>, <code>en</code>, <code>es</code>, <code>fr</code>, <code>it</code>, <code>de</code>;
+see <a href="/docs/configuration/#output-languages">Output languages</a>); without <code>languages</code> it gets
+<code>output.primary</code>.</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>You get</th>
+<th>Config keys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>telegram</code></td>
+<td>A message from your own bot, split at story boundaries; with <code>subscribers</code>, a personal briefing for everyone who subscribed to the bot (<a href="#telegram-bot-for-subscribers">below</a>)</td>
+<td><code>bot_token</code>, <code>chat_id</code>, <code>subscribers</code>, <code>privacy_url</code></td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td>A daily email to confirmed subscribers (double opt-in, LGPD), over SMTP or the Resend API (<a href="#email-subscribers">below</a>)</td>
+<td><code>transport</code>, <code>from</code>, <code>unsubscribe_base_url</code>, <code>privacy_url</code>, <code>logo_url</code>; SMTP: <code>smtp_host</code>, <code>smtp_port</code>, <code>starttls</code>/<code>ssl</code>, <code>username</code>, <code>password</code>; Resend: <code>api_key</code></td>
+</tr>
+<tr>
+<td><code>slack</code></td>
+<td>A post in a channel (<a href="#slack-and-discord">below</a>)</td>
+<td><code>webhook_url</code> (incoming webhook)</td>
+</tr>
+<tr>
+<td><code>discord</code></td>
+<td>A post in a channel; link previews suppressed (<a href="#slack-and-discord">below</a>)</td>
+<td><code>webhook_url</code></td>
+</tr>
+<tr>
+<td><code>teams</code></td>
+<td>Adaptive Cards in a Microsoft Teams channel through a Workflows webhook (<a href="#microsoft-teams-workflows-webhook">below</a>)</td>
+<td><code>webhook_url</code>, <code>interval_s</code></td>
+</tr>
+<tr>
+<td><code>google_chat</code></td>
+<td>Cards in a Google Chat space, one thread per day (<a href="#google-chat-space-webhook">below</a>)</td>
+<td><code>webhook_url</code>, <code>interval_s</code></td>
+</tr>
+<tr>
+<td><code>webhook</code></td>
+<td>Versioned JSON events for any agent platform or your own service (<a href="#webhook-for-agents">below</a>)</td>
+<td><code>url</code>, <code>auth</code>, <code>headers</code>, <code>events</code>, <code>format</code>/<code>template</code></td>
+</tr>
+<tr>
+<td><code>whatsapp</code></td>
+<td>An approved template (date, story count, top 3 headlines, optional link) or the full text, through Meta's official Cloud API (<a href="#whatsapp-official-cloud-api">below</a>)</td>
+<td><code>phone_number_id</code>, <code>access_token</code>, <code>recipients</code>, <code>template</code>, <code>mode</code></td>
+</tr>
+<tr>
+<td><code>matrix</code></td>
+<td>A message in a room on any homeserver, HTML formatted, split under the event size limit (<a href="#matrix">below</a>)</td>
+<td><code>homeserver</code>, <code>access_token</code>, <code>room_id</code></td>
+</tr>
+<tr>
+<td><code>ntfy</code></td>
+<td>A phone push: date, story count, top 3 headlines, a link to the page (<a href="#phone-push-ntfy-and-pushover">below</a>)</td>
+<td><code>server</code>, <code>topic</code>, <code>token</code>, <code>priority</code></td>
+</tr>
+<tr>
+<td><code>pushover</code></td>
+<td>The same push through Pushover (<a href="#phone-push-ntfy-and-pushover">below</a>)</td>
+<td><code>token</code>, <code>user</code>, <code>device</code>, <code>priority</code></td>
+</tr>
+<tr>
+<td>static site</td>
+<td>HTML pages plus RSS, Atom and JSON Feed per language (<a href="#static-site-and-feeds">below</a>)</td>
+<td><code>site.enabled</code>, <code>base_url</code>, <code>feed_days</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="when-a-run-fails"><a class="anchor" href="#when-a-run-fails">When a run fails</a></h2>
+<p>You get a short alert instead of silence: Telegram, Slack, Discord, Teams,
+Google Chat, Matrix, ntfy and Pushover channels that are enabled receive the error (the push channels at a
+higher priority) and the path of the run report (Telegram only at <code>chat_id</code>, never bot
+subscribers), and each webhook
+receives a <code>run.failed</code> event (drop it from its <code>events</code> to opt out). Email (your subscribers)
+and WhatsApp never get alerts unless you set <code>&quot;alerts&quot;: true</code> on them (for WhatsApp, see the
+24-hour caveat <a href="#whatsapp-official-cloud-api">below</a>); set <code>&quot;alerts&quot;: false</code> to silence a
+channel. A run also counts as failed when the AI provider
+answers none of the scoring or writing calls (expired sign-in, no credit), so you never get an
+empty briefing. Each channel gets the alert in the first of its <code>languages</code> (default
+<code>output.primary</code>).</p>
+<h2 id="test-a-channel-without-an-account"><a class="anchor" href="#test-a-channel-without-an-account">Test a channel without an account</a></h2>
+<p><code>herald notify preview</code> prints the exact requests each enabled channel would send (method, URL,
+headers and body, or the email for SMTP) without touching the network. Every channel runs its
+normal code against a recording fake that answers like the vendor; any other connection attempt
+is refused. Tokens, signatures and webhook URLs are redacted, and phone numbers, chat ids and
+email addresses are masked, so the output is safe to paste in an issue.</p>
+<pre><code class="language-bash"># the latest stored briefing, every enabled channel
+uv run herald notify preview
+# a bundled sample briefing (and sample subscribers), one channel even if it is disabled
+WHATSAPP_TOKEN=dummy WHATSAPP_PHONE_NUMBER_ID=123 \
+  uv run herald --config config.example.json notify preview --sample --channel whatsapp
+# the failed-run alert instead of the briefing
+uv run herald notify preview --sample --alert
+</code></pre>
+<p>Credentials only need to be set, not valid, so you can check what WhatsApp or any other channel
+would send before you open a vendor account. Without <code>--sample</code> it reads
+<code>data/briefings/&lt;date&gt;.&lt;lang&gt;.md</code> (<code>--date</code>, default the latest), the stories of that day's run
+and a read-only copy of your subscribers; nothing is written. <code>--sample</code> ignores <code>--date</code>; its
+briefing is written in all six output languages, so every channel <code>languages</code> setting has
+something to show.</p>
+<p><code>herald notify send</code> takes the same options and delivers for real, printing only the outcome of
+each delivery (exit code 1 when one fails). With <code>--sample</code> it sends the sample briefing but never
+sample subscribers: recipients come from your store, so use a throwaway <code>--data-dir</code> for a test.
+The per-channel steps for a release are in <a href="/docs/release-checklist/"><code>docs/release-checklist.md</code></a>.</p>
+<h2 id="telegram-in-five-minutes"><a class="anchor" href="#telegram-in-five-minutes">Telegram in five minutes</a></h2>
+<ol>
+<li>In Telegram, message <strong>@BotFather</strong>, send <code>/newbot</code> and pick a name. It replies with a token
+like <code>123456:ABC...</code>.</li>
+<li>Open your new bot and send it any message, so it is allowed to write to you.</li>
+<li>Open <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code> in a browser and copy the number in
+<code>&quot;chat&quot;:{&quot;id&quot;: ...}</code>.</li>
+<li>Add both values to <code>.env</code>:<pre><code>TELEGRAM_BOT_TOKEN=123456:ABC...
+TELEGRAM_CHAT_ID=12345678
+</code></pre>
+</li>
+<li>Set <code>&quot;enabled&quot;: true</code> on the <code>telegram</code> block in <code>config.json</code>, then run <code>uv run herald</code>
+without <code>--dry-run</code>, which sends nothing.</li>
+</ol>
+<h2 id="telegram-bot-for-subscribers"><a class="anchor" href="#telegram-bot-for-subscribers">Telegram bot for subscribers</a></h2>
+<p>The same bot can take subscribers: anyone who opens it can subscribe, pick categories and ask
+for the latest briefing, and each subscriber gets the daily briefing in their language with only
+the categories they follow.</p>
+<ol>
+<li>Set <code>&quot;subscribers&quot;: true</code> (and <code>&quot;enabled&quot;: true</code>) on the <code>telegram</code> block. <code>chat_id</code> becomes
+optional: if set, it still gets the full briefing in its <code>languages</code> plus the failure alerts.
+Subscribers get every language in <code>output.languages</code>, whichever they chose.</li>
+<li>Start the bot, which answers commands over long polling (no public URL needed):<pre><code class="language-bash">uv run herald bot telegram
+</code></pre>
+</li>
+<li>Run the daily briefing on the same machine (or Docker volume), since subscribers live in
+<code>data/subscribers.db</code>. The GitHub Actions workflow does not keep that file.</li>
+</ol>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/start</code></td>
+<td>Explains what the bot sends and stores, with a confirm button (double opt-in). Only <code>/start confirm</code> from the same chat within 24 hours subscribes, so a link cannot skip the explanation</td>
+</tr>
+<tr>
+<td><code>/stop</code></td>
+<td>Unsubscribe</td>
+</tr>
+<tr>
+<td><code>/today</code></td>
+<td>The latest briefing, limited to your categories</td>
+</tr>
+<tr>
+<td><code>/categories</code></td>
+<td>The categories this Herald publishes, marked with the ones you follow</td>
+</tr>
+<tr>
+<td><code>/follow &lt;id&gt;</code>, <code>/unfollow &lt;id&gt;</code></td>
+<td>Change your categories; ids or groups (<code>br</code>, <code>us</code>, <code>eu</code>, <code>global</code>, <code>sports</code>, <code>all</code>). While you follow everything, the first <code>/follow</code> narrows to what you pick</td>
+</tr>
+<tr>
+<td><code>/lang pt</code>, <code>/lang en</code>, <code>/lang es</code>, <code>/lang fr</code>, <code>/lang it</code> or <code>/lang de</code></td>
+<td>Language of the briefing and the replies (only the ones in <code>output.languages</code>)</td>
+</tr>
+<tr>
+<td><code>/privacy</code>, <code>/export</code>, <code>/delete</code></td>
+<td>What is stored, a copy of it, and erasure</td>
+</tr>
+<tr>
+<td><code>/help</code></td>
+<td>The list of commands</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The bot reads only commands sent to it in private chats and replies in the subscriber's
+language. If someone blocks the bot, the next delivery marks that chat unsubscribed. As the
+operator you can answer data requests with <code>herald subscribers export|unsubscribe|delete telegram:&lt;chat_id&gt;</code>. Consent and retention rules are in <a href="/docs/privacy/"><code>docs/privacy.md</code></a>.</p>
+<p>To keep the bot running, use a systemd user unit, <code>~/.config/systemd/user/herald-bot.service</code>:</p>
+<pre><code class="language-ini">[Unit]
+Description=Herald Telegram bot
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/herald
+ExecStart=%h/.local/bin/uv run herald bot telegram
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target
+</code></pre>
+<pre><code class="language-bash">systemctl --user daemon-reload
+systemctl --user enable --now herald-bot
+loginctl enable-linger &quot;$USER&quot;      # keep it running after you log out
+journalctl --user -u herald-bot -f  # logs
+</code></pre>
+<p>Or with Docker (it shares the <code>herald-data</code> volume with the daily run):</p>
+<pre><code class="language-bash">docker compose --profile bot up -d bot
+docker compose logs -f bot
+</code></pre>
+<h2 id="whatsapp-official-cloud-api"><a class="anchor" href="#whatsapp-official-cloud-api">WhatsApp (official Cloud API)</a></h2>
+<p>Herald talks only to Meta's official WhatsApp Business Cloud API
+(<code>POST https://graph.facebook.com/&lt;version&gt;/&lt;phone_number_id&gt;/messages</code>). There is no WhatsApp
+Web automation and no unofficial library: those break the terms of service and get numbers
+banned.</p>
+<p><strong>The 24-hour rule.</strong> A business can send free-form messages only within 24 hours of the
+recipient's last message to it (the customer service window). Outside that window, which is
+the normal case for a morning briefing, only an <strong>approved template</strong> goes through. So there are
+two modes:</p>
+<ul>
+<li><code>&quot;mode&quot;: &quot;template&quot;</code> (default): a short template with the date, the story count, the top 3
+headlines and, optionally, a button that opens the briefing's page.</li>
+<li><code>&quot;mode&quot;: &quot;text&quot;</code>: the full briefing as plain text, split under the 4096-character limit. Meta
+delivers it only to recipients who wrote to your number in the last 24 hours; everyone else
+gets error 131047 (re-engagement required).</li>
+</ul>
+<p><strong>Set up Meta (once):</strong></p>
+<ol>
+<li>
+<p>Create a Meta Business account and an app of type <em>Business</em> at
+<a href="https://developers.facebook.com/">developers.facebook.com</a>, then add the <strong>WhatsApp</strong>
+product. Meta gives you a free <strong>test number</strong> for development. It can send only to
+the numbers you add and verify in <em>WhatsApp &gt; API Setup</em>; any other number gets error 131030.</p>
+</li>
+<li>
+<p>Copy the <strong>Phone number ID</strong> from <em>API Setup</em>. The temporary access token there expires in
+about a day. For daily runs, create a <strong>System User</strong> in Business Settings, give it the app
+and the WhatsApp account, and generate a token with <code>whatsapp_business_messaging</code> and
+<code>whatsapp_business_management</code>.</p>
+</li>
+<li>
+<p>In WhatsApp Manager, create a template named <code>herald_daily</code> with category <em>Utility</em> (Meta may
+reclassify it as <em>Marketing</em>, which costs more) and one translation per briefing language:
+<em>English (US)</em> (<code>en_US</code>) and/or <em>Portuguese (BR)</em> (<code>pt_BR</code>). The body must have exactly five
+variables, in this order: date, story count, headlines 1 to 3. Suggested text:</p>
+<pre><code>Your Herald briefing for {{1}} is ready: {{2}} stories.
+
+1. {{3}}
+2. {{4}}
+3. {{5}}
+
+Reply STOP to stop receiving it.
+</code></pre>
+<pre><code>Seu Herald de {{1}} está pronto: {{2}} notícias.
+
+1. {{3}}
+2. {{4}}
+3. {{5}}
+
+Responda PARAR para não receber mais.
+</code></pre>
+<p>Optional link button: if you publish the static site with <code>site.base_url</code>, add a <em>Visit
+website</em> button with a dynamic URL <code>&lt;site.base_url&gt;/{{1}}</code> (example value
+<code>2026-11-30.en.html</code>) and set <code>&quot;url_button&quot;: true</code>. The URL prefix in the template must be
+exactly <code>site.base_url</code> without its trailing slash, followed by <code>/</code>. Herald sends only the page
+name (<code>&lt;date&gt;.&lt;lang&gt;.html</code>) and Meta appends it. <code>url_button</code> needs <code>site.base_url</code>, and a
+template without that button rejects the extra parameter (error 132000). Review can take up
+to 24 hours.</p>
+</li>
+<li>
+<p>Add the values to <code>.env</code> and enable the <code>whatsapp</code> block in <code>config.json</code>:</p>
+<pre><code>WHATSAPP_TOKEN=EAAG...
+WHATSAPP_PHONE_NUMBER_ID=106540352242922
+</code></pre>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;whatsapp&quot;, &quot;enabled&quot;: true, &quot;languages&quot;: [&quot;pt-BR&quot;],
+  &quot;phone_number_id&quot;: &quot;${WHATSAPP_PHONE_NUMBER_ID}&quot;, &quot;access_token&quot;: &quot;${WHATSAPP_TOKEN}&quot;,
+  &quot;recipients&quot;: [&quot;+5511999990000&quot;], &quot;mode&quot;: &quot;template&quot;, &quot;template&quot;: &quot;herald_daily&quot;
+}
+</code></pre>
+</li>
+</ol>
+<p>Other keys: <code>api_version</code> (Graph API version, default <code>v27.0</code>), <code>template_languages</code> (Herald
+language to Meta code, default <code>{&quot;pt-BR&quot;: &quot;pt_BR&quot;, &quot;en&quot;: &quot;en_US&quot;, &quot;es&quot;: &quot;es&quot;, &quot;fr&quot;: &quot;fr&quot;, &quot;it&quot;: &quot;it&quot;, &quot;de&quot;: &quot;de&quot;}</code>; the template needs an approved translation in each), <code>url_button</code> (default
+<code>false</code>) and <code>alert_template</code> (below). Each recipient gets every language in <code>languages</code>, so set
+one language per block.</p>
+<p><strong>Alerts.</strong> WhatsApp gets run-failure alerts only with <code>&quot;alerts&quot;: true</code>. Without more setup the
+alert is a free-form text, and Meta rejects it (error 131047) unless the recipient wrote to your
+number in the last 24 hours, which is usually not the case. For alerts that always arrive, create
+a second <em>Utility</em> template, for example <code>herald_alert</code> with the text
+<code>Herald failed on {{1}}: {{2}}. Check the run report.</code>, and set
+<code>&quot;alert_template&quot;: &quot;herald_alert&quot;</code>. Its two variables are the date and the alert text (on one
+line, at most 500 characters).</p>
+<p><strong>Recipients and consent.</strong> Write numbers in E.164 (<code>+</code> country code, area code, number, as in
+<code>+5511999990000</code>). Add a number only after that person has explicitly agreed to receive the
+briefing on WhatsApp. Keep a record of when and how they agreed. Herald does not yet handle
+<code>STOP</code> / <code>PARAR</code> replies automatically (that comes with the interactive bot). Until then, when
+someone opts out, remove their number from <code>recipients</code> the same day.</p>
+<p><strong>Errors.</strong> Meta error codes become a readable line in the run report: 131047 (24-hour window
+closed), 131026 (undeliverable), 131030 (not on the test number's list), 132001 (template missing
+or not approved in that language), 132000/132018 (variables do not match the template), 190
+(token expired) and 130429 (rate limit). 429 and 5xx answers, connection failures and Meta's
+transient codes (2, 4, 80007, 130429, 131000, 131016, 131056, 133004) are retried at most twice
+with backoff, honoring <code>Retry-After</code>. A timeout after the request was sent is not retried, so
+nobody gets the message twice, and redirects are never followed. Phone numbers are masked in
+logs and reports, and the token is never logged.</p>
+<p><strong>Cost.</strong> Meta charges per delivered template message, at a rate that depends on the
+recipient's country and the template category (utility is cheaper than marketing). Free-form
+replies inside the 24-hour window count as service messages, and each number gets 1,000 free
+service messages a month. The test number is free. See
+<a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing">WhatsApp pricing</a>
+for current rates.</p>
+<h2 id="matrix"><a class="anchor" href="#matrix">Matrix</a></h2>
+<p>Herald posts to a Matrix room on any homeserver through the client-server API
+(<code>PUT /_matrix/client/v3/rooms/{roomId}/send/m.room.message/{txnId}</code>). Each message is an
+<code>m.text</code> event with an HTML <code>formatted_body</code> and a plain-text <code>body</code>. A long briefing is split at
+story boundaries, so each event stays well under Matrix's 64 KiB event limit.</p>
+<ol>
+<li>Create a user for the bot on your homeserver, log in once, and copy its access token (in
+Element: <em>Settings &gt; Help &amp; About &gt; Access Token</em>). A dedicated bot account is better than
+your own, because the token can do anything that account can.</li>
+<li>Invite the bot to the room and join with it. Copy the <strong>room ID</strong>, which starts with <code>!</code>
+(in Element: <em>Room settings &gt; Advanced</em>). An alias like <code>#news:example.org</code> is not accepted.</li>
+<li>Add the token to <code>.env</code> and enable the <code>matrix</code> block in <code>config.json</code>:<pre><code>MATRIX_TOKEN=syt_...
+</code></pre>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;matrix&quot;, &quot;enabled&quot;: true, &quot;languages&quot;: [&quot;pt-BR&quot;],
+  &quot;homeserver&quot;: &quot;https://matrix.org&quot;, &quot;access_token&quot;: &quot;${MATRIX_TOKEN}&quot;,
+  &quot;room_id&quot;: &quot;!abcdefghijklmnop:matrix.org&quot;
+}
+</code></pre>
+</li>
+</ol>
+<p>Each event's transaction id comes from the day, language, part and text. A retried request, or a
+rerun of the same briefing, is deduplicated by the homeserver instead of posted twice. 429
+answers (honoring <code>Retry-After</code> or <code>retry_after_ms</code>), 5xx answers, timeouts and connection
+failures are retried at most twice. Redirects are never followed, and the token is never logged.
+The homeserver must use <code>https://</code>; plain <code>http://</code> is accepted only for localhost and
+private-network hosts, so the token never crosses the internet in cleartext. Matrix gets run-failure alerts by default (<code>&quot;alerts&quot;: false</code> turns them off). Encrypted rooms are
+not supported: use a room without end-to-end encryption. To try it against a local homeserver,
+see <a href="/docs/matrix/"><code>docs/matrix.md</code></a>.</p>
+<h2 id="phone-push-ntfy-and-pushover"><a class="anchor" href="#phone-push-ntfy-and-pushover">Phone push (ntfy and Pushover)</a></h2>
+<p>The lightest option: one short push per language when the briefing is ready, such as
+&quot;Your Herald for Monday, November 30, 2026 is ready&quot; with the story count and the top 3
+headlines. With <code>site.base_url</code> set, tapping it opens the day's page.</p>
+<p><strong>ntfy.</strong> Install the ntfy app, subscribe to a topic, and put the same topic in the <code>ntfy</code>
+block. On the public server (<code>https://ntfy.sh</code>, the default) anyone who knows the topic name can
+read it, so pick a long, random one and keep it in <code>.env</code>. For your own server, set <code>server</code>
+and, if it requires a login, an access token (<code>tk_...</code>) in <code>NTFY_TOKEN</code>. Herald posts JSON to
+the server root (<code>topic</code>, <code>title</code>, <code>message</code>, <code>click</code>, <code>tags</code>, <code>priority</code>).</p>
+<pre><code>NTFY_TOPIC=herald-7f3a9c2e1b
+NTFY_TOKEN=
+</code></pre>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;ntfy&quot;, &quot;enabled&quot;: true, &quot;languages&quot;: [&quot;pt-BR&quot;],
+  &quot;server&quot;: &quot;https://ntfy.sh&quot;, &quot;topic&quot;: &quot;${NTFY_TOPIC}&quot;, &quot;token&quot;: &quot;${NTFY_TOKEN:-}&quot;,
+  &quot;priority&quot;: 3, &quot;alert_priority&quot;: 4
+}
+</code></pre>
+<p><strong>Pushover.</strong> Create an application at <a href="https://pushover.net/apps/build">pushover.net</a> to get
+an API token, and copy your user key from the dashboard (both are 30 letters and digits). Herald
+posts to <code>https://api.pushover.net/1/messages.json</code> with the title, the message (cut at 1024
+characters) and, with <code>site.base_url</code>, the page link. <code>device</code> limits the push to one of your
+devices, and <code>sound</code> picks a sound.</p>
+<pre><code>PUSHOVER_TOKEN=your-pushover-app-token
+PUSHOVER_USER=your-pushover-user-key
+</code></pre>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;pushover&quot;, &quot;enabled&quot;: true, &quot;languages&quot;: [&quot;pt-BR&quot;],
+  &quot;token&quot;: &quot;${PUSHOVER_TOKEN}&quot;, &quot;user&quot;: &quot;${PUSHOVER_USER}&quot;, &quot;priority&quot;: 0, &quot;alert_priority&quot;: 1
+}
+</code></pre>
+<p>Both get run-failure alerts by default, at <code>alert_priority</code> (ntfy <code>4</code>, high; Pushover <code>1</code>,
+high); <code>&quot;alerts&quot;: false</code> turns them off. Pushover's emergency priority (<code>2</code>) is not used, because
+it needs acknowledgment receipts. Connection failures are retried at most twice. For ntfy, so are
+429 and 503 answers, honoring <code>Retry-After</code>; other 5xx answers are not retried, because the push
+may already be out. Pushover retries 5xx answers at least 5 seconds apart, as its API asks; its
+429 means the monthly quota is used up, so it is not retried. A timeout after the request was
+sent is not retried, so nobody gets the push twice, and redirects are never followed. The ntfy
+server must use <code>https://</code>; plain <code>http://</code> is accepted only for localhost and private-network
+hosts. Tokens, keys and the ntfy topic are kept out of logs and reports.</p>
+<h2 id="slack-and-discord"><a class="anchor" href="#slack-and-discord">Slack and Discord</a></h2>
+<p>Both post the briefing to a channel through an incoming webhook.</p>
+<ol>
+<li><strong>Slack:</strong> create an app at <a href="https://api.slack.com/apps">api.slack.com/apps</a>, turn on
+<em>Incoming Webhooks</em>, add a webhook to the channel and copy its URL. <strong>Discord:</strong> in the
+channel's settings choose <em>Integrations &gt; Webhooks &gt; New Webhook</em> and copy its URL. Anyone with
+the URL can post to the channel, so treat it as a secret.</li>
+<li>Add it to <code>.env</code> and enable the block in <code>config.json</code>:<pre><code>SLACK_WEBHOOK_URL=https://hooks.slack.com/services/...
+DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/...
+</code></pre>
+<pre><code class="language-json">{ &quot;type&quot;: &quot;slack&quot;, &quot;enabled&quot;: true, &quot;languages&quot;: [&quot;en&quot;], &quot;webhook_url&quot;: &quot;${SLACK_WEBHOOK_URL}&quot; },
+{ &quot;type&quot;: &quot;discord&quot;, &quot;enabled&quot;: true, &quot;languages&quot;: [&quot;en&quot;], &quot;webhook_url&quot;: &quot;${DISCORD_WEBHOOK_URL}&quot; }
+</code></pre>
+</li>
+</ol>
+<p>Slack gets Slack-formatted sections, split under its 3,000-character block limit. Discord renders
+the Markdown as is, split under its 2,000-character message limit, with link previews suppressed
+so a briefing does not turn into a wall of embeds. Both get run-failure alerts by default
+(<code>&quot;alerts&quot;: false</code> turns them off).</p>
+<h2 id="microsoft-teams-workflows-webhook"><a class="anchor" href="#microsoft-teams-workflows-webhook">Microsoft Teams (Workflows webhook)</a></h2>
+<p>Herald posts Adaptive Cards to a Teams channel through a Workflows (Power Automate) webhook. The
+old Office 365 connector webhooks (<code>*.webhook.office.com</code>, MessageCard) were retired by Microsoft
+in May 2026; Herald refuses those URLs with a hint to create a Workflows webhook instead.</p>
+<ol>
+<li>In Teams, open the channel, choose <strong>⋯ &gt; Workflows</strong> and pick the template
+<strong>Post to a channel when a webhook request is received</strong>. Choose the team and channel and
+finish. Teams shows the webhook URL: copy it. Anyone with the URL can post to the channel, so
+treat it as a secret.</li>
+<li>Add it to <code>.env</code> and enable the <code>teams</code> block in <code>config.json</code>:<pre><code>TEAMS_WEBHOOK_URL=https://...powerplatform.com/.../triggers/manual/paths/invoke?...&amp;sig=...
+</code></pre>
+<pre><code class="language-json">{ &quot;type&quot;: &quot;teams&quot;, &quot;enabled&quot;: true, &quot;languages&quot;: [&quot;pt-BR&quot;], &quot;webhook_url&quot;: &quot;${TEAMS_WEBHOOK_URL}&quot; }
+</code></pre>
+</li>
+</ol>
+<p>Teams rejects messages over 28 KB, so the briefing usually arrives as a few cards, each holding
+whole sections. Cards go out one second apart (<code>interval_s</code>), because each webhook call starts a
+separate flow run and calls sent together can land out of order. Posts show the Workflows
+identity; Teams does not let a webhook pick its own name or icon.</p>
+<p>Run-failure alerts are on by default (<code>&quot;alerts&quot;: false</code> to turn them off). A Workflows call is not
+idempotent: Herald retries only connection failures and 429 (honoring <code>Retry-After</code>), never 5xx
+or timeouts, so a card is never posted twice. Errors show the flow's error code (for example
+<code>WorkflowNotFound</code> after the flow was deleted), the <code>sig</code> in the URL is redacted, and redirects
+are never followed.</p>
+<h2 id="google-chat-space-webhook"><a class="anchor" href="#google-chat-space-webhook">Google Chat (space webhook)</a></h2>
+<p>Herald posts the briefing to a Google Chat space through the space's incoming webhook, one card
+per section. Webhooks need a Google Workspace account whose admin allows them.</p>
+<ol>
+<li>In Google Chat, open the space, click its name and choose <strong>Apps &amp; integrations &gt; Webhooks &gt;
+Add webhook</strong>. Name it (for example Herald) and save. Copy the URL: it carries a <code>key</code> and a
+<code>token</code>, and anyone with it can post to the space, so treat it as a secret.</li>
+<li>Add it to <code>.env</code> and enable the <code>google_chat</code> block in <code>config.json</code>:<pre><code>GOOGLE_CHAT_WEBHOOK_URL=https://chat.googleapis.com/v1/spaces/AAAA.../messages?key=...&amp;token=...
+</code></pre>
+<pre><code class="language-json">{ &quot;type&quot;: &quot;google_chat&quot;, &quot;enabled&quot;: true, &quot;languages&quot;: [&quot;pt-BR&quot;], &quot;webhook_url&quot;: &quot;${GOOGLE_CHAT_WEBHOOK_URL}&quot; }
+</code></pre>
+</li>
+</ol>
+<p>All messages of a day (every language and a failure alert) go into one thread, keyed
+<code>herald-&lt;date&gt;</code>. In a space without threads they simply follow each other. Chat caps a message at
+32,000 bytes, so a long briefing is split into several messages at section boundaries, sent 1.1
+seconds apart (<code>interval_s</code>) because Chat accepts one message per second per space.</p>
+<p>Run-failure alerts are on by default (<code>&quot;alerts&quot;: false</code> to turn them off). Herald retries only
+connection failures and 429 (up to 3 attempts, honoring <code>Retry-After</code>), never 5xx or timeouts,
+because the message may already be in the space. Every message also carries a <code>requestId</code> that
+stays the same across those retries, so Chat can return the message it already created instead
+of posting it twice. Errors show Google's status (for example
+<code>UNAUTHENTICATED</code> for a wrong key or token), the <code>key</code> and <code>token</code> are redacted, and redirects are
+never followed.</p>
+<h2 id="email-subscribers"><a class="anchor" href="#email-subscribers">Email subscribers</a></h2>
+<p>Email goes only to people who confirmed their subscription:</p>
+<pre><code class="language-bash">uv run herald subscribers add someone@example.com --lang pt-BR --source &quot;site form&quot;
+uv run herald subscribers confirm &lt;token&gt;       # usually triggered by the confirmation link
+uv run herald subscribers list|export|unsubscribe|delete|prune
+</code></pre>
+<p>See <a href="/docs/privacy/"><code>docs/privacy.md</code></a> for consent, unsubscribe and retention rules.</p>
+<p>The email is a responsive HTML page in the Herald look (serif type on paper, one warm accent)
+that reads well in Gmail, Outlook and Apple Mail, light or dark, with a plain-text alternative
+and a preview line made of the first headlines. The logo is a PNG: set <code>logo_url</code>, or publish
+the <a href="#static-site-and-feeds">static site</a> with <code>site.base_url</code> and Herald uses the copy it puts
+next to the briefings. Without either, the email shows the name as text. Every email carries an
+unsubscribe link and <code>List-Unsubscribe</code> headers; with an <code>https://</code> <code>unsubscribe_base_url</code>,
+Gmail and Yahoo show a one-click unsubscribe button (RFC 8058).</p>
+<p>Two transports send the same message:</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th><code>transport</code></th>
+<th>Keys</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>smtp</code> (default)</td>
+<td><code>smtp_host</code>, <code>smtp_port</code>, <code>starttls</code> or <code>ssl</code>, <code>username</code>, <code>password</code></td>
+<td>Any provider or your own server</td>
+</tr>
+<tr>
+<td><code>resend</code></td>
+<td><code>api_key: &quot;${RESEND_API_KEY}&quot;</code></td>
+<td><a href="https://resend.com">Resend</a> API; retries 429, 5xx and network errors with an idempotency key, so a retry within Resend's 24-hour idempotency window never sends the email twice</td>
+</tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-json">{ &quot;type&quot;: &quot;email&quot;, &quot;enabled&quot;: true, &quot;transport&quot;: &quot;resend&quot;, &quot;api_key&quot;: &quot;${RESEND_API_KEY}&quot;,
+  &quot;from&quot;: &quot;Herald &lt;briefing@news.example.com&gt;&quot;,
+  &quot;unsubscribe_base_url&quot;: &quot;${HERALD_UNSUBSCRIBE_URL}&quot;, &quot;privacy_url&quot;: &quot;https://example.com/privacy&quot; }
+</code></pre>
+<p><strong>Bounces.</strong> When the server refuses an address for good (an SMTP <code>5xx</code> such as &quot;user unknown&quot;,
+or Resend rejecting the <code>to</code> address), Herald marks the subscriber <code>bounced</code> and stops mailing
+it; the run stays green and says how many bounced. A temporary refusal (<code>4xx</code>) is not retried:
+that address misses today's email, the delivery is reported as failed and the subscriber stays
+active for the next run. Policy and authentication refusals (<code>5.7.x</code>, <code>530</code>, <code>535</code>) blame the
+sender, not the address, so they fail the delivery without marking anyone; the same goes for a
+run in which nothing was delivered at all. Run reports show only status codes (such as
+<code>SMTP 550 5.1.1</code>), never the server's reply text or addresses. To bring an address back, add it
+again with <code>--confirmed</code>.</p>
+<p>Before the first send, set up SPF, DKIM and DMARC for the <code>from</code> domain and test locally with
+Mailpit: <a href="/docs/email/"><code>docs/email.md</code></a> has the DNS records and a deliverability checklist.</p>
+<h2 id="webhook-for-agents"><a class="anchor" href="#webhook-for-agents">Webhook for agents</a></h2>
+<p>The <code>webhook</code> channel POSTs versioned JSON events that any agent platform (or your own service)
+can consume. Add one entry per target; each has its own <code>languages</code>, <code>events</code>, auth and format.</p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;webhook&quot;,
+  &quot;enabled&quot;: true,
+  &quot;name&quot;: &quot;agent&quot;,
+  &quot;languages&quot;: [&quot;en&quot;],
+  &quot;url&quot;: &quot;${HERALD_WEBHOOK_URL}&quot;,
+  &quot;auth&quot;: { &quot;type&quot;: &quot;hmac&quot;, &quot;secret&quot;: &quot;${HERALD_WEBHOOK_SECRET}&quot; },
+  &quot;events&quot;: [&quot;briefing.published&quot;, &quot;run.failed&quot;],
+  &quot;format&quot;: &quot;full&quot;
+}
+</code></pre>
+<p>Each delivery (<code>&quot;format&quot;: &quot;full&quot;</code>, the default) is an envelope:</p>
+<pre><code class="language-json">{
+  &quot;spec&quot;: &quot;herald.event/v1&quot;,
+  &quot;id&quot;: &quot;evt_3f1c...&quot;,
+  &quot;type&quot;: &quot;briefing.published&quot;,
+  &quot;created_at&quot;: &quot;2026-11-30T09:00:12Z&quot;,
+  &quot;data&quot;: {
+    &quot;date&quot;: &quot;2026-11-30&quot;, &quot;language&quot;: &quot;en&quot;, &quot;title&quot;: &quot;Herald — Monday, November 30, 2026&quot;,
+    &quot;url&quot;: null, &quot;markdown&quot;: &quot;# Herald — ...&quot;, &quot;story_count&quot;: 12,
+    &quot;sections&quot;: [{ &quot;profile&quot;: &quot;markets-br&quot;, &quot;name&quot;: &quot;Brazil markets&quot;, &quot;stories&quot;: [
+      { &quot;score&quot;: 8.5, &quot;headline&quot;: &quot;...&quot;, &quot;summary&quot;: &quot;...&quot;, &quot;why_it_matters&quot;: &quot;...&quot;,
+        &quot;sources&quot;: [{ &quot;name&quot;: &quot;Valor&quot;, &quot;url&quot;: &quot;https://...&quot;, &quot;paywall&quot;: true }] }
+    ] }]
+  }
+}
+</code></pre>
+<ul>
+<li><strong>Events:</strong> <code>briefing.published</code> (one per language) and <code>run.failed</code> (<code>date</code>, <code>language</code>,
+<code>run_id</code> and the error with secrets redacted). <code>events</code> defaults to both.</li>
+<li><strong><code>id</code></strong> is the same for the same day, type and language (for <code>run.failed</code>: the same run), so
+drop events whose <code>id</code> you have already seen. The <code>X-Herald-Event</code> and <code>X-Herald-Event-Id</code>
+headers carry the type and id in every format.</li>
+<li><strong>Auth:</strong> <code>{&quot;type&quot;: &quot;hmac&quot;, &quot;secret&quot;: ...}</code> adds <code>X-Herald-Signature: t=&lt;ts&gt;,v1=&lt;hex&gt;</code>, an
+HMAC-SHA256 of <code>&quot;&lt;ts&gt;.&quot; + body</code>; <code>{&quot;type&quot;: &quot;standard-webhooks&quot;, &quot;secret&quot;: &quot;whsec_...&quot;}</code> signs
+per <a href="https://www.standardwebhooks.com/">Standard Webhooks</a> (<code>webhook-id</code> = the event <code>id</code>,
+<code>webhook-timestamp</code>, <code>webhook-signature: v1,&lt;base64&gt;</code>), which OpenBot and Hermes accept;
+<code>{&quot;type&quot;: &quot;bearer&quot;, &quot;token&quot;: ...}</code> sends
+<code>Authorization: Bearer &lt;token&gt;</code>; <code>headers</code> adds static headers. Values come from <code>.env</code> as
+<code>${VAR}</code>. If any of them is still an unresolved <code>${VAR}</code>, nothing is sent and the run report
+says which variable is missing. A top-level <code>secret</code> (older configs) still means HMAC.</li>
+<li><strong>Format:</strong> <code>&quot;full&quot;</code> (the envelope), <code>&quot;markdown&quot;</code> or <code>&quot;text&quot;</code> (<code>{id, type, title, markdown}</code>
+or <code>{..., text}</code>), or a <code>template</code> for platforms that want their own shape, such as
+<code>&quot;template&quot;: &quot;{\&quot;message\&quot;: \&quot;$text\&quot;}&quot;</code>. Variables: <code>$date</code>, <code>$language</code>, <code>$title</code>,
+<code>$markdown</code>, <code>$text</code>, <code>$url</code>, <code>$count</code>, inserted JSON-escaped; any other <code>$</code> stays as is
+(write <code>$date</code>, not <code>${date}</code>, which is read as an environment variable). The result must be
+valid JSON or the delivery fails. <code>$url</code> and <code>data.url</code> link to the briefing's page when <code>site.base_url</code>
+is set.</li>
+<li><strong>Size cap:</strong> <code>max_body_bytes</code> (optional, per target; OpenBot accepts 65536). A larger body is
+sent as <code>markdown</code> instead, cut at a section boundary and ending with a link to the full
+briefing when <code>site.base_url</code> is set; if even that is too large, nothing is sent and the run
+report says why.</li>
+<li><strong>Delivery:</strong> <code>timeout_s</code> (default 10). Up to 3 retries with exponential backoff (2, 4, 8 s,
+or the receiver's <code>Retry-After</code>) on 5xx, 429 and network errors; never on other 4xx.
+Redirects are not followed: a 3xx counts as a failure.
+Failures go to the run report.</li>
+</ul>
+<p>The JSON Schema is <a href="https://github.com/felipebossolani/herald/blob/main/docs/schemas/herald-event-v1.json"><code>docs/schemas/herald-event-v1.json</code></a>;
+signature checks in Python and Node are in <a href="/docs/webhooks/"><code>docs/webhooks.md</code></a>. To try it
+without any agent platform, run the local receiver and point <code>url</code> at it:</p>
+<pre><code class="language-bash">uv run herald dev sink --port 8787 --secret &quot;$HERALD_WEBHOOK_SECRET&quot; --out herald-sink
+# HERALD_WEBHOOK_URL=http://127.0.0.1:8787/ in .env, then: uv run herald
+</code></pre>
+<p>It checks the signature (<code>--standard-webhooks-secret</code> for Standard Webhooks, <code>--token</code> for
+bearer), validates the envelope, prints one line per
+event and saves each one as JSON in <code>--out</code>.</p>
+<p>Step-by-step recipes for agent platforms (OpenBot, Hermes, OpenClaw, Claude Desktop / Claude
+Code, n8n) are in <a href="/docs/integrations/"><code>docs/integrations/README.md</code></a>.</p>
+<h2 id="static-site-and-feeds"><a class="anchor" href="#static-site-and-feeds">Static site and feeds</a></h2>
+<p>With <code>site.enabled</code>, every briefing is also published to <code>site.dir</code> (default <code>docs/briefings</code>)
+as plain HTML that any static host can serve: one page per day and language
+(<code>2026-11-30.en.html</code>), its Markdown source (<code>2026-11-30.en.md</code>) and an <code>index.html</code> archive,
+plus the PNG logos the email uses (<code>email-logo.png</code>, <code>email-logo-dark.png</code>).</p>
+<p>Set <code>site.base_url</code> to the public URL of that folder and each language also gets three feeds,
+one entry per day, with the latest <code>site.feed_days</code> briefings (default 30):</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;lang&gt;/feed.xml</code></td>
+<td>RSS 2.0</td>
+</tr>
+<tr>
+<td><code>&lt;lang&gt;/atom.xml</code></td>
+<td>Atom 1.0</td>
+</tr>
+<tr>
+<td><code>&lt;lang&gt;/feed.json</code></td>
+<td>JSON Feed 1.1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-json">&quot;site&quot;: {
+  &quot;enabled&quot;: true,
+  &quot;dir&quot;: &quot;docs/briefings&quot;,
+  &quot;base_url&quot;: &quot;https://you.github.io/herald/briefings&quot;,
+  &quot;feed_days&quot;: 30
+}
+</code></pre>
+<p>For example, <code>https://you.github.io/herald/briefings/en/feed.xml</code>. Every page links its feeds
+from <code>&lt;head&gt;</code>, so feed readers find them from the page address. Without <code>base_url</code> there are no
+feeds, since feeds need absolute links. Pages and feeds are rebuilt from the Markdown sources on
+every run; delete a <code>.md</code> file and its page goes too. An entry's update time changes only when
+its text changes (tracked in <code>.feed-state.json</code>), so readers don't see old days as new. The
+folder also gets a <code>.nojekyll</code>: when it is the root of a GitHub Pages branch deploy, Pages then
+serves the files as they are instead of rendering the <code>.md</code> files over the <code>.html</code> pages (with
+a parent folder such as <code>/docs</code> as the source, put a <code>.nojekyll</code> there). The daily GitHub
+Actions workflow commits the folder.</p>
+<p><strong>GitHub Pages.</strong> <code>.github/workflows/pages.yml</code> publishes the project site (<code>site/</code>), the
+brand assets and <code>docs/briefings</code> (as <code>briefings/</code>) on every push to <code>main</code> that touches them
+and after each daily run. Turn it on once in Settings → Pages → Source: &quot;GitHub Actions&quot;,
+then set <code>base_url</code> to <code>https://&lt;user&gt;.github.io/&lt;repo&gt;/briefings</code>.</p>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/channels.md">Edit this page on GitHub</a></p>
+          <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/scheduling/" rel="prev"><span>Previous</span>Scheduling</a><a class="next" href="/docs/email/" rel="next"><span>Next</span>Email deliverability</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>Herald is open source under the MIT license. © Felipe Bossolani.</p><p>This site sets no cookies, has no analytics and loads nothing from other hosts.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Source on GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Release checklist · Herald docs</title>
+  <meta name="description" content="Every delivery path is proven on its own before a release that changes it: one channel, a real run, nothing else in the loop. Some paths are covered by…">
+  <link rel="canonical" href="https://herald.day/docs/release-checklist/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Release checklist · Herald docs">
+  <meta property="og:description" content="Every delivery path is proven on its own before a release that changes it: one channel, a real run, nothing else in the loop. Some paths are covered by…">
+  <meta property="og:url" content="https://herald.day/docs/release-checklist/">
+  <meta property="og:image" content="https://herald.day/og/en/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Release checklist · Herald docs">
+  <meta name="twitter:description" content="Every delivery path is proven on its own before a release that changes it: one channel, a real run, nothing else in the loop. Some paths are covered by…">
+  <meta name="twitter:image" content="https://herald.day/og/en/docs.png">
+  <meta name="twitter:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/copy.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://herald.day/docs/"}, {"@type": "ListItem", "position": 3, "name": "Release checklist", "item": "https://herald.day/docs/release-checklist/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentation · English only · Open source</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Language: </span><span class="code" aria-hidden="true">EN</span><span class="name">English</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Language">
+          <li><a href="/docs/release-checklist/" hreflang="en" lang="en" aria-current="true"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Sections">
+      <ul class="sections">
+      <li><a href="/">Home</a></li>
+      <li><a href="/story/">The story</a></li>
+      <li><a href="/how-it-works/">How it works</a></li>
+      <li><a href="/get-started/">Get started</a></li>
+      <li><a href="/docs/" aria-current="page">Docs</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>All docs <span>Release checklist</span></summary>
+        <nav aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/">Configuration</a></li>
+<li><a href="/docs/providers/">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/">Channels</a></li>
+<li><a href="/docs/email/">Email deliverability</a></li>
+<li><a href="/docs/webhooks/">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/">Privacy and LGPD</a></li>
+<li><a href="/docs/development/">Development</a></li>
+<li><a href="/docs/release-checklist/" aria-current="page">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/">Configuration</a></li>
+<li><a href="/docs/providers/">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/">Channels</a></li>
+<li><a href="/docs/email/">Email deliverability</a></li>
+<li><a href="/docs/webhooks/">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/">Privacy and LGPD</a></li>
+<li><a href="/docs/development/">Development</a></li>
+<li><a href="/docs/release-checklist/" aria-current="page">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Project</p>
+<h1 id="release-checklist">Release checklist</h1>
+        </header>
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#how-each-check-runs">How each check runs</a></li>
+<li><a href="#covered-by-the-local-harness">Covered by the local harness</a></li>
+<li><a href="#needs-the-owners-live-accounts">Needs the owner's live accounts</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>Every delivery path is proven on its own before a release that changes it: one channel, a real
+run, nothing else in the loop. Some paths are covered by the local end-to-end harness; the rest
+need the owner's real accounts. Tracking issue: #21.</p>
+<h2 id="how-each-check-runs"><a class="anchor" href="#how-each-check-runs">How each check runs</a></h2>
+<p>Every check has two steps:</p>
+<ol>
+<li><strong>Preview, offline.</strong> <code>herald notify preview --sample --channel &lt;type&gt;</code> prints the exact
+requests the channel would send, with the network disabled. Credentials only need to be set.</li>
+<li><strong>Live send.</strong> <code>herald notify send --sample --channel &lt;type&gt;</code> delivers the bundled sample
+briefing for real through the same notifier code, prints <code>-&gt; ok</code> or <code>-&gt; failed</code> per delivery
+and exits 1 when one fails. Add <code>--alert</code> to send the failed-run alert instead.</li>
+</ol>
+<p><code>--channel</code> picks every notifier of that type in the config, enabled or not, and nothing else.
+If your config has two notifiers of one type (two webhooks, say), use a copy with only the one
+under test. Subscribers come from the store, never from samples: run live sends with a throwaway
+<code>--data-dir</code> so only the configured operator chat (<code>chat_id</code>, <code>room_id</code>, topic) is reached, and
+add a test subscriber there when the channel mails a list (email). Never point a live check at
+the production <code>data/</code>.</p>
+<p>The commands below assume <code>D=&quot;$(mktemp -d)&quot;</code> and the real <code>.env</code> loaded.</p>
+<h2 id="covered-by-the-local-harness"><a class="anchor" href="#covered-by-the-local-harness">Covered by the local harness</a></h2>
+<p><code>scripts/e2e-local.sh &lt;channel|all&gt;</code> starts local stand-ins from <code>docker-compose.e2e.yml</code>
+(Mailpit, a Conduit Matrix homeserver, a self-hosted ntfy server and two <code>herald dev sink</code>
+receivers), then, one channel at a time with a config holding only that notifier
+(<code>scripts/e2e/&lt;channel&gt;.json</code>) and a fresh data volume, runs
+<code>herald notify send --sample</code> in the runtime image and checks the delivery through the
+stand-in's own API. It prints PASS/FAIL per channel and exits non-zero on a failure. It needs
+Docker, <code>curl</code> and <code>openssl</code>, generates fresh webhook secrets per run, opens ports on 127.0.0.1 only and removes everything afterwards
+(<code>E2E_KEEP=1</code> keeps the stand-ins up to look around). It is opt-in and never runs in CI.</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>Stand-in</th>
+<th>Asserted through</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>email</code> (SMTP)</td>
+<td>Mailpit</td>
+<td><code>GET /api/v1/messages</code>: the test subscriber got a <code>Herald …</code> subject</td>
+</tr>
+<tr>
+<td><code>matrix</code></td>
+<td>Conduit (bot user and room registered by the script)</td>
+<td><code>GET /rooms/{room}/messages</code>: an <code>m.text</code> event with the sample headline</td>
+</tr>
+<tr>
+<td><code>ntfy</code></td>
+<td>self-hosted ntfy</td>
+<td><code>GET /&lt;topic&gt;/json?poll=1</code>: a message with the top headline</td>
+</tr>
+<tr>
+<td><code>webhook-hmac</code></td>
+<td><code>herald dev sink --secret</code></td>
+<td>a <code>briefing.published</code> envelope saved by the sink (it answers 401 on a bad signature)</td>
+</tr>
+<tr>
+<td><code>webhook-standard-webhooks</code></td>
+<td><code>herald dev sink --standard-webhooks-secret</code></td>
+<td>same, with Standard Webhooks signing</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>[ ] <code>scripts/e2e-local.sh all</code> prints PASS for every channel on the release commit.</li>
+</ul>
+<p>The harness proves Herald's side of each protocol. It does not replace the real-account checks
+below for hosted services (ntfy.sh, a public homeserver, a real SMTP provider).</p>
+<h2 id="needs-the-owners-live-accounts"><a class="anchor" href="#needs-the-owners-live-accounts">Needs the owner's live accounts</a></h2>
+<ul>
+<li>[x] <strong>Telegram</strong>: validated for 0.1.0-beta on 2026-11-30.<pre><code class="language-bash">uv run herald notify preview --sample --channel telegram
+uv run herald --data-dir &quot;$D&quot; notify send --sample --channel telegram
+</code></pre>
+</li>
+<li>[x] <strong>OpenBot via MCP</strong>: validated for 0.1.0-beta on 2026-11-30 (see
+<a href="/docs/integrations/openbot/">integrations/openbot.md</a>). Re-check: <code>uv run herald-mcp --http</code>, then
+ask the OpenBot agent for <code>herald_briefing</code>.</li>
+<li>[ ] <strong>OpenBot webhook push</strong> (Standard Webhooks), per <a href="/docs/integrations/openbot/">integrations/openbot.md</a>:<pre><code class="language-bash">uv run herald --config config.openbot.json notify preview --sample --channel webhook
+uv run herald --config config.openbot.json --data-dir &quot;$D&quot; notify send --sample --channel webhook
+</code></pre>
+</li>
+<li>[ ] <strong>Hermes webhook push</strong>, per <a href="/docs/integrations/hermes/">integrations/hermes.md</a> (a config copy
+with only the Hermes webhook):<pre><code class="language-bash">uv run herald --config config.hermes.json notify preview --sample --channel webhook
+uv run herald --config config.hermes.json --data-dir &quot;$D&quot; notify send --sample --channel webhook
+</code></pre>
+</li>
+<li>[ ] <strong>Generic webhook</strong> against a request bin and each remaining recipe in
+<a href="/docs/integrations/">integrations/</a>: same two commands with that recipe's config copy.</li>
+<li>[ ] <strong>WhatsApp</strong> (Cloud API, approved template):<pre><code class="language-bash">uv run herald notify preview --sample --channel whatsapp
+uv run herald --data-dir &quot;$D&quot; notify send --sample --channel whatsapp
+</code></pre>
+</li>
+<li>[ ] <strong>Slack</strong>:<pre><code class="language-bash">uv run herald notify preview --sample --channel slack
+uv run herald --data-dir &quot;$D&quot; notify send --sample --channel slack
+</code></pre>
+</li>
+<li>[ ] <strong>Discord</strong>:<pre><code class="language-bash">uv run herald notify preview --sample --channel discord
+uv run herald --data-dir &quot;$D&quot; notify send --sample --channel discord
+</code></pre>
+</li>
+<li>[ ] <strong>Microsoft Teams</strong> (Workflows webhook):<pre><code class="language-bash">uv run herald notify preview --sample --channel teams
+uv run herald --data-dir &quot;$D&quot; notify send --sample --channel teams
+</code></pre>
+</li>
+<li>[ ] <strong>Google Chat</strong> (space webhook):<pre><code class="language-bash">uv run herald notify preview --sample --channel google_chat
+uv run herald --data-dir &quot;$D&quot; notify send --sample --channel google_chat
+</code></pre>
+</li>
+<li>[ ] <strong>Pushover</strong>:<pre><code class="language-bash">uv run herald notify preview --sample --channel pushover
+uv run herald --data-dir &quot;$D&quot; notify send --sample --channel pushover
+</code></pre>
+</li>
+<li>[ ] <strong>Email through Resend</strong> (config copy with <code>&quot;transport&quot;: &quot;resend&quot;</code> and a verified domain):<pre><code class="language-bash">uv run herald --config config.resend.json notify preview --sample --channel email
+uv run herald --config config.resend.json --data-dir &quot;$D&quot; subscribers add you@your-domain --lang pt-BR --confirmed
+uv run herald --config config.resend.json --data-dir &quot;$D&quot; notify send --sample --channel email
+</code></pre>
+Also send once to <a href="https://www.mail-tester.com/">mail-tester.com</a> (see <a href="/docs/email/">email.md</a>).</li>
+<li>[ ] <strong>Matrix and ntfy on hosted services</strong> (a public homeserver, ntfy.sh): same commands with
+<code>--channel matrix</code> and <code>--channel ntfy</code>.</li>
+<li>[ ] <strong>Static site and feeds on GitHub Pages</strong>: the <code>pages</code> workflow publishes; open the day's
+page and validate the RSS, Atom and JSON Feed URLs.</li>
+<li>[ ] <strong>Failure alert, forced.</strong> First per channel, then a real failed run:<pre><code class="language-bash">uv run herald notify preview --sample --alert
+uv run herald --data-dir &quot;$D&quot; notify send --sample --alert --channel telegram
+# a real failure: an invalid AI key makes scoring fail and the run sends the alert
+ANTHROPIC_API_KEY=invalid HERALD_AI_PROVIDER=anthropic uv run herald --data-dir &quot;$D&quot; run --hours 6
+</code></pre>
+</li>
+<li>[ ] <strong>Docker image from GHCR on a clean machine</strong> (no checkout, only a config and <code>.env</code>):<pre><code class="language-bash">docker run --rm --env-file .env -v &quot;$PWD/config.json:/app/config.json:ro&quot; \
+  ghcr.io/felipebossolani/herald:&lt;version&gt; notify preview --sample --channel telegram
+docker run --rm --env-file .env -v &quot;$PWD/config.json:/app/config.json:ro&quot; \
+  -v herald-check:/app/data ghcr.io/felipebossolani/herald:&lt;version&gt; run
+docker volume rm herald-check
+</code></pre>
+</li>
+<li>[ ] <strong>Credentials rotated before the public launch.</strong></li>
+</ul>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/release-checklist.md">Edit this page on GitHub</a></p>
+          <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/development/" rel="prev"><span>Previous</span>Development</a><a class="next" href="/docs/brand/" rel="next"><span>Next</span>Brand guide</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>Herald is open source under the MIT license. © Felipe Bossolani.</p><p>This site sets no cookies, has no analytics and loads nothing from other hosts.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Source on GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

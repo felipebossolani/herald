@@ -1,5 +1,7 @@
 # Claude Desktop and Claude Code
 
+<!-- description: Use Herald from Claude Desktop and Claude Code: ask about today's briefing over MCP, and start a Claude Code routine each time a briefing is published. -->
+
 Status: **documented** (follows the official docs; not yet run end to end).
 
 Official docs used:

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenClaw · Herald docs</title>
+  <meta name="description" content="Connect Herald to OpenClaw: your agent reads the briefing over MCP from any channel, and Herald calls its /hooks/agent when a new briefing is out.">
+  <link rel="canonical" href="https://herald.day/docs/integrations/openclaw/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="OpenClaw · Herald docs">
+  <meta property="og:description" content="Connect Herald to OpenClaw: your agent reads the briefing over MCP from any channel, and Herald calls its /hooks/agent when a new briefing is out.">
+  <meta property="og:url" content="https://herald.day/docs/integrations/openclaw/">
+  <meta property="og:image" content="https://herald.day/og/en/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenClaw · Herald docs">
+  <meta name="twitter:description" content="Connect Herald to OpenClaw: your agent reads the briefing over MCP from any channel, and Herald calls its /hooks/agent when a new briefing is out.">
+  <meta name="twitter:image" content="https://herald.day/og/en/docs.png">
+  <meta name="twitter:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/copy.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://herald.day/docs/"}, {"@type": "ListItem", "position": 3, "name": "Agent platform recipes", "item": "https://herald.day/docs/integrations/"}, {"@type": "ListItem", "position": 4, "name": "OpenClaw", "item": "https://herald.day/docs/integrations/openclaw/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentation · English only · Open source</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Language: </span><span class="code" aria-hidden="true">EN</span><span class="name">English</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Language">
+          <li><a href="/docs/integrations/openclaw/" hreflang="en" lang="en" aria-current="true"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Sections">
+      <ul class="sections">
+      <li><a href="/">Home</a></li>
+      <li><a href="/story/">The story</a></li>
+      <li><a href="/how-it-works/">How it works</a></li>
+      <li><a href="/get-started/">Get started</a></li>
+      <li><a href="/docs/" aria-current="page">Docs</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>All docs <span>OpenClaw</span></summary>
+        <nav aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/">Configuration</a></li>
+<li><a href="/docs/providers/">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/">Channels</a></li>
+<li><a href="/docs/email/">Email deliverability</a></li>
+<li><a href="/docs/webhooks/">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/" aria-current="page">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/">Privacy and LGPD</a></li>
+<li><a href="/docs/development/">Development</a></li>
+<li><a href="/docs/release-checklist/">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/">Configuration</a></li>
+<li><a href="/docs/providers/">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/">Channels</a></li>
+<li><a href="/docs/email/">Email deliverability</a></li>
+<li><a href="/docs/webhooks/">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/" aria-current="page">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/">Privacy and LGPD</a></li>
+<li><a href="/docs/development/">Development</a></li>
+<li><a href="/docs/release-checklist/">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Agents</p>
+<h1 id="openclaw">OpenClaw</h1>
+        </header>
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#what-you-get">What you get</a></li>
+<li><a href="#pull-mcp">Pull: MCP</a></li>
+<li><a href="#push-webhook">Push: webhook</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#testing-without-openclaw">Testing without OpenClaw</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>Status: <strong>documented</strong> (follows the official docs; not yet run against a real install).</p>
+<p>Official docs used:
+<a href="https://docs.openclaw.ai/cli/mcp/registry">MCP registry</a>,
+<a href="https://docs.openclaw.ai/cli/mcp/transports">MCP transports</a>,
+<a href="https://docs.openclaw.ai/cli/mcp"><code>openclaw mcp</code></a>,
+<a href="https://docs.openclaw.ai/gateway/configuration">configuration</a>,
+<a href="https://docs.openclaw.ai/gateway/config-hooks">hooks config</a>,
+<a href="https://docs.openclaw.ai/automation/cron-jobs/webhooks">webhooks</a>,
+<a href="https://docs.openclaw.ai/cli/cron"><code>openclaw cron</code></a>.</p>
+<h2 id="what-you-get"><a class="anchor" href="#what-you-get">What you get</a></h2>
+<ul>
+<li><strong>Pull:</strong> your OpenClaw agent reads today's briefing, one category of it, or past stories, and
+can change what you follow, from any channel OpenClaw is connected to.</li>
+<li><strong>Push:</strong> when Herald publishes a briefing it calls OpenClaw's <code>/hooks/agent</code>; the agent
+summarizes or forwards it to the channel you choose.</li>
+</ul>
+<h2 id="pull-mcp"><a class="anchor" href="#pull-mcp">Pull: MCP</a></h2>
+<p>MCP servers live under <code>mcp.servers.&lt;name&gt;</code> in <code>~/.openclaw/openclaw.json</code> (<code>openclaw config file</code>
+prints the active path). <code>openclaw mcp set</code> writes that entry for you.</p>
+<p><strong>Same machine (stdio).</strong> OpenClaw starts <code>herald-mcp</code> itself:</p>
+<pre><code class="language-bash">openclaw mcp set herald '{&quot;command&quot;:&quot;/path/to/herald/.venv/bin/herald-mcp&quot;,
+  &quot;env&quot;:{&quot;HERALD_CONFIG&quot;:&quot;/path/to/herald/config.json&quot;}}'
+</code></pre>
+<p><strong>Another machine (streamable HTTP).</strong> Run <code>uv run herald-mcp --http</code> next to Herald (see the
+<a href="/docs/integrations/#common-ground">index</a>), put <code>HERALD_MCP_TOKEN</code> in OpenClaw's environment, then:</p>
+<pre><code class="language-bash">openclaw mcp set herald '{&quot;url&quot;:&quot;https://herald.example.com/mcp&quot;,&quot;transport&quot;:&quot;streamable-http&quot;,
+  &quot;headers&quot;:{&quot;Authorization&quot;:&quot;Bearer ${HERALD_MCP_TOKEN}&quot;}}'
+openclaw mcp doctor herald --probe
+</code></pre>
+<p>Set <code>&quot;transport&quot;: &quot;streamable-http&quot;</code> explicitly: without it OpenClaw assumes <code>sse</code>.
+<code>openclaw mcp doctor</code> also warns when a header holds a literal secret instead of <code>${VAR}</code>.</p>
+<p><strong>Tools to allow.</strong> Start read-only with the per-server filter:</p>
+<pre><code class="language-bash">openclaw mcp tools herald --include 'herald_briefing,herald_categories,herald_history_search'
+</code></pre>
+<p>Add <code>herald_follow,herald_unfollow</code> to the list when the agent may change what you follow. The
+JSON shape of the filter (<code>toolFilter.include</code> / <code>toolFilter.exclude</code>) is not spelled out in the
+docs; prefer the CLI, or check your version's docs before editing it by hand.</p>
+<p>Then ask the agent: &quot;Use herald_briefing for today's Brazilian markets section.&quot;</p>
+<h2 id="push-webhook"><a class="anchor" href="#push-webhook">Push: webhook</a></h2>
+<p><strong>1. Enable hooks in OpenClaw</strong> (<code>openclaw.json</code>, JSON5):</p>
+<pre><code class="language-json5">{
+  hooks: {
+    enabled: true,
+    token: &quot;${OPENCLAW_HOOKS_TOKEN}&quot;,
+    path: &quot;/hooks&quot;,
+    allowedAgentIds: [&quot;main&quot;],
+  },
+}
+</code></pre>
+<p>The token is sent as <code>Authorization: Bearer &lt;token&gt;</code> (or <code>x-openclaw-token</code>). A <code>?token=</code> query
+parameter is rejected.</p>
+<p><strong>2. Point Herald at <code>/hooks/agent</code>.</strong> Herald's <code>template</code> builds the body OpenClaw expects:
+<code>message</code> is the prompt, <code>channel</code> and <code>to</code> (always together) pick where the answer goes, and
+<code>idempotencyKey</code> stops a retried delivery from starting a second run. In Herald's <code>.env</code>:
+<code>OPENCLAW_HOOK_URL=http://127.0.0.1:18789/hooks/agent</code> and <code>OPENCLAW_HOOKS_TOKEN</code> (the same
+value as in OpenClaw).</p>
+<!-- herald-config -->
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;webhook&quot;,
+  &quot;enabled&quot;: true,
+  &quot;name&quot;: &quot;openclaw&quot;,
+  &quot;languages&quot;: [&quot;en&quot;],
+  &quot;url&quot;: &quot;${OPENCLAW_HOOK_URL}&quot;,
+  &quot;auth&quot;: { &quot;type&quot;: &quot;bearer&quot;, &quot;token&quot;: &quot;${OPENCLAW_HOOKS_TOKEN}&quot; },
+  &quot;events&quot;: [&quot;briefing.published&quot;],
+  &quot;template&quot;: &quot;{\&quot;name\&quot;: \&quot;Herald\&quot;, \&quot;agentId\&quot;: \&quot;main\&quot;, \&quot;idempotencyKey\&quot;: \&quot;herald-$date-$language\&quot;, \&quot;message\&quot;: \&quot;Here is today's Herald briefing ($count stories). Send me the five items that matter most, one line each, with links.\\n\\n$markdown\&quot;, \&quot;deliver\&quot;: true, \&quot;channel\&quot;: \&quot;telegram\&quot;, \&quot;to\&quot;: \&quot;${OPENCLAW_DELIVER_TO}\&quot;}&quot;
+}
+</code></pre>
+<p>Replace <code>telegram</code> with your channel and set <code>OPENCLAW_DELIVER_TO</code> to the chat id OpenClaw uses
+for it. OpenClaw answers <code>200 {&quot;ok&quot;: true, &quot;runId&quot;: ...}</code> when it admits the run; that does not
+mean the answer was delivered.</p>
+<p><strong>Alternative: a mapped hook.</strong> To keep Herald's full envelope (<code>&quot;format&quot;: &quot;full&quot;</code>) and shape the
+prompt on the OpenClaw side, add an entry to <code>hooks.mappings</code> with <code>match.path</code> (for example
+<code>herald</code>) and a <code>messageTemplate</code> such as <code>{{payload.data.title}}: {{payload.data.markdown}}</code>,
+then point Herald at <code>/hooks/herald</code>. See the mapping fields in the
+<a href="https://docs.openclaw.ai/gateway/config-hooks">hooks config</a> docs.</p>
+<p><strong>Failures too.</strong> For an alert when a run fails, add a second notifier with
+<code>&quot;events&quot;: [&quot;run.failed&quot;]</code> and a template whose <code>message</code> is <code>$text</code>.</p>
+<h2 id="troubleshooting"><a class="anchor" href="#troubleshooting">Troubleshooting</a></h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>openclaw mcp doctor --probe</code> cannot connect over HTTP</td>
+<td><code>transport</code> missing (defaults to <code>sse</code>), wrong URL (must end in <code>/mcp</code>), or <code>herald-mcp --http</code> not running</td>
+</tr>
+<tr>
+<td>Probe gets 401</td>
+<td><code>HERALD_MCP_TOKEN</code> not set in OpenClaw's environment, or different from Herald's</td>
+</tr>
+<tr>
+<td>Run report: <code>webhook:openclaw HTTP 401</code></td>
+<td><code>OPENCLAW_HOOKS_TOKEN</code> differs between the two sides</td>
+</tr>
+<tr>
+<td><code>HTTP 400</code></td>
+<td><code>channel</code> without <code>to</code> (or the reverse), <code>channel: &quot;last&quot;</code> (not allowed on <code>/hooks/agent</code>), or the <code>agentId</code> is not in <code>allowedAgentIds</code></td>
+</tr>
+<tr>
+<td><code>HTTP 404</code></td>
+<td><code>hooks.enabled</code> is false, or the path is not <code>/hooks/agent</code></td>
+</tr>
+<tr>
+<td><code>HTTP 413</code></td>
+<td>body over 1 MiB; use <code>$text</code> or a shorter prompt instead of <code>$markdown</code></td>
+</tr>
+<tr>
+<td><code>HTTP 429</code> / <code>503</code></td>
+<td>auth throttling or a busy gateway; Herald retries (honoring <code>Retry-After</code>) and <code>idempotencyKey</code> keeps it to one run</td>
+</tr>
+<tr>
+<td>Run report: <code>webhook url not resolved: ${OPENCLAW_HOOK_URL}</code></td>
+<td>the variable is missing from Herald's <code>.env</code>; nothing was sent</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="testing-without-openclaw"><a class="anchor" href="#testing-without-openclaw">Testing without OpenClaw</a></h2>
+<ol>
+<li>
+<p>Run the sink with the same token, and point <code>OPENCLAW_HOOK_URL</code> at it:</p>
+<pre><code class="language-bash">uv run herald dev sink --port 8787 --token &quot;$OPENCLAW_HOOKS_TOKEN&quot; --out herald-sink
+# OPENCLAW_HOOK_URL=http://127.0.0.1:8787/ in .env
+uv run herald --data-dir /tmp/herald-try run --hours 6
+</code></pre>
+<p>The sink prints <code>briefing.published evt_...: non-envelope payload</code> and saves the body that
+OpenClaw would receive in <code>herald-sink/evt_&lt;id&gt;.json</code>.</p>
+</li>
+<li>
+<p>Replay it to OpenClaw with <code>&quot;deliver&quot;: false</code> edited in, so nothing is sent to a chat:</p>
+<pre><code class="language-bash">curl -i http://127.0.0.1:18789/hooks/agent \
+  -H &quot;Authorization: Bearer $OPENCLAW_HOOKS_TOKEN&quot; -H &quot;Content-Type: application/json&quot; \
+  --data-binary @herald-sink/evt_&lt;id&gt;.json
+</code></pre>
+</li>
+</ol>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/integrations/openclaw.md">Edit this page on GitHub</a></p>
+          <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/integrations/openbot/" rel="prev"><span>Previous</span>OpenBot</a><a class="next" href="/docs/architecture/" rel="next"><span>Next</span>Architecture</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>Herald is open source under the MIT license. © Felipe Bossolani.</p><p>This site sets no cookies, has no analytics and loads nothing from other hosts.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Source on GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -15,6 +15,7 @@
   <a href="https://github.com/felipebossolani/herald/pkgs/container/herald"><img src="https://img.shields.io/badge/image-ghcr.io-1a1a1a?logo=docker&logoColor=white" alt="Docker-Image auf GHCR"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1a1a1a" alt="MIT-Lizenz"></a>
   <a href="https://herald.day/de/"><img src="https://img.shields.io/badge/site-herald.day-e2572b" alt="Website"></a>
+  <a href="https://herald.day/docs/"><img src="https://img.shields.io/badge/docs-herald.day%2Fdocs-1a1a1a" alt="Dokumentation"></a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.it.md">Italiano</a> · <b>Deutsch</b></p>
@@ -117,7 +118,7 @@ stattdessen aus dem Quellcode mit uv (siehe
 
 ## Nächste Schritte
 
-Die Referenzdokumentation liegt in `docs/`, auf Englisch.
+Die Referenzdokumentation ist auf **[herald.day/docs](https://herald.day/docs/)** veröffentlicht und liegt in `docs/`, auf Englisch.
 
 | Anleitung | Inhalt |
 |---|---|

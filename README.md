@@ -15,6 +15,7 @@
   <a href="https://github.com/felipebossolani/herald/pkgs/container/herald"><img src="https://img.shields.io/badge/image-ghcr.io-1a1a1a?logo=docker&logoColor=white" alt="Docker image on GHCR"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1a1a1a" alt="MIT license"></a>
   <a href="https://herald.day/"><img src="https://img.shields.io/badge/site-herald.day-e2572b" alt="Website"></a>
+  <a href="https://herald.day/docs/"><img src="https://img.shields.io/badge/docs-herald.day%2Fdocs-1a1a1a" alt="Documentation"></a>
 </p>
 
 <p align="center"><b>English</b> · <a href="README.pt-BR.md">Português</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.it.md">Italiano</a> · <a href="README.de.md">Deutsch</a></p>
@@ -110,6 +111,8 @@ model at all. To use a Claude or ChatGPT subscription, install from source with 
 [Getting started](docs/getting-started.md#install-from-source)).
 
 ## Next steps
+
+The full reference documentation is at **[herald.day/docs](https://herald.day/docs/)**; the same guides live in `docs/`.
 
 | Guide | What is in it |
 |---|---|

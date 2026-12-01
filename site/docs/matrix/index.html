@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matrix: local end-to-end check · Herald docs</title>
+  <meta name="description" content="The unit tests run against a fake homeserver (tests/fakes/matrix.py). To see real messages in a real room without an account anywhere, run a throwaway…">
+  <link rel="canonical" href="https://herald.day/docs/matrix/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Matrix: local end-to-end check · Herald docs">
+  <meta property="og:description" content="The unit tests run against a fake homeserver (tests/fakes/matrix.py). To see real messages in a real room without an account anywhere, run a throwaway…">
+  <meta property="og:url" content="https://herald.day/docs/matrix/">
+  <meta property="og:image" content="https://herald.day/og/en/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Matrix: local end-to-end check · Herald docs">
+  <meta name="twitter:description" content="The unit tests run against a fake homeserver (tests/fakes/matrix.py). To see real messages in a real room without an account anywhere, run a throwaway…">
+  <meta name="twitter:image" content="https://herald.day/og/en/docs.png">
+  <meta name="twitter:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/copy.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://herald.day/docs/"}, {"@type": "ListItem", "position": 3, "name": "Matrix end-to-end check", "item": "https://herald.day/docs/matrix/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentation · English only · Open source</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Language: </span><span class="code" aria-hidden="true">EN</span><span class="name">English</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Language">
+          <li><a href="/docs/matrix/" hreflang="en" lang="en" aria-current="true"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Sections">
+      <ul class="sections">
+      <li><a href="/">Home</a></li>
+      <li><a href="/story/">The story</a></li>
+      <li><a href="/how-it-works/">How it works</a></li>
+      <li><a href="/get-started/">Get started</a></li>
+      <li><a href="/docs/" aria-current="page">Docs</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>All docs <span>Matrix end-to-end check</span></summary>
+        <nav aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/">Configuration</a></li>
+<li><a href="/docs/providers/">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/">Channels</a></li>
+<li><a href="/docs/email/">Email deliverability</a></li>
+<li><a href="/docs/webhooks/">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/" aria-current="page">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/">Privacy and LGPD</a></li>
+<li><a href="/docs/development/">Development</a></li>
+<li><a href="/docs/release-checklist/">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/">Configuration</a></li>
+<li><a href="/docs/providers/">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/">Channels</a></li>
+<li><a href="/docs/email/">Email deliverability</a></li>
+<li><a href="/docs/webhooks/">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/" aria-current="page">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/">Privacy and LGPD</a></li>
+<li><a href="/docs/development/">Development</a></li>
+<li><a href="/docs/release-checklist/">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Delivery</p>
+<h1 id="matrix-local-end-to-end-check">Matrix: local end-to-end check</h1>
+        </header>
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#1-start-conduit">1. Start Conduit</a></li>
+<li><a href="#2-create-the-bot-user-and-a-room">2. Create the bot user and a room</a></li>
+<li><a href="#3-run-herald-with-only-matrix-enabled">3. Run Herald with only Matrix enabled</a></li>
+<li><a href="#4-read-the-room">4. Read the room</a></li>
+<li><a href="#5-clean-up">5. Clean up</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>The unit tests run against a fake homeserver (<code>tests/fakes/matrix.py</code>). To see real messages in a
+real room without an account anywhere, run a throwaway <a href="https://conduit.rs/">Conduit</a> homeserver
+in Docker. This is a manual check; it is not part of CI. <code>scripts/e2e-local.sh matrix</code> runs
+the same steps automatically and checks the room (see <a href="/docs/release-checklist/">release-checklist.md</a>).</p>
+<h2 id="1-start-conduit"><a class="anchor" href="#1-start-conduit">1. Start Conduit</a></h2>
+<pre><code class="language-bash">docker network create herald-matrix
+docker run -d --rm --name herald-conduit --network herald-matrix -p 127.0.0.1:6167:6167 \
+  -e CONDUIT_CONFIG=&quot;&quot; -e CONDUIT_SERVER_NAME=localhost \
+  -e CONDUIT_DATABASE_BACKEND=rocksdb -e CONDUIT_DATABASE_PATH=/var/lib/matrix-conduit/ \
+  -e CONDUIT_ADDRESS=0.0.0.0 -e CONDUIT_PORT=6167 \
+  -e CONDUIT_ALLOW_REGISTRATION=true -e CONDUIT_ALLOW_FEDERATION=false \
+  matrixconduit/matrix-conduit:latest
+</code></pre>
+<p>Open registration is fine here: the server listens on 127.0.0.1 only and is gone when the
+container stops (<code>--rm</code>, no volume).</p>
+<h2 id="2-create-the-bot-user-and-a-room"><a class="anchor" href="#2-create-the-bot-user-and-a-room">2. Create the bot user and a room</a></h2>
+<pre><code class="language-bash">curl -s -X POST http://127.0.0.1:6167/_matrix/client/v3/register \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;username&quot;:&quot;herald&quot;,&quot;password&quot;:&quot;local-only&quot;,&quot;auth&quot;:{&quot;type&quot;:&quot;m.login.dummy&quot;}}'
+# {&quot;access_token&quot;:&quot;...&quot;,&quot;user_id&quot;:&quot;@herald:localhost&quot;,&quot;device_id&quot;:&quot;...&quot;}
+
+curl -s -X POST http://127.0.0.1:6167/_matrix/client/v3/createRoom \
+  -H &quot;Authorization: Bearer &lt;access_token&gt;&quot; -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;name&quot;:&quot;Herald&quot;}'
+# {&quot;room_id&quot;:&quot;!w6cZJoMxsbWl3wcx5YR5gAb6Q1NPr6Q5PvcbbskQKQk&quot;}
+</code></pre>
+<p>Recent room versions (12 and later) have room IDs without a <code>:server</code> suffix, as above; Herald
+accepts both forms.</p>
+<h2 id="3-run-herald-with-only-matrix-enabled"><a class="anchor" href="#3-run-herald-with-only-matrix-enabled">3. Run Herald with only Matrix enabled</a></h2>
+<p>Use a copy of your config with every other notifier disabled and this block:</p>
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;matrix&quot;, &quot;enabled&quot;: true, &quot;languages&quot;: [&quot;pt-BR&quot;],
+  &quot;homeserver&quot;: &quot;http://herald-conduit:6167&quot;, &quot;access_token&quot;: &quot;${MATRIX_TOKEN}&quot;,
+  &quot;room_id&quot;: &quot;!w6cZJoMxsbWl3wcx5YR5gAb6Q1NPr6Q5PvcbbskQKQk&quot;
+}
+</code></pre>
+<p>Then run the runtime image on the same network, with a temporary data volume (never the host's
+<code>data/</code>):</p>
+<pre><code class="language-bash">docker build --target runtime -t herald:local .
+docker run --rm --network herald-matrix --env-file .env -e MATRIX_TOKEN=&lt;access_token&gt; \
+  -v &quot;$PWD/config.matrix.json:/app/config.json:ro&quot; -v herald-matrix-data:/app/data \
+  herald:local run
+</code></pre>
+<h2 id="4-read-the-room"><a class="anchor" href="#4-read-the-room">4. Read the room</a></h2>
+<pre><code class="language-bash">curl -s &quot;http://127.0.0.1:6167/_matrix/client/v3/rooms/&lt;room_id, ! as %21&gt;/messages?dir=b&amp;limit=50&quot; \
+  -H &quot;Authorization: Bearer &lt;access_token&gt;&quot;
+</code></pre>
+<p>Each <code>m.room.message</code> event has <code>msgtype: m.text</code>, a plain <code>body</code> and an HTML <code>formatted_body</code>.
+Run Herald again on the same day: the homeserver recognizes the transaction ids and the room
+gets no duplicates. To see it in a client, point Element (or any client) at
+<code>http://127.0.0.1:6167</code> and log in as <code>herald</code>.</p>
+<h2 id="5-clean-up"><a class="anchor" href="#5-clean-up">5. Clean up</a></h2>
+<pre><code class="language-bash">docker stop herald-conduit
+docker volume rm herald-matrix-data
+docker network rm herald-matrix
+</code></pre>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/matrix.md">Edit this page on GitHub</a></p>
+          <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/webhooks/" rel="prev"><span>Previous</span>Receiving webhooks</a><a class="next" href="/docs/sources/" rel="next"><span>Next</span>Sources</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>Herald is open source under the MIT license. © Felipe Bossolani.</p><p>This site sets no cookies, has no analytics and loads nothing from other hosts.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Source on GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

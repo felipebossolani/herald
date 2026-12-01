@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Development · Herald docs</title>
+  <meta name="description" content="How to run the tests, the local end-to-end harness and how to extend Herald. The contribution rules are in CONTRIBUTING.md; the release steps are in…">
+  <link rel="canonical" href="https://herald.day/docs/development/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Development · Herald docs">
+  <meta property="og:description" content="How to run the tests, the local end-to-end harness and how to extend Herald. The contribution rules are in CONTRIBUTING.md; the release steps are in…">
+  <meta property="og:url" content="https://herald.day/docs/development/">
+  <meta property="og:image" content="https://herald.day/og/en/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Development · Herald docs">
+  <meta name="twitter:description" content="How to run the tests, the local end-to-end harness and how to extend Herald. The contribution rules are in CONTRIBUTING.md; the release steps are in…">
+  <meta name="twitter:image" content="https://herald.day/og/en/docs.png">
+  <meta name="twitter:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/copy.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://herald.day/docs/"}, {"@type": "ListItem", "position": 3, "name": "Development", "item": "https://herald.day/docs/development/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentation · English only · Open source</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Language: </span><span class="code" aria-hidden="true">EN</span><span class="name">English</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Language">
+          <li><a href="/docs/development/" hreflang="en" lang="en" aria-current="true"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Sections">
+      <ul class="sections">
+      <li><a href="/">Home</a></li>
+      <li><a href="/story/">The story</a></li>
+      <li><a href="/how-it-works/">How it works</a></li>
+      <li><a href="/get-started/">Get started</a></li>
+      <li><a href="/docs/" aria-current="page">Docs</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>All docs <span>Development</span></summary>
+        <nav aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/">Configuration</a></li>
+<li><a href="/docs/providers/">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/">Channels</a></li>
+<li><a href="/docs/email/">Email deliverability</a></li>
+<li><a href="/docs/webhooks/">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/">Privacy and LGPD</a></li>
+<li><a href="/docs/development/" aria-current="page">Development</a></li>
+<li><a href="/docs/release-checklist/">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/">Configuration</a></li>
+<li><a href="/docs/providers/">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/">Channels</a></li>
+<li><a href="/docs/email/">Email deliverability</a></li>
+<li><a href="/docs/webhooks/">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/">Privacy and LGPD</a></li>
+<li><a href="/docs/development/" aria-current="page">Development</a></li>
+<li><a href="/docs/release-checklist/">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Project</p>
+<h1 id="development">Development</h1>
+        </header>
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#tests">Tests</a></li>
+<li><a href="#secret-scanning">Secret scanning</a></li>
+<li><a href="#end-to-end-tests-local">End-to-end tests (local)</a></li>
+<li><a href="#the-docs-site">The docs site</a></li>
+<li><a href="#extending-herald">Extending Herald</a></li>
+<li><a href="#release">Release</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>How to run the tests, the local end-to-end harness and how to extend Herald. The contribution
+rules are in <a href="https://github.com/felipebossolani/herald/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a>; the release steps are in
+<a href="/docs/release-checklist/"><code>docs/release-checklist.md</code></a>.</p>
+<h2 id="tests"><a class="anchor" href="#tests">Tests</a></h2>
+<p>Tests run in an isolated container with no network access. They use recorded fixtures only:</p>
+<pre><code class="language-bash">docker build --target test -t herald:test .
+docker run --rm --network none herald:test            # ruff check + ruff format --check + pytest
+</code></pre>
+<p>Locally, the same checks are:</p>
+<pre><code class="language-bash">uv sync
+uv run pytest -q
+uv run ruff check src tests &amp;&amp; uv run ruff format src tests
+</code></pre>
+<h2 id="secret-scanning"><a class="anchor" href="#secret-scanning">Secret scanning</a></h2>
+<p>No key-shaped literal is committed, not even a fake one. Tests take secrets from the
+<code>fake_secrets</code> fixture in <code>tests/conftest.py</code>, generated at runtime; the only exception is the
+public Standard Webhooks test vectors in <code>tests/fixtures/vectors/standard-webhooks.json</code>,
+allowlisted by exact value in <code>.gitleaks.toml</code>. Three layers check it:</p>
+<ul>
+<li><code>tests/test_secret_scan.py</code> runs the <code>herald-*</code> rules of <code>.gitleaks.toml</code> over <code>tests/</code>,
+<code>docs/</code>, <code>scripts/</code>, <code>site/</code>, the READMEs and <code>config.example.json</code>, so the Docker gate fails
+on a leak without gitleaks installed.</li>
+<li>The <code>secrets</code> job in <code>.github/workflows/ci.yml</code> runs a pinned, checksum-verified gitleaks
+(default rules plus ours) over the commits a push or pull request adds and over the tree. It
+does not scan the whole history, which holds three resolved false positives.</li>
+<li><code>.pre-commit-config.yaml</code> runs gitleaks on staged changes before a commit and on the outgoing
+commits before a push:</li>
+</ul>
+<pre><code class="language-bash">uv tool install pre-commit
+pre-commit install --hook-type pre-commit --hook-type pre-push
+docker run --rm -v &quot;$PWD:/repo&quot; -w /repo zricethezav/gitleaks:v8.28.0 dir . --config .gitleaks.toml --redact -v
+</code></pre>
+<p>The conventions and how to triage a false positive are in
+<a href="https://github.com/felipebossolani/herald/blob/main/CONTRIBUTING.md#secrets-in-tests"><code>CONTRIBUTING.md</code></a>.</p>
+<h2 id="end-to-end-tests-local"><a class="anchor" href="#end-to-end-tests-local">End-to-end tests (local)</a></h2>
+<p><code>scripts/e2e-local.sh &lt;channel|all&gt;</code> starts local stand-ins from
+<code>docker-compose.e2e.yml</code> (Mailpit, a Conduit Matrix homeserver, a self-hosted ntfy server and
+<code>herald dev sink</code> with HMAC and Standard Webhooks secrets). For each channel (<code>email</code>, <code>matrix</code>,
+<code>ntfy</code>, <code>webhook-hmac</code>, <code>webhook-standard-webhooks</code>) it runs <code>herald notify send --sample</code> with
+only that notifier enabled, checks the delivery through the stand-in's API and prints PASS or
+FAIL. It needs Docker, <code>curl</code> and <code>openssl</code>, binds to 127.0.0.1 only, cleans up after itself and never runs
+in CI. Channels that need real accounts are listed in
+<a href="/docs/release-checklist/"><code>docs/release-checklist.md</code></a>.</p>
+<h2 id="the-docs-site"><a class="anchor" href="#the-docs-site">The docs site</a></h2>
+<p>https://herald.day/docs/ publishes the guides in <code>docs/</code> (English only). The Markdown stays the
+source of truth; <code>scripts/build_docs.py</code> renders every <code>docs/**/*.md</code> to
+<code>site/docs/&lt;slug&gt;/index.html</code> (<code>docs/integrations/README.md</code> becomes <code>/docs/integrations/</code>) with
+the site's header, footer and <code>style.css</code>, plus the <code>/docs/</code> index and the docs entries of
+<code>site/sitemap.xml</code>:</p>
+<pre><code class="language-bash">uv run python scripts/build_docs.py    # after any change under docs/; commit site/ with it
+</code></pre>
+<ul>
+<li><strong>Renderer:</strong> markdown-it-py (CommonMark plus tables), in the <code>docs</code> dependency group, so
+it is never installed in the runtime image. Raw HTML in the Markdown passes through.</li>
+<li><strong>Navigation:</strong> the <code>NAV</code> list in the script sets the sidebar groups, labels and the
+previous/next order. A new guide must be added there, or the build stops and says so.</li>
+<li><strong>Links:</strong> <code>configuration.md#x</code> becomes <code>/docs/configuration/#x</code>; links to other repository
+files go to GitHub; brand images use the published <code>/brand/</code> assets; other images under
+<code>docs/</code> are copied next to the pages. A broken relative link stops the build. Heading ids
+follow GitHub's slugs, so the same <code>#fragment</code> works on both.</li>
+<li><strong>Metadata:</strong> the title is the guide's <code>#</code> heading, the description its opening paragraphs
+(shortened to 155 characters), or a <code>&lt;!-- description: ... --&gt;</code> comment when those do not
+summarize the guide (the integration recipes open with a status line). Each page has a
+canonical URL, Open Graph and Twitter tags pointing at the shared docs card
+(<code>site/og/en/docs.png</code>, made by <code>scripts/og-cards.sh</code> from the <code>/docs/</code> index) and
+BreadcrumbList JSON-LD.</li>
+<li><strong>No client JavaScript</strong> besides <code>copy.js</code> on pages with code blocks. On small screens the
+guide list is a <code>&lt;details&gt;</code> menu.</li>
+</ul>
+<p>The pages are committed, so the Pages workflow publishes them unchanged and IndexNow sees which
+ones changed. <code>tests/test_docs_site.py</code> rebuilds them into a temporary directory and fails when
+the committed output is stale; it also checks the nav, every link and anchor, and the metadata.</p>
+<h2 id="extending-herald"><a class="anchor" href="#extending-herald">Extending Herald</a></h2>
+<p><strong>New source type:</strong> subclass <code>herald.sources.base.Source</code>, set <code>type</code>, implement
+<code>async fetch(since) -&gt; list[Item]</code>, decorate it with <code>@register</code> and add a fixture-based test.</p>
+<p><strong>New notifier:</strong> subclass <code>herald.notify.Notifier</code> and implement <code>async send(briefing)</code>.</p>
+<p><strong>New AI provider:</strong> implement <code>complete()</code> (see <code>herald.ai.base.LLM</code>) and register it in
+<code>make_llm</code>.</p>
+<h2 id="release"><a class="anchor" href="#release">Release</a></h2>
+<p>Pushing a version tag (<code>v1.0.0</code>, <code>v1.1.0-beta</code>, ...) runs <code>.github/workflows/release.yml</code>: the
+isolated tests first, then the runtime image is published to
+<code>ghcr.io/felipebossolani/herald:&lt;version&gt;</code>, plus <code>:beta</code> for a <code>-beta</code> tag and <code>:latest</code> for a
+stable version. Before tagging,
+walk through <a href="/docs/release-checklist/"><code>docs/release-checklist.md</code></a> and add the version to
+<a href="https://github.com/felipebossolani/herald/blob/main/CHANGELOG.md"><code>CHANGELOG.md</code></a>.</p>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/development.md">Edit this page on GitHub</a></p>
+          <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/privacy/" rel="prev"><span>Previous</span>Privacy and LGPD</a><a class="next" href="/docs/release-checklist/" rel="next"><span>Next</span>Release checklist</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>Herald is open source under the MIT license. © Felipe Bossolani.</p><p>This site sets no cookies, has no analytics and loads nothing from other hosts.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Source on GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>
