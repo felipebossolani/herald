@@ -266,7 +266,14 @@ only https.
 one same-origin script, `copy.js`, that adds copy buttons to code blocks; no web fonts, no
 third-party requests; JSON-LD structured data, `robots.txt`, a `sitemap.xml` with hreflang
 alternates and a six-language `404.html`), `docs/brand` as `brand/` and
-`docs/briefings` as `briefings/` to GitHub Pages.
+`docs/briefings` as `briefings/` to GitHub Pages. After a deploy it notifies the IndexNow
+engines (Bing, Yandex, Seznam, Naver...) of the changed pages: `scripts/indexnow.py` maps the
+push's changed `site/**/index.html` to URLs, or takes every `sitemap.xml` URL when a shared file
+(stylesheet, script, image, sitemap) changed or on a manual run, and the job sends them to
+`api.indexnow.org` once the key file is live. The key is the `INDEXNOW_KEY` repository variable,
+public by design (served at `/<key>.txt`, written into the artifact, never committed); without
+it the ping is skipped. Briefing-only deploys and deploys that change no page send nothing, and
+a failed ping only logs a warning.
 
 ### 1.11 Deliver and record
 

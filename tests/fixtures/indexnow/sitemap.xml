@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://herald.day/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://herald.day/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/"/>
+  </url>
+  <url>
+    <loc>https://herald.day/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://herald.day/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/"/>
+  </url>
+  <url>
+    <loc>https://herald.day/story/</loc>
+  </url>
+  <url>
+    <loc>https://herald.day/pt/story/</loc>
+  </url>
+</urlset>

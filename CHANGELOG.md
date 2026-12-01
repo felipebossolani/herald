@@ -5,6 +5,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- The project site tells the IndexNow search engines (Bing, Yandex, Seznam, Naver...) which
+  pages changed on every deploy, so they pick up updates without waiting for a recrawl. The key
+  lives in the `INDEXNOW_KEY` repository variable; forks without it skip the ping (#134).
+
 ## [0.3.3-beta] - 2026-12-01
 
 Patch beta: large runs no longer run out of HTTP connections, and calendars and delivery no

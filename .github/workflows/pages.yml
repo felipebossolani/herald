@@ -41,6 +41,8 @@ jobs:
           ref: main # after the daily job, include the briefing it just committed
 
       - name: Assemble the site
+        env:
+          INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
         run: |
           mkdir -p _site
           cp -R site/. _site/
@@ -49,6 +51,10 @@ jobs:
           if [ -d docs/briefings ]; then cp -R docs/briefings _site/briefings; fi
           rm -f _site/briefings/.feed-state.json  # build state, not content
           touch _site/.nojekyll
+          # IndexNow proves site ownership with /<key>.txt (public by design, never committed)
+          if [[ "$INDEXNOW_KEY" =~ ^[A-Za-z0-9-]{8,128}$ ]]; then
+            printf '%s' "$INDEXNOW_KEY" > "_site/$INDEXNOW_KEY.txt"
+          fi
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
@@ -56,3 +62,63 @@ jobs:
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # Tells the IndexNow engines (Bing, Yandex, Seznam, Naver...) which pages changed: only the
+  # pages whose HTML a push changed, every sitemap URL when a shared file changed or on a manual
+  # run. Skipped without the INDEXNOW_KEY variable (forks) and after briefing-only deploys.
+  # Never fails the deploy: a non-2xx answer is a warning.
+  indexnow:
+    needs: deploy
+    if: vars.INDEXNOW_KEY != '' && github.event_name != 'workflow_run'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: read
+    env:
+      INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # to diff the push
+
+      - name: List the changed pages
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          args=(--sitemap site/sitemap.xml)
+          # a first or force push has no usable "before": send the whole sitemap
+          if [ "$EVENT" = push ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            git diff --name-only "$BEFORE" "$AFTER" > "$RUNNER_TEMP/changed.txt"
+            args+=(--changed "$RUNNER_TEMP/changed.txt")
+          fi
+          python3 scripts/indexnow.py "${args[@]}" > "$RUNNER_TEMP/indexnow.json"
+
+      - name: Ping IndexNow
+        run: |
+          body="$RUNNER_TEMP/indexnow.json"
+          if [ ! -s "$body" ]; then
+            echo "No indexable page changed; nothing to send."
+            exit 0
+          fi
+          key_url=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["keyLocation"])' "$body")
+          # the engines fetch the key file to verify the request: wait until the deploy serves it
+          for attempt in $(seq 1 18); do
+            if [ "$(curl -fsSL --max-time 10 "$key_url" 2>/dev/null)" = "$INDEXNOW_KEY" ]; then break; fi
+            if [ "$attempt" = 18 ]; then
+              echo "::warning title=IndexNow::the key file is not live after 3 minutes; not sent"
+              exit 0
+            fi
+            sleep 10
+          done
+          code=$(curl -sS -o "$RUNNER_TEMP/response.txt" -w '%{http_code}' --max-time 30 \
+            -H 'Content-Type: application/json; charset=utf-8' --data-binary "@$body" \
+            https://api.indexnow.org/indexnow) || code=000
+          case "$code" in
+            200 | 202) echo "IndexNow accepted the URLs (HTTP $code)" ;;
+            *)
+              echo "::warning title=IndexNow::HTTP $code"
+              cat "$RUNNER_TEMP/response.txt" 2>/dev/null || true
+              ;;
+          esac
