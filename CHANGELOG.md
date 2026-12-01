@@ -13,6 +13,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Sports coverage for Latin America, Canada, Australia and New Zealand and every European
   country, plus tennis, cycling and motorsport, in `sources/sports-world.yaml`, with the new
   `latam-sports` and `oceania-sports` categories; Canadian outlets go to `us-sports` (#87).
+- Calendars: `statcan`, `ine_es` and `czso` (CPI, GDP, labour market and retail release dates
+  from the official Statistics Canada JSON schedule and the INE Spain and CZSO iCalendar feeds),
+  off by default; offices with no machine-readable calendar are listed in
+  `docs/configuration.md` (#101).
 - Western Balkans, Greece and Cyprus sources in `sources/europe-southeast.yaml`, routed to the
   `eu-*` profiles (#69).
 - Source coverage for Spain, Portugal, Andorra, Ireland and the United Kingdom in

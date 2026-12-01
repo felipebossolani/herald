@@ -1,13 +1,14 @@
-"""Central-bank and ONS calendar providers against config and a recorded ONS response."""
+"""Central-bank and statistics-office calendar providers against config and recorded
+responses (ONS, StatCan, INE Spain, CZSO)."""
 
 import json
-from datetime import date
+from datetime import date, timedelta
 
 import httpx
 import pytest
 
 from herald.calendar import upcoming_events
-from herald.calendar.providers import CENTRAL_BANKS, ONS, CentralBanks
+from herald.calendar.providers import CENTRAL_BANKS, CZSO, ONS, CentralBanks, INESpain, StatCan
 from tests.conftest import FIXTURES, make_ctx
 
 
@@ -110,3 +111,112 @@ async def test_Should_QueryUpcomingWindow_When_FetchingOnsCalendar(tmp_path):
         "ONS: Consumer price inflation, UK: November 2026",
     }
     assert all(date(2026, 12, 10) <= e.date <= date(2026, 12, 17) for e in events)
+
+
+def fixture_text(name: str) -> str:
+    return (FIXTURES / "calendar" / name).read_text(encoding="utf-8")
+
+
+def test_Should_KeepHeadlineReleases_When_ParsingStatCanSchedule(ctx):
+    events = StatCan(ctx).parse(json.loads(fixture_text("statcan_key_indicators.json")))
+    titles = {e.title for e in events}
+    assert "StatCan: Consumer Price Index (November 2026)" in titles
+    assert "StatCan: Labour Force Survey (November 2026)" in titles
+    assert "StatCan: Gross domestic product, income and expenditure (Third quarter 2026)" in titles
+    assert not any("Building permits" in t or "Wholesale" in t for t in titles)
+    cpi = next(e for e in events if e.kind == "cpi")
+    assert (cpi.date, cpi.time, cpi.tz, cpi.country) == (
+        date(2026, 12, 14),
+        "08:30",
+        "America/Toronto",
+        "CA",
+    )
+    gdp = next(e for e in events if e.date == date(2026, 11, 30) and e.kind == "gdp")
+    assert gdp.source_url.startswith("https://www150.statcan.gc.ca/n1/daily-quotidien/261130/")
+    assert cpi.source_url == "https://www150.statcan.gc.ca/n1/dai-quo/cal2-eng.htm"
+
+
+def test_Should_KeepHeadlineReleases_When_ParsingIneSpainIcs(ctx):
+    events = INESpain(ctx).parse(fixture_text("ine_es_calendar.ics"))
+    got = {(e.date, e.time, e.kind, e.title) for e in events}
+    assert (
+        date(2026, 12, 30),
+        "09:00",
+        "cpi",
+        "INE: Consumer Price Index. Avance. Diciembre 2026",
+    ) in got
+    assert (
+        date(2027, 1, 29),
+        "09:00",
+        "gdp",
+        "INE: Quarterly Spanish National Accounts. Avance. Trimestre 4/2026",
+    ) in got
+    assert (
+        date(2027, 1, 29),
+        "09:00",
+        "jobs",
+        "INE: Economically Active Population Survey. Quarter 4/2026",
+    ) in got
+    titles = {e.title for e in events}
+    assert not any("Annual averages" in t or "Harmonized" in t or "Flows" in t for t in titles)
+    assert all(e.country == "ES" and e.tz == "Europe/Madrid" for e in events)
+    assert all(e.source_url.startswith("https://www.ine.es/") for e in events)
+
+
+def test_Should_UseEnglishNamesAndLinks_When_ParsingCzsoIcs(ctx):
+    events = CZSO(ctx).parse(fixture_text("czso_news_releases.ics"))
+    by_title = {e.title: e for e in events}
+    assert {e.kind for e in events} == {"cpi", "gdp", "jobs", "retail"}
+    cpi = by_title["CZSO: Consumer price indices - inflation - November 2026"]
+    assert (cpi.date, cpi.time, cpi.tz, cpi.country) == (
+        date(2026, 12, 10),
+        "09:00",
+        "Europe/Prague",
+        "CZ",
+    )
+    assert cpi.source_url.startswith("https://csu.gov.cz/rychle-informace/consumer-price")
+    assert any(t.startswith("CZSO: Rates of employment, unemployment") for t in by_title)
+    assert not any("Industry" in t or "Producer price" in t for t in by_title)
+
+
+def test_Should_ConvertToOfficeTime_When_IcsStartIsUtcOrAllDay(ctx):
+    ics = (
+        "BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nDTSTART:20270714T070000Z\r\n"
+        "SUMMARY:Retail Trade Indices. May\r\n  2027\r\nEND:VEVENT\r\n"
+        "BEGIN:VEVENT\r\nDTSTART;VALUE=DATE:20270715\r\n"
+        "SUMMARY:Consumer Price Index. June 2027\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+    )
+    events = INESpain(ctx).parse(ics)
+    assert [(e.date, e.time, e.title) for e in events] == [
+        (date(2027, 7, 14), "09:00", "INE: Retail Trade Indices. May 2027"),
+        (date(2027, 7, 15), None, "INE: Consumer Price Index. June 2027"),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("provider", "host", "fixture"),
+    [
+        ("statcan", "www150.statcan.gc.ca", "statcan_key_indicators.json"),
+        ("ine_es", "www.ine.es", "ine_es_calendar.ics"),
+        ("czso", "csu.gov.cz", "czso_news_releases.ics"),
+    ],
+)
+async def test_Should_KeepOnlyTheWindow_When_FetchingStatisticsCalendars(
+    tmp_path, provider, host, fixture
+):
+    seen = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request.url.host)
+        if request.url.path == "/robots.txt":
+            return httpx.Response(404)
+        return httpx.Response(200, text=fixture_text(fixture))
+
+    ctx = make_ctx(tmp_path, httpx.MockTransport(handler))
+    ctx.cfg.calendars.enabled = [provider]
+    ctx.cfg.calendars.days_ahead = 7
+    start = date(2026, 12, 28) if provider == "ine_es" else date(2026, 12, 1)
+    events = await upcoming_events(ctx, start)
+    assert seen and set(seen) == {host}
+    assert events
+    assert all(start <= e.date <= start + timedelta(days=7) for e in events)

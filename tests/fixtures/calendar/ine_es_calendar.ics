@@ -1,0 +1,535 @@
+BEGIN:VCALENDAR
+PRODID:-//National Statistics Institute//Calendario de Publicaciones
+VERSION:2.0
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-TIMEZONE:Europe/Madrid
+X-WR-CALNAME:INE Publications
+X-WR-CALDESC:INE publications calendar
+BEGIN:VTIMEZONE
+TZID:Europe/Madrid
+LAST-MODIFIED:20261130T111248Z
+TZURL:http://tzurl.org/zoneinfo/Europe/Madrid
+COMMENT:STANDARD TIME
+BEGIN:STANDARD
+DTSTART:19961027T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:EST
+END:STANDARD
+COMMENT:DAYLIGHT SAVING TIME
+BEGIN:DAYLIGHT
+DTSTART:19960331T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:EDT
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:1-13112@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270125T090000
+DTEND;TZID=Europe/Madrid:20270125T090000
+SUMMARY:Hotel Tourism Short-Term Trends (HOS/HPI/ADR/REVPAR). December 202
+ 6
+DESCRIPTION:Hotel Occupancy Survey \nIndicators on the Profitability of th
+ e Hotel Sector \nHotel Income Index \nHotel Price Index \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Hotel Occupancy Survey </
+ strong>
+ <br><strong>Indicators on the Profitability of the Hotel Sector </strong>
+ <br><strong>Hotel Income Index </strong>
+ <br><strong>Hotel Price Index </strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:2-13084@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270104T090000
+DTEND;TZID=Europe/Madrid:20270104T090000
+SUMMARY:Non-hotel Tourist Accommodation Occupancy Survey (TAOS). November 
+ 2026
+DESCRIPTION:Hostel Occupancy Survey\nRural Tourist Accommodation Occupancy
+  Survey \nHoliday Dwelling Occupancy Survey \nCampsite Occupancy Survey  \
+ nRural Tourism Accommodation Price Index  \nHoliday Dwelling Price Index  
+ \nCampsite Price Index \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Hostel Occupancy Survey</
+ strong>
+ <br><strong>Rural Tourist Accommodation Occupancy Survey </strong>
+ <br><strong>Holiday Dwelling Occupancy Survey </strong>
+ <br><strong>Campsite Occupancy Survey  </strong>
+ <br><strong>Rural Tourism Accommodation Price Index  </strong>
+ <br><strong>Holiday Dwelling Price Index  </strong>
+ <br><strong>Campsite Price Index </strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:3-13114@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270125T090000
+DTEND;TZID=Europe/Madrid:20270125T090000
+SUMMARY:Mortgages. November 2026
+DESCRIPTION:Mortgages Statistic\n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Mortgages Statistic</stro
+ ng>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:4-13100@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270115T090000
+DTEND;TZID=Europe/Madrid:20270115T090000
+SUMMARY:Services Sector Activity Indicators. November 2026
+DESCRIPTION:Services Sector Activity Indicators \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Services Sector Activity 
+ Indicators </strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:5-12768@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20261230T090000
+DTEND;TZID=Europe/Madrid:20261230T090000
+SUMMARY:Retail Trade Indices. November 2026
+DESCRIPTION:Retail Trade Indices \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Retail Trade Indices </st
+ rong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:5-13120@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270128T090000
+DTEND;TZID=Europe/Madrid:20270128T090000
+SUMMARY:Retail Trade Indices. December 2026
+DESCRIPTION:Retail Trade Indices \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Retail Trade Indices </st
+ rong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:6-13099@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270118T090000
+DTEND;TZID=Europe/Madrid:20270118T090000
+SUMMARY:Industrial Turnover Index. November 2026
+DESCRIPTION:Industrial Turnover Indices\n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Industrial Turnover Indic
+ es</strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:8-12769@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20261230T090000
+DTEND;TZID=Europe/Madrid:20261230T090000
+SUMMARY:Consumer Price Index. Avance. Diciembre 2026
+DESCRIPTION:Consumer Price Index (CPI) \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Consumer Price Index (CPI
+ ) </strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:8-13095@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270114T090000
+DTEND;TZID=Europe/Madrid:20270114T090000
+SUMMARY:Consumer Price Index. December 2026
+DESCRIPTION:Consumer Price Index (CPI) \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Consumer Price Index (CPI
+ ) </strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:8-13127@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270129T090000
+DTEND;TZID=Europe/Madrid:20270129T090000
+SUMMARY:Consumer Price Index. Avance. Enero 2027
+DESCRIPTION:Consumer Price Index (CPI) \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Consumer Price Index (CPI
+ ) </strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:9-12770@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20261230T090000
+DTEND;TZID=Europe/Madrid:20261230T090000
+SUMMARY:Harmonized Consumer Price Indices. Avance. Diciembre 2026
+DESCRIPTION:Harmonised Index of Consumer Prices (HICP) \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Harmonised Index of Consu
+ mer Prices (HICP) </strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:9-13094@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270114T090000
+DTEND;TZID=Europe/Madrid:20270114T090000
+SUMMARY:Harmonized Consumer Price Indices. December 2026
+DESCRIPTION:Harmonised Index of Consumer Prices (HICP) \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Harmonised Index of Consu
+ mer Prices (HICP) </strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:9-13125@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270129T090000
+DTEND;TZID=Europe/Madrid:20270129T090000
+SUMMARY:Harmonized Consumer Price Indices. Avance. Enero 2027
+DESCRIPTION:Harmonised Index of Consumer Prices (HICP) \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Harmonised Index of Consu
+ mer Prices (HICP) </strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:10-13087@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270108T090000
+DTEND;TZID=Europe/Madrid:20270108T090000
+SUMMARY:Industrial Production Index. November 2026
+DESCRIPTION:Industrial Production Indices \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Industrial Production Ind
+ ices </strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:11-13113@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270125T090000
+DTEND;TZID=Europe/Madrid:20270125T090000
+SUMMARY:Industrial Price Index. December 2026
+DESCRIPTION:Industrial Price Indices \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Industrial Price Indices 
+ </strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:12-12766@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20261229T090000
+DTEND;TZID=Europe/Madrid:20261229T090000
+SUMMARY:Export (IPRIX) and Import (IPRIM) Price Indices of Industrial Prod
+ ucts. November 2026
+DESCRIPTION:Export and Import Price Indices of Industrial Products \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Export and Import Price I
+ ndices of Industrial Products </strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:12-13128@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270128T090000
+DTEND;TZID=Europe/Madrid:20270128T090000
+SUMMARY:Export (IPRIX) and Import (IPRIM) Price Indices of Industrial Prod
+ ucts. December 2026
+DESCRIPTION:Export and Import Price Indices of Industrial Products \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Export and Import Price I
+ ndices of Industrial Products </strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:14-13129@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270129T090000
+DTEND;TZID=Europe/Madrid:20270129T090000
+SUMMARY:Quarterly Spanish National Accounts. Avance. Trimestre 4/2026
+DESCRIPTION:Quarterly Spanish National Accounts. Base 2000 \nQuarterly Spa
+ nish National Accounts: main aggregates\nQuarterly Spanish National Accoun
+ ts. Base 2008 \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Quarterly Spanish Nationa
+ l Accounts. Base 2000 </strong>
+ <br><strong>Quarterly Spanish National Accounts: main aggregates</strong>
+ <br><strong>Quarterly Spanish National Accounts. Base 2008 </strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:24-13090@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270115T090000
+DTEND;TZID=Europe/Madrid:20270115T090000
+SUMMARY:Mercantile Companies. November 2026
+DESCRIPTION:Mercantile Companies Statistic\n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Mercantile Companies Stat
+ istic</strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:26-12767@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20261230T090000
+DTEND;TZID=Europe/Madrid:20261230T090000
+SUMMARY:Quarterly Non-Financial Accounts for the Institutional Sectors. Qu
+ arter 3/2026
+DESCRIPTION:Quarterly Non-financial Accounts for the Institutional Sectors
+ \nQuarterly Non-financial Accounts for the Institutional Sectors. Base 200
+ 8 \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Quarterly Non-financial A
+ ccounts for the Institutional Sectors</strong>
+ <br><strong>Quarterly Non-financial Accounts for the Institutional Sector
+ s. Base 2008 </strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:28-13102@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270118T090000
+DTEND;TZID=Europe/Madrid:20270118T090000
+SUMMARY:Statistics on Transfer of Property Rights. November 2026
+DESCRIPTION:Transfer of Property Rights Statistics\n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Transfer of Property Righ
+ ts Statistics</strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:40-13096@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270114T090000
+DTEND;TZID=Europe/Madrid:20270114T090000
+SUMMARY:Consumer Price Index. Annual averages. Year 2026
+DESCRIPTION:Consumer Price Index (CPI) \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Consumer Price Index (CPI
+ ) </strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:61-13108@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270121T090000
+DTEND;TZID=Europe/Madrid:20270121T090000
+SUMMARY:Business Confidence Index. Quarter 1/2027
+DESCRIPTION:Business Confidence Indicators\n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Business Confidence Indic
+ ators</strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:64-13118@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270127T110000
+DTEND;TZID=Europe/Madrid:20270127T110000
+SUMMARY:List of place name: Population of the Continuous Municipal Registe
+ r by Population Unit 01/01/2026
+DESCRIPTION:List of place name: Population of the Continuous Municipal Reg
+ ister by Population Unit\n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>List of place name: Popul
+ ation of the Continuous Municipal Register by Population Unit</strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:176-12383@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270126T110000
+DTEND;TZID=Europe/Madrid:20270126T110000
+SUMMARY:Survey on the Transition from Education/Training to Labour Market 
+ Insertion. Year 2026
+DESCRIPTION:Survey on the Transition from Education/Training to Labour Mar
+ ket Insertion\n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Survey on the Transition 
+ from Education/Training to Labour Market Insertion</strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:300-13111@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270125T090000
+DTEND;TZID=Europe/Madrid:20270125T090000
+SUMMARY:Industrial Price Index. Annual Averages. Year 2026
+DESCRIPTION:Industrial Price Indices \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Industrial Price Indices 
+ </strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:301-13123@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270128T090000
+DTEND;TZID=Europe/Madrid:20270128T090000
+SUMMARY:Export (IPRIX) and Import (IPRIM) Price Indices of Industrial Prod
+ ucts. Annual averages. Year 2026
+DESCRIPTION:Export and Import Price Indices of Industrial Products \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Export and Import Price I
+ ndices of Industrial Products </strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:330-13115@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270129T090000
+DTEND;TZID=Europe/Madrid:20270129T090000
+SUMMARY:Economically Active Population Survey. Quarter 4/2026
+DESCRIPTION:Economically Active Population Survey\n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Economically Active Popul
+ ation Survey</strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:346-13105@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270119T090000
+DTEND;TZID=Europe/Madrid:20270119T090000
+SUMMARY:Business Turnover Index. November 2026
+DESCRIPTION:Business Turnover Index\n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Business Turnover Index</
+ strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:353-13126@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270129T090000
+DTEND;TZID=Europe/Madrid:20270129T090000
+SUMMARY:Weights HICP. Year 2027
+DESCRIPTION:Harmonised Index of Consumer Prices (HICP) \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Harmonised Index of Consu
+ mer Prices (HICP) </strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:355-13089@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270112T090000
+DTEND;TZID=Europe/Madrid:20270112T090000
+SUMMARY:Passenger Transport Statistics. November 2026
+DESCRIPTION:Passenger Transport Statistics \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Passenger Transport Stati
+ stics </strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:399-13116@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270129T090000
+DTEND;TZID=Europe/Madrid:20270129T090000
+SUMMARY:Statistics on the Flows of the Economically Active Population. Qua
+ rter 4/2026
+DESCRIPTION:Economically Active Population Flows  \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Economically Active Popul
+ ation Flows  </strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:407-13082@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270104T090000
+DTEND;TZID=Europe/Madrid:20270104T090000
+SUMMARY:Tourist Movement on Borders. November 2026
+DESCRIPTION:Tourist movement on borders\n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Tourist movement on borde
+ rs</strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:408-13083@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270104T090000
+DTEND;TZID=Europe/Madrid:20270104T090000
+SUMMARY:Tourist Expenditure Survey. November 2026
+DESCRIPTION:Tourist Expenditure Survey\n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Tourist Expenditure Surve
+ y</strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:417-13104@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270120T090000
+DTEND;TZID=Europe/Madrid:20270120T090000
+SUMMARY:Competitiveness Guarantee Index. November 2026
+DESCRIPTION:Competitiveness Guarantee Index\n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Competitiveness Guarantee
+  Index</strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:470-13124@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270129T090000
+DTEND;TZID=Europe/Madrid:20270129T090000
+SUMMARY:CPI weightings. Year 2027
+DESCRIPTION:Consumer Price Index (CPI) \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Consumer Price Index (CPI
+ ) </strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:486-13098@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270114T090000
+DTEND;TZID=Europe/Madrid:20270114T090000
+SUMMARY:Harmonised Consumer Price Indexes. Annual averages. Year 2026
+DESCRIPTION:Harmonised Index of Consumer Prices (HICP) \n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Harmonised Index of Consu
+ mer Prices (HICP) </strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:544-13106@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270120T090000
+DTEND;TZID=Europe/Madrid:20270120T090000
+SUMMARY:Estimated number of weekly deaths. Week 1 2027
+DESCRIPTION:Estimate of number of weekly deaths (EoWD)\n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Estimate of number of wee
+ kly deaths (EoWD)</strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:562-13109@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270120T090000
+DTEND;TZID=Europe/Madrid:20270120T090000
+SUMMARY:Monthly Births Estimates. November 2026
+DESCRIPTION:Monthly Estimates of Births\n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Monthly Estimates of Birt
+ hs</strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:626-13103@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270119T090000
+DTEND;TZID=Europe/Madrid:20270119T090000
+SUMMARY:Service Sector Production Index. November 2026
+DESCRIPTION:Services Sector Production Index\n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Services Sector Productio
+ n Index</strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:632-13107@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270120T090000
+DTEND;TZID=Europe/Madrid:20270120T090000
+SUMMARY:Estimated number of monthly deaths. November 2026
+DESCRIPTION:Estimate of number of weekly deaths (EoWD)\n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Estimate of number of wee
+ kly deaths (EoWD)</strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:654-13097@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270114T090000
+DTEND;TZID=Europe/Madrid:20270114T090000
+SUMMARY:Rental Housing Benchmark Index. December 2026
+DESCRIPTION:Rental Housing Benchmark Index\n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Rental Housing Benchmark 
+ Index</strong>
+ </body></html>
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261130T111248Z
+UID:664-13731@tempus.ine.es
+DTSTART;TZID=Europe/Madrid:20270113T090000
+DTEND;TZID=Europe/Madrid:20270113T090000
+SUMMARY:Construction Production Index. November 2026
+DESCRIPTION:Construction Production Index\n
+X-ALT-DESC;FMTTYPE=text/html:<html><body><strong>Construction Production I
+ ndex</strong>
+ </body></html>
+END:VEVENT
+END:VCALENDAR
