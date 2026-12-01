@@ -615,19 +615,6 @@
   - latam-sports
   checked_at: '2026-11-30'
   note: no RSS/Atom feed found
-- id: subrayado-deportes
-  name: Subrayado Deportes
-  site: https://www.subrayado.com.uy/deportes-a2
-  type: rss
-  status: no_feed
-  tier: 3
-  paywall: false
-  lang: es
-  country: UY
-  route:
-  - latam-sports
-  checked_at: '2026-11-30'
-  note: no RSS/Atom feed found
 - id: excelsior-adrenalina
   name: Excélsior Adrenalina
   site: https://www.excelsior.com.mx/adrenalina

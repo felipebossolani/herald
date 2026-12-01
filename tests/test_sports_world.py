@@ -12,7 +12,7 @@ from herald.pipeline.prompts import scoring_system
 
 ROOT = Path(__file__).parent.parent
 FILE = "sports-world.yaml"
-NEW = {"latam-sports": "latam", "oceania-sports": "apac"}
+NEW = {"latam-sports": "latam", "oceania-sports": "oceania"}
 LATAM = {"AR", "MX", "CO", "CL", "PE", "UY", "EC", "VE", "PY", "BO"}
 OCEANIA = {"AU", "NZ"}
 # route expected for each country; None (regional or international outlets) may use any of them
