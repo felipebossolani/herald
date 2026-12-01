@@ -5,6 +5,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.3-beta] - 2026-12-01
+
+Patch beta: large runs no longer run out of HTTP connections, and calendars and delivery no
+longer depend on the source fetch.
+
 ### Added
 - The project site is ready for search and sharing: a title and description per page and
   language, Twitter card tags, JSON-LD structured data, `robots.txt`, a `sitemap.xml` with
@@ -292,7 +297,8 @@ job on your own machine.
   workflow for API-key providers, cron recipe for subscription providers.
 - READMEs in English and Brazilian Portuguese.
 
-[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.3.2-beta...HEAD
+[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.3.3-beta...HEAD
+[0.3.3-beta]: https://github.com/felipebossolani/herald/compare/v0.3.2-beta...v0.3.3-beta
 [0.3.2-beta]: https://github.com/felipebossolani/herald/compare/v0.3.1-beta...v0.3.2-beta
 [0.3.1-beta]: https://github.com/felipebossolani/herald/compare/v0.3.0-beta...v0.3.1-beta
 [0.3.0-beta]: https://github.com/felipebossolani/herald/compare/v0.2.0-beta...v0.3.0-beta
