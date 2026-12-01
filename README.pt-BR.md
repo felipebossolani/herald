@@ -73,8 +73,8 @@ Ligue quantos dos 12 canais quiser; cada um escolhe os próprios idiomas.
 
 - **Brasil primeiro, o mundo também.** 40 categorias entre Brasil, América Latina, EUA, Europa,
   Ásia-Pacífico, Oceania, Oriente Médio e África, Canadá e o mundo, além de ciência, saúde, clima,
-  cultura e startups. São cerca de 1.090 fontes catalogadas, de redações a BCB, IBGE, CVM, SEC e
-  Fed; cerca de 690 delas são buscadas por padrão.
+  cultura e startups. São cerca de 2.230 fontes catalogadas, de redações a BCB, IBGE, CVM, SEC e
+  Fed; cerca de 1.240 delas são buscadas por padrão.
 - **Cada notícia uma vez, com as fontes.** A mesma notícia dada por vinte veículos vira uma
   entrada só. Quem põe os links é o código, nunca o modelo, então não tem como inventar fonte.
 - **Sua máquina.** Um job, não um servidor: roda de madrugada, entrega e termina. Sem telemetria

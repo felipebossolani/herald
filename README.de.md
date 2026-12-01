@@ -74,8 +74,8 @@ Schalten Sie so viele der 12 Kanäle ein, wie Sie möchten; jeder wählt seine e
 - **Brasilien zuerst, die Welt auch.** 40 Kategorien zu Brasilien, Lateinamerika, den USA,
   Europa, dem asiatisch-pazifischen Raum, Ozeanien, dem Nahen Osten und Afrika, Kanada und der
   Welt, dazu
-  Wissenschaft, Gesundheit, Klima, Kultur und Startups. Rund 1.090 Quellen sind katalogisiert,
-  von Redaktionen bis zu BCB, IBGE, CVM, der SEC und der Fed; rund 690 davon werden standardmäßig
+  Wissenschaft, Gesundheit, Klima, Kultur und Startups. Rund 2.230 Quellen sind katalogisiert,
+  von Redaktionen bis zu BCB, IBGE, CVM, der SEC und der Fed; rund 1.240 davon werden standardmäßig
   abgerufen.
 - **Jede Meldung einmal, mit ihren Quellen.** Dieselbe Geschichte aus zwanzig Medien wird zu
   einem Eintrag. Die Links setzt der Code, nie das Modell, deshalb kann es keine Quelle erfinden.

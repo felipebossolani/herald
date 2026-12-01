@@ -21,7 +21,7 @@ run it once a day with a scheduler (cron, systemd, Docker, GitHub Actions).
 
 ```
 06:00  scheduler starts `herald`
-       fetch ~690 sources → normalize → drop already published → pre-filter (no LLM)
+       fetch ~1,240 sources → normalize → drop already published → pre-filter (no LLM)
        → cluster → score (cheap model) → select (thresholds, caps, diversity)
        → write (strong model, pt-BR + en in one call) → render Markdown
        → deliver (every enabled channel: Telegram, WhatsApp, email, Slack, ...)
@@ -50,7 +50,7 @@ Design details: [`docs/architecture.md`](architecture.md) · Source status:
 
 Tagged releases publish a ready image, `ghcr.io/felipebossolani/herald`. Herald is in beta:
 `:beta` is the newest beta release, and every version also has its own tag, such as
-`:0.2.0-beta` (`:latest` arrives with the first stable release). Nothing to install but Docker:
+`:0.3.0-beta` (`:latest` arrives with the first stable release). Nothing to install but Docker:
 
 ```bash
 mkdir -p herald/data && cd herald
