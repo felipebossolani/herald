@@ -194,12 +194,18 @@ docker run --rm -v &quot;$PWD:/repo&quot; -w /repo zricethezav/gitleaks:v8.28.0 
 <h2 id="end-to-end-tests-local"><a class="anchor" href="#end-to-end-tests-local">End-to-end tests (local)</a></h2>
 <p><code>scripts/e2e-local.sh &lt;channel|all&gt;</code> starts local stand-ins from
 <code>docker-compose.e2e.yml</code> (Mailpit, a Conduit Matrix homeserver, a self-hosted ntfy server and
-<code>herald dev sink</code> with HMAC and Standard Webhooks secrets). For each channel (<code>email</code>, <code>matrix</code>,
-<code>ntfy</code>, <code>webhook-hmac</code>, <code>webhook-standard-webhooks</code>) it runs <code>herald notify send --sample</code> with
-only that notifier enabled, checks the delivery through the stand-in's API and prints PASS or
-FAIL. It needs Docker, <code>curl</code> and <code>openssl</code>, binds to 127.0.0.1 only, cleans up after itself and never runs
-in CI. Channels that need real accounts are listed in
-<a href="/docs/release-checklist/"><code>docs/release-checklist.md</code></a>.</p>
+<code>herald dev sink</code> with HMAC, Standard Webhooks and bearer credentials). For each channel
+(<code>email</code>, <code>matrix</code>, <code>ntfy</code>, <code>webhook-hmac</code>, <code>webhook-standard-webhooks</code>, <code>webhook-bearer</code>) it runs
+<code>herald notify send --sample</code>, plus <code>--alert</code> where the channel sends alerts, with only that
+notifier enabled, checks the delivery through the stand-in's API and prints PASS or FAIL. Email
+goes to one subscriber per output language; webhooks also prove the sink refuses a wrong
+credential. It needs Docker, <code>curl</code> and <code>openssl</code>, binds to 127.0.0.1 only, cleans up after
+itself and never runs in CI.</p>
+<p>Vendors without a self-hostable stand-in are covered in the test suite instead:
+<code>tests/test_connector_contracts.py</code> runs <code>herald notify preview</code> for each of them with a long
+six-language briefing and checks every request against the vendor contract in
+<code>tests/contracts/</code> and its size limits. What each connector has, and the live checks that need
+real accounts, are in <a href="/docs/release-checklist/"><code>docs/release-checklist.md</code></a>.</p>
 <h2 id="the-docs-site"><a class="anchor" href="#the-docs-site">The docs site</a></h2>
 <p>https://herald.day/docs/ publishes the guides in <code>docs/</code> (English only). The Markdown stays the
 source of truth; <code>scripts/build_docs.py</code> renders every <code>docs/**/*.md</code> to

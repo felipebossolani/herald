@@ -2,8 +2,8 @@
 # Driven by scripts/e2e-local.sh; see docs/release-checklist.md.
 #
 # Every port is bound to 127.0.0.1 only, nothing is stored outside throwaway volumes, and the
-# webhook secrets (E2E_HMAC_SECRET, E2E_SW_SECRET) are random per run, generated and exported by
-# the script; nothing secret is committed. `docker compose -f docker-compose.e2e.yml down -v`
+# webhook secrets (E2E_HMAC_SECRET, E2E_SW_SECRET, E2E_BEARER_TOKEN) are random per run,
+# generated and exported by the script; nothing secret is committed. `docker compose -f docker-compose.e2e.yml down -v`
 # removes it all.
 name: herald-e2e
 
@@ -45,7 +45,8 @@ services:
     ports:
       - "127.0.0.1:${E2E_NTFY_PORT:-18080}:80"
 
-  # `herald dev sink` receivers: one checks the HMAC signature, one the Standard Webhooks one
+  # `herald dev sink` receivers, one per auth mode: HMAC signature, Standard Webhooks signature,
+  # bearer token
   sink-hmac:
     <<: *herald
     entrypoint: ["uv", "run", "--no-sync", "herald"]
@@ -66,6 +67,16 @@ services:
       - --out=/tmp/sink
       - --standard-webhooks-secret=${E2E_SW_SECRET:?set by scripts/e2e-local.sh}
 
+  sink-bearer:
+    <<: *herald
+    entrypoint: ["uv", "run", "--no-sync", "herald"]
+    command:
+      - dev
+      - sink
+      - --host=0.0.0.0
+      - --out=/tmp/sink
+      - --token=${E2E_BEARER_TOKEN:?set by scripts/e2e-local.sh}
+
   # one-shot Herald runs: `docker compose -f docker-compose.e2e.yml run --rm herald ...`
   herald:
     <<: *herald
@@ -73,3 +84,4 @@ services:
     environment:
       E2E_HMAC_SECRET: ${E2E_HMAC_SECRET:?set by scripts/e2e-local.sh}
       E2E_SW_SECRET: ${E2E_SW_SECRET:?set by scripts/e2e-local.sh}
+      E2E_BEARER_TOKEN: ${E2E_BEARER_TOKEN:?set by scripts/e2e-local.sh}

@@ -380,7 +380,10 @@ a failed ping only logs a warning.
   fails). `--sample` then swaps only the briefing; subscribers always come from the read-only
   copy of the store, so a live send never mails a made-up address. It backs the local
   end-to-end harness (`scripts/e2e-local.sh` with `docker-compose.e2e.yml`: Mailpit, Conduit,
-  ntfy and `herald dev sink`, one channel per config) and `docs/release-checklist.md`.
+  ntfy and `herald dev sink`, one channel per config) and `docs/release-checklist.md`. The
+  offline preview backs the contract sweep (`tests/test_connector_contracts.py`): every vendor
+  channel previews a long six-language briefing and each recorded request is checked against
+  the vendor contract in `tests/contracts/`.
 - Source health (`health.py`, `herald sources health`) reads per-source outcomes from the
   stored runs: dead = an error in each of the last 5 runs, flaky = some errors, silent = never
   any items. The run report adds a `health` line naming dead sources; `--apply` marks them
