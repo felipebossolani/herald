@@ -5,6 +5,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.5-beta] - 2026-12-01
+
+Patch beta: CLI fixes found while checking the published image, plus the Reddit token fix.
+
 ### Added
 - `herald --version` prints the installed version from the package metadata. The release
   checklist's image check starts with it (#154).
@@ -346,7 +350,8 @@ job on your own machine.
   workflow for API-key providers, cron recipe for subscription providers.
 - READMEs in English and Brazilian Portuguese.
 
-[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.3.4-beta...HEAD
+[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.3.5-beta...HEAD
+[0.3.5-beta]: https://github.com/felipebossolani/herald/compare/v0.3.4-beta...v0.3.5-beta
 [0.3.4-beta]: https://github.com/felipebossolani/herald/compare/v0.3.3-beta...v0.3.4-beta
 [0.3.3-beta]: https://github.com/felipebossolani/herald/compare/v0.3.2-beta...v0.3.3-beta
 [0.3.2-beta]: https://github.com/felipebossolani/herald/compare/v0.3.1-beta...v0.3.2-beta
