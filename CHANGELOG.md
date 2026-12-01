@@ -5,52 +5,28 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.0-beta] - 2026-11-30
+
+Third beta (epic #70): briefings in six languages, sources read in any language, and coverage of
+every country in Latin America and Europe plus Canada and Oceania. The catalog grows to about
+2,230 sources (about 1,240 fetched with every category on) and 40 categories in nine regions plus
+topics.
+
+### Breaking changes
+- `herald history` and the MCP tool `herald_history_search` return `texts`
+  (`{language: {headline, summary}}`) instead of `headline_pt`/`headline_en`/`summary_pt`/
+  `summary_en`. The history database is migrated in place on first open; back up `data/` before
+  upgrading (#99).
+- The failed-run alert (and the webhook `run.failed` title) is written in each channel's first
+  language instead of English (#99).
+- `digest.profile_order` is now `digest.section_order`. The old key is still read as a deprecated
+  alias and logs a one-time warning; rename it in `config.json` (#79).
+
 ### Added
-- Calendars: `central_banks` (rate decisions of Banxico, BCCh, BanRep, BCRP, Bank of Canada,
-  RBA, RBNZ, Bank of England, Riksbank, Norges Bank, SNB, NBP, CNB, MNB and BNR from
-  `calendars.central_bank_dates`, linked to each bank's official calendar) and `ons` (UK CPI,
-  GDP, labour market and retail sales release dates from the official ONS API) (#88).
-- Sports coverage for Latin America, Canada, Australia and New Zealand and every European
-  country, plus tennis, cycling and motorsport, in `sources/sports-world.yaml`, with the new
-  `latam-sports` and `oceania-sports` categories; Canadian outlets go to `us-sports` (#87).
-- Calendars: `statcan`, `ine_es` and `czso` (CPI, GDP, labour market and retail release dates
-  from the official Statistics Canada JSON schedule and the INE Spain and CZSO iCalendar feeds),
-  off by default; offices with no machine-readable calendar are listed in
-  `docs/configuration.md` (#101).
-- Western Balkans, Greece and Cyprus sources in `sources/europe-southeast.yaml`, routed to the
-  `eu-*` profiles (#69).
-- Source coverage for Spain, Portugal, Andorra, Ireland and the United Kingdom in
-  `sources/europe-iberia-uk.yaml`: regional and national press, Catalan-language outlets,
-  ONS, the FCA, HM Treasury, GOV.UK and the Portuguese government, routed to the
-  `eu-*` profiles (#66).
-- Mexico, Central America and the Caribbean sources in `sources/latam-central.yaml`,
-  routed to the `latam-*` profiles: more Mexican outlets, plus Guatemala, Belize, Honduras,
-  El Salvador, Nicaragua, Costa Rica, Panama, Cuba, the Dominican Republic, Puerto Rico,
-  Jamaica, Haiti and Trinidad and Tobago (#61).
 - Briefings in Spanish, French, Italian and German (`output.languages`: `es`, `fr`, `it`,
   `de`), alongside pt-BR and English, which stay the default. Labels, dates, categories,
   regions, the site, email, push and bot replies are translated; unknown language codes are
   rejected; the run report shows the enrichment calls per story (#58).
-- Sources: `sources/europe-fr-it.yaml` covers France, Belgium, Luxembourg, Switzerland, Monaco,
-  Italy, Malta, San Marino and the Vatican in the local languages, with central banks, statistics
-  offices and government releases, routed to the `eu-*` profiles (#64).
-- Project site in Spanish, French, Italian and German (`site/es/`, `site/fr/`, `site/it/`,
-  `site/de/`), a six-language switcher and hreflang alternates on every page, localized copy
-  buttons, and the 0.3 features (six briefing languages, sources in any language, Canada and
-  Oceania) on the home and how-it-works pages (#84).
-- Central and Eastern Europe coverage: `sources/europe-central-east.yaml` with national press,
-  business outlets, central banks and statistics offices of Poland, Czechia, Slovakia, Hungary,
-  Romania, Bulgaria, Slovenia, Croatia, Ukraine and Moldova, plus independent Belarusian outlets
-  in exile, routed to the `eu-*` profiles (#68).
-- Nordic and Baltic coverage: `sources/europe-nordic-baltic.yaml` with national press in the
-  local languages, English editions, central banks and statistics offices of Denmark, Sweden,
-  Norway, Finland, Iceland, Estonia, Latvia and Lithuania, routed to the `eu-*` profiles (#67).
-- Germany, Austria, Liechtenstein and Netherlands coverage in `sources/europe-de-nl.yaml`:
-  national and regional press in German and Dutch, tech press, the Bundesbank, DNB, CBS, FMA
-  Austria, WIFO and government releases, routed to the `eu-*` profiles (#65).
-- Sources: every South American country, in `sources/latam-south.yaml` routed to the `latam-*`
-  categories (Venezuela, Ecuador, Bolivia, Paraguay, Guyana, Suriname, plus more outlets from
-  Argentina, Chile, Colombia, Peru and Uruguay) (#60).
 - Canada region (`canada`, shortcut `ca`): `ca-politics` and `ca-economy`, with English and
   French sources in `sources/canada.yaml`, including the Bank of Canada, Statistics Canada and
   government releases (#62).
@@ -58,41 +34,81 @@ and the project uses [Semantic Versioning](https://semver.org/).
   state press, RBA, ASX news, New Zealand press and government releases, and Pacific outlets from
   Fiji, Samoa, Tonga and Solomon Islands (`sources/oceania.yaml`); Australian and New Zealand
   entries of `sources/apac.yaml` also feed it (#63).
+- Sources: every South American country, in `sources/latam-south.yaml` routed to the `latam-*`
+  categories (Venezuela, Ecuador, Bolivia, Paraguay, Guyana, Suriname, plus more outlets from
+  Argentina, Chile, Colombia, Peru and Uruguay) (#60).
+- Mexico, Central America and the Caribbean sources in `sources/latam-central.yaml`,
+  routed to the `latam-*` profiles: more Mexican outlets, plus Guatemala, Belize, Honduras,
+  El Salvador, Nicaragua, Costa Rica, Panama, Cuba, the Dominican Republic, Puerto Rico,
+  Jamaica, Haiti and Trinidad and Tobago (#61).
+- Sources: `sources/europe-fr-it.yaml` covers France, Belgium, Luxembourg, Switzerland, Monaco,
+  Italy, Malta, San Marino and the Vatican in the local languages, with central banks, statistics
+  offices and government releases, routed to the `eu-*` profiles (#64).
+- Germany, Austria, Liechtenstein and Netherlands coverage in `sources/europe-de-nl.yaml`:
+  national and regional press in German and Dutch, tech press, the Bundesbank, DNB, CBS, FMA
+  Austria, WIFO and government releases, routed to the `eu-*` profiles (#65).
+- Source coverage for Spain, Portugal, Andorra, Ireland and the United Kingdom in
+  `sources/europe-iberia-uk.yaml`: regional and national press, Catalan-language outlets,
+  ONS, the FCA, HM Treasury, GOV.UK and the Portuguese government, routed to the
+  `eu-*` profiles (#66).
+- Nordic and Baltic coverage: `sources/europe-nordic-baltic.yaml` with national press in the
+  local languages, English editions, central banks and statistics offices of Denmark, Sweden,
+  Norway, Finland, Iceland, Estonia, Latvia and Lithuania, routed to the `eu-*` profiles (#67).
+- Central and Eastern Europe coverage: `sources/europe-central-east.yaml` with national press,
+  business outlets, central banks and statistics offices of Poland, Czechia, Slovakia, Hungary,
+  Romania, Bulgaria, Slovenia, Croatia, Ukraine and Moldova, plus independent Belarusian outlets
+  in exile, routed to the `eu-*` profiles (#68).
+- Western Balkans, Greece and Cyprus sources in `sources/europe-southeast.yaml`, routed to the
+  `eu-*` profiles (#69).
+- Sports coverage for Latin America, Canada, Australia and New Zealand and every European
+  country, plus tennis, cycling and motorsport, in `sources/sports-world.yaml`, with the new
+  `latam-sports` and `oceania-sports` categories; Canadian outlets go to `us-sports` (#87).
 - Regional tech and startup press in `sources/tech-regional.yaml`: European national tech
   press in local languages, Latin American, Canadian, Australian and New Zealand tech and startup
   outlets, routed to `global-tech-ai`, `startups-vc`, `latam-tech` and `apac-tech`, with
   Australian and New Zealand startup press also in `oceania-economy` (#89).
-- German README (`README.de.md`), linked from the language switcher of every README (#83).
-- `README.it.md`, an Italian translation of the README, linked from every README's language
-  switcher (#82).
-- `README.fr.md`, a French translation of the README, linked from every README's language
-  switcher (#81).
-- `README.es.md`, a full Spanish translation of the README, linked from every README's
-  language switcher (#80).
+- Calendars: `central_banks` (rate decisions of Banxico, BCCh, BanRep, BCRP, Bank of Canada,
+  RBA, RBNZ, Bank of England, Riksbank, Norges Bank, SNB, NBP, CNB, MNB and BNR from
+  `calendars.central_bank_dates`, linked to each bank's official calendar) and `ons` (UK CPI,
+  GDP, labour market and retail sales release dates from the official ONS API) (#88).
+- Calendars: `statcan`, `ine_es` and `czso` (CPI, GDP, labour market and retail release dates
+  from the official Statistics Canada JSON schedule and the INE Spain and CZSO iCalendar feeds),
+  off by default; offices with no machine-readable calendar are listed in
+  `docs/configuration.md` (#101).
+- READMEs in Spanish (`README.es.md`), French (`README.fr.md`), Italian (`README.it.md`) and
+  German (`README.de.md`), linked from the language switcher of every README (#80, #81, #82,
+  #83).
+- Project site in Spanish, French, Italian and German (`site/es/`, `site/fr/`, `site/it/`,
+  `site/de/`), a six-language switcher and hreflang alternates on every page, localized copy
+  buttons, and the 0.3 features (six briefing languages, sources in any language, Canada and
+  Oceania) on the home and how-it-works pages (#84).
+- Site: a copy button on every code block.
 
 ### Changed
+- Sources in any language: profile `keyword_languages` keeps English/Portuguese keywords from
+  down-ranking items in other languages, translated headlines that share names or numbers
+  cluster across languages, and the scoring prompt judges content, not language (#59).
 - The `latam-*` and `eu-*` profile rubrics name every covered country (all of Latin America and
   the Caribbean, all of Europe) and judge a story from a small country by its reach, so it scores
   on regional impact, markets, elections or central-bank moves without lowering the bar (#94).
+- The history store keeps the headline and summary of every output language (`texts_json`) and
+  searches across all of them; old stories stay searchable after the migration (#99).
+- The `herald notify preview --sample` briefing is written in all six output languages (#99).
+- Site: the language switcher shows short codes (EN PT ES FR IT DE) on one line below 60rem and
+  full names on wider screens; screen readers always hear the full name (#103).
 - GitHub Actions moved off the deprecated Node.js 20 runtime: `checkout` v7, `cache` v6,
   `upload-artifact` v7, `configure-pages` v6, `upload-pages-artifact` v5, `deploy-pages` v5,
   `setup-uv` v10.4.0 and the Docker actions (`setup-buildx` v4, `login` v4, `metadata` v6,
   `build-push` v7) (#56).
-- Sources in any language: profile `keyword_languages` keeps English/Portuguese keywords from
-  down-ranking items in other languages, translated headlines that share names or numbers
-  cluster across languages, and the scoring prompt judges content, not language (#59).
-- `digest.profile_order` is now `digest.section_order`; the old key is still read as a deprecated
-  alias and logs a one-time warning (#79).
-- Site: the language switcher shows short codes (EN PT ES FR IT DE) on one line below 60rem and
-  full names on wider screens; screen readers always hear the full name (#103).
-- The history store keeps the headline and summary of every output language (`texts_json`) and
-  searches across all of them; `herald history` and `herald_history_search` return `texts`
-  (`{language: {headline, summary}}`) instead of `headline_pt`/`headline_en`/`summary_pt`/
-  `summary_en`. Existing databases are migrated in place on first open, keeping old stories
-  searchable (#99).
-- The failed-run alert (and the webhook `run.failed` title) is written in each channel's first
-  language instead of English (#99).
-- The `herald notify preview --sample` briefing is written in all six output languages (#99).
+- `docs/sources-report.md` regenerated for the new catalog; headline figures updated in the
+  READMEs, docs and site (#85).
+
+### Fixed
+- The history store opens cleanly when another process migrated it first (#99).
+- Catalog hygiene in the new source files: YAML aliases expanded, duplicate entries and
+  unverified 403 feed URLs dropped, a clashing source id renamed, and `oceania-sports` placed in
+  the Oceania region.
+- Site: code blocks use the standard copy icon instead of a text button.
 
 ## [0.2.0-beta] - 2026-11-30
 
@@ -224,6 +240,7 @@ job on your own machine.
   workflow for API-key providers, cron recipe for subscription providers.
 - READMEs in English and Brazilian Portuguese.
 
-[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.2.0-beta...HEAD
+[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.3.0-beta...HEAD
+[0.3.0-beta]: https://github.com/felipebossolani/herald/compare/v0.2.0-beta...v0.3.0-beta
 [0.2.0-beta]: https://github.com/felipebossolani/herald/compare/v0.1.0-beta...v0.2.0-beta
 [0.1.0-beta]: https://github.com/felipebossolani/herald/releases/tag/v0.1.0-beta
