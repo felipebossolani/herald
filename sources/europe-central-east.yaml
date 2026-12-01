@@ -466,7 +466,7 @@
   - eu-economy
   checked_at: '2026-11-30'
   note: site HTTP 403
-- id: nbs
+- id: nbs-sk
   name: Národná banka Slovenska
   site: https://nbs.sk/en/
   type: rss
