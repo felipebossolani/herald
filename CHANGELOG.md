@@ -5,6 +5,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.4-beta] - 2026-12-01
+
+Patch beta: connector fixes found while proving each channel end to end before launch, and the
+reference docs on herald.day.
+
 ### Added
 - The project site tells the IndexNow search engines (Bing, Yandex, Seznam, Naver...) which
   pages changed on every deploy, so they pick up updates without waiting for a recrawl. The key
@@ -13,8 +18,21 @@ and the project uses [Semantic Versioning](https://semver.org/).
   rendered to a page with the site's look, a sidebar of all guides, a table of contents, heading
   anchors that match GitHub's, previous/next links and an "Edit on GitHub" link. No JavaScript
   besides the copy button. The site's section menu links it in every language (#137).
+- Every vendor channel's requests are checked against its contract on a long 60-story,
+  six-language briefing (`tests/test_connector_contracts.py`), and `scripts/e2e-local.sh` now
+  checks email parts and headers per language, the Matrix HTML body, the ntfy click link, the
+  failed-run alert and the refusal of a wrong webhook credential (#146).
 
 ### Fixed
+- Email over SMTP sends `List-Unsubscribe` as literal URIs. Long headers were folded into
+  RFC 2047 encoded-words, which RFC 2369 parsers do not decode, so mail clients could hide the
+  one-click unsubscribe button (#139).
+- Long briefings no longer get clipped by Gmail. Over a 100,000-byte budget the email HTML
+  shows as many whole sections as fit, a localized truncation note and, with the static site
+  on, a link to the full page; the plain-text part keeps everything (#140).
+- Slack and Discord wait out a 429 (`Retry-After`, capped at 60 s) and resend the same message,
+  up to three tries, instead of cutting a long briefing short. Discord never parses mentions,
+  so third-party text cannot ping anyone (#141).
 - Each page of herald.day, in each language, now shares its own 1200 × 630 Open Graph card,
   with its headline in its language and a localized alt text that describes it, instead of one
   English 1280 × 640 card for all. `scripts/og-cards.sh` regenerates them (#135).
@@ -311,7 +329,8 @@ job on your own machine.
   workflow for API-key providers, cron recipe for subscription providers.
 - READMEs in English and Brazilian Portuguese.
 
-[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.3.3-beta...HEAD
+[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.3.4-beta...HEAD
+[0.3.4-beta]: https://github.com/felipebossolani/herald/compare/v0.3.3-beta...v0.3.4-beta
 [0.3.3-beta]: https://github.com/felipebossolani/herald/compare/v0.3.2-beta...v0.3.3-beta
 [0.3.2-beta]: https://github.com/felipebossolani/herald/compare/v0.3.1-beta...v0.3.2-beta
 [0.3.1-beta]: https://github.com/felipebossolani/herald/compare/v0.3.0-beta...v0.3.1-beta
