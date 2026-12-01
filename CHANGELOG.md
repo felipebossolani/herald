@@ -14,6 +14,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - `herald sources validate --only` accepts a comma-separated list as well as a repeated flag,
   and stops with an error naming any id that is not in the catalog (exit 2) before fetching
   anything, instead of silently validating nothing (#152).
+- `herald init` and `herald categories` say when the profiles folder is missing or has no
+  categories, with the resolved path and the `profiles.dir` key, instead of asking you to
+  choose at least one category (#153).
 
 ## [0.3.4-beta] - 2026-12-01
 
