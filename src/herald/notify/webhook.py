@@ -25,9 +25,8 @@ import httpx
 
 from ..http import redact
 from ..i18n import ALERT, pick
-from ..pipeline.render import labels
 from . import Briefing, DeliveryResult, Notifier, register
-from .markup import to_plain_text
+from .markup import to_plain_text, truncate_markdown
 
 SPEC = "herald.event/v1"
 EVENTS = ("briefing.published", "run.failed")
@@ -42,7 +41,6 @@ MAX_RETRY_AFTER_S = 60.0
 DEFAULT_TIMEOUT_S = 10.0
 
 _UNRESOLVED = re.compile(r"\$\{[^}]*\}")
-_SECTION = re.compile(r"^## ", re.M)
 _TEMPLATE_VAR = re.compile(r"\$(" + "|".join(TEMPLATE_VARS) + r")(?![A-Za-z0-9_])")
 
 
@@ -135,22 +133,6 @@ def sw_verify(
         for s in signatures
         if s.startswith("v1,")
     )
-
-
-def truncate_markdown(markdown: str, lang: str, url: str | None, limit: int) -> str | None:
-    """Keep the header and as many whole `## ` sections as fit in `limit` UTF-8 bytes, plus a
-    note and a link to the full briefing; None when not even the header fits."""
-    starts = [m.start() for m in _SECTION.finditer(markdown)] + [len(markdown)]
-    head, total = markdown[: starts[0]].rstrip(), len(starts) - 1
-    L = labels(lang)
-    for shown in range(total, -1, -1):
-        note = L["truncated"].format(shown=shown, total=total)
-        if url:
-            note += f" [{L['full_briefing']}]({url})"
-        out = (head + markdown[starts[0] : starts[shown]]).rstrip() + f"\n\n---\n\n_{note}_\n"
-        if len(out.encode()) <= limit:
-            return out
-    return None
 
 
 def briefing_data(b: Briefing, profiles: dict, url: str | None) -> dict[str, Any]:

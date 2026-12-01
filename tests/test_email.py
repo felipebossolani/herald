@@ -80,6 +80,27 @@ def test_Should_RenderSelfContainedInlineStyledHtml_When_BuildingTheBriefingEmai
     assert "Cancelar inscrição" in html and "https://herald.example.com/privacy" in html
 
 
+def test_Should_CutHtmlToWholeSections_When_OverGmailsClipLimit(tmp_path):
+    from herald.notify.email import HTML_BUDGET_BYTES
+    from tests.long_briefing import LANGUAGES, STORIES, long_briefing
+
+    long = long_briefing()
+    base = "https://you.github.io/herald/briefings/"
+    ctx = make_ctx(tmp_path, site={"enabled": True, "base_url": base})
+    for lang in LANGUAGES:
+        b = Briefing(long.day, lang, long.markdown[lang], long.briefs, "Herald")
+        msg = EmailNotifier(EMAIL_CONF, ctx).build(b, "a@example.com", "T")
+        html = msg.get_body(("html",)).get_content()
+        assert len(html.encode()) <= HTML_BUDGET_BYTES < GMAIL_CLIP_BYTES, lang
+        shown = len(re.findall(r"<h2\b", html))
+        assert 0 < shown < long.markdown[lang].count("\n## "), lang
+        assert f'href="{base}2026-11-30.{lang}.html"' in html, lang  # the full briefing
+        assert "action=unsubscribe" in html, lang  # the footer survives the cut
+        # the plain-text part keeps every story
+        text = msg.get_body(("plain",)).get_content()
+        assert all(f"(#{i:02d})" in text for i in range(1, STORIES + 1)), lang
+
+
 def test_Should_UsePaletteColorsAndSerifStack_When_Styling():
     html = to_email_html(MD, "", lang="pt-BR", kicker="hoje")
     for color in ("#1a1a1a", "#f6f1e7", "#e2572b", "#b8431c", "#5c574f"):

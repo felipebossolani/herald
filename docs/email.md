@@ -61,7 +61,10 @@ after you add the domain; the shapes are:
   clients that invert colours on their own still keep readable contrast.
 - A hidden preheader with the first headlines, so the inbox preview is useful.
 - A plain-text alternative (links as `label (url)`).
-- The HTML stays well under Gmail's 102 KB clipping limit for a normal briefing.
+- The HTML stays under Gmail's 102 KB clipping limit, past which Gmail hides the rest of the
+  message and its unsubscribe link. A briefing too long for it (about 50 stories) shows as many
+  whole sections as fit, then a note and, with `site.enabled` and `site.base_url`, a link to the
+  full briefing page. The plain-text part always has the whole briefing.
 - The logo is a PNG (Gmail does not show SVG): `logo_url`, or `email-logo.png` /
   `email-logo-dark.png` that the static site writes next to the briefings when `site.enabled`
   and `site.base_url` are set. Without either, the name is set in text.
