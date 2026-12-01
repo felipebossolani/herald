@@ -135,12 +135,15 @@ retail sales.
 No provider exists yet for these offices: no official, keyless machine-readable release
 calendar that robots.txt allows has been found for them:
 
-- ABS (Australia), Stats NZ, INEGI (Mexico, yearly PDF), INE Chile, DANE (Colombia), INEI (Peru);
-- SCB (Sweden), SSB (Norway), Swiss FSO, GUS (Poland), KSH (Hungary), INS (Romania);
+- ABS (Australia), Stats NZ, INEGI (Mexico, yearly PDF);
+- SCB (Sweden), SSB (Norway), Swiss FSO;
 - Insee (France), CBS (Netherlands);
 - Destatis (Germany): one `.ics` download per release, no subscribable feed;
 - Istat (Italy): its iCalendar feeds are hosted on `google.com/calendar`, which robots.txt
   disallows.
+
+These offices have not been checked yet: INE Chile, DANE (Colombia), INEI (Peru), GUS (Poland),
+KSH (Hungary), INS (Romania).
 
 Add their dates as `calendars.manual` events if you need them.
 
