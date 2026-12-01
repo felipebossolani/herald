@@ -76,6 +76,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
   cluster across languages, and the scoring prompt judges content, not language (#59).
 - `digest.profile_order` is now `digest.section_order`; the old key is still read as a deprecated
   alias and logs a one-time warning (#79).
+- Site: the language switcher shows short codes (EN PT ES FR IT DE) on one line below 60rem and
+  full names on wider screens; screen readers always hear the full name (#103).
 
 ## [0.2.0-beta] - 2026-11-30
 

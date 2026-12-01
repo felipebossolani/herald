@@ -1,5 +1,6 @@
 """The GitHub Pages site under site/: every language, working links, metadata, no tracking."""
 
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -159,6 +160,26 @@ def test_Should_SwitchToTheSamePageInTheOtherLanguage_When_LanguageLinkIsFollowe
     assert set(switch) == set(LANGS)
     for other in LANGS:
         assert resolve(source, switch[other]) == page_file(other, page).resolve()
+
+
+SWITCH_LINK = re.compile(
+    r'<a href="[^"]*" hreflang="(?P<hreflang>[^"]+)" lang="(?P<lang>[^"]+)"(?P<current> aria-current="true")?>'
+    r'<span class="code" aria-hidden="true">(?P<code>[A-Z]{2})</span>'
+    r'<span class="name">(?P<name>[^<]+)</span></a>'
+)
+
+
+@pytest.mark.parametrize(("lang", "page"), ALL)
+def test_Should_ShowCodeAndKeepFullNameForScreenReaders_When_LanguageSwitcherRenders(lang, page):
+    html = page_file(lang, page).read_text(encoding="utf-8")
+    block = html.split('<ul class="lang"', 1)[1].split("</ul>", 1)[0]
+    links = list(SWITCH_LINK.finditer(block))
+    assert [m["hreflang"] for m in links] == list(LANGS)
+    for m in links:
+        assert m["lang"] == m["hreflang"]
+        assert m["code"] == m["hreflang"][:2].upper()
+        assert m["name"].strip()
+        assert bool(m["current"]) == (m["hreflang"] == lang)
 
 
 @pytest.mark.parametrize(("lang", "page"), ALL)

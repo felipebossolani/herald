@@ -123,6 +123,32 @@ a:hover {
   border-bottom: 2px solid var(--sunrise);
 }
 
+/* each link holds a short code and the full name: wide screens show the
+   name; narrower ones show the code and keep the name for screen readers */
+.lang .code {
+  display: none;
+}
+
+@media (max-width: 60rem) {
+  .lang .code {
+    display: inline;
+  }
+
+  .lang .name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .lang a {
+    display: inline-block;
+    padding: 0.3rem 0.1rem 0.15rem;
+  }
+}
+
 .masthead {
   text-align: center;
   padding: 1.25rem 0 0;
