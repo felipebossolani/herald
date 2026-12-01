@@ -3,7 +3,7 @@
 O notificador `webhook` do Herald faz POST de eventos `herald.event/v1`. O envelope e os dois
 tipos de evento estão descritos em [`schemas/herald-event-v1.json`](../schemas/herald-event-v1.json)
 (JSON Schema, draft 2020-12); a configuração está em
-[Canais: webhook para agentes](../channels.md#webhook-for-agents).
+[Canais: webhook para agentes](channels.md#webhook-para-agentes).
 
 ## Cabeçalhos
 

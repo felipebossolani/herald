@@ -143,7 +143,7 @@ primeiro; ela precisa imprimir `-> ok` para cada idioma antes que qualquer coisa
   - Conta: um app do Meta Business com WhatsApp, o número de teste (ou um real) e o seu telefone
     verificado como destinatário; um token de System User; o template `herald_daily` aprovado em
     `pt_BR` (e `en_US`) com exatamente cinco variáveis
-    ([channels.md](../channels.md#whatsapp-official-cloud-api)).
+    ([channels.md](channels.md#whatsapp-cloud-api-oficial)).
   - Configure: `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_TOKEN`, o seu número em `recipients`.
   - Rode:
     ```bash
@@ -155,7 +155,7 @@ primeiro; ela precisa imprimir `-> ok` para cada idioma antes que qualquer coisa
     mande uma mensagem do seu telefone para o bot e, dentro de 24 horas, teste `"mode": "text"` com
     um dia longo: cerca de 18 mensagens, em ordem.
 - [ ] **Push por webhook para o OpenBot** (Standard Webhooks), conforme
-  [integrations/openbot.md](../integrations/openbot.md):
+  [integrations/openbot.md](integrations/openbot.md):
   ```bash
   uv run herald --config config.openbot.json notify preview --sample --channel webhook
   uv run herald --config config.openbot.json --data-dir "$D" notify send --sample --channel webhook
@@ -164,13 +164,13 @@ primeiro; ela precisa imprimir `-> ok` para cada idioma antes que qualquer coisa
   Procure: a rotina dispara uma vez por evento e verifica a assinatura; um dia longo fica abaixo do
   limite de 64 KiB do OpenBot com `max_body_bytes` (corpo `markdown` truncado).
 - [x] **OpenBot via MCP**: validado para a 0.1.0-beta em 2026-11-30 (veja
-  [integrations/openbot.md](../integrations/openbot.md)). Confira de novo:
+  [integrations/openbot.md](integrations/openbot.md)). Confira de novo:
   `uv run herald-mcp --http`, depois peça `herald_briefing` ao agente do OpenBot.
 - [ ] **Push por webhook para o Hermes**, conforme
-  [integrations/hermes.md](../integrations/hermes.md): os mesmos três comandos com
+  [integrations/hermes.md](integrations/hermes.md): os mesmos três comandos com
   `config.hermes.json` (uma cópia só com o webhook do Hermes).
 - [ ] **Webhook genérico** contra um request bin e cada receita restante em
-  [integrations/](../integrations/): os mesmos comandos com a cópia de configuração daquela receita.
+  [integrations/](integrations/): os mesmos comandos com a cópia de configuração daquela receita.
 - [ ] **Slack** (um workspace onde você possa adicionar um app com incoming webhook num canal de
   teste).
   ```bash
@@ -238,8 +238,10 @@ primeiro; ela precisa imprimir `-> ok` para cada idioma antes que qualquer coisa
   # a real failure: an invalid AI key makes scoring fail and the run sends the alert
   ANTHROPIC_API_KEY=invalid HERALD_AI_PROVIDER=anthropic uv run herald --data-dir "$D" run --hours 6
   ```
-- [ ] **Imagem Docker do GHCR numa máquina limpa** (sem checkout, só uma configuração e o `.env`):
+- [ ] **Imagem Docker do GHCR numa máquina limpa** (sem checkout, só uma configuração e o `.env`).
+  O primeiro comando precisa imprimir `herald <version>` da tag que você baixou:
   ```bash
+  docker run --rm ghcr.io/felipebossolani/herald:<version> --version
   docker run --rm --env-file .env -v "$PWD/config.json:/app/config.json:ro" \
     ghcr.io/felipebossolani/herald:<version> notify preview --sample --channel telegram
   docker run --rm --env-file .env -v "$PWD/config.json:/app/config.json:ro" \

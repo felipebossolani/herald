@@ -27,7 +27,8 @@ Any change to a guide updates both languages in the same commit: the `docs/` ori
 `docs/pt-BR/` translation, which keeps the same headings (levels and order) and byte-identical
 code blocks, with its links and `#anchors` pointing at the Portuguese guides (anchors follow the
 translated headings) and links out of `docs/` one `../` deeper (`README.pt-BR.md` for the
-README). `tests/test_docs_translation.py` enforces the parity.
+README). `tests/test_docs_translation.py` enforces the parity. `README.pt-BR.md` links the
+`docs/pt-BR/` guides; the other READMEs link `docs/`.
 
 Whenever a change affects what a user sees or does, update the matching guide in `docs/` (and
 `docs/pt-BR/`) and, if the front page mentions it (headline numbers, channels, providers, quick

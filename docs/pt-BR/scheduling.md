@@ -2,7 +2,7 @@
 
 O Herald é um job, não um servidor: rode-o uma vez por dia com cron, Docker ou GitHub Actions.
 Para o bot do Telegram, que fica rodando o tempo todo, veja
-[Canais](../channels.md#telegram-bot-for-subscribers).
+[Canais](channels.md#bot-do-telegram-para-assinantes).
 
 ## cron
 

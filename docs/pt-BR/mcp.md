@@ -2,7 +2,7 @@
 
 O `herald-mcp` deixa bots de chat e agentes usarem o Herald. Ele funciona com OpenBot, OpenClaw,
 Hermes, Claude Desktop, Claude Code e n8n; cada um tem uma receita em
-[`docs/integrations/README.md`](../integrations/README.md).
+[`docs/integrations/README.md`](integrations/README.md).
 
 ## Ferramentas para bots
 

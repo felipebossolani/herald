@@ -24,7 +24,7 @@ O Herald é um briefing diário de código aberto que roda na sua própria máqu
 sites de notícias, newsletters e dados oficiais, guarda o que importa nas categorias que você
 segue e entrega uma página curta, com a fonte de cada notícia, em português e em inglês por
 padrão, ou também em espanhol, francês, italiano e alemão
-([idiomas de saída](docs/configuration.md#output-languages)).
+([idiomas de saída](docs/pt-BR/configuration.md#idiomas-de-saída)).
 
 ## Como é uma manhã
 
@@ -64,11 +64,11 @@ montada à mão com os dados gravados nos testes do Herald. Não é uma execuç�
 
 Ligue quantos dos 12 canais quiser; cada um escolhe os próprios idiomas.
 
-- **Chat**: [Telegram](docs/channels.md#telegram-in-five-minutes) (e um [bot para assinantes](docs/channels.md#telegram-bot-for-subscribers)) · [WhatsApp](docs/channels.md#whatsapp-official-cloud-api) (Cloud API oficial) · [Slack](docs/channels.md#slack-and-discord) · [Discord](docs/channels.md#slack-and-discord) · [Microsoft Teams](docs/channels.md#microsoft-teams-workflows-webhook) · [Google Chat](docs/channels.md#google-chat-space-webhook) · [Matrix](docs/channels.md#matrix)
-- **Celular**: [ntfy](docs/channels.md#phone-push-ntfy-and-pushover) · [Pushover](docs/channels.md#phone-push-ntfy-and-pushover)
-- **Email**: [Email](docs/channels.md#email-subscribers) para assinantes confirmados, por SMTP ou Resend
-- **Web**: [Site estático com RSS, Atom e JSON Feed](docs/channels.md#static-site-and-feeds) · [webhook JSON assinado](docs/channels.md#webhook-for-agents)
-- **Agentes**: O servidor [`herald-mcp`](docs/mcp.md) entrega a agentes e bots o briefing, a busca no histórico e cada etapa do pipeline, com [receitas](docs/integrations/README.md) para Claude, OpenClaw, Hermes, OpenBot e n8n
+- **Chat**: [Telegram](docs/pt-BR/channels.md#telegram-em-cinco-minutos) (e um [bot para assinantes](docs/pt-BR/channels.md#bot-do-telegram-para-assinantes)) · [WhatsApp](docs/pt-BR/channels.md#whatsapp-cloud-api-oficial) (Cloud API oficial) · [Slack](docs/pt-BR/channels.md#slack-e-discord) · [Discord](docs/pt-BR/channels.md#slack-e-discord) · [Microsoft Teams](docs/pt-BR/channels.md#microsoft-teams-webhook-do-workflows) · [Google Chat](docs/pt-BR/channels.md#google-chat-webhook-do-espaço) · [Matrix](docs/pt-BR/channels.md#matrix)
+- **Celular**: [ntfy](docs/pt-BR/channels.md#push-no-celular-ntfy-e-pushover) · [Pushover](docs/pt-BR/channels.md#push-no-celular-ntfy-e-pushover)
+- **Email**: [Email](docs/pt-BR/channels.md#email-para-assinantes) para assinantes confirmados, por SMTP ou Resend
+- **Web**: [Site estático com RSS, Atom e JSON Feed](docs/pt-BR/channels.md#site-estático-e-feeds) · [webhook JSON assinado](docs/pt-BR/channels.md#webhook-para-agentes)
+- **Agentes**: O servidor [`herald-mcp`](docs/pt-BR/mcp.md) entrega a agentes e bots o briefing, a busca no histórico e cada etapa do pipeline, com [receitas](docs/pt-BR/integrations/README.md) para Claude, OpenClaw, Hermes, OpenBot e n8n
 
 ## Por que o Herald
 
@@ -110,7 +110,7 @@ herald             # a execução de verdade: entrega nos canais que você ligou
 
 Ainda sem chave? Escolha `none` no `herald init`: você recebe um briefing montado com o texto dos
 feeds, sem modelo nenhum. Para usar a assinatura do Claude ou do ChatGPT, instale pelo código-fonte
-com uv (veja [Getting started](docs/getting-started.md#install-from-source)).
+com uv (veja [Primeiros passos](docs/pt-BR/getting-started.md#instalar-pelo-código-fonte)).
 
 ## Próximos passos
 
@@ -118,17 +118,17 @@ A documentação de referência está publicada em português em **[herald.day/p
 
 | Guia | O que tem nele |
 |---|---|
-| [Getting started](docs/getting-started.md) | Como uma execução funciona, instalação por Docker e pelo código-fonte, todos os comandos |
-| [Configuration](docs/configuration.md) | Categorias, tamanho do briefing, watchlists, a agenda, a referência do `config.json` |
-| [AI providers](docs/providers.md) | Chaves de API, modelos locais, assinaturas do Claude e do ChatGPT, `claude setup-token` |
-| [Channels](docs/channels.md) | Como configurar cada canal, testar um sem ter conta, alertas de falha |
-| [Scheduling](docs/scheduling.md) | cron, Docker, GitHub Actions |
-| [Sources](docs/sources.md) | O catálogo, como adicionar uma fonte, tipos de plugin, credenciais de API, saúde das fontes |
-| [MCP server](docs/mcp.md) e [integrações](docs/integrations/README.md) | O Herald dentro de agentes e bots |
-| [Development](docs/development.md) | Testes no Docker, o teste ponta a ponta local, versões |
+| [Primeiros passos](docs/pt-BR/getting-started.md) | Como uma execução funciona, instalação por Docker e pelo código-fonte, todos os comandos |
+| [Configuração](docs/pt-BR/configuration.md) | Categorias, tamanho do briefing, watchlists, a agenda, a referência do `config.json` |
+| [Provedores de IA](docs/pt-BR/providers.md) | Chaves de API, modelos locais, assinaturas do Claude e do ChatGPT, `claude setup-token` |
+| [Canais](docs/pt-BR/channels.md) | Como configurar cada canal, testar um sem ter conta, alertas de falha |
+| [Agendamento](docs/pt-BR/scheduling.md) | cron, Docker, GitHub Actions |
+| [Fontes](docs/pt-BR/sources.md) | O catálogo, como adicionar uma fonte, tipos de plugin, credenciais de API, saúde das fontes |
+| [Servidor MCP](docs/pt-BR/mcp.md) e [integrações](docs/pt-BR/integrations/README.md) | O Herald dentro de agentes e bots |
+| [Desenvolvimento](docs/pt-BR/development.md) | Testes no Docker, o teste ponta a ponta local, versões |
 
-Veja também: [arquitetura](docs/architecture.md) · [privacidade e LGPD](docs/privacy.md) ·
-[relatório de fontes](docs/sources-report.md) · [marca](docs/brand/README.md) ·
+Veja também: [arquitetura](docs/pt-BR/architecture.md) · [privacidade e LGPD](docs/pt-BR/privacy.md) ·
+[relatório de fontes](docs/sources-report.md) (em inglês) · [marca](docs/pt-BR/brand/README.md) ·
 [changelog](CHANGELOG.md)
 
 ## Como contribuir
