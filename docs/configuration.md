@@ -118,9 +118,24 @@ provider (reported in the run report) instead of being guessed.
 | `cnb` | Czech National Bank | [Bank Board](https://www.cnb.cz/en/about_cnb/bank-board/) |
 | `mnb` | Magyar Nemzeti Bank | [The Monetary Council](https://www.mnb.hu/en/monetary-policy/the-monetary-council) |
 | `bnr` | Banca Națională a României | [NBR Board meetings calendar](https://www.bnr.ro/en/2528-nbr-board-meetings-calendar) |
+| `ecb` | European Central Bank | [Meetings of the Governing Council](https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html) |
+| `cbi` | Central Bank of Iceland | [Monetary Policy Committee](https://www.cb.is/monetary-policy/monetary-policy-committee) |
+| `nbu` | National Bank of Ukraine | [Schedule of Board meetings on monetary policy](https://bank.gov.ua/en/monetary/schedule) |
+| `bccr` | Banco Central de Costa Rica | [Calendario de reuniones de política monetaria](https://www.bccr.fi.cr/cr/es/politica-monetaria/informes-y-comunicados-sobre-politica-monetaria/calendario-politica-monetaria.html) |
 
-BCRA (Argentina) is not listed: it currently runs a monetary-aggregates regime and publishes no
-schedule of rate decisions.
+`ecb` covers every euro-area national central bank (for example Banque de France, Bundesbank,
+Banca d'Italia, Banco de Portugal, OeNB and the Baltic central banks): they take no rate
+decisions of their own. Not listed:
+
+- BCRA (Argentina): it currently runs a monetary-aggregates regime and publishes no schedule of
+  rate decisions;
+- Danmarks Nationalbank: it moves its rates with the ECB under the krone peg, on no schedule of
+  its own;
+- the central banks of Montenegro, Kosovo and El Salvador: no own policy rate (euro or dollar);
+- National Bank of Serbia, Bank of Albania, NBRM (North Macedonia), BCU (Uruguay), BCP
+  (Paraguay), Banguat, BCH (Honduras) and Banco Central de la República Dominicana: no official
+  schedule page could be verified (several announce only the next meeting, or block automated
+  clients). Add their dates as `calendars.manual` events if you need them.
 
 Statistics-office providers keep the headline releases only: CPI, GDP, the labour market and
 retail sales.
@@ -131,6 +146,7 @@ retail sales.
 | `statcan` | Statistics Canada | [Key indicators schedule](https://www.statcan.gc.ca/en/developers/schedule-key_indicators-eng-json) (JSON); times are The Daily's 08:30 Eastern |
 | `ine_es` | INE (Spain) | [Statistics availability calendar](https://www.ine.es/en/daco/daco41/calen_ics_en.htm) (iCalendar) |
 | `czso` | Czech Statistical Office | [News releases calendar](https://csu.gov.cz/kalendar-vsech-produktu-csu-v-ical) (iCalendar, English titles) |
+| `ine_pt` | INE (Portugal) | [Releases calendar](https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ics_feeds&xlang=EN) (iCalendar, English titles) |
 
 No provider exists yet for these offices: no official, keyless machine-readable release
 calendar that robots.txt allows has been found for them:
@@ -140,10 +156,12 @@ calendar that robots.txt allows has been found for them:
 - Insee (France), CBS (Netherlands);
 - Destatis (Germany): one `.ics` download per release, no subscribable feed;
 - Istat (Italy): its iCalendar feeds are hosted on `google.com/calendar`, which robots.txt
-  disallows.
-
-These offices have not been checked yet: INE Chile, DANE (Colombia), INEI (Peru), GUS (Poland),
-KSH (Hungary), INS (Romania).
+  disallows;
+- GUS (Poland) and KSH (Hungary): HTML release calendars only (their news feeds are in the
+  catalog);
+- INE Chile, DANE (Colombia), INEI (Peru): HTML calendars only (DANE's calendar RSS lists past
+  events and is stale);
+- INS (Romania): its site's TLS certificate chain does not verify, so nothing can be fetched.
 
 Add their dates as `calendars.manual` events if you need them.
 

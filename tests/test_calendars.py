@@ -1,14 +1,23 @@
 """Central-bank and statistics-office calendar providers against config and recorded
-responses (ONS, StatCan, INE Spain, CZSO)."""
+responses (ONS, StatCan, INE Spain, CZSO, INE Portugal)."""
 
 import json
 from datetime import date, timedelta
+from zoneinfo import ZoneInfo
 
 import httpx
 import pytest
 
 from herald.calendar import upcoming_events
-from herald.calendar.providers import CENTRAL_BANKS, CZSO, ONS, CentralBanks, INESpain, StatCan
+from herald.calendar.providers import (
+    CENTRAL_BANKS,
+    CZSO,
+    ONS,
+    CentralBanks,
+    INEPortugal,
+    INESpain,
+    StatCan,
+)
 from tests.conftest import FIXTURES, make_ctx
 
 
@@ -42,10 +51,21 @@ async def test_Should_Fail_When_CentralBankIdIsUnknown(ctx):
 
 
 def test_Should_LinkEveryCentralBankToAnOfficialHttpsPage():
-    assert len(CENTRAL_BANKS) == 15
+    assert len(CENTRAL_BANKS) == 19
     for name, country, tz, url in CENTRAL_BANKS.values():
         assert name and len(country) == 2 and "/" in tz
+        ZoneInfo(tz)
         assert url.startswith("https://")
+
+
+async def test_Should_CoverEuroAreaBanks_When_EcbDatesConfigured(ctx):
+    ctx.cfg.calendars.central_bank_dates = {"ecb": ["2027-02-04"], "nbu": ["2027-01-29"]}
+    events = await CentralBanks(ctx).upcoming(date(2027, 1, 25), 14)
+    by_title = {e.title: e for e in events}
+    assert set(by_title) == {"ECB: rate decision", "NBU: rate decision"}
+    ecb = by_title["ECB: rate decision"]
+    assert (ecb.country, ecb.tz) == ("EU", "Europe/Berlin")
+    assert ecb.source_url.startswith("https://www.ecb.europa.eu/")
 
 
 def test_Should_KeepHeadlineReleases_When_ParsingOnsCalendar(ctx):
@@ -179,6 +199,36 @@ def test_Should_UseEnglishNamesAndLinks_When_ParsingCzsoIcs(ctx):
     assert not any("Industry" in t or "Producer price" in t for t in by_title)
 
 
+def test_Should_KeepHeadlineReleases_When_ParsingInePortugalIcs(ctx):
+    events = INEPortugal(ctx).parse(fixture_text("ine_pt_calendar.ics"))
+    got = [(e.date, e.time, e.kind, e.title) for e in events]
+    assert got == [
+        (date(2026, 12, 14), "11:00", "cpi", "INE Portugal: Consumer price index - November 2026"),
+        (
+            date(2026, 12, 28),
+            "11:00",
+            "retail",
+            "INE Portugal: Trade Turnover, Employment, Wages and Salaries and Hours worked "
+            "Indexes - November 2026",
+        ),
+        (
+            date(2026, 12, 31),
+            "11:00",
+            "cpi",
+            "INE Portugal: Consumer price index - December 2026 (Flash Estimate)",
+        ),
+        (
+            date(2027, 1, 6),
+            "11:00",
+            "jobs",
+            "INE Portugal: Monthly Employment and Unemployment Estimates - November 2026",
+        ),
+        (date(2027, 1, 13), "11:00", "cpi", "INE Portugal: Consumer price index - December 2026"),
+    ]
+    assert all(e.country == "PT" and e.tz == "Europe/Lisbon" for e in events)
+    assert all(e.source_url.startswith("https://www.ine.pt/") for e in events)
+
+
 def test_Should_ConvertToOfficeTime_When_IcsStartIsUtcOrAllDay(ctx):
     ics = (
         "BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nDTSTART:20270714T070000Z\r\n"
@@ -199,6 +249,7 @@ def test_Should_ConvertToOfficeTime_When_IcsStartIsUtcOrAllDay(ctx):
         ("statcan", "www150.statcan.gc.ca", "statcan_key_indicators.json"),
         ("ine_es", "www.ine.es", "ine_es_calendar.ics"),
         ("czso", "csu.gov.cz", "czso_news_releases.ics"),
+        ("ine_pt", "www.ine.pt", "ine_pt_calendar.ics"),
     ],
 )
 async def test_Should_KeepOnlyTheWindow_When_FetchingStatisticsCalendars(
@@ -215,7 +266,9 @@ async def test_Should_KeepOnlyTheWindow_When_FetchingStatisticsCalendars(
     ctx = make_ctx(tmp_path, httpx.MockTransport(handler))
     ctx.cfg.calendars.enabled = [provider]
     ctx.cfg.calendars.days_ahead = 7
-    start = date(2026, 12, 28) if provider == "ine_es" else date(2026, 12, 1)
+    start = {"ine_es": date(2026, 12, 28), "ine_pt": date(2026, 12, 10)}.get(
+        provider, date(2026, 12, 1)
+    )
     events = await upcoming_events(ctx, start)
     assert seen and set(seen) == {host}
     assert events

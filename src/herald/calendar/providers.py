@@ -22,6 +22,7 @@ STATCAN_KEY_INDICATORS = (
 )
 INE_ES_ICS = "https://www.ine.es/dynt3/Calendario/en/calendario.ics"
 CZSO_ICS = "https://csu.gov.cz/pdi-ws/external/ics/ri"
+INE_PT_ICS = "https://www.ine.pt/ine/calendario_ics.jsp?lang=EN"
 
 MONTHS = {
     m: i
@@ -163,6 +164,27 @@ CENTRAL_BANKS: dict[str, tuple[str, str, str, str]] = {
         "RO",
         "Europe/Bucharest",
         "https://www.bnr.ro/en/2528-nbr-board-meetings-calendar",
+    ),
+    # euro area: the ECB sets the rates for every national central bank that has the euro
+    "ecb": (
+        "ECB",
+        "EU",
+        "Europe/Berlin",
+        "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+    ),
+    "cbi": (
+        "Central Bank of Iceland",
+        "IS",
+        "Atlantic/Reykjavik",
+        "https://www.cb.is/monetary-policy/monetary-policy-committee",
+    ),
+    "nbu": ("NBU", "UA", "Europe/Kyiv", "https://bank.gov.ua/en/monetary/schedule"),
+    "bccr": (
+        "BCCR",
+        "CR",
+        "America/Costa_Rica",
+        "https://www.bccr.fi.cr/cr/es/politica-monetaria/informes-y-comunicados-sobre-politica-"
+        "monetaria/calendario-politica-monetaria.html",
     ),
 }
 
@@ -545,6 +567,31 @@ class CZSO(_IcsReleases):
         # the English URL follows the English name; the Czech one comes first
         urls = re.findall(r"URL: (https://csu\.gov\.cz/\S+)", description)
         return urls[-1] if urls else self.CALENDAR_PAGE
+
+
+@register
+class INEPortugal(_IcsReleases):
+    """Portuguese release dates from INE's official iCalendar (English edition): CPI (flash and
+    final), quarterly national accounts, monthly employment estimates and trade turnover
+    (retail). Summaries read "Title - Period|Note"; the note becomes a parenthetical."""
+
+    name = "ine_pt"
+    URL = INE_PT_ICS
+    TZ = "Europe/Lisbon"
+    COUNTRY = "PT"
+    LABEL = "INE Portugal"
+    CALENDAR_PAGE = "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ics_feeds&xlang=EN"
+    PREFIXES = (
+        ("Consumer price index", "cpi"),
+        ("Quarterly National Accounts", "gdp"),
+        ("Monthly Employment and Unemployment Estimates", "jobs"),
+        ("Trade Turnover, Employment", "retail"),
+    )
+
+    def title(self, summary: str, description: str) -> str:
+        name, _, note = summary.partition("|")
+        name = " ".join(name.split())
+        return f"{name} ({note.strip()})" if note.strip() else name
 
 
 class _FredReleases(CalendarProvider):

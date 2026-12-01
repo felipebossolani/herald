@@ -431,7 +431,7 @@ herald/
 │   │   ├── rss.py hackernews.py google_news.py community.py html_list.py
 │   │   └── official/              # bcb.py (Focus, SGS, Copom, normativos)
 │   │                              # brazil.py (IBGE, Câmara, Senado, CVM) us.py (SEC, FRED, FedReg, Congress)
-│   ├── calendar/                  # business days + providers.py (Copom, Focus, IBGE, FOMC, BLS, BEA, central banks, ONS, StatCan, INE, CZSO, earnings)
+│   ├── calendar/                  # business days + providers.py (Copom, Focus, IBGE, FOMC, BLS, BEA, central banks, ONS, StatCan, INE Spain, CZSO, INE Portugal, earnings)
 │   ├── bot/                       # commands.py (platform-neutral core) telegram.py (long polling)
 │   └── notify/                    # registry + telegram.py email.py (SMTP, Resend) email_html.py chat.py (Slack, Discord) teams.py google_chat.py webhook.py whatsapp.py matrix.py push.py markup.py
 └── tests/                         # fixtures/<group>/... recorded or documented-format responses
@@ -748,7 +748,7 @@ the brief credits the wire.
   automated clients), other central banks' rate decisions (configured per bank and linked
   to its official calendar page; none publishes a machine-readable schedule), UK CPI, GDP,
   labour market and retail sales from the ONS release calendar API, the same headline
-  releases from Statistics Canada (key-indicators JSON), INE Spain and the CZSO (official
+  releases from Statistics Canada (key-indicators JSON), INE Spain, the CZSO and INE Portugal (official
   iCalendar feeds, read by a small built-in parser), earnings from
   configured manual entries (no free reliable API).
   Missing data is omitted, never guessed.
