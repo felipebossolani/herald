@@ -259,7 +259,8 @@ Markdown rendered to HTML; `<a href>` keeps only http(s), mailto and fragments, 
 only https.
 `.github/workflows/pages.yml` deploys `site/` (the static project site: plain HTML and CSS,
 one same-origin script, `copy.js`, that adds copy buttons to code blocks; no web fonts, no
-third-party requests), `docs/brand` as `brand/` and
+third-party requests; JSON-LD structured data, `robots.txt`, a `sitemap.xml` with hreflang
+alternates and a six-language `404.html`), `docs/brand` as `brand/` and
 `docs/briefings` as `briefings/` to GitHub Pages.
 
 ### 1.11 Deliver and record
