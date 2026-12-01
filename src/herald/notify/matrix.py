@@ -114,7 +114,7 @@ class MatrixNotifier(Notifier):
         for attempt in range(1, MAX_ATTEMPTS + 1):
             delay = float(2 ** (attempt - 1))
             try:
-                resp = await self.ctx.fetcher.client.put(
+                resp = await self.ctx.http.client.put(
                     url, content=body, headers=headers, follow_redirects=False
                 )
             except httpx.TransportError as e:

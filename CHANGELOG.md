@@ -15,6 +15,16 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - The project site moved to its own domain, https://herald.day. The old
   `felipebossolani.github.io/herald` address redirects there (#125).
 
+### Fixed
+- Large runs (~1300 sources) no longer use up the HTTP connection pool. Fetching is bounded by
+  the new `sources.rate_limit.max_concurrency` (default 64), which also sizes the pool, so
+  requests no longer fail with `PoolTimeout`. A source's timeout starts only once it is
+  fetching (#123).
+- Calendars and notifiers use their own HTTP client, so a heavy fetch can no longer make the
+  Upcoming section or delivery fail (#123).
+- Calendar, enrichment and source failures log the exception type (for example
+  `PoolTimeout:`), not an empty message (#123).
+
 ## [0.3.2-beta] - 2026-12-01
 
 Patch beta: validating sources no longer rewrites the catalog files.

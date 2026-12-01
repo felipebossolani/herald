@@ -261,7 +261,7 @@ class IBGE(CalendarProvider):
 
     async def upcoming(self, start: date, days: int) -> list[CalendarEvent]:
         end = start + timedelta(days=days)
-        data = await self.ctx.fetcher.get_json(
+        data = await self.ctx.http.get_json(
             IBGE_CAL,
             params={
                 "de": start.strftime("%m-%d-%Y"),
@@ -299,7 +299,7 @@ class FOMC(CalendarProvider):
     name = "fomc"
 
     async def upcoming(self, start: date, days: int) -> list[CalendarEvent]:
-        resp = await self.ctx.fetcher.get(FOMC_PAGE)
+        resp = await self.ctx.http.get(FOMC_PAGE)
         return self.parse(resp.text)
 
     @staticmethod
@@ -354,7 +354,7 @@ class ONS(CalendarProvider):
     )
 
     async def upcoming(self, start: date, days: int) -> list[CalendarEvent]:
-        data = await self.ctx.fetcher.get_json(
+        data = await self.ctx.http.get_json(
             ONS_RELEASES,
             params={
                 "release-type": "type-upcoming",
@@ -408,7 +408,7 @@ class StatCan(CalendarProvider):
     }
 
     async def upcoming(self, start: date, days: int) -> list[CalendarEvent]:
-        return self.parse(await self.ctx.fetcher.get_json(STATCAN_KEY_INDICATORS))
+        return self.parse(await self.ctx.http.get_json(STATCAN_KEY_INDICATORS))
 
     def parse(self, data: list) -> list[CalendarEvent]:
         out = []
@@ -483,7 +483,7 @@ class _IcsReleases(CalendarProvider):
     SKIP: ClassVar[tuple[str, ...]] = ()
 
     async def upcoming(self, start: date, days: int) -> list[CalendarEvent]:
-        return self.parse((await self.ctx.fetcher.get(self.URL)).text)
+        return self.parse((await self.ctx.http.get(self.URL)).text)
 
     def title(self, summary: str, description: str) -> str:
         return summary
@@ -603,7 +603,7 @@ class _FredReleases(CalendarProvider):
         key = self.ctx.cfg.calendars.fred_api_key or os.environ.get("FRED_API_KEY")
         if not key or "${" in key:
             return []
-        data = await self.ctx.fetcher.get_json(
+        data = await self.ctx.http.get_json(
             FRED_RELEASE_DATES,
             params={
                 "api_key": key,

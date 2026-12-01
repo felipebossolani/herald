@@ -109,7 +109,7 @@ async def enrich(ctx: RunContext, stories: list[Story]) -> list[Brief]:
             try:
                 return await enrich_story(ctx, s)
             except Exception as e:
-                msg = redact(str(e))
+                msg = redact(f"{type(e).__name__}: {e}")
                 log.warning("%s", msg)
                 ctx.stats.failures.append(f"enrich {s.id} ({s.primary.title[:60]}): {msg}"[:300])
                 return None

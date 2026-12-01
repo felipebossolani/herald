@@ -58,6 +58,8 @@ class RateLimit(BaseModel):
     per_host_interval_s: float = 1.0
     per_host_concurrency: int = 2
     timeout_s: float = 20.0
+    # sources fetched at once; also the connection pool size, so requests never queue in it
+    max_concurrency: int = Field(default=64, ge=1)
 
 
 class SourcesConfig(BaseModel):

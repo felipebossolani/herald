@@ -62,11 +62,16 @@ is a straight sequence of calls; there is no DAG engine.
 
 ### 1.2 Fetch
 
-- All plugins share one `httpx.AsyncClient` wrapped by `herald.http.Fetcher`:
+- All source plugins share one `httpx.AsyncClient` wrapped by `herald.http.Fetcher`:
   - descriptive User-Agent: `Herald/<version> (+https://github.com/felipebossolani/herald)`;
   - robots.txt check per host (cached per run, `urllib.robotparser`);
   - per-host concurrency 2 and minimum interval (default 1 s, configurable);
+  - at most `rate_limit.max_concurrency` sources (default 64) fetched at once. The connection
+    pool has the same size, so no request waits in it. A source's timeout starts once it has a
+    slot;
   - retries with jittered backoff on 429/5xx, honoring `Retry-After`.
+- Calendars and notifiers use a second `Fetcher` (`ctx.http`) with its own client and pool. A
+  heavy fetch can't starve the Upcoming section or delivery.
 - Sources whose robots.txt or server refuses automated access are marked `blocked` in the
   catalog and skipped. Official APIs (Reddit OAuth, SEC, FRED) are used through their sanctioned
   endpoints with the identification they require.
@@ -603,7 +608,7 @@ Secrets are only referenced, never stored in `config.json`.
     "enable": [], "disable": [],
     "states": [],                # Brazilian UFs to follow; empty = every state
     "tier_caps": { "1": 30, "2": 10, "3": 5 },
-    "rate_limit": { "per_host_interval_s": 1.0, "per_host_concurrency": 2 },
+    "rate_limit": { "per_host_interval_s": 1.0, "per_host_concurrency": 2, "max_concurrency": 64 },
     "user_agent": "Herald/0.1 (+https://github.com/felipebossolani/herald)"
   },
 

@@ -60,14 +60,21 @@ async def open_context(
     run_id: str | None = None,
     store: Store | None = None,
     fetcher: Fetcher | None = None,
+    http: Fetcher | None = None,
 ):
-    """Build a RunContext (loads profiles, catalog, models) and clean up after."""
+    """Build a RunContext (loads profiles, catalog, models) and clean up after.
+
+    Sources use `fetcher`; calendars and notifiers use `http`, a separate client and
+    connection pool. An injected `fetcher` without `http` serves both."""
     hours = hours or cfg.window_hours
     now = datetime.now(UTC)
     own_store = store is None
     store = store or open_store(cfg)
     own_fetcher = fetcher is None
+    own_http = own_fetcher and http is None
     fetcher = fetcher or Fetcher(cfg.sources.user_agent, cfg.sources.rate_limit)
+    if own_http:
+        http = Fetcher(cfg.sources.user_agent, cfg.sources.rate_limit)
     stats = RunStats(
         run_id=run_id or now.strftime("%Y%m%dT%H%M%S") + "-" + uuid.uuid4().hex[:6],
         started_at=now,
@@ -82,6 +89,7 @@ async def open_context(
         profiles=load_profiles(cfg, only_profiles),
         store=store,
         fetcher=fetcher,
+        http=http,
         embedder=make_embedder(
             cfg.embeddings.model_copy(
                 update={"cache_dir": str(cfg.path(cfg.embeddings.cache_dir))}
@@ -103,6 +111,8 @@ async def open_context(
     finally:
         if own_fetcher:
             await fetcher.client.aclose()
+        if own_http:
+            await http.client.aclose()
         if own_store:
             store.close()
 

@@ -73,7 +73,7 @@ class PushNotifier(Notifier):
         for attempt in range(1, MAX_ATTEMPTS + 1):
             delay = max(float(2 ** (attempt - 1)), self.min_delay)
             try:
-                resp = await self.ctx.fetcher.client.post(url, follow_redirects=False, **kw)
+                resp = await self.ctx.http.client.post(url, follow_redirects=False, **kw)
             except (httpx.ConnectError, httpx.ConnectTimeout) as e:
                 err = redact(f"{type(e).__name__}: {e}")
             except httpx.HTTPError as e:

@@ -214,7 +214,7 @@ Brazilian Portuguese and English; six languages are supported:
 | Section | Controls |
 |---|---|
 | `window_hours`, `timezone`, `schedule` | Time window, local time, skipping B3/NYSE holidays |
-| `sources` | Catalog files, `max_tier`, enable/disable lists, `states` to follow, per-tier caps, rate limits |
+| `sources` | Catalog files, `max_tier`, enable/disable lists, `states` to follow, per-tier caps, rate limits (`rate_limit`: `per_host_interval_s`, `per_host_concurrency`, `timeout_s`, and `max_concurrency`, the number of sources fetched at once and the connection pool size, default 64) |
 | `profiles` | The categories you follow (`enabled`, managed by `herald init` / `herald categories`); per-category `threshold`/`max_items` overrides |
 | `watchlists` | Tickers, companies, people, keywords; CVM/SEC filings |
 | `prefilter`, `embeddings`, `cluster`, `routing` | The cheap relevance stage and clustering |

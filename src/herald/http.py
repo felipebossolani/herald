@@ -55,7 +55,11 @@ class RobotsDisallowed(Exception):
 
 
 class Fetcher:
-    """Shared HTTP client used by every plugin."""
+    """Polite HTTP client for source plugins (calendars and notifiers get their own instance).
+
+    At most `limits.max_concurrency` requests are in flight, and the connection pool has the
+    same size, so a request never waits in httpx's pool and fails with `PoolTimeout`.
+    """
 
     def __init__(
         self,
@@ -69,6 +73,10 @@ class Fetcher:
         self.respect_robots = respect_robots
         self.client = client or httpx.AsyncClient(
             timeout=self.limits.timeout_s,
+            limits=httpx.Limits(
+                max_connections=self.limits.max_concurrency,
+                max_keepalive_connections=min(20, self.limits.max_concurrency),
+            ),
             follow_redirects=True,
             # no Accept-Language: some sites redirect it to stale localized editions
             headers={"User-Agent": user_agent},
@@ -79,6 +87,12 @@ class Fetcher:
         self._last: dict[str, float] = defaultdict(float)
         self._host_locks: dict[str, asyncio.Lock] = defaultdict(asyncio.Lock)
         self._robots: dict[str, RobotFileParser | None] = {}
+        self._slots = asyncio.Semaphore(self.limits.max_concurrency)
+
+    async def _send(self, url: str, **kw) -> httpx.Response:
+        """One GET holding a connection slot, so the pool is never oversubscribed."""
+        async with self._slots:
+            return await self.client.get(url, **kw)
 
     async def __aenter__(self) -> Fetcher:
         return self
@@ -94,7 +108,7 @@ class Fetcher:
         if origin not in self._robots:
             parser: RobotFileParser | None = RobotFileParser()
             try:
-                resp = await self.client.get(f"{origin}/robots.txt", timeout=10)
+                resp = await self._send(f"{origin}/robots.txt", timeout=10)
                 if resp.status_code >= 400:
                     parser = None  # no robots.txt: everything allowed
                 else:
@@ -161,9 +175,7 @@ class Fetcher:
     ) -> httpx.Response:
         """Follow redirects by hand so every hop is checked against its own robots.txt."""
         kw = {"timeout": timeout} if timeout else {}
-        resp = await self.client.get(
-            url, params=params, headers=headers, follow_redirects=False, **kw
-        )
+        resp = await self._send(url, params=params, headers=headers, follow_redirects=False, **kw)
         for _ in range(5):
             if not resp.is_redirect:
                 return resp
@@ -174,7 +186,7 @@ class Fetcher:
             )
             if check_robots and not await self._allowed(nxt):
                 raise RobotsDisallowed(nxt)
-            resp = await self.client.get(nxt, headers=headers, follow_redirects=False, **kw)
+            resp = await self._send(nxt, headers=headers, follow_redirects=False, **kw)
         return resp
 
     async def get_json(self, url: str, **kw) -> dict | list:

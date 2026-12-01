@@ -73,7 +73,7 @@ async def upcoming_events(ctx: RunContext, start: date) -> list[CalendarEvent]:
         try:
             return await p.upcoming(start, days)
         except Exception as e:
-            msg = redact(str(e))
+            msg = redact(f"{type(e).__name__}: {e}")
             log.warning("calendar %s failed: %s", p.name, msg)
             ctx.stats.failures.append(f"calendar {p.name}: {msg}"[:300])
             return []
