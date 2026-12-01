@@ -99,53 +99,102 @@ a:hover {
   color: var(--press);
 }
 
+/* language menu: a native <details> disclosure, no script. The summary shows the
+   current language (code on narrow screens, name on wide ones); the menu lists all */
 .lang {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.75rem;
-  margin: 0;
-  padding: 0;
+  position: relative;
+  font-weight: 600;
+}
+
+.lang summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2rem;
+  padding: 0 0.25rem;
+  color: var(--ink);
+  cursor: pointer;
   list-style: none;
 }
 
-.lang a {
-  color: var(--press);
-  text-decoration: none;
-}
-
-.lang a:hover {
-  color: var(--ink);
-}
-
-.lang [aria-current] {
-  color: var(--ink);
-  font-weight: 600;
-  border-bottom: 2px solid var(--sunrise);
-}
-
-/* each link holds a short code and the full name: wide screens show the
-   name; narrower ones show the code and keep the name for screen readers */
-.lang .code {
+.lang summary::-webkit-details-marker {
   display: none;
 }
 
+.lang summary svg {
+  display: inline-block;
+  flex: none;
+}
+
+.lang[open] .chevron {
+  transform: rotate(180deg);
+}
+
+.lang summary .code {
+  display: none;
+}
+
+.lang ul {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.125rem);
+  z-index: 5;
+  min-width: 11.25rem;
+  margin: 0;
+  padding: 0.375rem 0;
+  list-style: none;
+  background: var(--paper);
+  border-top: 3px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font: 400 0.9375rem/1.3 var(--serif);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.lang li + li a {
+  border-top: 1px solid var(--hair);
+}
+
+.lang ul a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.625rem 0.875rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.lang ul a:hover {
+  color: var(--ember);
+}
+
+.lang ul .code {
+  font: 600 0.6875rem/1.3 var(--sans);
+  letter-spacing: 0.08em;
+  color: var(--press);
+}
+
+.lang ul [aria-current] {
+  font-weight: 600;
+}
+
+.lang ul [aria-current] .code {
+  color: var(--ember);
+}
+
 @media (max-width: 60rem) {
-  .lang .code {
+  .lang summary .code {
     display: inline;
   }
 
-  .lang .name {
+  .lang summary .name {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
-  }
-
-  .lang a {
-    display: inline-block;
-    padding: 0.3rem 0.1rem 0.15rem;
   }
 }
 
@@ -966,11 +1015,7 @@ main {
   }
 
   .topline {
-    justify-content: center;
-  }
-
-  .lang {
-    justify-content: center;
+    justify-content: flex-end;
   }
 
   .sections {

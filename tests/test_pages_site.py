@@ -51,7 +51,7 @@ class Page(HTMLParser):
         self.locale_alternates: list[str] = []
         self.hreflang: dict[str, str] = {}  # <link rel="alternate" hreflang> -> href
         self.links: list[tuple[str, str, str]] = []  # (tag, rel, url)
-        self.switch: dict[str, str] = {}  # hreflang -> href inside ul.lang
+        self.switch: dict[str, str] = {}  # hreflang -> href inside details.lang
         self.scripts: list[str] = []  # src of each <script>, "" if inline
         self.code_blocks = 0
         self._in_title = False
@@ -71,7 +71,7 @@ class Page(HTMLParser):
                 self.meta[key] = a.get("content", "")
         elif tag == "link" and a.get("rel") == "alternate" and a.get("hreflang"):
             self.hreflang[a["hreflang"]] = a.get("href", "")
-        elif tag == "ul" and "lang" in a.get("class", "").split():
+        elif tag == "details" and "lang" in a.get("class", "").split():
             self._in_switch = True
         elif tag == "script":
             self.scripts.append(a.get("src") or "")
@@ -86,7 +86,7 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self._in_title = False
-        elif tag == "ul":
+        elif tag == "details":
             self._in_switch = False
 
     def handle_data(self, data):
@@ -164,16 +164,28 @@ def test_Should_SwitchToTheSamePageInTheOtherLanguage_When_LanguageLinkIsFollowe
 
 SWITCH_LINK = re.compile(
     r'<a href="[^"]*" hreflang="(?P<hreflang>[^"]+)" lang="(?P<lang>[^"]+)"(?P<current> aria-current="true")?>'
+    r'<span class="name">(?P<name>[^<]+)</span>'
+    r'<span class="code" aria-hidden="true">(?P<code>[A-Z]{2})</span></a>'
+)
+SWITCH_SUMMARY = re.compile(
+    r'<summary><svg class="globe"[^>]* aria-hidden="true"[^>]*>.*?</svg>'
+    r'<span class="visually-hidden">(?P<label>[^<]+): </span>'
     r'<span class="code" aria-hidden="true">(?P<code>[A-Z]{2})</span>'
-    r'<span class="name">(?P<name>[^<]+)</span></a>'
+    r'<span class="name">(?P<name>[^<]+)</span>'
+    r'<svg class="chevron"[^>]* aria-hidden="true"[^>]*>.*?</svg></summary>'
 )
 
 
 @pytest.mark.parametrize(("lang", "page"), ALL)
-def test_Should_ShowCodeAndKeepFullNameForScreenReaders_When_LanguageSwitcherRenders(lang, page):
+def test_Should_OpenAMenuOfEveryLanguage_When_LanguageSummaryIsActivated(lang, page):
     html = page_file(lang, page).read_text(encoding="utf-8")
-    block = html.split('<ul class="lang"', 1)[1].split("</ul>", 1)[0]
+    block = html.split('<details class="lang">', 1)[1].split("</details>", 1)[0]
+    summary = SWITCH_SUMMARY.search(block)
+    assert summary, "summary names the current language and hides its icons"
+    assert f'<ul aria-label="{summary["label"]}">' in block
     links = list(SWITCH_LINK.finditer(block))
+    (current,) = [m for m in links if m["current"]]
+    assert (summary["code"], summary["name"]) == (current["code"], current["name"])
     assert [m["hreflang"] for m in links] == list(LANGS)
     for m in links:
         assert m["lang"] == m["hreflang"]
