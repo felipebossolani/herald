@@ -50,11 +50,36 @@ Serif 4 Display Regular (34 px); the headline is Display Semibold at 92 px. All 
 to outlines. Keep its copy free of anything that goes stale, such as a list of languages or a
 source count, and point to `herald.day`, not the repository.
 
-Export it to [`site/social-card.png`](../../site/social-card.png), the `og:image` and
-`twitter:image` of every page on herald.day (for example
+Export it to [`site/social-card.png`](../../site/social-card.png) (for example
 `rsvg-convert -w 1280 social-card.svg -o ../../site/social-card.png`, then `pngquant` and
 `optipng`; keep it under 300 KB). GitHub only accepts PNG/JPG uploads, so upload the same file in
-the repository settings as the social preview.
+the repository settings as the social preview. The site's pages don't use it: each has its own
+Open Graph card.
+
+## Open Graph cards
+
+<img src="../../site/og/en/home.png" alt="Open Graph card of the English home page" width="600">
+
+Every page of herald.day, in every language, has its own 1200 × 630 card (the 1.91:1 Open Graph size
+that Facebook, LinkedIn and WhatsApp expect) in `site/og/<lang>/<page>.png`, for example
+`site/og/pt/story.png`. It follows the social card: the lockup; the page's kicker in Source Serif 4
+Semibold caps (18 px, tracked 2.2 px); the page's `h1` in Display Semibold, as large as fits on
+two lines (92 px down to 64 px, three lines only below that); one short line in Display Regular
+(34 px, at most two lines, clear of the sun); and the footer with `herald.day`. All type is
+outlined.
+
+[`scripts/og-cards.sh`](../../scripts/og-cards.sh) makes them all. It builds a throwaway image
+(librsvg, pngquant, optipng, fontTools, uharfbuzz and Source Serif 4 4.005 pinned by checksum),
+then runs [`scripts/og_cards.py`](../../scripts/og_cards.py), which reads each page's kicker and
+`h1`, sets the card, exports it under 150 KB and points the page's `og:image`, `twitter:image`,
+size and alt tags (and the home pages' JSON-LD `image`) at it. The alt is localized and reads
+the card's headline and line. The short line, the footer and the alt template live in one table
+at the top of `og_cards.py`, with nothing that goes stale.
+
+Run it again whenever a page's kicker or `h1` changes. A new page needs its line in `LINES`; a
+new language also needs `FOOTER` and `ALT`. The script stops before writing anything if a text
+is missing or does not fit. `tests/test_pages_site.py` checks that every page points at its own
+card, 1200 × 630 and under the size cap.
 
 ## Clear space and minimum size
 
@@ -197,4 +222,4 @@ Herald speaks like a good morning editor: brief, factual, calm, a little warm.
 - Project site (`site/`): `favicon.svg` is the tab icon. `favicon.ico` (16, 32 and 48 px),
   `favicon-32.png`, `icon-192.png` and `icon-512.png` are `favicon.svg` exported at those sizes;
   `apple-touch-icon.png` (180 px) is the same drawing on a square tile at 80%, since iOS rounds the
-  corners itself. `social-card.png` is the Open Graph image.
+  corners itself. `og/<lang>/<page>.png` are the Open Graph cards (see above).

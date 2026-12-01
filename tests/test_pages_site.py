@@ -1,7 +1,9 @@
 """The GitHub Pages site under site/: every language, working links, metadata, no tracking."""
 
+import hashlib
 import json
 import re
+import struct
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
@@ -50,6 +52,7 @@ class Page(HTMLParser):
         self.lang = ""
         self.title = ""  # the document title; inline SVGs have <title>s of their own
         self.meta: dict[str, str] = {}
+        self.meta_keys: list[str] = []  # every <meta property|name>, to catch duplicates
         self.locale_alternates: list[str] = []
         self.hreflang: dict[str, str] = {}  # <link rel="alternate" hreflang> -> href
         self.links: list[tuple[str, str, str]] = []  # (tag, rel, url)
@@ -57,12 +60,14 @@ class Page(HTMLParser):
         self.scripts: list[tuple[str, str]] = []  # (src, type) of each <script>
         self.json_ld: list[str] = []  # body of each <script type="application/ld+json">
         self.headings: list[str] = []  # h1..h6 in document order
+        self.h1 = ""
         self.images: list[dict[str, str | None]] = []
         self.code_blocks = 0
         self._in_head = False
         self._in_title = False
         self._in_switch = False
         self._in_json_ld = False
+        self._in_h1 = False
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -74,6 +79,8 @@ class Page(HTMLParser):
             self._in_title = self._in_head
         elif tag == "meta":
             key = a.get("property") or a.get("name")
+            if key:
+                self.meta_keys.append(key)
             if key == "og:locale:alternate":
                 self.locale_alternates.append(a.get("content", ""))
             elif key:
@@ -91,6 +98,7 @@ class Page(HTMLParser):
             self.code_blocks += 1
         elif tag in {"h1", "h2", "h3", "h4", "h5", "h6"}:
             self.headings.append(tag)
+            self._in_h1 = tag == "h1"
         elif tag == "img":
             self.images.append(a)
         if tag == "a" and self._in_switch and a.get("hreflang"):
@@ -108,10 +116,14 @@ class Page(HTMLParser):
             self._in_switch = False
         elif tag == "script":
             self._in_json_ld = False
+        elif tag == "h1":
+            self._in_h1 = False
 
     def handle_data(self, data):
         if self._in_title:
             self.title += data
+        if self._in_h1:
+            self.h1 += data
         if self._in_json_ld:
             self.json_ld[-1] += data
 
@@ -169,7 +181,7 @@ def test_Should_HaveTitleDescriptionAndOpenGraph_When_PageIsShared(lang, page):
     assert sorted(p.locale_alternates) == sorted(v for k, v in LOCALES.items() if k != lang)
     image = p.meta["og:image"]
     assert image.startswith(BASE) and (SITE / image.removeprefix(BASE)).is_file()
-    assert (p.meta["og:image:width"], p.meta["og:image:height"]) == ("1280", "640")
+    assert (p.meta["og:image:width"], p.meta["og:image:height"]) == ("1200", "630")
     assert p.meta["og:image:type"] == "image/png"
     assert p.meta["og:image:alt"].strip()
     assert p.meta["twitter:card"] == "summary_large_image"
@@ -177,6 +189,44 @@ def test_Should_HaveTitleDescriptionAndOpenGraph_When_PageIsShared(lang, page):
     assert p.meta["twitter:description"] == p.meta["og:description"]
     assert p.meta["twitter:image"] == image
     assert p.meta["twitter:image:alt"] == p.meta["og:image:alt"]
+    duplicates = {k for k in p.meta_keys if k != "og:locale:alternate" and p.meta_keys.count(k) > 1}
+    assert not duplicates
+
+
+OG_CARDS = SITE / "og"  # scripts/og-cards.sh: one card per page and language
+OG_CARD_MAX_BYTES = 150_000
+
+
+def card_file(lang: str, page: str) -> Path:
+    return OG_CARDS / lang.split("-")[0] / f"{page.strip('/') or 'home'}.png"
+
+
+@pytest.mark.parametrize(("lang", "page"), ALL)
+def test_Should_ShowItsOwnCard_When_PageIsShared(lang, page):
+    p = parse(page_file(lang, page))
+    card = card_file(lang, page)
+    assert p.meta["og:image"] == BASE + card.relative_to(SITE).as_posix()
+    assert p.meta["twitter:image"] == p.meta["og:image"]
+    data = card.read_bytes()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n" and data[12:16] == b"IHDR"
+    assert struct.unpack(">II", data[16:24]) == (1200, 630)
+    assert len(data) < OG_CARD_MAX_BYTES
+    assert p.h1.strip() in p.meta["og:image:alt"], "the alt reads the card's headline"
+
+
+def test_Should_GiveEveryPageAndLanguageADifferentCard_When_SiteIsShared():
+    pages = {(lang, page): parse(page_file(lang, page)) for lang, page in ALL}
+    assert len({p.meta["og:image"] for p in pages.values()}) == len(ALL)
+    digests = {hashlib.sha256(card_file(lang, page).read_bytes()).digest() for lang, page in ALL}
+    assert len(digests) == len(ALL)
+    for page in PAGES:  # one alt per language, not the English one everywhere
+        assert len({pages[lang, page].meta["og:image:alt"] for lang in LANGS}) == len(LANGS)
+    assert {card_file(lang, page) for lang, page in ALL} == set(OG_CARDS.rglob("*.png"))
+
+
+def test_Should_OfferNoShareCard_When_PageIsNotFound():
+    keys = parse(SITE / "404.html").meta_keys
+    assert not [k for k in keys if k.startswith(("og:", "twitter:"))]
 
 
 @pytest.mark.parametrize(("lang", "page"), ALL)
@@ -204,6 +254,7 @@ def test_Should_DescribeTheSiteAsStructuredData_When_SearchEngineReadsThePage(la
     assert app["codeRepository"] == "https://github.com/felipebossolani/herald"
     assert app["inLanguage"] == list(LANGS)
     assert app["description"] == parse(page_file(lang, page)).meta["description"]
+    assert app["image"] == parse(page_file(lang, page)).meta["og:image"]
     assert nodes["Person"]["name"] == "Felipe Bossolani"
 
 

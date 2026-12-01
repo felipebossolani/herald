@@ -10,6 +10,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
   pages changed on every deploy, so they pick up updates without waiting for a recrawl. The key
   lives in the `INDEXNOW_KEY` repository variable; forks without it skip the ping (#134).
 
+### Fixed
+- Each page of herald.day, in each language, now shares its own 1200 × 630 Open Graph card,
+  with its headline in its language and a localized alt text that describes it, instead of one
+  English 1280 × 640 card for all. `scripts/og-cards.sh` regenerates them (#135).
+
 ## [0.3.3-beta] - 2026-12-01
 
 Patch beta: large runs no longer run out of HTTP connections, and calendars and delivery no
