@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Release checklist · Herald docs</title>
-  <meta name="description" content="Every delivery path is proven on its own before a release that changes it: one channel, a real run, nothing else in the loop. Some paths are covered by…">
+  <meta name="description" content="Every delivery path is proven on its own before a release that changes it: one channel, a real run, nothing else in the loop. Three layers run without…">
   <link rel="canonical" href="https://herald.day/docs/release-checklist/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Herald">
   <meta property="og:title" content="Release checklist · Herald docs">
-  <meta property="og:description" content="Every delivery path is proven on its own before a release that changes it: one channel, a real run, nothing else in the loop. Some paths are covered by…">
+  <meta property="og:description" content="Every delivery path is proven on its own before a release that changes it: one channel, a real run, nothing else in the loop. Three layers run without…">
   <meta property="og:url" content="https://herald.day/docs/release-checklist/">
   <meta property="og:image" content="https://herald.day/og/en/docs.png">
   <meta property="og:image:type" content="image/png">
@@ -19,7 +19,7 @@
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Release checklist · Herald docs">
-  <meta name="twitter:description" content="Every delivery path is proven on its own before a release that changes it: one channel, a real run, nothing else in the loop. Some paths are covered by…">
+  <meta name="twitter:description" content="Every delivery path is proven on its own before a release that changes it: one channel, a real run, nothing else in the loop. Three layers run without…">
   <meta name="twitter:image" content="https://herald.day/og/en/docs.png">
   <meta name="twitter:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
   <meta name="theme-color" content="#f6f1e7">
@@ -149,14 +149,18 @@
 <p>On this page</p>
 <ol>
 <li><a href="#how-each-check-runs">How each check runs</a></li>
+<li><a href="#connector-status">Connector status</a></li>
+<li><a href="#contract-sweep-in-the-test-suite">Contract sweep (in the test suite)</a></li>
 <li><a href="#covered-by-the-local-harness">Covered by the local harness</a></li>
-<li><a href="#needs-the-owners-live-accounts">Needs the owner's live accounts</a></li>
+<li><a href="#live-checks-by-launch-importance">Live checks, by launch importance</a></li>
+<li><a href="#other-release-checks">Other release checks</a></li>
 </ol>
 </nav>
         <div class="doc-body">
 <p>Every delivery path is proven on its own before a release that changes it: one channel, a real
-run, nothing else in the loop. Some paths are covered by the local end-to-end harness; the rest
-need the owner's real accounts. Tracking issue: #21.</p>
+run, nothing else in the loop. Three layers run without any vendor account (the test suite, the
+contract sweep and the local end-to-end harness); what they cannot prove needs the owner's real
+accounts. Tracking issue: #21.</p>
 <h2 id="how-each-check-runs"><a class="anchor" href="#how-each-check-runs">How each check runs</a></h2>
 <p>Every check has two steps:</p>
 <ol>
@@ -172,16 +176,157 @@ under test. Subscribers come from the store, never from samples: run live sends 
 <code>--data-dir</code> so only the configured operator chat (<code>chat_id</code>, <code>room_id</code>, topic) is reached, and
 add a test subscriber there when the channel mails a list (email). Never point a live check at
 the production <code>data/</code>.</p>
-<p>The commands below assume <code>D=&quot;$(mktemp -d)&quot;</code> and the real <code>.env</code> loaded.</p>
+<p>The commands below assume the real <code>.env</code> loaded and a throwaway data directory. The bundled
+sample has 3 stories; for the size checks, copy a long real day in (the run data holds no
+credentials, and <code>subscribers.db</code> stays behind):</p>
+<pre><code class="language-bash">D=&quot;$(mktemp -d)&quot;
+cp -r data/briefings data/herald.db &quot;$D&quot;/   # optional: then add --date YYYY-MM-DD to a send
+</code></pre>
+<h2 id="connector-status"><a class="anchor" href="#connector-status">Connector status</a></h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Connector</th>
+<th>Tests with a fake</th>
+<th>Vendor contract</th>
+<th>Long six-language sweep</th>
+<th>Local end-to-end</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Email over SMTP</td>
+<td><code>test_email.py</code>, <code>test_notify.py</code></td>
+<td>raw headers asserted</td>
+<td>n/a (SMTP)</td>
+<td>Mailpit, six languages</td>
+<td>local e2e pass; fixed #139, #140</td>
+</tr>
+<tr>
+<td>Email through Resend</td>
+<td><code>test_email.py</code> (<code>FakeResend</code>)</td>
+<td><code>resend.json</code></td>
+<td>yes</td>
+<td>none (API only)</td>
+<td>contract-only</td>
+</tr>
+<tr>
+<td>Telegram channel</td>
+<td><code>test_notify.py</code>, <code>test_preview.py</code></td>
+<td><code>telegram.json</code></td>
+<td>yes</td>
+<td>none</td>
+<td>contract-only; live 2026-11-30</td>
+</tr>
+<tr>
+<td>Telegram bot</td>
+<td><code>test_bot.py</code> (<code>FakeBotAPI</code>)</td>
+<td><code>telegram.json</code></td>
+<td>n/a</td>
+<td>none</td>
+<td>contract-only</td>
+</tr>
+<tr>
+<td>WhatsApp Cloud API</td>
+<td><code>test_whatsapp.py</code></td>
+<td><code>whatsapp.json</code></td>
+<td>yes, template and text</td>
+<td>none</td>
+<td>contract-only</td>
+</tr>
+<tr>
+<td>Slack</td>
+<td><code>test_chat.py</code></td>
+<td><code>slack.json</code></td>
+<td>yes</td>
+<td>none</td>
+<td>contract-only; fixed #141</td>
+</tr>
+<tr>
+<td>Discord</td>
+<td><code>test_chat.py</code></td>
+<td><code>discord.json</code></td>
+<td>yes</td>
+<td>none</td>
+<td>contract-only; fixed #141</td>
+</tr>
+<tr>
+<td>Microsoft Teams</td>
+<td><code>test_teams.py</code></td>
+<td><code>teams.json</code></td>
+<td>yes</td>
+<td>none</td>
+<td>contract-only</td>
+</tr>
+<tr>
+<td>Google Chat</td>
+<td><code>test_google_chat.py</code></td>
+<td><code>google_chat.json</code></td>
+<td>yes</td>
+<td>none</td>
+<td>contract-only</td>
+</tr>
+<tr>
+<td>Matrix</td>
+<td><code>test_matrix.py</code></td>
+<td><code>matrix.json</code></td>
+<td>yes</td>
+<td>Conduit: briefing and alert</td>
+<td>local e2e pass</td>
+</tr>
+<tr>
+<td>ntfy</td>
+<td><code>test_push.py</code></td>
+<td><code>ntfy.json</code></td>
+<td>yes</td>
+<td>self-hosted ntfy: briefing, alert, click link</td>
+<td>local e2e pass</td>
+</tr>
+<tr>
+<td>Pushover</td>
+<td><code>test_push.py</code></td>
+<td><code>pushover.json</code></td>
+<td>yes</td>
+<td>none</td>
+<td>contract-only</td>
+</tr>
+<tr>
+<td>Webhook (HMAC, Standard Webhooks, bearer)</td>
+<td><code>test_webhook.py</code>, <code>test_integration_docs.py</code></td>
+<td><code>docs/schemas/herald-event-v1.json</code></td>
+<td>yes, full and with a 64 KiB cap</td>
+<td><code>herald dev sink</code>: briefing, <code>run.failed</code>, wrong credential refused</td>
+<td>local e2e pass</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>&quot;Contract-only&quot; means every request Herald builds is checked against the vendor's documented
+API, but no vendor server has answered it in this release: the live check below is the proof.</p>
+<h2 id="contract-sweep-in-the-test-suite"><a class="anchor" href="#contract-sweep-in-the-test-suite">Contract sweep (in the test suite)</a></h2>
+<p><code>tests/test_connector_contracts.py</code> runs <code>herald notify preview</code> for every vendor channel with a
+long briefing in the six output languages (<code>tests/long_briefing.py</code>: 60 stories in 24 sections
+plus a calendar, 63-72 KB of Markdown per language, built with the real renderer and seeded
+with brackets, <code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code>, a 300-character URL and an emoji). Every recorded request must
+pass the channel's contract in <code>tests/contracts/</code> (or the published event schema) and the
+vendor's size limit, and for the channels that carry the whole briefing the messages of each
+language together must hold all 60 stories. It runs in the Docker gate and in CI.</p>
+<p>What one long language turns into: Telegram 18-21 messages, Discord 37-41, WhatsApp text
+17-19, Matrix 6 events, Teams 4 cards, Google Chat 3-4 messages, Slack 1 message of about
+26 blocks (75 KB), email 1 message (HTML cut to whole sections under 100 KB), push channels and
+the WhatsApp template 1 short message.</p>
 <h2 id="covered-by-the-local-harness"><a class="anchor" href="#covered-by-the-local-harness">Covered by the local harness</a></h2>
 <p><code>scripts/e2e-local.sh &lt;channel|all&gt;</code> starts local stand-ins from <code>docker-compose.e2e.yml</code>
-(Mailpit, a Conduit Matrix homeserver, a self-hosted ntfy server and two <code>herald dev sink</code>
+(Mailpit, a Conduit Matrix homeserver, a self-hosted ntfy server and three <code>herald dev sink</code>
 receivers), then, one channel at a time with a config holding only that notifier
-(<code>scripts/e2e/&lt;channel&gt;.json</code>) and a fresh data volume, runs
-<code>herald notify send --sample</code> in the runtime image and checks the delivery through the
-stand-in's own API. It prints PASS/FAIL per channel and exits non-zero on a failure. It needs
-Docker, <code>curl</code> and <code>openssl</code>, generates fresh webhook secrets per run, opens ports on 127.0.0.1 only and removes everything afterwards
-(<code>E2E_KEEP=1</code> keeps the stand-ins up to look around). It is opt-in and never runs in CI.</p>
+(<code>scripts/e2e/&lt;channel&gt;.json</code>) and a fresh data volume, runs <code>herald notify send --sample</code> (and
+<code>--alert</code> where the channel sends alerts) in the runtime image and checks the delivery through
+the stand-in's own API. It prints PASS/FAIL per channel and exits non-zero on a failure. It needs
+Docker, <code>curl</code> and <code>openssl</code>, generates fresh webhook credentials per run, opens ports on
+127.0.0.1 only and removes everything afterwards (<code>E2E_KEEP=1</code> keeps the stand-ins up to look
+around). It is opt-in and never runs in CI.</p>
 <div class="table-wrap" tabindex="0">
 <table>
 <thead>
@@ -195,27 +340,32 @@ Docker, <code>curl</code> and <code>openssl</code>, generates fresh webhook secr
 <tr>
 <td><code>email</code> (SMTP)</td>
 <td>Mailpit</td>
-<td><code>GET /api/v1/messages</code>: the test subscriber got a <code>Herald …</code> subject</td>
+<td>one subscriber per language: subject in that language, text and HTML parts, <code>&lt;html lang&gt;</code>, a literal <code>List-Unsubscribe: &lt;https://...&gt;</code> and one-click <code>List-Unsubscribe-Post</code> in the raw headers (<code>scripts/e2e/check_email.py</code>)</td>
 </tr>
 <tr>
 <td><code>matrix</code></td>
 <td>Conduit (bot user and room registered by the script)</td>
-<td><code>GET /rooms/{room}/messages</code>: an <code>m.text</code> event with the sample headline</td>
+<td><code>GET /rooms/{room}/messages</code>: <code>m.text</code> with an <code>org.matrix.custom.html</code> <code>formatted_body</code>, the sample headline, then the alert</td>
 </tr>
 <tr>
 <td><code>ntfy</code></td>
 <td>self-hosted ntfy</td>
-<td><code>GET /&lt;topic&gt;/json?poll=1</code>: a message with the top headline</td>
+<td><code>GET /&lt;topic&gt;/json?poll=1</code>: the top headline, the <code>click</code> link to the day's page, then the alert</td>
 </tr>
 <tr>
 <td><code>webhook-hmac</code></td>
 <td><code>herald dev sink --secret</code></td>
-<td>a <code>briefing.published</code> envelope saved by the sink (it answers 401 on a bad signature)</td>
+<td><code>briefing.published</code> and <code>run.failed</code> envelopes saved by the sink, which validates them against the schema; a wrong secret is refused with 401</td>
 </tr>
 <tr>
 <td><code>webhook-standard-webhooks</code></td>
 <td><code>herald dev sink --standard-webhooks-secret</code></td>
 <td>same, with Standard Webhooks signing</td>
+</tr>
+<tr>
+<td><code>webhook-bearer</code></td>
+<td><code>herald dev sink --token</code></td>
+<td>same, with <code>Authorization: Bearer</code></td>
 </tr>
 </tbody>
 </table>
@@ -225,61 +375,116 @@ Docker, <code>curl</code> and <code>openssl</code>, generates fresh webhook secr
 </ul>
 <p>The harness proves Herald's side of each protocol. It does not replace the real-account checks
 below for hosted services (ntfy.sh, a public homeserver, a real SMTP provider).</p>
-<h2 id="needs-the-owners-live-accounts"><a class="anchor" href="#needs-the-owners-live-accounts">Needs the owner's live accounts</a></h2>
+<h2 id="live-checks-by-launch-importance"><a class="anchor" href="#live-checks-by-launch-importance">Live checks, by launch importance</a></h2>
+<p>Each item: what account you need, what to configure, what to run, what to look for. Run the
+preview first; it must print <code>-&gt; ok</code> for every language before anything goes out.</p>
 <ul>
-<li>[x] <strong>Telegram</strong>: validated for 0.1.0-beta on 2026-11-30.<pre><code class="language-bash">uv run herald notify preview --sample --channel telegram
-uv run herald --data-dir &quot;$D&quot; notify send --sample --channel telegram
+<li>[ ] <strong>Email through a real provider</strong> (Resend with a verified domain, or your SMTP provider).
+<ul>
+<li>Account: the provider, a sending (sub)domain with SPF, DKIM and DMARC (<a href="/docs/email/">email.md</a>),
+a Gmail inbox and one more (Outlook or Apple Mail).</li>
+<li>Configure: a config copy with only the <code>email</code> block: <code>transport</code>, <code>from</code> on that domain and
+an <code>https://</code> <code>unsubscribe_base_url</code> you control; <code>RESEND_API_KEY</code> or <code>SMTP_*</code> in <code>.env</code>.</li>
+<li>Run:<pre><code class="language-bash">uv run herald --config config.email.json notify preview --sample --channel email
+uv run herald --config config.email.json --data-dir &quot;$D&quot; subscribers add you@gmail.com --lang pt-BR --confirmed
+uv run herald --config config.email.json --data-dir &quot;$D&quot; notify send --sample --channel email
+uv run herald --config config.email.json --data-dir &quot;$D&quot; notify send --date YYYY-MM-DD --channel email
 </code></pre>
 </li>
-<li>[x] <strong>OpenBot via MCP</strong>: validated for 0.1.0-beta on 2026-11-30 (see
-<a href="/docs/integrations/openbot/">integrations/openbot.md</a>). Re-check: <code>uv run herald-mcp --http</code>, then
-ask the OpenBot agent for <code>herald_briefing</code>.</li>
-<li>[ ] <strong>OpenBot webhook push</strong> (Standard Webhooks), per <a href="/docs/integrations/openbot/">integrations/openbot.md</a>:<pre><code class="language-bash">uv run herald --config config.openbot.json notify preview --sample --channel webhook
-uv run herald --config config.openbot.json --data-dir &quot;$D&quot; notify send --sample --channel webhook
-</code></pre>
+<li>Look for: Gmail's <strong>Unsubscribe</strong> button next to the sender (one-click: pressing it must
+reach your endpoint as a <code>POST</code> with <code>List-Unsubscribe=One-Click</code>); <em>Show original</em> says SPF,
+DKIM and DMARC <code>PASS</code>; on the long day no &quot;[Message clipped]&quot;, and the email ends with the
+&quot;N of M sections (cut to fit the size limit)&quot; note and a link to the full page (with
+<code>site.enabled</code> and <code>site.base_url</code>); light and dark mode both readable. Send once to <a href="https://www.mail-tester.com/">mail-tester.com</a>.</li>
+</ul>
 </li>
-<li>[ ] <strong>Hermes webhook push</strong>, per <a href="/docs/integrations/hermes/">integrations/hermes.md</a> (a config copy
-with only the Hermes webhook):<pre><code class="language-bash">uv run herald --config config.hermes.json notify preview --sample --channel webhook
-uv run herald --config config.hermes.json --data-dir &quot;$D&quot; notify send --sample --channel webhook
+<li>[x] <strong>Telegram channel</strong>: validated for 0.1.0-beta on 2026-11-30. Re-check with a long day:<pre><code class="language-bash">uv run herald --data-dir &quot;$D&quot; notify send --date YYYY-MM-DD --channel telegram
 </code></pre>
+Look for: about 20 messages per language, in order, links as text links, no &quot;can't parse
+entities&quot; error. Telegram allows about 20 messages a minute in a group: in a group chat the
+run waits on <code>retry_after</code> instead of failing.</li>
+<li>[ ] <strong>Telegram bot</strong> (needs a second Telegram account as the subscriber).
+<ul>
+<li>Configure: <code>&quot;subscribers&quot;: true</code> on the <code>telegram</code> block; run <code>uv run herald --data-dir &quot;$D&quot; bot telegram</code> in one terminal.</li>
+<li>Run, from the second account in a private chat: <code>/start</code>, press confirm, <code>/lang en</code>,
+<code>/follow br</code>, <code>/today</code>, <code>/export</code>; then, from your terminal, <code>uv run herald --data-dir &quot;$D&quot; notify send --sample --channel telegram</code>; finally <code>/stop</code>, <code>/start</code> again and <code>/delete</code>.</li>
+<li>Look for: replies in the chosen language; <code>/today</code> arrives whole in several messages; the
+<code>notify send</code> reaches the subscriber in English; <code>uv run herald --data-dir &quot;$D&quot; subscribers list</code> shows the chat after confirm and nothing after <code>/delete</code>.</li>
+</ul>
 </li>
-<li>[ ] <strong>Generic webhook</strong> against a request bin and each remaining recipe in
-<a href="/docs/integrations/">integrations/</a>: same two commands with that recipe's config copy.</li>
-<li>[ ] <strong>WhatsApp</strong> (Cloud API, approved template):<pre><code class="language-bash">uv run herald notify preview --sample --channel whatsapp
+<li>[ ] <strong>WhatsApp</strong> (Cloud API). Start early: template approval takes Meta a while.
+<ul>
+<li>Account: a Meta Business app with WhatsApp, the test number (or a real one) and your phone
+verified as a recipient; a System User token; the <code>herald_daily</code> template approved in
+<code>pt_BR</code> (and <code>en_US</code>) with exactly five variables (<a href="/docs/channels/#whatsapp-official-cloud-api">channels.md</a>).</li>
+<li>Configure: <code>WHATSAPP_PHONE_NUMBER_ID</code>, <code>WHATSAPP_TOKEN</code>, your number in <code>recipients</code>.</li>
+<li>Run:<pre><code class="language-bash">uv run herald notify preview --sample --channel whatsapp
 uv run herald --data-dir &quot;$D&quot; notify send --sample --channel whatsapp
 </code></pre>
 </li>
-<li>[ ] <strong>Slack</strong>:<pre><code class="language-bash">uv run herald notify preview --sample --channel slack
+<li>Look for: the template with the date, the story count and three headlines, in the right
+language. Error 132000 or 132001 means the template's variables or language do not match.
+Then send the bot a message from your phone and, within 24 hours, try <code>&quot;mode&quot;: &quot;text&quot;</code> with
+a long day: about 18 messages, in order.</li>
+</ul>
+</li>
+<li>[ ] <strong>OpenBot webhook push</strong> (Standard Webhooks), per <a href="/docs/integrations/openbot/">integrations/openbot.md</a>:<pre><code class="language-bash">uv run herald --config config.openbot.json notify preview --sample --channel webhook
+uv run herald --config config.openbot.json --data-dir &quot;$D&quot; notify send --sample --channel webhook
+uv run herald --config config.openbot.json --data-dir &quot;$D&quot; notify send --sample --alert --channel webhook
+</code></pre>
+Look for: the routine fires once per event and verifies the signature; a long day stays under
+OpenBot's 64 KiB cap with <code>max_body_bytes</code> (truncated <code>markdown</code> body).</li>
+<li>[x] <strong>OpenBot via MCP</strong>: validated for 0.1.0-beta on 2026-11-30 (see
+<a href="/docs/integrations/openbot/">integrations/openbot.md</a>). Re-check: <code>uv run herald-mcp --http</code>, then
+ask the OpenBot agent for <code>herald_briefing</code>.</li>
+<li>[ ] <strong>Hermes webhook push</strong>, per <a href="/docs/integrations/hermes/">integrations/hermes.md</a>: the same three
+commands with <code>config.hermes.json</code> (a copy with only the Hermes webhook).</li>
+<li>[ ] <strong>Generic webhook</strong> against a request bin and each remaining recipe in
+<a href="/docs/integrations/">integrations/</a>: the same commands with that recipe's config copy.</li>
+<li>[ ] <strong>Slack</strong> (a workspace where you can add an app with an incoming webhook in a test channel).<pre><code class="language-bash">uv run herald notify preview --sample --channel slack
 uv run herald --data-dir &quot;$D&quot; notify send --sample --channel slack
+uv run herald --data-dir &quot;$D&quot; notify send --date YYYY-MM-DD --channel slack
 </code></pre>
-</li>
-<li>[ ] <strong>Discord</strong>:<pre><code class="language-bash">uv run herald notify preview --sample --channel discord
-uv run herald --data-dir &quot;$D&quot; notify send --sample --channel discord
+Look for: one message per language with bold section titles and links as labels. The long day
+is the open question: Slack documents 3,000 characters per block and 50 blocks per message,
+but no total size, and a long day is one message of about 26 blocks. If Slack answers
+<code>invalid_blocks</code>, <code>msg_too_long</code> or similar, open an issue with the reply.</li>
+<li>[ ] <strong>Discord</strong> (a test server where you can create a channel webhook).<pre><code class="language-bash">uv run herald notify preview --sample --channel discord
+uv run herald --data-dir &quot;$D&quot; notify send --date YYYY-MM-DD --channel discord
 </code></pre>
-</li>
-<li>[ ] <strong>Microsoft Teams</strong> (Workflows webhook):<pre><code class="language-bash">uv run herald notify preview --sample --channel teams
-uv run herald --data-dir &quot;$D&quot; notify send --sample --channel teams
+Look for: 20 to 40 messages per language, in order, without link previews and without
+pinging anyone; <code>-&gt; ok</code> even when Discord rate-limits (the run pauses and resends).</li>
+<li>[ ] <strong>Microsoft Teams</strong> (a team where you can add the &quot;Post to a channel when a webhook
+request is received&quot; workflow).<pre><code class="language-bash">uv run herald notify preview --sample --channel teams
+uv run herald --data-dir &quot;$D&quot; notify send --date YYYY-MM-DD --channel teams
 </code></pre>
-</li>
-<li>[ ] <strong>Google Chat</strong> (space webhook):<pre><code class="language-bash">uv run herald notify preview --sample --channel google_chat
-uv run herald --data-dir &quot;$D&quot; notify send --sample --channel google_chat
+Look for: a few cards in order with bold section titles and working links; the flow's run
+history shows every run succeeded.</li>
+<li>[ ] <strong>Google Chat</strong> (a Google Workspace account whose admin allows webhooks, and a space).<pre><code class="language-bash">uv run herald notify preview --sample --channel google_chat
+uv run herald --data-dir &quot;$D&quot; notify send --date YYYY-MM-DD --channel google_chat
+uv run herald --data-dir &quot;$D&quot; notify send --sample --alert --channel google_chat
 </code></pre>
-</li>
-<li>[ ] <strong>Pushover</strong>:<pre><code class="language-bash">uv run herald notify preview --sample --channel pushover
+Look for: every message of the day, and the alert, in one thread <code>herald-&lt;date&gt;</code>; cards with
+section titles and links.</li>
+<li>[ ] <strong>ntfy on ntfy.sh</strong> (the ntfy app on your phone, subscribed to a long random topic).<pre><code class="language-bash">uv run herald --data-dir &quot;$D&quot; notify send --sample --channel ntfy
+uv run herald --data-dir &quot;$D&quot; notify send --sample --alert --channel ntfy
+</code></pre>
+Look for: the push with the date, story count and three headlines; with <code>site.base_url</code>,
+tapping it opens the day's page; the alert arrives with high priority.</li>
+<li>[ ] <strong>Pushover</strong> (an application token and your user key).<pre><code class="language-bash">uv run herald notify preview --sample --channel pushover
 uv run herald --data-dir &quot;$D&quot; notify send --sample --channel pushover
 </code></pre>
-</li>
-<li>[ ] <strong>Email through Resend</strong> (config copy with <code>&quot;transport&quot;: &quot;resend&quot;</code> and a verified domain):<pre><code class="language-bash">uv run herald --config config.resend.json notify preview --sample --channel email
-uv run herald --config config.resend.json --data-dir &quot;$D&quot; subscribers add you@your-domain --lang pt-BR --confirmed
-uv run herald --config config.resend.json --data-dir &quot;$D&quot; notify send --sample --channel email
+Look for: the same short push, the page link (with <code>site.base_url</code>), the alert at high
+priority with <code>--alert</code>.</li>
+<li>[ ] <strong>Matrix on a public homeserver</strong> (a bot account and an unencrypted room it has joined).<pre><code class="language-bash">uv run herald --data-dir &quot;$D&quot; notify send --date YYYY-MM-DD --channel matrix
 </code></pre>
-Also send once to <a href="https://www.mail-tester.com/">mail-tester.com</a> (see <a href="/docs/email/">email.md</a>).</li>
-<li>[ ] <strong>Matrix and ntfy on hosted services</strong> (a public homeserver, ntfy.sh): same commands with
-<code>--channel matrix</code> and <code>--channel ntfy</code>.</li>
+Look for: Element renders headings, bold and links; a long day is about 6 events, in order.</li>
+</ul>
+<h2 id="other-release-checks"><a class="anchor" href="#other-release-checks">Other release checks</a></h2>
+<ul>
 <li>[ ] <strong>Static site and feeds on GitHub Pages</strong>: the <code>pages</code> workflow publishes; open the day's
 page and validate the RSS, Atom and JSON Feed URLs.</li>
-<li>[ ] <strong>Failure alert, forced.</strong> First per channel, then a real failed run:<pre><code class="language-bash">uv run herald notify preview --sample --alert
-uv run herald --data-dir &quot;$D&quot; notify send --sample --alert --channel telegram
+<li>[ ] <strong>Failure alert, forced.</strong> First per channel (<code>--alert</code> above), then a real failed run:<pre><code class="language-bash">uv run herald notify preview --sample --alert
 # a real failure: an invalid AI key makes scoring fail and the run sends the alert
 ANTHROPIC_API_KEY=invalid HERALD_AI_PROVIDER=anthropic uv run herald --data-dir &quot;$D&quot; run --hours 6
 </code></pre>

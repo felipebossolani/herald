@@ -576,7 +576,10 @@ connection, the network open, and only the outcome of each delivery printed (exi
 fails). <code>--sample</code> then swaps only the briefing; subscribers always come from the read-only
 copy of the store, so a live send never mails a made-up address. It backs the local
 end-to-end harness (<code>scripts/e2e-local.sh</code> with <code>docker-compose.e2e.yml</code>: Mailpit, Conduit,
-ntfy and <code>herald dev sink</code>, one channel per config) and <code>docs/release-checklist.md</code>.</li>
+ntfy and <code>herald dev sink</code>, one channel per config) and <code>docs/release-checklist.md</code>. The
+offline preview backs the contract sweep (<code>tests/test_connector_contracts.py</code>): every vendor
+channel previews a long six-language briefing and each recorded request is checked against
+the vendor contract in <code>tests/contracts/</code>.</li>
 <li>Source health (<code>health.py</code>, <code>herald sources health</code>) reads per-source outcomes from the
 stored runs: dead = an error in each of the last 5 runs, flaky = some errors, silent = never
 any items. The run report adds a <code>health</code> line naming dead sources; <code>--apply</code> marks them

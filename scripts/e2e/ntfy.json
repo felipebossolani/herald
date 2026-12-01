@@ -1,5 +1,6 @@
 {
   "data_dir": "/app/data",
+  "site": { "base_url": "https://example.com/herald/" },
   "notifiers": [
     {
       "type": "ntfy",

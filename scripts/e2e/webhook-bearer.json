@@ -1,0 +1,13 @@
+{
+  "data_dir": "/app/data",
+  "notifiers": [
+    {
+      "type": "webhook",
+      "enabled": true,
+      "name": "e2e-bearer",
+      "languages": ["pt-BR"],
+      "url": "http://sink-bearer:8787/",
+      "auth": { "type": "bearer", "token": "${E2E_BEARER_TOKEN}" }
+    }
+  ]
+}

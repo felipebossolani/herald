@@ -50,12 +50,19 @@ The conventions and how to triage a false positive are in
 
 `scripts/e2e-local.sh <channel|all>` starts local stand-ins from
 `docker-compose.e2e.yml` (Mailpit, a Conduit Matrix homeserver, a self-hosted ntfy server and
-`herald dev sink` with HMAC and Standard Webhooks secrets). For each channel (`email`, `matrix`,
-`ntfy`, `webhook-hmac`, `webhook-standard-webhooks`) it runs `herald notify send --sample` with
-only that notifier enabled, checks the delivery through the stand-in's API and prints PASS or
-FAIL. It needs Docker, `curl` and `openssl`, binds to 127.0.0.1 only, cleans up after itself and never runs
-in CI. Channels that need real accounts are listed in
-[`docs/release-checklist.md`](release-checklist.md).
+`herald dev sink` with HMAC, Standard Webhooks and bearer credentials). For each channel
+(`email`, `matrix`, `ntfy`, `webhook-hmac`, `webhook-standard-webhooks`, `webhook-bearer`) it runs
+`herald notify send --sample`, plus `--alert` where the channel sends alerts, with only that
+notifier enabled, checks the delivery through the stand-in's API and prints PASS or FAIL. Email
+goes to one subscriber per output language; webhooks also prove the sink refuses a wrong
+credential. It needs Docker, `curl` and `openssl`, binds to 127.0.0.1 only, cleans up after
+itself and never runs in CI.
+
+Vendors without a self-hostable stand-in are covered in the test suite instead:
+`tests/test_connector_contracts.py` runs `herald notify preview` for each of them with a long
+six-language briefing and checks every request against the vendor contract in
+`tests/contracts/` and its size limits. What each connector has, and the live checks that need
+real accounts, are in [`docs/release-checklist.md`](release-checklist.md).
 
 ## The docs site
 
