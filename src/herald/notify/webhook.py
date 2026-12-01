@@ -378,7 +378,7 @@ class WebhookNotifier(Notifier):
         self, url: str, body: bytes, headers: dict[str, str], signer: Signer | None, eid: str
     ) -> DeliveryResult:
         timeout = float(self.conf.get("timeout_s", DEFAULT_TIMEOUT_S))
-        client = self.ctx.fetcher.client
+        client = self.ctx.http.client
         last = ""
         for attempt in range(MAX_RETRIES + 1):
             if signer:  # fresh timestamp per attempt

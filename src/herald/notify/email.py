@@ -212,7 +212,7 @@ class EmailNotifier(Notifier):
             return DeliveryResult(self.type, True, "no active subscribers for this language")
         messages = [self.build(briefing, email, token) for email, token in recipients]
         if self.transport == "resend":
-            outcomes = await self._resend_all(messages, self.ctx.fetcher.client)
+            outcomes = await self._resend_all(messages, self.ctx.http.client)
         else:
             outcomes = await asyncio.to_thread(self._smtp_all, messages)
         return self._report(outcomes)
@@ -294,7 +294,7 @@ class EmailNotifier(Notifier):
         first response instead of sending the email again.
         """
         api_key = require(self.conf.get("api_key"), "email api_key")
-        ua = self.ctx.fetcher.user_agent if self.ctx else DEFAULT_USER_AGENT
+        ua = self.ctx.http.user_agent if self.ctx else DEFAULT_USER_AGENT
         headers = {
             "Authorization": f"Bearer {api_key}",
             "Idempotency-Key": idempotency_key(payload, nonce),

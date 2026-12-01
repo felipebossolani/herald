@@ -159,7 +159,7 @@ class TelegramNotifier(Notifier):
 
     def _api(self) -> TelegramAPI:
         token = require(self.conf.get("bot_token"), "telegram bot_token")
-        return TelegramAPI(self.ctx.fetcher.client, token)
+        return TelegramAPI(self.ctx.http.client, token)
 
     def _chat_id(self) -> str | None:
         if self.subscribers_mode:

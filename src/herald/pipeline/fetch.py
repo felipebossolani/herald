@@ -1,4 +1,4 @@
-"""Stage 1: fetch every selected source concurrently; failures are isolated."""
+"""Stage 1: fetch the selected sources with bounded concurrency; failures are isolated."""
 
 from __future__ import annotations
 
@@ -30,12 +30,13 @@ async def fetch_one(ctx: RunContext, spec: SourceSpec) -> tuple[list[Item], Sour
             return [], SourceOutcome(
                 source_id=spec.id, status="skipped", error=redact(str(e))[:300]
             )
-        log.warning("source %s failed: %s", spec.id, redact(str(e)))
+        error = redact(f"{type(e).__name__}: {e}")
+        log.warning("source %s failed: %s", spec.id, error)
         return [], SourceOutcome(
             source_id=spec.id,
             status="error",
             latency_ms=int((time.monotonic() - start) * 1000),
-            error=redact(f"{type(e).__name__}: {e}")[:300],
+            error=error[:300],
         )
     for it in items:
         it.meta.setdefault("route", spec.route)
@@ -48,7 +49,15 @@ async def fetch_one(ctx: RunContext, spec: SourceSpec) -> tuple[list[Item], Sour
 
 
 async def fetch_all(ctx: RunContext, specs: list[SourceSpec]) -> list[Item]:
-    results = await asyncio.gather(*(fetch_one(ctx, s) for s in specs))
+    # bounded so ~1300 sources never queue in the connection pool; a source's timeout
+    # starts only once it has a slot
+    sem = asyncio.Semaphore(ctx.fetcher.limits.max_concurrency)
+
+    async def one(spec: SourceSpec) -> tuple[list[Item], SourceOutcome]:
+        async with sem:
+            return await fetch_one(ctx, spec)
+
+    results = await asyncio.gather(*(one(s) for s in specs))
     items: list[Item] = []
     for got, outcome in results:
         items += got

@@ -197,7 +197,7 @@ class WhatsAppNotifier(Notifier):
         for attempt in range(1, MAX_ATTEMPTS + 1):
             delay = float(2 ** (attempt - 1))
             try:
-                resp = await self.ctx.fetcher.client.post(
+                resp = await self.ctx.http.client.post(
                     url, json=payload, headers=headers, follow_redirects=False
                 )
             except (httpx.ConnectError, httpx.ConnectTimeout) as e:

@@ -34,6 +34,13 @@ class RunContext:
     dry_run: bool = False
     vectors: dict[str, np.ndarray] = field(default_factory=dict)  # item id -> embedding
     profile_vectors: dict[str, np.ndarray] = field(default_factory=dict)
+    # calendars and notifiers: their own connection pool, so a heavy fetch never starves
+    # delivery; defaults to `fetcher` when the caller builds a single one (tests, preview)
+    http: Fetcher = None  # type: ignore[assignment]
+
+    def __post_init__(self) -> None:
+        if self.http is None:
+            self.http = self.fetcher
 
     @property
     def scoring_enabled(self) -> bool:

@@ -17,7 +17,7 @@ def _json(payload: dict) -> bytes:
 async def _post(
     notifier: Notifier, url: str, body: bytes, headers: dict | None = None
 ) -> str | None:
-    resp = await notifier.ctx.fetcher.client.post(
+    resp = await notifier.ctx.http.client.post(
         url, content=body, headers={"Content-Type": "application/json", **(headers or {})}
     )
     if resp.status_code >= 300:
