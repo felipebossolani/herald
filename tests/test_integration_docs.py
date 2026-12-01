@@ -134,5 +134,5 @@ def test_Should_LinkEveryRecipe_When_IndexAndReadmesAreRead():
     index = (DOCS / "README.md").read_text(encoding="utf-8")
     for path in RECIPES:
         assert f"]({path.name})" in index, f"{path.name} missing from the index"
-    for readme in ("README.md", "README.pt-BR.md"):
+    for readme in sorted(p.name for p in ROOT.glob("README*.md")):
         assert "docs/integrations/README.md" in (ROOT / readme).read_text(encoding="utf-8")
