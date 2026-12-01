@@ -50,7 +50,7 @@ Design details: [`docs/architecture.md`](architecture.md) · Source status:
 
 Tagged releases publish a ready image, `ghcr.io/felipebossolani/herald`. Herald is in beta:
 `:beta` is the newest beta release, and every version also has its own tag, such as
-`:0.3.1-beta` (`:latest` arrives with the first stable release). Nothing to install but Docker:
+`:0.3.2-beta` (`:latest` arrives with the first stable release). Nothing to install but Docker:
 
 ```bash
 mkdir -p herald/data && cd herald
