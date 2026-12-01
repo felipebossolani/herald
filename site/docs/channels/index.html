@@ -565,8 +565,11 @@ DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/...
 </ol>
 <p>Slack gets Slack-formatted sections, split under its 3,000-character block limit. Discord renders
 the Markdown as is, split under its 2,000-character message limit, with link previews suppressed
-so a briefing does not turn into a wall of embeds. Both get run-failure alerts by default
-(<code>&quot;alerts&quot;: false</code> turns them off).</p>
+so a briefing does not turn into a wall of embeds and with mentions turned off, so text from a
+feed never pings anyone. A long briefing is 20 to 40 Discord messages: when either service
+answers &quot;too many requests&quot;, Herald waits the time it asks for (up to a minute) and sends the
+same message again, up to three tries. Both get run-failure alerts by default (<code>&quot;alerts&quot;: false</code>
+turns them off).</p>
 <h2 id="microsoft-teams-workflows-webhook"><a class="anchor" href="#microsoft-teams-workflows-webhook">Microsoft Teams (Workflows webhook)</a></h2>
 <p>Herald posts Adaptive Cards to a Teams channel through a Workflows (Power Automate) webhook. The
 old Office 365 connector webhooks (<code>*.webhook.office.com</code>, MessageCard) were retired by Microsoft

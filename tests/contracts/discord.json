@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/felipebossolani/herald/tests/contracts/discord.json",
+  "$comment": "JSON body of POST https://discord.com/api/webhooks/{webhook.id}/{webhook.token} (Execute Webhook). Sources: https://docs.discord.com/developers/resources/webhook#execute-webhook (content 'up to 2000 characters'; one of content, embeds, components, files or poll is required; only SUPPRESS_EMBEDS (1 << 2), SUPPRESS_NOTIFICATIONS (1 << 12) and IS_COMPONENTS_V2 (1 << 15) can be set in flags, and IS_COMPONENTS_V2 with content is a 400; the answer is 204 No Content without ?wait=true) ; https://docs.discord.com/developers/resources/message#allowed-mentions-object (parse: roles, users, everyone; webhooks parse user mentions when allowed_mentions is absent) ; https://docs.discord.com/developers/topics/rate-limits (HTTP 429 with a Retry-After header and a retry_after float in the body; wait before retrying). Herald sends plain content with embeds suppressed and no mentions.",
+  "type": "object",
+  "required": ["content", "allowed_mentions"],
+  "additionalProperties": false,
+  "properties": {
+    "content": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "flags": {
+      "$comment": "SUPPRESS_EMBEDS and SUPPRESS_NOTIFICATIONS combinations only.",
+      "enum": [0, 4, 4096, 4100]
+    },
+    "allowed_mentions": {
+      "type": "object",
+      "required": ["parse"],
+      "additionalProperties": false,
+      "properties": {
+        "parse": {
+          "type": "array",
+          "maxItems": 0,
+          "$comment": "Herald relays third-party text: it never lets it mention anyone."
+        }
+      }
+    }
+  }
+}
