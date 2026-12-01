@@ -133,7 +133,7 @@ retail sales.
 | `czso` | Czech Statistical Office | [News releases calendar](https://csu.gov.cz/kalendar-vsech-produktu-csu-v-ical) (iCalendar, English titles) |
 
 No provider exists yet for these offices: no official, keyless machine-readable release
-calendar that robots.txt allows was found (their calendars are web pages or PDFs):
+calendar that robots.txt allows has been found for them:
 
 - ABS (Australia), Stats NZ, INEGI (Mexico, yearly PDF), INE Chile, DANE (Colombia), INEI (Peru);
 - SCB (Sweden), SSB (Norway), Swiss FSO, GUS (Poland), KSH (Hungary), INS (Romania);
