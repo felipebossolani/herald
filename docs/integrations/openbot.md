@@ -1,5 +1,7 @@
 # OpenBot
 
+<!-- description: Connect Herald to OpenBot: an agent with Herald's MCP tools, a daily delivery routine, and a signed webhook event each time a briefing is published. -->
+
 Status: **MCP verified** (2026-11-29, OpenBot v0.81.1, streamable HTTP with a bearer header).
 Webhook push: **documented** (Standard Webhooks signing; follows the official docs, not yet run
 against a real install).

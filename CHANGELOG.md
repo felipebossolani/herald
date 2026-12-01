@@ -9,6 +9,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - The project site tells the IndexNow search engines (Bing, Yandex, Seznam, Naver...) which
   pages changed on every deploy, so they pick up updates without waiting for a recrawl. The key
   lives in the `INDEXNOW_KEY` repository variable; forks without it skip the ping (#134).
+- The reference documentation is published at https://herald.day/docs/: every guide in `docs/`
+  rendered to a page with the site's look, a sidebar of all guides, a table of contents, heading
+  anchors that match GitHub's, previous/next links and an "Edit on GitHub" link. No JavaScript
+  besides the copy button. The site's section menu links it in every language (#137).
 
 ### Fixed
 - Each page of herald.day, in each language, now shares its own 1200 × 630 Open Graph card,

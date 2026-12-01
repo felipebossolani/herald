@@ -1,5 +1,7 @@
 # n8n
 
+<!-- description: Connect Herald to n8n: start a workflow with the full briefing as JSON each time Herald publishes, or give an n8n AI Agent Herald's MCP tools. -->
+
 Status: **documented** (follows the official docs; not yet run against a real install).
 
 Official docs used:

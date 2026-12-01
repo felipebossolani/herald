@@ -15,6 +15,7 @@
   <a href="https://github.com/felipebossolani/herald/pkgs/container/herald"><img src="https://img.shields.io/badge/image-ghcr.io-1a1a1a?logo=docker&logoColor=white" alt="Immagine Docker su GHCR"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1a1a1a" alt="Licenza MIT"></a>
   <a href="https://herald.day/it/"><img src="https://img.shields.io/badge/site-herald.day-e2572b" alt="Sito"></a>
+  <a href="https://herald.day/docs/"><img src="https://img.shields.io/badge/docs-herald.day%2Fdocs-1a1a1a" alt="Documentazione"></a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <b>Italiano</b> · <a href="README.de.md">Deutsch</a></p>
@@ -115,7 +116,7 @@ codice sorgente con uv (vedi [Getting started](docs/getting-started.md#install-f
 
 ## Prossimi passi
 
-La documentazione di riferimento è in `docs/`, in inglese.
+La documentazione di riferimento è pubblicata su **[herald.day/docs](https://herald.day/docs/)** e si trova in `docs/`, in inglese.
 
 | Guida | Cosa contiene |
 |---|---|

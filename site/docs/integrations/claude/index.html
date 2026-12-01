@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Desktop and Claude Code · Herald docs</title>
+  <meta name="description" content="Use Herald from Claude Desktop and Claude Code: ask about today&#x27;s briefing over MCP, and start a Claude Code routine each time a briefing is published.">
+  <link rel="canonical" href="https://herald.day/docs/integrations/claude/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Claude Desktop and Claude Code · Herald docs">
+  <meta property="og:description" content="Use Herald from Claude Desktop and Claude Code: ask about today&#x27;s briefing over MCP, and start a Claude Code routine each time a briefing is published.">
+  <meta property="og:url" content="https://herald.day/docs/integrations/claude/">
+  <meta property="og:image" content="https://herald.day/og/en/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Desktop and Claude Code · Herald docs">
+  <meta name="twitter:description" content="Use Herald from Claude Desktop and Claude Code: ask about today&#x27;s briefing over MCP, and start a Claude Code routine each time a briefing is published.">
+  <meta name="twitter:image" content="https://herald.day/og/en/docs.png">
+  <meta name="twitter:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/copy.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://herald.day/docs/"}, {"@type": "ListItem", "position": 3, "name": "Agent platform recipes", "item": "https://herald.day/docs/integrations/"}, {"@type": "ListItem", "position": 4, "name": "Claude Desktop and Code", "item": "https://herald.day/docs/integrations/claude/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentation · English only · Open source</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Language: </span><span class="code" aria-hidden="true">EN</span><span class="name">English</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Language">
+          <li><a href="/docs/integrations/claude/" hreflang="en" lang="en" aria-current="true"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Sections">
+      <ul class="sections">
+      <li><a href="/">Home</a></li>
+      <li><a href="/story/">The story</a></li>
+      <li><a href="/how-it-works/">How it works</a></li>
+      <li><a href="/get-started/">Get started</a></li>
+      <li><a href="/docs/" aria-current="page">Docs</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>All docs <span>Claude Desktop and Code</span></summary>
+        <nav aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/">Configuration</a></li>
+<li><a href="/docs/providers/">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/">Channels</a></li>
+<li><a href="/docs/email/">Email deliverability</a></li>
+<li><a href="/docs/webhooks/">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/" aria-current="page">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/">Privacy and LGPD</a></li>
+<li><a href="/docs/development/">Development</a></li>
+<li><a href="/docs/release-checklist/">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/">Configuration</a></li>
+<li><a href="/docs/providers/">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/">Channels</a></li>
+<li><a href="/docs/email/">Email deliverability</a></li>
+<li><a href="/docs/webhooks/">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/" aria-current="page">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/">Privacy and LGPD</a></li>
+<li><a href="/docs/development/">Development</a></li>
+<li><a href="/docs/release-checklist/">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Agents</p>
+<h1 id="claude-desktop-and-claude-code">Claude Desktop and Claude Code</h1>
+        </header>
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#what-you-get">What you get</a></li>
+<li><a href="#pull-mcp">Pull: MCP</a>
+<ol>
+<li><a href="#claude-code">Claude Code</a></li>
+<li><a href="#claude-desktop">Claude Desktop</a></li>
+</ol></li>
+<li><a href="#push-webhook-claude-code-routine">Push: webhook (Claude Code routine)</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#testing-without-claude">Testing without Claude</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>Status: <strong>documented</strong> (follows the official docs; not yet run end to end).</p>
+<p>Official docs used:
+<a href="https://code.claude.com/docs/en/mcp">Claude Code MCP</a>,
+<a href="https://code.claude.com/docs/en/permissions">Claude Code permissions</a>,
+<a href="https://code.claude.com/docs/en/routines">Claude Code routines</a>,
+<a href="https://code.claude.com/docs/en/channels">Claude Code channels</a>,
+<a href="https://modelcontextprotocol.io/docs/develop/connect-local-servers">connect local servers (Claude Desktop)</a>,
+<a href="https://claude.com/docs/connectors/custom/remote-mcp">custom remote connectors</a>,
+<a href="https://github.com/geelen/mcp-remote"><code>mcp-remote</code></a>.</p>
+<h2 id="what-you-get"><a class="anchor" href="#what-you-get">What you get</a></h2>
+<ul>
+<li><strong>Pull (both):</strong> ask Claude about today's briefing, one category of it or past stories, and
+change what you follow.</li>
+<li><strong>Push (Claude Code):</strong> Herald fires a Claude Code routine through its API trigger when a
+briefing is published; the routine starts a cloud session with the briefing in its input.
+Claude Desktop has no inbound webhook.</li>
+</ul>
+<h2 id="pull-mcp"><a class="anchor" href="#pull-mcp">Pull: MCP</a></h2>
+<h3 id="claude-code"><a class="anchor" href="#claude-code">Claude Code</a></h3>
+<p><strong>Same machine (stdio):</strong></p>
+<pre><code class="language-bash">claude mcp add --transport stdio --env HERALD_CONFIG=/path/to/herald/config.json herald -- /path/to/herald/.venv/bin/herald-mcp
+</code></pre>
+<p>Keep an option such as <code>--transport stdio</code> between <code>--env</code> and the name: <code>--env</code> takes several
+<code>KEY=value</code> pairs and would read the name as another one.</p>
+<p><strong>Another machine (streamable HTTP).</strong> Run <code>uv run herald-mcp --http</code> next to Herald (see the
+<a href="/docs/integrations/#common-ground">index</a>), then:</p>
+<pre><code class="language-bash">claude mcp add --transport http herald https://herald.example.com/mcp --header &quot;Authorization: Bearer $HERALD_MCP_TOKEN&quot;
+</code></pre>
+<p>To share the server with a repository instead, use <code>.mcp.json</code> in its root (<code>--scope project</code>);
+Claude Code expands <code>${HERALD_MCP_TOKEN}</code> from the environment:</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;herald&quot;: {
+      &quot;type&quot;: &quot;http&quot;,
+      &quot;url&quot;: &quot;https://herald.example.com/mcp&quot;,
+      &quot;headers&quot;: { &quot;Authorization&quot;: &quot;Bearer ${HERALD_MCP_TOKEN}&quot; }
+    }
+  }
+}
+</code></pre>
+<p><strong>Tools to allow.</strong> Pre-approve the read-only tools in <code>.claude/settings.json</code>; Claude Code still
+asks before <code>herald_follow</code> / <code>herald_unfollow</code>:</p>
+<pre><code class="language-json">{
+  &quot;permissions&quot;: {
+    &quot;allow&quot;: [
+      &quot;mcp__herald__herald_briefing&quot;,
+      &quot;mcp__herald__herald_categories&quot;,
+      &quot;mcp__herald__herald_history_search&quot;
+    ]
+  }
+}
+</code></pre>
+<h3 id="claude-desktop"><a class="anchor" href="#claude-desktop">Claude Desktop</a></h3>
+<p>Edit <code>claude_desktop_config.json</code> (macOS: <code>~/Library/Application Support/Claude/</code>, Windows:
+<code>%APPDATA%\Claude\</code>) and restart Desktop completely.</p>
+<p><strong>Same machine (stdio):</strong></p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;herald&quot;: {
+      &quot;command&quot;: &quot;/path/to/herald/.venv/bin/herald-mcp&quot;,
+      &quot;env&quot;: { &quot;HERALD_CONFIG&quot;: &quot;/path/to/herald/config.json&quot; }
+    }
+  }
+}
+</code></pre>
+<p><strong>Another machine.</strong> A custom connector (Settings &gt; Connectors) needs a public HTTPS URL, and
+static request headers there are a beta that not every organization has. The portable way is the
+<code>mcp-remote</code> bridge, which Desktop runs over stdio and which adds the bearer header:</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;herald&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;mcp-remote&quot;, &quot;https://herald.example.com/mcp&quot;, &quot;--header&quot;, &quot;Authorization:${HERALD_AUTH}&quot;],
+      &quot;env&quot;: { &quot;HERALD_AUTH&quot;: &quot;Bearer &lt;HERALD_MCP_TOKEN&gt;&quot; }
+    }
+  }
+}
+</code></pre>
+<p>(Writing the header without a space after <code>:</code> and keeping <code>Bearer ...</code> in the variable avoids an
+argument-escaping bug on Windows.) Desktop asks before each tool call; there is no per-tool
+allow list in the file.</p>
+<h2 id="push-webhook-claude-code-routine"><a class="anchor" href="#push-webhook-claude-code-routine">Push: webhook (Claude Code routine)</a></h2>
+<p><strong>1. Create the routine</strong> on the web (see <a href="https://code.claude.com/docs/en/routines">routines</a>),
+with a prompt that says to act on the input, for example: &quot;The input is today's Herald briefing.
+Pick the five items that matter most for me, one line each, with links.&quot; Add an <strong>API trigger</strong>:
+it shows the routine's URL (<code>https://api.anthropic.com/v1/claude_code/routines/trig_.../fire</code>)
+and a token, once. The token belongs to that routine only; it is not your Claude login.</p>
+<p><strong>2. Point Herald at it.</strong> The trigger takes <code>{&quot;text&quot;: ...}</code> with bearer auth and two Anthropic
+headers. In Herald's <code>.env</code>: <code>CLAUDE_ROUTINE_URL</code> (the <code>/fire</code> URL) and <code>CLAUDE_ROUTINE_TOKEN</code>.</p>
+<!-- herald-config -->
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;webhook&quot;,
+  &quot;enabled&quot;: true,
+  &quot;name&quot;: &quot;claude-routine&quot;,
+  &quot;languages&quot;: [&quot;en&quot;],
+  &quot;url&quot;: &quot;${CLAUDE_ROUTINE_URL}&quot;,
+  &quot;auth&quot;: { &quot;type&quot;: &quot;bearer&quot;, &quot;token&quot;: &quot;${CLAUDE_ROUTINE_TOKEN}&quot; },
+  &quot;headers&quot;: {
+    &quot;anthropic-beta&quot;: &quot;experimental-cc-routine-2026-04-01&quot;,
+    &quot;anthropic-version&quot;: &quot;2023-06-01&quot;
+  },
+  &quot;events&quot;: [&quot;briefing.published&quot;],
+  &quot;template&quot;: &quot;{\&quot;text\&quot;: \&quot;$title ($count stories)\\n\\n$markdown\&quot;}&quot;
+}
+</code></pre>
+<p>The beta header value comes from the routines docs at the time of writing; if the trigger starts
+answering 400, check the docs for the current value. Every delivery starts a new cloud session,
+and Herald retries on 5xx and 429, so a retried delivery can start a second session.</p>
+<p><strong>Alternative: channels.</strong> Claude Code channels (a research preview) push events into an open
+interactive session through a local MCP server; the docs include a webhook receiver example. It
+only works while that session is open, so a routine fits a daily briefing better.</p>
+<h2 id="troubleshooting"><a class="anchor" href="#troubleshooting">Troubleshooting</a></h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>claude mcp list</code> shows herald as failed</td>
+<td>wrong path to <code>herald-mcp</code>, or (HTTP) the server is not running or the URL does not end in <code>/mcp</code></td>
+</tr>
+<tr>
+<td>401 from <code>herald-mcp --http</code></td>
+<td>the bearer differs from Herald's <code>HERALD_MCP_TOKEN</code>; in <code>.mcp.json</code> use your own variable name, since Claude Code blanks some credential variables (such as <code>ANTHROPIC_API_KEY</code>) in remote headers</td>
+</tr>
+<tr>
+<td>Desktop shows no Herald tools</td>
+<td>config edited but Desktop not fully restarted, or invalid JSON in the file</td>
+</tr>
+<tr>
+<td>Run report: <code>webhook:claude-routine HTTP 401</code></td>
+<td>wrong or regenerated routine token</td>
+</tr>
+<tr>
+<td>The routine ignores the briefing</td>
+<td>the input arrives marked as untrusted; the routine prompt must say to act on it</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="testing-without-claude"><a class="anchor" href="#testing-without-claude">Testing without Claude</a></h2>
+<pre><code class="language-bash">uv run herald dev sink --port 8787 --token &quot;$CLAUDE_ROUTINE_TOKEN&quot; --out herald-sink
+# CLAUDE_ROUTINE_URL=http://127.0.0.1:8787/ in .env
+uv run herald --data-dir /tmp/herald-try run --hours 6
+</code></pre>
+<p>The sink checks the bearer token and saves the <code>{&quot;text&quot;: ...}</code> body as
+<code>herald-sink/evt_&lt;id&gt;.json</code>. Replay it to the routine once you are happy with it:</p>
+<pre><code class="language-bash">curl -i -X POST &quot;$CLAUDE_ROUTINE_FIRE_URL&quot; \
+  -H &quot;Authorization: Bearer $CLAUDE_ROUTINE_TOKEN&quot; \
+  -H &quot;anthropic-beta: experimental-cc-routine-2026-04-01&quot; -H &quot;anthropic-version: 2023-06-01&quot; \
+  -H &quot;Content-Type: application/json&quot; --data-binary @herald-sink/evt_&lt;id&gt;.json
+</code></pre>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/integrations/claude.md">Edit this page on GitHub</a></p>
+          <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/integrations/" rel="prev"><span>Previous</span>Agent platform recipes</a><a class="next" href="/docs/integrations/hermes/" rel="next"><span>Next</span>Hermes Agent</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>Herald is open source under the MIT license. © Felipe Bossolani.</p><p>This site sets no cookies, has no analytics and loads nothing from other hosts.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Source on GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

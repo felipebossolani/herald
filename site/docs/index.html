@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Herald documentation: setup, channels, sources, agents</title>
+  <meta name="description" content="Reference guides for Herald, the self-hosted AI news briefing: install, configuration, AI providers, channels, sources, the MCP server, architecture.">
+  <link rel="canonical" href="https://herald.day/docs/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Herald documentation: setup, channels, sources, agents">
+  <meta property="og:description" content="Reference guides for Herald, the self-hosted AI news briefing: install, configuration, AI providers, channels, sources, the MCP server, architecture.">
+  <meta property="og:url" content="https://herald.day/docs/">
+  <meta property="og:image" content="https://herald.day/og/en/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Herald documentation: setup, channels, sources, agents">
+  <meta name="twitter:description" content="Reference guides for Herald, the self-hosted AI news briefing: install, configuration, AI providers, channels, sources, the MCP server, architecture.">
+  <meta name="twitter:image" content="https://herald.day/og/en/docs.png">
+  <meta name="twitter:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://herald.day/docs/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentation · English only · Open source</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Language: </span><span class="code" aria-hidden="true">EN</span><span class="name">English</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Language">
+          <li><a href="/docs/" hreflang="en" lang="en" aria-current="true"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Sections">
+      <ul class="sections">
+      <li><a href="/">Home</a></li>
+      <li><a href="/story/">The story</a></li>
+      <li><a href="/how-it-works/">How it works</a></li>
+      <li><a href="/get-started/">Get started</a></li>
+      <li><a href="/docs/" aria-current="page">Docs</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>All docs <span>Overview</span></summary>
+        <nav aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/" aria-current="page">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/">Configuration</a></li>
+<li><a href="/docs/providers/">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/">Channels</a></li>
+<li><a href="/docs/email/">Email deliverability</a></li>
+<li><a href="/docs/webhooks/">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/">Privacy and LGPD</a></li>
+<li><a href="/docs/development/">Development</a></li>
+<li><a href="/docs/release-checklist/">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/" aria-current="page">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/">Configuration</a></li>
+<li><a href="/docs/providers/">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/">Channels</a></li>
+<li><a href="/docs/email/">Email deliverability</a></li>
+<li><a href="/docs/webhooks/">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/">Privacy and LGPD</a></li>
+<li><a href="/docs/development/">Development</a></li>
+<li><a href="/docs/release-checklist/">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Reference</p>
+<h1 id="herald-documentation">Herald documentation</h1>
+<p class="standfirst">How to install, configure and extend Herald. The same guides live in <a href="https://github.com/felipebossolani/herald/tree/main/docs"><code>docs/</code> on GitHub</a>.</p>
+        </header>
+
+        <div class="doc-body">
+<h2 id="start-here"><a class="anchor" href="#start-here">Start here</a></h2>
+<dl class="doc-index">
+<div><dt><a href="/docs/getting-started/">Getting started</a></dt><dd>How a run works, the two ways to install Herald (the Docker image or from source) and the commands you use day to day. Once it runs, pick your…</dd></div>
+<div><dt><a href="/docs/configuration/">Configuration</a></dt><dd>The categories you follow, how the briefing is sized and tuned, and every section of config.json. Install and onboarding are in Getting started.</dd></div>
+<div><dt><a href="/docs/providers/">AI providers</a></dt><dd>Herald uses one model to score candidates and another to write the entries. Any of them can be an API key, a local model, your Claude or ChatGPT…</dd></div>
+<div><dt><a href="/docs/scheduling/">Scheduling</a></dt><dd>Herald is a job, not a server: run it once a day with cron, Docker or GitHub Actions. For the long-running Telegram bot, see Channels.</dd></div>
+</dl>
+<h2 id="delivery"><a class="anchor" href="#delivery">Delivery</a></h2>
+<dl class="doc-index">
+<div><dt><a href="/docs/channels/">Channels</a></dt><dd>Every way Herald delivers the briefing, how to set each one up, how to test a channel without an account, and what happens when a run fails.</dd></div>
+<div><dt><a href="/docs/email/">Email deliverability</a></dt><dd>How to get the Herald email into the inbox instead of the spam folder. The notifier itself is described in Channels: Email subscribers; consent and…</dd></div>
+<div><dt><a href="/docs/webhooks/">Receiving webhooks</a></dt><dd>Herald&#x27;s webhook notifier POSTs herald.event/v1 events. The envelope and both event types are described in schemas/herald-event-v1.json (JSON Schema…</dd></div>
+<div><dt><a href="/docs/matrix/">Matrix end-to-end check</a></dt><dd>The unit tests run against a fake homeserver (tests/fakes/matrix.py). To see real messages in a real room without an account anywhere, run a throwaway…</dd></div>
+</dl>
+<h2 id="sources"><a class="anchor" href="#sources">Sources</a></h2>
+<dl class="doc-index">
+<div><dt><a href="/docs/sources/">Sources</a></dt><dd>What Herald reads, how to add a source, the plugin types, optional API credentials and how sources that stop working are handled.</dd></div>
+<div><dt><a href="/docs/sources-report/">Sources report</a></dt><dd>Generated by herald sources validate on 2026-12-01. 2231 catalog entries. Nothing is dropped: every seed entry is listed with its status.</dd></div>
+</dl>
+<h2 id="agents"><a class="anchor" href="#agents">Agents</a></h2>
+<dl class="doc-index">
+<div><dt><a href="/docs/mcp/">MCP server</a></dt><dd>herald-mcp lets chat bots and agents use Herald. It works with OpenBot, OpenClaw, Hermes, Claude Desktop, Claude Code and n8n; each has a recipe in…</dd></div>
+<div><dt><a href="/docs/integrations/">Agent platform recipes</a></dt><dd>Herald talks to agent platforms in two directions: Use pull when the agent should answer questions (&quot;what happened in Brazilian markets today?&quot;) or…</dd></div>
+<div><dt><a href="/docs/integrations/claude/">Claude Desktop and Code</a></dt><dd>Use Herald from Claude Desktop and Claude Code: ask about today&#x27;s briefing over MCP, and start a Claude Code routine each time a briefing is published.</dd></div>
+<div><dt><a href="/docs/integrations/hermes/">Hermes Agent</a></dt><dd>Connect Herald to Hermes Agent: read the briefing over MCP in any chat, deliver it on a schedule, or push each new briefing to a Hermes webhook route.</dd></div>
+<div><dt><a href="/docs/integrations/n8n/">n8n</a></dt><dd>Connect Herald to n8n: start a workflow with the full briefing as JSON each time Herald publishes, or give an n8n AI Agent Herald&#x27;s MCP tools.</dd></div>
+<div><dt><a href="/docs/integrations/openbot/">OpenBot</a></dt><dd>Connect Herald to OpenBot: an agent with Herald&#x27;s MCP tools, a daily delivery routine, and a signed webhook event each time a briefing is published.</dd></div>
+<div><dt><a href="/docs/integrations/openclaw/">OpenClaw</a></dt><dd>Connect Herald to OpenClaw: your agent reads the briefing over MCP from any channel, and Herald calls its /hooks/agent when a new briefing is out.</dd></div>
+</dl>
+<h2 id="project"><a class="anchor" href="#project">Project</a></h2>
+<dl class="doc-index">
+<div><dt><a href="/docs/architecture/">Architecture</a></dt><dd>Herald builds an AI-curated morning briefing from hundreds of sources: Brazil first, with full US and global coverage. It runs once a day (cron, Docker…</dd></div>
+<div><dt><a href="/docs/privacy/">Privacy and LGPD</a></dt><dd>This page describes how a Herald deployment handles personal data when the email notifier or the Telegram bot (herald bot telegram with &quot;subscribers&quot;…</dd></div>
+<div><dt><a href="/docs/development/">Development</a></dt><dd>How to run the tests, the local end-to-end harness and how to extend Herald. The contribution rules are in CONTRIBUTING.md; the release steps are in…</dd></div>
+<div><dt><a href="/docs/release-checklist/">Release checklist</a></dt><dd>Every delivery path is proven on its own before a release that changes it: one channel, a real run, nothing else in the loop. Some paths are covered by…</dd></div>
+<div><dt><a href="/docs/brand/">Brand guide</a></dt><dd>Herald is named after the town herald who read the news aloud in the square at dawn. The identity borrows from that and from the printed page: serif…</dd></div>
+</dl>
+        </div>
+        <footer class="doc-foot">
+          <nav class="pager" aria-label="Previous and next"><a class="next" href="/docs/getting-started/" rel="next"><span>Next</span>Getting started</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>Herald is open source under the MIT license. © Felipe Bossolani.</p><p>This site sets no cookies, has no analytics and loads nothing from other hosts.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Source on GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

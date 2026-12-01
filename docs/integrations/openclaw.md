@@ -1,5 +1,7 @@
 # OpenClaw
 
+<!-- description: Connect Herald to OpenClaw: your agent reads the briefing over MCP from any channel, and Herald calls its /hooks/agent when a new briefing is out. -->
+
 Status: **documented** (follows the official docs; not yet run against a real install).
 
 Official docs used:

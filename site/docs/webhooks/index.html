@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Receiving Herald webhooks</title>
+  <meta name="description" content="Herald&#x27;s webhook notifier POSTs herald.event/v1 events. The envelope and both event types are described in schemas/herald-event-v1.json (JSON Schema…">
+  <link rel="canonical" href="https://herald.day/docs/webhooks/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Receiving Herald webhooks">
+  <meta property="og:description" content="Herald&#x27;s webhook notifier POSTs herald.event/v1 events. The envelope and both event types are described in schemas/herald-event-v1.json (JSON Schema…">
+  <meta property="og:url" content="https://herald.day/docs/webhooks/">
+  <meta property="og:image" content="https://herald.day/og/en/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Receiving Herald webhooks">
+  <meta name="twitter:description" content="Herald&#x27;s webhook notifier POSTs herald.event/v1 events. The envelope and both event types are described in schemas/herald-event-v1.json (JSON Schema…">
+  <meta name="twitter:image" content="https://herald.day/og/en/docs.png">
+  <meta name="twitter:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/copy.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://herald.day/docs/"}, {"@type": "ListItem", "position": 3, "name": "Receiving webhooks", "item": "https://herald.day/docs/webhooks/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentation · English only · Open source</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Language: </span><span class="code" aria-hidden="true">EN</span><span class="name">English</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Language">
+          <li><a href="/docs/webhooks/" hreflang="en" lang="en" aria-current="true"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Sections">
+      <ul class="sections">
+      <li><a href="/">Home</a></li>
+      <li><a href="/story/">The story</a></li>
+      <li><a href="/how-it-works/">How it works</a></li>
+      <li><a href="/get-started/">Get started</a></li>
+      <li><a href="/docs/" aria-current="page">Docs</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>All docs <span>Receiving webhooks</span></summary>
+        <nav aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/">Configuration</a></li>
+<li><a href="/docs/providers/">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/">Channels</a></li>
+<li><a href="/docs/email/">Email deliverability</a></li>
+<li><a href="/docs/webhooks/" aria-current="page">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/">Privacy and LGPD</a></li>
+<li><a href="/docs/development/">Development</a></li>
+<li><a href="/docs/release-checklist/">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/">Configuration</a></li>
+<li><a href="/docs/providers/">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/">Channels</a></li>
+<li><a href="/docs/email/">Email deliverability</a></li>
+<li><a href="/docs/webhooks/" aria-current="page">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/">Privacy and LGPD</a></li>
+<li><a href="/docs/development/">Development</a></li>
+<li><a href="/docs/release-checklist/">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Delivery</p>
+<h1 id="receiving-herald-webhooks">Receiving Herald webhooks</h1>
+        </header>
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#headers">Headers</a></li>
+<li><a href="#body-size">Body size</a></li>
+<li><a href="#receiver-checklist">Receiver checklist</a></li>
+<li><a href="#verifying-the-signature">Verifying the signature</a></li>
+<li><a href="#verifying-a-standard-webhooks-signature">Verifying a Standard Webhooks signature</a></li>
+<li><a href="#trying-it-locally">Trying it locally</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>Herald's <code>webhook</code> notifier POSTs <code>herald.event/v1</code> events. The envelope and both event types
+are described in <a href="https://github.com/felipebossolani/herald/blob/main/docs/schemas/herald-event-v1.json"><code>schemas/herald-event-v1.json</code></a> (JSON Schema,
+draft 2020-12); configuration is in
+<a href="/docs/channels/#webhook-for-agents">Channels: Webhook for agents</a>.</p>
+<h2 id="headers"><a class="anchor" href="#headers">Headers</a></h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Header</th>
+<th>When</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Content-Type</code></td>
+<td>always</td>
+<td><code>application/json</code></td>
+</tr>
+<tr>
+<td><code>X-Herald-Event</code></td>
+<td>always</td>
+<td><code>briefing.published</code> or <code>run.failed</code></td>
+</tr>
+<tr>
+<td><code>X-Herald-Event-Id</code></td>
+<td>always</td>
+<td>the envelope <code>id</code>, also for <code>markdown</code>, <code>text</code> and <code>template</code> bodies</td>
+</tr>
+<tr>
+<td><code>X-Herald-Signature</code></td>
+<td><code>auth.type: &quot;hmac&quot;</code></td>
+<td><code>t=&lt;unix seconds&gt;,v1=&lt;hex HMAC-SHA256 of &quot;&lt;t&gt;.&quot; + raw body&gt;</code></td>
+</tr>
+<tr>
+<td><code>webhook-id</code></td>
+<td><code>auth.type: &quot;standard-webhooks&quot;</code></td>
+<td>the envelope <code>id</code> (the same on every retry)</td>
+</tr>
+<tr>
+<td><code>webhook-timestamp</code></td>
+<td><code>auth.type: &quot;standard-webhooks&quot;</code></td>
+<td>unix seconds of this attempt</td>
+</tr>
+<tr>
+<td><code>webhook-signature</code></td>
+<td><code>auth.type: &quot;standard-webhooks&quot;</code></td>
+<td><code>v1,&lt;base64 HMAC-SHA256 of &quot;&lt;webhook-id&gt;.&lt;webhook-timestamp&gt;.&quot; + raw body&gt;</code>, keyed with the base64-decoded part of the <code>whsec_</code> secret</td>
+</tr>
+<tr>
+<td><code>Authorization</code></td>
+<td><code>auth.type: &quot;bearer&quot;</code></td>
+<td><code>Bearer &lt;token&gt;</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="body-size"><a class="anchor" href="#body-size">Body size</a></h2>
+<p>With <code>max_body_bytes</code> set on the notifier, a body over the cap is not sent as is. Herald sends
+the <code>markdown</code> format instead (<code>{id, type, title, markdown}</code>): the briefing's header and as many
+whole <code>## </code> sections as fit, then a note (&quot;7 of 12 sections&quot;) and a link to the full briefing
+when <code>site.base_url</code> is set. If not even that fits, nothing is sent and the run report says so.</p>
+<h2 id="receiver-checklist"><a class="anchor" href="#receiver-checklist">Receiver checklist</a></h2>
+<ol>
+<li>Verify the signature (or token) over the <strong>raw</strong> body bytes, before parsing JSON.</li>
+<li>Reject timestamps older than 5 minutes, so a captured request cannot be replayed later.</li>
+<li>Drop events whose <code>id</code> you have already processed. Herald retries on 5xx, 429 and network
+errors, and the <code>id</code> stays the same for the same day, type and language.</li>
+<li>Answer 2xx quickly. Answer 4xx only for requests that will never succeed: Herald does not
+retry them.</li>
+<li>Ignore fields you do not know; new optional fields may appear within <code>v1</code>.</li>
+</ol>
+<h2 id="verifying-the-signature"><a class="anchor" href="#verifying-the-signature">Verifying the signature</a></h2>
+<p>Python:</p>
+<pre><code class="language-python">import hashlib
+import hmac
+import time
+
+
+def verify(secret: str, header: str, body: bytes, tolerance_s: int = 300) -&gt; bool:
+    try:
+        parts = dict(p.strip().split(&quot;=&quot;, 1) for p in header.split(&quot;,&quot;))
+        ts, sig = int(parts[&quot;t&quot;]), parts[&quot;v1&quot;]
+    except (ValueError, KeyError):
+        return False
+    if abs(time.time() - ts) &gt; tolerance_s:
+        return False
+    expected = hmac.new(secret.encode(), f&quot;{ts}.&quot;.encode() + body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected, sig)
+</code></pre>
+<p>Node (18+):</p>
+<pre><code class="language-js">const crypto = require(&quot;node:crypto&quot;);
+
+function verify(secret, header, rawBody, toleranceS = 300) {
+  const parts = Object.fromEntries(
+    (header || &quot;&quot;).split(&quot;,&quot;).map((p) =&gt; p.trim().split(/=(.*)/s).slice(0, 2))
+  );
+  const ts = Number(parts.t);
+  if (!Number.isInteger(ts) || !parts.v1) return false;
+  if (Math.abs(Date.now() / 1000 - ts) &gt; toleranceS) return false;
+  const expected = crypto
+    .createHmac(&quot;sha256&quot;, secret)
+    .update(`${ts}.`)
+    .update(rawBody) // a Buffer with the exact bytes received
+    .digest(&quot;hex&quot;);
+  const a = Buffer.from(expected);
+  const b = Buffer.from(parts.v1);
+  return a.length === b.length &amp;&amp; crypto.timingSafeEqual(a, b);
+}
+</code></pre>
+<p>With Express, read the raw body with <code>express.raw({ type: &quot;application/json&quot; })</code> and pass
+<code>req.body</code> (a Buffer) to <code>verify</code>.</p>
+<h2 id="verifying-a-standard-webhooks-signature"><a class="anchor" href="#verifying-a-standard-webhooks-signature">Verifying a Standard Webhooks signature</a></h2>
+<p><code>auth.type: &quot;standard-webhooks&quot;</code> follows the
+<a href="https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md">Standard Webhooks spec</a>,
+so any of its <a href="https://github.com/standard-webhooks/standard-webhooks/tree/main/libraries">official libraries</a>
+(or a platform that accepts it, such as OpenBot and Hermes) verifies Herald's events. By hand, in
+Python:</p>
+<pre><code class="language-python">import base64
+import hashlib
+import hmac
+import time
+
+
+def verify(secret: str, headers, body: bytes, tolerance_s: int = 300) -&gt; bool:
+    key = base64.b64decode(secret.removeprefix(&quot;whsec_&quot;))
+    msg_id = headers.get(&quot;webhook-id&quot;, &quot;&quot;)
+    ts = headers.get(&quot;webhook-timestamp&quot;, &quot;&quot;)
+    if not msg_id or not ts.isdigit() or abs(time.time() - int(ts)) &gt; tolerance_s:
+        return False
+    mac = hmac.new(key, f&quot;{msg_id}.{ts}.&quot;.encode() + body, hashlib.sha256).digest()
+    expected = &quot;v1,&quot; + base64.b64encode(mac).decode()
+    return any(
+        hmac.compare_digest(expected, s) for s in headers.get(&quot;webhook-signature&quot;, &quot;&quot;).split()
+    )
+</code></pre>
+<p>Generate a secret with <code>echo &quot;whsec_$(openssl rand -base64 32)&quot;</code>.</p>
+<h2 id="trying-it-locally"><a class="anchor" href="#trying-it-locally">Trying it locally</a></h2>
+<p><code>herald dev sink</code> is a small receiver that does all of the above: it checks the HMAC signature
+(<code>--secret</code>), the Standard Webhooks signature (<code>--standard-webhooks-secret</code>, timing-safe, ±5
+minutes) or the bearer token (<code>--token</code>), validates envelopes against the schema, prints one
+line per event and saves each event as <code>&lt;id&gt;.json</code> in <code>--out</code> (a repeated <code>id</code> overwrites the
+same file).</p>
+<pre><code class="language-bash">uv run herald dev sink --port 8787 --secret &quot;$HERALD_WEBHOOK_SECRET&quot; --out herald-sink
+</code></pre>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/webhooks.md">Edit this page on GitHub</a></p>
+          <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/email/" rel="prev"><span>Previous</span>Email deliverability</a><a class="next" href="/docs/matrix/" rel="next"><span>Next</span>Matrix end-to-end check</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>Herald is open source under the MIT license. © Felipe Bossolani.</p><p>This site sets no cookies, has no analytics and loads nothing from other hosts.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Source on GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

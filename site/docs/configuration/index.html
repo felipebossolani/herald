@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuration · Herald docs</title>
+  <meta name="description" content="The categories you follow, how the briefing is sized and tuned, and every section of config.json. Install and onboarding are in Getting started.">
+  <link rel="canonical" href="https://herald.day/docs/configuration/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Configuration · Herald docs">
+  <meta property="og:description" content="The categories you follow, how the briefing is sized and tuned, and every section of config.json. Install and onboarding are in Getting started.">
+  <meta property="og:url" content="https://herald.day/docs/configuration/">
+  <meta property="og:image" content="https://herald.day/og/en/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Configuration · Herald docs">
+  <meta name="twitter:description" content="The categories you follow, how the briefing is sized and tuned, and every section of config.json. Install and onboarding are in Getting started.">
+  <meta name="twitter:image" content="https://herald.day/og/en/docs.png">
+  <meta name="twitter:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/copy.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://herald.day/docs/"}, {"@type": "ListItem", "position": 3, "name": "Configuration", "item": "https://herald.day/docs/configuration/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentation · English only · Open source</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Language: </span><span class="code" aria-hidden="true">EN</span><span class="name">English</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Language">
+          <li><a href="/docs/configuration/" hreflang="en" lang="en" aria-current="true"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Sections">
+      <ul class="sections">
+      <li><a href="/">Home</a></li>
+      <li><a href="/story/">The story</a></li>
+      <li><a href="/how-it-works/">How it works</a></li>
+      <li><a href="/get-started/">Get started</a></li>
+      <li><a href="/docs/" aria-current="page">Docs</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>All docs <span>Configuration</span></summary>
+        <nav aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/" aria-current="page">Configuration</a></li>
+<li><a href="/docs/providers/">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/">Channels</a></li>
+<li><a href="/docs/email/">Email deliverability</a></li>
+<li><a href="/docs/webhooks/">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/">Privacy and LGPD</a></li>
+<li><a href="/docs/development/">Development</a></li>
+<li><a href="/docs/release-checklist/">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/" aria-current="page">Configuration</a></li>
+<li><a href="/docs/providers/">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/">Channels</a></li>
+<li><a href="/docs/email/">Email deliverability</a></li>
+<li><a href="/docs/webhooks/">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/">Privacy and LGPD</a></li>
+<li><a href="/docs/development/">Development</a></li>
+<li><a href="/docs/release-checklist/">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Start here</p>
+<h1 id="configuration">Configuration</h1>
+        </header>
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#categories">Categories</a></li>
+<li><a href="#tuning-the-content">Tuning the content</a></li>
+<li><a href="#output-languages">Output languages</a></li>
+<li><a href="#configuration-reference">Configuration reference</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>The categories you follow, how the briefing is sized and tuned, and every section of
+<code>config.json</code>. Install and onboarding are in <a href="/docs/getting-started/">Getting started</a>.</p>
+<h2 id="categories"><a class="anchor" href="#categories">Categories</a></h2>
+<p>A category is a topic in a region, for example &quot;Brazil Markets&quot; or &quot;Europe Politics&quot;, or a topic
+followed across regions, such as &quot;Science&quot;, with Brazilian and global sources. Each one is a
+profile in <code>profiles/</code> with its own relevance rules and scoring rubric. There are 40:</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Categories</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brazil</td>
+<td><code>br-markets</code>, <code>br-economy</code>, <code>br-politics</code>, <code>br-regulatory</code>, <code>br-fintech</code>, <code>br-tech-startups</code>, <code>br-sports</code></td>
+</tr>
+<tr>
+<td>Latin America</td>
+<td><code>latam-economy</code>, <code>latam-politics</code>, <code>latam-tech</code>, <code>latam-sports</code></td>
+</tr>
+<tr>
+<td>United States</td>
+<td><code>us-markets</code>, <code>us-economy-fed</code>, <code>us-politics</code>, <code>us-regulatory</code>, <code>us-sports</code></td>
+</tr>
+<tr>
+<td>Europe</td>
+<td><code>eu-markets</code>, <code>eu-economy</code>, <code>eu-politics</code>, <code>eu-regulatory</code>, <code>eu-sports</code></td>
+</tr>
+<tr>
+<td>Asia-Pacific</td>
+<td><code>apac-economy</code>, <code>apac-tech</code>, <code>apac-politics</code></td>
+</tr>
+<tr>
+<td>Oceania</td>
+<td><code>oceania-politics</code>, <code>oceania-economy</code>, <code>oceania-sports</code></td>
+</tr>
+<tr>
+<td>Middle East and Africa</td>
+<td><code>mea-geopolitics</code>, <code>mea-economy</code>, <code>mea-fintech</code></td>
+</tr>
+<tr>
+<td>Canada</td>
+<td><code>ca-politics</code>, <code>ca-economy</code></td>
+</tr>
+<tr>
+<td>Global</td>
+<td><code>global-tech-ai</code>, <code>global-fintech-crypto</code>, <code>global-macro</code></td>
+</tr>
+<tr>
+<td>Topics</td>
+<td><code>science</code>, <code>health</code>, <code>climate-energy</code>, <code>culture</code>, <code>startups-vc</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Change them at any time:</p>
+<pre><code class="language-bash">herald categories list                  # all categories, [x] = followed (--lang en for English names)
+herald categories add sports            # add the five sports categories
+herald categories remove us-sports
+herald categories set br eu-politics    # replace the whole selection
+</code></pre>
+<p>Wherever a category id is accepted, you can also use:</p>
+<ul>
+<li>the number shown by <code>list</code>;</li>
+<li>a region: <code>br</code>, <code>latam</code>, <code>us</code>, <code>eu</code>, <code>apac</code>, <code>oceania</code>, <code>mea</code>, <code>ca</code>, <code>global</code>;</li>
+<li><code>topics</code> (the five topic categories);</li>
+<li><code>sports</code> (the five sports categories);</li>
+<li><code>all</code>.</li>
+</ul>
+<p>Sources whose categories you don't follow are not fetched at all, so a smaller selection also
+means a faster run. The example config follows the 13 business and politics categories, with no
+Latin America, Europe, Asia-Pacific, Oceania, Middle East and Africa, Canada, topics or sports.</p>
+<h2 id="tuning-the-content"><a class="anchor" href="#tuning-the-content">Tuning the content</a></h2>
+<p><strong>Profiles</strong> live in <code>profiles/*.md</code>. Each one has:</p>
+<ul>
+<li>YAML front matter: pre-filter keywords, exclusions, a description used for embedding
+similarity, the score threshold and item caps. <code>keyword_languages</code> (default <code>[en, pt]</code>) lists
+the languages the keywords are written in; items in other languages are matched by meaning
+instead of being penalized for missing them;</li>
+<li>a body with <code># Relevant</code>, <code># Ignore</code>, <code># Scoring rubric (0–10)</code> and <code># Output</code> sections. The
+rubric decides what the model considers important.</li>
+</ul>
+<p>Per-profile <code>threshold</code> and <code>max_items</code> overrides go in <code>config.json</code>.</p>
+<p><strong>How many stories, and from which categories.</strong> The briefing size follows the categories you
+follow. With <code>digest.max_items: &quot;auto&quot;</code> (the default) you get two slots per category, between 20
+and 50: 50 with all 40 categories, 20 with five. Set a number instead to fix the size. Slots are
+filled in this order:</p>
+<ol>
+<li>The same story from several outlets, even in different languages, is merged into one entry
+that lists every outlet. The scoring model makes this call once per run.</li>
+<li>Every category you follow gets <code>digest.min_per_category</code> slots (default 1), if it has a story
+above its threshold.</li>
+<li>The remaining slots go to the highest scores, up to each category's <code>max_items</code>.</li>
+</ol>
+<p>The shipped profiles are the 40 categories listed in
+<a href="#categories">Categories</a>. To add a category, add a profile file with a
+<code>category:</code> region (<code>brazil</code>, <code>latam</code>, <code>us</code>, <code>europe</code>, <code>apac</code>, <code>oceania</code>, <code>mea</code>, <code>canada</code>, <code>global</code>, <code>topics</code>). Then add it to <code>digest.section_order</code> and
+to a digest group.</p>
+<p><strong>Watchlists</strong> in <code>config.json</code> cover B3/US tickers, companies, people and keywords. Matching
+items always reach the scorer. Watchlists also decide which companies get CVM material facts and
+SEC 8-Ks fetched.</p>
+<p><strong>Upcoming section.</strong> It covers:</p>
+<ul>
+<li>Copom (dates from config, since BCB has no public calendar API);</li>
+<li>Boletim Focus (Mondays, shifted on B3 holidays);</li>
+<li>IBGE releases;</li>
+<li>FOMC;</li>
+<li>BLS/BEA releases;</li>
+<li>other central banks' rate decisions (<code>central_banks</code>, dates from config);</li>
+<li>UK releases from the ONS release calendar API (<code>ons</code>: CPI, GDP, labour market, retail sales);</li>
+<li>releases of other statistics offices with an official, keyless machine-readable calendar (table
+below);</li>
+<li>manual events such as earnings.</li>
+</ul>
+<p><code>central_banks</code>, <code>ons</code> and the statistics-office providers are off by default; add them to
+<code>calendars.enabled</code>.</p>
+<pre><code class="language-json">&quot;calendars&quot;: {
+  &quot;enabled&quot;: [&quot;copom&quot;, &quot;focus&quot;, &quot;ibge&quot;, &quot;fomc&quot;, &quot;bls&quot;, &quot;bea&quot;, &quot;central_banks&quot;, &quot;ons&quot;, &quot;statcan&quot;, &quot;earnings&quot;],
+  &quot;copom_dates&quot;: [&quot;2027-01-27&quot;, &quot;2027-03-17&quot;],
+  &quot;central_bank_dates&quot;: {&quot;cnb&quot;: [&quot;2027-02-04&quot;, &quot;2027-03-25&quot;], &quot;boe&quot;: [&quot;2027-02-04&quot;]},
+  &quot;manual&quot;: [{&quot;date&quot;: &quot;2027-02-05&quot;, &quot;country&quot;: &quot;BR&quot;, &quot;kind&quot;: &quot;earnings&quot;, &quot;title&quot;: &quot;Itaú (ITUB4): 4Q26 results&quot;}]
+}
+</code></pre>
+<p>None of these central banks publishes its decision schedule in a machine-readable format, so
+copy the dates from the official page. Each event links back to it. Unknown ids fail the
+provider (reported in the run report) instead of being guessed.</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Bank</th>
+<th>Official schedule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>banxico</code></td>
+<td>Banco de México</td>
+<td><a href="https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/anuncios-politica-monetaria-t.html">Anuncios de política monetaria</a></td>
+</tr>
+<tr>
+<td><code>bcch</code></td>
+<td>Banco Central de Chile</td>
+<td><a href="https://www.bcentral.cl/web/banco-central/noticias-y-publicaciones/prensa/calendario-de-politica-monetaria-y-financiera">Calendario de Política Monetaria y Financiera</a></td>
+</tr>
+<tr>
+<td><code>banrep</code></td>
+<td>Banco de la República (Colombia)</td>
+<td><a href="https://www.banrep.gov.co/es/calendario-junta-directiva">Calendario Junta Directiva</a></td>
+</tr>
+<tr>
+<td><code>bcrp</code></td>
+<td>Banco Central de Reserva del Perú</td>
+<td><a href="https://www.bcrp.gob.pe/">bcrp.gob.pe</a> (schedule in its <em>Notas Informativas</em>)</td>
+</tr>
+<tr>
+<td><code>boc</code></td>
+<td>Bank of Canada</td>
+<td><a href="https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/">Policy interest rate</a></td>
+</tr>
+<tr>
+<td><code>rba</code></td>
+<td>Reserve Bank of Australia</td>
+<td><a href="https://www.rba.gov.au/schedules-events/board-meeting-schedules.html">Board meeting schedules</a></td>
+</tr>
+<tr>
+<td><code>rbnz</code></td>
+<td>Reserve Bank of New Zealand</td>
+<td><a href="https://www.rbnz.govt.nz/news-and-events/how-we-release-information/ocr-decision-dates-and-financial-stability-report-dates-to-feb-2028">OCR decision dates</a></td>
+</tr>
+<tr>
+<td><code>boe</code></td>
+<td>Bank of England</td>
+<td><a href="https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates">Upcoming MPC dates</a></td>
+</tr>
+<tr>
+<td><code>riksbank</code></td>
+<td>Sveriges Riksbank</td>
+<td><a href="https://www.riksbank.se/en-gb/press-and-published/calendar/">Calendar</a></td>
+</tr>
+<tr>
+<td><code>norges_bank</code></td>
+<td>Norges Bank</td>
+<td><a href="https://www.norges-bank.no/en/topics/Monetary-policy/Monetary-policy-meetings/">Monetary policy meetings</a></td>
+</tr>
+<tr>
+<td><code>snb</code></td>
+<td>Swiss National Bank</td>
+<td><a href="https://www.snb.ch/en/services-events/digital-services/event-schedule">Time schedule</a></td>
+</tr>
+<tr>
+<td><code>nbp</code></td>
+<td>Narodowy Bank Polski</td>
+<td><a href="https://nbp.pl/en/monetary-policy/schedule-of-mpc-meetings">Schedule of MPC meetings</a></td>
+</tr>
+<tr>
+<td><code>cnb</code></td>
+<td>Czech National Bank</td>
+<td><a href="https://www.cnb.cz/en/about_cnb/bank-board/">Bank Board</a></td>
+</tr>
+<tr>
+<td><code>mnb</code></td>
+<td>Magyar Nemzeti Bank</td>
+<td><a href="https://www.mnb.hu/en/monetary-policy/the-monetary-council">The Monetary Council</a></td>
+</tr>
+<tr>
+<td><code>bnr</code></td>
+<td>Banca Națională a României</td>
+<td><a href="https://www.bnr.ro/en/2528-nbr-board-meetings-calendar">NBR Board meetings calendar</a></td>
+</tr>
+<tr>
+<td><code>ecb</code></td>
+<td>European Central Bank</td>
+<td><a href="https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html">Meetings of the Governing Council</a></td>
+</tr>
+<tr>
+<td><code>cbi</code></td>
+<td>Central Bank of Iceland</td>
+<td><a href="https://www.cb.is/monetary-policy/monetary-policy-committee">Monetary Policy Committee</a></td>
+</tr>
+<tr>
+<td><code>nbu</code></td>
+<td>National Bank of Ukraine</td>
+<td><a href="https://bank.gov.ua/en/monetary/schedule">Schedule of Board meetings on monetary policy</a></td>
+</tr>
+<tr>
+<td><code>bccr</code></td>
+<td>Banco Central de Costa Rica</td>
+<td><a href="https://www.bccr.fi.cr/cr/es/politica-monetaria/informes-y-comunicados-sobre-politica-monetaria/calendario-politica-monetaria.html">Calendario de reuniones de política monetaria</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code>ecb</code> covers every euro-area national central bank (for example Banque de France, Bundesbank,
+Banca d'Italia, Banco de Portugal, OeNB and the Baltic central banks): they take no rate
+decisions of their own. Not listed:</p>
+<ul>
+<li>BCRA (Argentina): it currently runs a monetary-aggregates regime and publishes no schedule of
+rate decisions;</li>
+<li>Danmarks Nationalbank: it moves its rates with the ECB under the krone peg, on no schedule of
+its own;</li>
+<li>the central banks of Montenegro, Kosovo and El Salvador: no own policy rate (euro or dollar);</li>
+<li>National Bank of Serbia, Bank of Albania, NBRM (North Macedonia), BCU (Uruguay), BCP
+(Paraguay), Banguat, BCH (Honduras) and Banco Central de la República Dominicana: no official
+schedule page could be verified (several announce only the next meeting, or block automated
+clients). Add their dates as <code>calendars.manual</code> events if you need them.</li>
+</ul>
+<p>Statistics-office providers keep the headline releases only: CPI, GDP, the labour market and
+retail sales.</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Office</th>
+<th>Official feed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ons</code></td>
+<td>Office for National Statistics (UK)</td>
+<td><a href="https://api.beta.ons.gov.uk/v1/search/releases">Release calendar API</a> (JSON)</td>
+</tr>
+<tr>
+<td><code>statcan</code></td>
+<td>Statistics Canada</td>
+<td><a href="https://www.statcan.gc.ca/en/developers/schedule-key_indicators-eng-json">Key indicators schedule</a> (JSON); times are The Daily's 08:30 Eastern</td>
+</tr>
+<tr>
+<td><code>ine_es</code></td>
+<td>INE (Spain)</td>
+<td><a href="https://www.ine.es/en/daco/daco41/calen_ics_en.htm">Statistics availability calendar</a> (iCalendar)</td>
+</tr>
+<tr>
+<td><code>czso</code></td>
+<td>Czech Statistical Office</td>
+<td><a href="https://csu.gov.cz/kalendar-vsech-produktu-csu-v-ical">News releases calendar</a> (iCalendar, English titles)</td>
+</tr>
+<tr>
+<td><code>ine_pt</code></td>
+<td>INE (Portugal)</td>
+<td><a href="https://www.ine.pt/xportal/xmain?xpid=INE&amp;xpgid=ics_feeds&amp;xlang=EN">Releases calendar</a> (iCalendar, English titles)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>No provider exists yet for these offices: no official, keyless machine-readable release
+calendar that robots.txt allows has been found for them:</p>
+<ul>
+<li>ABS (Australia), Stats NZ, INEGI (Mexico, yearly PDF);</li>
+<li>SCB (Sweden), SSB (Norway), Swiss FSO;</li>
+<li>Insee (France), CBS (Netherlands);</li>
+<li>Destatis (Germany): one <code>.ics</code> download per release, no subscribable feed;</li>
+<li>Istat (Italy): its iCalendar feeds are hosted on <code>google.com/calendar</code>, which robots.txt
+disallows;</li>
+<li>GUS (Poland) and KSH (Hungary): HTML release calendars only (their news feeds are in the
+catalog);</li>
+<li>INE Chile, DANE (Colombia), INEI (Peru): HTML calendars only (DANE's calendar RSS lists past
+events and is stale);</li>
+<li>INS (Romania): its site's TLS certificate chain does not verify, so nothing can be fetched.</li>
+</ul>
+<p>Add their dates as <code>calendars.manual</code> events if you need them.</p>
+<p><strong>Politics</strong> draws on outlets across the spectrum. Each politics source carries a <code>spectrum</code>
+label, and every run reports the label mix of candidates and selected stories. Entries report
+facts common to the coverage and attribute claims.</p>
+<p><strong>Wire copies</strong> are detected from bylines and collapsed into one story that credits the agency
+(Agência Brasil, Estadão Conteúdo, Folhapress, Reuters, AP, Bloomberg, AFP, EFE).</p>
+<h2 id="output-languages"><a class="anchor" href="#output-languages">Output languages</a></h2>
+<p>Herald writes the briefing in every language listed in <code>output.languages</code>. The default is
+Brazilian Portuguese and English; six languages are supported:</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Language</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pt-BR</code></td>
+<td>Brazilian Portuguese</td>
+</tr>
+<tr>
+<td><code>en</code></td>
+<td>English</td>
+</tr>
+<tr>
+<td><code>es</code></td>
+<td>Spanish</td>
+</tr>
+<tr>
+<td><code>fr</code></td>
+<td>French</td>
+</tr>
+<tr>
+<td><code>it</code></td>
+<td>Italian</td>
+</tr>
+<tr>
+<td><code>de</code></td>
+<td>German</td>
+</tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-json">&quot;output&quot;: { &quot;languages&quot;: [&quot;pt-BR&quot;, &quot;en&quot;, &quot;es&quot;], &quot;primary&quot;: &quot;pt-BR&quot; }
+</code></pre>
+<ul>
+<li>Unknown codes are rejected when the config loads, in <code>output.languages</code> and in every
+notifier's <code>languages</code>.</li>
+<li><code>primary</code> is the language of a notifier without <code>languages</code> and the bot's fallback. Left out,
+it is the first language in the list; set, it must be one of them.</li>
+<li>The enrichment model writes all languages of a story in one call. Only when they would not fit
+the output budget (<code>ai.enrichment.max_tokens</code>, about 1,200 tokens per language with room for
+reasoning) does Herald split them into several calls. The run report shows the languages and
+the enrichment calls per story (<code>output  pt-BR, en, es  (1 enrichment call per story)</code>); each
+extra language adds output tokens to the <code>enrichment</code> cost line.</li>
+<li>Each language gets its own file (<code>data/briefings/&lt;date&gt;.&lt;lang&gt;.md</code>), site page and feeds.
+Channels pick theirs with <code>languages</code>; email and bot subscribers pick their own.</li>
+<li>Section titles, dates, category and region names, the email footer, push notifications and
+bot replies are translated in <code>src/herald/i18n.py</code>; category names are in each profile's
+<code>names</code>.</li>
+</ul>
+<h2 id="configuration-reference"><a class="anchor" href="#configuration-reference">Configuration reference</a></h2>
+<p><code>config.json</code> plus <code>.env</code>. Any string can reference environment variables as <code>${VAR}</code> or
+<code>${VAR:-default}</code>, so secrets stay out of <code>config.json</code>. The full schema with defaults is in
+<code>src/herald/config.py</code>.</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Controls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>window_hours</code>, <code>timezone</code>, <code>schedule</code></td>
+<td>Time window, local time, skipping B3/NYSE holidays</td>
+</tr>
+<tr>
+<td><code>sources</code></td>
+<td>Catalog files, <code>max_tier</code>, enable/disable lists, <code>states</code> to follow, per-tier caps, rate limits (<code>rate_limit</code>: <code>per_host_interval_s</code>, <code>per_host_concurrency</code>, <code>timeout_s</code>, and <code>max_concurrency</code>, the number of sources fetched at once and the connection pool size, default 64)</td>
+</tr>
+<tr>
+<td><code>profiles</code></td>
+<td>The categories you follow (<code>enabled</code>, managed by <code>herald init</code> / <code>herald categories</code>); per-category <code>threshold</code>/<code>max_items</code> overrides</td>
+</tr>
+<tr>
+<td><code>watchlists</code></td>
+<td>Tickers, companies, people, keywords; CVM/SEC filings</td>
+</tr>
+<tr>
+<td><code>prefilter</code>, <code>embeddings</code>, <code>cluster</code>, <code>routing</code></td>
+<td>The cheap relevance stage and clustering</td>
+</tr>
+<tr>
+<td><code>ai.scoring</code>, <code>ai.enrichment</code>, <code>ai.pricing</code></td>
+<td>Providers, models, price table for the cost report</td>
+</tr>
+<tr>
+<td><code>digest</code></td>
+<td>Briefing size (<code>max_items</code>, <code>&quot;auto&quot;</code> by default), per-category floor (<code>min_per_category</code>), section order (<code>section_order</code>; the old <code>profile_order</code> key still works but logs a deprecation warning), Brazil/Latin America/US/Europe/Asia-Pacific/Oceania/Middle East and Africa/Canada/global/topics/sports groups (optional caps), diversity</td>
+</tr>
+<tr>
+<td><code>output</code></td>
+<td>Briefing languages (<code>[&quot;pt-BR&quot;, &quot;en&quot;]</code> by default; also <code>es</code>, <code>fr</code>, <code>it</code>, <code>de</code>) and the primary language (<a href="#output-languages">below</a>)</td>
+</tr>
+<tr>
+<td><code>history</code></td>
+<td>Repeat-suppression window and retention</td>
+</tr>
+<tr>
+<td><code>calendars</code></td>
+<td>Upcoming-section providers, Copom and other central-bank dates, manual events</td>
+</tr>
+<tr>
+<td><code>site</code></td>
+<td>Static HTML site and feeds; <code>base_url</code> (its public URL) turns on the feeds and links webhook events, the WhatsApp button and the push notifications to each page; <code>feed_days</code></td>
+</tr>
+<tr>
+<td><code>notifiers</code></td>
+<td>Delivery channels</td>
+</tr>
+</tbody>
+</table>
+</div>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/configuration.md">Edit this page on GitHub</a></p>
+          <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/getting-started/" rel="prev"><span>Previous</span>Getting started</a><a class="next" href="/docs/providers/" rel="next"><span>Next</span>AI providers</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>Herald is open source under the MIT license. © Felipe Bossolani.</p><p>This site sets no cookies, has no analytics and loads nothing from other hosts.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Source on GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

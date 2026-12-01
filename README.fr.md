@@ -15,6 +15,7 @@
   <a href="https://github.com/felipebossolani/herald/pkgs/container/herald"><img src="https://img.shields.io/badge/image-ghcr.io-1a1a1a?logo=docker&logoColor=white" alt="Image Docker sur GHCR"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1a1a1a" alt="Licence MIT"></a>
   <a href="https://herald.day/fr/"><img src="https://img.shields.io/badge/site-herald.day-e2572b" alt="Site web"></a>
+  <a href="https://herald.day/docs/"><img src="https://img.shields.io/badge/docs-herald.day%2Fdocs-1a1a1a" alt="Documentation"></a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.es.md">Español</a> · <b>Français</b> · <a href="README.it.md">Italiano</a> · <a href="README.de.md">Deutsch</a></p>
@@ -119,7 +120,7 @@ installez plutôt depuis les sources avec uv (voir
 
 ## Pour aller plus loin
 
-La documentation de référence se trouve dans `docs/`, en anglais.
+La documentation de référence est publiée sur **[herald.day/docs](https://herald.day/docs/)** et se trouve dans `docs/`, en anglais.
 
 | Guide | Contenu |
 |---|---|

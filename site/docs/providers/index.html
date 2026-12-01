@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI providers · Herald docs</title>
+  <meta name="description" content="Herald uses one model to score candidates and another to write the entries. Any of them can be an API key, a local model, your Claude or ChatGPT…">
+  <link rel="canonical" href="https://herald.day/docs/providers/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="AI providers · Herald docs">
+  <meta property="og:description" content="Herald uses one model to score candidates and another to write the entries. Any of them can be an API key, a local model, your Claude or ChatGPT…">
+  <meta property="og:url" content="https://herald.day/docs/providers/">
+  <meta property="og:image" content="https://herald.day/og/en/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI providers · Herald docs">
+  <meta name="twitter:description" content="Herald uses one model to score candidates and another to write the entries. Any of them can be an API key, a local model, your Claude or ChatGPT…">
+  <meta name="twitter:image" content="https://herald.day/og/en/docs.png">
+  <meta name="twitter:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://herald.day/docs/"}, {"@type": "ListItem", "position": 3, "name": "AI providers", "item": "https://herald.day/docs/providers/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentation · English only · Open source</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Language: </span><span class="code" aria-hidden="true">EN</span><span class="name">English</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Language">
+          <li><a href="/docs/providers/" hreflang="en" lang="en" aria-current="true"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Sections">
+      <ul class="sections">
+      <li><a href="/">Home</a></li>
+      <li><a href="/story/">The story</a></li>
+      <li><a href="/how-it-works/">How it works</a></li>
+      <li><a href="/get-started/">Get started</a></li>
+      <li><a href="/docs/" aria-current="page">Docs</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>All docs <span>AI providers</span></summary>
+        <nav aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/">Configuration</a></li>
+<li><a href="/docs/providers/" aria-current="page">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/">Channels</a></li>
+<li><a href="/docs/email/">Email deliverability</a></li>
+<li><a href="/docs/webhooks/">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/">Privacy and LGPD</a></li>
+<li><a href="/docs/development/">Development</a></li>
+<li><a href="/docs/release-checklist/">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentation">
+<p>Start here</p>
+<ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/configuration/">Configuration</a></li>
+<li><a href="/docs/providers/" aria-current="page">AI providers</a></li>
+<li><a href="/docs/scheduling/">Scheduling</a></li>
+</ul>
+<p>Delivery</p>
+<ul>
+<li><a href="/docs/channels/">Channels</a></li>
+<li><a href="/docs/email/">Email deliverability</a></li>
+<li><a href="/docs/webhooks/">Receiving webhooks</a></li>
+<li><a href="/docs/matrix/">Matrix end-to-end check</a></li>
+</ul>
+<p>Sources</p>
+<ul>
+<li><a href="/docs/sources/">Sources</a></li>
+<li><a href="/docs/sources-report/">Sources report</a></li>
+</ul>
+<p>Agents</p>
+<ul>
+<li><a href="/docs/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/">Agent platform recipes</a></li>
+<li><a href="/docs/integrations/claude/">Claude Desktop and Code</a></li>
+<li><a href="/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Project</p>
+<ul>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/privacy/">Privacy and LGPD</a></li>
+<li><a href="/docs/development/">Development</a></li>
+<li><a href="/docs/release-checklist/">Release checklist</a></li>
+<li><a href="/docs/brand/">Brand guide</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Start here</p>
+<h1 id="ai-providers">AI providers</h1>
+        </header>
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol>
+<li><a href="#using-a-claude-or-chatgpt-subscription-claude-code-codex">Using a Claude or ChatGPT subscription (<code>claude-code</code>, <code>codex</code>)</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>Herald uses one model to score candidates and another to write the entries. Any of them can be
+an API key, a local model, your Claude or ChatGPT subscription, or nothing at all.</p>
+<p>Set <code>HERALD_AI_PROVIDER</code> in <code>.env</code>. It applies to both stages in <code>config.example.json</code>. Models come
+from <code>HERALD_SCORING_MODEL</code> and <code>HERALD_ENRICH_MODEL</code>; leave them empty to use the provider
+default. If a provider block has no <code>api_key</code>, Herald reads the provider's environment variable.</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th><code>HERALD_AI_PROVIDER</code></th>
+<th>Auth</th>
+<th>Default models (scoring / writing)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>anthropic</code></td>
+<td><code>ANTHROPIC_API_KEY</code></td>
+<td><code>claude-haiku-5-5</code> / <code>claude-opus-5-5</code></td>
+<td>System prompt cached across batches; <code>effort</code> sets reasoning depth</td>
+</tr>
+<tr>
+<td><code>openai</code></td>
+<td><code>OPENAI_API_KEY</code></td>
+<td>set explicitly</td>
+<td>Chat Completions; <code>base_url</code> for any compatible server</td>
+</tr>
+<tr>
+<td><code>openrouter</code></td>
+<td><code>OPENROUTER_API_KEY</code></td>
+<td>set explicitly (from the OpenRouter catalog)</td>
+<td>One key, many vendors</td>
+</tr>
+<tr>
+<td><code>opencode</code></td>
+<td><code>OPENCODE_API_KEY</code></td>
+<td>set explicitly (from the Go plan model list)</td>
+<td>OpenCode Go subscription; set <code>base_url</code> to <code>https://opencode.ai/zen/v1</code> for Zen</td>
+</tr>
+<tr>
+<td><code>gemini</code></td>
+<td><code>GEMINI_API_KEY</code></td>
+<td>set explicitly</td>
+<td><code>google-genai</code></td>
+</tr>
+<tr>
+<td><code>ollama</code></td>
+<td>none</td>
+<td>set explicitly</td>
+<td>Local models (<code>http://localhost:11434/v1</code>)</td>
+</tr>
+<tr>
+<td><code>claude-code</code></td>
+<td>your <code>claude</code> login</td>
+<td><code>haiku</code> / <code>opus</code></td>
+<td>Uses your Claude subscription through the installed CLI</td>
+</tr>
+<tr>
+<td><code>codex</code></td>
+<td>your <code>codex</code> login</td>
+<td>account default</td>
+<td>Uses your ChatGPT subscription through the installed CLI</td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td></td>
+<td></td>
+<td>No LLM</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Scoring and writing can use different providers: edit <code>ai.scoring</code> and <code>ai.enrichment</code> in
+<code>config.json</code>.</p>
+<h2 id="using-a-claude-or-chatgpt-subscription-claude-code-codex"><a class="anchor" href="#using-a-claude-or-chatgpt-subscription-claude-code-codex">Using a Claude or ChatGPT subscription (<code>claude-code</code>, <code>codex</code>)</a></h2>
+<p>Herald runs the unmodified CLI you installed and signed in to, as a subprocess, and reads its
+JSON output. It never reads or stores the CLI's credentials.</p>
+<ul>
+<li>Each call starts in an empty temporary directory with every tool disabled: no shell, files,
+web, MCP servers, plugins or hooks. Text from a feed cannot make the agent do anything.</li>
+<li>Usage counts against your plan's limits. The cost report shows <code>$0.0000</code>.</li>
+<li><code>claude-code</code> removes <code>ANTHROPIC_*</code> variables from the child process, so the subscription is
+used even if <code>.env</code> also has an API key.</li>
+<li>Herald must run <strong>on the machine where the CLI is signed in</strong>, so GitHub Actions won't work
+with these providers. They also don't work inside the Docker image, which has no signed-in
+CLI: run Herald on the host (cron) with these providers.</li>
+<li><strong>Unattended runs:</strong> a browser sign-in expires after a while. For a daily job, run
+<code>claude setup-token</code> once in a terminal, keep the token in a file only you can read, export it
+as <code>CLAUDE_CODE_OAUTH_TOKEN</code> in the cron script, and set <code>&quot;use_oauth_token_env&quot;: true</code> in both
+<code>ai.scoring</code> and <code>ai.enrichment</code>. Herald then lets the CLI read that variable; it never reads
+or stores the value itself. Without the flag the variable is removed like the others.</li>
+<li>This is for personal use. Anthropic's terms reserve subscription logins for individual use,
+so a briefing you send to other people should use an API key.</li>
+</ul>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/providers.md">Edit this page on GitHub</a></p>
+          <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/configuration/" rel="prev"><span>Previous</span>Configuration</a><a class="next" href="/docs/scheduling/" rel="next"><span>Next</span>Scheduling</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>Herald is open source under the MIT license. © Felipe Bossolani.</p><p>This site sets no cookies, has no analytics and loads nothing from other hosts.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Source on GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>
