@@ -5,6 +5,19 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- `ine_pt` calendar provider: Portuguese CPI, GDP, employment and trade-turnover release dates
+  from INE Portugal's official iCalendar (#109).
+- `central_banks` calendar ids `ecb` (covers the euro-area national central banks), `cbi`
+  (Iceland), `nbu` (Ukraine) and `bccr` (Costa Rica) (#114).
+- Official feeds found on re-probe for Norges Bank, the Czech National Bank, Statistics Poland,
+  the Hungarian statistics office (KSH), INE Portugal and Statistics Iceland (#109, #114).
+
+### Changed
+- Remaining statistics offices checked for a machine-readable release calendar (INE Chile, DANE,
+  INEI, GUS, KSH, INS; Destatis and Istat rechecked); results documented in
+  `docs/configuration.md` (#109).
+
 ## [0.3.0-beta] - 2026-11-30
 
 Third beta (epic #70): briefings in six languages, sources read in any language, and coverage of
