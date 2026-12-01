@@ -30,7 +30,7 @@ from ..http import redact
 from ..i18n import EMAIL_CONFIRM, EMAIL_FOOTER, pick
 from . import Briefing, DeliveryResult, Notifier, register
 from .email_html import to_email_html
-from .markup import to_plain_text
+from .markup import to_plain_text, truncate_markdown
 
 RESEND_API = "https://api.resend.com/emails"
 MAX_ATTEMPTS = 3
@@ -46,6 +46,8 @@ SMTP_AUTH_CODES = {530, 535}  # authentication required / failed: the sender's p
 # package turns a List-Unsubscribe URL that does not fit on a line into RFC 2047 encoded-words,
 # which RFC 2369 parsers (the mailbox providers' unsubscribe buttons) do not decode.
 HEADER_POLICY = policy.default.clone(max_line_length=998)
+# Gmail clips a message whose HTML is over 102 KB; keep a margin under it
+HTML_BUDGET_BYTES = 100_000
 
 
 def smtp_factory(conf: dict) -> smtplib.SMTP:
@@ -197,20 +199,43 @@ class EmailNotifier(Notifier):
         plain_footer = footer.split("<a")[0].strip() + f"\n{unsub}"
         msg.set_content(f"{to_plain_text(briefing.markdown)}\n\n--\n{plain_footer}\n")
         logo, logo_dark = self.logos()
-        html = to_email_html(
-            briefing.markdown,
-            footer,
-            lang=briefing.lang,
-            title=briefing.title,
-            kicker=long_date(briefing.day, briefing.lang),
-            logo_url=logo,
-            logo_dark_url=logo_dark,
-        )
-        msg.add_alternative(html, subtype="html")
+
+        def render(markdown: str) -> str:
+            return to_email_html(
+                markdown,
+                footer,
+                lang=briefing.lang,
+                title=briefing.title,
+                kicker=long_date(briefing.day, briefing.lang),
+                logo_url=logo,
+                logo_dark_url=logo_dark,
+            )
+
+        msg.add_alternative(self.fit(briefing, render), subtype="html")
         # set last: the parts above were already encoded under the default policy (76-character
         # quoted-printable or base64 lines); from here on it only changes how headers fold
         msg.policy = HEADER_POLICY
         return msg
+
+    def fit(self, briefing: Briefing, render: Callable[[str], str]) -> str:
+        """The HTML, cut to whole sections when over Gmail's clip limit: past it Gmail hides the
+        rest of the message, footer and unsubscribe link included. The cut ends with a note and,
+        when the static site is on, a link to the full briefing page. The text part is whole."""
+        html = render(briefing.markdown)
+        size = len(html.encode())
+        if size <= HTML_BUDGET_BYTES:
+            return html
+        site = self.ctx.cfg.site if self.ctx else None
+        base = _set(site.base_url) if site and site.enabled else None
+        url = f"{base.rstrip('/')}/{briefing.day}.{briefing.lang}.html" if base else None
+        # the HTML grows roughly in step with the Markdown: start there, shrink until it fits
+        budget = len(briefing.markdown.encode()) * HTML_BUDGET_BYTES // size
+        while (cut := truncate_markdown(briefing.markdown, briefing.lang, url, budget)) is not None:
+            html = render(cut)
+            if len(html.encode()) <= HTML_BUDGET_BYTES:
+                break
+            budget = budget * 9 // 10
+        return html
 
     async def send(self, briefing: Briefing) -> DeliveryResult:
         if self.transport not in ("smtp", "resend"):

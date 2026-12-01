@@ -10,6 +10,9 @@ import re
 
 import markdown as md_lib
 
+from ..pipeline.render import labels
+
+_SECTION = re.compile(r"^## ", re.M)
 _LINK = re.compile(r"\[((?:\\\]|[^\]])+)\]\(([^)\s]+)\)")
 _BOLD = re.compile(r"\*\*(.+?)\*\*")
 _ITALIC = re.compile(r"(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?![*\w])")
@@ -77,6 +80,22 @@ def chunk(text: str, limit: int) -> list[str]:
     if cur:
         parts.append(cur)
     return parts
+
+
+def truncate_markdown(markdown: str, lang: str, url: str | None, limit: int) -> str | None:
+    """Keep the header and as many whole `## ` sections as fit in `limit` UTF-8 bytes, plus a
+    note and a link to the full briefing; None when not even the header fits."""
+    starts = [m.start() for m in _SECTION.finditer(markdown)] + [len(markdown)]
+    head, total = markdown[: starts[0]].rstrip(), len(starts) - 1
+    L = labels(lang)
+    for shown in range(total, -1, -1):
+        note = L["truncated"].format(shown=shown, total=total)
+        if url:
+            note += f" [{L['full_briefing']}]({url})"
+        out = (head + markdown[starts[0] : starts[shown]]).rstrip() + f"\n\n---\n\n_{note}_\n"
+        if len(out.encode()) <= limit:
+            return out
+    return None
 
 
 def to_html_fragment(markdown: str) -> str:

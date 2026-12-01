@@ -433,7 +433,9 @@ See [`docs/privacy.md`](privacy.md) for consent, unsubscribe and retention rules
 
 The email is a responsive HTML page in the Herald look (serif type on paper, one warm accent)
 that reads well in Gmail, Outlook and Apple Mail, light or dark, with a plain-text alternative
-and a preview line made of the first headlines. The logo is a PNG: set `logo_url`, or publish
+and a preview line made of the first headlines. It stays under Gmail's 102 KB clipping limit:
+a briefing too long for it shows its first whole sections and links to the full page on the
+static site. The logo is a PNG: set `logo_url`, or publish
 the [static site](#static-site-and-feeds) with `site.base_url` and Herald uses the copy it puts
 next to the briefings. Without either, the email shows the name as text. Every email carries an
 unsubscribe link and `List-Unsubscribe` headers; with an `https://` `unsubscribe_base_url`,

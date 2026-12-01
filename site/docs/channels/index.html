@@ -624,7 +624,9 @@ uv run herald subscribers list|export|unsubscribe|delete|prune
 <p>See <a href="/docs/privacy/"><code>docs/privacy.md</code></a> for consent, unsubscribe and retention rules.</p>
 <p>The email is a responsive HTML page in the Herald look (serif type on paper, one warm accent)
 that reads well in Gmail, Outlook and Apple Mail, light or dark, with a plain-text alternative
-and a preview line made of the first headlines. The logo is a PNG: set <code>logo_url</code>, or publish
+and a preview line made of the first headlines. It stays under Gmail's 102 KB clipping limit:
+a briefing too long for it shows its first whole sections and links to the full page on the
+static site. The logo is a PNG: set <code>logo_url</code>, or publish
 the <a href="#static-site-and-feeds">static site</a> with <code>site.base_url</code> and Herald uses the copy it puts
 next to the briefings. Without either, the email shows the name as text. Every email carries an
 unsubscribe link and <code>List-Unsubscribe</code> headers; with an <code>https://</code> <code>unsubscribe_base_url</code>,
