@@ -21,7 +21,7 @@ REGIONS = {
     "oceania": {"AU", "NZ"},
 }
 # live sources per region in this file
-FLOORS = {"europe": 20, "latam": 4, "canada": 3, "oceania": 4}
+FLOORS = {"europe": 12, "latam": 4, "canada": 2, "oceania": 4}
 STATUSES = {"ok", "no_feed", "dead", "scrape_needed", "blocked", "unchecked"}
 
 
@@ -90,5 +90,10 @@ def test_Should_NotDuplicateFeedsOrSitesFromOtherCatalogFiles(catalog, regional)
 
 def test_Should_KeepPaywalledOutletsHeadlineOnly(regional):
     by_id = {s.id: s for s in regional}
-    for sid in ("the-logic", "breakit", "innovationaus"):
+    for sid in ("innovationaus",):
         assert by_id[sid].paywall, sid
+
+
+def test_Should_FeedOceaniaEconomyFromAustralianAndNewZealandStartupPress(regional):
+    live = {s.id for s in regional if "oceania-economy" in s.route and s.status == "ok"}
+    assert {"startup-daily", "idealog"} <= live

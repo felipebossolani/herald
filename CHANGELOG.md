@@ -53,7 +53,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
   entries of `sources/apac.yaml` also feed it (#63).
 - Regional tech and startup press in `sources/tech-regional.yaml`: European national tech
   press in local languages, Latin American, Canadian, Australian and New Zealand tech and startup
-  outlets, routed to `global-tech-ai`, `startups-vc`, `latam-tech` and `apac-tech` (#89).
+  outlets, routed to `global-tech-ai`, `startups-vc`, `latam-tech` and `apac-tech`, with
+  Australian and New Zealand startup press also in `oceania-economy` (#89).
 
 ### Changed
 - The `latam-*` and `eu-*` profile rubrics name every covered country (all of Latin America and
