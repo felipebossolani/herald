@@ -14,15 +14,24 @@ English one; every other README is a full translation of it, and all of them mus
 - `README.it.md`: Italian
 - `README.de.md`: German
 
-The reference guides are English only: `docs/getting-started.md`, `docs/configuration.md`,
-`docs/providers.md`, `docs/channels.md`, `docs/scheduling.md`, `docs/sources.md`, `docs/mcp.md`,
-`docs/development.md`, plus `docs/architecture.md` and `docs/privacy.md`. Keep long reference
-material there, not in the READMEs. They are published at https://herald.day/docs/, rendered
-from `docs/**/*.md` into the committed `site/docs/`.
+The reference guides are in English in `docs/`: `docs/getting-started.md`,
+`docs/configuration.md`, `docs/providers.md`, `docs/channels.md`, `docs/scheduling.md`,
+`docs/sources.md`, `docs/mcp.md`, `docs/development.md`, plus `docs/architecture.md`,
+`docs/privacy.md` and the rest of `docs/**/*.md`. `docs/pt-BR/` holds a full Brazilian Portuguese
+translation, file for file (only the generated `docs/sources-report.md` stays English only). Keep
+long reference material there, not in the READMEs. They are published at
+https://herald.day/docs/ and https://herald.day/pt/docs/, rendered into the committed
+`site/docs/` and `site/pt/docs/`.
 
-Whenever a change affects what a user sees or does, update the matching guide in `docs/` and, if
-the front page mentions it (headline numbers, channels, providers, quick start), every README, in
-the same commit:
+Any change to a guide updates both languages in the same commit: the `docs/` original and its
+`docs/pt-BR/` translation, which keeps the same headings (levels and order) and byte-identical
+code blocks, with its links and `#anchors` pointing at the Portuguese guides (anchors follow the
+translated headings) and links out of `docs/` one `../` deeper (`README.pt-BR.md` for the
+README). `tests/test_docs_translation.py` enforces the parity.
+
+Whenever a change affects what a user sees or does, update the matching guide in `docs/` (and
+`docs/pt-BR/`) and, if the front page mentions it (headline numbers, channels, providers, quick
+start), every README, in the same commit:
 
 - CLI commands or flags, including onboarding (`herald init`) and `herald categories`
 - categories (profiles), regions or digest groups
@@ -41,8 +50,8 @@ say so instead of editing them.
 The site output is generated and committed; regenerate it in the same commit as its source:
 
 - After editing anything in `docs/` (including regenerating `docs/sources-report.md`), run
-  `uv run python scripts/build_docs.py` and commit the regenerated `site/docs/` and
-  `site/sitemap.xml`. `tests/test_docs_site.py` fails when they are stale.
+  `uv run python scripts/build_docs.py` and commit the regenerated `site/docs/`,
+  `site/pt/docs/` and `site/sitemap.xml`. `tests/test_docs_site.py` fails when they are stale.
 - After changing a site page's headline (`h1` or kicker) or adding a page or a language, run
   `scripts/og-cards.sh` (Docker) and commit the regenerated `site/og/` cards and page tags. A new
   page needs its line in `LINES` in `scripts/og_cards.py`; a new language also `FOOTER` and `ALT`.
@@ -50,7 +59,8 @@ The site output is generated and committed; regenerate it in the same commit as 
 ## Rules
 
 - Code, identifiers, comments, commit messages and docs are in English. Only the translated
-  READMEs are in other languages, and the briefing output is in Portuguese.
+  READMEs and the Portuguese guides in `docs/pt-BR/` are in other languages, and the briefing
+  output is in Portuguese.
 - Keep the design small: no abstraction without a second user.
 - Sources:
   - respect robots.txt (on every redirect hop) and rate limits, and send the descriptive
