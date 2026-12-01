@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Como receber webhooks do Herald</title>
+  <meta name="description" content="O notificador webhook do Herald faz POST de eventos herald.event/v1. O envelope e os dois tipos de evento estão descritos em schemas/herald-event-v1.json…">
+  <link rel="canonical" href="https://herald.day/pt/docs/webhooks/">
+  <link rel="alternate" hreflang="en" href="https://herald.day/docs/webhooks/">
+  <link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/webhooks/">
+  <link rel="alternate" hreflang="x-default" href="https://herald.day/docs/webhooks/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Como receber webhooks do Herald">
+  <meta property="og:description" content="O notificador webhook do Herald faz POST de eventos herald.event/v1. O envelope e os dois tipos de evento estão descritos em schemas/herald-event-v1.json…">
+  <meta property="og:url" content="https://herald.day/pt/docs/webhooks/">
+  <meta property="og:image" content="https://herald.day/og/pt/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Como receber webhooks do Herald">
+  <meta name="twitter:description" content="O notificador webhook do Herald faz POST de eventos herald.event/v1. O envelope e os dois tipos de evento estão descritos em schemas/herald-event-v1.json…">
+  <meta name="twitter:image" content="https://herald.day/og/pt/docs.png">
+  <meta name="twitter:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/copy.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/pt/"}, {"@type": "ListItem", "position": 2, "name": "Documentação", "item": "https://herald.day/pt/docs/"}, {"@type": "ListItem", "position": 3, "name": "Recebendo webhooks", "item": "https://herald.day/pt/docs/webhooks/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentação · Português e inglês · Código aberto</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Idioma: </span><span class="code" aria-hidden="true">PT</span><span class="name">Português</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Idioma">
+          <li><a href="/docs/webhooks/" hreflang="en" lang="en"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+          <li><a href="/pt/docs/webhooks/" hreflang="pt-BR" lang="pt-BR" aria-current="true"><span class="name">Português</span><span class="code" aria-hidden="true">PT</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/pt/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Seções">
+      <ul class="sections">
+      <li><a href="/pt/">Início</a></li>
+      <li><a href="/pt/story/">A história</a></li>
+      <li><a href="/pt/how-it-works/">Como funciona</a></li>
+      <li><a href="/pt/get-started/">Comece</a></li>
+      <li><a href="/pt/docs/" aria-current="page">Documentação</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>Todos os guias <span>Recebendo webhooks</span></summary>
+        <nav aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/docs/channels/" hreflang="en">Canais (em inglês)</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/" aria-current="page">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/docs/integrations/" hreflang="en">Receitas para plataformas de agentes (em inglês)</a></li>
+<li><a href="/docs/integrations/claude/" hreflang="en">Claude Desktop e Code (em inglês)</a></li>
+<li><a href="/docs/integrations/hermes/" hreflang="en">Hermes Agent (em inglês)</a></li>
+<li><a href="/docs/integrations/n8n/" hreflang="en">n8n (em inglês)</a></li>
+<li><a href="/docs/integrations/openbot/" hreflang="en">OpenBot (em inglês)</a></li>
+<li><a href="/docs/integrations/openclaw/" hreflang="en">OpenClaw (em inglês)</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/docs/architecture/" hreflang="en">Arquitetura (em inglês)</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/docs/channels/" hreflang="en">Canais (em inglês)</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/" aria-current="page">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/docs/integrations/" hreflang="en">Receitas para plataformas de agentes (em inglês)</a></li>
+<li><a href="/docs/integrations/claude/" hreflang="en">Claude Desktop e Code (em inglês)</a></li>
+<li><a href="/docs/integrations/hermes/" hreflang="en">Hermes Agent (em inglês)</a></li>
+<li><a href="/docs/integrations/n8n/" hreflang="en">n8n (em inglês)</a></li>
+<li><a href="/docs/integrations/openbot/" hreflang="en">OpenBot (em inglês)</a></li>
+<li><a href="/docs/integrations/openclaw/" hreflang="en">OpenClaw (em inglês)</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/docs/architecture/" hreflang="en">Arquitetura (em inglês)</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Entrega</p>
+<h1 id="como-receber-webhooks-do-herald">Como receber webhooks do Herald</h1>
+        </header>
+<nav class="toc" aria-label="Nesta página">
+<p>Nesta página</p>
+<ol>
+<li><a href="#cabeçalhos">Cabeçalhos</a></li>
+<li><a href="#tamanho-do-corpo">Tamanho do corpo</a></li>
+<li><a href="#checklist-do-receptor">Checklist do receptor</a></li>
+<li><a href="#como-verificar-a-assinatura">Como verificar a assinatura</a></li>
+<li><a href="#como-verificar-uma-assinatura-standard-webhooks">Como verificar uma assinatura Standard Webhooks</a></li>
+<li><a href="#testando-localmente">Testando localmente</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>O notificador <code>webhook</code> do Herald faz POST de eventos <code>herald.event/v1</code>. O envelope e os dois
+tipos de evento estão descritos em <a href="https://github.com/felipebossolani/herald/blob/main/docs/schemas/herald-event-v1.json"><code>schemas/herald-event-v1.json</code></a>
+(JSON Schema, draft 2020-12); a configuração está em
+<a href="/docs/channels/#webhook-for-agents">Canais: webhook para agentes</a>.</p>
+<h2 id="cabeçalhos"><a class="anchor" href="#cabeçalhos">Cabeçalhos</a></h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Cabeçalho</th>
+<th>Quando</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Content-Type</code></td>
+<td>sempre</td>
+<td><code>application/json</code></td>
+</tr>
+<tr>
+<td><code>X-Herald-Event</code></td>
+<td>sempre</td>
+<td><code>briefing.published</code> ou <code>run.failed</code></td>
+</tr>
+<tr>
+<td><code>X-Herald-Event-Id</code></td>
+<td>sempre</td>
+<td>o <code>id</code> do envelope, também nos corpos <code>markdown</code>, <code>text</code> e <code>template</code></td>
+</tr>
+<tr>
+<td><code>X-Herald-Signature</code></td>
+<td><code>auth.type: &quot;hmac&quot;</code></td>
+<td><code>t=&lt;unix seconds&gt;,v1=&lt;hex HMAC-SHA256 of &quot;&lt;t&gt;.&quot; + raw body&gt;</code></td>
+</tr>
+<tr>
+<td><code>webhook-id</code></td>
+<td><code>auth.type: &quot;standard-webhooks&quot;</code></td>
+<td>o <code>id</code> do envelope (o mesmo em toda nova tentativa)</td>
+</tr>
+<tr>
+<td><code>webhook-timestamp</code></td>
+<td><code>auth.type: &quot;standard-webhooks&quot;</code></td>
+<td>segundos unix desta tentativa</td>
+</tr>
+<tr>
+<td><code>webhook-signature</code></td>
+<td><code>auth.type: &quot;standard-webhooks&quot;</code></td>
+<td><code>v1,&lt;base64 HMAC-SHA256 of &quot;&lt;webhook-id&gt;.&lt;webhook-timestamp&gt;.&quot; + raw body&gt;</code>, com a parte do segredo <code>whsec_</code> decodificada de base64 como chave</td>
+</tr>
+<tr>
+<td><code>Authorization</code></td>
+<td><code>auth.type: &quot;bearer&quot;</code></td>
+<td><code>Bearer &lt;token&gt;</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="tamanho-do-corpo"><a class="anchor" href="#tamanho-do-corpo">Tamanho do corpo</a></h2>
+<p>Com <code>max_body_bytes</code> definido no notificador, um corpo acima do limite não é enviado como está.
+No lugar dele, o Herald envia o formato <code>markdown</code> (<code>{id, type, title, markdown}</code>): o cabeçalho do
+briefing e quantas seções <code>## </code> inteiras couberem, depois uma nota (&quot;7 de 12 seções&quot;) e um link
+para o briefing completo quando <code>site.base_url</code> está definido. Se nem isso couber, nada é enviado
+e o relatório da execução avisa.</p>
+<h2 id="checklist-do-receptor"><a class="anchor" href="#checklist-do-receptor">Checklist do receptor</a></h2>
+<ol>
+<li>Verifique a assinatura (ou o token) sobre os bytes <strong>crus</strong> do corpo, antes de fazer o parse
+do JSON.</li>
+<li>Rejeite timestamps com mais de 5 minutos, para que uma requisição capturada não possa ser
+reenviada depois.</li>
+<li>Descarte eventos cujo <code>id</code> você já processou. O Herald tenta de novo em 5xx, 429 e erros de
+rede, e o <code>id</code> continua o mesmo para o mesmo dia, tipo e idioma.</li>
+<li>Responda 2xx rápido. Responda 4xx só a requisições que nunca vão dar certo: o Herald não tenta
+de novo.</li>
+<li>Ignore os campos que você não conhece; novos campos opcionais podem aparecer dentro da <code>v1</code>.</li>
+</ol>
+<h2 id="como-verificar-a-assinatura"><a class="anchor" href="#como-verificar-a-assinatura">Como verificar a assinatura</a></h2>
+<p>Python:</p>
+<pre><code class="language-python">import hashlib
+import hmac
+import time
+
+
+def verify(secret: str, header: str, body: bytes, tolerance_s: int = 300) -&gt; bool:
+    try:
+        parts = dict(p.strip().split(&quot;=&quot;, 1) for p in header.split(&quot;,&quot;))
+        ts, sig = int(parts[&quot;t&quot;]), parts[&quot;v1&quot;]
+    except (ValueError, KeyError):
+        return False
+    if abs(time.time() - ts) &gt; tolerance_s:
+        return False
+    expected = hmac.new(secret.encode(), f&quot;{ts}.&quot;.encode() + body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected, sig)
+</code></pre>
+<p>Node (18+):</p>
+<pre><code class="language-js">const crypto = require(&quot;node:crypto&quot;);
+
+function verify(secret, header, rawBody, toleranceS = 300) {
+  const parts = Object.fromEntries(
+    (header || &quot;&quot;).split(&quot;,&quot;).map((p) =&gt; p.trim().split(/=(.*)/s).slice(0, 2))
+  );
+  const ts = Number(parts.t);
+  if (!Number.isInteger(ts) || !parts.v1) return false;
+  if (Math.abs(Date.now() / 1000 - ts) &gt; toleranceS) return false;
+  const expected = crypto
+    .createHmac(&quot;sha256&quot;, secret)
+    .update(`${ts}.`)
+    .update(rawBody) // a Buffer with the exact bytes received
+    .digest(&quot;hex&quot;);
+  const a = Buffer.from(expected);
+  const b = Buffer.from(parts.v1);
+  return a.length === b.length &amp;&amp; crypto.timingSafeEqual(a, b);
+}
+</code></pre>
+<p>Com Express, leia o corpo cru com <code>express.raw({ type: &quot;application/json&quot; })</code> e passe
+<code>req.body</code> (um Buffer) para <code>verify</code>.</p>
+<h2 id="como-verificar-uma-assinatura-standard-webhooks"><a class="anchor" href="#como-verificar-uma-assinatura-standard-webhooks">Como verificar uma assinatura Standard Webhooks</a></h2>
+<p><code>auth.type: &quot;standard-webhooks&quot;</code> segue a
+<a href="https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md">especificação Standard Webhooks</a>,
+então qualquer uma das <a href="https://github.com/standard-webhooks/standard-webhooks/tree/main/libraries">bibliotecas oficiais</a>
+dela (ou uma plataforma que a aceite, como OpenBot e Hermes) verifica os eventos do Herald. Na
+mão, em Python:</p>
+<pre><code class="language-python">import base64
+import hashlib
+import hmac
+import time
+
+
+def verify(secret: str, headers, body: bytes, tolerance_s: int = 300) -&gt; bool:
+    key = base64.b64decode(secret.removeprefix(&quot;whsec_&quot;))
+    msg_id = headers.get(&quot;webhook-id&quot;, &quot;&quot;)
+    ts = headers.get(&quot;webhook-timestamp&quot;, &quot;&quot;)
+    if not msg_id or not ts.isdigit() or abs(time.time() - int(ts)) &gt; tolerance_s:
+        return False
+    mac = hmac.new(key, f&quot;{msg_id}.{ts}.&quot;.encode() + body, hashlib.sha256).digest()
+    expected = &quot;v1,&quot; + base64.b64encode(mac).decode()
+    return any(
+        hmac.compare_digest(expected, s) for s in headers.get(&quot;webhook-signature&quot;, &quot;&quot;).split()
+    )
+</code></pre>
+<p>Gere um segredo com <code>echo &quot;whsec_$(openssl rand -base64 32)&quot;</code>.</p>
+<h2 id="testando-localmente"><a class="anchor" href="#testando-localmente">Testando localmente</a></h2>
+<p><code>herald dev sink</code> é um receptor pequeno que faz tudo isso: confere a assinatura HMAC
+(<code>--secret</code>), a assinatura Standard Webhooks (<code>--standard-webhooks-secret</code>, em tempo constante,
+±5 minutos) ou o bearer token (<code>--token</code>), valida os envelopes contra o schema, imprime uma linha
+por evento e salva cada evento como <code>&lt;id&gt;.json</code> em <code>--out</code> (um <code>id</code> repetido sobrescreve o mesmo
+arquivo).</p>
+<pre><code class="language-bash">uv run herald dev sink --port 8787 --secret &quot;$HERALD_WEBHOOK_SECRET&quot; --out herald-sink
+</code></pre>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/pt-BR/webhooks.md">Editar esta página no GitHub</a></p>
+          <nav class="pager" aria-label="Anterior e próximo"><a class="prev" href="/pt/docs/email/" rel="prev"><span>Anterior</span>Entregabilidade de email</a><a class="next" href="/pt/docs/matrix/" rel="next"><span>Próximo</span>Matrix: teste ponta a ponta</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>O Herald é código aberto, sob a licença MIT. © Felipe Bossolani.</p><p>Este site não grava cookies, não tem analytics e não carrega nada de outros servidores.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Código no GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

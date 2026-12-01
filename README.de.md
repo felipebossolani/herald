@@ -118,7 +118,7 @@ stattdessen aus dem Quellcode mit uv (siehe
 
 ## Nächste Schritte
 
-Die Referenzdokumentation ist auf **[herald.day/docs](https://herald.day/docs/)** veröffentlicht und liegt in `docs/`, auf Englisch.
+Die Referenzdokumentation ist auf **[herald.day/docs](https://herald.day/docs/)** veröffentlicht und liegt in `docs/`, auf Englisch; die Übersetzung ins brasilianische Portugiesisch steht auf [herald.day/pt/docs](https://herald.day/pt/docs/) und in `docs/pt-BR/`.
 
 | Anleitung | Inhalt |
 |---|---|

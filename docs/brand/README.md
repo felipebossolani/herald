@@ -81,8 +81,9 @@ new language also needs `FOOTER` and `ALT`. The script stops before writing anyt
 is missing or does not fit. `tests/test_pages_site.py` checks that every page points at its own
 card, 1200 × 630 and under the size cap.
 
-The reference docs at `/docs/` (English only) share one card, `site/og/en/docs.png`, made from
-the `/docs/` index page; `scripts/build_docs.py` points every guide at it with the same alt.
+The reference docs share one card per language, `site/og/en/docs.png` for `/docs/` and
+`site/og/pt/docs.png` for `/pt/docs/`, each made from its index page; `scripts/build_docs.py`
+points every guide at its language's card with the same alt.
 
 ## Clear space and minimum size
 

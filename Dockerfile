@@ -25,6 +25,7 @@ RUN uv sync --frozen --extra embed
 COPY tests ./tests
 COPY docs/brand ./docs/brand
 COPY docs/integrations ./docs/integrations
+COPY docs/pt-BR ./docs/pt-BR
 COPY README.*.md CONTRIBUTING.md CHANGELOG.md LICENSE ./
 COPY docs/*.md ./docs/
 COPY .github ./.github

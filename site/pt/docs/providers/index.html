@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Provedores de IA · Documentação do Herald</title>
+  <meta name="description" content="O Herald usa um modelo para dar nota às notícias candidatas e outro para escrever as entradas. Cada um deles pode usar uma chave de API, um modelo local…">
+  <link rel="canonical" href="https://herald.day/pt/docs/providers/">
+  <link rel="alternate" hreflang="en" href="https://herald.day/docs/providers/">
+  <link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/providers/">
+  <link rel="alternate" hreflang="x-default" href="https://herald.day/docs/providers/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Provedores de IA · Documentação do Herald">
+  <meta property="og:description" content="O Herald usa um modelo para dar nota às notícias candidatas e outro para escrever as entradas. Cada um deles pode usar uma chave de API, um modelo local…">
+  <meta property="og:url" content="https://herald.day/pt/docs/providers/">
+  <meta property="og:image" content="https://herald.day/og/pt/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Provedores de IA · Documentação do Herald">
+  <meta name="twitter:description" content="O Herald usa um modelo para dar nota às notícias candidatas e outro para escrever as entradas. Cada um deles pode usar uma chave de API, um modelo local…">
+  <meta name="twitter:image" content="https://herald.day/og/pt/docs.png">
+  <meta name="twitter:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/pt/"}, {"@type": "ListItem", "position": 2, "name": "Documentação", "item": "https://herald.day/pt/docs/"}, {"@type": "ListItem", "position": 3, "name": "Provedores de IA", "item": "https://herald.day/pt/docs/providers/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentação · Português e inglês · Código aberto</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Idioma: </span><span class="code" aria-hidden="true">PT</span><span class="name">Português</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Idioma">
+          <li><a href="/docs/providers/" hreflang="en" lang="en"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+          <li><a href="/pt/docs/providers/" hreflang="pt-BR" lang="pt-BR" aria-current="true"><span class="name">Português</span><span class="code" aria-hidden="true">PT</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/pt/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Seções">
+      <ul class="sections">
+      <li><a href="/pt/">Início</a></li>
+      <li><a href="/pt/story/">A história</a></li>
+      <li><a href="/pt/how-it-works/">Como funciona</a></li>
+      <li><a href="/pt/get-started/">Comece</a></li>
+      <li><a href="/pt/docs/" aria-current="page">Documentação</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>Todos os guias <span>Provedores de IA</span></summary>
+        <nav aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/" aria-current="page">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/docs/channels/" hreflang="en">Canais (em inglês)</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/docs/integrations/" hreflang="en">Receitas para plataformas de agentes (em inglês)</a></li>
+<li><a href="/docs/integrations/claude/" hreflang="en">Claude Desktop e Code (em inglês)</a></li>
+<li><a href="/docs/integrations/hermes/" hreflang="en">Hermes Agent (em inglês)</a></li>
+<li><a href="/docs/integrations/n8n/" hreflang="en">n8n (em inglês)</a></li>
+<li><a href="/docs/integrations/openbot/" hreflang="en">OpenBot (em inglês)</a></li>
+<li><a href="/docs/integrations/openclaw/" hreflang="en">OpenClaw (em inglês)</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/docs/architecture/" hreflang="en">Arquitetura (em inglês)</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/" aria-current="page">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/docs/channels/" hreflang="en">Canais (em inglês)</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/docs/integrations/" hreflang="en">Receitas para plataformas de agentes (em inglês)</a></li>
+<li><a href="/docs/integrations/claude/" hreflang="en">Claude Desktop e Code (em inglês)</a></li>
+<li><a href="/docs/integrations/hermes/" hreflang="en">Hermes Agent (em inglês)</a></li>
+<li><a href="/docs/integrations/n8n/" hreflang="en">n8n (em inglês)</a></li>
+<li><a href="/docs/integrations/openbot/" hreflang="en">OpenBot (em inglês)</a></li>
+<li><a href="/docs/integrations/openclaw/" hreflang="en">OpenClaw (em inglês)</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/docs/architecture/" hreflang="en">Arquitetura (em inglês)</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Comece aqui</p>
+<h1 id="provedores-de-ia">Provedores de IA</h1>
+        </header>
+<nav class="toc" aria-label="Nesta página">
+<p>Nesta página</p>
+<ol>
+<li><a href="#usando-uma-assinatura-do-claude-ou-do-chatgpt-claude-code-codex">Usando uma assinatura do Claude ou do ChatGPT (<code>claude-code</code>, <code>codex</code>)</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>O Herald usa um modelo para dar nota às notícias candidatas e outro para escrever as entradas.
+Cada um deles pode usar uma chave de API, um modelo local, sua assinatura do Claude ou do ChatGPT,
+ou modelo nenhum.</p>
+<p>Defina <code>HERALD_AI_PROVIDER</code> no <code>.env</code>. No <code>config.example.json</code>, ele vale para as duas etapas. Os
+modelos vêm de <code>HERALD_SCORING_MODEL</code> e <code>HERALD_ENRICH_MODEL</code>; deixe-os vazios para usar o padrão do
+provedor. Se um bloco de provedor não tiver <code>api_key</code>, o Herald lê a variável de ambiente do provedor.</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th><code>HERALD_AI_PROVIDER</code></th>
+<th>Autenticação</th>
+<th>Modelos padrão (nota / redação)</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>anthropic</code></td>
+<td><code>ANTHROPIC_API_KEY</code></td>
+<td><code>claude-haiku-5-5</code> / <code>claude-opus-5-5</code></td>
+<td>System prompt em cache entre os lotes; <code>effort</code> define a profundidade do raciocínio</td>
+</tr>
+<tr>
+<td><code>openai</code></td>
+<td><code>OPENAI_API_KEY</code></td>
+<td>definir explicitamente</td>
+<td>Chat Completions; <code>base_url</code> para qualquer servidor compatível</td>
+</tr>
+<tr>
+<td><code>openrouter</code></td>
+<td><code>OPENROUTER_API_KEY</code></td>
+<td>definir explicitamente (do catálogo da OpenRouter)</td>
+<td>Uma chave, vários fornecedores</td>
+</tr>
+<tr>
+<td><code>opencode</code></td>
+<td><code>OPENCODE_API_KEY</code></td>
+<td>definir explicitamente (da lista de modelos do plano Go)</td>
+<td>Assinatura OpenCode Go; para o Zen, defina <code>base_url</code> como <code>https://opencode.ai/zen/v1</code></td>
+</tr>
+<tr>
+<td><code>gemini</code></td>
+<td><code>GEMINI_API_KEY</code></td>
+<td>definir explicitamente</td>
+<td><code>google-genai</code></td>
+</tr>
+<tr>
+<td><code>ollama</code></td>
+<td>nenhuma</td>
+<td>definir explicitamente</td>
+<td>Modelos locais (<code>http://localhost:11434/v1</code>)</td>
+</tr>
+<tr>
+<td><code>claude-code</code></td>
+<td>seu login no <code>claude</code></td>
+<td><code>haiku</code> / <code>opus</code></td>
+<td>Usa sua assinatura do Claude pelo CLI instalado</td>
+</tr>
+<tr>
+<td><code>codex</code></td>
+<td>seu login no <code>codex</code></td>
+<td>padrão da conta</td>
+<td>Usa sua assinatura do ChatGPT pelo CLI instalado</td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td></td>
+<td></td>
+<td>Sem LLM</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Nota e redação podem usar provedores diferentes: edite <code>ai.scoring</code> e <code>ai.enrichment</code> no
+<code>config.json</code>.</p>
+<h2 id="usando-uma-assinatura-do-claude-ou-do-chatgpt-claude-code-codex"><a class="anchor" href="#usando-uma-assinatura-do-claude-ou-do-chatgpt-claude-code-codex">Usando uma assinatura do Claude ou do ChatGPT (<code>claude-code</code>, <code>codex</code>)</a></h2>
+<p>O Herald roda, como subprocesso, o CLI original, sem modificações, que você instalou e em que fez
+login, e lê a saída JSON dele. Ele nunca lê nem guarda as credenciais do CLI.</p>
+<ul>
+<li>Cada chamada começa num diretório temporário vazio, com todas as ferramentas desligadas: sem
+shell, arquivos, web, servidores MCP, plugins ou hooks. Texto vindo de um feed não consegue fazer
+o agente executar nada.</li>
+<li>O uso conta nos limites do seu plano. O relatório de custo mostra <code>$0.0000</code>.</li>
+<li>O <code>claude-code</code> remove as variáveis <code>ANTHROPIC_*</code> do processo filho, então a assinatura é usada
+mesmo que o <code>.env</code> também tenha uma chave de API.</li>
+<li>O Herald precisa rodar <strong>na máquina onde o CLI está logado</strong>, então o GitHub Actions não funciona
+com esses provedores. Eles também não funcionam dentro da imagem Docker, que não tem CLI logado:
+com esses provedores, rode o Herald no host (cron).</li>
+<li><strong>Execuções sem supervisão:</strong> o login pelo navegador expira depois de um tempo. Para um job
+diário, rode <code>claude setup-token</code> uma vez num terminal, guarde o token num arquivo que só você
+pode ler, exporte-o como <code>CLAUDE_CODE_OAUTH_TOKEN</code> no script do cron e defina
+<code>&quot;use_oauth_token_env&quot;: true</code> em <code>ai.scoring</code> e em <code>ai.enrichment</code>. Aí o Herald deixa o CLI ler
+essa variável; ele mesmo nunca lê nem guarda o valor. Sem a flag, a variável é removida como as
+outras.</li>
+<li>Isto é para uso pessoal. Os termos da Anthropic reservam os logins de assinatura para uso
+individual, então um briefing que você envia para outras pessoas deve usar uma chave de API.</li>
+</ul>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/pt-BR/providers.md">Editar esta página no GitHub</a></p>
+          <nav class="pager" aria-label="Anterior e próximo"><a class="prev" href="/pt/docs/configuration/" rel="prev"><span>Anterior</span>Configuração</a><a class="next" href="/pt/docs/scheduling/" rel="next"><span>Próximo</span>Agendamento</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>O Herald é código aberto, sob a licença MIT. © Felipe Bossolani.</p><p>Este site não grava cookies, não tem analytics e não carrega nada de outros servidores.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Código no GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

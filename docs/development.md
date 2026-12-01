@@ -66,11 +66,12 @@ real accounts, are in [`docs/release-checklist.md`](release-checklist.md).
 
 ## The docs site
 
-https://herald.day/docs/ publishes the guides in `docs/` (English only). The Markdown stays the
+https://herald.day/docs/ publishes the guides in `docs/`, and https://herald.day/pt/docs/ their
+Brazilian Portuguese translation in `docs/pt-BR/` (same file names). The Markdown stays the
 source of truth; `scripts/build_docs.py` renders every `docs/**/*.md` to
-`site/docs/<slug>/index.html` (`docs/integrations/README.md` becomes `/docs/integrations/`) with
-the site's header, footer and `style.css`, plus the `/docs/` index and the docs entries of
-`site/sitemap.xml`:
+`site/docs/<slug>/index.html` (`docs/integrations/README.md` becomes `/docs/integrations/`) and
+every `docs/pt-BR/**/*.md` to `site/pt/docs/<slug>/index.html`, with the site's header, footer
+and `style.css`, plus a `/docs/` index per language and the docs entries of `site/sitemap.xml`:
 
 ```bash
 uv run python scripts/build_docs.py    # after any change under docs/; commit site/ with it
@@ -79,17 +80,26 @@ uv run python scripts/build_docs.py    # after any change under docs/; commit si
 - **Renderer:** markdown-it-py (CommonMark plus tables), in the `docs` dependency group, so
   it is never installed in the runtime image. Raw HTML in the Markdown passes through.
 - **Navigation:** the `NAV` list in the script sets the sidebar groups, labels and the
-  previous/next order. A new guide must be added there, or the build stops and says so.
-- **Links:** `configuration.md#x` becomes `/docs/configuration/#x`; links to other repository
-  files go to GitHub; brand images use the published `/brand/` assets; other images under
-  `docs/` are copied next to the pages. A broken relative link stops the build. Heading ids
-  follow GitHub's slugs, so the same `#fragment` works on both.
+  previous/next order. A new guide must be added there, or the build stops and says so. The
+  Portuguese labels and page chrome are in the script's `PT` language entry.
+- **Translation:** a change to a guide updates its `docs/pt-BR/` copy in the same commit. The
+  translation keeps the headings (same levels, same order) and every code block byte for byte;
+  links between guides stay relative and use the Portuguese headings' anchors, links that leave
+  `docs/` take one more `../`, and the README is `README.pt-BR.md`.
+  `tests/test_docs_translation.py` fails when a guide has no translation or the pair drifts
+  apart. The generated sources report stays English only: the Portuguese sidebar links the
+  English page, marked "(em inglês)", as it would any guide not translated yet.
+- **Links:** `configuration.md#x` becomes `/docs/configuration/#x` (`/pt/docs/configuration/#x`
+  from `docs/pt-BR/`); links to other repository files go to GitHub; brand images use the
+  published `/brand/` assets; other images under `docs/` are copied next to the pages. A broken
+  relative link stops the build. Heading ids follow GitHub's slugs, so the same `#fragment`
+  works on both.
 - **Metadata:** the title is the guide's `#` heading, the description its opening paragraphs
   (shortened to 155 characters), or a `<!-- description: ... -->` comment when those do not
   summarize the guide (the integration recipes open with a status line). Each page has a
-  canonical URL, Open Graph and Twitter tags pointing at the shared docs card
-  (`site/og/en/docs.png`, made by `scripts/og-cards.sh` from the `/docs/` index) and
-  BreadcrumbList JSON-LD.
+  canonical URL, hreflang alternates between a guide and its translation, Open Graph and Twitter
+  tags pointing at its language's docs card (`site/og/en/docs.png` or `site/og/pt/docs.png`, made
+  by `scripts/og-cards.sh` from each `/docs/` index) and BreadcrumbList JSON-LD.
 - **No client JavaScript** besides `copy.js` on pages with code blocks. On small screens the
   guide list is a `<details>` menu.
 

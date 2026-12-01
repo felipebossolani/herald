@@ -112,7 +112,7 @@ model at all. To use a Claude or ChatGPT subscription, install from source with 
 
 ## Next steps
 
-The full reference documentation is at **[herald.day/docs](https://herald.day/docs/)**; the same guides live in `docs/`.
+The full reference documentation is at **[herald.day/docs](https://herald.day/docs/)**, and in Brazilian Portuguese at [herald.day/pt/docs](https://herald.day/pt/docs/); the same guides live in `docs/` and `docs/pt-BR/`.
 
 | Guide | What is in it |
 |---|---|

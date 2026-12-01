@@ -15,7 +15,7 @@
   <a href="https://github.com/felipebossolani/herald/pkgs/container/herald"><img src="https://img.shields.io/badge/image-ghcr.io-1a1a1a?logo=docker&logoColor=white" alt="Imagem Docker no GHCR"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1a1a1a" alt="Licença MIT"></a>
   <a href="https://herald.day/pt/"><img src="https://img.shields.io/badge/site-herald.day-e2572b" alt="Site"></a>
-  <a href="https://herald.day/docs/"><img src="https://img.shields.io/badge/docs-herald.day%2Fdocs-1a1a1a" alt="Documentação"></a>
+  <a href="https://herald.day/pt/docs/"><img src="https://img.shields.io/badge/docs-herald.day%2Fpt%2Fdocs-1a1a1a" alt="Documentação"></a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <b>Português</b> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.it.md">Italiano</a> · <a href="README.de.md">Deutsch</a></p>
@@ -114,7 +114,7 @@ com uv (veja [Getting started](docs/getting-started.md#install-from-source)).
 
 ## Próximos passos
 
-A documentação de referência está publicada em **[herald.day/docs](https://herald.day/docs/)** e fica em `docs/`, em inglês.
+A documentação de referência está publicada em português em **[herald.day/pt/docs](https://herald.day/pt/docs/)** e fica em `docs/pt-BR/`; o original em inglês está em [herald.day/docs](https://herald.day/docs/) e em `docs/`.
 
 | Guia | O que tem nele |
 |---|---|

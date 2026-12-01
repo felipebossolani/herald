@@ -266,8 +266,9 @@ only https.
 one same-origin script, `copy.js`, that adds copy buttons to code blocks; no web fonts, no
 third-party requests; JSON-LD structured data, `robots.txt`, a `sitemap.xml` with hreflang
 alternates, a six-language `404.html`, one 1200 × 630 Open Graph card per page and language
-in `og/`, made by `scripts/og-cards.sh`, and the English-only reference docs under `site/docs/`,
-rendered from `docs/**/*.md` by `scripts/build_docs.py` and committed), `docs/brand` as
+in `og/`, made by `scripts/og-cards.sh`, and the reference docs under `site/docs/` with their
+Brazilian Portuguese translation under `site/pt/docs/`, rendered from `docs/**/*.md` by
+`scripts/build_docs.py` and committed), `docs/brand` as
 `brand/` and `docs/briefings` as `briefings/` to GitHub Pages. After a deploy it notifies the IndexNow
 engines (Bing, Yandex, Seznam, Naver...) of the changed pages: `scripts/indexnow.py` maps the
 push's changed `site/**/index.html` to URLs, or takes every `sitemap.xml` URL when a shared file

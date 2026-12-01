@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Servidor MCP · Documentação do Herald</title>
+  <meta name="description" content="O herald-mcp deixa bots de chat e agentes usarem o Herald. Ele funciona com OpenBot, OpenClaw, Hermes, Claude Desktop, Claude Code e n8n; cada um tem uma…">
+  <link rel="canonical" href="https://herald.day/pt/docs/mcp/">
+  <link rel="alternate" hreflang="en" href="https://herald.day/docs/mcp/">
+  <link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/mcp/">
+  <link rel="alternate" hreflang="x-default" href="https://herald.day/docs/mcp/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Servidor MCP · Documentação do Herald">
+  <meta property="og:description" content="O herald-mcp deixa bots de chat e agentes usarem o Herald. Ele funciona com OpenBot, OpenClaw, Hermes, Claude Desktop, Claude Code e n8n; cada um tem uma…">
+  <meta property="og:url" content="https://herald.day/pt/docs/mcp/">
+  <meta property="og:image" content="https://herald.day/og/pt/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Servidor MCP · Documentação do Herald">
+  <meta name="twitter:description" content="O herald-mcp deixa bots de chat e agentes usarem o Herald. Ele funciona com OpenBot, OpenClaw, Hermes, Claude Desktop, Claude Code e n8n; cada um tem uma…">
+  <meta name="twitter:image" content="https://herald.day/og/pt/docs.png">
+  <meta name="twitter:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/copy.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/pt/"}, {"@type": "ListItem", "position": 2, "name": "Documentação", "item": "https://herald.day/pt/docs/"}, {"@type": "ListItem", "position": 3, "name": "Servidor MCP", "item": "https://herald.day/pt/docs/mcp/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentação · Português e inglês · Código aberto</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Idioma: </span><span class="code" aria-hidden="true">PT</span><span class="name">Português</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Idioma">
+          <li><a href="/docs/mcp/" hreflang="en" lang="en"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+          <li><a href="/pt/docs/mcp/" hreflang="pt-BR" lang="pt-BR" aria-current="true"><span class="name">Português</span><span class="code" aria-hidden="true">PT</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/pt/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Seções">
+      <ul class="sections">
+      <li><a href="/pt/">Início</a></li>
+      <li><a href="/pt/story/">A história</a></li>
+      <li><a href="/pt/how-it-works/">Como funciona</a></li>
+      <li><a href="/pt/get-started/">Comece</a></li>
+      <li><a href="/pt/docs/" aria-current="page">Documentação</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>Todos os guias <span>Servidor MCP</span></summary>
+        <nav aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/docs/channels/" hreflang="en">Canais (em inglês)</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/" aria-current="page">Servidor MCP</a></li>
+<li><a href="/docs/integrations/" hreflang="en">Receitas para plataformas de agentes (em inglês)</a></li>
+<li><a href="/docs/integrations/claude/" hreflang="en">Claude Desktop e Code (em inglês)</a></li>
+<li><a href="/docs/integrations/hermes/" hreflang="en">Hermes Agent (em inglês)</a></li>
+<li><a href="/docs/integrations/n8n/" hreflang="en">n8n (em inglês)</a></li>
+<li><a href="/docs/integrations/openbot/" hreflang="en">OpenBot (em inglês)</a></li>
+<li><a href="/docs/integrations/openclaw/" hreflang="en">OpenClaw (em inglês)</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/docs/architecture/" hreflang="en">Arquitetura (em inglês)</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/docs/channels/" hreflang="en">Canais (em inglês)</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/" aria-current="page">Servidor MCP</a></li>
+<li><a href="/docs/integrations/" hreflang="en">Receitas para plataformas de agentes (em inglês)</a></li>
+<li><a href="/docs/integrations/claude/" hreflang="en">Claude Desktop e Code (em inglês)</a></li>
+<li><a href="/docs/integrations/hermes/" hreflang="en">Hermes Agent (em inglês)</a></li>
+<li><a href="/docs/integrations/n8n/" hreflang="en">n8n (em inglês)</a></li>
+<li><a href="/docs/integrations/openbot/" hreflang="en">OpenBot (em inglês)</a></li>
+<li><a href="/docs/integrations/openclaw/" hreflang="en">OpenClaw (em inglês)</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/docs/architecture/" hreflang="en">Arquitetura (em inglês)</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Agentes</p>
+<h1 id="servidor-mcp">Servidor MCP</h1>
+        </header>
+<nav class="toc" aria-label="Nesta página">
+<p>Nesta página</p>
+<ol>
+<li><a href="#ferramentas-para-bots">Ferramentas para bots</a></li>
+<li><a href="#ferramentas-para-agentes">Ferramentas para agentes</a></li>
+<li><a href="#transportes">Transportes</a></li>
+<li><a href="#receitas">Receitas</a></li>
+<li><a href="#entrega-por-um-bot">Entrega por um bot</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>O <code>herald-mcp</code> deixa bots de chat e agentes usarem o Herald. Ele funciona com OpenBot, OpenClaw,
+Hermes, Claude Desktop, Claude Code e n8n; cada um tem uma receita em
+<a href="/docs/integrations/"><code>docs/integrations/README.md</code></a>.</p>
+<h2 id="ferramentas-para-bots"><a class="anchor" href="#ferramentas-para-bots">Ferramentas para bots</a></h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>herald_briefing(date?, language?, category?)</code></td>
+<td>O briefing mais recente ou o de um dia; inteiro ou só uma categoria</td>
+</tr>
+<tr>
+<td><code>herald_history_search(query, days?)</code></td>
+<td>Busca notícias já publicadas, em qualquer idioma de saída; cada resultado tem <code>texts</code>: <code>{language: {headline, summary}}</code></td>
+</tr>
+<tr>
+<td><code>herald_categories()</code></td>
+<td>Todas as categorias e se você segue cada uma</td>
+</tr>
+<tr>
+<td><code>herald_follow(categories)</code> / <code>herald_unfollow(categories)</code></td>
+<td>Muda o que você segue (ids ou grupos como <code>br</code>, <code>sports</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="ferramentas-para-agentes"><a class="anchor" href="#ferramentas-para-agentes">Ferramentas para agentes</a></h2>
+<p>Ferramentas para agentes que conduzem uma execução etapa por etapa: <code>herald_fetch</code>,
+<code>herald_prefilter</code>, <code>herald_cluster</code>, <code>herald_score</code>, <code>herald_select</code>, <code>herald_enrich</code>,
+<code>herald_render</code>, <code>herald_run</code>, <code>herald_get_run</code> e <code>herald_list_runs</code>.</p>
+<h2 id="transportes"><a class="anchor" href="#transportes">Transportes</a></h2>
+<p>Há dois transportes:</p>
+<ul>
+<li>stdio (padrão), para um bot na mesma máquina: o próprio bot inicia o <code>herald-mcp</code>;</li>
+<li>HTTP, para um bot em outro lugar: <code>herald-mcp --http [--host 127.0.0.1] [--port 8765]</code> serve
+<code>http://HOST:PORT/mcp</code>. Ele se recusa a iniciar sem <code>HERALD_MCP_TOKEN</code> (16 caracteres ou mais,
+no <code>.env</code>), e toda requisição precisa enviar <code>Authorization: Bearer &lt;token&gt;</code>. Se o bot estiver em
+outra máquina, mantenha o servidor em <code>127.0.0.1</code>, atrás de um proxy reverso com TLS.</li>
+</ul>
+<h2 id="receitas"><a class="anchor" href="#receitas">Receitas</a></h2>
+<p><strong>OpenClaw:</strong></p>
+<pre><code class="language-bash"># same machine (stdio)
+openclaw mcp set herald '{&quot;command&quot;:&quot;/path/to/herald/.venv/bin/herald-mcp&quot;,
+  &quot;env&quot;:{&quot;HERALD_CONFIG&quot;:&quot;/path/to/herald/config.json&quot;}}'
+# remote (HTTP); HERALD_MCP_TOKEN must be set in OpenClaw's environment
+openclaw mcp set herald '{&quot;url&quot;:&quot;https://herald.example.com/mcp&quot;,&quot;transport&quot;:&quot;streamable-http&quot;,
+  &quot;headers&quot;:{&quot;Authorization&quot;:&quot;Bearer ${HERALD_MCP_TOKEN}&quot;}}'
+openclaw mcp doctor herald --probe
+</code></pre>
+<p><strong>Hermes</strong> (<code>~/.hermes/config.yaml</code>, depois <code>/reload mcp</code>):</p>
+<pre><code class="language-yaml">mcp_servers:
+  herald:
+    command: &quot;/path/to/herald/.venv/bin/herald-mcp&quot;
+    env:
+      HERALD_CONFIG: &quot;/path/to/herald/config.json&quot;
+  # or remote:
+  # herald:
+  #   url: &quot;https://herald.example.com/mcp&quot;
+  #   headers:
+  #     Authorization: &quot;Bearer ${HERALD_MCP_TOKEN}&quot;   # token in ~/.hermes/.env
+</code></pre>
+<p><strong>Claude Desktop / Claude Code:</strong></p>
+<pre><code class="language-json">{ &quot;mcpServers&quot;: { &quot;herald&quot;: { &quot;command&quot;: &quot;/path/to/herald/.venv/bin/herald-mcp&quot;,
+  &quot;env&quot;: { &quot;HERALD_CONFIG&quot;: &quot;/path/to/herald/config.json&quot; } } } }
+</code></pre>
+<h2 id="entrega-por-um-bot"><a class="anchor" href="#entrega-por-um-bot">Entrega por um bot</a></h2>
+<p>Para entregar o briefing por um bot num horário fixo, agende no bot um job que chame
+<code>herald_briefing</code> e envie o resultado para o canal dele. A execução do próprio Herald precisa
+terminar antes desse horário.</p>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/pt-BR/mcp.md">Editar esta página no GitHub</a></p>
+          <nav class="pager" aria-label="Anterior e próximo"><a class="prev" href="/pt/docs/sources/" rel="prev"><span>Anterior</span>Fontes</a><a class="next" href="/pt/docs/privacy/" rel="next"><span>Próximo</span>Privacidade e LGPD</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>O Herald é código aberto, sob a licença MIT. © Felipe Bossolani.</p><p>Este site não grava cookies, não tem analytics e não carrega nada de outros servidores.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Código no GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>
