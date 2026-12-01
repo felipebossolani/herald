@@ -21,6 +21,7 @@ from herald.config import RateLimit
 from herald.http import Fetcher
 from herald.pipeline import run as pipeline
 from herald.pipeline.fetch import fetch_all
+from herald.sources.community import RedditSource
 from herald.sources.rss import RSSSource
 from tests.conftest import FIXTURES, make_config, make_ctx, spec
 from tests.test_notify import briefing
@@ -156,6 +157,43 @@ async def test_Should_GiveCalendarsAndNotifiersTheirOwnClient_When_OpeningARun(t
         fetch_pool = ctx.fetcher.client._transport._pool  # sized to the concurrency bound
         assert fetch_pool._max_connections == cfg.sources.rate_limit.max_concurrency
     assert ctx.fetcher.client.is_closed and ctx.http.client.is_closed
+
+
+class CountingTransport(httpx.AsyncBaseTransport):
+    """Counts requests in flight; answers like Reddit's token and listing endpoints."""
+
+    def __init__(self) -> None:
+        self.in_flight = self.peak = 0
+
+    async def handle_async_request(self, request: httpx.Request) -> httpx.Response:
+        self.in_flight += 1
+        self.peak = max(self.peak, self.in_flight)
+        await asyncio.sleep(0.02)
+        self.in_flight -= 1
+        if request.url.path == "/api/v1/access_token":
+            return httpx.Response(200, json={"access_token": "tok"}, request=request)
+        return httpx.Response(200, json={"data": {"children": []}}, request=request)
+
+
+async def test_Should_WaitForAFetchSlot_When_RequestingTheRedditToken(monkeypatch):
+    monkeypatch.setenv("REDDIT_CLIENT_ID", "id")
+    monkeypatch.setenv("REDDIT_CLIENT_SECRET", "secret")
+    monkeypatch.setattr(RedditSource, "_token", None)
+    transport = CountingTransport()
+    fetcher = Fetcher(
+        "Herald-test",
+        RateLimit(per_host_interval_s=0, max_concurrency=1),
+        client=httpx.AsyncClient(transport=transport),
+        respect_robots=False,
+    )
+    reddit = RedditSource(spec("r", type="reddit", options={"subreddit": "x"}), fetcher)
+
+    await asyncio.gather(
+        *(fetcher.get(f"https://busy-{i}.example/feed") for i in range(3)),
+        reddit.fetch(datetime.now(UTC)),
+    )
+
+    assert transport.peak == 1
 
 
 async def test_Should_LogExceptionType_When_CalendarFailsWithEmptyMessage(tmp_path):

@@ -89,10 +89,14 @@ class Fetcher:
         self._robots: dict[str, RobotFileParser | None] = {}
         self._slots = asyncio.Semaphore(self.limits.max_concurrency)
 
-    async def _send(self, url: str, **kw) -> httpx.Response:
-        """One GET holding a connection slot, so the pool is never oversubscribed."""
+    async def _send(self, url: str, method: str = "GET", **kw) -> httpx.Response:
+        """One request holding a connection slot, so the pool is never oversubscribed."""
         async with self._slots:
-            return await self.client.get(url, **kw)
+            return await self.client.request(method, url, **kw)
+
+    async def post(self, url: str, **kw) -> httpx.Response:
+        """POST to an official API endpoint (no robots.txt check, no retries), in a slot."""
+        return await self._send(url, "POST", **kw)
 
     async def __aenter__(self) -> Fetcher:
         return self
