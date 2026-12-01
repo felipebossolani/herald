@@ -2,12 +2,14 @@
 
 import json
 import re
+import struct
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pytest
 
 BRAND = Path(__file__).resolve().parent.parent / "docs" / "brand"
+SOCIAL_PNG = BRAND.parent.parent / "site" / "social-card.png"
 SVG_NS = "{http://www.w3.org/2000/svg}"
 EXPECTED = {
     "mark.svg",
@@ -79,3 +81,10 @@ def test_Should_HaveSquareViewBox_When_SvgIsFavicon():
 def test_Should_BeGithubSocialPreviewSize_When_SvgIsSocialCard():
     view_box = ET.parse(BRAND / "social-card.svg").getroot().get("viewBox")
     assert view_box.split() == ["0", "0", "1280", "640"]
+
+
+def test_Should_ExportSocialCardAt1280x640_When_SiteUsesItAsOgImage():
+    data = SOCIAL_PNG.read_bytes()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n" and data[12:16] == b"IHDR"
+    assert struct.unpack(">II", data[16:24]) == (1280, 640)
+    assert len(data) < 300_000

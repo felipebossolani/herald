@@ -44,10 +44,17 @@ H and the caps are centred on it.
 
 <img src="social-card.svg" alt="Herald social card" width="640">
 
-[`social-card.svg`](social-card.svg) is 1280 × 640, the GitHub social preview size. All type is
-converted to outlines. GitHub only accepts PNG/JPG uploads, so export it once (for example
-`rsvg-convert -w 1280 social-card.svg -o social-card.png`) and upload it in the repository
-settings.
+[`social-card.svg`](social-card.svg) is 1280 × 640, the GitHub social preview size. The kicker,
+tagline and footer are Source Serif 4 Semibold (18 px caps tracked 2.2 px, and 20 px) and Source
+Serif 4 Display Regular (34 px); the headline is Display Semibold at 92 px. All type is converted
+to outlines. Keep its copy free of anything that goes stale, such as a list of languages or a
+source count, and point to `herald.day`, not the repository.
+
+Export it to [`site/social-card.png`](../../site/social-card.png), the `og:image` and
+`twitter:image` of every page on herald.day (for example
+`rsvg-convert -w 1280 social-card.svg -o ../../site/social-card.png`, then `pngquant` and
+`optipng`; keep it under 300 KB). GitHub only accepts PNG/JPG uploads, so upload the same file in
+the repository settings as the social preview.
 
 ## Clear space and minimum size
 
@@ -184,7 +191,8 @@ Herald speaks like a good morning editor: brief, factual, calm, a little warm.
 ## Applied in this repository
 
 - README header (`README.md` and every `README.*.md`): the lockup with light and dark variants.
-- GitHub social preview: `social-card.svg`, exported to PNG and uploaded by the maintainer.
+- GitHub social preview: `social-card.svg`, exported to `site/social-card.png` and uploaded by
+  the maintainer.
 - Telegram bot avatar: use `favicon.svg` exported at 512 px.
 - Project site (`site/`): `favicon.svg` is the tab icon. `favicon.ico` (16, 32 and 48 px),
   `favicon-32.png`, `icon-192.png` and `icon-512.png` are `favicon.svg` exported at those sizes;
