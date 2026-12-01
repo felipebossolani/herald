@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/felipebossolani/herald/tests/contracts/slack.json",
+  "$comment": "Request body of POST https://hooks.slack.com/services/... (incoming webhook). Sources: https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks (JSON body with text and blocks; HTTP 200 with the plain-text body 'ok'; errors such as invalid_payload, no_text, channel_is_archived, action_prohibited, no_service) ; https://docs.slack.dev/reference/block-kit/blocks/section-block (text 1 to 3000 characters, block_id up to 255) ; https://docs.slack.dev/reference/block-kit/blocks (up to 50 blocks per message) ; https://docs.slack.dev/messaging/formatting-message-text (mrkdwn: &, < and > must be escaped as &amp; &lt; &gt;) ; https://docs.slack.dev/reference/methods/chat.postMessage (text is the notification fallback when blocks are present; keep it under 4000 characters). Herald sends only mrkdwn section blocks.",
+  "type": "object",
+  "required": ["text", "blocks"],
+  "additionalProperties": false,
+  "properties": {
+    "text": { "type": "string", "minLength": 1, "maxLength": 4000 },
+    "blocks": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": { "$ref": "#/$defs/section" }
+    }
+  },
+  "$defs": {
+    "section": {
+      "type": "object",
+      "required": ["type", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "section" },
+        "block_id": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "text": {
+          "type": "object",
+          "required": ["type", "text"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "mrkdwn" },
+            "text": {
+              "$comment": "Raw < and > only appear in Slack's own <url|label> link syntax.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3000
+            }
+          }
+        }
+      }
+    }
+  }
+}

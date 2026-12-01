@@ -358,8 +358,11 @@ Both post the briefing to a channel through an incoming webhook.
 
 Slack gets Slack-formatted sections, split under its 3,000-character block limit. Discord renders
 the Markdown as is, split under its 2,000-character message limit, with link previews suppressed
-so a briefing does not turn into a wall of embeds. Both get run-failure alerts by default
-(`"alerts": false` turns them off).
+so a briefing does not turn into a wall of embeds and with mentions turned off, so text from a
+feed never pings anyone. A long briefing is 20 to 40 Discord messages: when either service
+answers "too many requests", Herald waits the time it asks for (up to a minute) and sends the
+same message again, up to three tries. Both get run-failure alerts by default (`"alerts": false`
+turns them off).
 
 ## Microsoft Teams (Workflows webhook)
 

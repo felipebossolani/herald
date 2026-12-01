@@ -1,0 +1,8 @@
+{
+  "$comment": "Status and plain-text body of Slack incoming webhook replies, from https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks (200 'ok'; errors as 400, 403 and 404 with an error string). The 429 body is not documented; Slack's rate-limit answer carries Retry-After.",
+  "ok": [200, "ok"],
+  "invalid_payload": [400, "invalid_payload"],
+  "action_prohibited": [403, "action_prohibited"],
+  "channel_not_found": [404, "channel_not_found"],
+  "rate_limited": [429, "rate_limited"]
+}
