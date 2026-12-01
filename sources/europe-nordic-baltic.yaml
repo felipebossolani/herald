@@ -558,7 +558,8 @@
   name: Norges Bank
   site: https://www.norges-bank.no/en/
   type: rss
-  status: scrape_needed
+  feed_url: https://www.norges-bank.no/en/rss-feeds/Press-releases---Norges-Bank/
+  status: ok
   tier: 2
   paywall: false
   lang: en
@@ -567,8 +568,8 @@
   - eu-economy
   - eu-markets
   official: true
-  checked_at: '2026-11-30'
-  note: no RSS/Atom feed found
+  checked_at: '2026-12-01'
+  last_item_at: '2026-11-30'
 - id: statistics-norway
   name: Statistics Norway (SSB)
   site: https://www.ssb.no/en
@@ -929,7 +930,8 @@
   name: Statistics Iceland (Hagstofa)
   site: https://www.statice.is
   type: rss
-  status: scrape_needed
+  feed_url: https://www.statice.is/rss/all/
+  status: ok
   tier: 2
   paywall: false
   lang: en
@@ -937,8 +939,8 @@
   route:
   - eu-economy
   official: true
-  checked_at: '2026-11-30'
-  note: no RSS/Atom feed found
+  checked_at: '2026-12-01'
+  last_item_at: '2026-11-30'
 - id: err-news
   name: ERR News
   site: https://news.err.ee

@@ -201,6 +201,7 @@
   route:
   - eu-economy
   official: true
+  pinned: true
   checked_at: '2026-11-30'
   note: robots.txt disallows the /SiteGlobals/ RSS paths; no allowed feed found
 - id: bundesregierung
