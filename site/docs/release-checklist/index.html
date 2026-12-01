@@ -326,7 +326,8 @@ receivers), then, one channel at a time with a config holding only that notifier
 the stand-in's own API. It prints PASS/FAIL per channel and exits non-zero on a failure. It needs
 Docker, <code>curl</code> and <code>openssl</code>, generates fresh webhook credentials per run, opens ports on
 127.0.0.1 only and removes everything afterwards (<code>E2E_KEEP=1</code> keeps the stand-ins up to look
-around). It is opt-in and never runs in CI.</p>
+around; <code>docker compose -p herald-e2e down -v</code> removes them later). It is opt-in and never runs
+in CI.</p>
 <div class="table-wrap" tabindex="0">
 <table>
 <thead>
