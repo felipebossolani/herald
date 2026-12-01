@@ -70,7 +70,18 @@ def test_Should_CoverPoliticsEconomyAndMarketsWithLiveSources(cfg, regional):
 
 def test_Should_FlagCentralBanksAndStatisticsOfficesAsOfficial(regional):
     by_id = {s.id: s for s in regional}
-    for sid in ("nbp", "cnb", "nbs", "mnb", "bnr", "bnb", "banka-slovenije", "hnb", "nbu", "bnm"):
+    for sid in (
+        "nbp",
+        "cnb",
+        "nbs-sk",
+        "mnb",
+        "bnr",
+        "bnb",
+        "banka-slovenije",
+        "hnb",
+        "nbu",
+        "bnm",
+    ):
         assert by_id[sid].official, sid
     assert any(s.official and s.status == "ok" for s in regional)
 
