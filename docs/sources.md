@@ -122,6 +122,10 @@ Then validate it:
 uv run herald sources validate --only my-outlet
 ```
 
+`--only` takes a comma-separated list (`--only my-outlet,other-outlet`) and can be repeated. An id
+that is not in the catalog stops the command with an error naming it (exit 2) before anything is
+fetched.
+
 The validator does three things:
 - finds the feed when only `site` is set;
 - checks that the feed is alive and recent;

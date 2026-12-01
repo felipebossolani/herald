@@ -109,7 +109,7 @@ herald --hours 6                                             # catch up on the l
 herald history "Copom" [--days 30] [--profile br-economy]   # search past briefings, any language
 herald runs                                                  # recent runs
 herald sources add URL [URL...] [--yes] [--file F]           # find the feed, AI fills the entry, confirm
-herald sources validate [--only ID] [--status unchecked]     # re-check feeds, update status + report
+herald sources validate [--only ID,ID] [--status unchecked]  # re-check feeds, update status + report
 herald sources report                                        # regenerate docs/sources-report.md
 herald sources health [--runs 14] [--apply]                  # flaky vs dead sources; --apply marks dead
 herald subscribers add|confirm|unsubscribe|list|export|delete|prune [EMAIL|TOKEN|telegram:CHAT_ID]

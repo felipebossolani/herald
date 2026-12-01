@@ -269,6 +269,9 @@ hand. A <code>paywall: true</code> suggestion carries a note to verify it.</p>
 <p>Then validate it:</p>
 <pre><code class="language-bash">uv run herald sources validate --only my-outlet
 </code></pre>
+<p><code>--only</code> takes a comma-separated list (<code>--only my-outlet,other-outlet</code>) and can be repeated. An id
+that is not in the catalog stops the command with an error naming it (exit 2) before anything is
+fetched.</p>
 <p>The validator does three things:</p>
 <ul>
 <li>finds the feed when only <code>site</code> is set;</li>

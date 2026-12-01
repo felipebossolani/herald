@@ -11,6 +11,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - `herald sources validate` no longer crashes when a catalog file or the report is read-only,
   as in the published Docker image: it checks and logs every source, prints
   `results not saved to <file>` and exits 0 (#151).
+- `herald sources validate --only` accepts a comma-separated list as well as a repeated flag,
+  and stops with an error naming any id that is not in the catalog (exit 2) before fetching
+  anything, instead of silently validating nothing (#152).
 
 ## [0.3.4-beta] - 2026-12-01
 

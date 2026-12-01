@@ -99,3 +99,27 @@ def test_Should_SaveResultsAndReport_When_CatalogIsWritable(deploy, capsys):
     assert _statuses(deploy) == {"alpha": "unchecked", "beta": "ok"}
     assert "report written to" in capsys.readouterr().out
     assert "`unchecked`" in (deploy / "docs" / "sources-report.md").read_text()
+
+
+@pytest.mark.parametrize(
+    "only",
+    [["--only", "alpha,beta"], ["--only", "alpha", "--only", "beta"], ["--only", " alpha, beta "]],
+)
+def test_Should_ValidateEveryListedId_When_OnlyIsCommaSeparatedOrRepeated(deploy, only):
+    assert _validate(deploy, *only) == 0
+    assert _statuses(deploy) == {"alpha": "unchecked", "beta": "unchecked"}
+
+
+def test_Should_FailNamingUnknownIds_When_OnlyMatchesNothing(deploy, capsys):
+    before = (deploy / "sources" / "demo.yaml").read_text()
+    assert _validate(deploy, "--only", "alpha,nope", "--only", "typo") == 2
+    assert "unknown source ids: nope, typo" in capsys.readouterr().err
+    # stopped before checking anything: the catalog and the report are untouched
+    assert (deploy / "sources" / "demo.yaml").read_text() == before
+    assert not (deploy / "docs" / "sources-report.md").exists()
+
+
+def test_Should_Fail_When_OnlyHasNoIds(deploy, capsys):
+    assert _validate(deploy, "--only", ",") == 2
+    assert "--only needs at least one source id" in capsys.readouterr().err
+    assert _statuses(deploy) == {"alpha": "ok", "beta": "ok"}

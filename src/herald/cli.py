@@ -103,7 +103,11 @@ def build_parser() -> argparse.ArgumentParser:
     src.add_argument(
         "--apply", action="store_true", help="health: mark dead sources as `dead` in the catalog"
     )
-    src.add_argument("--only", action="append", help="validate only these source ids")
+    src.add_argument(
+        "--only",
+        action="append",
+        help="validate only these source ids (comma-separated, repeatable)",
+    )
     src.add_argument("--status", action="append", help="validate only entries with this status")
     src.add_argument("--report", default="docs/sources-report.md")
 
@@ -240,10 +244,19 @@ def sources_command(cfg, args) -> int:
         return 0
     specs = load_catalog(cfg)
     if args.action == "validate":
+        only = [i.strip() for raw in args.only or [] for i in raw.split(",") if i.strip()]
+        if args.only and not only:
+            print("error: --only needs at least one source id", file=sys.stderr)
+            return 2
+        unknown = sorted(set(only) - {s.id for s in specs})
+        if unknown:
+            ids = "ids" if len(unknown) > 1 else "id"
+            print(f"error: unknown source {ids}: {', '.join(unknown)}", file=sys.stderr)
+            return 2
         todo = [
             s
             for s in specs
-            if (not args.only or s.id in args.only) and (not args.status or s.status in args.status)
+            if (not only or s.id in only) and (not args.status or s.status in args.status)
         ]
 
         async def go():
