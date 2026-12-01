@@ -128,8 +128,14 @@ The validator does three things:
 - writes the `status` (`ok`, `no_feed`, `dead`, `scrape_needed`, `blocked`, `unchecked`) and
   updates `docs/sources-report.md`.
 
-Only `ok` and `unchecked` sources within `sources.max_tier` are fetched. Entries marked
-`pinned: true` keep a researched status and note unless the source starts working again.
+Only `ok` and `unchecked` sources within `sources.max_tier` are fetched.
+
+Results are saved in place: only the fields the validator owns (`status`, `feed_url`,
+`checked_at`, `last_item_at`, its `note`) change, and comments, key order and quoting stay as you
+wrote them. A `note` is replaced only when the status changes or the entry has none, so a note
+you wrote on a source whose status holds is kept. Entries marked `pinned: true` keep their
+researched status and note (only `checked_at` moves); when a pinned source validates `ok` again,
+the command lists it so you can review the note and remove `pinned` by hand.
 
 **Central banks and statistics offices without a feed.** Many official sites publish a feed that
 autodiscovery misses: an RSS index page (`/rss-feeds/`, `rss_eng`), English-language channels or

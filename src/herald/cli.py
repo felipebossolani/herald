@@ -251,12 +251,18 @@ def sources_command(cfg, args) -> int:
                 return await validate_specs(todo, fetcher)
 
         results = asyncio.run(go())
+        pinned_ok: list[str] = []
         for file in {s.file for s in todo}:
             for pattern in cfg.sources.catalog:
                 path = cfg.path(pattern).parent / file
                 if path.exists():
-                    apply_results(path, results, date.today())
+                    pinned_ok += apply_results(path, results, date.today())
                     break
+        if pinned_ok:
+            print(
+                "pinned but now validating ok (review the note, then remove `pinned`): "
+                + ", ".join(sorted(pinned_ok))
+            )
         specs = load_catalog(cfg)
     Path(args.report).parent.mkdir(parents=True, exist_ok=True)
     Path(args.report).write_text(render_report(specs) + "\n", encoding="utf-8")

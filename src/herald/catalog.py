@@ -33,7 +33,7 @@ class SourceSpec(BaseModel):
     full_text: bool = True
     enabled: bool = True
     official: bool = False
-    pinned: bool = False  # status/note set by manual research; validator keeps them unless ok
+    pinned: bool = False  # status/note set by manual research; validator never changes them
     options: dict[str, Any] = Field(default_factory=dict)
     note: str | None = None
     checked_at: date | None = None
