@@ -109,6 +109,7 @@ herald [--config config.json] [--data-dir DIR] [--log-level INFO] run [--hours 2
 herald init [--provider NAME] [--categories ID ...]          # onboarding
 herald categories list|set|add|remove [ID ...]               # the categories you follow
 herald --hours 6                                             # catch up on the last 6 hours
+herald --version                                             # the installed version
 herald history "Copom" [--days 30] [--profile br-economy]   # search past briefings, any language
 herald runs                                                  # recent runs
 herald sources add URL [URL...] [--yes] [--file F]           # find the feed, AI fills the entry, confirm

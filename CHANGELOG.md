@@ -5,6 +5,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- `herald --version` prints the installed version from the package metadata. The release
+  checklist's image check starts with it (#154).
+
 ### Fixed
 - The Reddit source requests its OAuth token inside the fetch concurrency limit, like every
   other source request, so under full load it waits for a slot instead of timing out (#133).
