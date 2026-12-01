@@ -224,8 +224,10 @@ preview first; it must print `-> ok` for every language before anything goes out
   # a real failure: an invalid AI key makes scoring fail and the run sends the alert
   ANTHROPIC_API_KEY=invalid HERALD_AI_PROVIDER=anthropic uv run herald --data-dir "$D" run --hours 6
   ```
-- [ ] **Docker image from GHCR on a clean machine** (no checkout, only a config and `.env`):
+- [ ] **Docker image from GHCR on a clean machine** (no checkout, only a config and `.env`).
+  The first command must print `herald <version>` for the tag you pulled:
   ```bash
+  docker run --rm ghcr.io/felipebossolani/herald:<version> --version
   docker run --rm --env-file .env -v "$PWD/config.json:/app/config.json:ro" \
     ghcr.io/felipebossolani/herald:<version> notify preview --sample --channel telegram
   docker run --rm --env-file .env -v "$PWD/config.json:/app/config.json:ro" \

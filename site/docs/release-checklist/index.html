@@ -490,7 +490,9 @@ page and validate the RSS, Atom and JSON Feed URLs.</li>
 ANTHROPIC_API_KEY=invalid HERALD_AI_PROVIDER=anthropic uv run herald --data-dir &quot;$D&quot; run --hours 6
 </code></pre>
 </li>
-<li>[ ] <strong>Docker image from GHCR on a clean machine</strong> (no checkout, only a config and <code>.env</code>):<pre><code class="language-bash">docker run --rm --env-file .env -v &quot;$PWD/config.json:/app/config.json:ro&quot; \
+<li>[ ] <strong>Docker image from GHCR on a clean machine</strong> (no checkout, only a config and <code>.env</code>).
+The first command must print <code>herald &lt;version&gt;</code> for the tag you pulled:<pre><code class="language-bash">docker run --rm ghcr.io/felipebossolani/herald:&lt;version&gt; --version
+docker run --rm --env-file .env -v &quot;$PWD/config.json:/app/config.json:ro&quot; \
   ghcr.io/felipebossolani/herald:&lt;version&gt; notify preview --sample --channel telegram
 docker run --rm --env-file .env -v &quot;$PWD/config.json:/app/config.json:ro&quot; \
   -v herald-check:/app/data ghcr.io/felipebossolani/herald:&lt;version&gt; run

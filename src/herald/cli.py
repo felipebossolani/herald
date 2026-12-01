@@ -7,6 +7,7 @@ import asyncio
 import json
 import logging
 import sys
+from importlib.metadata import version
 
 from .config import load_config
 from .i18n import LANGUAGES
@@ -21,6 +22,7 @@ def _positive(value: str) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="herald", description="AI-curated daily briefing")
+    p.add_argument("--version", action="version", version=f"herald {version('herald')}")
     p.add_argument("--config", default="config.json", help="path to config.json")
     p.add_argument("--data-dir", help="override data_dir (SQLite, briefings, reports)")
     p.add_argument("--log-level", default="INFO", choices=["DEBUG", "INFO", "WARNING", "ERROR"])
@@ -299,7 +301,7 @@ def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     parser = build_parser()
     # `herald --hours 12` is shorthand for `herald run --hours 12`
-    if not any(a in (*COMMANDS, "-h", "--help") for a in argv):
+    if not any(a in (*COMMANDS, "-h", "--help", "--version") for a in argv):
         argv = _insert_run(argv)
     args = parser.parse_args(argv)
     logging.basicConfig(
