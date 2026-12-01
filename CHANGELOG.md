@@ -5,6 +5,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- The project site moved to its own domain, https://herald.day. The old
+  `felipebossolani.github.io/herald` address redirects there (#125).
+
 ## [0.3.2-beta] - 2026-12-01
 
 Patch beta: validating sources no longer rewrites the catalog files.

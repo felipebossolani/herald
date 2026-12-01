@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 BRAND = ROOT / "docs" / "brand"  # copied to brand/ in the Pages artifact by pages.yml
 PAGES = ["", "story/", "how-it-works/", "get-started/"]
-BASE = "https://felipebossolani.github.io/herald/"
+BASE = "https://herald.day/"
 LANGS = {"en": "", "pt-BR": "pt/", "es": "es/", "fr": "fr/", "it": "it/", "de": "de/"}
 LOCALES = {
     "en": "en_US",
