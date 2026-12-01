@@ -5,6 +5,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.2-beta] - 2026-12-01
+
+Patch beta: validating sources no longer rewrites the catalog files.
+
 ### Fixed
 - `herald sources validate` (and `sources health --apply`) save results in place: comments, key
   order and quoting in `sources/*.yaml` are kept and only the changed validator fields are
@@ -268,7 +272,8 @@ job on your own machine.
   workflow for API-key providers, cron recipe for subscription providers.
 - READMEs in English and Brazilian Portuguese.
 
-[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.3.1-beta...HEAD
+[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.3.2-beta...HEAD
+[0.3.2-beta]: https://github.com/felipebossolani/herald/compare/v0.3.1-beta...v0.3.2-beta
 [0.3.1-beta]: https://github.com/felipebossolani/herald/compare/v0.3.0-beta...v0.3.1-beta
 [0.3.0-beta]: https://github.com/felipebossolani/herald/compare/v0.2.0-beta...v0.3.0-beta
 [0.2.0-beta]: https://github.com/felipebossolani/herald/compare/v0.1.0-beta...v0.2.0-beta
