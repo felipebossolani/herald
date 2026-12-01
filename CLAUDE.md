@@ -17,7 +17,8 @@ English one; every other README is a full translation of it, and all of them mus
 The reference guides are English only: `docs/getting-started.md`, `docs/configuration.md`,
 `docs/providers.md`, `docs/channels.md`, `docs/scheduling.md`, `docs/sources.md`, `docs/mcp.md`,
 `docs/development.md`, plus `docs/architecture.md` and `docs/privacy.md`. Keep long reference
-material there, not in the READMEs.
+material there, not in the READMEs. They are published at https://herald.day/docs/, rendered
+from `docs/**/*.md` into the committed `site/docs/`.
 
 Whenever a change affects what a user sees or does, update the matching guide in `docs/` and, if
 the front page mentions it (headline numbers, channels, providers, quick start), every README, in
@@ -36,6 +37,15 @@ switcher line listing every README (`tests/test_readme_docs.py` checks the headi
 switcher and every relative link). A new translation goes in `LANGUAGES` in that test. Keep
 technical identifiers (commands, keys, file names) untranslated. If a change is internal only,
 say so instead of editing them.
+
+The site output is generated and committed; regenerate it in the same commit as its source:
+
+- After editing anything in `docs/` (including regenerating `docs/sources-report.md`), run
+  `uv run python scripts/build_docs.py` and commit the regenerated `site/docs/` and
+  `site/sitemap.xml`. `tests/test_docs_site.py` fails when they are stale.
+- After changing a site page's headline (`h1` or kicker) or adding a page or a language, run
+  `scripts/og-cards.sh` (Docker) and commit the regenerated `site/og/` cards and page tags. A new
+  page needs its line in `LINES` in `scripts/og_cards.py`; a new language also `FOOTER` and `ALT`.
 
 ## Rules
 
