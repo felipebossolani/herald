@@ -5,6 +5,13 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- `herald sources validate` (and `sources health --apply`) save results in place: comments, key
+  order and quoting in `sources/*.yaml` are kept and only the changed validator fields are
+  rewritten. A note is replaced only when the status changes or the entry has none, pinned
+  entries keep their status, note and `pinned` flag, and pinned sources that validate `ok` again
+  are listed for review instead of being unpinned (#117).
+
 ## [0.3.1-beta] - 2026-12-01
 
 Patch beta: the site language switcher becomes a menu, more official feeds and calendar

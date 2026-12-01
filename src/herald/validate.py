@@ -4,11 +4,14 @@ catalog, and generate docs/sources-report.md. Never drops an entry silently."""
 from __future__ import annotations
 
 import asyncio
+import copy
 import logging
+import re
 from collections import Counter
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
+from typing import Any
 from urllib.parse import urljoin, urlsplit
 
 import httpx
@@ -226,64 +229,149 @@ async def validate_specs(
     return results
 
 
-def apply_results(path: Path, results: dict[str, Check], today: date) -> None:
-    """Write status/feed_url/checked_at back into one catalog file, keeping order."""
-    entries = yaml.safe_load(path.read_text(encoding="utf-8")) or []
-    for e in entries:
+DROP = object()  # marks a key apply_results removes from an entry
+KEY_LINE = re.compile(r"^(- |  )([A-Za-z_][\w-]*):(?:\s|$)")
+# Canonical key order; only used to place a key an entry does not have yet.
+KEY_ORDER = [
+    "id",
+    "name",
+    "site",
+    "type",
+    "feed_url",
+    "status",
+    "tier",
+    "paywall",
+    "lang",
+    "country",
+    "state",
+    "route",
+    "spectrum",
+    "official",
+    "pinned",
+    "max_items",
+    "full_text",
+    "enabled",
+    "options",
+    "checked_at",
+    "last_item_at",
+    "note",
+]
+
+
+def check_fields(entry: dict, c: Check, today: date) -> dict[str, Any]:
+    """The fields validate owns, as they should read after this check (DROP removes one).
+
+    The note is the validator's only when the status changes or the entry has none: a note on
+    an entry whose status did not move is kept, so hand-written notes survive re-checks."""
+    new: dict[str, Any] = {
+        "status": c.status,
+        "checked_at": today.isoformat(),
+        "last_item_at": c.last_item.isoformat() if c.last_item else DROP,
+    }
+    if c.feed_url and entry.get("type") == "rss":
+        new["feed_url"] = c.feed_url
+    if c.status != entry.get("status") or not entry.get("note"):
+        new["note"] = c.note or DROP
+    opts = entry.get("options") or {}
+    if c.status == "ok" and entry.get("type") == "rss" and "feed_candidates" in opts:
+        rest = {k: v for k, v in opts.items() if k != "feed_candidates"}
+        new["options"] = rest or DROP
+    return new
+
+
+def apply_results(path: Path, results: dict[str, Check], today: date) -> list[str]:
+    """Write validation results into one catalog file in place.
+
+    Only the changed validator-owned keys of checked entries are rewritten; comments, key
+    order, quoting and every other line stay byte for byte. Pinned entries keep their
+    researched status and note (only `checked_at` moves). Returns the ids of pinned entries
+    that now validate ok, for a human to review and unpin."""
+    text = path.read_text(encoding="utf-8")
+    entries = yaml.safe_load(text) or []
+    updates: dict[int, dict[str, Any]] = {}
+    pinned_ok: list[str] = []
+    for n, e in enumerate(entries):
         c = results.get(e["id"])
         if c is None:
             continue
-        if e.get("pinned") and c.status != "ok":
-            e["checked_at"] = today.isoformat()  # researched status stays
-            continue
-        e.pop("pinned", None)
-        e["status"] = c.status
-        if c.feed_url and e.get("type") == "rss":
-            e["feed_url"] = c.feed_url
-        e["checked_at"] = today.isoformat()
-        e["last_item_at"] = c.last_item.isoformat() if c.last_item else None
-        e["note"] = c.note
-        if c.status == "ok" and e.get("type") == "rss":
-            opts = e.get("options") or {}
-            opts.pop("feed_candidates", None)
-            if opts:
-                e["options"] = opts
+        if e.get("pinned"):
+            if c.status == "ok":
+                pinned_ok.append(e["id"])
+            new = {"checked_at": today.isoformat()}
+        else:
+            new = check_fields(e, c, today)
+        changed = {k: v for k, v in new.items() if e.get(k, DROP) != v}
+        if changed:
+            updates[n] = changed
+    if updates:
+        out = edit_entries(text, updates)
+        expected = copy.deepcopy(entries)
+        for n, changed in updates.items():
+            for k, v in changed.items():
+                if v is DROP:
+                    expected[n].pop(k, None)
+                else:
+                    expected[n][k] = v
+        if yaml.safe_load(out) != expected:
+            raise ValueError(f"{path}: layout not recognized, results not saved")
+        path.write_text(out, encoding="utf-8")
+    return pinned_ok
+
+
+def edit_entries(text: str, updates: dict[int, dict[str, Any]]) -> str:
+    """Set or drop top-level keys of list entries by editing only their lines.
+
+    Expects the catalog layout (`- id: ...` at column 0, keys indented two spaces); new
+    values are rendered the way the catalog is written (yaml.safe_dump, width 120)."""
+    lines = text.split("\n")
+    starts = [i for i, line in enumerate(lines) if line.startswith("- ")]
+    if max(updates) >= len(starts):
+        raise ValueError("layout not recognized: fewer `- ` lines than entries")
+    for n in sorted(updates, reverse=True):  # bottom-up keeps earlier line numbers valid
+        start = starts[n]
+        end = starts[n + 1] if n + 1 < len(starts) else len(lines)
+        while end > start + 1 and (not lines[end - 1].strip() or lines[end - 1][0] == "#"):
+            end -= 1  # blank lines and column-0 comments before the next entry stay outside
+        for key, value in updates[n].items():
+            blocks = key_blocks(lines, start, end)
+            new = [] if value is DROP else render_key(key, value)
+            if key in blocks:
+                a, b = blocks[key]
+                if a == start:
+                    if not new:
+                        raise ValueError(f"cannot drop {key!r}, the first key of an entry")
+                    new[0] = "- " + new[0][2:]
             else:
-                e.pop("options", None)
-        for k in ("last_item_at", "note"):
-            if e.get(k) is None:
-                e.pop(k, None)
-    order = [
-        "id",
-        "name",
-        "site",
-        "type",
-        "feed_url",
-        "status",
-        "tier",
-        "paywall",
-        "lang",
-        "country",
-        "state",
-        "route",
-        "spectrum",
-        "official",
-        "pinned",
-        "max_items",
-        "full_text",
-        "enabled",
-        "options",
-        "checked_at",
-        "last_item_at",
-        "note",
-    ]
-    ordered = [
-        {k: e[k] for k in order if k in e} | {k: v for k, v in e.items() if k not in order}
-        for e in entries
-    ]
-    path.write_text(
-        yaml.safe_dump(ordered, sort_keys=False, allow_unicode=True, width=120), encoding="utf-8"
-    )
+                later = [blocks[k][0] for k in KEY_ORDER[KEY_ORDER.index(key) + 1 :] if k in blocks]
+                a = b = min(later, default=end)
+                if a == start:
+                    a = b = start + 1  # never insert above the entry's `- ` line
+            lines[a:b] = new
+            end += len(new) - (b - a)
+    return "\n".join(lines)
+
+
+def key_blocks(lines: list[str], start: int, end: int) -> dict[str, tuple[int, int]]:
+    """Line range [a, b) of each top-level key of the entry in lines[start:end]."""
+    blocks: dict[str, tuple[int, int]] = {}
+    key = None
+    for i in range(start, end):
+        line = lines[i]
+        m = KEY_LINE.match(line)
+        if m:
+            key = m.group(2)
+            blocks[key] = (i, i + 1)
+        elif key and (line.startswith("   ") or line.startswith("  - ")):
+            blocks[key] = (blocks[key][0], i + 1)  # nested value or wrapped scalar
+        else:
+            key = None
+    return blocks
+
+
+def render_key(key: str, value: Any) -> list[str]:
+    """One key as it would appear inside a list entry (same wrapping as a whole-file dump)."""
+    text = yaml.safe_dump([{key: value}], sort_keys=False, allow_unicode=True, width=120)
+    return ("  " + text[2:].rstrip("\n")).split("\n")
 
 
 def render_report(specs: list[SourceSpec]) -> str:

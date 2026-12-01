@@ -1,0 +1,51 @@
+# Header comment: saving validation results must keep it.
+# Second header line.
+- id: recovered
+  name: Recovered
+  type: rss
+  site: https://recovered.example
+  status: ok
+  feed_url: "https://recovered.example/feed"
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-29'
+  options:
+    timezone: America/Sao_Paulo
+
+# A comment between entries.
+- id: hand-note
+  name: Hand note
+  type: rss
+  feed_url: https://hand.example/feed
+  status: ok
+  note: official English channel, picked by hand  # inline comment
+  checked_at: '2026-11-30'
+  last_item_at: '2026-11-29'
+- id: pinned-dead
+  name: Pinned dead
+  type: rss
+  site: https://pinned.example
+  status: scrape_needed
+  checked_at: '2026-11-30'
+  note: researched by hand; the RSS index page is empty
+  pinned: true
+- id: pinned-recovered
+  pinned: true
+  name: Pinned recovered
+  type: rss
+  feed_url: https://pinned-recovered.example/feed
+  status: blocked
+  checked_at: '2026-11-30'
+  note: robots.txt disallowed /feed on 2026-10-01
+- id: untouched
+  name: "Untouched"
+  type: rss
+  status: ok
+- id: new-keys
+  name: New keys
+  type: html_list
+  status: no_feed
+  tier: 3
+  route:
+  - world
+  checked_at: '2026-11-30'
+  note: no RSS/Atom feed found
