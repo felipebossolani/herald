@@ -952,6 +952,11 @@ main {
   color: var(--ember);
 }
 
+.not-found {
+  max-width: 38rem;
+  margin: 2.5rem 0 3rem;
+}
+
 /* ---------- footer ---------- */
 
 .colophon {

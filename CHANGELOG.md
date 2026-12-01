@@ -5,6 +5,12 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- The project site is ready for search and sharing: a title and description per page and
+  language, Twitter card tags, JSON-LD structured data, `robots.txt`, a `sitemap.xml` with
+  hreflang alternates, a favicon set with `site.webmanifest`, and a `404.html` in all six
+  languages (#127).
+
 ### Changed
 - The project site moved to its own domain, https://herald.day. The old
   `felipebossolani.github.io/herald` address redirects there (#125).

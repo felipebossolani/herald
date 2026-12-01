@@ -186,3 +186,7 @@ Herald speaks like a good morning editor: brief, factual, calm, a little warm.
 - README header (`README.md` and every `README.*.md`): the lockup with light and dark variants.
 - GitHub social preview: `social-card.svg`, exported to PNG and uploaded by the maintainer.
 - Telegram bot avatar: use `favicon.svg` exported at 512 px.
+- Project site (`site/`): `favicon.svg` is the tab icon. `favicon.ico` (16, 32 and 48 px),
+  `favicon-32.png`, `icon-192.png` and `icon-512.png` are `favicon.svg` exported at those sizes;
+  `apple-touch-icon.png` (180 px) is the same drawing on a square tile at 80%, since iOS rounds the
+  corners itself. `social-card.png` is the Open Graph image.

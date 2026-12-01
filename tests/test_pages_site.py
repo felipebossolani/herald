@@ -1,6 +1,8 @@
 """The GitHub Pages site under site/: every language, working links, metadata, no tracking."""
 
+import json
 import re
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -46,23 +48,30 @@ class Page(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.lang = ""
-        self.title = ""
+        self.title = ""  # the document title; inline SVGs have <title>s of their own
         self.meta: dict[str, str] = {}
         self.locale_alternates: list[str] = []
         self.hreflang: dict[str, str] = {}  # <link rel="alternate" hreflang> -> href
         self.links: list[tuple[str, str, str]] = []  # (tag, rel, url)
         self.switch: dict[str, str] = {}  # hreflang -> href inside details.lang
-        self.scripts: list[str] = []  # src of each <script>, "" if inline
+        self.scripts: list[tuple[str, str]] = []  # (src, type) of each <script>
+        self.json_ld: list[str] = []  # body of each <script type="application/ld+json">
+        self.headings: list[str] = []  # h1..h6 in document order
+        self.images: list[dict[str, str | None]] = []
         self.code_blocks = 0
+        self._in_head = False
         self._in_title = False
         self._in_switch = False
+        self._in_json_ld = False
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag == "html":
             self.lang = a.get("lang", "")
+        elif tag == "head":
+            self._in_head = True
         elif tag == "title":
-            self._in_title = True
+            self._in_title = self._in_head
         elif tag == "meta":
             key = a.get("property") or a.get("name")
             if key == "og:locale:alternate":
@@ -74,9 +83,16 @@ class Page(HTMLParser):
         elif tag == "details" and "lang" in a.get("class", "").split():
             self._in_switch = True
         elif tag == "script":
-            self.scripts.append(a.get("src") or "")
+            self.scripts.append((a.get("src") or "", a.get("type") or ""))
+            if a.get("type") == "application/ld+json":
+                self._in_json_ld = True
+                self.json_ld.append("")
         elif tag == "pre":
             self.code_blocks += 1
+        elif tag in {"h1", "h2", "h3", "h4", "h5", "h6"}:
+            self.headings.append(tag)
+        elif tag == "img":
+            self.images.append(a)
         if tag == "a" and self._in_switch and a.get("hreflang"):
             self.switch[a["hreflang"]] = a["href"]
         for attr in ("href", "src"):
@@ -84,14 +100,20 @@ class Page(HTMLParser):
                 self.links.append((tag, a.get("rel") or "", a[attr]))
 
     def handle_endtag(self, tag):
-        if tag == "title":
+        if tag == "head":
+            self._in_head = False
+        elif tag == "title":
             self._in_title = False
         elif tag == "details":
             self._in_switch = False
+        elif tag == "script":
+            self._in_json_ld = False
 
     def handle_data(self, data):
         if self._in_title:
             self.title += data
+        if self._in_json_ld:
+            self.json_ld[-1] += data
 
 
 def parse(path: Path) -> Page:
@@ -105,7 +127,9 @@ def page_file(lang: str, page: str) -> Path:
 
 
 def resolve(source: Path, url: str) -> Path:
-    target = (source.parent / urlsplit(url).path).resolve()
+    path = urlsplit(url).path
+    base = SITE if path.startswith("/") else source.parent  # root-relative, as in 404.html
+    target = (base / path.lstrip("/")).resolve()
     rel = target.relative_to(SITE.resolve()) if target.is_relative_to(SITE.resolve()) else None
     if rel is not None and rel.parts and rel.parts[0] == "brand":
         target = BRAND.joinpath(*rel.parts[1:])
@@ -122,16 +146,77 @@ def test_Should_ExistInEveryLanguage_When_SiteIsBuilt(lang, page):
 
 
 @pytest.mark.parametrize(("lang", "page"), ALL)
+def test_Should_FitInSearchResults_When_TitleAndDescriptionAreShown(lang, page):
+    p = parse(page_file(lang, page))
+    assert 0 < len(p.title) <= 60, p.title
+    assert 50 < len(p.meta.get("description", "")) <= 155, p.meta.get("description")
+
+
+def test_Should_GiveEveryPageItsOwnTitleAndDescription_When_SiteIsIndexed():
+    pages = [parse(page_file(lang, page)) for lang, page in ALL]
+    assert len({p.title for p in pages}) == len(ALL)
+    assert len({p.meta["description"] for p in pages}) == len(ALL)
+
+
+@pytest.mark.parametrize(("lang", "page"), ALL)
 def test_Should_HaveTitleDescriptionAndOpenGraph_When_PageIsShared(lang, page):
     p = parse(page_file(lang, page))
-    assert p.title.strip()
-    assert len(p.meta.get("description", "")) > 50
     for key in ("og:title", "og:description", "og:url", "og:image", "og:type", "og:locale"):
         assert p.meta.get(key), key
-    assert p.meta["og:image"].startswith("https://")
+    assert (p.meta["og:title"], p.meta["og:description"]) == (p.title, p.meta["description"])
     assert p.meta["og:url"] == BASE + LANGS[lang] + page
     assert p.meta["og:locale"] == LOCALES[lang]
     assert sorted(p.locale_alternates) == sorted(v for k, v in LOCALES.items() if k != lang)
+    image = p.meta["og:image"]
+    assert image.startswith(BASE) and (SITE / image.removeprefix(BASE)).is_file()
+    assert (p.meta["og:image:width"], p.meta["og:image:height"]) == ("1280", "640")
+    assert p.meta["og:image:type"] == "image/png"
+    assert p.meta["og:image:alt"].strip()
+    assert p.meta["twitter:card"] == "summary_large_image"
+    assert p.meta["twitter:title"] == p.meta["og:title"]
+    assert p.meta["twitter:description"] == p.meta["og:description"]
+    assert p.meta["twitter:image"] == image
+    assert p.meta["twitter:image:alt"] == p.meta["og:image:alt"]
+
+
+@pytest.mark.parametrize(("lang", "page"), ALL)
+def test_Should_DescribeTheSiteAsStructuredData_When_SearchEngineReadsThePage(lang, page):
+    url = BASE + LANGS[lang] + page
+    (block,) = parse(page_file(lang, page)).json_ld
+    data = json.loads(block)
+    assert data["@context"] == "https://schema.org"
+    if page:  # inner pages: Herald > this page
+        assert data["@type"] == "BreadcrumbList"
+        items = data["itemListElement"]
+        assert [i["position"] for i in items] == [1, 2]
+        assert [i["item"] for i in items] == [BASE + LANGS[lang], url]
+        assert all(i["name"].strip() for i in items)
+        return
+    nodes = {}
+    for node in data["@graph"]:
+        kinds = [node["@type"]] if isinstance(node["@type"], str) else node["@type"]
+        nodes.update(dict.fromkeys(kinds, node))
+    assert nodes["WebSite"]["url"] == BASE
+    app = nodes["SoftwareApplication"]
+    assert (app["name"], app["url"]) == ("Herald", url)
+    assert app["offers"]["price"] == "0"
+    assert app["license"] == "https://opensource.org/licenses/MIT"
+    assert app["codeRepository"] == "https://github.com/felipebossolani/herald"
+    assert app["inLanguage"] == list(LANGS)
+    assert app["description"] == parse(page_file(lang, page)).meta["description"]
+    assert nodes["Person"]["name"] == "Felipe Bossolani"
+
+
+@pytest.mark.parametrize(
+    "source", sorted(SITE.rglob("*.html")), ids=lambda s: str(s.relative_to(SITE))
+)
+def test_Should_HaveOneH1AndSizedDescribedImages_When_PageIsRendered(source):
+    p = parse(source)
+    assert p.headings.count("h1") == 1 and p.headings[0] == "h1"
+    levels = [int(h[1]) for h in p.headings]
+    assert all(b <= a + 1 for a, b in zip(levels, levels[1:], strict=False)), levels
+    for img in p.images:
+        assert img.get("alt") is not None and img.get("width") and img.get("height"), img
 
 
 @pytest.mark.parametrize(("lang", "page"), ALL)
@@ -207,9 +292,11 @@ def test_Should_ResolveEveryInternalLink_When_PageIsServed(lang, page):
 def test_Should_LoadNothingFromOtherHosts_When_PageIsOpened():
     for source in sorted(SITE.rglob("*.html")):
         p = parse(source)
-        for src in p.scripts:  # the only JavaScript is the local copy button
+        for src, kind in p.scripts:  # the only JavaScript is the local copy button
+            if not src and kind == "application/ld+json":  # structured data, not code
+                continue
             assert src and resolve(source, src) == (SITE / "copy.js").resolve(), (
-                f"{source}: {src!r}"
+                f"{source}: {src!r} {kind!r}"
             )
         for tag, rel, url in p.links:
             if tag != "a" and rel not in {"canonical", "alternate"}:  # loaded: local only
@@ -236,3 +323,48 @@ def test_Should_OfferACopyButton_When_PageHasACodeBlock():
     for source, p in zip(sorted(SITE.rglob("*.html")), pages, strict=True):
         if p.code_blocks:
             assert p.scripts, f"{source}: code block without copy.js"
+
+
+SITEMAP = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "x": "http://www.w3.org/1999/xhtml"}
+
+
+def test_Should_ListEveryPageWithItsAlternates_When_SitemapIsRead():
+    urls = ET.parse(SITE / "sitemap.xml").getroot().findall("s:url", SITEMAP)
+    by_loc = {u.findtext("s:loc", namespaces=SITEMAP): u for u in urls}
+    assert len(by_loc) == len(urls)
+    assert set(by_loc) == {BASE + LANGS[lang] + page for lang, page in ALL}
+    for lang, page in ALL:
+        links = by_loc[BASE + LANGS[lang] + page].findall("x:link", SITEMAP)
+        assert all(link.get("rel") == "alternate" for link in links)
+        alternates = {link.get("hreflang"): link.get("href") for link in links}
+        assert alternates == parse(page_file(lang, page)).hreflang
+
+
+def test_Should_AllowCrawlingAndPointAtTheSitemap_When_RobotsTxtIsRead():
+    lines = (SITE / "robots.txt").read_text(encoding="utf-8").splitlines()
+    assert "User-agent: *" in lines and "Allow: /" in lines
+    assert all(line.strip() == "Disallow:" for line in lines if line.startswith("Disallow"))
+    assert f"Sitemap: {BASE}sitemap.xml" in lines
+
+
+def test_Should_PointAtExistingIcons_When_ManifestIsRead():
+    manifest = json.loads((SITE / "site.webmanifest").read_text(encoding="utf-8"))
+    assert manifest["name"] == "Herald" and manifest["start_url"] == "/"
+    sizes = {icon["sizes"] for icon in manifest["icons"]}
+    assert {"192x192", "512x512"} <= sizes
+    for icon in manifest["icons"]:
+        assert resolve(SITE / "site.webmanifest", icon["src"]).is_file(), icon["src"]
+    for name in ("favicon.ico", "favicon-32.png", "apple-touch-icon.png"):
+        assert (SITE / name).is_file(), name
+
+
+def test_Should_OfferEveryLanguageHome_When_PageIsNotFound():
+    source = SITE / "404.html"
+    p = parse(source)
+    assert p.meta["robots"] == "noindex"
+    assert not [url for tag, rel, url in p.links if rel in {"canonical", "alternate"}]
+    homes = {url for tag, _, url in p.links if tag == "a" and url.startswith("/")}
+    assert homes == {"/" + LANGS[lang] for lang in LANGS}
+    for _, _, url in p.links:  # served at any depth, so every local link is root-relative
+        if not urlsplit(url).scheme and not url.startswith("#"):
+            assert url.startswith("/") and resolve(source, url).is_file(), url
