@@ -1,6 +1,6 @@
 [project]
 name = "herald"
-version = "0.3.3b0"
+version = "0.3.4b0"
 description = "AI-curated daily briefing: Brazil first, with US and global coverage."
 readme = "README.md"
 license = "MIT"
