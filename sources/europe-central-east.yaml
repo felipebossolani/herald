@@ -188,7 +188,8 @@
   name: Statistics Poland (GUS)
   site: https://stat.gov.pl/en/
   type: rss
-  status: scrape_needed
+  feed_url: https://stat.gov.pl/rss/en/3/3.xml
+  status: ok
   tier: 2
   paywall: false
   lang: en
@@ -196,8 +197,8 @@
   route:
   - eu-economy
   official: true
-  checked_at: '2026-11-30'
-  note: no RSS/Atom feed found
+  checked_at: '2026-12-01'
+  last_item_at: '2026-11-30'
 - id: ct24
   name: ČT24
   site: https://ct24.ceskatelevize.cz
@@ -357,7 +358,8 @@
   name: Czech National Bank
   site: https://www.cnb.cz/en/
   type: rss
-  status: scrape_needed
+  feed_url: https://www.cnb.cz/en/.content/rss-feed/rss-feed_tz.xml
+  status: ok
   tier: 1
   paywall: false
   lang: en
@@ -366,8 +368,8 @@
   - eu-economy
   - eu-markets
   official: true
-  checked_at: '2026-11-30'
-  note: no RSS/Atom feed found
+  checked_at: '2026-12-01'
+  last_item_at: '2026-11-30'
 - id: czso
   name: Czech Statistical Office
   site: https://csu.gov.cz
@@ -627,7 +629,8 @@
   name: Hungarian Central Statistical Office
   site: https://www.ksh.hu/?lang=en
   type: rss
-  status: scrape_needed
+  feed_url: https://www.ksh.hu/rss/bulletins
+  status: ok
   tier: 2
   paywall: false
   lang: en
@@ -635,8 +638,8 @@
   route:
   - eu-economy
   official: true
-  checked_at: '2026-11-30'
-  note: no RSS/Atom feed found
+  checked_at: '2026-12-01'
+  last_item_at: '2026-11-27'
 - id: hotnews
   name: HotNews.ro
   site: https://www.hotnews.ro
@@ -821,8 +824,9 @@
   route:
   - eu-economy
   official: true
-  checked_at: '2026-11-30'
-  note: 'site unreachable: ConnectError'
+  pinned: true
+  checked_at: '2026-12-01'
+  note: 'TLS certificate chain does not verify (incomplete chain), so the site and any feed or release calendar are unreachable; rechecked 2026-12-01'
 - id: novinite
   name: Novinite
   site: https://www.novinite.com

@@ -1104,7 +1104,7 @@
   official: true
   pinned: true
   checked_at: '2026-11-30'
-  note: no RSS/Atom feed found
+  note: no RSS/Atom feed or machine-readable release calendar found (rechecked /prensa and /calendario)
 - id: emol
   name: Emol (El Mercurio)
   site: https://www.emol.com
@@ -1165,7 +1165,7 @@
   official: true
   pinned: true
   checked_at: '2026-11-30'
-  note: no RSS/Atom feed found
+  note: no news feed; the JEvents calendar RSS is stale (newest item 2026-07-09) and no iCalendar export is linked
 - id: el-espectador
   name: El Espectador
   site: https://www.elespectador.com
@@ -1240,7 +1240,7 @@
   official: true
   pinned: true
   checked_at: '2026-11-30'
-  note: no RSS/Atom feed found
+  note: no RSS/Atom feed or release calendar; the site redirects to gob.pe/inei, which has none
 - id: peru21
   name: Perú21
   site: https://peru21.pe

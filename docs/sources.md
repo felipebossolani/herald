@@ -131,6 +131,15 @@ The validator does three things:
 Only `ok` and `unchecked` sources within `sources.max_tier` are fetched. Entries marked
 `pinned: true` keep a researched status and note unless the source starts working again.
 
+**Central banks and statistics offices without a feed.** Many official sites publish a feed that
+autodiscovery misses: an RSS index page (`/rss-feeds/`, `rss_eng`), English-language channels or
+a press-release channel. Check those first; Norges Bank, the CNB, GUS, KSH, INE Portugal and
+Statistics Iceland were found this way. The rest stay `scrape_needed` or `no_feed` with a note.
+Herald does not scrape them by default: a bank's rate decisions still reach the briefing's
+Upcoming section through the `central_banks` calendar (euro-area national banks through `ecb`),
+and the offices with an official iCalendar through their calendar providers (see
+[Configuration](configuration.md#tuning-the-content)).
+
 ## Sources in any language
 
 A source can be in any language: set its `lang` (`es`, `fr`, `de`, `pl`, `sv`, ...) and the
