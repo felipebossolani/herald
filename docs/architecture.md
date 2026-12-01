@@ -265,7 +265,8 @@ only https.
 `.github/workflows/pages.yml` deploys `site/` (the static project site: plain HTML and CSS,
 one same-origin script, `copy.js`, that adds copy buttons to code blocks; no web fonts, no
 third-party requests; JSON-LD structured data, `robots.txt`, a `sitemap.xml` with hreflang
-alternates and a six-language `404.html`), `docs/brand` as `brand/` and
+alternates, a six-language `404.html` and one 1200 × 630 Open Graph card per page and language
+in `og/`, made by `scripts/og-cards.sh`), `docs/brand` as `brand/` and
 `docs/briefings` as `briefings/` to GitHub Pages. After a deploy it notifies the IndexNow
 engines (Bing, Yandex, Seznam, Naver...) of the changed pages: `scripts/indexnow.py` maps the
 push's changed `site/**/index.html` to URLs, or takes every `sitemap.xml` URL when a shared file
