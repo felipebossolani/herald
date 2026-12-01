@@ -14,48 +14,49 @@
   <a href="https://github.com/felipebossolani/herald/releases"><img src="https://img.shields.io/github/v/tag/felipebossolani/herald?sort=semver&label=release&color=1a1a1a" alt="Release"></a>
   <a href="https://github.com/felipebossolani/herald/pkgs/container/herald"><img src="https://img.shields.io/badge/image-ghcr.io-1a1a1a?logo=docker&logoColor=white" alt="Docker-Image auf GHCR"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1a1a1a" alt="MIT-Lizenz"></a>
-  <a href="https://felipebossolani.github.io/herald/"><img src="https://img.shields.io/badge/site-felipebossolani.github.io%2Fherald-e2572b" alt="Website"></a>
+  <a href="https://felipebossolani.github.io/herald/de/"><img src="https://img.shields.io/badge/site-felipebossolani.github.io%2Fherald-e2572b" alt="Website"></a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.pt-BR.md">Português</a> · <b>Deutsch</b></p>
 
 Herald ist ein quelloffenes tägliches Briefing, das auf Ihrem eigenen Rechner läuft. Jeden Morgen
 liest es Nachrichtenseiten, Newsletter und amtliche Daten, behält, was für Ihre Kategorien zählt,
-und liefert eine kurze Seite mit allen Quellen, auf brasilianischem Portugiesisch und auf
-Englisch.
+und liefert eine kurze Seite mit allen Quellen, standardmäßig auf brasilianischem Portugiesisch
+und auf Englisch, auf Wunsch auch auf Spanisch, Französisch, Italienisch und Deutsch
+([output languages](docs/configuration.md#output-languages)).
 
 ## So sieht ein Morgen aus
 
 > **Herald — Montag, 30. November 2026**<br>
-> <sub>4 Meldungen, ausgewählt aus 4.112 Einträgen von 262 Quellen.</sub>
+> <sub>4 Meldungen, ausgewählt aus 4.112 Beiträgen von 262 Quellen.</sub>
 >
 > **WIRTSCHAFT BRASILIEN**
 >
 > **Arbeitslosigkeit sinkt im Quartal bis Oktober auf 5,1 %**<br>
 > Laut der PNAD-Erhebung des IBGE lag die Arbeitslosenquote in den drei Monaten bis Oktober bei
-> 5,1 %, 0,2 Punkte unter dem Quartal bis Juli und 0,4 Punkte unter dem Vorjahreswert. Die
+> 5,1 %, 0,2 Punkte unter dem Quartal bis Juli und 0,4 Punkte unter dem Vorjahr. Die
 > Unterbeschäftigung lag bei 12,7 %.<br>
 > ***Warum es zählt:*** Ein enger Arbeitsmarkt ist einer der Faktoren, die der Copom abwägt, wenn
 > er entscheidet, wie lange die Zinsen hoch bleiben.<br>
 > <sub>Quellen: [IBGE](https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48778-pnad-continua-taxa-de-desocupacao-e-de-5-1-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-outubro.html)</sub>
 >
-> **US-REGULIERUNG**
+> **REGULIERUNG USA**
 >
-> **SEC hebt die Schwellenwerte für kleine Fonds und Berater an**<br>
-> Eine endgültige Regel modernisiert die Definitionen für „kleine Einheiten“ nach dem Regulatory
+> **SEC hebt die Schwellenwerte für kleine Fonds und Vermögensverwalter an**<br>
+> Eine endgültige Regel modernisiert die Definitionen der „kleinen Einheit“ nach dem Regulatory
 > Flexibility Act: höhere Vermögensschwellen mit künftiger Inflationsanpassung und kein
-> Gesamtvermögenstest mehr für Berater.<br>
+> Gesamtvermögenstest mehr für Vermögensverwalter.<br>
 > ***Warum es zählt:*** Diese Definitionen bestimmen, welche Firmen eine eigene
-> Folgenabschätzung erhalten, wenn die SEC neue Regeln schreibt.<br>
+> Folgenabschätzung erhalten, wenn die SEC neue Regeln erlässt.<br>
 > <sub>Quellen: [Federal Register](https://www.federalregister.gov/documents/2026/11/06/2026-22741/amendments-to-the-small-business-and-small-organization-definitions-for-investment-companies-and)</sub>
 >
 > **TERMINE**
 >
 > Mi 2.12. · IBGE: BIP, drittes Quartal<br>
-> Mi 9.12. · Beginn der FOMC-Sitzung (Entscheidung am 10.12.)<br>
+> Mi 9.12. · FOMC-Sitzung beginnt (Entscheidung am 10.12.)<br>
 > Fr 11.12. · IBGE: IPCA-Inflation, November
 
-<sub>Ein Auszug aus der Beispielausgabe auf der [Website](https://felipebossolani.github.io/herald/),
+<sub>Ein Auszug aus der Beispielausgabe auf der [Website](https://felipebossolani.github.io/herald/de/),
 von Hand gesetzt aus den aufgezeichneten Daten der Herald-Testsuite. Es ist kein echter Lauf.</sub>
 
 ## Wo Herald Sie erreicht
@@ -70,8 +71,9 @@ Schalten Sie so viele der 12 Kanäle ein, wie Sie möchten; jeder wählt seine e
 
 ## Warum Herald
 
-- **Brasilien zuerst, die Welt auch.** 34 Kategorien zu Brasilien, Lateinamerika, den USA,
-  Europa, dem asiatisch-pazifischen Raum, dem Nahen Osten und Afrika und der Welt, dazu
+- **Brasilien zuerst, die Welt auch.** 40 Kategorien zu Brasilien, Lateinamerika, den USA,
+  Europa, dem asiatisch-pazifischen Raum, Ozeanien, dem Nahen Osten und Afrika, Kanada und der
+  Welt, dazu
   Wissenschaft, Gesundheit, Klima, Kultur und Startups. Rund 1.090 Quellen sind katalogisiert,
   von Redaktionen bis zu BCB, IBGE, CVM, der SEC und der Fed; rund 690 davon werden standardmäßig
   abgerufen.
