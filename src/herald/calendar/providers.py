@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import re
 from datetime import date, datetime, timedelta
+from typing import ClassVar
 from zoneinfo import ZoneInfo
 
 from selectolax.lexbor import LexborHTMLParser
@@ -16,6 +17,11 @@ IBGE_CAL = "https://servicodados.ibge.gov.br/api/v3/calendario/"
 FOMC_PAGE = "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
 FRED_RELEASE_DATES = "https://api.stlouisfed.org/fred/releases/dates"
 ONS_RELEASES = "https://api.beta.ons.gov.uk/v1/search/releases"
+STATCAN_KEY_INDICATORS = (
+    "https://www150.statcan.gc.ca/n1/dai-quo/ssi/homepage/schedule-key_indicators-eng.json"
+)
+INE_ES_ICS = "https://www.ine.es/dynt3/Calendario/en/calendario.ics"
+CZSO_ICS = "https://csu.gov.cz/pdi-ws/external/ics/ri"
 
 MONTHS = {
     m: i
@@ -362,6 +368,183 @@ class ONS(CalendarProvider):
                 )
             )
         return out
+
+
+@register
+class StatCan(CalendarProvider):
+    """Canadian release dates from Statistics Canada's key-indicator schedule (official, keyless
+    JSON behind The Daily's calendar), filtered to CPI, GDP, the Labour Force Survey and retail
+    trade. The Daily publishes at 08:30 Eastern; the feed's times only order a day's releases."""
+
+    name = "statcan"
+    TITLES = {
+        "Consumer Price Index": "cpi",
+        "Gross domestic product, income and expenditure": "gdp",
+        "Gross domestic product by industry": "gdp",
+        "Labour Force Survey": "jobs",
+        "Retail trade": "retail",
+    }
+
+    async def upcoming(self, start: date, days: int) -> list[CalendarEvent]:
+        return self.parse(await self.ctx.fetcher.get_json(STATCAN_KEY_INDICATORS))
+
+    def parse(self, data: list) -> list[CalendarEvent]:
+        out = []
+        for r in data:
+            title = (r.get("title") or "").strip()
+            kind = self.TITLES.get(title)
+            if not kind or not r.get("date"):
+                continue
+            ref = (r.get("description") or "").strip()
+            url = r.get("url") or ""
+            out.append(
+                CalendarEvent(
+                    date=date.fromisoformat(r["date"][:10]),
+                    time="08:30",
+                    tz="America/Toronto",
+                    country="CA",
+                    kind=kind,
+                    title=f"StatCan: {title}" + (f" ({ref})" if ref else ""),
+                    source_url=(
+                        f"https://www150.statcan.gc.ca/n1{url}"
+                        if url.startswith("/")
+                        else "https://www150.statcan.gc.ca/n1/dai-quo/cal2-eng.htm"
+                    ),
+                )
+            )
+        return out
+
+
+def _ics_unescape(value: str) -> str:
+    return re.sub(r"\\([\\,;nN])", lambda m: "\n" if m.group(1) in "nN" else m.group(1), value)
+
+
+def _ics_events(text: str, tz: ZoneInfo) -> list[tuple[datetime | date, str, str]]:
+    """(start, summary, description) of each VEVENT in an iCalendar file. Timed starts are
+    converted to `tz` (floating times are read as `tz`); all-day starts stay dates."""
+    text = re.sub(r"\r?\n[ \t]", "", text)  # unfold continuation lines
+    out: list[tuple[datetime | date, str, str]] = []
+    for block in text.split("BEGIN:VEVENT")[1:]:
+        props: dict[str, tuple[str, str]] = {}
+        for line in block.split("END:VEVENT")[0].splitlines():
+            name, sep, value = line.partition(":")
+            if sep:
+                key, _, params = name.partition(";")
+                props.setdefault(key.upper(), (params, value.strip()))
+        params, value = props.get("DTSTART", ("", ""))
+        m = re.fullmatch(r"(\d{8})(?:T(\d{6})(Z?))?", value)
+        if not m:
+            continue
+        if not m.group(2):
+            start: datetime | date = datetime.strptime(m.group(1), "%Y%m%d").date()
+        else:
+            when = datetime.strptime(m.group(1) + m.group(2), "%Y%m%d%H%M%S")
+            tzid = re.search(r"TZID=([^;]+)", params)
+            src = ZoneInfo("UTC") if m.group(3) else ZoneInfo(tzid.group(1)) if tzid else tz
+            start = when.replace(tzinfo=src).astimezone(tz)
+        summary = _ics_unescape(props.get("SUMMARY", ("", ""))[1]).strip()
+        out.append((start, summary, _ics_unescape(props.get("DESCRIPTION", ("", ""))[1])))
+    return out
+
+
+class _IcsReleases(CalendarProvider):
+    """Release calendar published by a statistics office as an iCalendar file, filtered to
+    headline releases by title prefix (`PREFIXES`: (prefix, kind)). Titles containing any of
+    `SKIP` are dropped."""
+
+    URL: ClassVar[str]
+    TZ: ClassVar[str]
+    COUNTRY: ClassVar[str]
+    LABEL: ClassVar[str]
+    CALENDAR_PAGE: ClassVar[str]
+    PREFIXES: ClassVar[tuple[tuple[str, str], ...]]
+    SKIP: ClassVar[tuple[str, ...]] = ()
+
+    async def upcoming(self, start: date, days: int) -> list[CalendarEvent]:
+        return self.parse((await self.ctx.fetcher.get(self.URL)).text)
+
+    def title(self, summary: str, description: str) -> str:
+        return summary
+
+    def link(self, description: str) -> str:
+        return self.CALENDAR_PAGE
+
+    def parse(self, text: str) -> list[CalendarEvent]:
+        out = []
+        for start, summary, description in _ics_events(text, ZoneInfo(self.TZ)):
+            title = self.title(summary, description)
+            if any(s in title for s in self.SKIP):
+                continue
+            kind = next((k for p, k in self.PREFIXES if title.startswith(p)), None)
+            if not kind:
+                continue
+            timed = isinstance(start, datetime)
+            out.append(
+                CalendarEvent(
+                    date=start.date() if timed else start,
+                    time=start.strftime("%H:%M") if timed else None,
+                    tz=self.TZ,
+                    country=self.COUNTRY,
+                    kind=kind,
+                    title=f"{self.LABEL}: {title}",
+                    source_url=self.link(description),
+                )
+            )
+        return out
+
+
+@register
+class INESpain(_IcsReleases):
+    """Spanish release dates from INE's official iCalendar (English edition): CPI (flash and
+    final), quarterly national accounts, the labour force survey (EPA) and retail trade."""
+
+    name = "ine_es"
+    URL = INE_ES_ICS
+    TZ = "Europe/Madrid"
+    COUNTRY = "ES"
+    LABEL = "INE"
+    CALENDAR_PAGE = "https://www.ine.es/en/daco/daco41/calen_ics_en.htm"
+    PREFIXES = (
+        ("Consumer Price Index.", "cpi"),
+        ("Quarterly Spanish National Accounts.", "gdp"),
+        ("Economically Active Population Survey.", "jobs"),
+        ("Retail Trade Indices.", "retail"),
+    )
+    SKIP = ("Annual averages", "Weightings")
+
+    def link(self, description: str) -> str:
+        m = re.search(r"https://www\.ine\.es/\S+", description)
+        return m.group(0) if m else self.CALENDAR_PAGE
+
+
+@register
+class CZSO(_IcsReleases):
+    """Czech release dates from the CZSO news-release iCalendar (official, keyless), titled
+    with the English names it carries: CPI (flash and final), GDP, employment and retail."""
+
+    name = "czso"
+    URL = CZSO_ICS
+    TZ = "Europe/Prague"
+    COUNTRY = "CZ"
+    LABEL = "CZSO"
+    CALENDAR_PAGE = "https://csu.gov.cz/kalendar-vsech-produktu-csu-v-ical"
+    PREFIXES = (
+        ("Consumer price indices", "cpi"),
+        ("Flash estimate of CPI", "cpi"),
+        ("GDP Preliminary Estimate", "gdp"),
+        ("GDP Resources and Uses", "gdp"),
+        ("Rates of employment", "jobs"),
+        ("Retail trade", "retail"),
+    )
+
+    def title(self, summary: str, description: str) -> str:
+        m = re.search(r"Name: (.+)", description)
+        return m.group(1).strip() if m else summary
+
+    def link(self, description: str) -> str:
+        # the English URL follows the English name; the Czech one comes first
+        urls = re.findall(r"URL: (https://csu\.gov\.cz/\S+)", description)
+        return urls[-1] if urls else self.CALENDAR_PAGE
 
 
 class _FredReleases(CalendarProvider):

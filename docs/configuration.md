@@ -81,13 +81,16 @@ SEC 8-Ks fetched.
 - BLS/BEA releases;
 - other central banks' rate decisions (`central_banks`, dates from config);
 - UK releases from the ONS release calendar API (`ons`: CPI, GDP, labour market, retail sales);
+- releases of other statistics offices with an official, keyless machine-readable calendar (table
+  below);
 - manual events such as earnings.
 
-`central_banks` and `ons` are off by default; add them to `calendars.enabled`.
+`central_banks`, `ons` and the statistics-office providers are off by default; add them to
+`calendars.enabled`.
 
 ```json
 "calendars": {
-  "enabled": ["copom", "focus", "ibge", "fomc", "bls", "bea", "central_banks", "ons", "earnings"],
+  "enabled": ["copom", "focus", "ibge", "fomc", "bls", "bea", "central_banks", "ons", "statcan", "earnings"],
   "copom_dates": ["2027-01-27", "2027-03-17"],
   "central_bank_dates": {"cnb": ["2027-02-04", "2027-03-25"], "boe": ["2027-02-04"]},
   "manual": [{"date": "2027-02-05", "country": "BR", "kind": "earnings", "title": "Itaú (ITUB4): 4Q26 results"}]
@@ -118,6 +121,28 @@ provider (reported in the run report) instead of being guessed.
 
 BCRA (Argentina) is not listed: it currently runs a monetary-aggregates regime and publishes no
 schedule of rate decisions.
+
+Statistics-office providers keep the headline releases only: CPI, GDP, the labour market and
+retail sales.
+
+| Id | Office | Official feed |
+|---|---|---|
+| `ons` | Office for National Statistics (UK) | [Release calendar API](https://api.beta.ons.gov.uk/v1/search/releases) (JSON) |
+| `statcan` | Statistics Canada | [Key indicators schedule](https://www.statcan.gc.ca/en/developers/schedule-key_indicators-eng-json) (JSON); times are The Daily's 08:30 Eastern |
+| `ine_es` | INE (Spain) | [Statistics availability calendar](https://www.ine.es/en/daco/daco41/calen_ics_en.htm) (iCalendar) |
+| `czso` | Czech Statistical Office | [News releases calendar](https://csu.gov.cz/kalendar-vsech-produktu-csu-v-ical) (iCalendar, English titles) |
+
+No provider exists yet for these offices: no official, keyless machine-readable release
+calendar that robots.txt allows was found (their calendars are web pages or PDFs):
+
+- ABS (Australia), Stats NZ, INEGI (Mexico, yearly PDF), INE Chile, DANE (Colombia), INEI (Peru);
+- SCB (Sweden), SSB (Norway), Swiss FSO, GUS (Poland), KSH (Hungary), INS (Romania);
+- Insee (France), CBS (Netherlands);
+- Destatis (Germany): one `.ics` download per release, no subscribable feed;
+- Istat (Italy): its iCalendar feeds are hosted on `google.com/calendar`, which robots.txt
+  disallows.
+
+Add their dates as `calendars.manual` events if you need them.
 
 **Politics** draws on outlets across the spectrum. Each politics source carries a `spectrum`
 label, and every run reports the label mix of candidates and selected stories. Entries report
