@@ -38,6 +38,19 @@ def all_categories(cfg: Config) -> dict[str, Profile]:
     return out
 
 
+def require_categories(cfg: Config, config_path: Path) -> dict[str, Profile]:
+    """all_categories, or a clear error when the profiles folder is missing or has none."""
+    cats = all_categories(cfg)
+    if not cats:
+        pdir = cfg.path(cfg.profiles.dir)
+        problem = "has no category profiles" if pdir.is_dir() else "does not exist"
+        raise ValueError(
+            f"no categories found: {pdir} {problem}. Set `profiles.dir` in {config_path} "
+            "to the profiles folder (a relative path starts at the config file's folder)"
+        )
+    return cats
+
+
 def enabled_ids(cfg: Config, cats: dict[str, Profile]) -> list[str]:
     return list(cfg.profiles.enabled) or list(cats)  # empty list means "all"
 
@@ -141,7 +154,7 @@ def init(
         say(f"created {config_path} from config.example.json")
     env_path = config_path.parent / ".env"
     cfg = load_config(config_path)
-    cats = all_categories(cfg)
+    cats = require_categories(cfg, config_path)
 
     if provider is None:
         say("\nAI provider: " + ", ".join(PROVIDERS))
@@ -175,7 +188,7 @@ def categories_command(config_path: Path, action: str, values: list[str], lang: 
     if not config_path.exists():
         raise ValueError(f"{config_path} not found: run `herald init` first")
     cfg = load_config(config_path)
-    cats = all_categories(cfg)
+    cats = require_categories(cfg, config_path)
     current = enabled_ids(cfg, cats)
     if action == "list":
         print(render_list(cats, current, lang))

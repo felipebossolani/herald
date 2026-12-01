@@ -104,3 +104,32 @@ def test_Should_RefuseEmptySelection_When_RemovingEverything(workdir, capsys):
 def test_Should_AskToInit_When_ConfigMissing(workdir, capsys):
     assert main(["--config", str(workdir / "config.json"), "categories", "list"]) == 2
     assert "herald init" in capsys.readouterr().err
+
+
+@pytest.fixture
+def no_profiles(tmp_path, monkeypatch):
+    """A folder with only the config examples, like a volume mounted next to the image."""
+    for name in ("config.example.json", ".env.example"):
+        (tmp_path / name).write_text((ROOT / name).read_text())
+    monkeypatch.delenv("HERALD_AI_PROVIDER", raising=False)
+    return tmp_path.resolve()
+
+
+def test_Should_NameProfilesDir_When_InitFindsNoCategories(no_profiles, capsys):
+    cfg = str(no_profiles / "config.json")
+    assert main(["--config", cfg, "init", "--provider", "none", "--categories", "br"]) == 2
+    err = capsys.readouterr().err
+    assert f"{no_profiles / 'profiles'} does not exist" in err
+    assert "`profiles.dir`" in err and "choose at least one" not in err
+
+
+@pytest.mark.parametrize("action", ["list", "set"])
+def test_Should_NameProfilesDir_When_CategoriesFolderIsEmpty(no_profiles, capsys, action):
+    cfg = no_profiles / "config.json"
+    cfg.write_text((no_profiles / "config.example.json").read_text())
+    (no_profiles / "profiles").mkdir()
+    (no_profiles / "profiles" / "_shared.md").write_text("not a category\n")
+    assert main(["--config", str(cfg), "categories", action, "br"]) == 2
+    err = capsys.readouterr().err
+    assert f"{no_profiles / 'profiles'} has no category profiles" in err
+    assert "`profiles.dir`" in err

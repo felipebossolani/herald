@@ -66,6 +66,9 @@ herald             # real run: delivers to the enabled channels and records hist
 - `config.json` and `.env` must exist before Docker mounts them (otherwise Docker creates
   directories in their place), which is what the two `cat` lines are for. They are mounted
   read-write, so `herald init` and `herald categories` can save your choices.
+- Mount the config at `/app/config.json`. Relative paths in it, such as `profiles.dir` and
+  `sources.catalog`, start at the config file's folder, so a config mounted elsewhere does not
+  find the shipped categories (`herald init` then names the folder it looked in).
 - The image runs as a user with uid 1000. If your own uid is different (`id -u`), make `data/`
   writable for it, or use a named volume (`-v herald-data:/app/data`) instead.
 - History, briefings, run reports and the embedding model live in `data/`.
