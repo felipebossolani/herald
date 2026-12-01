@@ -24,6 +24,11 @@ dependencies = [
     "jsonschema>=4.20",
 ]
 
+[project.urls]
+Homepage = "https://herald.day"
+Repository = "https://github.com/felipebossolani/herald"
+Changelog = "https://github.com/felipebossolani/herald/blob/main/CHANGELOG.md"
+
 [project.optional-dependencies]
 embed = ["fastembed>=0.4"]
 

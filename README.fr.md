@@ -14,7 +14,7 @@
   <a href="https://github.com/felipebossolani/herald/releases"><img src="https://img.shields.io/github/v/tag/felipebossolani/herald?sort=semver&label=release&color=1a1a1a" alt="Version"></a>
   <a href="https://github.com/felipebossolani/herald/pkgs/container/herald"><img src="https://img.shields.io/badge/image-ghcr.io-1a1a1a?logo=docker&logoColor=white" alt="Image Docker sur GHCR"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1a1a1a" alt="Licence MIT"></a>
-  <a href="https://felipebossolani.github.io/herald/fr/"><img src="https://img.shields.io/badge/site-felipebossolani.github.io%2Fherald-e2572b" alt="Site web"></a>
+  <a href="https://herald.day/fr/"><img src="https://img.shields.io/badge/site-herald.day-e2572b" alt="Site web"></a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.es.md">Español</a> · <b>Français</b> · <a href="README.it.md">Italiano</a> · <a href="README.de.md">Deutsch</a></p>
@@ -56,7 +56,7 @@ allemand ([langues de sortie](docs/configuration.md#output-languages)).
 > mer. 9 déc. · Début de la réunion du FOMC (décision le 10 déc.)<br>
 > ven. 11 déc. · IBGE : inflation IPCA de novembre
 
-<sub>Extrait de l'édition d'exemple du [site web](https://felipebossolani.github.io/herald/fr/),
+<sub>Extrait de l'édition d'exemple du [site web](https://herald.day/fr/),
 composé à la main à partir des données enregistrées dans la suite de tests de Herald. Il ne s'agit
 pas d'une exécution réelle.</sub>
 

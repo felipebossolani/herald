@@ -14,7 +14,7 @@
   <a href="https://github.com/felipebossolani/herald/releases"><img src="https://img.shields.io/github/v/tag/felipebossolani/herald?sort=semver&label=release&color=1a1a1a" alt="Versione"></a>
   <a href="https://github.com/felipebossolani/herald/pkgs/container/herald"><img src="https://img.shields.io/badge/image-ghcr.io-1a1a1a?logo=docker&logoColor=white" alt="Immagine Docker su GHCR"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1a1a1a" alt="Licenza MIT"></a>
-  <a href="https://felipebossolani.github.io/herald/it/"><img src="https://img.shields.io/badge/site-felipebossolani.github.io%2Fherald-e2572b" alt="Sito"></a>
+  <a href="https://herald.day/it/"><img src="https://img.shields.io/badge/site-herald.day-e2572b" alt="Sito"></a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <b>Italiano</b> · <a href="README.de.md">Deutsch</a></p>
@@ -57,7 +57,7 @@ inglese di default, oppure anche in spagnolo, francese, italiano e tedesco
 > ven 11/12 · IBGE: inflazione IPCA di novembre
 
 <sub>Un estratto dell'edizione di esempio pubblicata sul
-[sito](https://felipebossolani.github.io/herald/it/), composta a mano con i dati registrati nei
+[sito](https://herald.day/it/), composta a mano con i dati registrati nei
 test di Herald. Non è un'esecuzione reale.</sub>
 
 ## Dove ti raggiunge
