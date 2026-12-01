@@ -234,9 +234,10 @@ a:hover {
 }
 
 .sections a {
+  display: inline-block; /* the padding counts: 24 px touch targets once the list wraps */
   color: var(--ink);
   text-decoration: none;
-  padding: 0.2rem 0;
+  padding: 0.25rem 0;
 }
 
 .sections a:hover,
