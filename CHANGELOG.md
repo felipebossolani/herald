@@ -5,6 +5,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.1-beta] - 2026-12-01
+
+Patch beta: the site language switcher becomes a menu, more official feeds and calendar
+coverage for central banks and statistics offices.
+
 ### Added
 - `ine_pt` calendar provider: Portuguese CPI, GDP, employment and trade-turnover release dates
   from INE Portugal's official iCalendar (#109).
@@ -17,6 +22,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Remaining statistics offices checked for a machine-readable release calendar (INE Chile, DANE,
   INEI, GUS, KSH, INS; Destatis and Istat rechecked); results documented in
   `docs/configuration.md` (#109).
+- Site: the language switcher is a native disclosure menu at every width: a globe, the current
+  language (code on narrow screens, full name on wide ones) and a menu listing every language by
+  name and code, with no script (#113).
 
 ## [0.3.0-beta] - 2026-11-30
 
@@ -253,7 +261,8 @@ job on your own machine.
   workflow for API-key providers, cron recipe for subscription providers.
 - READMEs in English and Brazilian Portuguese.
 
-[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.3.0-beta...HEAD
+[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.3.1-beta...HEAD
+[0.3.1-beta]: https://github.com/felipebossolani/herald/compare/v0.3.0-beta...v0.3.1-beta
 [0.3.0-beta]: https://github.com/felipebossolani/herald/compare/v0.2.0-beta...v0.3.0-beta
 [0.2.0-beta]: https://github.com/felipebossolani/herald/compare/v0.1.0-beta...v0.2.0-beta
 [0.1.0-beta]: https://github.com/felipebossolani/herald/releases/tag/v0.1.0-beta
