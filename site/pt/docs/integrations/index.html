@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Receitas para plataformas de agentes · Docs do Herald</title>
+  <meta name="description" content="O Herald conversa com plataformas de agentes em duas direções: Use pull quando o agente deve responder perguntas (&quot;o que aconteceu hoje nos mercados…">
+  <link rel="canonical" href="https://herald.day/pt/docs/integrations/">
+  <link rel="alternate" hreflang="en" href="https://herald.day/docs/integrations/">
+  <link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/integrations/">
+  <link rel="alternate" hreflang="x-default" href="https://herald.day/docs/integrations/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Receitas para plataformas de agentes · Docs do Herald">
+  <meta property="og:description" content="O Herald conversa com plataformas de agentes em duas direções: Use pull quando o agente deve responder perguntas (&quot;o que aconteceu hoje nos mercados…">
+  <meta property="og:url" content="https://herald.day/pt/docs/integrations/">
+  <meta property="og:image" content="https://herald.day/og/pt/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Receitas para plataformas de agentes · Docs do Herald">
+  <meta name="twitter:description" content="O Herald conversa com plataformas de agentes em duas direções: Use pull quando o agente deve responder perguntas (&quot;o que aconteceu hoje nos mercados…">
+  <meta name="twitter:image" content="https://herald.day/og/pt/docs.png">
+  <meta name="twitter:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/copy.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/pt/"}, {"@type": "ListItem", "position": 2, "name": "Documentação", "item": "https://herald.day/pt/docs/"}, {"@type": "ListItem", "position": 3, "name": "Receitas para plataformas de agentes", "item": "https://herald.day/pt/docs/integrations/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentação · Português e inglês · Código aberto</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Idioma: </span><span class="code" aria-hidden="true">PT</span><span class="name">Português</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Idioma">
+          <li><a href="/docs/integrations/" hreflang="en" lang="en"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+          <li><a href="/pt/docs/integrations/" hreflang="pt-BR" lang="pt-BR" aria-current="true"><span class="name">Português</span><span class="code" aria-hidden="true">PT</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/pt/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Seções">
+      <ul class="sections">
+      <li><a href="/pt/">Início</a></li>
+      <li><a href="/pt/story/">A história</a></li>
+      <li><a href="/pt/how-it-works/">Como funciona</a></li>
+      <li><a href="/pt/get-started/">Comece</a></li>
+      <li><a href="/pt/docs/" aria-current="page">Documentação</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>Todos os guias <span>Receitas para plataformas de agentes</span></summary>
+        <nav aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/pt/docs/channels/">Canais</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/pt/docs/integrations/" aria-current="page">Receitas para plataformas de agentes</a></li>
+<li><a href="/pt/docs/integrations/claude/">Claude Desktop e Code</a></li>
+<li><a href="/pt/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/pt/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/pt/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/pt/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/pt/docs/architecture/">Arquitetura</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/pt/docs/channels/">Canais</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/pt/docs/integrations/" aria-current="page">Receitas para plataformas de agentes</a></li>
+<li><a href="/pt/docs/integrations/claude/">Claude Desktop e Code</a></li>
+<li><a href="/pt/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/pt/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/pt/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/pt/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/pt/docs/architecture/">Arquitetura</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Agentes</p>
+<h1 id="receitas-para-plataformas-de-agentes">Receitas para plataformas de agentes</h1>
+        </header>
+<nav class="toc" aria-label="Nesta página">
+<p>Nesta página</p>
+<ol>
+<li><a href="#pontos-em-comum">Pontos em comum</a></li>
+<li><a href="#testes-sem-a-plataforma">Testes sem a plataforma</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>O Herald conversa com plataformas de agentes em duas direções:</p>
+<ul>
+<li><strong>Pull (MCP):</strong> o agente se conecta ao <code>herald-mcp</code> e pede o briefing quando quiser.</li>
+<li><strong>Push (webhook):</strong> o Herald faz POST de um evento <code>herald.event/v1</code> para a plataforma quando um
+briefing é publicado (ou uma execução falha), e a plataforma age em cima dele.</li>
+</ul>
+<p>Use pull quando o agente deve responder perguntas (&quot;o que aconteceu hoje nos mercados
+brasileiros?&quot;) ou mudar o que você acompanha. Use push quando algo deve acontecer logo depois que o
+Herald termina, sem polling.</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Plataforma</th>
+<th>Pull via MCP</th>
+<th>Push via webhook</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/pt/docs/integrations/openbot/">OpenBot</a></td>
+<td>stdio ou streamable HTTP + bearer</td>
+<td>rotina de webhook (Standard Webhooks, limite de 64 KiB)</td>
+<td>MCP verificado (2026-11-29); push documentado</td>
+</tr>
+<tr>
+<td><a href="/pt/docs/integrations/hermes/">Hermes Agent</a></td>
+<td>stdio ou streamable HTTP + bearer</td>
+<td>rota de webhook (Standard Webhooks)</td>
+<td>documentada</td>
+</tr>
+<tr>
+<td><a href="/pt/docs/integrations/openclaw/">OpenClaw</a></td>
+<td>stdio ou streamable HTTP + bearer</td>
+<td>hooks do gateway (bearer)</td>
+<td>documentada</td>
+</tr>
+<tr>
+<td><a href="/pt/docs/integrations/claude/">Claude Desktop e Claude Code</a></td>
+<td>stdio ou streamable HTTP + bearer</td>
+<td>gatilho de API de uma rotina (Claude Code)</td>
+<td>documentada</td>
+</tr>
+<tr>
+<td><a href="/pt/docs/integrations/n8n/">n8n</a></td>
+<td>nó MCP Client Tool (HTTP + bearer)</td>
+<td>nó Webhook (header auth)</td>
+<td>documentada</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>verificada</strong> quer dizer que a receita foi executada de ponta a ponta contra uma instalação real
+na data indicada. <strong>documentada</strong> quer dizer que ela segue a documentação oficial da plataforma
+(com o link em cada receita) e que todo trecho de configuração do Herald é conferido pelo
+<code>tests/test_integration_docs.py</code>, mas ninguém a executou contra a plataforma ainda. Se você
+executar uma, abra uma issue ou um PR para marcá-la como verificada, ou para adicionar uma
+plataforma. Make, Zapier e outros consumidores genéricos de webhook seguem a receita de push do
+<a href="/pt/docs/integrations/n8n/">n8n</a>: um endpoint HTTPS, um token bearer ou de header e o JSON do Herald.</p>
+<h2 id="pontos-em-comum"><a class="anchor" href="#pontos-em-comum">Pontos em comum</a></h2>
+<p><strong>Ferramentas MCP.</strong> Ferramentas para bots, as somente leitura primeiro:</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>Muda alguma coisa?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>herald_briefing(date?, language?, category?)</code></td>
+<td>não</td>
+</tr>
+<tr>
+<td><code>herald_categories(language?)</code></td>
+<td>não</td>
+</tr>
+<tr>
+<td><code>herald_history_search(query, days?, profile?, limit?)</code></td>
+<td>não</td>
+</tr>
+<tr>
+<td><code>herald_follow(categories)</code> / <code>herald_unfollow(categories)</code></td>
+<td>sim: reescreve o <code>config.json</code> (a partir da próxima execução)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Libere primeiro as somente leitura. Adicione <code>herald_follow</code> / <code>herald_unfollow</code> só para agentes
+em que você confia para mudar a sua configuração. As ferramentas do pipeline (<code>herald_run</code>,
+<code>herald_fetch</code>, ...) gastam créditos de IA; deixe-as fora de agentes de chat.</p>
+<p><strong>Transportes.</strong> stdio quando a plataforma roda na mesma máquina que o Herald (ela mesma inicia o
+<code>herald-mcp</code>). Nos outros casos, streamable HTTP:</p>
+<pre><code class="language-bash"># HERALD_MCP_TOKEN (16+ characters) in Herald's .env
+openssl rand -hex 32
+uv run herald-mcp --http            # http://127.0.0.1:8765/mcp
+</code></pre>
+<p>Toda requisição HTTP precisa enviar <code>Authorization: Bearer &lt;HERALD_MCP_TOKEN&gt;</code>. Mantenha o
+servidor em <code>127.0.0.1</code> e ponha um proxy reverso com TLS na frente se a plataforma rodar em outra
+máquina.</p>
+<p><strong>Webhook.</strong> Um notifier <code>webhook</code> por destino, no <code>config.json</code>, em <code>notifiers</code>. Os segredos ficam
+no <code>.env</code> e são referenciados como <code>${VAR}</code>. Eventos, modos de autenticação e formatos estão em
+<a href="/pt/docs/channels/#webhook-para-agentes">Canais: Webhook para agentes</a>; o lado de quem recebe está em <a href="/pt/docs/webhooks/"><code>../webhooks.md</code></a>.</p>
+<h2 id="testes-sem-a-plataforma"><a class="anchor" href="#testes-sem-a-plataforma">Testes sem a plataforma</a></h2>
+<p>Aponte primeiro o mesmo notifier para o <code>herald dev sink</code>. Ele confere a assinatura HMAC
+(<code>--secret</code>), a assinatura Standard Webhooks (<code>--standard-webhooks-secret</code>) ou o token bearer
+(<code>--token</code>), valida os envelopes contra o schema e salva cada corpo que recebe:</p>
+<pre><code class="language-bash">uv run herald dev sink --port 8787 --token &quot;$HERALD_WEBHOOK_TOKEN&quot; --out herald-sink
+# in another shell: HERALD_WEBHOOK_URL=http://127.0.0.1:8787/ in .env, then a real run that
+# delivers (not --dry-run) against a throwaway data dir, so your history is untouched:
+uv run herald --data-dir /tmp/herald-try run --hours 6
+</code></pre>
+<p>Depois, reenvie um corpo salvo para a plataforma sem rodar o Herald de novo (com bearer ou sem
+autenticação; as assinaturas HMAC e Standard Webhooks têm timestamp e expiram depois de cinco
+minutos):</p>
+<pre><code class="language-bash">curl -i -X POST &quot;$PLATFORM_WEBHOOK_URL&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -H &quot;Authorization: Bearer $PLATFORM_TOKEN&quot; \
+  --data-binary @herald-sink/evt_&lt;id&gt;.json
+</code></pre>
+<p>Para o lado do MCP, o <code>npx @modelcontextprotocol/inspector</code> se conecta ao <code>herald-mcp</code> (por stdio,
+ou em <code>http://127.0.0.1:8765/mcp</code> com o header de bearer), lista as ferramentas e as chama.</p>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/pt-BR/integrations/README.md">Editar esta página no GitHub</a></p>
+          <nav class="pager" aria-label="Anterior e próximo"><a class="prev" href="/pt/docs/mcp/" rel="prev"><span>Anterior</span>Servidor MCP</a><a class="next" href="/pt/docs/integrations/claude/" rel="next"><span>Próximo</span>Claude Desktop e Code</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>O Herald é código aberto, sob a licença MIT. © Felipe Bossolani.</p><p>Este site não grava cookies, não tem analytics e não carrega nada de outros servidores.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Código no GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

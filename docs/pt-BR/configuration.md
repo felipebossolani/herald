@@ -222,7 +222,7 @@ padrões, está em `src/herald/config.py`.
 |---|---|
 | `window_hours`, `timezone`, `schedule` | Janela de tempo, horário local, pular feriados da B3/NYSE |
 | `sources` | Arquivos do catálogo, `max_tier`, listas para ligar e desligar fontes, `states` a seguir, limites por tier, limites de acesso (`rate_limit`: `per_host_interval_s`, `per_host_concurrency`, `timeout_s` e `max_concurrency`, o número de fontes buscadas ao mesmo tempo e o tamanho do pool de conexões, padrão 64) |
-| `profiles` | As categorias que você segue (`enabled`, gerenciado por `herald init` / `herald categories`); ajustes de `threshold`/`max_items` por categoria |
+| `profiles` | As categorias que você segue (`enabled`, gerenciado por `herald init` / `herald categories`); ajustes de `threshold`/`max_items` por categoria; `dir`, a pasta com os perfis das categorias (padrão `profiles`, relativa à pasta do arquivo de configuração; se ela não existir ou estiver vazia, `herald init` e `herald categories` param com um erro que mostra o caminho resolvido) |
 | `watchlists` | Tickers, empresas, pessoas, palavras-chave; documentos da CVM/SEC |
 | `prefilter`, `embeddings`, `cluster`, `routing` | A etapa barata de relevância e o agrupamento |
 | `ai.scoring`, `ai.enrichment`, `ai.pricing` | Provedores, modelos, tabela de preços para o relatório de custo |

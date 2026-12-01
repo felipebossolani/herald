@@ -1,7 +1,7 @@
 # Entrega e entregabilidade do email
 
 Como fazer o email do Herald chegar à caixa de entrada em vez da pasta de spam. O notifier em si
-está descrito em [Canais: assinantes por email](../channels.md#email-subscribers); as regras de
+está descrito em [Canais: assinantes por email](channels.md#email-para-assinantes); as regras de
 consentimento e retenção estão em [`privacy.md`](privacy.md).
 
 ## Escolha um domínio de envio

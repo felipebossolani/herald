@@ -518,8 +518,7 @@ Resolution is cheap and deterministic: compute `r` for each candidate
 classification call.
 
 **Categories.** A category is a profile; its front matter `category:` holds the
-region (`brazil`, `latam`, `us`, `europe`, `apac`, `mea`, `canada`, `global`) or `topics` for subjects followed across regions
-region (`brazil`, `latam`, `us`, `europe`, `apac`, `oceania`, `mea`, `global`) or `topics` for subjects followed across regions
+region (`brazil`, `latam`, `us`, `europe`, `apac`, `oceania`, `mea`, `canada`, `global`) or `topics` for subjects followed across regions
 (`science`, `health`, `climate-energy`, `culture`, `startups-vc`), whose sources mix Brazilian and
 global outlets. The categories a deployment follows
 are `profiles.enabled` in `config.json`, written by `herald init` and
@@ -942,5 +941,5 @@ total   $0.75
 
 ## 10. Out of scope for v1
 
-WhatsApp, X/Twitter, paid data APIs, web UI, multi-tenant subscriptions
-beyond the opt-in email list.
+Unofficial WhatsApp clients (only the official Cloud API is supported), X/Twitter, paid data
+APIs, web UI, multi-tenant subscriptions beyond the opt-in email list.

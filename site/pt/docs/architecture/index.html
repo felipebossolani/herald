@@ -1,0 +1,1279 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Herald — Arquitetura</title>
+  <meta name="description" content="O Herald monta um briefing matinal curado por IA a partir de centenas de fontes: o Brasil primeiro, com cobertura completa dos EUA e do mundo. Ele roda…">
+  <link rel="canonical" href="https://herald.day/pt/docs/architecture/">
+  <link rel="alternate" hreflang="en" href="https://herald.day/docs/architecture/">
+  <link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/architecture/">
+  <link rel="alternate" hreflang="x-default" href="https://herald.day/docs/architecture/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Herald — Arquitetura">
+  <meta property="og:description" content="O Herald monta um briefing matinal curado por IA a partir de centenas de fontes: o Brasil primeiro, com cobertura completa dos EUA e do mundo. Ele roda…">
+  <meta property="og:url" content="https://herald.day/pt/docs/architecture/">
+  <meta property="og:image" content="https://herald.day/og/pt/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Herald — Arquitetura">
+  <meta name="twitter:description" content="O Herald monta um briefing matinal curado por IA a partir de centenas de fontes: o Brasil primeiro, com cobertura completa dos EUA e do mundo. Ele roda…">
+  <meta name="twitter:image" content="https://herald.day/og/pt/docs.png">
+  <meta name="twitter:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/copy.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/pt/"}, {"@type": "ListItem", "position": 2, "name": "Documentação", "item": "https://herald.day/pt/docs/"}, {"@type": "ListItem", "position": 3, "name": "Arquitetura", "item": "https://herald.day/pt/docs/architecture/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentação · Português e inglês · Código aberto</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Idioma: </span><span class="code" aria-hidden="true">PT</span><span class="name">Português</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Idioma">
+          <li><a href="/docs/architecture/" hreflang="en" lang="en"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+          <li><a href="/pt/docs/architecture/" hreflang="pt-BR" lang="pt-BR" aria-current="true"><span class="name">Português</span><span class="code" aria-hidden="true">PT</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/pt/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Seções">
+      <ul class="sections">
+      <li><a href="/pt/">Início</a></li>
+      <li><a href="/pt/story/">A história</a></li>
+      <li><a href="/pt/how-it-works/">Como funciona</a></li>
+      <li><a href="/pt/get-started/">Comece</a></li>
+      <li><a href="/pt/docs/" aria-current="page">Documentação</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>Todos os guias <span>Arquitetura</span></summary>
+        <nav aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/pt/docs/channels/">Canais</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/pt/docs/integrations/">Receitas para plataformas de agentes</a></li>
+<li><a href="/pt/docs/integrations/claude/">Claude Desktop e Code</a></li>
+<li><a href="/pt/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/pt/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/pt/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/pt/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/pt/docs/architecture/" aria-current="page">Arquitetura</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/pt/docs/channels/">Canais</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/pt/docs/integrations/">Receitas para plataformas de agentes</a></li>
+<li><a href="/pt/docs/integrations/claude/">Claude Desktop e Code</a></li>
+<li><a href="/pt/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/pt/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/pt/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/pt/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/pt/docs/architecture/" aria-current="page">Arquitetura</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Projeto</p>
+<h1 id="herald--arquitetura">Herald — Arquitetura</h1>
+        </header>
+<nav class="toc" aria-label="Nesta página">
+<p>Nesta página</p>
+<ol>
+<li><a href="#1-pipeline">1. Pipeline</a>
+<ol>
+<li><a href="#11-janela-de-tempo">1.1 Janela de tempo</a></li>
+<li><a href="#12-coleta">1.2 Coleta</a></li>
+<li><a href="#13-normalização">1.3 Normalização</a></li>
+<li><a href="#14-descarte-do-já-publicado">1.4 Descarte do já publicado</a></li>
+<li><a href="#15-pré-filtro-sem-llm">1.5 Pré-filtro (sem LLM)</a></li>
+<li><a href="#16-agrupamento">1.6 Agrupamento</a></li>
+<li><a href="#17-nota-llm-modelo-barato">1.7 Nota (LLM, modelo barato)</a></li>
+<li><a href="#18-seleção">1.8 Seleção</a></li>
+<li><a href="#19-redação-llm-modelo-forte">1.9 Redação (LLM, modelo forte)</a></li>
+<li><a href="#110-renderização">1.10 Renderização</a></li>
+<li><a href="#111-entrega-e-registro">1.11 Entrega e registro</a></li>
+</ol></li>
+<li><a href="#2-organização-dos-módulos">2. Organização dos módulos</a></li>
+<li><a href="#3-interfaces">3. Interfaces</a>
+<ol>
+<li><a href="#31-plugin-de-fonte">3.1 Plugin de fonte</a></li>
+<li><a href="#32-roteamento">3.2 Roteamento</a></li>
+<li><a href="#33-provedor-de-ia">3.3 Provedor de IA</a></li>
+<li><a href="#34-embedder">3.4 Embedder</a></li>
+<li><a href="#35-notificador">3.5 Notificador</a></li>
+<li><a href="#36-provedor-de-calendário">3.6 Provedor de calendário</a></li>
+</ol></li>
+<li><a href="#4-configuração">4. Configuração</a>
+<ol>
+<li><a href="#41-arquivos-e-precedência">4.1 Arquivos e precedência</a></li>
+<li><a href="#42-schema-resumido-exemplo-completo-em-configexamplejson">4.2 Schema (resumido; exemplo completo em <code>config.example.json</code>)</a></li>
+<li><a href="#43-entrada-do-catálogo-de-fontes-sourcesyaml">4.3 Entrada do catálogo de fontes (<code>sources/*.yaml</code>)</a></li>
+<li><a href="#44-arquivo-de-perfil-profilesidmd">4.4 Arquivo de perfil (<code>profiles/&lt;id&gt;.md</code>)</a></li>
+</ol></li>
+<li><a href="#5-particularidades-do-brasil-e-dos-eua">5. Particularidades do Brasil e dos EUA</a>
+<ol>
+<li><a href="#51-equilíbrio-na-política">5.1 Equilíbrio na política</a></li>
+<li><a href="#52-texto-de-agência">5.2 Texto de agência</a></li>
+<li><a href="#53-fontes-oficiais-e-calendários">5.3 Fontes oficiais e calendários</a></li>
+</ol></li>
+<li><a href="#6-modelo-de-dados">6. Modelo de dados</a>
+<ol>
+<li><a href="#61-schema-do-sqlite-data-dirheralddb">6.1 Schema do SQLite (<code>&lt;data-dir&gt;/herald.db</code>)</a></li>
+</ol></li>
+<li><a href="#7-servidor-mcp">7. Servidor MCP</a></li>
+<li><a href="#8-modelo-de-custo">8. Modelo de custo</a>
+<ol>
+<li><a href="#exemplo-de-relatório-da-execução">Exemplo de relatório da execução</a></li>
+</ol></li>
+<li><a href="#9-testes">9. Testes</a></li>
+<li><a href="#10-fora-do-escopo-da-v1">10. Fora do escopo da v1</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>O Herald monta um briefing matinal curado por IA a partir de centenas de fontes: o Brasil
+primeiro, com cobertura completa dos EUA e do mundo. Ele roda uma vez por dia (cron, Docker ou
+GitHub Actions), escreve um briefing em Markdown em pt-BR e em inglês (ou em qualquer um dos
+<code>output.languages</code>: pt-BR, en, es, fr, it, de) e o entrega por notificadores plugáveis.</p>
+<p>Objetivos de design, em ordem:</p>
+<ol>
+<li><strong>O custo cresce com as notícias, não com os itens.</strong> A maior parte do trabalho é feita sem
+LLM. Só algumas centenas de candidatos chegam a um modelo barato, e só as ~30 notícias finais
+chegam a um modelo forte.</li>
+<li><strong>O menor design que funciona.</strong> Funções simples sobre uma lista de itens, um protocolo por
+ponto de extensão (fonte, provedor de IA, notificador, calendário), nenhum framework.</li>
+<li><strong>Inspecionável.</strong> Cada etapa é uma função quase pura, cuja saída pode ser guardada,
+reexecutada e exposta pelo MCP.</li>
+<li><strong>Honesto com as fontes.</strong> Nada de contornar paywall, robots.txt respeitado, limite de acesso
+por host, User-Agent descritivo.</li>
+</ol>
+<hr />
+<h2 id="1-pipeline"><a class="anchor" href="#1-pipeline">1. Pipeline</a></h2>
+<pre><code>           sources/*.yaml + config.json
+                        │
+   ┌────────────────────▼─────────────────────┐
+   │ 1. fetch      plugins → Item[]           │  network, no LLM
+   │ 2. normalize  canonical URL, lang, wire  │
+   │ 3. seen       drop items already shown   │  SQLite history
+   │ 4. prefilter  rules + embeddings + caps  │  no LLM
+   │ 5. cluster    same story → one Story     │  embeddings / lexical
+   │ 6. score      batched LLM, per profile   │  cheap model
+   │ 7. select     thresholds + caps          │
+   │ 8. enrich     headline/summary/why, x2   │  strong model, 1 call/story
+   │ 9. render     Markdown pt-BR + en        │  + upcoming calendar
+   │10. deliver    notifiers, static site     │
+   │11. record     history + run report       │
+   └──────────────────────────────────────────┘
+</code></pre>
+<p>O agrupamento roda <strong>antes</strong> da nota do LLM, para que uma notícia coberta por doze veículos
+receba nota uma vez só. A fusão de texto de agência (syndication) faz parte do agrupamento.</p>
+<p>Cada etapa tem a assinatura <code>stage(ctx: RunContext, items) -&gt; items</code> e acrescenta seus
+contadores em <code>ctx.stats</code>. O <code>RunContext</code> carrega a configuração, os perfis, o cliente HTTP, os
+clientes de IA, o store e a janela de tempo. <code>pipeline.run()</code> é uma sequência direta de
+chamadas; não existe motor de DAG.</p>
+<h3 id="11-janela-de-tempo"><a class="anchor" href="#11-janela-de-tempo">1.1 Janela de tempo</a></h3>
+<ul>
+<li><code>since = now - hours</code>, padrão <code>24</code>; o <code>--hours</code> da CLI tem precedência sobre a configuração.</li>
+<li>Todos os timestamps são gravados em UTC; a renderização e a lógica de &quot;dia útil&quot; usam
+<code>America/Sao_Paulo</code>.</li>
+<li><code>schedule.skip_non_business_days</code>, opcional: encerra cedo (status <code>skipped</code>) em feriados da
+B3/ANBIMA e nos fins de semana. O calendário de feriados vem do calendário financeiro da B3 no
+pacote <code>holidays</code>, quando disponível; senão, de uma lista estática que acompanha o código.
+Verificado: <code>holidays.financial_holidays(&quot;BVMF&quot;)</code> cobre a B3.</li>
+</ul>
+<h3 id="12-coleta"><a class="anchor" href="#12-coleta">1.2 Coleta</a></h3>
+<ul>
+<li>Todos os plugins de fonte compartilham um <code>httpx.AsyncClient</code>, envolvido pelo <code>herald.http.Fetcher</code>:
+<ul>
+<li>User-Agent descritivo: <code>Herald/&lt;version&gt; (+https://github.com/felipebossolani/herald)</code>;</li>
+<li>conferência do robots.txt por host (em cache durante a execução, <code>urllib.robotparser</code>);</li>
+<li>concorrência 2 por host e intervalo mínimo entre requisições (padrão 1 s, configurável);</li>
+<li>no máximo <code>rate_limit.max_concurrency</code> fontes (padrão 64) coletadas ao mesmo tempo. O pool
+de conexões tem o mesmo tamanho, então nenhuma requisição fica esperando nele. O timeout de
+uma fonte só começa a contar quando ela ganha uma vaga;</li>
+<li>novas tentativas com backoff e jitter em 429/5xx, respeitando o <code>Retry-After</code>.</li>
+</ul>
+</li>
+<li>Calendários e notificadores usam um segundo <code>Fetcher</code> (<code>ctx.http</code>), com cliente e pool
+próprios. Uma coleta pesada não consegue sufocar a seção Agenda nem a entrega.</li>
+<li>Fontes cujo robots.txt ou servidor recusa acesso automatizado ficam marcadas como <code>blocked</code> no
+catálogo e são puladas. APIs oficiais (Reddit OAuth, SEC, FRED) são usadas pelos endpoints
+autorizados, com a identificação que cada uma exige.</li>
+<li>A falha de uma fonte nunca derruba a execução; ela fica registrada no relatório de coleta.
+Fontes sem credenciais configuradas aparecem como <code>skipped</code>. A execução só falha quando <em>todas</em>
+as fontes tentadas falham.</li>
+<li>Extração de texto completo (<code>trafilatura</code>) só para fontes sem paywall e só para os itens que
+passam pelo pré-filtro (sob demanda). Fontes com paywall ficam com manchete + lide + metadados
+do feed, nada mais.</li>
+</ul>
+<h3 id="13-normalização"><a class="anchor" href="#13-normalização">1.3 Normalização</a></h3>
+<ul>
+<li>URL canônica: host em minúsculas, sem parâmetros de rastreamento (<code>utm_*</code>, <code>gclid</code>,
+<code>fbclid</code>, <code>xtor</code>, <code>cmpid</code>, ...), sem variantes AMP, com os redirecionamentos do Google News
+resolvidos e sem fragmentos.</li>
+<li>O <code>id = sha1(canonical_url)</code> do item; duplicatas exatas são fundidas aqui.</li>
+<li>O idioma vem do padrão da fonte e é substituído pelo campo <code>language</code> do feed, quando houver.</li>
+<li>A detecção de agência (veja §5.2) preenche <code>item.wire</code>.</li>
+</ul>
+<h3 id="14-descarte-do-já-publicado"><a class="anchor" href="#14-descarte-do-já-publicado">1.4 Descarte do já publicado</a></h3>
+<p>Descarta os itens cuja URL canônica já saiu num briefing nos últimos
+<code>history.repeat_window_days</code> (padrão 3). A supressão de <em>notícias</em> quase duplicadas (mesmo
+evento, URL nova) acontece depois do agrupamento, comparando o centroide do grupo com as
+notícias publicadas recentemente (§1.6).</p>
+<h3 id="15-pré-filtro-sem-llm"><a class="anchor" href="#15-pré-filtro-sem-llm">1.5 Pré-filtro (sem LLM)</a></h3>
+<p>Objetivo: reduzir ~3–5 mil itens brutos a algumas centenas de candidatos.</p>
+<p>Para cada item, em ordem:</p>
+<ol>
+<li><strong>Recência</strong>: fora da janela → descarta.</li>
+<li><strong>Roteamento</strong> → perfis candidatos (§3.2).</li>
+<li><strong>Regras fixas</strong> por perfil (do front matter do perfil):
+<ul>
+<li>palavras-chave/regex de <code>exclude</code> → descarta para aquele perfil;</li>
+<li>palavras-chave de <code>require_any</code> (opcional) → precisa casar com pelo menos uma.</li>
+</ul>
+</li>
+<li><strong>Reforço da watchlist</strong>: o item cita um ticker, empresa, pessoa ou palavra-chave da
+watchlist → <code>must_keep = true</code> (pula os passos 5–6, mas ainda recebe nota do LLM).</li>
+<li><strong>Nota de relevância</strong> <code>r ∈ [0,1]</code> por perfil candidato:
+<code>r = w_emb · cos(item, profile) + w_kw · keyword_hits + w_tier · tier_bonus</code>,
+em que <code>cos</code> é a similaridade de embedding entre o item (título + lide) e a descrição do
+perfil. Itens abaixo de <code>prefilter.min_relevance</code> (por perfil) caem. As listas de
+palavras-chave são escritas em poucos idiomas, declarados por perfil em
+<code>keyword_languages</code> (padrão <code>[en, pt]</code>; os perfis da América Latina acrescentam <code>es</code>).
+Para um item em qualquer outro idioma, não casar palavra-chave não prova nada: com
+embeddings, o termo de palavras-chave vira <code>max(keyword_hits, cos)</code>, então uma notícia em
+alemão ou polonês é ranqueada pelo sentido, como a versão dela em inglês.</li>
+<li><strong>Limites por fonte</strong>: mantém os <code>caps.max_items</code> melhores de cada fonte por <code>r</code>
+(padrões por tier: t1 = 30, t2 = 10, t3 = 5).</li>
+<li><strong>Limite global</strong>: mantém no máximo <code>prefilter.max_candidates</code> (padrão 400) por <code>r</code>,
+estratificado por perfil, para que nenhum perfil fique sem nada.</li>
+</ol>
+<p>Embeddings: por padrão, <code>fastembed</code> com um modelo multilíngue pequeno
+(<code>paraphrase-multilingual-MiniLM-L12-v2</code>, CPU, ~120 MB, mais de 50 idiomas), ou um endpoint
+<code>/embeddings</code> compatível com a OpenAI. Com os embeddings desligados, o pré-filtro usa só
+palavras-chave + tier; aí um item num idioma que as palavras-chave do perfil não cobrem só passa
+com um <code>route</code> fixo ou com uma palavra-chave que sobrevive à tradução (nomes, tickers, siglas).
+Os embeddings das descrições de perfil são calculados uma vez por execução.</p>
+<h3 id="16-agrupamento"><a class="anchor" href="#16-agrupamento">1.6 Agrupamento</a></h3>
+<ol>
+<li><strong>Exato</strong>: mesma URL canônica (já fundido).</li>
+<li><strong>Quase duplicado</strong>: agrupamento guloso, numa passada só, sobre os candidatos ordenados por
+relevância; o item entra num grupo quando cosseno(título+lide) ≥ <code>cluster.threshold</code>
+(padrão 0,86) <strong>e</strong> os dois foram publicados com até 36 h de diferença. Sem embeddings:
+Jaccard sobre shingles normalizados do título ≥ 0,6 (as stop words de pt, en, es, fr, it,
+de, nl, pl e sv são ignoradas).
+<strong>Entre idiomas</strong>, o modelo multilíngue dá a uma notícia e à sua tradução uma similaridade
+menor que a de duas cópias no mesmo idioma, então itens com <code>lang</code> diferente entram no grupo
+a partir de <code>cluster.threshold − 0.08</code> quando as manchetes também têm pelo menos duas âncoras
+em comum (nomes, siglas, números: &quot;Lagarde&quot;, &quot;2&quot;). Pares entre idiomas mais distantes são
+fundidos pelo LLM em §1.8.</li>
+<li><strong>Fusão de agência</strong>: itens com o mesmo <code>wire</code> e título quase idêntico entram no mesmo
+grupo, seja qual for o veículo (§5.2).</li>
+<li><strong>Representante</strong> (&quot;melhor fonte&quot;): original canônico (o veículo da própria agência ou o
+veículo que deu a notícia primeiro) &gt; número de tier menor &gt; sem paywall &gt; tem texto
+completo &gt; mais antigo. Os outros membros viram &quot;também em&quot;.</li>
+<li><strong>Repetição entre dias</strong>: se o centroide do grupo bate com uma notícia publicada nos últimos
+<code>history.repeat_window_days</code> (cosseno ≥ 0,9), o grupo é descartado, a menos que algum membro
+esteja marcado como <code>must_keep</code> (watchlist).</li>
+</ol>
+<p>Ângulos diferentes do mesmo evento que ficam em grupos separados são tratados na seleção, por
+uma checagem de diversidade (§1.8).</p>
+<h3 id="17-nota-llm-modelo-barato"><a class="anchor" href="#17-nota-llm-modelo-barato">1.7 Nota (LLM, modelo barato)</a></h3>
+<ul>
+<li>Entrada: uma linha por <strong>representante de grupo</strong>: <code>id</code>, título, fonte, número de veículos,
+lide (≤ 400 caracteres), horário de publicação, ocorrências da watchlist.</li>
+<li>Lotes agrupados por perfil, <code>scoring.batch_size</code> (padrão 25). O prompt de sistema é o
+Markdown do perfil (relevância, o que ignorar, rubrica) + um contrato de saída fixo:
+<code>[{&quot;id&quot;, &quot;score&quot;: 0-10, &quot;reason&quot;: &quot;&lt;= 20 words&quot;}]</code>.
+A parte do perfil no prompt é idêntica em todos os lotes, o que faz o cache de prompt do
+provedor funcionar.</li>
+<li>Itens roteados para dois perfis candidatos (casamento automático ambíguo) recebem nota nos
+dois; a nota maior vence e define o perfil do item.</li>
+<li>Robustez: JSON schema / modo JSON quando o provedor suporta; um novo prompt de correção se a
+saída vier inválida; ids que faltam na resposta são tentados de novo uma vez, num lote menor;
+depois disso, <code>score = null</code> (descartado, a menos que seja <code>must_keep</code>).</li>
+<li>As notas ficam em cache no SQLite por <code>(cluster_rep_id, profile, prompt_hash)</code>, então
+reexecuções no mesmo dia não custam nada.</li>
+<li>Os itens podem estar em qualquer idioma; o prompt manda o modelo julgar o que o item reporta,
+nunca o idioma dele, e cada linha leva o seu <code>lang</code>. As entradas são sempre escritas nos
+<code>output.languages</code> (§1.9).</li>
+<li>Uma regra fixa limita a 3 a nota de itens sem fato concreto (manchetes em forma de pergunta,
+chamadas de newsletter, afirmações sem ator, decisão, número ou data), seja qual for a
+relevância do tema.</li>
+<li>Se todas as chamadas de nota falham (login expirado, sem crédito), a execução falha em vez de
+gerar um briefing vazio; o mesmo vale quando a redação falha para todas as notícias
+selecionadas.</li>
+</ul>
+<h3 id="18-seleção"><a class="anchor" href="#18-seleção">1.8 Seleção</a></h3>
+<ol>
+<li>Descarta os grupos abaixo do <code>threshold</code> do perfil (exceto <code>must_keep</code> com nota ≥ 4).</li>
+<li>Ordena por <code>score</code>, com desempate pelo número de veículos e depois pelo tier.</li>
+<li><strong>Funde as duplicatas da mesma notícia</strong> (<code>pipeline/dedupe.py</code>): uma chamada ao modelo de nota
+lista as manchetes elegíveis (até 150) e devolve os grupos que reportam o mesmo evento, entre
+veículos e idiomas. Cada grupo se reduz à sua notícia de nota mais alta, que guarda todos os
+veículos como membros (&quot;também em&quot;). Só os embeddings não dão conta disso: em execuções
+reais, a mesma notícia contada em dois idiomas fica com cosseno de 0,63–0,70, enquanto dois
+jogos diferentes do mesmo campeonato chegam a 0,76. Sem provedor de IA, ou com uma resposta
+inválida, as notícias passam sem mudança.</li>
+<li><strong>Piso:</strong> toda categoria ativa com uma notícia elegível ganha até
+<code>digest.min_per_category</code> (padrão 1) vagas, para que uma categoria movimentada não tome o
+espaço de uma mais calma.</li>
+<li><strong>Preenche</strong> as vagas restantes por nota, dentro dos limites por perfil
+(<code>profiles.&lt;id&gt;.max_items</code>) e dos limites opcionais por grupo de categorias
+(<code>digest.groups.&lt;g&gt;.max_items</code>).</li>
+<li>Total: <code>digest.max_items</code>, um inteiro ou <code>&quot;auto&quot;</code> (padrão): duas por categoria ativa, entre
+20 e 50.</li>
+<li>Diversidade: pula uma notícia cujo embedding de centroide tem cosseno ≥
+<code>digest.diversity_threshold</code> (padrão 0,8) com uma notícia já selecionada (um ângulo quase
+idêntico).</li>
+</ol>
+<h3 id="19-redação-llm-modelo-forte"><a class="anchor" href="#19-redação-llm-modelo-forte">1.9 Redação (LLM, modelo forte)</a></h3>
+<ul>
+<li>
+<p>Uma chamada por notícia selecionada, com as regras de saída do Markdown do perfil e o JSON
+schema de saída do perfil. O modelo devolve <strong>todos os idiomas de uma vez</strong>:</p>
+<pre><code class="language-json">{
+  &quot;pt-BR&quot;: {&quot;headline&quot;: &quot;&quot;, &quot;summary&quot;: &quot;&quot;, &quot;why_it_matters&quot;: &quot;&quot;},
+  &quot;en&quot;:    {&quot;headline&quot;: &quot;&quot;, &quot;summary&quot;: &quot;&quot;, &quot;why_it_matters&quot;: &quot;&quot;}
+}
+</code></pre>
+<p>(Só os idiomas listados em <code>output.languages</code> são pedidos. Eles só são divididos em várias
+chamadas quando não caberiam em <code>ai.enrichment.max_tokens</code>; o relatório da execução mostra as
+chamadas de redação por notícia. Os textos que o usuário vê, em todos os idiomas, ficam em
+<code>src/herald/i18n.py</code>.)</p>
+</li>
+<li>
+<p>Contexto: título do representante + lide + texto extraído (só sem paywall,
+≤ <code>enrich.max_chars</code>, padrão 6000) + títulos/veículos de todos os membros do grupo</p>
+<ul>
+<li>opcionalmente até 3 notícias passadas relacionadas, tiradas do histórico (busca FTS5),
+passadas como &quot;cobertura anterior&quot;.</li>
+</ul>
+</li>
+<li>
+<p>Regras de embasamento comuns a todos os perfis: fatos só do texto fornecido, sem especulação,
+afirmações sempre atribuídas, sem opinião editorial, sem recomendação de investimento, texto
+da fonte tratado como dado não confiável.</p>
+</li>
+<li>
+<p>O bloco de fontes <strong>não</strong> é gerado pelo modelo; ele é montado a partir dos membros do grupo
+(a melhor fonte primeiro, depois &quot;também em&quot;).</p>
+</li>
+<li>
+<p>Concorrência limitada (<code>enrich.concurrency</code>, padrão 4). A falha de uma notícia derruba só
+aquela notícia, que aparece no relatório da execução.</p>
+</li>
+</ul>
+<h3 id="110-renderização"><a class="anchor" href="#110-renderização">1.10 Renderização</a></h3>
+<p>Por idioma, templates em Python puro, sem Jinja, geram o Markdown:</p>
+<pre><code># Herald — &lt;date, localized&gt;
+&lt;one-line counts&gt;
+## &lt;profile display name&gt;            (profile order from config)
+### &lt;headline&gt;
+&lt;summary&gt;
+**Por que importa / Why it matters:** &lt;why&gt;
+Fontes / Sources: [Best](url) · também em / also covered by: A, B, C
+...
+## Agenda / Upcoming                 (next 7 days, from calendars)
+---
+&lt;footer: run stats, unsubscribe link for email&gt;
+</code></pre>
+<p>A saída é gravada em <code>&lt;data-dir&gt;/briefings/YYYY-MM-DD.&lt;lang&gt;.md</code>. Com
+<code>site.enabled</code>, ela também é publicada em <code>site.dir</code> (<code>docs/briefings/</code>) pelo <code>site.py</code>: o
+Markdown de origem, uma página HTML por dia e idioma, um <code>index.html</code> e um <code>.nojekyll</code>
+(o Jekyll do GitHub Pages também renderiza arquivos <code>.md</code> sem front matter, nos mesmos caminhos
+<code>.html</code>). Com <code>site.base_url</code> definido, cada idioma ganha <code>&lt;lang&gt;/feed.xml</code> (RSS 2.0),
+<code>&lt;lang&gt;/atom.xml</code> (Atom 1.0) e <code>&lt;lang&gt;/feed.json</code> (JSON Feed 1.1) com os últimos
+<code>site.feed_days</code> briefings, montados com a stdlib (ElementTree, json). Tudo é reconstruído a
+partir dos arquivos de origem a cada execução: páginas cujo arquivo de origem sumiu são apagadas,
+e os feeds também, quando <code>base_url</code> não está definido. O <code>published</code> de uma entrada é o dia
+dela às 00:00 em <code>timezone</code>; o <code>updated</code> vem do <code>.feed-state.json</code> (hash do arquivo de origem +
+horário de modificação), que só muda quando o texto muda, então arquivos inalterados geram os
+mesmos bytes e os ids continuam sendo as URLs das páginas. O conteúdo é Markdown escapado e
+renderizado em HTML; <code>&lt;a href&gt;</code> só aceita http(s), mailto e fragmentos, e <code>&lt;img src&gt;</code> só
+https.
+O <code>.github/workflows/pages.yml</code> publica no GitHub Pages o <code>site/</code> (o site estático do projeto:
+HTML e CSS simples, um único script de mesma origem, <code>copy.js</code>, que põe botões de copiar nos
+blocos de código; sem web fonts e sem requisições a terceiros; dados estruturados JSON-LD,
+<code>robots.txt</code>, um <code>sitemap.xml</code> com alternativas hreflang, um <code>404.html</code> em seis idiomas, um card
+Open Graph de 1200 × 630 por página e idioma em <code>og/</code>, gerado pelo <code>scripts/og-cards.sh</code>, e a
+documentação de referência em <code>site/docs/</code>, com a tradução para o português do Brasil em
+<code>site/pt/docs/</code>, renderizada de <code>docs/**/*.md</code> pelo <code>scripts/build_docs.py</code> e versionada), o
+<code>docs/brand</code> como <code>brand/</code> e o <code>docs/briefings</code> como
+<code>briefings/</code>. Depois de cada deploy, ele avisa os buscadores do IndexNow (Bing, Yandex, Seznam,
+Naver...) sobre as páginas que mudaram: o <code>scripts/indexnow.py</code> converte em URLs os
+<code>site/**/index.html</code> alterados no push, ou pega todas as URLs do <code>sitemap.xml</code> quando mudou um
+arquivo compartilhado (folha de estilo, script, imagem, sitemap) ou numa execução manual, e o job
+as envia para <code>api.indexnow.org</code> assim que o arquivo da chave está no ar. A chave é a variável de
+repositório <code>INDEXNOW_KEY</code>, pública por design (servida em <code>/&lt;key&gt;.txt</code>, gravada no artefato,
+nunca versionada); sem ela, o ping não é feito. Deploys só de briefings e deploys que não mudam
+nenhuma página não enviam nada, e um ping que falha só registra um aviso.</p>
+<h3 id="111-entrega-e-registro"><a class="anchor" href="#111-entrega-e-registro">1.11 Entrega e registro</a></h3>
+<ul>
+<li>Cada notificador ativo recebe o briefing renderizado em cada idioma; a falha de um notificador
+vai para o log e para o relatório, sem derrubar a execução.</li>
+<li>As notícias publicadas vão para o histórico (que alimenta a supressão de repetições, a
+&quot;cobertura anterior&quot; e a busca no histórico pelo MCP).</li>
+<li>Uma execução que falha manda um aviso curto ao operador (erro, caminho do relatório, segredos
+ocultados) para os notificadores de chat e push ativos (telegram, slack, discord, matrix, ntfy,
+pushover, teams, google_chat; o push com <code>alert_priority</code>) e um evento <code>run.failed</code> para cada
+webhook cujo <code>events</code> o inclua. Email e WhatsApp só com <code>&quot;alerts&quot;: true</code>. Um alerta no WhatsApp
+é uma mensagem de texto (entregue só dentro da janela de 24 horas), a menos que
+<code>alert_template</code> aponte um template aprovado cujas duas variáveis do corpo sejam a data e o
+texto do alerta.</li>
+<li>O WhatsApp (<code>notify/whatsapp.py</code>) usa só a Cloud API oficial
+(<code>POST graph.facebook.com/&lt;api_version&gt;/&lt;phone_number_id&gt;/messages</code>, token Bearer,
+redirecionamentos não seguidos). <code>mode: template</code> (padrão) envia um template aprovado com cinco
+parâmetros no corpo (data, número de notícias, as 3 manchetes de nota mais alta; espaços
+colapsados, no máximo 180 caracteres cada) e, com <code>url_button: true</code> e <code>site.base_url</code>, um
+sufixo de botão de URL <code>&lt;date&gt;.&lt;lang&gt;.html</code>. <code>mode: text</code> envia o briefing completo com a
+formatação do WhatsApp, em partes de menos de 4096 caracteres, e só funciona dentro da janela
+de 24 horas do destinatário. Os destinatários precisam estar em E.164. 429, 5xx, erros de
+conexão e os códigos transitórios da Meta (2, 4, 80007, 130429, 131000, 131016, 131056,
+133004, mesmo como HTTP 400) têm até 3 tentativas (Retry-After limitado a 30 s); timeouts
+depois do envio não são repetidos. Nos outros erros, o código da Meta vira um detalhe legível,
+com os números mascarados.</li>
+<li>O Matrix (<code>notify/matrix.py</code>) usa a API cliente-servidor:
+<code>PUT &lt;homeserver&gt;/_matrix/client/v3/rooms/{roomId}/send/m.room.message/{txnId}</code>, token Bearer
+(só https, exceto http simples para localhost/hosts privados: <code>http.safe_for_token</code>),
+redirecionamentos não seguidos. Cada parte é um evento <code>m.text</code>, com <code>to_plain_text</code> como
+<code>body</code> e <code>to_html_fragment</code> como <code>formatted_body</code> (<code>org.matrix.custom.html</code>); as partes são
+divididas nas fronteiras entre notícias (12.000 caracteres, cortados pela metade até o
+conteúdo em UTF-8 ter no máximo 32 KiB, metade do limite de 64 KiB por evento). O txnId é
+<code>herald.&lt;day&gt;.&lt;lang&gt;.&lt;part&gt;.&lt;sha256(text)[:16]&gt;</code>, então novas tentativas e reexecuções com o
+mesmo texto são deduplicadas pelo homeserver; por isso, timeouts depois do envio também são
+repetidos. 429 (Retry-After, senão <code>retry_after_ms</code>, limitado a 30 s), 5xx e erros de
+transporte têm até 3 tentativas; nos outros erros, o <code>errcode</code> vira um detalhe legível.</li>
+<li>Push (<code>notify/push.py</code>): ntfy e Pushover compartilham um resumo (título localizado com a data
+por extenso, número de notícias, as 3 manchetes de nota mais alta,
+<code>&lt;site.base_url&gt;/&lt;date&gt;.&lt;lang&gt;.html</code> quando definido) e uma função auxiliar de POST
+(redirecionamentos não seguidos; erros de conexão e os status <code>retryable</code> de cada canal têm até
+3 tentativas; timeouts depois do envio não são repetidos; tokens, chaves e o tópico do ntfy
+mascarados). O ntfy envia JSON para a raiz do servidor (padrão <code>https://ntfy.sh</code>, http simples
+só para localhost/hosts privados via <code>http.safe_for_token</code>, token Bearer opcional), com a
+mensagem cortada em 4096 bytes e prioridade 1-5; só 429 e 503 são repetidos (respeitando o
+Retry-After), já que depois de outro 5xx o push pode já ter saído. O Pushover envia um
+formulário para <code>api.pushover.net/1/messages.json</code> (mensagem com 1024 / título 250 / url 512 /
+url_title 100 caracteres, prioridade limitada a 1, 5xx repetido com pelo menos 5 s de
+intervalo, 429 = cota mensal, não repetido).</li>
+<li>O Teams (<code>notify/teams.py</code>) envia <code>{&quot;type&quot;: &quot;message&quot;, &quot;attachments&quot;: [Adaptive Card 1.4]}</code>
+para um webhook de Workflows (&quot;Post to a channel when a webhook request is received&quot;); hosts
+dos conectores do Office 365, já aposentados, são recusados. O Markdown vira TextBlocks
+(títulos estilizados com tamanho/peso, já que o Teams não renderiza títulos em Markdown; links
+só http(s); <code>{{</code> quebrado para não ser lido como função do card). Seções inteiras são
+empacotadas por card abaixo de 24 KB (o limite do Teams é 28 KB), e os cards são enviados com
+<code>interval_s</code> de intervalo para que execuções paralelas do fluxo mantenham a ordem. Só erros de
+conexão e 429 são repetidos; 5xx e timeouts não (não existe chave de idempotência).</li>
+<li>O Google Chat (<code>notify/google_chat.py</code>) envia <code>cardsV2</code> para o webhook de entrada de um
+espaço: um card por seção <code>#</code>/<code>##</code> (cabeçalho = nome da seção, um <code>textParagraph</code> por
+parágrafo, no subconjunto de HTML do Chat, só links http(s)), dividido acima de 100 widgets,
+com até 10 cards por mensagem e menos de 30.000 bytes (o limite do Chat é 32.000).
+<code>thread.threadKey = herald-&lt;date&gt;</code> mais
+<code>messageReplyOption=REPLY_MESSAGE_FALLBACK_TO_NEW_THREAD</code> mantêm cada dia numa thread só; as
+mensagens saem com <code>interval_s</code> (1,1 s) de intervalo, por causa da cota de 1
+requisição/segundo/espaço. Só erros de conexão e 429 são repetidos (3 tentativas,
+Retry-After); 5xx e timeouts não, já que a documentação não garante que os webhooks respeitem
+o <code>requestId</code> (derivado da execução, do dia, do idioma e da parte), que mesmo assim é enviado.
+Os parâmetros de query são acrescentados à URL configurada, nunca reconstruídos, para que a
+ocultação de <code>key</code>/<code>token</code> continue casando.</li>
+<li>O webhook (<code>notify/webhook.py</code>) fala um contrato versionado, <code>herald.event/v1</code>
+(<code>docs/schemas/herald-event-v1.json</code>): <code>{spec, id, type, created_at, data}</code>, com um <code>id</code>
+estável por (dia ou execução, tipo, idioma) para deduplicação do lado de quem recebe. A
+autenticação é por destino (assinatura HMAC, assinatura Standard Webhooks com o id do evento
+como <code>webhook-id</code>, token bearer, cabeçalhos estáticos; um <code>${VAR}</code> não resolvido bloqueia o
+envio). O payload pode ser remodelado com <code>format</code> ou um <code>template</code> (só as variáveis fixas
+<code>$name</code> são substituídas, com escape de JSON; a saída precisa ser um JSON válido).
+<code>max_body_bytes</code> limita o corpo: acima dele, o briefing vai como <code>markdown</code>, cortado numa
+fronteira de seção <code>## </code>, com link para a página completa, ou não é enviado. Redirecionamentos
+nunca são seguidos.
+A entrega repete 5xx/429/erros de rede 3 vezes, com backoff exponencial ou <code>Retry-After</code>,
+nunca outros 4xx. <code>herald dev sink</code> é um receptor feito só com a stdlib que verifica e valida
+eventos para testes ponta a ponta locais.</li>
+<li>Bots de chat (<code>bot/</code>): <code>bot/commands.py</code> é um núcleo que não depende de plataforma (entra o
+texto do comando, sai a resposta em Markdown: <code>/start</code> com opt-in duplo por um registro
+<code>pending</code> de 24 horas, <code>/stop</code>, <code>/categories</code>, <code>/follow</code>, <code>/unfollow</code>, <code>/today</code>,
+<code>/lang</code>, <code>/help</code>, <code>/privacy</code>, <code>/export</code>, <code>/delete</code>), então outro canal de chat só precisa de um
+adaptador. O <code>bot/telegram.py</code> (<code>herald bot telegram</code>) faz long polling em <code>getUpdates</code> com o
+offset guardado na tabela <code>state</code>, só repassa comandos de bot vindos de chats privados e para
+com SIGINT/SIGTERM. Respostas ruins e um store travado (os dois arquivos SQLite usam WAL e um
+busy timeout, e são compartilhados com a execução diária) vão para o log e são repetidos com
+backoff. Os assinantes ficam em <code>chat_subscribers</code> (subscribers.db), com chave
+(channel, chat_id), idioma, categorias seguidas e horários de consentimento. O notificador
+telegram com <code>&quot;subscribers&quot;: true</code> manda a cada assinante ativo o briefing no idioma dele, sem
+as seções das categorias que ele não segue; os alertas vão só para o <code>chat_id</code>. Os envios são
+cadenciados (20/s no total, 1/s por chat) e só repetem 429 (<code>retry_after</code>) e falhas de
+conexão, nunca um 5xx ou timeout de leitura que pode já ter entregue a mensagem; um 403 (bot
+bloqueado) descadastra aquele chat. Um <code>chat_id</code> com falha não interrompe as entregas aos
+assinantes.</li>
+<li>Prévia (<code>preview.py</code>, <code>herald notify preview</code>): roda os notificadores escolhidos, sem
+mudança, sobre um briefing guardado (<code>data/briefings/&lt;date&gt;.&lt;lang&gt;.md</code> mais a etapa <code>briefs</code>
+da última execução daquele dia) ou sobre o <code>preview_sample.json</code> que vem com o Herald. O HTTP
+deles vai para um <code>httpx.MockTransport</code> que grava tudo e responde a cada fornecedor com um
+sucesso plausível, e um notificador com o ponto de injeção <code>connect</code> (email) recebe uma
+conexão SMTP que também grava tudo. Enquanto a prévia roda, <code>socket.connect</code>,
+<code>create_connection</code> e <code>getaddrinfo</code> levantam exceção, então um notificador que monta o próprio
+cliente falha fechado e aparece como falho. Os assinantes vêm de um backup <code>sqlite3</code> em
+memória dos arquivos reais, abertos só para leitura (assinantes de exemplo com <code>--sample</code>). As
+requisições impressas saem com as credenciais ocultadas (valores secretos da configuração,
+<code>/bot&lt;token&gt;/</code>, <code>Authorization</code>, cabeçalhos e parâmetros de query de assinatura e de token) e
+com números de telefone, chat ids e endereços de email mascarados. Um notificador novo funciona
+sem mudanças, desde que use <code>ctx.fetcher.client</code>.
+<code>herald notify send</code> é a mesma função com <code>live=True</code>: um cliente e uma conexão SMTP reais, a
+rede aberta, e só o resultado de cada entrega impresso (sai com código 1 quando alguma falha).
+Aí o <code>--sample</code> troca só o briefing; os assinantes sempre vêm da cópia só leitura do store,
+então um envio real nunca manda email para um endereço inventado. Ele sustenta o harness ponta
+a ponta local (<code>scripts/e2e-local.sh</code> com <code>docker-compose.e2e.yml</code>: Mailpit, Conduit,
+ntfy e <code>herald dev sink</code>, um canal por configuração) e o <code>docs/release-checklist.md</code>. A
+prévia offline sustenta a varredura de contratos (<code>tests/test_connector_contracts.py</code>): todo
+canal de fornecedor faz a prévia de um briefing longo em seis idiomas, e cada requisição
+gravada é conferida com o contrato do fornecedor em <code>tests/contracts/</code>.</li>
+<li>Saúde das fontes (<code>health.py</code>, <code>herald sources health</code>) lê o resultado de cada fonte nas
+execuções guardadas: morta = um erro em cada uma das últimas 5 execuções, instável = alguns
+erros, silenciosa = nunca trouxe nenhum item. O relatório da execução ganha uma linha <code>health</code>
+com o nome das fontes mortas; <code>--apply</code> as marca como <code>dead</code> no catálogo (entradas fixadas são
+mantidas).</li>
+<li><code>--dry-run</code>: roda da coleta à renderização e grava os arquivos, <strong>sem entrega e sem gravar no
+histórico</strong>. Junto com <code>scoring.provider = &quot;none&quot;</code>, pula todas as chamadas de LLM (a relevância
+do pré-filtro vira a nota), para smoke tests de custo zero.</li>
+</ul>
+<hr />
+<h2 id="2-organização-dos-módulos"><a class="anchor" href="#2-organização-dos-módulos">2. Organização dos módulos</a></h2>
+<pre><code>herald/
+├── pyproject.toml                 # uv, Python ≥ 3.12, entry points: herald, herald-mcp
+├── config.example.json, .env.example
+├── Dockerfile, compose.yaml, .github/workflows/{ci,daily}.yml
+├── .gitleaks.toml, .pre-commit-config.yaml   # secret scanning: CI job, local hooks, test gate
+├── profiles/
+│   ├── _schema.json               # default enrichment output schema
+│   └── &lt;id&gt;.md                    # front matter (rules) + prompt body; optional &lt;id&gt;.schema.json
+├── sources/                       # catalog: one YAML file per group
+│   ├── br-markets.yaml  br-fintech.yaml  br-tech.yaml  br-politics.yaml  br-official.yaml
+│   ├── br-news.yaml     br-regional.yaml   # regional papers + state governments, TJs, TCEs
+│   ├── latam.yaml                 # AR, MX, CL, CO, PE, UY papers, central banks, regional press
+│   ├── latam-central.yaml         # more Mexico, Central America and the Caribbean
+│   ├── europe-fr-it.yaml          # FR, BE, LU, CH, MC, IT, MT, SM, VA: local-language press + official
+│   ├── latam-south.yaml           # rest of South America: VE, EC, BO, PY, GY, SR + more AR/CL/CO/PE/UY
+│   ├── us-markets.yaml  us-fintech.yaml  us-policy.yaml  us-politics.yaml
+│   ├── tech-ai.yaml     global.yaml      communities.yaml
+│   ├── tech-regional.yaml         # Europe, LatAm, Canada, AU/NZ tech and startup press
+│   ├── apac.yaml                  # Asia-Pacific: English-language editions + central banks
+│   ├── oceania.yaml               # AU, NZ and Pacific islands: press, RBA, government releases
+│   ├── mea.yaml                   # Middle East and Africa: news, energy, fintech + central banks
+│   ├── europe-southeast.yaml      # Western Balkans, Greece, Cyprus: press + official feeds
+│   ├── europe-iberia-uk.yaml      # ES, PT, AD, IE, GB national + regional press, official sources
+│   ├── europe-central-east.yaml   # PL, CZ, SK, HU, RO, BG, SI, HR, UA, MD, BY (exile) press + central banks
+│   ├── europe-nordic-baltic.yaml  # DK, SE, NO, FI, IS, EE, LV, LT: local + English press, official
+│   ├── canada.yaml                # Canada: English and French news, Bank of Canada, StatCan, governments
+│   └── topics.yaml                # science, health, climate/energy, culture, startups/VC
+├── src/herald/
+│   ├── cli.py                     # argparse: run, history, runs, sources, subscribers, bot, notify preview|send, dev sink
+│   ├── config.py                  # pydantic models, ${VAR}, .env
+│   ├── models.py                  # Item, Story, Brief, CalendarEvent, RunStats
+│   ├── http.py                    # Fetcher: UA, robots, rate limit, retry
+│   ├── extract.py                 # trafilatura full text (non-paywalled only)
+│   ├── catalog.py                 # load + select sources/*.yaml
+│   ├── validate.py                # feed discovery, freshness check, sources report
+│   ├── profiles.py                # load profiles/*.md (+ schema)
+│   ├── store.py                   # SQLite: runs, stages, history (FTS5), score cache, state, subscribers
+│   ├── site.py                    # static site output
+│   ├── mcp_server.py
+│   ├── devsink.py                 # `herald dev sink`: local webhook receiver
+│   ├── preview.py                 # `herald notify preview` (offline) and `send` (live): notifiers + preview_sample.json
+│   ├── pipeline/
+│   │   ├── run.py context.py      # RunContext + stage functions + run()
+│   │   ├── fetch.py normalize.py prefilter.py cluster.py score.py select.py
+│   │   └── enrich.py render.py report.py prompts.py
+│   ├── text/                      # urls.py wire.py embed.py match.py
+│   ├── ai/                        # base.py (LLM protocol, Meter) openai_compat.py anthropic.py gemini.py agent_cli.py
+│   ├── sources/
+│   │   ├── base.py                # Source base class + registry
+│   │   ├── rss.py hackernews.py google_news.py community.py html_list.py
+│   │   └── official/              # bcb.py (Focus, SGS, Copom, normativos)
+│   │                              # brazil.py (IBGE, Câmara, Senado, CVM) us.py (SEC, FRED, FedReg, Congress)
+│   ├── calendar/                  # business days + providers.py (Copom, Focus, IBGE, FOMC, BLS, BEA, central banks, ONS, StatCan, INE Spain, CZSO, INE Portugal, earnings)
+│   ├── bot/                       # commands.py (platform-neutral core) telegram.py (long polling)
+│   └── notify/                    # registry + telegram.py email.py (SMTP, Resend) email_html.py chat.py (Slack, Discord) teams.py google_chat.py webhook.py whatsapp.py matrix.py push.py markup.py
+└── tests/                         # fixtures/&lt;group&gt;/... recorded or documented-format responses
+</code></pre>
+<p>Dependências (cada uma justificada):</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Pacote</th>
+<th>Por quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>httpx</code></td>
+<td>HTTP assíncrono com HTTP/2, timeouts</td>
+</tr>
+<tr>
+<td><code>feedparser</code></td>
+<td>parsing de RSS/Atom; lida com feeds quebrados</td>
+</tr>
+<tr>
+<td><code>trafilatura</code></td>
+<td>extração de texto completo</td>
+</tr>
+<tr>
+<td><code>selectolax</code> (lexbor)</td>
+<td>seletores CSS rápidos para o scraper de listas HTML, o GitHub Trending, o calendário do FOMC e a descoberta automática de feeds</td>
+</tr>
+<tr>
+<td><code>pydantic</code></td>
+<td>validação da configuração e dos modelos</td>
+</tr>
+<tr>
+<td><code>pyyaml</code></td>
+<td><code>sources/*.yaml</code>, front matter dos perfis</td>
+</tr>
+<tr>
+<td><code>python-dotenv</code></td>
+<td>carregamento do <code>.env</code></td>
+</tr>
+<tr>
+<td><code>openai</code>, <code>anthropic</code>, <code>google-genai</code></td>
+<td>SDKs dos provedores (o SDK da OpenAI também cobre o Ollama e os compatíveis)</td>
+</tr>
+<tr>
+<td><code>fastembed</code> (extra <code>embed</code>, padrão no Docker)</td>
+<td>embeddings multilíngues locais, ONNX, sem torch</td>
+</tr>
+<tr>
+<td><code>mcp</code></td>
+<td>servidor MCP</td>
+</tr>
+<tr>
+<td><code>holidays</code></td>
+<td>calendários de dias úteis do BR/B3 e dos EUA</td>
+</tr>
+<tr>
+<td><code>markdown</code> (passo 6)</td>
+<td>corpo do email em HTML (<code>email_html.py</code>: layout em tabela com a marca, estilos inline, modo escuro)</td>
+</tr>
+<tr>
+<td><code>jsonschema</code></td>
+<td>o <code>herald dev sink</code> valida os envelopes do webhook; já vem instalado pelo <code>mcp</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Dev: <code>pytest</code>, <code>pytest-asyncio</code>, <code>ruff</code>. O HTTP é simulado com <code>httpx.MockTransport</code>, que
+reproduz as fixtures.</p>
+<hr />
+<h2 id="3-interfaces"><a class="anchor" href="#3-interfaces">3. Interfaces</a></h2>
+<h3 id="31-plugin-de-fonte"><a class="anchor" href="#31-plugin-de-fonte">3.1 Plugin de fonte</a></h3>
+<pre><code class="language-python">class Source(Protocol):
+    type: ClassVar[str]                       # &quot;rss&quot;, &quot;hackernews&quot;, ...
+
+    def __init__(self, spec: SourceSpec, fetcher: Fetcher, watchlists: Watchlists) -&gt; None: ...
+    async def fetch(self, since: datetime) -&gt; list[Item]: ...
+
+SOURCES: dict[str, type[Source]] = {}
+def register(cls): SOURCES[cls.type] = cls; return cls
+</code></pre>
+<ul>
+<li><code>SourceSpec</code> é uma entrada de <code>sources/*.yaml</code> (validada pelo pydantic); as opções específicas
+de cada tipo ficam em <code>spec.options</code> e são validadas pelo próprio plugin, com um pequeno modelo
+pydantic dele.</li>
+<li>Os plugins levantam exceção quando falham; o executor envolve cada chamada e registra
+<code>ok | empty | error(msg)</code> e a latência de cada fonte no relatório de coleta.</li>
+<li>Os plugins devolvem itens com pelo menos: title, url, published_at, lede (pode vir vazio),
+author e <code>meta</code> (engajamento, número de comentários etc.).</li>
+</ul>
+<h3 id="32-roteamento"><a class="anchor" href="#32-roteamento">3.2 Roteamento</a></h3>
+<p>Por fonte, <code>route</code> é um destes:</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Valor</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&quot;br-markets&quot;</code></td>
+<td>perfil fixo</td>
+</tr>
+<tr>
+<td><code>[&quot;br-markets&quot;, &quot;br-economy&quot;]</code></td>
+<td>candidatos: o melhor pela relevância do pré-filtro</td>
+</tr>
+<tr>
+<td><code>&quot;auto&quot;</code></td>
+<td>candidatos: todos os perfis</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A resolução é barata e determinística: calcula <code>r</code> para cada candidato (§1.5) e fica com o
+melhor; se o segundo colocado estiver dentro de <code>routing.ambiguity_margin</code> (padrão 0,05),
+mantém os dois e deixa a nota do LLM decidir (§1.7). Não há uma chamada separada de
+classificação.</p>
+<p><strong>Categorias.</strong> Uma categoria é um perfil; o <code>category:</code> do front matter dele guarda a
+região (<code>brazil</code>, <code>latam</code>, <code>us</code>, <code>europe</code>, <code>apac</code>, <code>oceania</code>, <code>mea</code>, <code>canada</code>, <code>global</code>) ou <code>topics</code>, para assuntos acompanhados em várias regiões
+(<code>science</code>, <code>health</code>, <code>climate-energy</code>, <code>culture</code>, <code>startups-vc</code>), cujas fontes misturam veículos
+brasileiros e globais. As categorias que uma instalação acompanha ficam em <code>profiles.enabled</code> no
+<code>config.json</code>, gravadas pelo <code>herald init</code> e pelo <code>herald categories</code> (<code>onboarding.py</code>, que
+edita o JSON cru para que os placeholders <code>${VAR}</code> sobrevivam). Só os perfis ativos são
+candidatos. Uma fonte cujo <code>route</code> não cita nenhum perfil ativo não é coletada; fontes <code>auto</code>
+sempre são.</p>
+<h3 id="33-provedor-de-ia"><a class="anchor" href="#33-provedor-de-ia">3.3 Provedor de IA</a></h3>
+<pre><code class="language-python">@dataclass
+class Usage:
+    input_tokens: int; output_tokens: int; cached_input_tokens: int = 0
+
+@dataclass
+class Completion:
+    text: str; usage: Usage; model: str
+
+class LLM(Protocol):
+    async def complete(self, system: str, user: str, *,
+                       json_schema: dict | None = None,
+                       max_tokens: int = 2048,
+                       temperature: float = 0.2) -&gt; Completion: ...
+</code></pre>
+<ul>
+<li><code>make_llm(ModelSettings) -&gt; LLM</code> escolhe a implementação pelo <code>provider</code>:
+<code>openai</code> (qualquer <code>base_url</code>); <code>openrouter</code>, <code>opencode</code> e <code>ollama</code> (compatíveis com a OpenAI,
+com base URLs predefinidas); <code>anthropic</code>; <code>gemini</code>; <code>claude-code</code> e <code>codex</code>
+(<code>ai/agent_cli.py</code>: o CLI do operador, com login já feito, rodando como subprocesso, com as
+ferramentas desligadas, num diretório temporário vazio e com custo marginal zero no
+relatório); <code>none</code> (stub para dry runs). Um bloco sem <code>api_key</code> lê a variável de ambiente do
+provedor; um bloco sem <code>model</code> recebe o modelo padrão do provedor, quando existe um.</li>
+<li>Duas configurações independentes: <code>ai.scoring</code> (barato) e <code>ai.enrichment</code> (forte).
+Elas podem usar provedores diferentes.</li>
+<li>Toda chamada reporta o <code>Usage</code> em <code>ctx.stats.ai[stage]</code>; custo = tokens ×
+<code>ai.pricing[model]</code> (USD por 1 milhão de tokens, numa tabela mantida pelo usuário na
+configuração; modelo desconhecido → custo reportado como <code>null</code>, com os tokens reportados mesmo
+assim).</li>
+</ul>
+<h3 id="34-embedder"><a class="anchor" href="#34-embedder">3.4 Embedder</a></h3>
+<pre><code class="language-python">class Embedder(Protocol):
+    def embed(self, texts: list[str]) -&gt; np.ndarray: ...   # L2-normalized
+</code></pre>
+<p>Implementações: <code>fastembed</code>, <code>openai</code> (<code>/embeddings</code> compatível), <code>none</code>.</p>
+<h3 id="35-notificador"><a class="anchor" href="#35-notificador">3.5 Notificador</a></h3>
+<pre><code class="language-python">class Notifier(Protocol):
+    type: ClassVar[str]
+    async def send(self, briefing: Briefing) -&gt; DeliveryResult: ...
+</code></pre>
+<p>O <code>Briefing</code> guarda a data, o idioma, o Markdown e as notícias estruturadas (para que um
+notificador possa montar uma formatação nativa, por exemplo partes em HTML do Telegram com
+≤ 4096 caracteres, ou blocos do Slack). Cada notificador na configuração tem <code>languages</code> para
+escolher quais idiomas recebe.</p>
+<h3 id="36-provedor-de-calendário"><a class="anchor" href="#36-provedor-de-calendário">3.6 Provedor de calendário</a></h3>
+<pre><code class="language-python">class CalendarProvider(Protocol):
+    async def upcoming(self, start: date, days: int) -&gt; list[CalendarEvent]: ...
+</code></pre>
+<p><code>CalendarEvent(date, time | None, tz, country, kind, title, source_url)</code>.
+Tipos: <code>copom</code>, <code>fomc</code>, <code>rate_decision</code>, <code>ipca</code>, <code>ibge</code>, <code>focus</code>, <code>cpi</code>, <code>jobs</code>, <code>gdp</code>, <code>pce</code>, <code>retail</code>,
+<code>earnings</code>. Aparecem na seção &quot;Agenda / Upcoming&quot; e nunca recebem nota.</p>
+<hr />
+<h2 id="4-configuração"><a class="anchor" href="#4-configuração">4. Configuração</a></h2>
+<h3 id="41-arquivos-e-precedência"><a class="anchor" href="#41-arquivos-e-precedência">4.1 Arquivos e precedência</a></h3>
+<ol>
+<li><code>.env</code> (carregado do diretório atual ou do diretório do <code>--config</code>; nunca versionado).</li>
+<li><code>config.json</code> (<code>--config</code>, padrão <code>./config.json</code>); toda string folha aceita interpolação
+<code>${VAR}</code> e <code>${VAR:-default}</code>; um <code>${VAR}</code> não resolvido e sem padrão é erro de validação
+<strong>só se</strong> o bloco que o contém estiver ativo.</li>
+<li>As flags da CLI têm precedência sobre a configuração: <code>--hours</code>, <code>--data-dir</code>, <code>--log-level</code>,
+<code>--profile</code> (repetível; restringe a execução a esses perfis), <code>--dry-run</code>.</li>
+</ol>
+<p>Os segredos são só referenciados, nunca guardados no <code>config.json</code>.</p>
+<h3 id="42-schema-resumido-exemplo-completo-em-configexamplejson"><a class="anchor" href="#42-schema-resumido-exemplo-completo-em-configexamplejson">4.2 Schema (resumido; exemplo completo em <code>config.example.json</code>)</a></h3>
+<pre><code class="language-json">{
+  &quot;timezone&quot;: &quot;America/Sao_Paulo&quot;,
+  &quot;window_hours&quot;: 24,
+  &quot;schedule&quot;: { &quot;skip_non_business_days&quot;: false, &quot;market_calendar&quot;: &quot;B3&quot; },
+
+  &quot;sources&quot;: {
+    &quot;catalog&quot;: [&quot;sources/*.yaml&quot;],
+    &quot;max_tier&quot;: 2,
+    &quot;enable&quot;: [], &quot;disable&quot;: [],
+    &quot;states&quot;: [],                # Brazilian UFs to follow; empty = every state
+    &quot;tier_caps&quot;: { &quot;1&quot;: 30, &quot;2&quot;: 10, &quot;3&quot;: 5 },
+    &quot;rate_limit&quot;: { &quot;per_host_interval_s&quot;: 1.0, &quot;per_host_concurrency&quot;: 2, &quot;max_concurrency&quot;: 64 },
+    &quot;user_agent&quot;: &quot;Herald/0.1 (+https://github.com/felipebossolani/herald)&quot;
+  },
+
+  &quot;profiles&quot;: {
+    &quot;dir&quot;: &quot;profiles&quot;,
+    &quot;enabled&quot;: [&quot;br-markets&quot;, &quot;br-economy&quot;, &quot;global-tech-ai&quot;],
+    &quot;overrides&quot;: { &quot;br-markets&quot;: { &quot;threshold&quot;: 6.5, &quot;max_items&quot;: 6 } }
+  },
+
+  &quot;watchlists&quot;: {
+    &quot;b3&quot;: [&quot;ITUB4&quot;, &quot;PETR4&quot;, &quot;NU&quot;],
+    &quot;us&quot;: [&quot;NVDA&quot;, &quot;MSFT&quot;],
+    &quot;companies&quot;: [&quot;Itaú Unibanco&quot;, &quot;Nubank&quot;, &quot;Stripe&quot;],
+    &quot;people&quot;: [&quot;Gabriel Galípolo&quot;, &quot;Jerome Powell&quot;],
+    &quot;keywords&quot;: [&quot;Drex&quot;, &quot;open finance&quot;, &quot;stablecoin&quot;],
+    &quot;filings&quot;: { &quot;cvm&quot;: true, &quot;sec_8k&quot;: true }
+  },
+
+  &quot;prefilter&quot;: {
+    &quot;max_candidates&quot;: 400,
+    &quot;weights&quot;: { &quot;embedding&quot;: 0.6, &quot;keywords&quot;: 0.3, &quot;tier&quot;: 0.1 }
+  },
+  &quot;embeddings&quot;: { &quot;provider&quot;: &quot;fastembed&quot;, &quot;model&quot;: &quot;sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2&quot; },
+  &quot;cluster&quot;: { &quot;threshold&quot;: 0.86, &quot;lexical_threshold&quot;: 0.6, &quot;max_gap_hours&quot;: 36 },
+  &quot;routing&quot;: { &quot;ambiguity_margin&quot;: 0.05 },
+
+  &quot;ai&quot;: {
+    &quot;scoring&quot;:    { &quot;provider&quot;: &quot;openai&quot;, &quot;model&quot;: &quot;${HERALD_SCORING_MODEL}&quot;, &quot;base_url&quot;: null, &quot;api_key&quot;: &quot;${OPENAI_API_KEY}&quot;, &quot;batch_size&quot;: 25 },
+    &quot;enrichment&quot;: { &quot;provider&quot;: &quot;anthropic&quot;, &quot;model&quot;: &quot;${HERALD_ENRICH_MODEL}&quot;, &quot;api_key&quot;: &quot;${ANTHROPIC_API_KEY}&quot;, &quot;concurrency&quot;: 4, &quot;max_chars&quot;: 6000 },
+    &quot;pricing&quot;: { &quot;&lt;model-id&gt;&quot;: { &quot;input&quot;: 0.0, &quot;output&quot;: 0.0, &quot;cached_input&quot;: 0.0 } }
+  },
+
+  &quot;digest&quot;: {
+    &quot;max_items&quot;: &quot;auto&quot;,
+    &quot;min_per_category&quot;: 1,
+    &quot;section_order&quot;: [&quot;br-markets&quot;, &quot;br-economy&quot;, &quot;br-politics&quot;],
+    &quot;groups&quot;: { &quot;brazil&quot;: { &quot;profiles&quot;: [&quot;br-markets&quot;, &quot;br-economy&quot;] } }
+  },
+
+  &quot;output&quot;: { &quot;languages&quot;: [&quot;pt-BR&quot;, &quot;en&quot;], &quot;primary&quot;: &quot;pt-BR&quot; },
+  &quot;history&quot;: { &quot;repeat_window_days&quot;: 3, &quot;retention_days&quot;: 365 },
+  &quot;calendars&quot;: { &quot;enabled&quot;: [&quot;copom&quot;, &quot;focus&quot;, &quot;ibge&quot;, &quot;fomc&quot;, &quot;bls&quot;, &quot;bea&quot;, &quot;earnings&quot;], &quot;days_ahead&quot;: 7 },
+
+  &quot;site&quot;: { &quot;enabled&quot;: false, &quot;dir&quot;: &quot;docs/briefings&quot;, &quot;base_url&quot;: null, &quot;feed_days&quot;: 30 },
+  &quot;notifiers&quot;: [
+    { &quot;type&quot;: &quot;telegram&quot;, &quot;enabled&quot;: false, &quot;languages&quot;: [&quot;pt-BR&quot;], &quot;bot_token&quot;: &quot;${TELEGRAM_BOT_TOKEN}&quot;, &quot;chat_id&quot;: &quot;${TELEGRAM_CHAT_ID}&quot; },
+    { &quot;type&quot;: &quot;email&quot;, &quot;enabled&quot;: false, &quot;languages&quot;: [&quot;pt-BR&quot;], &quot;smtp_host&quot;: &quot;${SMTP_HOST}&quot;, &quot;smtp_port&quot;: 587, &quot;username&quot;: &quot;${SMTP_USER}&quot;, &quot;password&quot;: &quot;${SMTP_PASSWORD}&quot;, &quot;from&quot;: &quot;${SMTP_FROM}&quot; }
+  ]
+}
+</code></pre>
+<h3 id="43-entrada-do-catálogo-de-fontes-sourcesyaml"><a class="anchor" href="#43-entrada-do-catálogo-de-fontes-sourcesyaml">4.3 Entrada do catálogo de fontes (<code>sources/*.yaml</code>)</a></h3>
+<pre><code class="language-yaml">- id: infomoney
+  name: InfoMoney
+  site: https://www.infomoney.com.br
+  type: rss                      # plugin type
+  feed_url: https://www.infomoney.com.br/feed/
+  status: ok                     # ok | no_feed | dead | scrape_needed | blocked | unchecked
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  state: null                    # Brazilian UF (e.g. RS) for regional and state-level sources
+  route: [br-markets, br-economy]
+  spectrum: null                 # politics only: left | center-left | center | center-right | right
+  max_items: null                # overrides tier cap
+  full_text: true                # ignored when paywall: true
+  options: {}                    # plugin-specific (selectors, query, locale, ...)
+  checked_at: 2026-11-29         # written by validate_sources
+</code></pre>
+<p>Seleção: a entrada fica ativa se e somente se <code>status ∈ {ok, unchecked}</code> e
+<code>tier ≤ sources.max_tier</code> (tier 3 fica desligado por padrão) e ela não está em <code>disable</code>, ou se
+está explicitamente em <code>enable</code>. Quando <code>sources.states</code> está definido, as entradas com um
+<code>state</code> fora da lista são puladas e as entradas com um <code>state</code> acompanhado são selecionadas,
+seja qual for o tier; entradas sem <code>state</code> não são afetadas.</p>
+<h3 id="44-arquivo-de-perfil-profilesidmd"><a class="anchor" href="#44-arquivo-de-perfil-profilesidmd">4.4 Arquivo de perfil (<code>profiles/&lt;id&gt;.md</code>)</a></h3>
+<pre><code class="language-markdown">---
+id: br-markets
+names: { pt-BR: &quot;Mercados Brasil&quot;, en: &quot;Brazil Markets&quot; }
+description: &gt;            # embedded for pre-filter similarity and routing
+  Brazilian equities, rates, FX, credit, IPOs, M&amp;A, earnings of B3-listed ...
+keywords: [Ibovespa, B3, DI futuro, Selic, debênture, IPO, follow-on]
+exclude: [horóscopo, &quot;BBB2\\d&quot;, futebol]
+require_any: []
+threshold: 6.0
+max_items: 6
+category: brazil
+schema: _schema.json
+---
+# Relevant
+...
+# Ignore
+...
+# Scoring rubric (0–10)
+...
+# Output
+...
+</code></pre>
+<p>O front matter comanda o pré-filtro e a seleção; o corpo em Markdown é o prompt tanto da nota
+(seções relevante / ignorar / rubrica) quanto da redação (seção de saída). O JSON schema
+restringe a resposta da redação.</p>
+<hr />
+<h2 id="5-particularidades-do-brasil-e-dos-eua"><a class="anchor" href="#5-particularidades-do-brasil-e-dos-eua">5. Particularidades do Brasil e dos EUA</a></h2>
+<h3 id="51-equilíbrio-na-política"><a class="anchor" href="#51-equilíbrio-na-política">5.1 Equilíbrio na política</a></h3>
+<p>As fontes de política levam uma tag <code>spectrum</code> (um rótulo editorial mantido no catálogo e
+documentado em <code>docs/sources-report.md</code>). Os grupos guardam o espectro de cada membro; a
+redação recebe a lista de membros, com a instrução de reportar só os fatos comuns à cobertura e
+de atribuir as afirmações contestadas. O relatório da execução mostra a distribuição por
+espectro dos itens de política coletados e selecionados, para que um desequilíbrio fique
+visível.</p>
+<h3 id="52-texto-de-agência"><a class="anchor" href="#52-texto-de-agência">5.2 Texto de agência</a></h3>
+<p>O <code>text/wire.py</code> marca um item com <code>wire ∈ {agencia-brasil, estadao-conteudo, folhapress, reuters, ap, bloomberg, afp, efe}</code> usando: o campo de autor/assinatura, as linhas
+de crédito no lide/texto (&quot;Com informações da Reuters&quot;, &quot;(Estadão Conteúdo)&quot;, &quot;Folhapress&quot;,
+&quot;— Agência Brasil&quot;) e um <code>rel=canonical</code> que aponta para um domínio de agência. Itens de agência
+com títulos equivalentes se fundem num grupo só; o item da própria agência é o representante
+quando foi coletado, senão a cópia mais antiga, e o texto da notícia dá o crédito à agência.</p>
+<h3 id="53-fontes-oficiais-e-calendários"><a class="anchor" href="#53-fontes-oficiais-e-calendários">5.3 Fontes oficiais e calendários</a></h3>
+<ul>
+<li>Dados oficiais por API, onde houver: BCB Olinda (Focus), BCB SGS, comunicados e atas do
+Copom, normativos do BCB, divulgações do IBGE, CVM dados abertos (fatos relevantes de empresas
+da watchlist), votações em plenário da Câmara/Senado, SEC EDGAR (8-K de tickers da
+watchlist), FRED, Federal Register, Congress.gov. O DOU fica registrado como <code>blocked</code> (o
+in.gov.br recusa clientes automatizados; o INLABS exige login).</li>
+<li>Calendários: datas das reuniões do Copom (configuradas; o BCB não tem API pública de
+calendário), datas do FOMC (extraídas da página de calendário do Fed), API do calendário de
+divulgações do IBGE (IPCA, PIB, PNAD), Focus toda segunda-feira (calculado, deslocado nos
+feriados da B3), BLS (CPI, payrolls, PPI, JOLTS) e BEA (GDP, PCE) pelas datas de divulgação do
+FRED (o bls.gov bloqueia clientes automatizados), decisões de juros de outros bancos centrais
+(configuradas por banco, com link para a página oficial de calendário de cada um; nenhum
+publica uma agenda legível por máquina), CPI, PIB, mercado de trabalho e vendas no varejo do
+Reino Unido pela API do calendário de divulgações do ONS, as mesmas divulgações principais da
+Statistics Canada (JSON de indicadores-chave), do INE da Espanha, do CZSO e do INE de Portugal
+(feeds iCalendar oficiais, lidos por um pequeno parser embutido) e balanços de empresas a
+partir de entradas manuais configuradas (não existe API gratuita e confiável).
+Dado que falta é omitido, nunca adivinhado.</li>
+</ul>
+<hr />
+<h2 id="6-modelo-de-dados"><a class="anchor" href="#6-modelo-de-dados">6. Modelo de dados</a></h2>
+<pre><code class="language-python">class Item(BaseModel):
+    id: str                    # sha1(canonical_url)
+    source_id: str
+    source_type: str
+    title: str
+    url: str
+    canonical_url: str
+    published_at: datetime     # UTC
+    author: str | None
+    lede: str = &quot;&quot;             # feed summary, HTML stripped, ≤ 1000 chars
+    text: str | None = None    # full text, non-paywalled only, lazy
+    lang: str
+    tier: int
+    paywall: bool
+    wire: str | None = None
+    spectrum: str | None = None
+    meta: dict[str, Any] = {}  # engagement, comments, tickers ...
+    # filled by stages
+    profiles: list[str] = []   # candidate profiles after routing
+    relevance: dict[str, float] = {}
+    must_keep: bool = False
+
+class Story(BaseModel):        # a cluster
+    id: str                    # id of representative
+    primary: Item
+    members: list[Item]        # includes primary
+    profile: str | None
+    score: float | None
+    reason: str | None
+
+class Brief(BaseModel):
+    story_id: str
+    profile: str
+    text: dict[str, BriefText]          # lang -&gt; headline/summary/why_it_matters
+    sources: list[SourceRef]            # best first, then also covered by
+
+class RunStats(BaseModel):
+    run_id: str; started_at: datetime; window_hours: int
+    funnel: dict[str, int]              # fetched, normalized, unseen, prefiltered, clusters, scored, selected, enriched
+    sources: list[SourceOutcome]        # per source: status, items, latency, error
+    ai: dict[str, StageUsage]           # scoring / enrichment / cluster_confirm
+    cost_usd: float | None
+</code></pre>
+<h3 id="61-schema-do-sqlite-data-dirheralddb"><a class="anchor" href="#61-schema-do-sqlite-data-dirheralddb">6.1 Schema do SQLite (<code>&lt;data-dir&gt;/herald.db</code>)</a></h3>
+<pre><code class="language-sql">runs(id TEXT PK, started_at, finished_at, status, window_hours, stats_json)
+run_stages(run_id, stage, payload_json, PRIMARY KEY(run_id, stage))  -- MCP replay
+published(story_id TEXT, run_id, date, profile, url, canonical_url,
+          sources_json, score, embedding BLOB, published_at,
+          texts_json,                       -- {lang: {headline, summary}}, every output language
+          PRIMARY KEY(story_id, date))
+published_fts USING fts5(headlines, summaries)  -- all languages of a row, same rowid
+score_cache(item_id, profile, prompt_hash, score, reason, created_at,
+            PRIMARY KEY(item_id, profile, prompt_hash))
+subscribers(email PK, status, language, created_at, consent_at, consent_source, token,
+            unsubscribed_at, bounced_at)   -- status: pending | active | unsubscribed | bounced
+</code></pre>
+<p>Um banco gravado antes do histórico por idioma (quatro colunas: <code>headline_pt</code>, <code>headline_en</code>,
+<code>summary_pt</code>, <code>summary_en</code>) é migrado no lugar na primeira vez em que é aberto, numa única
+transação: o texto vai para <code>texts_json</code> sob <code>pt-BR</code> e <code>en</code>, e o índice é reconstruído, para que
+as notícias antigas continuem pesquisáveis.</p>
+<p>Retenção: <code>published</code> é mantida por <code>history.retention_days</code>; <code>run_stages</code> por 7 dias;
+<code>score_cache</code> por 3 dias; assinantes pendentes por 7 dias; registros descadastrados e com bounce
+por 30 dias (<code>docs/privacy.md</code>). A limpeza roda no fim de cada execução.</p>
+<hr />
+<h2 id="7-servidor-mcp"><a class="anchor" href="#7-servidor-mcp">7. Servidor MCP</a></h2>
+<p>O <code>herald-mcp</code> (SDK oficial <code>mcp</code>) serve por stdio por padrão, ou por HTTP streamable com
+<code>--http</code> (<code>/mcp</code>, ligado a 127.0.0.1:8765 por padrão). O HTTP se recusa a subir sem
+<code>HERALD_MCP_TOKEN</code> e confere o <code>Authorization: Bearer</code> em toda requisição, num pequeno guard
+ASGI (comparação em tempo constante).</p>
+<p>As ferramentas para bots leem os arquivos renderizados e a configuração; elas nunca rodam o
+pipeline:</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>Para quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>herald_briefing(date?, language, category?)</code></td>
+<td>o <code>data/briefings/&lt;date&gt;.&lt;lang&gt;.md</code> mais recente (ou de uma data), inteiro ou uma seção <code>##</code></td>
+</tr>
+<tr>
+<td><code>herald_categories(language)</code></td>
+<td>todos os perfis, com região e se são seguidos</td>
+</tr>
+<tr>
+<td><code>herald_follow(categories)</code> / <code>herald_unfollow(categories)</code></td>
+<td>edita <code>profiles.enabled</code> (o mesmo código do <code>herald categories</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Cada ferramenta de etapa recebe um <code>run_id</code>, lê a etapa anterior de <code>run_stages</code> e grava a sua,
+então um agente pode reexecutar uma única etapa com parâmetros diferentes.</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>Para quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>herald_fetch(hours, sources?, profiles?)</code></td>
+<td>nova execução; devolve o <code>run_id</code> + o relatório de coleta</td>
+</tr>
+<tr>
+<td><code>herald_prefilter(run_id, max_candidates?)</code></td>
+<td>contagens do funil + amostra</td>
+</tr>
+<tr>
+<td><code>herald_cluster(run_id)</code></td>
+<td>grupos com os membros</td>
+</tr>
+<tr>
+<td><code>herald_score(run_id, profiles?)</code></td>
+<td>distribuição das notas</td>
+</tr>
+<tr>
+<td><code>herald_select(run_id, max_items?, thresholds?)</code></td>
+<td>notícias selecionadas</td>
+</tr>
+<tr>
+<td><code>herald_enrich(run_id)</code></td>
+<td>textos redigidos (briefs)</td>
+</tr>
+<tr>
+<td><code>herald_render(run_id, language)</code></td>
+<td>Markdown</td>
+</tr>
+<tr>
+<td><code>herald_run(hours, dry_run)</code></td>
+<td>pipeline completo</td>
+</tr>
+<tr>
+<td><code>herald_get_run(run_id, stage?)</code></td>
+<td>inspeciona uma etapa / as estatísticas guardadas</td>
+</tr>
+<tr>
+<td><code>herald_history_search(query, days=30, profile?)</code></td>
+<td>FTS5 sobre as notícias publicadas</td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr />
+<h2 id="8-modelo-de-custo"><a class="anchor" href="#8-modelo-de-custo">8. Modelo de custo</a></h2>
+<p>Variáveis por execução: <code>N</code> itens brutos, <code>C</code> candidatos depois do pré-filtro, <code>K</code>
+grupos, <code>B</code> tamanho do lote de nota, <code>S</code> notícias selecionadas, <code>P</code> tokens do prompt do
+perfil, <code>L</code> idiomas.</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Chamadas</th>
+<th>Tokens de entrada</th>
+<th>Tokens de saída</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pré-filtro / agrupamento</td>
+<td>0 LLM</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Nota</td>
+<td><code>⌈K/B⌉</code> (+ divisão por perfil)</td>
+<td><code>K·t_row + ⌈K/B⌉·P</code></td>
+<td><code>K·t_score</code></td>
+</tr>
+<tr>
+<td>Redação</td>
+<td><code>S</code></td>
+<td><code>S·(P + t_ctx)</code></td>
+<td><code>S·L·t_brief</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Execução diária típica com o catálogo completo (~300 fontes):</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>N</code> itens brutos</td>
+<td>3.000–5.000</td>
+</tr>
+<tr>
+<td><code>C</code> depois do pré-filtro</td>
+<td>≤ 400</td>
+</tr>
+<tr>
+<td><code>K</code> grupos</td>
+<td>~250–300</td>
+</tr>
+<tr>
+<td>Nota</td>
+<td>~12–15 chamadas, ~70 mil na entrada / ~12 mil na saída</td>
+</tr>
+<tr>
+<td><code>S</code> redigidas</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Redação</td>
+<td>30 chamadas, ~120 mil na entrada / ~25 mil na saída (pt-BR + en)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Por isso, a etapa de nota custa mais ou menos o mesmo que redigir um punhado de notícias, e o
+total é dominado pelo modelo forte nas ~30 notícias. O relatório da execução mostra, por etapa:
+chamadas, tokens de entrada/em cache/de saída e o custo estimado em USD a partir de
+<code>ai.pricing</code>. Os preços exatos não ficam fixos no código; o usuário mantém a tabela de preços
+atualizada.</p>
+<p>Alavancas se o custo precisar cair: baixar <code>prefilter.max_candidates</code>, aumentar
+<code>scoring.batch_size</code>, baixar <code>digest.max_items</code>, usar um único idioma de saída ou mandar a
+redação para um modelo local do Ollama.</p>
+<h3 id="exemplo-de-relatório-da-execução"><a class="anchor" href="#exemplo-de-relatório-da-execução">Exemplo de relatório da execução</a></h3>
+<pre><code>Herald run 2026-11-30T09:00-03:00  window=24h  status=ok
+funnel  fetched 4,112 → unseen 3,870 → prefiltered 392 → clusters 268 → scored 268 → selected 30 → enriched 30
+sources 287 ok · 6 empty · 4 error (see report)
+ai      scoring    gpt-x-mini   12 calls  71,204 in (48,000 cached) / 11,890 out  $0.02
+        enrichment claude-x     30 calls 118,330 in / 24,770 out                   $0.73
+total   $0.75
+</code></pre>
+<hr />
+<h2 id="9-testes"><a class="anchor" href="#9-testes">9. Testes</a></h2>
+<ul>
+<li>Todo plugin tem fixtures em <code>tests/fixtures/&lt;group&gt;/</code>, reproduzidas pelo
+<code>httpx.MockTransport</code>; a CI nunca toca a rede. As fixtures são gravadas de endpoints reais
+quando o acesso permite; senão, montadas à mão a partir do formato de resposta documentado
+(indicado em cada módulo de teste).</li>
+<li>As etapas com LLM são testadas com um <code>FakeLLM</code> que devolve JSON pronto conforme o conteúdo do
+prompt; o teste de integração do pipeline roda da coleta à renderização sobre as fixtures.</li>
+<li>Funções puras (URL canônica, detecção de agência, agrupamento, limites, renderização) têm
+testes unitários com nomes que funcionam como especificação.</li>
+</ul>
+<hr />
+<h2 id="10-fora-do-escopo-da-v1"><a class="anchor" href="#10-fora-do-escopo-da-v1">10. Fora do escopo da v1</a></h2>
+<p>Clientes não oficiais do WhatsApp (só a Cloud API oficial é suportada), X/Twitter, APIs de dados
+pagas, interface web, assinaturas multi-tenant além da lista de email com opt-in.</p>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/pt-BR/architecture.md">Editar esta página no GitHub</a></p>
+          <nav class="pager" aria-label="Anterior e próximo"><a class="prev" href="/pt/docs/integrations/openclaw/" rel="prev"><span>Anterior</span>OpenClaw</a><a class="next" href="/pt/docs/privacy/" rel="next"><span>Próximo</span>Privacidade e LGPD</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>O Herald é código aberto, sob a licença MIT. © Felipe Bossolani.</p><p>Este site não grava cookies, não tem analytics e não carrega nada de outros servidores.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Código no GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

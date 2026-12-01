@@ -3,7 +3,7 @@
 Como uma execução funciona, as duas formas de instalar o Herald (a imagem Docker ou pelo
 código-fonte) e os comandos do dia a dia. Quando ele estiver rodando, escolha suas
 [categorias](configuration.md#categorias), um [provedor de IA](providers.md), os
-[canais](../channels.md) que recebem o briefing e um [agendamento](scheduling.md).
+[canais](channels.md) que recebem o briefing e um [agendamento](scheduling.md).
 
 ## Como funciona
 
@@ -42,7 +42,7 @@ total   $0.9814
 
 (Números ilustrativos. Os custos vêm da tabela `ai.pricing` da sua configuração.)
 
-Detalhes do design: [`docs/architecture.md`](../architecture.md) · Situação das fontes:
+Detalhes do design: [`docs/architecture.md`](architecture.md) · Situação das fontes:
 [`docs/sources-report.md`](../sources-report.md) · Privacidade/LGPD:
 [`docs/privacy.md`](privacy.md) · Marca: [`docs/brand`](brand/README.md)
 
@@ -50,7 +50,7 @@ Detalhes do design: [`docs/architecture.md`](../architecture.md) · Situação d
 
 Cada versão com tag publica uma imagem pronta, `ghcr.io/felipebossolani/herald`. O Herald está em
 beta: `:beta` é a versão beta mais recente, e cada versão também tem a própria tag, como
-`:0.3.4-beta` (`:latest` chega com a primeira versão estável). Você não instala nada além do
+`:0.3.5-beta` (`:latest` chega com a primeira versão estável). Você não instala nada além do
 Docker:
 
 ```bash
@@ -67,6 +67,10 @@ herald             # real run: delivers to the enabled channels and records hist
 - `config.json` e `.env` precisam existir antes de o Docker montá-los (senão o Docker cria
   diretórios no lugar deles); é para isso que servem as duas linhas com `cat`. Eles são montados
   com leitura e escrita, para que `herald init` e `herald categories` possam salvar suas escolhas.
+- Monte a configuração em `/app/config.json`. Caminhos relativos nela, como `profiles.dir` e
+  `sources.catalog`, partem da pasta do arquivo de configuração, então uma configuração montada em
+  outro lugar não encontra as categorias que vêm com a imagem (o `herald init` mostra a pasta em
+  que procurou).
 - A imagem roda como um usuário com uid 1000. Se o seu uid for outro (`id -u`), deixe `data/`
   gravável para esse usuário ou, em vez disso, use um volume nomeado (`-v herald-data:/app/data`).
 - Histórico, briefings, relatórios de execução e o modelo de embeddings ficam em `data/`.
@@ -108,10 +112,11 @@ herald [--config config.json] [--data-dir DIR] [--log-level INFO] run [--hours 2
 herald init [--provider NAME] [--categories ID ...]          # onboarding
 herald categories list|set|add|remove [ID ...]               # the categories you follow
 herald --hours 6                                             # catch up on the last 6 hours
+herald --version                                             # the installed version
 herald history "Copom" [--days 30] [--profile br-economy]   # search past briefings, any language
 herald runs                                                  # recent runs
 herald sources add URL [URL...] [--yes] [--file F]           # find the feed, AI fills the entry, confirm
-herald sources validate [--only ID] [--status unchecked]     # re-check feeds, update status + report
+herald sources validate [--only ID,ID] [--status unchecked]  # re-check feeds, update status + report
 herald sources report                                        # regenerate docs/sources-report.md
 herald sources health [--runs 14] [--apply]                  # flaky vs dead sources; --apply marks dead
 herald subscribers add|confirm|unsubscribe|list|export|delete|prune [EMAIL|TOKEN|telegram:CHAT_ID]

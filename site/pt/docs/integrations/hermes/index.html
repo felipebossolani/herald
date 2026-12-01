@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hermes Agent (Nous Research) · Docs do Herald</title>
+  <meta name="description" content="Conecte o Herald ao Hermes Agent: leia o briefing por MCP em qualquer chat, receba-o num horário fixo ou envie cada briefing novo para uma rota de…">
+  <link rel="canonical" href="https://herald.day/pt/docs/integrations/hermes/">
+  <link rel="alternate" hreflang="en" href="https://herald.day/docs/integrations/hermes/">
+  <link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/integrations/hermes/">
+  <link rel="alternate" hreflang="x-default" href="https://herald.day/docs/integrations/hermes/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Hermes Agent (Nous Research) · Docs do Herald">
+  <meta property="og:description" content="Conecte o Herald ao Hermes Agent: leia o briefing por MCP em qualquer chat, receba-o num horário fixo ou envie cada briefing novo para uma rota de…">
+  <meta property="og:url" content="https://herald.day/pt/docs/integrations/hermes/">
+  <meta property="og:image" content="https://herald.day/og/pt/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hermes Agent (Nous Research) · Docs do Herald">
+  <meta name="twitter:description" content="Conecte o Herald ao Hermes Agent: leia o briefing por MCP em qualquer chat, receba-o num horário fixo ou envie cada briefing novo para uma rota de…">
+  <meta name="twitter:image" content="https://herald.day/og/pt/docs.png">
+  <meta name="twitter:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/copy.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/pt/"}, {"@type": "ListItem", "position": 2, "name": "Documentação", "item": "https://herald.day/pt/docs/"}, {"@type": "ListItem", "position": 3, "name": "Receitas para plataformas de agentes", "item": "https://herald.day/pt/docs/integrations/"}, {"@type": "ListItem", "position": 4, "name": "Hermes Agent", "item": "https://herald.day/pt/docs/integrations/hermes/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentação · Português e inglês · Código aberto</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Idioma: </span><span class="code" aria-hidden="true">PT</span><span class="name">Português</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Idioma">
+          <li><a href="/docs/integrations/hermes/" hreflang="en" lang="en"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+          <li><a href="/pt/docs/integrations/hermes/" hreflang="pt-BR" lang="pt-BR" aria-current="true"><span class="name">Português</span><span class="code" aria-hidden="true">PT</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/pt/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Seções">
+      <ul class="sections">
+      <li><a href="/pt/">Início</a></li>
+      <li><a href="/pt/story/">A história</a></li>
+      <li><a href="/pt/how-it-works/">Como funciona</a></li>
+      <li><a href="/pt/get-started/">Comece</a></li>
+      <li><a href="/pt/docs/" aria-current="page">Documentação</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>Todos os guias <span>Hermes Agent</span></summary>
+        <nav aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/pt/docs/channels/">Canais</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/pt/docs/integrations/">Receitas para plataformas de agentes</a></li>
+<li><a href="/pt/docs/integrations/claude/">Claude Desktop e Code</a></li>
+<li><a href="/pt/docs/integrations/hermes/" aria-current="page">Hermes Agent</a></li>
+<li><a href="/pt/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/pt/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/pt/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/pt/docs/architecture/">Arquitetura</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/pt/docs/channels/">Canais</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/pt/docs/integrations/">Receitas para plataformas de agentes</a></li>
+<li><a href="/pt/docs/integrations/claude/">Claude Desktop e Code</a></li>
+<li><a href="/pt/docs/integrations/hermes/" aria-current="page">Hermes Agent</a></li>
+<li><a href="/pt/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/pt/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/pt/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/pt/docs/architecture/">Arquitetura</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Agentes</p>
+<h1 id="hermes-agent-nous-research">Hermes Agent (Nous Research)</h1>
+        </header>
+<nav class="toc" aria-label="Nesta página">
+<p>Nesta página</p>
+<ol>
+<li><a href="#o-que-você-ganha">O que você ganha</a></li>
+<li><a href="#pull-mcp">Pull: MCP</a></li>
+<li><a href="#push-webhook">Push: webhook</a></li>
+<li><a href="#solução-de-problemas">Solução de problemas</a></li>
+<li><a href="#testes-sem-o-hermes">Testes sem o Hermes</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>Status: <strong>documentada</strong> (segue a documentação oficial; ainda não foi executada contra uma
+instalação real).</p>
+<p>Documentação oficial usada:
+<a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp">MCP</a>,
+<a href="https://github.com/NousResearch/hermes-agent/blob/main/website/docs/reference/mcp-config-reference.md">referência de configuração do MCP</a>,
+<a href="https://hermes-agent.nousresearch.com/docs/user-guide/messaging/webhooks">webhooks</a>,
+<a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/cron">cron</a>.</p>
+<h2 id="o-que-você-ganha"><a class="anchor" href="#o-que-você-ganha">O que você ganha</a></h2>
+<ul>
+<li><strong>Pull:</strong> o Hermes lê o briefing de hoje, uma categoria dele ou notícias passadas, e pode mudar o
+que você acompanha, em qualquer chat a que estiver conectado.</li>
+<li><strong>Pull agendado:</strong> um job de cron do Hermes pede o briefing num horário fixo e o entrega no
+Telegram, no Discord ou em outro canal.</li>
+<li><strong>Push:</strong> quando o Herald publica, ele faz POST para uma rota de webhook do Hermes; o Hermes
+transforma o evento num prompt e entrega a resposta.</li>
+</ul>
+<h2 id="pull-mcp"><a class="anchor" href="#pull-mcp">Pull: MCP</a></h2>
+<p>Os servidores ficam em <code>mcp_servers</code>, no <code>~/.hermes/config.yaml</code>. Recarregue com <code>/reload mcp</code> (um
+gateway em execução também pega as mudanças no arquivo em cerca de um minuto).</p>
+<p><strong>Mesma máquina (stdio):</strong></p>
+<pre><code class="language-yaml">mcp_servers:
+  herald:
+    command: &quot;/path/to/herald/.venv/bin/herald-mcp&quot;
+    env:
+      HERALD_CONFIG: &quot;/path/to/herald/config.json&quot;
+    tools:
+      include: [herald_briefing, herald_categories, herald_history_search]
+</code></pre>
+<p><strong>Outra máquina (streamable HTTP).</strong> Rode <code>uv run herald-mcp --http</code> junto do Herald (veja o
+<a href="/pt/docs/integrations/#pontos-em-comum">índice</a>) e ponha o <code>HERALD_MCP_TOKEN</code> no <code>~/.hermes/.env</code>. Um servidor
+com <code>url</code> usa streamable HTTP por padrão:</p>
+<pre><code class="language-yaml">mcp_servers:
+  herald:
+    url: &quot;https://herald.example.com/mcp&quot;
+    headers:
+      Authorization: &quot;Bearer ${HERALD_MCP_TOKEN}&quot;
+    tools:
+      include: [herald_briefing, herald_categories, herald_history_search]
+</code></pre>
+<p>Se o <code>HERALD_MCP_TOKEN</code> não estiver definido, o Hermes se recusa a conectar e diz o nome da
+variável.</p>
+<p><strong>Ferramentas a liberar.</strong> O <code>tools.include</code> acima deixa tudo somente leitura. Adicione
+<code>herald_follow</code> e <code>herald_unfollow</code> quando o Hermes puder mudar o que você acompanha.</p>
+<p><strong>Entrega diária sem webhook.</strong> Agende um job que chama a ferramenta depois que a execução do
+Herald terminar:</p>
+<pre><code class="language-bash">hermes cron create &quot;30 7 * * *&quot; &quot;Call herald_briefing and send me the five items that matter most, one line each, with links.&quot; --name &quot;Herald&quot; --timezone &quot;America/Sao_Paulo&quot;
+</code></pre>
+<p>Os destinos de entrega incluem <code>origin</code>, <code>telegram</code>, <code>telegram:&lt;chat_id&gt;</code> e <code>discord:#channel</code>; a
+flag exata do CLI para o destino muda de versão para versão, então confira a documentação de cron
+da sua. Os jobs só disparam enquanto o gateway está rodando.</p>
+<h2 id="push-webhook"><a class="anchor" href="#push-webhook">Push: webhook</a></h2>
+<p>O Herald assina com <a href="https://www.standardwebhooks.com/">Standard Webhooks</a> (<code>webhook-id</code>,
+<code>webhook-timestamp</code>, <code>webhook-signature</code>), um dos esquemas que o Hermes confere.</p>
+<p><strong>1. Crie um segredo de assinatura.</strong> Segredos do Standard Webhooks são <code>whsec_</code> mais base64. O
+Hermes decodifica o base64 de um segredo <code>whsec_</code> e o Herald faz o mesmo, então os dois lados usam
+a mesma chave:</p>
+<pre><code class="language-bash">echo &quot;whsec_$(openssl rand -base64 32)&quot;
+</code></pre>
+<p><strong>2. Ative o adaptador de webhook</strong> no <code>~/.hermes/.env</code>, com esse valor como segredo:</p>
+<pre><code class="language-bash">WEBHOOK_ENABLED=true
+WEBHOOK_PORT=8644
+WEBHOOK_SECRET=&lt;the whsec_... value from step 1&gt;
+</code></pre>
+<p><strong>3. Adicione uma rota</strong> para o Herald no <code>~/.hermes/config.yaml</code>. A URL da rota é
+<code>http://HOST:8644/webhooks/herald</code>. <code>prompt</code> é um template sobre o corpo JSON (<code>{data.title}</code> lê
+<code>data.title</code> do envelope do Herald), <code>deliver</code> escolhe para onde vai a resposta e
+<code>signature: generic</code> restringe a rota a requisições assinadas (HMAC genérico ou Standard Webhooks),
+então um token fixo é rejeitado:</p>
+<pre><code class="language-yaml">platforms:
+  webhook:
+    enabled: true
+    extra:
+      routes:
+        herald:
+          signature: &quot;generic&quot;
+          prompt: &quot;Herald published {data.title} ({data.story_count} stories). Pick the five items that matter most for me, one line each, with links:\n\n{data.markdown}&quot;
+          deliver: &quot;telegram&quot;
+</code></pre>
+<p>A rota usa o <code>WEBHOOK_SECRET</code> como segredo. O Hermes se recusa a iniciar uma rota sem segredo; um
+<code>secret:</code> no nível da rota tem precedência.</p>
+<p><strong>4. Aponte o Herald para a rota.</strong> No <code>.env</code> do Herald:
+<code>HERMES_WEBHOOK_URL=http://127.0.0.1:8644/webhooks/herald</code> e <code>HERMES_WEBHOOK_SECRET</code> (o mesmo
+valor <code>whsec_</code> do <code>WEBHOOK_SECRET</code>). O Hermes rejeita corpos acima de 1 MB, então limite o Herald
+nesse valor também:</p>
+<!-- herald-config -->
+<pre><code class="language-json">{
+  &quot;type&quot;: &quot;webhook&quot;,
+  &quot;enabled&quot;: true,
+  &quot;name&quot;: &quot;hermes&quot;,
+  &quot;languages&quot;: [&quot;en&quot;],
+  &quot;url&quot;: &quot;${HERMES_WEBHOOK_URL}&quot;,
+  &quot;auth&quot;: { &quot;type&quot;: &quot;standard-webhooks&quot;, &quot;secret&quot;: &quot;${HERMES_WEBHOOK_SECRET}&quot; },
+  &quot;events&quot;: [&quot;briefing.published&quot;],
+  &quot;format&quot;: &quot;full&quot;,
+  &quot;max_body_bytes&quot;: 1048576
+}
+</code></pre>
+<p>Um briefing raramente chega perto de 1 MB. Se chegar, o Herald envia no formato <code>markdown</code>
+(<code>{id, type, title, markdown}</code>, cortado entre seções), então os campos <code>{data.*}</code> ficam de fora do
+prompt nessa entrega; o texto está em <code>{markdown}</code>.</p>
+<p>O Hermes confere se o timestamp está dentro de ±5 minutos, então mantenha os dois relógios
+sincronizados (NTP).</p>
+<h2 id="solução-de-problemas"><a class="anchor" href="#solução-de-problemas">Solução de problemas</a></h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Sintoma</th>
+<th>Causa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/reload mcp</code> mostra um erro de conexão</td>
+<td><code>herald-mcp --http</code> não está rodando, a URL não termina em <code>/mcp</code> ou falta o <code>HERALD_MCP_TOKEN</code> no <code>~/.hermes/.env</code></td>
+</tr>
+<tr>
+<td>As ferramentas do Herald não aparecem no chat</td>
+<td>um nome em <code>tools.include</code> está escrito errado, então nada bate</td>
+</tr>
+<tr>
+<td>Relatório da execução: <code>webhook:hermes HTTP 404</code></td>
+<td>o Hermes responde 404 tanto para rota desconhecida quanto para assinatura inválida: confira o nome da rota, se os dois segredos são o mesmo valor <code>whsec_</code> e os dois relógios</td>
+</tr>
+<tr>
+<td><code>HTTP 413</code></td>
+<td>corpo acima do <code>max_body_bytes</code> do Hermes (1 MB por padrão); ponha o mesmo valor no <code>max_body_bytes</code> do Herald</td>
+</tr>
+<tr>
+<td><code>HTTP 429</code></td>
+<td>mais de 30 requisições por minuto na rota; o Herald tenta de novo com backoff</td>
+</tr>
+<tr>
+<td>O agente responde, mas nada chega</td>
+<td>o <code>deliver</code> é <code>log</code> por padrão; aponte-o para o seu canal</td>
+</tr>
+<tr>
+<td>O prompt sai cortado</td>
+<td>limite o prompt aos campos de que você precisa; <code>{__raw__}</code> (o corpo inteiro) é cortado em 4000 caracteres</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>O agente do webhook recebe só um pequeno conjunto padrão de ferramentas (busca na web, extração,
+visão, pedido de esclarecimento), não as ferramentas MCP do Herald; o briefing já vem no payload.</p>
+<h2 id="testes-sem-o-hermes"><a class="anchor" href="#testes-sem-o-hermes">Testes sem o Hermes</a></h2>
+<p>O sink confere assinaturas Standard Webhooks com o mesmo segredo:</p>
+<pre><code class="language-bash">uv run herald dev sink --port 8787 --standard-webhooks-secret &quot;$HERMES_WEBHOOK_SECRET&quot; --out herald-sink
+# HERMES_WEBHOOK_URL=http://127.0.0.1:8787/ in .env
+uv run herald --data-dir /tmp/herald-try run --hours 6
+</code></pre>
+<p>Ele verifica a assinatura (resistente a timing attacks, ±5 minutos), valida o envelope e o salva
+como <code>herald-sink/evt_&lt;id&gt;.json</code>. Um corpo salvo não pode ser reenviado ao Hermes com <code>curl</code>: a
+assinatura cobre o timestamp e expira depois de cinco minutos. Em vez disso, aponte o Herald para o
+Hermes e rode de novo.</p>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/pt-BR/integrations/hermes.md">Editar esta página no GitHub</a></p>
+          <nav class="pager" aria-label="Anterior e próximo"><a class="prev" href="/pt/docs/integrations/claude/" rel="prev"><span>Anterior</span>Claude Desktop e Code</a><a class="next" href="/pt/docs/integrations/n8n/" rel="next"><span>Próximo</span>n8n</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>O Herald é código aberto, sob a licença MIT. © Felipe Bossolani.</p><p>Este site não grava cookies, não tem analytics e não carrega nada de outros servidores.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Código no GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

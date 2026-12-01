@@ -157,7 +157,7 @@ PT = Lang(
     locale="pt_BR",
     sections=("Início", "A história", "Como funciona", "Comece", "Documentação"),
     text={
-        "title": "{h1} · Documentação do Herald",
+        "title": "{h1} · Docs do Herald",
         "index_title": "Documentação do Herald: instalação, canais, fontes, agentes",
         "index_description": (
             "Guias de referência do Herald, o briefing de notícias com IA na sua máquina: "

@@ -19,6 +19,8 @@ LANGUAGES = {
 }
 READMES = [name for name in LANGUAGES if (ROOT / name).exists()]
 TRANSLATIONS = READMES[1:]
+# The guides a README links: the Portuguese one links their translation in docs/pt-BR/.
+DOCS_OF = {"README.pt-BR.md": "docs/pt-BR/"}
 REPO_URL = "https://github.com/felipebossolani/herald"
 GUIDES = [
     "getting-started",
@@ -99,8 +101,15 @@ def test_Should_LinkSameTargetsInSameOrder_When_ReadmesAreCompared(readme):
 
     def doc_links_per_section(path: Path) -> list[list[str]]:
         sections = re.split(r"^## ", prose(path), flags=re.M)[1:]
+        folder = DOCS_OF.get(path.name, "docs/")
         return [
-            [u.split("#")[0] for u in MD_LINK.findall(s) if u.startswith(("docs/", "CONTRIB"))]
+            [
+                "docs/" + u.split("#")[0].removeprefix(folder).removeprefix("docs/")
+                if u.startswith("docs/")
+                else u.split("#")[0]
+                for u in MD_LINK.findall(s)
+                if u.startswith(("docs/", "CONTRIB"))
+            ]
             for s in sections
         ]
 
@@ -146,8 +155,9 @@ def test_Should_LinkOnlyExistingFilesAndAnchors_When_SitePointsAtTheRepository()
 @pytest.mark.parametrize("readme", READMES)
 def test_Should_LinkEveryGuide_When_ReadmesAreRead(readme):
     text = (ROOT / readme).read_text(encoding="utf-8")
+    folder = DOCS_OF.get(readme, "docs/")
     for guide in GUIDES:
-        assert f"](docs/{guide}.md)" in text, f"{readme} does not link docs/{guide}.md"
+        assert f"]({folder}{guide}.md)" in text, f"{readme} does not link {folder}{guide}.md"
 
 
 @pytest.mark.parametrize("readme", READMES)

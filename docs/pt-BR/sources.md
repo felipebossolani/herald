@@ -125,6 +125,10 @@ Depois, valide a entrada:
 uv run herald sources validate --only my-outlet
 ```
 
+O `--only` aceita uma lista separada por vírgulas (`--only my-outlet,other-outlet`) e pode ser
+repetido. Um id que não está no catálogo para o comando com um erro que o nomeia (código de saída
+2) antes de qualquer busca.
+
 O validador faz três coisas:
 - encontra o feed quando só o `site` está preenchido;
 - confere se o feed está no ar e atualizado;
@@ -140,6 +144,11 @@ não tem nenhuma, então a nota que você escreveu numa fonte cujo status se man
 entradas marcadas com `pinned: true` mantêm o status e a nota que vieram de pesquisa (só o
 `checked_at` muda); quando uma fonte fixada volta a validar como `ok`, o comando a lista para você
 revisar a nota e tirar o `pinned` à mão.
+
+Quando um arquivo do catálogo ou o relatório não pode ser gravado, como na imagem Docker publicada,
+em que `/app/sources` é somente leitura, o comando ainda confere e registra cada fonte, imprime
+`results not saved to <file>` (ou `report not saved to <file>`) e sai com 0. Monte a sua própria
+pasta `sources/`, ou rode a partir de um clone, para guardar os resultados.
 
 **Bancos centrais e institutos de estatística sem feed.** Muitos sites oficiais publicam um feed que
 o autodiscovery não encontra: uma página índice de RSS (`/rss-feeds/`, `rss_eng`), canais em inglês

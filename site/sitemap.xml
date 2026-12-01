@@ -272,6 +272,9 @@
   </url>
   <url>
     <loc>https://herald.day/docs/channels/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://herald.day/docs/channels/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/channels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herald.day/docs/channels/"/>
   </url>
   <url>
     <loc>https://herald.day/docs/email/</loc>
@@ -308,24 +311,45 @@
   </url>
   <url>
     <loc>https://herald.day/docs/integrations/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://herald.day/docs/integrations/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/integrations/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herald.day/docs/integrations/"/>
   </url>
   <url>
     <loc>https://herald.day/docs/integrations/claude/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://herald.day/docs/integrations/claude/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/integrations/claude/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herald.day/docs/integrations/claude/"/>
   </url>
   <url>
     <loc>https://herald.day/docs/integrations/hermes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://herald.day/docs/integrations/hermes/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/integrations/hermes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herald.day/docs/integrations/hermes/"/>
   </url>
   <url>
     <loc>https://herald.day/docs/integrations/n8n/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://herald.day/docs/integrations/n8n/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/integrations/n8n/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herald.day/docs/integrations/n8n/"/>
   </url>
   <url>
     <loc>https://herald.day/docs/integrations/openbot/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://herald.day/docs/integrations/openbot/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/integrations/openbot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herald.day/docs/integrations/openbot/"/>
   </url>
   <url>
     <loc>https://herald.day/docs/integrations/openclaw/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://herald.day/docs/integrations/openclaw/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/integrations/openclaw/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herald.day/docs/integrations/openclaw/"/>
   </url>
   <url>
     <loc>https://herald.day/docs/architecture/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://herald.day/docs/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herald.day/docs/architecture/"/>
   </url>
   <url>
     <loc>https://herald.day/docs/privacy/</loc>
@@ -382,6 +406,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://herald.day/docs/scheduling/"/>
   </url>
   <url>
+    <loc>https://herald.day/pt/docs/channels/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://herald.day/docs/channels/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/channels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herald.day/docs/channels/"/>
+  </url>
+  <url>
     <loc>https://herald.day/pt/docs/email/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://herald.day/docs/email/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/email/"/>
@@ -410,6 +440,48 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://herald.day/docs/mcp/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/mcp/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://herald.day/docs/mcp/"/>
+  </url>
+  <url>
+    <loc>https://herald.day/pt/docs/integrations/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://herald.day/docs/integrations/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/integrations/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herald.day/docs/integrations/"/>
+  </url>
+  <url>
+    <loc>https://herald.day/pt/docs/integrations/claude/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://herald.day/docs/integrations/claude/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/integrations/claude/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herald.day/docs/integrations/claude/"/>
+  </url>
+  <url>
+    <loc>https://herald.day/pt/docs/integrations/hermes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://herald.day/docs/integrations/hermes/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/integrations/hermes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herald.day/docs/integrations/hermes/"/>
+  </url>
+  <url>
+    <loc>https://herald.day/pt/docs/integrations/n8n/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://herald.day/docs/integrations/n8n/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/integrations/n8n/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herald.day/docs/integrations/n8n/"/>
+  </url>
+  <url>
+    <loc>https://herald.day/pt/docs/integrations/openbot/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://herald.day/docs/integrations/openbot/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/integrations/openbot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herald.day/docs/integrations/openbot/"/>
+  </url>
+  <url>
+    <loc>https://herald.day/pt/docs/integrations/openclaw/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://herald.day/docs/integrations/openclaw/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/integrations/openclaw/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herald.day/docs/integrations/openclaw/"/>
+  </url>
+  <url>
+    <loc>https://herald.day/pt/docs/architecture/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://herald.day/docs/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/architecture/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herald.day/docs/architecture/"/>
   </url>
   <url>
     <loc>https://herald.day/pt/docs/privacy/</loc>

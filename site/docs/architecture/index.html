@@ -6,6 +6,9 @@
   <title>Herald — Architecture</title>
   <meta name="description" content="Herald builds an AI-curated morning briefing from hundreds of sources: Brazil first, with full US and global coverage. It runs once a day (cron, Docker…">
   <link rel="canonical" href="https://herald.day/docs/architecture/">
+  <link rel="alternate" hreflang="en" href="https://herald.day/docs/architecture/">
+  <link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/architecture/">
+  <link rel="alternate" hreflang="x-default" href="https://herald.day/docs/architecture/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Herald">
   <meta property="og:title" content="Herald — Architecture">
@@ -17,6 +20,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
   <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Herald — Architecture">
   <meta name="twitter:description" content="Herald builds an AI-curated morning briefing from hundreds of sources: Brazil first, with full US and global coverage. It runs once a day (cron, Docker…">
@@ -40,6 +44,7 @@
         <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Language: </span><span class="code" aria-hidden="true">EN</span><span class="name">English</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
         <ul aria-label="Language">
           <li><a href="/docs/architecture/" hreflang="en" lang="en" aria-current="true"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+          <li><a href="/pt/docs/architecture/" hreflang="pt-BR" lang="pt-BR"><span class="name">Português</span><span class="code" aria-hidden="true">PT</span></a></li>
         </ul>
       </details>
     </div>
@@ -767,8 +772,7 @@ empty), author, and <code>meta</code> (engagement, comments count, etc.).</li>
 (default 0.05) keep both and let the LLM score decide (§1.7). No separate
 classification call.</p>
 <p><strong>Categories.</strong> A category is a profile; its front matter <code>category:</code> holds the
-region (<code>brazil</code>, <code>latam</code>, <code>us</code>, <code>europe</code>, <code>apac</code>, <code>mea</code>, <code>canada</code>, <code>global</code>) or <code>topics</code> for subjects followed across regions
-region (<code>brazil</code>, <code>latam</code>, <code>us</code>, <code>europe</code>, <code>apac</code>, <code>oceania</code>, <code>mea</code>, <code>global</code>) or <code>topics</code> for subjects followed across regions
+region (<code>brazil</code>, <code>latam</code>, <code>us</code>, <code>europe</code>, <code>apac</code>, <code>oceania</code>, <code>mea</code>, <code>canada</code>, <code>global</code>) or <code>topics</code> for subjects followed across regions
 (<code>science</code>, <code>health</code>, <code>climate-energy</code>, <code>culture</code>, <code>startups-vc</code>), whose sources mix Brazilian and
 global outlets. The categories a deployment follows
 are <code>profiles.enabled</code> in <code>config.json</code>, written by <code>herald init</code> and
@@ -1239,8 +1243,8 @@ have unit tests named as specifications.</li>
 </ul>
 <hr />
 <h2 id="10-out-of-scope-for-v1"><a class="anchor" href="#10-out-of-scope-for-v1">10. Out of scope for v1</a></h2>
-<p>WhatsApp, X/Twitter, paid data APIs, web UI, multi-tenant subscriptions
-beyond the opt-in email list.</p>
+<p>Unofficial WhatsApp clients (only the official Cloud API is supported), X/Twitter, paid data
+APIs, web UI, multi-tenant subscriptions beyond the opt-in email list.</p>
         </div>
         <footer class="doc-foot">
 <p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/architecture.md">Edit this page on GitHub</a></p>
