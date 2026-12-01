@@ -45,14 +45,17 @@ your real `data/`. More in [`docs/development.md`](docs/development.md).
   (for example, notifiers register with `@register` in `src/herald/notify/`).
 - **Docs move with the code.** The READMEs are the front page and the reference lives in
   `docs/`. When a change affects what a user sees or does (commands, flags, categories, config
-  keys, providers, channels, sources, setup, privacy), update the guide in `docs/` and, if the
-  front page mentions it, `README.md` and every translated README (`README.*.md`), in the same
-  commit. The READMEs stay equivalent: same sections, same order, same examples. The guides are
-  also published at https://herald.day/docs/: after editing `docs/`, run
-  `uv run python scripts/build_docs.py` and commit the regenerated `site/docs/` and
-  `site/sitemap.xml` (a test fails when they are stale).
+  keys, providers, channels, sources, setup, privacy), update the guide in `docs/`, its Brazilian
+  Portuguese translation in `docs/pt-BR/` and, if the front page mentions it, `README.md` and
+  every translated README (`README.*.md`), in the same commit. The READMEs stay equivalent: same
+  sections, same order, same examples; a translated guide keeps the original's headings and code
+  blocks (`tests/test_docs_translation.py`). The guides are also published at
+  https://herald.day/docs/ and https://herald.day/pt/docs/: after editing `docs/`, run
+  `uv run python scripts/build_docs.py` and commit the regenerated `site/docs/`, `site/pt/docs/`
+  and `site/sitemap.xml` (a test fails when they are stale).
 - **Language.** Code, comments, commit messages and docs are in English. Only the translated
-  READMEs (`README.*.md`) and the Portuguese briefing are in other languages.
+  READMEs (`README.*.md`), the Portuguese guides (`docs/pt-BR/`) and the Portuguese briefing are
+  in other languages.
 - **New sources.** Prefer `herald sources add <url>` (it finds the feed and checks robots.txt),
   then `herald sources validate --only <id>` in a container, and regenerate
   `docs/sources-report.md`.

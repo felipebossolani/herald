@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fontes · Documentação do Herald</title>
+  <meta name="description" content="O que o Herald lê, como adicionar uma fonte, os tipos de plugin, as credenciais de API opcionais e como o Herald lida com as fontes que param de funcionar.">
+  <link rel="canonical" href="https://herald.day/pt/docs/sources/">
+  <link rel="alternate" hreflang="en" href="https://herald.day/docs/sources/">
+  <link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/sources/">
+  <link rel="alternate" hreflang="x-default" href="https://herald.day/docs/sources/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Fontes · Documentação do Herald">
+  <meta property="og:description" content="O que o Herald lê, como adicionar uma fonte, os tipos de plugin, as credenciais de API opcionais e como o Herald lida com as fontes que param de funcionar.">
+  <meta property="og:url" content="https://herald.day/pt/docs/sources/">
+  <meta property="og:image" content="https://herald.day/og/pt/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fontes · Documentação do Herald">
+  <meta name="twitter:description" content="O que o Herald lê, como adicionar uma fonte, os tipos de plugin, as credenciais de API opcionais e como o Herald lida com as fontes que param de funcionar.">
+  <meta name="twitter:image" content="https://herald.day/og/pt/docs.png">
+  <meta name="twitter:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/copy.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/pt/"}, {"@type": "ListItem", "position": 2, "name": "Documentação", "item": "https://herald.day/pt/docs/"}, {"@type": "ListItem", "position": 3, "name": "Fontes", "item": "https://herald.day/pt/docs/sources/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentação · Português e inglês · Código aberto</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Idioma: </span><span class="code" aria-hidden="true">PT</span><span class="name">Português</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Idioma">
+          <li><a href="/docs/sources/" hreflang="en" lang="en"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+          <li><a href="/pt/docs/sources/" hreflang="pt-BR" lang="pt-BR" aria-current="true"><span class="name">Português</span><span class="code" aria-hidden="true">PT</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/pt/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Seções">
+      <ul class="sections">
+      <li><a href="/pt/">Início</a></li>
+      <li><a href="/pt/story/">A história</a></li>
+      <li><a href="/pt/how-it-works/">Como funciona</a></li>
+      <li><a href="/pt/get-started/">Comece</a></li>
+      <li><a href="/pt/docs/" aria-current="page">Documentação</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>Todos os guias <span>Fontes</span></summary>
+        <nav aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/docs/channels/" hreflang="en">Canais (em inglês)</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/" aria-current="page">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/docs/integrations/" hreflang="en">Receitas para plataformas de agentes (em inglês)</a></li>
+<li><a href="/docs/integrations/claude/" hreflang="en">Claude Desktop e Code (em inglês)</a></li>
+<li><a href="/docs/integrations/hermes/" hreflang="en">Hermes Agent (em inglês)</a></li>
+<li><a href="/docs/integrations/n8n/" hreflang="en">n8n (em inglês)</a></li>
+<li><a href="/docs/integrations/openbot/" hreflang="en">OpenBot (em inglês)</a></li>
+<li><a href="/docs/integrations/openclaw/" hreflang="en">OpenClaw (em inglês)</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/docs/architecture/" hreflang="en">Arquitetura (em inglês)</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/docs/channels/" hreflang="en">Canais (em inglês)</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/" aria-current="page">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/docs/integrations/" hreflang="en">Receitas para plataformas de agentes (em inglês)</a></li>
+<li><a href="/docs/integrations/claude/" hreflang="en">Claude Desktop e Code (em inglês)</a></li>
+<li><a href="/docs/integrations/hermes/" hreflang="en">Hermes Agent (em inglês)</a></li>
+<li><a href="/docs/integrations/n8n/" hreflang="en">n8n (em inglês)</a></li>
+<li><a href="/docs/integrations/openbot/" hreflang="en">OpenBot (em inglês)</a></li>
+<li><a href="/docs/integrations/openclaw/" hreflang="en">OpenClaw (em inglês)</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/docs/architecture/" hreflang="en">Arquitetura (em inglês)</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Fontes</p>
+<h1 id="fontes">Fontes</h1>
+        </header>
+<nav class="toc" aria-label="Nesta página">
+<p>Nesta página</p>
+<ol>
+<li><a href="#o-catálogo">O catálogo</a></li>
+<li><a href="#como-adicionar-uma-fonte">Como adicionar uma fonte</a></li>
+<li><a href="#fontes-em-qualquer-idioma">Fontes em qualquer idioma</a></li>
+<li><a href="#acompanhe-o-seu-estado">Acompanhe o seu estado</a></li>
+<li><a href="#fontes-que-param-de-funcionar">Fontes que param de funcionar</a></li>
+<li><a href="#plugins-e-opções">Plugins e opções</a></li>
+<li><a href="#credenciais-de-api-opcionais">Credenciais de API opcionais</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>O que o Herald lê, como adicionar uma fonte, os tipos de plugin, as credenciais de API opcionais e
+como o Herald lida com as fontes que param de funcionar.</p>
+<h2 id="o-catálogo"><a class="anchor" href="#o-catálogo">O catálogo</a></h2>
+<p>As fontes ficam em <code>sources/*.yaml</code>, agrupadas por região e tema. O catálogo inclui:</p>
+<ul>
+<li>veículos brasileiros, americanos e europeus (jornais nacionais, emissoras, imprensa de negócios e
+de tecnologia);</li>
+<li>jornais e portais regionais brasileiros de todas as macrorregiões, além das agências de notícias
+dos governos estaduais e dos tribunais estaduais (TJs, TCEs), marcados com o seu <code>state</code>;</li>
+<li>edições em inglês da Ásia-Pacífico, da China, de Hong Kong, do Japão, da Índia, da Coreia, de
+Taiwan, do Sudeste Asiático e da Austrália, além dos bancos centrais da região
+(<code>sources/apac.yaml</code>; veículos com paywall, como Nikkei Asia, SCMP e AFR, entram só com manchete
+e lide);</li>
+<li>Oceania: imprensa nacional e estadual da Austrália, notícias de negócios e da ASX, o RBA e
+comunicados do governo, jornais, emissoras e comunicados do Beehive da Nova Zelândia, e veículos e
+fontes oficiais do Pacífico, de Fiji, Samoa, Tonga e Ilhas Salomão (<code>sources/oceania.yaml</code>; as
+entradas australianas e neozelandesas de <code>sources/apac.yaml</code> também alimentam a região);</li>
+<li>veículos em inglês do Oriente Médio e da África, do Golfo, de Israel, do Irã, da Turquia, do
+Egito, da África do Sul, da Nigéria e do Quênia, imprensa de fintech e de startups e o Banco
+Central do Quênia (<code>sources/mea.yaml</code>; veículos com paywall, como Haaretz e Al-Monitor, entram só
+com manchete e lide);</li>
+<li>Bálcãs Ocidentais, Grécia e Chipre: imprensa nacional em grego, sérvio, bósnio, macedônio e
+albanês, veículos em inglês, imprensa de negócios e os feeds oficiais que existem (banco central,
+instituto de estatística, governo) de Sérvia, Bósnia e Herzegovina, Montenegro, Macedônia do
+Norte, Albânia, Kosovo, Grécia e Chipre, direcionados aos perfis <code>eu-*</code>
+(<code>sources/europe-southeast.yaml</code>; Kathimerini e Phileleftheros entram só com manchete e lide);</li>
+<li>imprensa nacional e regional da Espanha, de Portugal, de Andorra, da Irlanda e do Reino Unido (em
+espanhol, catalão, português europeu e inglês), além do ONS, da FCA, do HM Treasury, do GOV.UK e
+do governo português (<code>sources/europe-iberia-uk.yaml</code>; veículos com paywall, como New Statesman,
+entram só com manchete e lide);</li>
+<li>imprensa em francês, italiano, alemão e holandês, bancos centrais, institutos de estatística e
+comunicados de governo da França, Bélgica, Luxemburgo, Suíça, Mônaco, Itália, Malta, San Marino e
+Vaticano (<code>sources/europe-fr-it.yaml</code>; veículos com paywall, como Le Temps, Corriere della Sera e
+Tages-Anzeiger, entram só com manchete e lide);</li>
+<li>imprensa nacional, veículos de negócios, bancos centrais e institutos de estatística da Europa
+Central e do Leste, de Polônia, Tchéquia, Eslováquia, Hungria, Romênia, Bulgária, Eslovênia,
+Croácia, Ucrânia e Moldávia, além de veículos bielorrussos independentes no exílio, cada um no
+próprio idioma (<code>sources/europe-central-east.yaml</code>, direcionados aos perfis <code>eu-*</code>);</li>
+<li>veículos nórdicos e bálticos da Dinamarca, Suécia, Noruega, Finlândia, Islândia, Estônia, Letônia
+e Lituânia nas línguas locais, além de edições em inglês, com bancos centrais e institutos de
+estatística onde existe feed (<code>sources/europe-nordic-baltic.yaml</code>, direcionados aos perfis
+<code>eu-*</code>; jornais com paywall, como Dagens Nyheter, Aftenposten e Helsingin Sanomat, entram só com
+manchete e lide);</li>
+<li>imprensa em alemão e holandês da Alemanha, Áustria, Liechtenstein e Países Baixos, além do
+Bundesbank, do DNB, do CBS, da FMA Austria e de comunicados de governo
+(<code>sources/europe-de-nl.yaml</code>; veículos com paywall, como manager magazin, Die Presse e De
+Telegraaf, entram só com manchete e lide);</li>
+<li>veículos canadenses em inglês e francês: jornais e emissoras nacionais, os grandes do Quebec e
+das províncias, imprensa de negócios e de tecnologia, além do Bank of Canada, do Statistics Canada
+e de comunicados dos governos federal e provinciais (<code>sources/canada.yaml</code>; veículos com paywall,
+como The Globe and Mail e Le Devoir, entram só com manchete e lide);</li>
+<li>imprensa regional de tecnologia e startups: veículos nacionais de tecnologia da Europa nas línguas
+locais e veículos de tecnologia e startups da América Latina, do Canadá, da Austrália e da Nova
+Zelândia, direcionados aos perfis de tecnologia e de startups, e a imprensa de startups
+australiana e neozelandesa também a <code>oceania-economy</code> (<code>sources/tech-regional.yaml</code>;
+InnovationAus entra só com manchete e lide);</li>
+<li>dados oficiais de bancos centrais, institutos de estatística e reguladores;</li>
+<li>jornais de referência, imprensa econômica, bancos centrais e institutos de estatística da América
+Latina, de Argentina, México, Chile, Colômbia, Peru e Uruguai, além de veículos regionais
+(<code>sources/latam.yaml</code>);</li>
+<li>mais veículos e fontes oficiais do México, além de imprensa nacional e fontes oficiais da América
+Central (Guatemala, Belize, Honduras, El Salvador, Nicarágua, Costa Rica, Panamá) e do Caribe
+(Cuba, República Dominicana, Porto Rico, Jamaica, Haiti, Trinidad e Tobago), direcionados aos
+perfis <code>latam-*</code> (<code>sources/latam-central.yaml</code>);</li>
+<li>o resto da América do Sul: Venezuela, Equador, Bolívia, Paraguai, Guiana (em inglês) e Suriname
+(em holandês), com mais veículos argentinos, chilenos, colombianos, peruanos e uruguaios e as
+fontes oficiais que publicam feed, direcionados aos perfis <code>latam-*</code>
+(<code>sources/latam-south.yaml</code>);</li>
+<li>veículos de esporte do Brasil, dos EUA e da Europa (<code>sources/sports.yaml</code>), além de América
+Latina, Canadá, Austrália e Nova Zelândia, ligas nacionais europeias, tênis, ciclismo e
+automobilismo (<code>sources/sports-world.yaml</code>);</li>
+<li>veículos de ciência, saúde, clima e energia, cultura e startups/VC, brasileiros e globais
+(<code>sources/topics.yaml</code>);</li>
+<li>comunidades.</li>
+</ul>
+<p>O status atual de cada fonte está em <a href="/docs/sources-report/"><code>docs/sources-report.md</code></a>.</p>
+<h2 id="como-adicionar-uma-fonte"><a class="anchor" href="#como-adicionar-uma-fonte">Como adicionar uma fonte</a></h2>
+<p><strong>O jeito rápido: passe o site para o Herald.</strong></p>
+<pre><code class="language-bash">uv run herald sources add https://www.nexojornal.com.br https://example.com/feed/
+</code></pre>
+<p>Para cada URL, o Herald:</p>
+<ol>
+<li>encontra o feed (a própria URL, o autodiscovery de RSS da página e, depois, caminhos comuns como
+<code>/feed</code>);</li>
+<li>confere o robots.txt e recusa fontes que não permitem o acesso ou que já estão no catálogo;</li>
+<li>lê as manchetes mais recentes.</li>
+</ol>
+<p>Em seguida, o provedor de IA configurado (<code>ai.scoring</code>) propõe:</p>
+<ul>
+<li>o nome e o país;</li>
+<li>o <code>tier</code>;</li>
+<li>o <code>paywall</code>;</li>
+<li>o <code>route</code> (só ids de categorias que existem; senão, <code>auto</code>);</li>
+<li>o arquivo do catálogo.</li>
+</ul>
+<p>Você vê a entrada e confirma antes que ela seja acrescentada. <code>--yes</code> pula a pergunta e <code>--file</code>
+escolhe o arquivo do catálogo. Sem provedor de IA, a entrada recebe valores padrão tirados do feed,
+para você editar à mão. Uma sugestão de <code>paywall: true</code> vem com uma nota pedindo que você confira.</p>
+<p><strong>À mão:</strong> ponha uma entrada no arquivo que fizer mais sentido:</p>
+<pre><code class="language-yaml">- id: my-outlet
+  name: My Outlet
+  site: https://myoutlet.com.br
+  type: rss
+  feed_url: https://myoutlet.com.br/feed/   # optional: the validator can discover it from `site`
+  status: unchecked
+  tier: 2                       # 1 always fetched, 2 capped harder, 3 disabled by default
+  paywall: false                # true: headline + lede + metadata only, never the article page
+  lang: pt-BR
+  state: RS                     # optional: Brazilian UF, for `sources.states`
+  route: [br-markets, br-economy]   # fixed profile, list of candidates, or &quot;auto&quot;
+</code></pre>
+<p>Depois, valide a entrada:</p>
+<pre><code class="language-bash">uv run herald sources validate --only my-outlet
+</code></pre>
+<p>O validador faz três coisas:</p>
+<ul>
+<li>encontra o feed quando só o <code>site</code> está preenchido;</li>
+<li>confere se o feed está no ar e atualizado;</li>
+<li>grava o <code>status</code> (<code>ok</code>, <code>no_feed</code>, <code>dead</code>, <code>scrape_needed</code>, <code>blocked</code>, <code>unchecked</code>) e atualiza o
+<code>docs/sources-report.md</code>.</li>
+</ul>
+<p>Só as fontes <code>ok</code> e <code>unchecked</code> dentro de <code>sources.max_tier</code> são buscadas.</p>
+<p>Os resultados são gravados no próprio arquivo: só mudam os campos que pertencem ao validador
+(<code>status</code>, <code>feed_url</code>, <code>checked_at</code>, <code>last_item_at</code> e a <code>note</code> dele), e comentários, ordem das chaves
+e aspas ficam como você escreveu. A <code>note</code> só é substituída quando o status muda ou quando a entrada
+não tem nenhuma, então a nota que você escreveu numa fonte cujo status se mantém é preservada. As
+entradas marcadas com <code>pinned: true</code> mantêm o status e a nota que vieram de pesquisa (só o
+<code>checked_at</code> muda); quando uma fonte fixada volta a validar como <code>ok</code>, o comando a lista para você
+revisar a nota e tirar o <code>pinned</code> à mão.</p>
+<p><strong>Bancos centrais e institutos de estatística sem feed.</strong> Muitos sites oficiais publicam um feed que
+o autodiscovery não encontra: uma página índice de RSS (<code>/rss-feeds/</code>, <code>rss_eng</code>), canais em inglês
+ou um canal de comunicados à imprensa. Confira esses primeiro; Norges Bank, CNB, GUS, KSH, INE
+Portugal e Statistics Iceland foram encontrados assim. Os demais ficam como <code>scrape_needed</code> ou
+<code>no_feed</code>, com uma nota. O Herald não faz scraping deles por padrão: as decisões de juros de um
+banco central chegam mesmo assim à seção Agenda do briefing pela agenda <code>central_banks</code> (os bancos
+nacionais da zona do euro, pela <code>ecb</code>), e os institutos que têm um iCalendar oficial chegam a ela
+pelos próprios provedores de agenda (veja <a href="/pt/docs/configuration/#ajustando-o-conte%C3%BAdo">Configuração</a>).</p>
+<h2 id="fontes-em-qualquer-idioma"><a class="anchor" href="#fontes-em-qualquer-idioma">Fontes em qualquer idioma</a></h2>
+<p>Uma fonte pode estar em qualquer idioma: defina o <code>lang</code> dela (<code>es</code>, <code>fr</code>, <code>de</code>, <code>pl</code>, <code>sv</code>, ...) e
+o briefing continua sendo escrito nos idiomas de <code>output.languages</code>. Nada no pipeline a rebaixa por
+não estar em português ou em inglês:</p>
+<ul>
+<li>o modelo de embeddings padrão é multilíngue, então o pré-filtro associa o item a uma categoria
+pelo significado; as palavras-chave da categoria só dão impulso a itens nos idiomas em que foram
+escritas (<code>keyword_languages</code> no front matter do perfil), e não bater com elas não conta contra
+os outros idiomas;</li>
+<li>a mesma notícia em dois idiomas cai no mesmo grupo quando as manchetes são traduções próximas, com
+os mesmos nomes ou números, e a etapa de fusão por LLM junta coberturas entre idiomas mais
+distantes;</li>
+<li>o prompt da nota julga o que o item relata, nunca o idioma dele.</li>
+</ul>
+<p>Sem embeddings (<code>embeddings.provider: &quot;none&quot;</code>), só as palavras-chave direcionam os itens, então dê
+um <code>route</code> fixo a uma fonte em língua estrangeira.</p>
+<h2 id="acompanhe-o-seu-estado"><a class="anchor" href="#acompanhe-o-seu-estado">Acompanhe o seu estado</a></h2>
+<p>As fontes regionais e estaduais têm uma tag <code>state</code> (uma UF, como <code>RS</code>). Defina <code>sources.states</code> no
+config.json, por exemplo <code>&quot;states&quot;: [&quot;RS&quot;, &quot;SC&quot;]</code>, e o Herald busca as fontes marcadas desses
+estados (incluindo os portais locais de tier 3) e pula as fontes marcadas de todos os outros
+estados. Fontes sem a tag não são afetadas. O padrão, <code>[]</code>, mantém todos os estados dentro de
+<code>max_tier</code>.</p>
+<h2 id="fontes-que-param-de-funcionar"><a class="anchor" href="#fontes-que-param-de-funcionar">Fontes que param de funcionar</a></h2>
+<p>Alguns feeds falham de vez em quando (limites de acesso, timeouts); isso é ruído. O
+<code>herald sources health</code> lê o resultado de cada fonte nas últimas execuções e as separa em
+saudáveis, instáveis (alguns erros), silenciosas (nunca trouxeram nenhum item) e mortas (erro em
+cada uma das últimas 5 execuções). O relatório da execução cita as fontes mortas numa linha
+<code>health</code>. <code>--apply</code> as marca como <code>dead</code> no catálogo, para que deixem de ser buscadas; as entradas
+fixadas ficam como estão, e o <code>herald sources validate</code> traz uma fonte de volta quando ela voltar a
+funcionar.</p>
+<h2 id="plugins-e-opções"><a class="anchor" href="#plugins-e-opções">Plugins e opções</a></h2>
+<p><strong>Opções úteis de RSS</strong> (em <code>options:</code>):</p>
+<ul>
+<li><code>feeds</code>: URLs de feeds extras da mesma fonte;</li>
+<li><code>timezone</code>: para datas sem indicação de fuso;</li>
+<li><code>allow_undated</code>: para feeds cujos itens não têm data.</li>
+</ul>
+<p><strong>Sites sem feed</strong> usam <code>html_list</code> com seletores CSS:</p>
+<pre><code class="language-yaml">  type: html_list
+  options:
+    list_url: https://portal.febraban.org.br/
+    item: article.fbr-card
+    title: .fbr-card__title
+    date: time.fbr-card__date
+    date_format: '%d/%m/%Y'
+</code></pre>
+<p><strong>Tipos de plugin:</strong></p>
+<ul>
+<li>Feeds e páginas: <code>rss</code> (com extração do texto completo nas fontes sem paywall), <code>html_list</code>.</li>
+<li>Comunidades: <code>hackernews</code>, <code>lobsters</code>, <code>reddit</code> (API OAuth oficial), <code>github_trending</code>,
+<code>github_releases</code>, <code>google_news</code>, <code>gdelt</code>.</li>
+<li>Dados oficiais: <code>bcb_focus</code>, <code>bcb_sgs</code>, <code>bcb_copom</code>, <code>bcb_normativos</code>, <code>ibge_releases</code>,
+<code>camara</code>, <code>senado</code>, <code>cvm_filings</code>, <code>sec_edgar</code>, <code>fred</code>, <code>federal_register</code>, <code>congress</code>.</li>
+</ul>
+<p>O Herald respeita o robots.txt e os limites de acesso em cada redirecionamento e envia um
+User-Agent descritivo. Nunca passa de um paywall. Fontes que recusam acesso automatizado são
+marcadas como <code>blocked</code> e deixadas de lado.</p>
+<h2 id="credenciais-de-api-opcionais"><a class="anchor" href="#credenciais-de-api-opcionais">Credenciais de API opcionais</a></h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Variável</th>
+<th>O que libera</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FRED_API_KEY</code></td>
+<td>Séries do FRED, além das datas de divulgação do BLS/BEA na seção Agenda</td>
+</tr>
+<tr>
+<td><code>CONGRESS_API_KEY</code></td>
+<td>Projetos de lei do Congresso dos EUA</td>
+</tr>
+<tr>
+<td><code>SEC_USER_AGENT</code></td>
+<td>Formulários 8-K da SEC (precisa conter os seus dados de contato, como a SEC exige)</td>
+</tr>
+<tr>
+<td><code>REDDIT_CLIENT_ID</code>, <code>REDDIT_CLIENT_SECRET</code></td>
+<td>Reddit pela API oficial</td>
+</tr>
+<tr>
+<td><code>GITHUB_TOKEN</code></td>
+<td>Limites de acesso maiores na API do GitHub</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Sem elas, as fontes afetadas são puladas e aparecem no relatório como <code>skipped</code>.</p>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/pt-BR/sources.md">Editar esta página no GitHub</a></p>
+          <nav class="pager" aria-label="Anterior e próximo"><a class="prev" href="/pt/docs/matrix/" rel="prev"><span>Anterior</span>Matrix: teste ponta a ponta</a><a class="next" href="/pt/docs/mcp/" rel="next"><span>Próximo</span>Servidor MCP</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>O Herald é código aberto, sob a licença MIT. © Felipe Bossolani.</p><p>Este site não grava cookies, não tem analytics e não carrega nada de outros servidores.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Código no GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

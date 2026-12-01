@@ -6,6 +6,9 @@
   <title>Development · Herald docs</title>
   <meta name="description" content="How to run the tests, the local end-to-end harness and how to extend Herald. The contribution rules are in CONTRIBUTING.md; the release steps are in…">
   <link rel="canonical" href="https://herald.day/docs/development/">
+  <link rel="alternate" hreflang="en" href="https://herald.day/docs/development/">
+  <link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/development/">
+  <link rel="alternate" hreflang="x-default" href="https://herald.day/docs/development/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Herald">
   <meta property="og:title" content="Development · Herald docs">
@@ -17,6 +20,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Herald logo with the headline “Herald documentation” and the line “Every guide to install, configure and extend Herald.”">
   <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Development · Herald docs">
   <meta name="twitter:description" content="How to run the tests, the local end-to-end harness and how to extend Herald. The contribution rules are in CONTRIBUTING.md; the release steps are in…">
@@ -35,11 +39,12 @@
   <a class="skip" href="#main">Skip to content</a>
   <div class="wrap">
     <div class="topline">
-      <span class="edition">Documentation · English only · Open source</span>
+      <span class="edition">Documentation · English and Portuguese · Open source</span>
       <details class="lang">
         <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Language: </span><span class="code" aria-hidden="true">EN</span><span class="name">English</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
         <ul aria-label="Language">
           <li><a href="/docs/development/" hreflang="en" lang="en" aria-current="true"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+          <li><a href="/pt/docs/development/" hreflang="pt-BR" lang="pt-BR"><span class="name">Português</span><span class="code" aria-hidden="true">PT</span></a></li>
         </ul>
       </details>
     </div>
@@ -207,28 +212,38 @@ six-language briefing and checks every request against the vendor contract in
 <code>tests/contracts/</code> and its size limits. What each connector has, and the live checks that need
 real accounts, are in <a href="/docs/release-checklist/"><code>docs/release-checklist.md</code></a>.</p>
 <h2 id="the-docs-site"><a class="anchor" href="#the-docs-site">The docs site</a></h2>
-<p>https://herald.day/docs/ publishes the guides in <code>docs/</code> (English only). The Markdown stays the
+<p>https://herald.day/docs/ publishes the guides in <code>docs/</code>, and https://herald.day/pt/docs/ their
+Brazilian Portuguese translation in <code>docs/pt-BR/</code> (same file names). The Markdown stays the
 source of truth; <code>scripts/build_docs.py</code> renders every <code>docs/**/*.md</code> to
-<code>site/docs/&lt;slug&gt;/index.html</code> (<code>docs/integrations/README.md</code> becomes <code>/docs/integrations/</code>) with
-the site's header, footer and <code>style.css</code>, plus the <code>/docs/</code> index and the docs entries of
-<code>site/sitemap.xml</code>:</p>
+<code>site/docs/&lt;slug&gt;/index.html</code> (<code>docs/integrations/README.md</code> becomes <code>/docs/integrations/</code>) and
+every <code>docs/pt-BR/**/*.md</code> to <code>site/pt/docs/&lt;slug&gt;/index.html</code>, with the site's header, footer
+and <code>style.css</code>, plus a <code>/docs/</code> index per language and the docs entries of <code>site/sitemap.xml</code>:</p>
 <pre><code class="language-bash">uv run python scripts/build_docs.py    # after any change under docs/; commit site/ with it
 </code></pre>
 <ul>
 <li><strong>Renderer:</strong> markdown-it-py (CommonMark plus tables), in the <code>docs</code> dependency group, so
 it is never installed in the runtime image. Raw HTML in the Markdown passes through.</li>
 <li><strong>Navigation:</strong> the <code>NAV</code> list in the script sets the sidebar groups, labels and the
-previous/next order. A new guide must be added there, or the build stops and says so.</li>
-<li><strong>Links:</strong> <code>configuration.md#x</code> becomes <code>/docs/configuration/#x</code>; links to other repository
-files go to GitHub; brand images use the published <code>/brand/</code> assets; other images under
-<code>docs/</code> are copied next to the pages. A broken relative link stops the build. Heading ids
-follow GitHub's slugs, so the same <code>#fragment</code> works on both.</li>
+previous/next order. A new guide must be added there, or the build stops and says so. The
+Portuguese labels and page chrome are in the script's <code>PT</code> language entry.</li>
+<li><strong>Translation:</strong> a change to a guide updates its <code>docs/pt-BR/</code> copy in the same commit. The
+translation keeps the headings (same levels, same order) and every code block byte for byte;
+links between guides stay relative and use the Portuguese headings' anchors, links that leave
+<code>docs/</code> take one more <code>../</code>, and the README is <code>README.pt-BR.md</code>.
+<code>tests/test_docs_translation.py</code> fails when a guide has no translation or the pair drifts
+apart. The generated sources report stays English only: the Portuguese sidebar links the
+English page, marked &quot;(em inglês)&quot;, as it would any guide not translated yet.</li>
+<li><strong>Links:</strong> <code>configuration.md#x</code> becomes <code>/docs/configuration/#x</code> (<code>/pt/docs/configuration/#x</code>
+from <code>docs/pt-BR/</code>); links to other repository files go to GitHub; brand images use the
+published <code>/brand/</code> assets; other images under <code>docs/</code> are copied next to the pages. A broken
+relative link stops the build. Heading ids follow GitHub's slugs, so the same <code>#fragment</code>
+works on both.</li>
 <li><strong>Metadata:</strong> the title is the guide's <code>#</code> heading, the description its opening paragraphs
 (shortened to 155 characters), or a <code>&lt;!-- description: ... --&gt;</code> comment when those do not
 summarize the guide (the integration recipes open with a status line). Each page has a
-canonical URL, Open Graph and Twitter tags pointing at the shared docs card
-(<code>site/og/en/docs.png</code>, made by <code>scripts/og-cards.sh</code> from the <code>/docs/</code> index) and
-BreadcrumbList JSON-LD.</li>
+canonical URL, hreflang alternates between a guide and its translation, Open Graph and Twitter
+tags pointing at its language's docs card (<code>site/og/en/docs.png</code> or <code>site/og/pt/docs.png</code>, made
+by <code>scripts/og-cards.sh</code> from each <code>/docs/</code> index) and BreadcrumbList JSON-LD.</li>
 <li><strong>No client JavaScript</strong> besides <code>copy.js</code> on pages with code blocks. On small screens the
 guide list is a <code>&lt;details&gt;</code> menu.</li>
 </ul>

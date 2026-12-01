@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrega e entregabilidade do email · Documentação do Herald</title>
+  <meta name="description" content="Como fazer o email do Herald chegar à caixa de entrada em vez da pasta de spam. O notifier em si está descrito em Canais: assinantes por email; as regras…">
+  <link rel="canonical" href="https://herald.day/pt/docs/email/">
+  <link rel="alternate" hreflang="en" href="https://herald.day/docs/email/">
+  <link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/email/">
+  <link rel="alternate" hreflang="x-default" href="https://herald.day/docs/email/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Entrega e entregabilidade do email · Documentação do Herald">
+  <meta property="og:description" content="Como fazer o email do Herald chegar à caixa de entrada em vez da pasta de spam. O notifier em si está descrito em Canais: assinantes por email; as regras…">
+  <meta property="og:url" content="https://herald.day/pt/docs/email/">
+  <meta property="og:image" content="https://herald.day/og/pt/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Entrega e entregabilidade do email · Documentação do Herald">
+  <meta name="twitter:description" content="Como fazer o email do Herald chegar à caixa de entrada em vez da pasta de spam. O notifier em si está descrito em Canais: assinantes por email; as regras…">
+  <meta name="twitter:image" content="https://herald.day/og/pt/docs.png">
+  <meta name="twitter:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/copy.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/pt/"}, {"@type": "ListItem", "position": 2, "name": "Documentação", "item": "https://herald.day/pt/docs/"}, {"@type": "ListItem", "position": 3, "name": "Entregabilidade de email", "item": "https://herald.day/pt/docs/email/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentação · Português e inglês · Código aberto</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Idioma: </span><span class="code" aria-hidden="true">PT</span><span class="name">Português</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Idioma">
+          <li><a href="/docs/email/" hreflang="en" lang="en"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+          <li><a href="/pt/docs/email/" hreflang="pt-BR" lang="pt-BR" aria-current="true"><span class="name">Português</span><span class="code" aria-hidden="true">PT</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/pt/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Seções">
+      <ul class="sections">
+      <li><a href="/pt/">Início</a></li>
+      <li><a href="/pt/story/">A história</a></li>
+      <li><a href="/pt/how-it-works/">Como funciona</a></li>
+      <li><a href="/pt/get-started/">Comece</a></li>
+      <li><a href="/pt/docs/" aria-current="page">Documentação</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>Todos os guias <span>Entregabilidade de email</span></summary>
+        <nav aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/docs/channels/" hreflang="en">Canais (em inglês)</a></li>
+<li><a href="/pt/docs/email/" aria-current="page">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/docs/integrations/" hreflang="en">Receitas para plataformas de agentes (em inglês)</a></li>
+<li><a href="/docs/integrations/claude/" hreflang="en">Claude Desktop e Code (em inglês)</a></li>
+<li><a href="/docs/integrations/hermes/" hreflang="en">Hermes Agent (em inglês)</a></li>
+<li><a href="/docs/integrations/n8n/" hreflang="en">n8n (em inglês)</a></li>
+<li><a href="/docs/integrations/openbot/" hreflang="en">OpenBot (em inglês)</a></li>
+<li><a href="/docs/integrations/openclaw/" hreflang="en">OpenClaw (em inglês)</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/docs/architecture/" hreflang="en">Arquitetura (em inglês)</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/docs/channels/" hreflang="en">Canais (em inglês)</a></li>
+<li><a href="/pt/docs/email/" aria-current="page">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/docs/integrations/" hreflang="en">Receitas para plataformas de agentes (em inglês)</a></li>
+<li><a href="/docs/integrations/claude/" hreflang="en">Claude Desktop e Code (em inglês)</a></li>
+<li><a href="/docs/integrations/hermes/" hreflang="en">Hermes Agent (em inglês)</a></li>
+<li><a href="/docs/integrations/n8n/" hreflang="en">n8n (em inglês)</a></li>
+<li><a href="/docs/integrations/openbot/" hreflang="en">OpenBot (em inglês)</a></li>
+<li><a href="/docs/integrations/openclaw/" hreflang="en">OpenClaw (em inglês)</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/docs/architecture/" hreflang="en">Arquitetura (em inglês)</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Entrega</p>
+<h1 id="entrega-e-entregabilidade-do-email">Entrega e entregabilidade do email</h1>
+        </header>
+<nav class="toc" aria-label="Nesta página">
+<p>Nesta página</p>
+<ol>
+<li><a href="#escolha-um-domínio-de-envio">Escolha um domínio de envio</a></li>
+<li><a href="#spf-dkim-e-dmarc">SPF, DKIM e DMARC</a></li>
+<li><a href="#checklist-de-entregabilidade">Checklist de entregabilidade</a></li>
+<li><a href="#o-que-o-template-faz-por-você">O que o template faz por você</a></li>
+<li><a href="#teste-localmente-com-o-mailpit">Teste localmente com o Mailpit</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>Como fazer o email do Herald chegar à caixa de entrada em vez da pasta de spam. O notifier em si
+está descrito em <a href="/docs/channels/#email-subscribers">Canais: assinantes por email</a>; as regras de
+consentimento e retenção estão em <a href="/pt/docs/privacy/"><code>privacy.md</code></a>.</p>
+<h2 id="escolha-um-domínio-de-envio"><a class="anchor" href="#escolha-um-domínio-de-envio">Escolha um domínio de envio</a></h2>
+<p>Envie de um domínio que você controla, nunca de uma caixa de email gratuita (<code>@gmail.com</code>,
+<code>@outlook.com</code>): esses domínios publicam políticas DMARC rígidas, então um email &quot;de&quot; um deles
+enviado pelos servidores de qualquer outra pessoa é rejeitado. Um subdomínio como
+<code>news.example.com</code> mantém a reputação do briefing separada do seu email pessoal ou da empresa.</p>
+<h2 id="spf-dkim-e-dmarc"><a class="anchor" href="#spf-dkim-e-dmarc">SPF, DKIM e DMARC</a></h2>
+<p>O Gmail e o Yahoo exigem os três de quem envia em massa (desde fevereiro de 2024), e os outros
+provedores dão muito peso a eles. O seu provedor (Resend, o seu serviço SMTP) mostra os valores
+exatos a publicar depois que você adiciona o domínio; o formato é este:</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Registro</th>
+<th>Nome</th>
+<th>Tipo</th>
+<th>Valor (exemplo)</th>
+<th>O que ele prova</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SPF</td>
+<td><code>news.example.com</code> (ou o subdomínio de bounce do provedor, por exemplo <code>send.news.example.com</code>)</td>
+<td>TXT</td>
+<td><code>v=spf1 include:&lt;provider's SPF domain&gt; ~all</code></td>
+<td>O servidor tem permissão para enviar pelo domínio</td>
+</tr>
+<tr>
+<td>DKIM</td>
+<td><code>&lt;selector&gt;._domainkey.news.example.com</code></td>
+<td>TXT ou CNAME</td>
+<td>a chave pública do provedor</td>
+<td>A mensagem foi assinada pelo domínio e não foi alterada</td>
+</tr>
+<tr>
+<td>DMARC</td>
+<td><code>_dmarc.news.example.com</code></td>
+<td>TXT</td>
+<td><code>v=DMARC1; p=none; rua=mailto:dmarc@example.com; adkim=r; aspf=r</code></td>
+<td>O que os servidores de destino fazem quando SPF/DKIM falham, e para onde mandar os relatórios</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Um registro SPF por nome.</strong> Se o domínio já tem um, acrescente o novo <code>include:</code> a ele;
+dois registros <code>v=spf1</code> invalidam os dois. O SPF permite no máximo 10 consultas de DNS.</li>
+<li><strong>Alinhamento do DMARC.</strong> O DMARC passa quando o SPF ou o DKIM passa <em>para o domínio do <code>From</code></em>.
+Com o Resend e a maioria dos provedores por API, o DKIM é assinado com o seu domínio, então o que
+conta é o alinhamento do DKIM.</li>
+<li><strong>Aperte o DMARC aos poucos.</strong> Comece com <code>p=none</code> e leia os relatórios agregados (<code>rua</code>) por
+umas duas semanas; quando só os seus remetentes aparecerem, passe para <code>p=quarantine</code> e depois
+para <code>p=reject</code>.</li>
+<li>Confira os registros com <code>dig TXT _dmarc.news.example.com +short</code> (e o mesmo para os nomes do SPF
+e do DKIM), ou na página de verificação de domínio do provedor.</li>
+</ul>
+<h2 id="checklist-de-entregabilidade"><a class="anchor" href="#checklist-de-entregabilidade">Checklist de entregabilidade</a></h2>
+<ul>
+<li>[ ] O <code>from</code> usa o seu próprio (sub)domínio, e SPF, DKIM e DMARC passam para ele.</li>
+<li>[ ] O DNS reverso (PTR) bate com o host de envio, se você roda o seu próprio servidor SMTP.</li>
+<li>[ ] <code>unsubscribe_base_url</code> é um endpoint <code>https://</code> que você mantém, que aceita tanto <code>GET</code> (o
+link do rodapé) quanto <code>POST</code> com <code>List-Unsubscribe=One-Click</code> (o botão que o Gmail e o
+Yahoo mostram, RFC 8058), e chama <code>herald subscribers unsubscribe &lt;token&gt;</code>. Sem ele, o Herald
+recorre a um cancelamento de inscrição por <code>mailto:</code>, que os grandes provedores aceitam, mas
+pontuam pior.</li>
+<li>[ ] <code>privacy_url</code> aponta para o seu aviso de privacidade publicado.</li>
+<li>[ ] Só endereços com confirmação dupla (o Herald exige isso): nunca importe uma lista comprada ou
+raspada da web.</li>
+<li>[ ] Endereços que deram bounce continuam inativos (o Herald os marca nas recusas permanentes);
+com o Resend, confira também no painel os bounces assíncronos e as reclamações, e remova
+esses endereços com <code>herald subscribers unsubscribe</code>.</li>
+<li>[ ] Taxa de reclamação de spam abaixo de 0,3% (o limite do Gmail; mire em menos de 0,1%).
+Acompanhe no <a href="https://postmaster.google.com/">Google Postmaster Tools</a>.</li>
+<li>[ ] Aqueça um domínio novo: algumas dezenas de destinatários nos primeiros dias, depois aumente.</li>
+<li>[ ] Envie num horário fixo todo dia; picos repentinos parecem spam.</li>
+<li>[ ] Teste antes de entrar no ar: envie para o <a href="https://www.mail-tester.com/">mail-tester.com</a> e
+para as suas próprias contas do Gmail, do Outlook e do Apple Mail, no modo claro e no escuro.</li>
+</ul>
+<h2 id="o-que-o-template-faz-por-você"><a class="anchor" href="#o-que-o-template-faz-por-você">O que o template faz por você</a></h2>
+<ul>
+<li>Layout em tabela com estilos inline, uma coluna de 600 px e um wrapper para o Outlook (MSO); sem
+scripts, sem web fonts, sem pixels de rastreamento, sem rastreamento de cliques.</li>
+<li>Paletas clara e escura da marca (<code>prefers-color-scheme</code> e o modo escuro do Outlook.com); os
+clientes que invertem as cores por conta própria ainda mantêm um contraste legível.</li>
+<li>Um preheader oculto com as primeiras manchetes, para que a prévia na caixa de entrada seja útil.</li>
+<li>Uma alternativa em texto puro (links como <code>label (url)</code>).</li>
+<li>O HTML fica abaixo do limite de corte de 102 KB do Gmail, a partir do qual o Gmail esconde o
+resto da mensagem e o link de cancelamento de inscrição. Um briefing longo demais para isso
+(cerca de 50 notícias) mostra tantas seções inteiras quanto couberem, depois um aviso e, com
+<code>site.enabled</code> e <code>site.base_url</code>, um link para a página do briefing completo. A parte em texto
+puro sempre traz o briefing inteiro.</li>
+<li>O logo é um PNG (o Gmail não mostra SVG): <code>logo_url</code>, ou <code>email-logo.png</code> /
+<code>email-logo-dark.png</code>, que o site estático grava junto aos briefings quando <code>site.enabled</code> e
+<code>site.base_url</code> estão definidos. Sem nenhum dos dois, o nome aparece em texto.</li>
+</ul>
+<h2 id="teste-localmente-com-o-mailpit"><a class="anchor" href="#teste-localmente-com-o-mailpit">Teste localmente com o Mailpit</a></h2>
+<p>O <a href="https://mailpit.axllent.org/">Mailpit</a> é um servidor SMTP local com uma caixa de entrada na web,
+útil para ver o email antes de mandá-lo para alguém. É uma verificação manual, fora da suíte de
+testes e do CI; o <code>scripts/e2e-local.sh email</code> faz isso automaticamente (veja
+<a href="/pt/docs/release-checklist/">release-checklist.md</a>).</p>
+<pre><code class="language-bash">docker run --rm -d --name mailpit -p 8025:8025 -p 1025:1025 axllent/mailpit
+</code></pre>
+<p>Aponte o notifier de email para ele numa configuração descartável (não mexa na real):</p>
+<pre><code class="language-json">{ &quot;type&quot;: &quot;email&quot;, &quot;enabled&quot;: true, &quot;languages&quot;: [&quot;pt-BR&quot;], &quot;transport&quot;: &quot;smtp&quot;,
+  &quot;smtp_host&quot;: &quot;127.0.0.1&quot;, &quot;smtp_port&quot;: 1025, &quot;starttls&quot;: false,
+  &quot;from&quot;: &quot;Herald &lt;herald@example.com&gt;&quot;,
+  &quot;unsubscribe_base_url&quot;: &quot;https://example.com/unsubscribe&quot; }
+</code></pre>
+<p>Adicione-se com <code>herald subscribers add you@example.com --lang pt-BR --confirmed</code>, rode
+<code>herald run</code> com um <code>data_dir</code> temporário e abra <a href="http://localhost:8025">http://localhost:8025</a>. O Mailpit mostra o HTML,
+a parte em texto puro, os cabeçalhos (<code>List-Unsubscribe</code>, <code>List-Unsubscribe-Post</code>) e um relatório
+de compatibilidade do HTML por cliente de email. Pare-o com <code>docker stop mailpit</code>.</p>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/pt-BR/email.md">Editar esta página no GitHub</a></p>
+          <nav class="pager" aria-label="Anterior e próximo"><a class="prev" href="/pt/docs/scheduling/" rel="prev"><span>Anterior</span>Agendamento</a><a class="next" href="/pt/docs/webhooks/" rel="next"><span>Próximo</span>Recebendo webhooks</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>O Herald é código aberto, sob a licença MIT. © Felipe Bossolani.</p><p>Este site não grava cookies, não tem analytics e não carrega nada de outros servidores.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Código no GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

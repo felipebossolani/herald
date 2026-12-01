@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desenvolvimento · Documentação do Herald</title>
+  <meta name="description" content="Como rodar os testes e o teste ponta a ponta local, e como estender o Herald. As regras de contribuição estão no CONTRIBUTING.md; os passos para lançar…">
+  <link rel="canonical" href="https://herald.day/pt/docs/development/">
+  <link rel="alternate" hreflang="en" href="https://herald.day/docs/development/">
+  <link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/development/">
+  <link rel="alternate" hreflang="x-default" href="https://herald.day/docs/development/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Desenvolvimento · Documentação do Herald">
+  <meta property="og:description" content="Como rodar os testes e o teste ponta a ponta local, e como estender o Herald. As regras de contribuição estão no CONTRIBUTING.md; os passos para lançar…">
+  <meta property="og:url" content="https://herald.day/pt/docs/development/">
+  <meta property="og:image" content="https://herald.day/og/pt/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Desenvolvimento · Documentação do Herald">
+  <meta name="twitter:description" content="Como rodar os testes e o teste ponta a ponta local, e como estender o Herald. As regras de contribuição estão no CONTRIBUTING.md; os passos para lançar…">
+  <meta name="twitter:image" content="https://herald.day/og/pt/docs.png">
+  <meta name="twitter:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/copy.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/pt/"}, {"@type": "ListItem", "position": 2, "name": "Documentação", "item": "https://herald.day/pt/docs/"}, {"@type": "ListItem", "position": 3, "name": "Desenvolvimento", "item": "https://herald.day/pt/docs/development/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentação · Português e inglês · Código aberto</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Idioma: </span><span class="code" aria-hidden="true">PT</span><span class="name">Português</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Idioma">
+          <li><a href="/docs/development/" hreflang="en" lang="en"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+          <li><a href="/pt/docs/development/" hreflang="pt-BR" lang="pt-BR" aria-current="true"><span class="name">Português</span><span class="code" aria-hidden="true">PT</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/pt/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Seções">
+      <ul class="sections">
+      <li><a href="/pt/">Início</a></li>
+      <li><a href="/pt/story/">A história</a></li>
+      <li><a href="/pt/how-it-works/">Como funciona</a></li>
+      <li><a href="/pt/get-started/">Comece</a></li>
+      <li><a href="/pt/docs/" aria-current="page">Documentação</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>Todos os guias <span>Desenvolvimento</span></summary>
+        <nav aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/docs/channels/" hreflang="en">Canais (em inglês)</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/docs/integrations/" hreflang="en">Receitas para plataformas de agentes (em inglês)</a></li>
+<li><a href="/docs/integrations/claude/" hreflang="en">Claude Desktop e Code (em inglês)</a></li>
+<li><a href="/docs/integrations/hermes/" hreflang="en">Hermes Agent (em inglês)</a></li>
+<li><a href="/docs/integrations/n8n/" hreflang="en">n8n (em inglês)</a></li>
+<li><a href="/docs/integrations/openbot/" hreflang="en">OpenBot (em inglês)</a></li>
+<li><a href="/docs/integrations/openclaw/" hreflang="en">OpenClaw (em inglês)</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/docs/architecture/" hreflang="en">Arquitetura (em inglês)</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/" aria-current="page">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/docs/channels/" hreflang="en">Canais (em inglês)</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/docs/integrations/" hreflang="en">Receitas para plataformas de agentes (em inglês)</a></li>
+<li><a href="/docs/integrations/claude/" hreflang="en">Claude Desktop e Code (em inglês)</a></li>
+<li><a href="/docs/integrations/hermes/" hreflang="en">Hermes Agent (em inglês)</a></li>
+<li><a href="/docs/integrations/n8n/" hreflang="en">n8n (em inglês)</a></li>
+<li><a href="/docs/integrations/openbot/" hreflang="en">OpenBot (em inglês)</a></li>
+<li><a href="/docs/integrations/openclaw/" hreflang="en">OpenClaw (em inglês)</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/docs/architecture/" hreflang="en">Arquitetura (em inglês)</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/" aria-current="page">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Projeto</p>
+<h1 id="desenvolvimento">Desenvolvimento</h1>
+        </header>
+<nav class="toc" aria-label="Nesta página">
+<p>Nesta página</p>
+<ol>
+<li><a href="#testes">Testes</a></li>
+<li><a href="#varredura-de-segredos">Varredura de segredos</a></li>
+<li><a href="#testes-ponta-a-ponta-locais">Testes ponta a ponta (locais)</a></li>
+<li><a href="#o-site-da-documentação">O site da documentação</a></li>
+<li><a href="#como-estender-o-herald">Como estender o Herald</a></li>
+<li><a href="#lançamento-de-versão">Lançamento de versão</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>Como rodar os testes e o teste ponta a ponta local, e como estender o Herald. As regras de
+contribuição estão no <a href="https://github.com/felipebossolani/herald/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a>; os passos para lançar uma versão
+estão em <a href="/pt/docs/release-checklist/"><code>docs/release-checklist.md</code></a>.</p>
+<h2 id="testes"><a class="anchor" href="#testes">Testes</a></h2>
+<p>Os testes rodam num contêiner isolado, sem acesso à rede. Eles usam apenas fixtures gravadas:</p>
+<pre><code class="language-bash">docker build --target test -t herald:test .
+docker run --rm --network none herald:test            # ruff check + ruff format --check + pytest
+</code></pre>
+<p>Localmente, as mesmas verificações são:</p>
+<pre><code class="language-bash">uv sync
+uv run pytest -q
+uv run ruff check src tests &amp;&amp; uv run ruff format src tests
+</code></pre>
+<h2 id="varredura-de-segredos"><a class="anchor" href="#varredura-de-segredos">Varredura de segredos</a></h2>
+<p>Nenhum literal com cara de chave entra num commit, nem mesmo um falso. Os testes tiram os segredos
+da fixture <code>fake_secrets</code> em <code>tests/conftest.py</code>, gerados em tempo de execução; a única exceção são
+os vetores de teste públicos do Standard Webhooks em
+<code>tests/fixtures/vectors/standard-webhooks.json</code>, liberados pelo valor exato no <code>.gitleaks.toml</code>.
+Três camadas fazem essa verificação:</p>
+<ul>
+<li><code>tests/test_secret_scan.py</code> aplica as regras <code>herald-*</code> do <code>.gitleaks.toml</code> a <code>tests/</code>,
+<code>docs/</code>, <code>scripts/</code>, <code>site/</code>, aos READMEs e ao <code>config.example.json</code>, então o gate do Docker
+falha num vazamento mesmo sem o gitleaks instalado.</li>
+<li>O job <code>secrets</code> em <code>.github/workflows/ci.yml</code> roda um gitleaks com versão fixada e checksum
+verificado (as regras padrão mais as nossas) sobre os commits que um push ou pull request
+adiciona e sobre a árvore. Ele não varre o histórico inteiro, que guarda três falsos positivos já
+resolvidos.</li>
+<li><code>.pre-commit-config.yaml</code> roda o gitleaks nas mudanças em stage antes de um commit e nos commits
+que vão sair antes de um push:</li>
+</ul>
+<pre><code class="language-bash">uv tool install pre-commit
+pre-commit install --hook-type pre-commit --hook-type pre-push
+docker run --rm -v &quot;$PWD:/repo&quot; -w /repo zricethezav/gitleaks:v8.28.0 dir . --config .gitleaks.toml --redact -v
+</code></pre>
+<p>As convenções e como triar um falso positivo estão no
+<a href="https://github.com/felipebossolani/herald/blob/main/CONTRIBUTING.md#secrets-in-tests"><code>CONTRIBUTING.md</code></a>.</p>
+<h2 id="testes-ponta-a-ponta-locais"><a class="anchor" href="#testes-ponta-a-ponta-locais">Testes ponta a ponta (locais)</a></h2>
+<p><code>scripts/e2e-local.sh &lt;channel|all&gt;</code> sobe substitutos locais a partir do
+<code>docker-compose.e2e.yml</code> (Mailpit, um homeserver Matrix Conduit, um servidor ntfy auto-hospedado e
+o <code>herald dev sink</code> com credenciais HMAC, Standard Webhooks e bearer). Para cada canal
+(<code>email</code>, <code>matrix</code>, <code>ntfy</code>, <code>webhook-hmac</code>, <code>webhook-standard-webhooks</code>, <code>webhook-bearer</code>), ele
+roda <code>herald notify send --sample</code>, mais <code>--alert</code> quando o canal manda alertas, com só aquele
+notifier ligado, confere a entrega pela API do substituto e imprime PASS ou FAIL. O email vai para
+um assinante por idioma de saída; os webhooks também provam que o sink recusa uma credencial
+errada. Ele precisa de Docker, <code>curl</code> e <code>openssl</code>, escuta só em 127.0.0.1, limpa tudo ao terminar
+e nunca roda no CI.</p>
+<p>Os serviços que não têm um substituto auto-hospedável são cobertos na suíte de testes:
+<code>tests/test_connector_contracts.py</code> roda <code>herald notify preview</code> para cada um deles com um briefing
+longo em seis idiomas e confere cada requisição contra o contrato do serviço em <code>tests/contracts/</code>
+e os limites de tamanho dele. O que cada conector tem, e as verificações ao vivo que precisam de
+contas reais, estão em <a href="/pt/docs/release-checklist/"><code>docs/release-checklist.md</code></a>.</p>
+<h2 id="o-site-da-documentação"><a class="anchor" href="#o-site-da-documentação">O site da documentação</a></h2>
+<p>https://herald.day/docs/ publica os guias de <code>docs/</code>, e https://herald.day/pt/docs/, a tradução
+deles para o português do Brasil, em <code>docs/pt-BR/</code> (com os mesmos nomes de arquivo). O Markdown
+continua sendo a fonte da verdade; <code>scripts/build_docs.py</code> renderiza cada <code>docs/**/*.md</code> em
+<code>site/docs/&lt;slug&gt;/index.html</code> (<code>docs/integrations/README.md</code> vira <code>/docs/integrations/</code>) e cada
+<code>docs/pt-BR/**/*.md</code> em <code>site/pt/docs/&lt;slug&gt;/index.html</code>, com o cabeçalho, o rodapé e o
+<code>style.css</code> do site, além de um índice <code>/docs/</code> por idioma e das entradas da documentação no
+<code>site/sitemap.xml</code>:</p>
+<pre><code class="language-bash">uv run python scripts/build_docs.py    # after any change under docs/; commit site/ with it
+</code></pre>
+<ul>
+<li><strong>Renderizador:</strong> markdown-it-py (CommonMark mais tabelas), no grupo de dependências <code>docs</code>,
+então ele nunca é instalado na imagem de runtime. HTML bruto no Markdown passa direto.</li>
+<li><strong>Navegação:</strong> a lista <code>NAV</code> no script define os grupos da barra lateral, os rótulos e a ordem
+de anterior/próximo. Um guia novo precisa entrar ali, senão o build para e avisa. Os rótulos
+em português e o texto fixo das páginas ficam na entrada de idioma <code>PT</code> do script.</li>
+<li><strong>Tradução:</strong> quem muda um guia atualiza a cópia em <code>docs/pt-BR/</code> no mesmo commit. A tradução
+mantém os títulos (mesmos níveis, mesma ordem) e cada bloco de código byte a byte; os links
+entre guias continuam relativos e usam as âncoras dos títulos em português, os links que saem
+de <code>docs/</code> ganham mais um <code>../</code>, e o README é o <code>README.pt-BR.md</code>.
+<code>tests/test_docs_translation.py</code> falha quando um guia não tem tradução ou quando o par se
+distancia. O relatório de fontes, que é gerado, fica só em inglês: a barra lateral em
+português aponta para a página em inglês, marcada &quot;(em inglês)&quot;, como faria com qualquer guia
+ainda sem tradução.</li>
+<li><strong>Links:</strong> <code>configuration.md#x</code> vira <code>/docs/configuration/#x</code> (<code>/pt/docs/configuration/#x</code> a
+partir de <code>docs/pt-BR/</code>); links para outros arquivos do repositório vão para o GitHub; as imagens da marca usam os assets publicados em <code>/brand/</code>; as
+outras imagens em <code>docs/</code> são copiadas para junto das páginas. Um link relativo quebrado para o
+build. Os ids dos títulos seguem os slugs do GitHub, então o mesmo <code>#fragment</code> funciona nos dois.</li>
+<li><strong>Metadados:</strong> o título é o cabeçalho <code>#</code> do guia, e a descrição, os parágrafos iniciais
+(encurtados para 155 caracteres), ou um comentário <code>&lt;!-- description: ... --&gt;</code> quando eles não
+resumem o guia (as receitas de integração abrem com uma linha de status). Cada página tem URL
+canônica, alternativas hreflang entre o guia e a tradução, tags Open Graph e Twitter apontando
+para o card da documentação no idioma dela (<code>site/og/en/docs.png</code> ou <code>site/og/pt/docs.png</code>,
+gerados pelo <code>scripts/og-cards.sh</code> a partir de cada índice <code>/docs/</code>) e JSON-LD BreadcrumbList.</li>
+<li><strong>Nenhum JavaScript no cliente</strong> além do <code>copy.js</code> nas páginas com blocos de código. Em telas
+pequenas, a lista de guias é um menu <code>&lt;details&gt;</code>.</li>
+</ul>
+<p>As páginas vão para o repositório num commit, então o workflow do Pages as publica sem mudanças e
+o IndexNow vê quais mudaram. <code>tests/test_docs_site.py</code> as reconstrói num diretório temporário e
+falha quando a saída commitada está desatualizada; ele também confere a navegação, cada link e
+âncora, e os metadados.</p>
+<h2 id="como-estender-o-herald"><a class="anchor" href="#como-estender-o-herald">Como estender o Herald</a></h2>
+<p><strong>Novo tipo de fonte:</strong> crie uma subclasse de <code>herald.sources.base.Source</code>, defina <code>type</code>,
+implemente <code>async fetch(since) -&gt; list[Item]</code>, decore-a com <code>@register</code> e adicione um teste
+baseado em fixtures.</p>
+<p><strong>Novo notifier:</strong> crie uma subclasse de <code>herald.notify.Notifier</code> e implemente
+<code>async send(briefing)</code>.</p>
+<p><strong>Novo provedor de IA:</strong> implemente <code>complete()</code> (veja <code>herald.ai.base.LLM</code>) e registre-o em
+<code>make_llm</code>.</p>
+<h2 id="lançamento-de-versão"><a class="anchor" href="#lançamento-de-versão">Lançamento de versão</a></h2>
+<p>Fazer push de uma tag de versão (<code>v1.0.0</code>, <code>v1.1.0-beta</code>, ...) roda o
+<code>.github/workflows/release.yml</code>: primeiro os testes isolados, depois a publicação da imagem de
+runtime em <code>ghcr.io/felipebossolani/herald:&lt;version&gt;</code>, mais <code>:beta</code> para uma tag <code>-beta</code> e
+<code>:latest</code> para uma versão estável. Antes de criar a tag, percorra o
+<a href="/pt/docs/release-checklist/"><code>docs/release-checklist.md</code></a> e adicione a versão ao
+<a href="https://github.com/felipebossolani/herald/blob/main/CHANGELOG.md"><code>CHANGELOG.md</code></a>.</p>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/pt-BR/development.md">Editar esta página no GitHub</a></p>
+          <nav class="pager" aria-label="Anterior e próximo"><a class="prev" href="/pt/docs/privacy/" rel="prev"><span>Anterior</span>Privacidade e LGPD</a><a class="next" href="/pt/docs/release-checklist/" rel="next"><span>Próximo</span>Checklist de lançamento</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>O Herald é código aberto, sob a licença MIT. © Felipe Bossolani.</p><p>Este site não grava cookies, não tem analytics e não carrega nada de outros servidores.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Código no GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

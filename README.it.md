@@ -116,7 +116,7 @@ codice sorgente con uv (vedi [Getting started](docs/getting-started.md#install-f
 
 ## Prossimi passi
 
-La documentazione di riferimento è pubblicata su **[herald.day/docs](https://herald.day/docs/)** e si trova in `docs/`, in inglese.
+La documentazione di riferimento è pubblicata su **[herald.day/docs](https://herald.day/docs/)** e si trova in `docs/`, in inglese; la traduzione in portoghese brasiliano è su [herald.day/pt/docs](https://herald.day/pt/docs/) e in `docs/pt-BR/`.
 
 | Guida | Cosa contiene |
 |---|---|

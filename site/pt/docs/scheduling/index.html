@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agendamento · Documentação do Herald</title>
+  <meta name="description" content="O Herald é um job, não um servidor: rode-o uma vez por dia com cron, Docker ou GitHub Actions. Para o bot do Telegram, que fica rodando o tempo todo…">
+  <link rel="canonical" href="https://herald.day/pt/docs/scheduling/">
+  <link rel="alternate" hreflang="en" href="https://herald.day/docs/scheduling/">
+  <link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/scheduling/">
+  <link rel="alternate" hreflang="x-default" href="https://herald.day/docs/scheduling/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Agendamento · Documentação do Herald">
+  <meta property="og:description" content="O Herald é um job, não um servidor: rode-o uma vez por dia com cron, Docker ou GitHub Actions. Para o bot do Telegram, que fica rodando o tempo todo…">
+  <meta property="og:url" content="https://herald.day/pt/docs/scheduling/">
+  <meta property="og:image" content="https://herald.day/og/pt/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Agendamento · Documentação do Herald">
+  <meta name="twitter:description" content="O Herald é um job, não um servidor: rode-o uma vez por dia com cron, Docker ou GitHub Actions. Para o bot do Telegram, que fica rodando o tempo todo…">
+  <meta name="twitter:image" content="https://herald.day/og/pt/docs.png">
+  <meta name="twitter:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/copy.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/pt/"}, {"@type": "ListItem", "position": 2, "name": "Documentação", "item": "https://herald.day/pt/docs/"}, {"@type": "ListItem", "position": 3, "name": "Agendamento", "item": "https://herald.day/pt/docs/scheduling/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentação · Português e inglês · Código aberto</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Idioma: </span><span class="code" aria-hidden="true">PT</span><span class="name">Português</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Idioma">
+          <li><a href="/docs/scheduling/" hreflang="en" lang="en"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+          <li><a href="/pt/docs/scheduling/" hreflang="pt-BR" lang="pt-BR" aria-current="true"><span class="name">Português</span><span class="code" aria-hidden="true">PT</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/pt/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Seções">
+      <ul class="sections">
+      <li><a href="/pt/">Início</a></li>
+      <li><a href="/pt/story/">A história</a></li>
+      <li><a href="/pt/how-it-works/">Como funciona</a></li>
+      <li><a href="/pt/get-started/">Comece</a></li>
+      <li><a href="/pt/docs/" aria-current="page">Documentação</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>Todos os guias <span>Agendamento</span></summary>
+        <nav aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/" aria-current="page">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/docs/channels/" hreflang="en">Canais (em inglês)</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/docs/integrations/" hreflang="en">Receitas para plataformas de agentes (em inglês)</a></li>
+<li><a href="/docs/integrations/claude/" hreflang="en">Claude Desktop e Code (em inglês)</a></li>
+<li><a href="/docs/integrations/hermes/" hreflang="en">Hermes Agent (em inglês)</a></li>
+<li><a href="/docs/integrations/n8n/" hreflang="en">n8n (em inglês)</a></li>
+<li><a href="/docs/integrations/openbot/" hreflang="en">OpenBot (em inglês)</a></li>
+<li><a href="/docs/integrations/openclaw/" hreflang="en">OpenClaw (em inglês)</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/docs/architecture/" hreflang="en">Arquitetura (em inglês)</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/" aria-current="page">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/docs/channels/" hreflang="en">Canais (em inglês)</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/docs/integrations/" hreflang="en">Receitas para plataformas de agentes (em inglês)</a></li>
+<li><a href="/docs/integrations/claude/" hreflang="en">Claude Desktop e Code (em inglês)</a></li>
+<li><a href="/docs/integrations/hermes/" hreflang="en">Hermes Agent (em inglês)</a></li>
+<li><a href="/docs/integrations/n8n/" hreflang="en">n8n (em inglês)</a></li>
+<li><a href="/docs/integrations/openbot/" hreflang="en">OpenBot (em inglês)</a></li>
+<li><a href="/docs/integrations/openclaw/" hreflang="en">OpenClaw (em inglês)</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/docs/architecture/" hreflang="en">Arquitetura (em inglês)</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Comece aqui</p>
+<h1 id="agendamento">Agendamento</h1>
+        </header>
+<nav class="toc" aria-label="Nesta página">
+<p>Nesta página</p>
+<ol>
+<li><a href="#cron">cron</a></li>
+<li><a href="#docker">Docker</a></li>
+<li><a href="#github-actions">GitHub Actions</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>O Herald é um job, não um servidor: rode-o uma vez por dia com cron, Docker ou GitHub Actions.
+Para o bot do Telegram, que fica rodando o tempo todo, veja
+<a href="/docs/channels/#telegram-bot-for-subscribers">Canais</a>.</p>
+<h2 id="cron"><a class="anchor" href="#cron">cron</a></h2>
+<p>Na máquina onde ficam suas chaves ou o login do CLI:</p>
+<pre><code>0 6 * * 1-5  cd /path/to/herald &amp;&amp; PATH=$HOME/.local/bin:/usr/bin:/bin uv run herald &gt;&gt; data/cron.log 2&gt;&amp;1
+</code></pre>
+<p>Isso roda às 06:00 no fuso horário do servidor, de segunda a sexta. O cron não carrega o perfil do
+seu shell, então o <code>PATH</code> precisa incluir o <code>uv</code> (e o <code>claude</code>/<code>codex</code>, se você os usar). Defina
+<code>schedule.skip_non_business_days</code> como <code>true</code> para pular os feriados da B3.</p>
+<h2 id="docker"><a class="anchor" href="#docker">Docker</a></h2>
+<p>A partir de um clone, com o <code>compose.yaml</code> (ele constrói a imagem localmente):</p>
+<pre><code class="language-bash">cp config.example.json config.json &amp;&amp; cp .env.example .env   # the files must exist before mounting
+docker compose build
+docker compose run --rm herald init                 # onboarding inside the container
+docker compose run --rm herald                      # one run; schedule with cron/systemd
+docker compose run --rm herald run --dry-run --hours 12
+</code></pre>
+<p><code>config.json</code> e <code>.env</code> são montados com leitura e escrita, para que <code>init</code> e <code>categories</code> possam
+salvar suas escolhas. Histórico, briefings e o modelo de embeddings ficam no volume <code>herald-data</code>.
+Cada versão com tag também publica uma imagem pronta, <code>ghcr.io/felipebossolani/herald:&lt;version&gt;</code>,
+gerada pelo <code>.github/workflows/release.yml</code> depois que os testes isolados passam. A imagem Docker só
+funciona com provedores de chave de API; <code>claude-code</code> e <code>codex</code> precisam do host, onde o CLI está
+logado. As mudanças de cada versão estão no <a href="https://github.com/felipebossolani/herald/blob/main/CHANGELOG.md"><code>CHANGELOG.md</code></a>.</p>
+<p>Com a imagem publicada em vez de um clone, prepare tudo como em
+<a href="/pt/docs/getting-started/#rodar-a-imagem-docker">Primeiros passos</a> e agende no cron a mesma linha
+<code>docker run</code> (sem <code>-it</code>), por exemplo:</p>
+<pre><code>0 6 * * 1-5  cd /path/to/herald &amp;&amp; docker run --rm -v &quot;$PWD/config.json:/app/config.json&quot; -v &quot;$PWD/.env:/app/.env&quot; -v &quot;$PWD/data:/app/data&quot; ghcr.io/felipebossolani/herald:beta &gt;&gt; data/cron.log 2&gt;&amp;1
+</code></pre>
+<h2 id="github-actions"><a class="anchor" href="#github-actions">GitHub Actions</a></h2>
+<p>O <code>.github/workflows/daily.yml</code> roda às 06:00 BRT, de segunda a sexta. Para ligá-lo:</p>
+<ul>
+<li>defina a variável de repositório <code>HERALD_DAILY=true</code>;</li>
+<li>adicione <code>HERALD_CONFIG_JSON</code> e suas chaves de API como secrets.</li>
+</ul>
+<p>Ele só funciona com provedores de chave de API e nunca guarda dados de assinantes em cache. Você
+também pode iniciá-lo à mão.</p>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/pt-BR/scheduling.md">Editar esta página no GitHub</a></p>
+          <nav class="pager" aria-label="Anterior e próximo"><a class="prev" href="/pt/docs/providers/" rel="prev"><span>Anterior</span>Provedores de IA</a><a class="next" href="/pt/docs/email/" rel="next"><span>Próximo</span>Entregabilidade de email</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>O Herald é código aberto, sob a licença MIT. © Felipe Bossolani.</p><p>Este site não grava cookies, não tem analytics e não carrega nada de outros servidores.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Código no GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

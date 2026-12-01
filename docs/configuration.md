@@ -220,7 +220,7 @@ Brazilian Portuguese and English; six languages are supported:
 | `prefilter`, `embeddings`, `cluster`, `routing` | The cheap relevance stage and clustering |
 | `ai.scoring`, `ai.enrichment`, `ai.pricing` | Providers, models, price table for the cost report |
 | `digest` | Briefing size (`max_items`, `"auto"` by default), per-category floor (`min_per_category`), section order (`section_order`; the old `profile_order` key still works but logs a deprecation warning), Brazil/Latin America/US/Europe/Asia-Pacific/Oceania/Middle East and Africa/Canada/global/topics/sports groups (optional caps), diversity |
-| `output` | Briefing languages (`["pt-BR", "en"]` by default; also `es`, `fr`, `it`, `de`) and the primary language ([below](#output-languages)) |
+| `output` | Briefing languages (`["pt-BR", "en"]` by default; also `es`, `fr`, `it`, `de`) and the primary language ([above](#output-languages)) |
 | `history` | Repeat-suppression window and retention |
 | `calendars` | Upcoming-section providers, Copom and other central-bank dates, manual events |
 | `site` | Static HTML site and feeds; `base_url` (its public URL) turns on the feeds and links webhook events, the WhatsApp button and the push notifications to each page; `feed_days` |

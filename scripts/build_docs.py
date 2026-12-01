@@ -3,14 +3,17 @@
     uv run python scripts/build_docs.py [--out DIR]
 
 docs/ stays the source of truth: this writes one page per guide to <out>/docs/<slug>/index.html,
-a /docs/ index, and the docs entries of <out>/sitemap.xml (default out: site/). The pages are
-committed, so the Pages workflow publishes them as they are; tests/test_docs_site.py rebuilds
-them into a temporary directory and fails when they no longer match the Markdown.
+a /docs/ index, and the docs entries of <out>/sitemap.xml (default out: site/). The Brazilian
+Portuguese translation in docs/pt-BR/ (same file names) goes to <out>/pt/docs/ the same way; a
+guide with no translation (the generated sources report) is linked from the Portuguese sidebar in
+English. The pages are committed, so the Pages workflow publishes them as they are;
+tests/test_docs_site.py rebuilds them into a temporary directory and fails when they no longer
+match the Markdown.
 
-Links between guides become site URLs (`configuration.md#x` -> `/docs/configuration/#x`), links to
-other repository files go to GitHub, brand images use the published /brand/ assets. Heading ids
-follow GitHub's slugs, so the anchors used on GitHub keep working. No client JavaScript besides
-the copy button (copy.js) on pages with code blocks.
+Links between guides become site URLs (`configuration.md#x` -> `/docs/configuration/#x`, or
+`/pt/docs/...` from docs/pt-BR/), links to other repository files go to GitHub, brand images use
+the published /brand/ assets. Heading ids follow GitHub's slugs, so the anchors used on GitHub
+keep working. No client JavaScript besides the copy button (copy.js) on pages with code blocks.
 """
 
 from __future__ import annotations
@@ -85,29 +88,151 @@ NAV: list[tuple[str, list[tuple[str | None, str]]]] = [
     ),
 ]
 
-INDEX_TITLE = "Herald documentation: setup, channels, sources, agents"
-INDEX_DESCRIPTION = (
-    "Reference guides for Herald, the self-hosted AI news briefing: install, configuration, AI "
-    "providers, channels, sources, the MCP server, architecture."
+
+@dataclass
+class Lang:
+    """A language of the docs: where its guides live, where its pages go, its page chrome."""
+
+    code: str  # <html lang> and hreflang
+    name: str  # in the language menu
+    folder: str  # its guides under docs/ ("" for the English originals)
+    prefix: str  # its pages under the site root
+    locale: str  # og:locale
+    sections: tuple[str, str, str, str, str]  # the site's section menu: home ... docs
+    text: dict[str, str]
+    labels: dict[str, str] = field(default_factory=dict)  # NAV groups and labels, translated
+
+    def label(self, english: str) -> str:
+        return self.labels.get(english, english)
+
+
+EN = Lang(
+    code="en",
+    name="English",
+    folder="",
+    prefix="",
+    locale="en_US",
+    sections=("Home", "The story", "How it works", "Get started", "Docs"),
+    text={
+        "title": "{h1} · Herald docs",
+        "index_title": "Herald documentation: setup, channels, sources, agents",
+        "index_description": (
+            "Reference guides for Herald, the self-hosted AI news briefing: install, "
+            "configuration, AI providers, channels, sources, the MCP server, architecture."
+        ),
+        "index_h1": "Herald documentation",
+        "index_standfirst": (
+            "How to install, configure and extend Herald. The same guides live in "
+            '<a href="{tree}"><code>{path}</code> on GitHub</a>.'
+        ),
+        "index_kicker": "Reference",
+        # what the /docs/ card shows: scripts/og-cards.sh draws it from the index page (its
+        # kicker, h1 and line in og_cards.LINES) and writes this same alt on the index
+        "card_alt": (
+            "Herald logo with the headline “Herald documentation” and the line “Every guide to "
+            "install, configure and extend Herald.”"
+        ),
+        "documentation": "Documentation",
+        "edition": "Documentation · English and Portuguese · Open source",
+        "language": "Language",
+        "skip": "Skip to content",
+        "sections_label": "Sections",
+        "all_docs": "All docs",
+        "on_this_page": "On this page",
+        "previous": "Previous",
+        "next": "Next",
+        "pager": "Previous and next",
+        "edit": "Edit this page on GitHub",
+        "in_english": "",
+        "license": "Herald is open source under the MIT license. © Felipe Bossolani.",
+        "privacy": "This site sets no cookies, has no analytics and loads nothing from other hosts.",
+        "source": "Source on GitHub",
+    },
 )
-# The /docs/ Open Graph card, shared by every guide: scripts/og-cards.sh makes it from the index
-# page (its kicker, h1 and line in og_cards.LINES) and writes this alt on the index.
-SOCIAL_CARD = (
-    BASE + "og/en/docs.png",
-    "1200",
-    "630",
-    "Herald logo with the headline “Herald documentation” and the line “Every guide to install, "
-    "configure and extend Herald.”",
+PT = Lang(
+    code="pt-BR",
+    name="Português",
+    folder="pt-BR/",
+    prefix="pt/",
+    locale="pt_BR",
+    sections=("Início", "A história", "Como funciona", "Comece", "Documentação"),
+    text={
+        "title": "{h1} · Documentação do Herald",
+        "index_title": "Documentação do Herald: instalação, canais, fontes, agentes",
+        "index_description": (
+            "Guias de referência do Herald, o briefing de notícias com IA na sua máquina: "
+            "instalação, configuração, provedores de IA, canais, fontes, MCP e arquitetura."
+        ),
+        "index_h1": "Documentação do Herald",
+        "index_standfirst": (
+            "Como instalar, configurar e estender o Herald. Os mesmos guias estão em "
+            '<a href="{tree}"><code>{path}</code> no GitHub</a>.'
+        ),
+        "index_kicker": "Referência",
+        "card_alt": (
+            "Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para "
+            "instalar, configurar e estender o Herald.”"
+        ),
+        "documentation": "Documentação",
+        "edition": "Documentação · Português e inglês · Código aberto",
+        "language": "Idioma",
+        "skip": "Pular para o conteúdo",
+        "sections_label": "Seções",
+        "all_docs": "Todos os guias",
+        "on_this_page": "Nesta página",
+        "previous": "Anterior",
+        "next": "Próximo",
+        "pager": "Anterior e próximo",
+        "edit": "Editar esta página no GitHub",
+        "in_english": " (em inglês)",  # after a guide that has no translation
+        "license": "O Herald é código aberto, sob a licença MIT. © Felipe Bossolani.",
+        "privacy": (
+            "Este site não grava cookies, não tem analytics e não carrega nada de outros "
+            "servidores."
+        ),
+        "source": "Código no GitHub",
+    },
+    labels={
+        "Start here": "Comece aqui",
+        "Overview": "Visão geral",
+        "Getting started": "Primeiros passos",
+        "Configuration": "Configuração",
+        "AI providers": "Provedores de IA",
+        "Scheduling": "Agendamento",
+        "Delivery": "Entrega",
+        "Channels": "Canais",
+        "Email deliverability": "Entregabilidade de email",
+        "Receiving webhooks": "Recebendo webhooks",
+        "Matrix end-to-end check": "Matrix: teste ponta a ponta",
+        "Sources": "Fontes",
+        "Sources report": "Relatório de fontes",
+        "Agents": "Agentes",
+        "MCP server": "Servidor MCP",
+        "Agent platform recipes": "Receitas para plataformas de agentes",
+        "Claude Desktop and Code": "Claude Desktop e Code",
+        "Project": "Projeto",
+        "Architecture": "Arquitetura",
+        "Privacy and LGPD": "Privacidade e LGPD",
+        "Development": "Desenvolvimento",
+        "Release checklist": "Checklist de lançamento",
+        "Brand guide": "Guia de marca",
+    },
 )
+LANGS = [EN, PT]  # English first: the original, and x-default
+
 DESCRIPTION_MAX = 155
 # where the opening paragraphs do not summarize the guide: <!-- description: ... --> overrides them
 DESCRIPTION = re.compile(r"<!--\s*description:\s*(.+?)\s*-->\s*$", re.S)
 IMAGE_TYPES = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"}
+CARD_SIZE = ("1200", "630")
+GLOBE = '<svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg>'
+CHEVRON = '<svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg>'
 
 
 @dataclass
 class Doc:
-    source: str | None  # path under docs/, None for the index
+    lang: Lang
+    path: str | None  # path under the language's folder (= under docs/ in English), None: index
     label: str
     group: str
     slug: str = ""
@@ -119,8 +244,13 @@ class Doc:
     has_code: bool = False
 
     @property
+    def source(self) -> str | None:
+        """The Markdown file under docs/."""
+        return self.lang.folder + self.path if self.path else None
+
+    @property
     def url(self) -> str:
-        return f"/docs/{self.slug}/" if self.slug else "/docs/"
+        return f"/{self.lang.prefix}docs/{self.slug}/" if self.slug else f"/{self.lang.prefix}docs/"
 
 
 def slug_of(source: str) -> str:
@@ -164,6 +294,17 @@ def image_size(path: Path) -> tuple[int, int] | None:
     return None
 
 
+def guides(lang: Lang) -> set[str]:
+    """The guides found on disk for a language, as paths under its folder."""
+    folder = DOCS / lang.folder
+    skip = NOT_DOCS | {other.folder.rstrip("/") for other in LANGS if other.folder}
+    return {
+        p.relative_to(folder).as_posix()
+        for p in folder.rglob("*.md")
+        if lang.folder or p.relative_to(folder).parts[0] not in skip
+    }
+
+
 class Builder:
     def __init__(self, out: Path) -> None:
         self.out = out
@@ -172,11 +313,30 @@ class Builder:
         self.md.add_render_rule("table_close", _table_close)
         self.md.add_render_rule("heading_open", _heading_open)
         self.md.add_render_rule("heading_close", _heading_close)
-        self.docs = [Doc(src, label, group) for group, items in NAV for src, label in items]
-        self.by_source = {d.source: d for d in self.docs if d.source}
-        for doc in self.docs:
-            doc.slug = slug_of(doc.source) if doc.source else ""
+        found = {lang.code: guides(lang) for lang in LANGS}
+        # per language, its own pages in reading order; English has every guide
+        self.docs: dict[str, list[Doc]] = {
+            lang.code: [
+                Doc(lang, path, lang.label(label), lang.label(group), slug_of(path) if path else "")
+                for group, items in NAV
+                for path, label in items
+                if path is None or lang is EN or path in found[lang.code]
+            ]
+            for lang in LANGS
+        }
+        self.by_source = {d.source: d for docs in self.docs.values() for d in docs if d.source}
+        self.found = found
         self.assets: dict[Path, str] = {}  # docs images copied next to the pages
+
+    def index(self, lang: Lang) -> Doc:
+        return self.docs[lang.code][0]
+
+    def counterparts(self, doc: Doc) -> list[Doc]:
+        """The same page in every language that has it, English first."""
+        if doc.path is None:
+            return [self.index(lang) for lang in LANGS]
+        found = (self.by_source.get(lang.folder + doc.path) for lang in LANGS)
+        return [d for d in found if d]
 
     # ---------- links ----------
 
@@ -290,62 +450,81 @@ class Builder:
                     elif child.type == "html_inline":
                         child.content = self.raw_html(child.content, doc.source)
         h1 = plain(tokens[1])
-        doc.title = h1 if "Herald" in h1 else f"{h1} · Herald docs"
+        doc.title = h1 if "Herald" in h1 else doc.lang.text["title"].format(h1=h1)
         doc.description = shorten(override or " ".join(description))
         doc.head = self.md.renderer.render(tokens[:3], self.md.options, {})
         doc.body = self.md.renderer.render(tokens[3:], self.md.options, {})
 
-    def index_head(self) -> str:
-        return (
-            '<h1 id="herald-documentation">Herald documentation</h1>\n'
-            '<p class="standfirst">How to install, configure and extend Herald. The same guides '
-            f'live in <a href="{REPO}/tree/main/docs"><code>docs/</code> on GitHub</a>.</p>\n'
-        )
+    def index_head(self, lang: Lang) -> str:
+        h1 = lang.text["index_h1"]
+        tree = f"{REPO}/tree/main/docs/{lang.folder}".rstrip("/")
+        standfirst = lang.text["index_standfirst"].format(tree=tree, path=f"docs/{lang.folder}")
+        return f'<h1 id="{github_slug(h1)}">{h1}</h1>\n<p class="standfirst">{standfirst}</p>\n'
 
-    def index_body(self) -> str:
+    def index_body(self, lang: Lang) -> str:
         parts = []
         for group, items in NAV:
-            docs = [self.by_source[src] for src, _ in items if src]
-            anchor = github_slug(group)
-            parts.append(f'<h2 id="{anchor}"><a class="anchor" href="#{anchor}">{group}</a></h2>')
+            label = lang.label(group)
+            anchor = github_slug(label)
+            parts.append(f'<h2 id="{anchor}"><a class="anchor" href="#{anchor}">{label}</a></h2>')
             parts.append('<dl class="doc-index">')
-            for d in docs:
+            for path, _ in items:
+                if path is None:
+                    continue
+                d, english = self.entry(lang, path)
+                hreflang = f' hreflang="{EN.code}"' if english else ""
+                dd_lang = f' lang="{EN.code}"' if english else ""
                 parts.append(
-                    f'<div><dt><a href="{d.url}">{html.escape(d.label)}</a></dt>'
-                    f"<dd>{html.escape(d.description)}</dd></div>"
+                    f'<div><dt><a href="{d.url}"{hreflang}>{html.escape(self.nav_label(lang, path))}'
+                    f"</a></dt><dd{dd_lang}>{html.escape(d.description)}</dd></div>"
                 )
             parts.append("</dl>")
         return "\n".join(parts) + "\n"
 
+    def entry(self, lang: Lang, path: str) -> tuple[Doc, bool]:
+        """The page a sidebar entry opens: the guide in this language, else the English one."""
+        doc = self.by_source.get(lang.folder + path)
+        return (doc, False) if doc else (self.by_source[path], True)
+
+    def nav_label(self, lang: Lang, path: str | None) -> str:
+        label = next(lbl for _, items in NAV for p, lbl in items if p == path)
+        english = path is not None and lang.folder + path not in self.by_source
+        return lang.label(label) + (lang.text["in_english"] if english else "")
+
     def build(self) -> list[Path]:
-        known = {d.source for d in self.docs if d.source}
-        found = {
-            p.relative_to(DOCS).as_posix()
-            for p in DOCS.rglob("*.md")
-            if p.relative_to(DOCS).parts[0] not in NOT_DOCS
-        }
+        known = {src for _, items in NAV for src, _ in items if src}
+        found = self.found[EN.code]
         if missing := found - known:
             raise SystemExit(f"add {sorted(missing)} to NAV in scripts/build_docs.py")
         if gone := known - found:
             raise SystemExit(f"remove {sorted(gone)} from NAV in scripts/build_docs.py")
-        for doc in self.docs:
-            if doc.source:
-                self.render(doc)
-        index = self.docs[0]
-        index.title, index.description = INDEX_TITLE, INDEX_DESCRIPTION
-        index.head, index.body = self.index_head(), self.index_body()  # no toc: the nav is it
+        for lang in LANGS[1:]:
+            if extra := self.found[lang.code] - known:
+                names = [f"docs/{lang.folder}{p}" for p in sorted(extra)]
+                raise SystemExit(f"{names}: no English guide of that name in docs/")
+        for docs in self.docs.values():
+            for doc in docs:
+                if doc.source:
+                    self.render(doc)
+        for lang in LANGS:
+            index = self.index(lang)
+            index.title = lang.text["index_title"]
+            index.description = lang.text["index_description"]
+            index.head, index.body = self.index_head(lang), self.index_body(lang)  # no toc
 
-        target = self.out / "docs"
-        if target.exists():
-            shutil.rmtree(target)
         written = []
-        for i, doc in enumerate(self.docs):
-            prev = self.docs[i - 1] if i else None
-            nxt = self.docs[i + 1] if i + 1 < len(self.docs) else None
-            path = target / doc.slug / "index.html" if doc.slug else target / "index.html"
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(self.page(doc, prev, nxt), encoding="utf-8")
-            written.append(path)
+        for lang in LANGS:
+            target = self.out / lang.prefix / "docs"
+            if target.exists():
+                shutil.rmtree(target)
+            docs = self.docs[lang.code]
+            for i, doc in enumerate(docs):
+                prev = docs[i - 1] if i else None
+                nxt = docs[i + 1] if i + 1 < len(docs) else None
+                path = target / doc.slug / "index.html" if doc.slug else target / "index.html"
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(self.page(doc, prev, nxt), encoding="utf-8")
+                written.append(path)
         for src, dest in sorted(self.assets.items()):
             (self.out / dest).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(src, self.out / dest)
@@ -354,40 +533,88 @@ class Builder:
         sitemap.write_text(self.sitemap((SITE / "sitemap.xml").read_text("utf-8")), "utf-8")
         return written
 
+    def alternates(self, doc: Doc) -> list[tuple[str, str]]:
+        """(hreflang, url) of a page and its translations, plus x-default; none if it has none."""
+        pages = self.counterparts(doc)
+        if len(pages) < 2:
+            return []
+        links = [(d.lang.code, BASE + d.url[1:]) for d in pages]
+        return links + [("x-default", links[0][1])]
+
     def sitemap(self, xml: str) -> str:
-        """The static pages of the sitemap, then one entry per docs page."""
+        """The static pages of the sitemap, then one entry per docs page, with its translations."""
+        prefixes = "|".join(re.escape(lang.prefix) for lang in LANGS)
         xml = re.sub(
-            r"\n  <url>\n    <loc>" + re.escape(BASE) + r"docs/.*?</url>", "", xml, flags=re.S
+            r"\n  <url>\n    <loc>" + re.escape(BASE) + rf"(?:{prefixes})docs/.*?</url>",
+            "",
+            xml,
+            flags=re.S,
         )
-        entries = "".join(
-            f"  <url>\n    <loc>{BASE}{d.url[1:]}</loc>\n  </url>\n" for d in self.docs
-        )
-        return xml.replace("</urlset>", entries + "</urlset>")
+        entries = []
+        for docs in self.docs.values():
+            for d in docs:
+                links = "".join(
+                    f'    <xhtml:link rel="alternate" hreflang="{code}" href="{url}"/>\n'
+                    for code, url in self.alternates(d)
+                )
+                entries.append(f"  <url>\n    <loc>{BASE}{d.url[1:]}</loc>\n{links}  </url>\n")
+        return xml.replace("</urlset>", "".join(entries) + "</urlset>")
 
     # ---------- template ----------
 
     def nav(self, current: Doc) -> str:
+        lang = current.lang
         groups = []
         for group, items in NAV:
             links = []
-            for src, label in items:
-                d = self.by_source[src] if src else self.docs[0]
+            for path, _ in items:
+                d, english = (self.index(lang), False) if path is None else self.entry(lang, path)
                 here = ' aria-current="page"' if d is current else ""
-                links.append(f'<li><a href="{d.url}"{here}>{html.escape(label)}</a></li>')
-            groups.append(f"<p>{group}</p>\n<ul>\n{chr(10).join(links)}\n</ul>")
+                hreflang = f' hreflang="{EN.code}"' if english else ""
+                label = html.escape(self.nav_label(lang, path))
+                links.append(f'<li><a href="{d.url}"{here}{hreflang}>{label}</a></li>')
+            groups.append(f"<p>{lang.label(group)}</p>\n<ul>\n{chr(10).join(links)}\n</ul>")
         return "\n".join(groups)
 
+    def switcher(self, doc: Doc) -> str:
+        """The language menu: this page in each language that has it."""
+        lang = doc.lang
+        items = []
+        for d in self.counterparts(doc):
+            current = ' aria-current="true"' if d is doc else ""
+            code = d.lang.code
+            items.append(
+                f'          <li><a href="{d.url}" hreflang="{code}" lang="{code}"{current}>'
+                f'<span class="name">{d.lang.name}</span>'
+                f'<span class="code" aria-hidden="true">{code[:2].upper()}</span></a></li>'
+            )
+        return (
+            '      <details class="lang">\n'
+            f'        <summary>{GLOBE}<span class="visually-hidden">{lang.text["language"]}: </span>'
+            f'<span class="code" aria-hidden="true">{lang.code[:2].upper()}</span>'
+            f'<span class="name">{lang.name}</span>{CHEVRON}</summary>\n'
+            f'        <ul aria-label="{lang.text["language"]}">\n'
+            + "\n".join(items)
+            + "\n        </ul>\n      </details>"
+        )
+
     def page(self, doc: Doc, prev: Doc | None, nxt: Doc | None) -> str:
+        lang, t = doc.lang, doc.lang.text
         url = BASE + doc.url[1:]
         title, description = html.escape(doc.title), html.escape(doc.description)
-        image, width, height, alt = SOCIAL_CARD
-        alt = html.escape(alt)
-        crumbs = [("Herald", BASE), ("Documentation", BASE + "docs/")]
-        parent = posixpath.dirname(doc.source or "")
-        if parent and f"{parent}/README.md" in self.by_source and doc.slug != parent:
-            up = self.by_source[f"{parent}/README.md"]
+        image = f"{BASE}og/{lang.code.split('-')[0]}/docs.png"
+        width, height = CARD_SIZE
+        alt = html.escape(t["card_alt"])
+        index = self.index(lang)
+        crumbs = [("Herald", BASE + lang.prefix), (t["documentation"], BASE + index.url[1:])]
+        parent = posixpath.dirname(doc.path or "")
+        if (
+            parent
+            and doc.slug != parent
+            and (up := self.by_source.get(f"{doc.lang.folder}{parent}/README.md"))
+        ):
             crumbs.append((up.label, BASE + up.url[1:]))
-        if doc.source:
+        if doc.path:
             crumbs.append((doc.label, url))
         breadcrumbs = json.dumps(
             {
@@ -399,6 +626,16 @@ class Builder:
                 ],
             },
             ensure_ascii=False,
+        )
+        alternates = self.alternates(doc)
+        hreflang = "".join(
+            f'\n  <link rel="alternate" hreflang="{code}" href="{href}">'
+            for code, href in alternates
+        )
+        locales = "".join(
+            f'\n  <meta property="og:locale:alternate" content="{d.lang.locale}">'
+            for d in self.counterparts(doc)
+            if alternates and d is not doc
         )
         script = '\n  <script src="/copy.js" defer></script>' if doc.has_code else ""
         nav = self.nav(doc)
@@ -415,36 +652,41 @@ class Builder:
             if depth == 3:
                 items.append("</ol></li>")
             toc = (
-                '<nav class="toc" aria-label="On this page">\n<p>On this page</p>\n<ol>\n'
-                + "\n".join(items)
-                + "\n</ol>\n</nav>"
+                f'<nav class="toc" aria-label="{t["on_this_page"]}">\n<p>{t["on_this_page"]}</p>\n'
+                "<ol>\n" + "\n".join(items) + "\n</ol>\n</nav>"
             )
         pager = []
         if prev:
             pager.append(
-                f'<a class="prev" href="{prev.url}" rel="prev"><span>Previous</span>'
+                f'<a class="prev" href="{prev.url}" rel="prev"><span>{t["previous"]}</span>'
                 f"{html.escape(prev.label)}</a>"
             )
         if nxt:
             pager.append(
-                f'<a class="next" href="{nxt.url}" rel="next"><span>Next</span>'
+                f'<a class="next" href="{nxt.url}" rel="next"><span>{t["next"]}</span>'
                 f"{html.escape(nxt.label)}</a>"
             )
         edit = (
-            f'<p class="edit"><a href="{REPO}/edit/main/docs/{doc.source}">'
-            "Edit this page on GitHub</a></p>\n"
+            f'<p class="edit"><a href="{REPO}/edit/main/docs/{doc.source}">{t["edit"]}</a></p>\n'
             if doc.source
             else ""
         )
-        kicker = doc.group if doc.source else "Reference"
+        kicker = doc.group if doc.path else t["index_kicker"]
+        pages = ("", "story/", "how-it-works/", "get-started/", "docs/")
+        sections = "\n".join(
+            f'      <li><a href="/{lang.prefix}{page}"'
+            + (' aria-current="page"' if page == "docs/" else "")
+            + f">{name}</a></li>"
+            for page, name in zip(pages, lang.sections, strict=True)
+        )
         return f"""<!doctype html>
-<html lang="en">
+<html lang="{lang.code}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content="{description}">
-  <link rel="canonical" href="{url}">
+  <link rel="canonical" href="{url}">{hreflang}
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Herald">
   <meta property="og:title" content="{title}">
@@ -455,7 +697,7 @@ class Builder:
   <meta property="og:image:width" content="{width}">
   <meta property="og:image:height" content="{height}">
   <meta property="og:image:alt" content="{alt}">
-  <meta property="og:locale" content="en_US">
+  <meta property="og:locale" content="{lang.locale}">{locales}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{title}">
   <meta name="twitter:description" content="{description}">
@@ -470,38 +712,29 @@ class Builder:
   <script type="application/ld+json">{breadcrumbs}</script>
 </head>
 <body class="docs-page">
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">{t["skip"]}</a>
   <div class="wrap">
     <div class="topline">
-      <span class="edition">Documentation · English only · Open source</span>
-      <details class="lang">
-        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Language: </span><span class="code" aria-hidden="true">EN</span><span class="name">English</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
-        <ul aria-label="Language">
-          <li><a href="{doc.url}" hreflang="en" lang="en" aria-current="true"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
-        </ul>
-      </details>
+      <span class="edition">{t["edition"]}</span>
+{self.switcher(doc)}
     </div>
     <header class="masthead">
-      <a class="logo" href="/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+      <a class="logo" href="/{lang.prefix}"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
     </header>
     <hr class="rules">
-    <nav aria-label="Sections">
+    <nav aria-label="{t["sections_label"]}">
       <ul class="sections">
-      <li><a href="/">Home</a></li>
-      <li><a href="/story/">The story</a></li>
-      <li><a href="/how-it-works/">How it works</a></li>
-      <li><a href="/get-started/">Get started</a></li>
-      <li><a href="/docs/" aria-current="page">Docs</a></li>
+{sections}
       </ul>
     </nav>
     <div class="docs">
       <details class="docs-menu">
-        <summary>All docs <span>{html.escape(doc.label)}</span></summary>
-        <nav aria-label="Documentation">
+        <summary>{t["all_docs"]} <span>{html.escape(doc.label)}</span></summary>
+        <nav aria-label="{t["documentation"]}">
 {nav}
         </nav>
       </details>
-      <nav class="docs-nav" aria-label="Documentation">
+      <nav class="docs-nav" aria-label="{t["documentation"]}">
 {nav}
       </nav>
       <main id="main" class="doc">
@@ -512,14 +745,14 @@ class Builder:
         <div class="doc-body">
 {doc.body}        </div>
         <footer class="doc-foot">
-{edit}          <nav class="pager" aria-label="Previous and next">{"".join(pager)}</nav>
+{edit}          <nav class="pager" aria-label="{t["pager"]}">{"".join(pager)}</nav>
         </footer>
       </main>
     </div>
     <footer class="colophon">
       <img src="/brand/mark.svg" alt="" width="40" height="40">
-      <div><p>Herald is open source under the MIT license. © Felipe Bossolani.</p><p>This site sets no cookies, has no analytics and loads nothing from other hosts.</p></div>
-      <p><a href="{REPO}">Source on GitHub</a></p>
+      <div><p>{t["license"]}</p><p>{t["privacy"]}</p></div>
+      <p><a href="{REPO}">{t["source"]}</a></p>
     </footer>
   </div>
 </body>
@@ -555,7 +788,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, default=SITE, help="site root (default: site/)")
     args = parser.parse_args(argv)
     written = build(args.out)
-    print(f"{len(written)} files under {args.out / 'docs'}, sitemap updated", file=sys.stderr)
+    where = " and ".join(str(args.out / lang.prefix / "docs") for lang in LANGS)
+    print(f"{len(written)} files under {where}, sitemap updated", file=sys.stderr)
     return 0
 
 

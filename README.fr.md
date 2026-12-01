@@ -120,7 +120,7 @@ installez plutôt depuis les sources avec uv (voir
 
 ## Pour aller plus loin
 
-La documentation de référence est publiée sur **[herald.day/docs](https://herald.day/docs/)** et se trouve dans `docs/`, en anglais.
+La documentation de référence est publiée sur **[herald.day/docs](https://herald.day/docs/)** et se trouve dans `docs/`, en anglais ; sa traduction en portugais du Brésil est sur [herald.day/pt/docs](https://herald.day/pt/docs/) et dans `docs/pt-BR/`.
 
 | Guide | Contenu |
 |---|---|

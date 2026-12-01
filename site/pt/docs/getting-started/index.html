@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Primeiros passos · Documentação do Herald</title>
+  <meta name="description" content="Como uma execução funciona, as duas formas de instalar o Herald (a imagem Docker ou pelo código-fonte) e os comandos do dia a dia. Quando ele estiver…">
+  <link rel="canonical" href="https://herald.day/pt/docs/getting-started/">
+  <link rel="alternate" hreflang="en" href="https://herald.day/docs/getting-started/">
+  <link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/getting-started/">
+  <link rel="alternate" hreflang="x-default" href="https://herald.day/docs/getting-started/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Primeiros passos · Documentação do Herald">
+  <meta property="og:description" content="Como uma execução funciona, as duas formas de instalar o Herald (a imagem Docker ou pelo código-fonte) e os comandos do dia a dia. Quando ele estiver…">
+  <meta property="og:url" content="https://herald.day/pt/docs/getting-started/">
+  <meta property="og:image" content="https://herald.day/og/pt/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Primeiros passos · Documentação do Herald">
+  <meta name="twitter:description" content="Como uma execução funciona, as duas formas de instalar o Herald (a imagem Docker ou pelo código-fonte) e os comandos do dia a dia. Quando ele estiver…">
+  <meta name="twitter:image" content="https://herald.day/og/pt/docs.png">
+  <meta name="twitter:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/copy.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/pt/"}, {"@type": "ListItem", "position": 2, "name": "Documentação", "item": "https://herald.day/pt/docs/"}, {"@type": "ListItem", "position": 3, "name": "Primeiros passos", "item": "https://herald.day/pt/docs/getting-started/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentação · Português e inglês · Código aberto</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Idioma: </span><span class="code" aria-hidden="true">PT</span><span class="name">Português</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Idioma">
+          <li><a href="/docs/getting-started/" hreflang="en" lang="en"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+          <li><a href="/pt/docs/getting-started/" hreflang="pt-BR" lang="pt-BR" aria-current="true"><span class="name">Português</span><span class="code" aria-hidden="true">PT</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/pt/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Seções">
+      <ul class="sections">
+      <li><a href="/pt/">Início</a></li>
+      <li><a href="/pt/story/">A história</a></li>
+      <li><a href="/pt/how-it-works/">Como funciona</a></li>
+      <li><a href="/pt/get-started/">Comece</a></li>
+      <li><a href="/pt/docs/" aria-current="page">Documentação</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>Todos os guias <span>Primeiros passos</span></summary>
+        <nav aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/" aria-current="page">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/docs/channels/" hreflang="en">Canais (em inglês)</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/docs/integrations/" hreflang="en">Receitas para plataformas de agentes (em inglês)</a></li>
+<li><a href="/docs/integrations/claude/" hreflang="en">Claude Desktop e Code (em inglês)</a></li>
+<li><a href="/docs/integrations/hermes/" hreflang="en">Hermes Agent (em inglês)</a></li>
+<li><a href="/docs/integrations/n8n/" hreflang="en">n8n (em inglês)</a></li>
+<li><a href="/docs/integrations/openbot/" hreflang="en">OpenBot (em inglês)</a></li>
+<li><a href="/docs/integrations/openclaw/" hreflang="en">OpenClaw (em inglês)</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/docs/architecture/" hreflang="en">Arquitetura (em inglês)</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/" aria-current="page">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/docs/channels/" hreflang="en">Canais (em inglês)</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/docs/integrations/" hreflang="en">Receitas para plataformas de agentes (em inglês)</a></li>
+<li><a href="/docs/integrations/claude/" hreflang="en">Claude Desktop e Code (em inglês)</a></li>
+<li><a href="/docs/integrations/hermes/" hreflang="en">Hermes Agent (em inglês)</a></li>
+<li><a href="/docs/integrations/n8n/" hreflang="en">n8n (em inglês)</a></li>
+<li><a href="/docs/integrations/openbot/" hreflang="en">OpenBot (em inglês)</a></li>
+<li><a href="/docs/integrations/openclaw/" hreflang="en">OpenClaw (em inglês)</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/docs/architecture/" hreflang="en">Arquitetura (em inglês)</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Comece aqui</p>
+<h1 id="primeiros-passos">Primeiros passos</h1>
+        </header>
+<nav class="toc" aria-label="Nesta página">
+<p>Nesta página</p>
+<ol>
+<li><a href="#como-funciona">Como funciona</a></li>
+<li><a href="#rodar-a-imagem-docker">Rodar a imagem Docker</a></li>
+<li><a href="#instalar-pelo-código-fonte">Instalar pelo código-fonte</a></li>
+<li><a href="#no-dia-a-dia">No dia a dia</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>Como uma execução funciona, as duas formas de instalar o Herald (a imagem Docker ou pelo
+código-fonte) e os comandos do dia a dia. Quando ele estiver rodando, escolha suas
+<a href="/pt/docs/configuration/#categorias">categorias</a>, um <a href="/pt/docs/providers/">provedor de IA</a>, os
+<a href="/docs/channels/">canais</a> que recebem o briefing e um <a href="/pt/docs/scheduling/">agendamento</a>.</p>
+<h2 id="como-funciona"><a class="anchor" href="#como-funciona">Como funciona</a></h2>
+<p>O Herald lê algumas centenas de fontes: sites de notícias, newsletters e dados oficiais do BCB,
+IBGE, CVM, SEC, Fed e outros. Descarta a maior parte sem gastar um token, junta a mesma notícia
+contada por muitos veículos, pede a um modelo barato que dê nota ao que sobrou e deixa um modelo
+forte escrever entradas curtas e factuais nos dois idiomas. As fontes são postas pelo código,
+nunca inventadas pelo modelo. Uma execução completa típica com chaves de API custa bem menos de
+US$ 1. Os temas vão de tecnologia, IA, fintech, pagamentos, cripto, mercados, economia,
+política, regulação e esportes a ciência, saúde, clima e energia, cultura e startups.</p>
+<p>O Herald é <strong>um job, não um servidor</strong>. Cada execução coleta as notícias das últimas N horas,
+monta o briefing, entrega nos canais que você ligou, registra o que foi publicado e termina. Você
+o roda uma vez por dia com um agendador (cron, systemd, Docker, GitHub Actions).</p>
+<pre><code>06:00  scheduler starts `herald`
+       fetch ~1,240 sources → normalize → drop already published → pre-filter (no LLM)
+       → cluster → score (cheap model) → select (thresholds, caps, diversity)
+       → write (strong model, pt-BR + en in one call) → render Markdown
+       → deliver (every enabled channel: Telegram, WhatsApp, email, Slack, ...)
+       → record history → exit
+</code></pre>
+<p>Cada briefing também é salvo em <code>data/briefings/&lt;date&gt;.pt-BR.md</code> e <code>.en.md</code>, e cada execução grava
+um relatório em <code>data/reports/</code>:</p>
+<pre><code>Herald run 20261130T090002-1a2b3c  window=24h  status=ok  (America/Sao_Paulo)
+funnel  fetched 4,112 → normalized 4,020 → unseen 3,870 → prefiltered 392 → clusters 268 → scored 268 → selected 30 → enriched 30
+sources 3 skipped · 21 empty · 4 error · 262 ok
+ai      scoring    claude-haiku-5-5        12 calls    71,204 in (48,000 cached) / 11,890 out  $0.0127
+ai      enrichment claude-opus-5-5         30 calls   118,330 in (0 cached) / 24,770 out  $0.9687
+total   $0.9814
+</code></pre>
+<p>(Números ilustrativos. Os custos vêm da tabela <code>ai.pricing</code> da sua configuração.)</p>
+<p>Detalhes do design: <a href="/docs/architecture/"><code>docs/architecture.md</code></a> · Situação das fontes:
+<a href="/docs/sources-report/"><code>docs/sources-report.md</code></a> · Privacidade/LGPD:
+<a href="/pt/docs/privacy/"><code>docs/privacy.md</code></a> · Marca: <a href="/pt/docs/brand/"><code>docs/brand</code></a></p>
+<h2 id="rodar-a-imagem-docker"><a class="anchor" href="#rodar-a-imagem-docker">Rodar a imagem Docker</a></h2>
+<p>Cada versão com tag publica uma imagem pronta, <code>ghcr.io/felipebossolani/herald</code>. O Herald está em
+beta: <code>:beta</code> é a versão beta mais recente, e cada versão também tem a própria tag, como
+<code>:0.3.4-beta</code> (<code>:latest</code> chega com a primeira versão estável). Você não instala nada além do
+Docker:</p>
+<pre><code class="language-bash">mkdir -p herald/data &amp;&amp; cd herald
+docker run --rm --entrypoint cat ghcr.io/felipebossolani/herald:beta /app/config.example.json &gt; config.json
+docker run --rm --entrypoint cat ghcr.io/felipebossolani/herald:beta /app/.env.example &gt; .env
+alias herald='docker run --rm -it -v &quot;$PWD/config.json:/app/config.json&quot; -v &quot;$PWD/.env:/app/.env&quot; -v &quot;$PWD/data:/app/data&quot; ghcr.io/felipebossolani/herald:beta'
+
+herald init        # pick the AI provider and categories; then put the provider's key in .env
+herald --dry-run   # builds today's briefing in data/briefings/, sends nothing
+herald             # real run: delivers to the enabled channels and records history
+</code></pre>
+<ul>
+<li><code>config.json</code> e <code>.env</code> precisam existir antes de o Docker montá-los (senão o Docker cria
+diretórios no lugar deles); é para isso que servem as duas linhas com <code>cat</code>. Eles são montados
+com leitura e escrita, para que <code>herald init</code> e <code>herald categories</code> possam salvar suas escolhas.</li>
+<li>A imagem roda como um usuário com uid 1000. Se o seu uid for outro (<code>id -u</code>), deixe <code>data/</code>
+gravável para esse usuário ou, em vez disso, use um volume nomeado (<code>-v herald-data:/app/data</code>).</li>
+<li>Histórico, briefings, relatórios de execução e o modelo de embeddings ficam em <code>data/</code>.</li>
+<li>A imagem só funciona com provedores de chave de API; <code>claude-code</code> e <code>codex</code> precisam do host,
+onde o CLI está logado (veja <a href="/pt/docs/providers/#usando-uma-assinatura-do-claude-ou-do-chatgpt-claude-code-codex">provedores</a>).</li>
+</ul>
+<p>Para construir a imagem você mesmo, use <code>docker compose</code> a partir de um clone (veja
+<a href="/pt/docs/scheduling/">Agendamento</a>).</p>
+<h2 id="instalar-pelo-código-fonte"><a class="anchor" href="#instalar-pelo-código-fonte">Instalar pelo código-fonte</a></h2>
+<p>Requer Python 3.12+ e <a href="https://docs.astral.sh/uv/">uv</a>.</p>
+<pre><code class="language-bash">git clone https://github.com/felipebossolani/herald &amp;&amp; cd herald
+uv sync --extra embed            # 'embed' adds local multilingual embeddings (fastembed)
+
+uv run herald init               # onboarding: creates config.json and .env, asks provider + categories
+# fill in the provider's key in .env, if it needs one (see docs/providers.md)
+
+uv run herald --dry-run          # writes data/briefings/&lt;date&gt;.*.md, sends nothing, records nothing
+uv run herald                    # real run: delivers to enabled channels and records history
+</code></pre>
+<p>O <code>herald init</code> faz duas perguntas:</p>
+<ul>
+<li>qual provedor de IA usar, salvo como <code>HERALD_AI_PROVIDER</code> no <code>.env</code>;</li>
+<li>quais categorias seguir, salvas como <code>profiles.enabled</code> no <code>config.json</code>.</li>
+</ul>
+<p>Em scripts, passe as duas respostas como flags: <code>herald init --provider anthropic --categories br eu-politics sports</code>.
+Os provedores e suas chaves estão em <a href="/pt/docs/providers/">Provedores de IA</a>.</p>
+<p><strong>Teste rápido de custo zero</strong>, sem chave nenhuma: <code>HERALD_AI_PROVIDER=none uv run herald --dry-run</code>.
+A relevância do pré-filtro vira a nota, e as entradas usam o texto do feed.</p>
+<h2 id="no-dia-a-dia"><a class="anchor" href="#no-dia-a-dia">No dia a dia</a></h2>
+<pre><code>herald [--config config.json] [--data-dir DIR] [--log-level INFO] run [--hours 24] [--profile ID ...] [--dry-run]
+herald init [--provider NAME] [--categories ID ...]          # onboarding
+herald categories list|set|add|remove [ID ...]               # the categories you follow
+herald --hours 6                                             # catch up on the last 6 hours
+herald history &quot;Copom&quot; [--days 30] [--profile br-economy]   # search past briefings, any language
+herald runs                                                  # recent runs
+herald sources add URL [URL...] [--yes] [--file F]           # find the feed, AI fills the entry, confirm
+herald sources validate [--only ID] [--status unchecked]     # re-check feeds, update status + report
+herald sources report                                        # regenerate docs/sources-report.md
+herald sources health [--runs 14] [--apply]                  # flaky vs dead sources; --apply marks dead
+herald subscribers add|confirm|unsubscribe|list|export|delete|prune [EMAIL|TOKEN|telegram:CHAT_ID]
+herald bot telegram                                          # Telegram bot for subscribers (long polling)
+herald notify preview [--channel TYPE] [--date YYYY-MM-DD] [--lang L] [--sample] [--alert]  # what each channel would send, offline
+herald notify send [--channel TYPE] [--date YYYY-MM-DD] [--lang L] [--sample] [--alert]     # send it for real (release checks)
+herald dev sink [--port 8787] [--secret S | --standard-webhooks-secret S | --token T] [--out DIR]  # local webhook receiver
+</code></pre>
+<p>Notícias já publicadas não se repetem nos dias seguintes. <code>herald --hours 12</code> é um atalho para
+<code>herald run --hours 12</code>.</p>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/pt-BR/getting-started.md">Editar esta página no GitHub</a></p>
+          <nav class="pager" aria-label="Anterior e próximo"><a class="prev" href="/pt/docs/" rel="prev"><span>Anterior</span>Visão geral</a><a class="next" href="/pt/docs/configuration/" rel="next"><span>Próximo</span>Configuração</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>O Herald é código aberto, sob a licença MIT. © Felipe Bossolani.</p><p>Este site não grava cookies, não tem analytics e não carrega nada de outros servidores.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Código no GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

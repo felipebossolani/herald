@@ -53,6 +53,7 @@ LINES = {
         "story": "Cada notícia uma vez, só os fatos, com a fonte do lado.",
         "how-it-works": "Uma tarefa, não um servidor: roda uma vez por dia e encerra.",
         "get-started": "Rode na sua máquina, com Docker ou com Python e uv.",
+        "docs": "Todos os guias para instalar, configurar e estender o Herald.",
     },
     "es": {
         "home": "Herald lee fuentes de todo el mundo para que leas una sola página.",
@@ -232,8 +233,8 @@ def read_pages() -> list[Page]:
         r.feed(path.read_text(encoding="utf-8"))
         if not r.og_url:
             continue
-        if path.is_relative_to(SITE / "docs") and path != SITE / "docs" / "index.html":
-            continue  # the guides share the /docs/ card; scripts/build_docs.py sets their tags
+        if "docs" in path.relative_to(SITE).parts and path.parent.name != "docs":
+            continue  # the guides share their /docs/ card; scripts/build_docs.py sets their tags
         url = urlsplit(r.og_url)
         slug = r.lang.split("-")[0].lower()
         parts = [p for p in url.path.split("/") if p]

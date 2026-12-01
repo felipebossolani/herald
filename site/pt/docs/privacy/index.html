@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacidade e LGPD · Documentação do Herald</title>
+  <meta name="description" content="Esta página descreve como uma instalação do Herald trata dados pessoais quando o notificador de email ou o bot do Telegram (herald bot telegram com…">
+  <link rel="canonical" href="https://herald.day/pt/docs/privacy/">
+  <link rel="alternate" hreflang="en" href="https://herald.day/docs/privacy/">
+  <link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/privacy/">
+  <link rel="alternate" hreflang="x-default" href="https://herald.day/docs/privacy/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Privacidade e LGPD · Documentação do Herald">
+  <meta property="og:description" content="Esta página descreve como uma instalação do Herald trata dados pessoais quando o notificador de email ou o bot do Telegram (herald bot telegram com…">
+  <meta property="og:url" content="https://herald.day/pt/docs/privacy/">
+  <meta property="og:image" content="https://herald.day/og/pt/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacidade e LGPD · Documentação do Herald">
+  <meta name="twitter:description" content="Esta página descreve como uma instalação do Herald trata dados pessoais quando o notificador de email ou o bot do Telegram (herald bot telegram com…">
+  <meta name="twitter:image" content="https://herald.day/og/pt/docs.png">
+  <meta name="twitter:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/pt/"}, {"@type": "ListItem", "position": 2, "name": "Documentação", "item": "https://herald.day/pt/docs/"}, {"@type": "ListItem", "position": 3, "name": "Privacidade e LGPD", "item": "https://herald.day/pt/docs/privacy/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentação · Português e inglês · Código aberto</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Idioma: </span><span class="code" aria-hidden="true">PT</span><span class="name">Português</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Idioma">
+          <li><a href="/docs/privacy/" hreflang="en" lang="en"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+          <li><a href="/pt/docs/privacy/" hreflang="pt-BR" lang="pt-BR" aria-current="true"><span class="name">Português</span><span class="code" aria-hidden="true">PT</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/pt/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Seções">
+      <ul class="sections">
+      <li><a href="/pt/">Início</a></li>
+      <li><a href="/pt/story/">A história</a></li>
+      <li><a href="/pt/how-it-works/">Como funciona</a></li>
+      <li><a href="/pt/get-started/">Comece</a></li>
+      <li><a href="/pt/docs/" aria-current="page">Documentação</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>Todos os guias <span>Privacidade e LGPD</span></summary>
+        <nav aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/docs/channels/" hreflang="en">Canais (em inglês)</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/docs/integrations/" hreflang="en">Receitas para plataformas de agentes (em inglês)</a></li>
+<li><a href="/docs/integrations/claude/" hreflang="en">Claude Desktop e Code (em inglês)</a></li>
+<li><a href="/docs/integrations/hermes/" hreflang="en">Hermes Agent (em inglês)</a></li>
+<li><a href="/docs/integrations/n8n/" hreflang="en">n8n (em inglês)</a></li>
+<li><a href="/docs/integrations/openbot/" hreflang="en">OpenBot (em inglês)</a></li>
+<li><a href="/docs/integrations/openclaw/" hreflang="en">OpenClaw (em inglês)</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/docs/architecture/" hreflang="en">Arquitetura (em inglês)</a></li>
+<li><a href="/pt/docs/privacy/" aria-current="page">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/docs/channels/" hreflang="en">Canais (em inglês)</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/docs/integrations/" hreflang="en">Receitas para plataformas de agentes (em inglês)</a></li>
+<li><a href="/docs/integrations/claude/" hreflang="en">Claude Desktop e Code (em inglês)</a></li>
+<li><a href="/docs/integrations/hermes/" hreflang="en">Hermes Agent (em inglês)</a></li>
+<li><a href="/docs/integrations/n8n/" hreflang="en">n8n (em inglês)</a></li>
+<li><a href="/docs/integrations/openbot/" hreflang="en">OpenBot (em inglês)</a></li>
+<li><a href="/docs/integrations/openclaw/" hreflang="en">OpenClaw (em inglês)</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/docs/architecture/" hreflang="en">Arquitetura (em inglês)</a></li>
+<li><a href="/pt/docs/privacy/" aria-current="page">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Projeto</p>
+<h1 id="privacidade-e-lgpd">Privacidade e LGPD</h1>
+        </header>
+<nav class="toc" aria-label="Nesta página">
+<p>Nesta página</p>
+<ol>
+<li><a href="#o-que-é-coletado">O que é coletado</a></li>
+<li><a href="#base-legal-e-confirmação">Base legal e confirmação</a></li>
+<li><a href="#cancelamento-da-inscrição">Cancelamento da inscrição</a></li>
+<li><a href="#devoluções">Devoluções</a></li>
+<li><a href="#direitos-do-titular-lgpd-art-18">Direitos do titular (LGPD, art. 18)</a></li>
+<li><a href="#retenção">Retenção</a></li>
+<li><a href="#armazenamento-e-compartilhamento">Armazenamento e compartilhamento</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>Esta página descreve como uma instalação do Herald trata dados pessoais quando o notificador de
+email ou o bot do Telegram (<code>herald bot telegram</code> com <code>&quot;subscribers&quot;: true</code>) está ligado. O
+responsável por uma instância do Herald é o <em>controlador</em> dos dados, nos termos da LGPD (Lei nº
+13.709/2018); adapte este texto à sua instalação e publique-o no <code>privacy_url</code> configurado para o
+notificador de email e o notificador do Telegram (o bot aponta para ele no <code>/privacy</code>).</p>
+<h2 id="o-que-é-coletado"><a class="anchor" href="#o-que-é-coletado">O que é coletado</a></h2>
+<p>Assinantes por email:</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Endereço de email</td>
+<td>Entregar o briefing</td>
+</tr>
+<tr>
+<td>Idioma (<code>pt-BR</code> / <code>en</code>)</td>
+<td>Escolher a edição do briefing</td>
+</tr>
+<tr>
+<td><code>created_at</code>, <code>consent_at</code>, <code>consent_source</code></td>
+<td>Registrar quando e onde o consentimento foi dado</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>Links de confirmação e de cancelamento sem expor o endereço</td>
+</tr>
+<tr>
+<td><code>unsubscribed_at</code></td>
+<td>Respeitar e comprovar o cancelamento</td>
+</tr>
+<tr>
+<td><code>bounced_at</code></td>
+<td>Parar de enviar para um endereço que o servidor de destino recusou de forma definitiva</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Assinantes do bot do Telegram, um registro por chat:</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>channel</code>, <code>chat_id</code></td>
+<td>Entregar o briefing naquele chat</td>
+</tr>
+<tr>
+<td>Status (<code>pending</code> / <code>active</code> / <code>unsubscribed</code>)</td>
+<td>Exigir a confirmação e respeitar cancelamentos</td>
+</tr>
+<tr>
+<td>Idioma (<code>pt-BR</code> / <code>en</code>)</td>
+<td>Escolher a edição do briefing e o idioma das respostas do bot</td>
+</tr>
+<tr>
+<td>Categorias seguidas</td>
+<td>Limitar o briefing às seções que o assinante escolheu (vazio = todas)</td>
+</tr>
+<tr>
+<td><code>created_at</code>, <code>consent_at</code>, <code>consent_source</code></td>
+<td>Registrar quando e onde o consentimento foi dado</td>
+</tr>
+<tr>
+<td><code>unsubscribed_at</code></td>
+<td>Respeitar e comprovar o cancelamento</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>O bot não guarda nomes, nomes de usuário, números de telefone nem mensagens. Ele só lê as mensagens
+que são comandos enviados a ele num chat privado; qualquer outra mensagem, e tudo o que chega de
+grupos, é ignorado sem ser lido. O <code>language_code</code> do Telegram é usado uma vez, para escolher o
+idioma da resposta, e não é guardado. O offset de atualizações guardado no <code>herald.db</code> é um
+contador, não um dado pessoal.</p>
+<p>O Herald não usa pixels de rastreamento, rastreamento de cliques nem analytics de terceiros. As
+entregas por Slack, Discord, Matrix, Teams, Google Chat, webhook e pelo <code>chat_id</code> do Telegram vão
+para canais que o responsável controla e não guardam dados de assinantes.
+As notificações push (ntfy, Pushover) levam só a data, o número de notícias e três manchetes; elas
+passam pelo servidor do ntfy (ntfy.sh, a menos que seja auto-hospedado) ou pelo Pushover, sob os
+termos de cada um.</p>
+<p>Os destinatários do WhatsApp são números de telefone que o responsável lista no <code>config.json</code>; o
+Herald não os guarda em nenhum outro lugar e os mascara nos logs e nos relatórios de execução. As
+mensagens passam pela WhatsApp Business Cloud API da Meta, então a Meta trata o número e a mensagem
+sob os próprios termos. Só adicione um número depois que o titular dele concordar explicitamente em
+receber o briefing pelo WhatsApp, e guarde um registro desse consentimento. Respostas com <code>STOP</code> /
+<code>PARAR</code> ainda não são processadas automaticamente: o responsável tira o número de <code>recipients</code>
+quando alguém cancela.</p>
+<h2 id="base-legal-e-confirmação"><a class="anchor" href="#base-legal-e-confirmação">Base legal e confirmação</a></h2>
+<p>Consentimento (LGPD, art. 7º, I). A inscrição usa confirmação dupla (double opt-in):</p>
+<ol>
+<li><code>herald subscribers add someone@example.com --lang pt-BR --source &quot;site form&quot;</code> guarda o
+endereço como <code>pending</code> e envia uma mensagem de confirmação.</li>
+<li>O assinante confirma pelo link (um endpoint do responsável que chama
+<code>herald subscribers confirm &lt;token&gt;</code>) ou respondendo à mensagem; nesse caso, o responsável roda o
+mesmo comando.</li>
+<li>Só assinantes <code>active</code> recebem briefings.</li>
+</ol>
+<p>Quando o consentimento já foi coletado e confirmado em outro lugar (por exemplo, numa lista com
+confirmação dupla que já existe), importe com <code>--confirmed --source &quot;&lt;where&gt;&quot;</code> para que o registro
+mostre a origem.</p>
+<p>O bot do Telegram também usa confirmação dupla:</p>
+<ol>
+<li><code>/start</code> explica o que o bot envia e guarda e oferece um botão de confirmação. Ele mantém um
+registro <code>pending</code> (só o id do chat e o idioma) por até 24 horas.</li>
+<li>O botão (ou <code>/start confirm</code>) vindo daquele chat dentro dessas 24 horas registra o consentimento
+com <code>consent_source</code> <code>telegram /start</code>. Um <code>/start confirm</code> sem o registro pendente (por
+exemplo, vindo de um link <code>t.me/&lt;bot&gt;?start=confirm</code>) só mostra a explicação de novo.</li>
+<li>Só chats confirmados (<code>active</code>) recebem briefings.</li>
+</ol>
+<h2 id="cancelamento-da-inscrição"><a class="anchor" href="#cancelamento-da-inscrição">Cancelamento da inscrição</a></h2>
+<p>Todo email tem um link de cancelamento e cabeçalhos <code>List-Unsubscribe</code> (cancelamento com um clique
+quando há um endpoint HTTP configurado em <code>unsubscribe_base_url</code>; senão, <code>mailto:</code>). O cancelamento
+vale antes da próxima entrega: <code>herald subscribers unsubscribe &lt;email-or-token&gt;</code>.</p>
+<p>Assinantes do bot enviam <code>/stop</code>. Quando alguém bloqueia o bot, o Telegram recusa a próxima entrega
+e o Herald marca aquele chat como cancelado.</p>
+<h2 id="devoluções"><a class="anchor" href="#devoluções">Devoluções</a></h2>
+<p>Quando o servidor de destino recusa um endereço de forma definitiva (uma recusa SMTP <code>5xx</code> do
+destinatário, ou o Resend rejeitando o endereço <code>to</code>), o Herald marca o assinante como <code>bounced</code> e
+registra <code>bounced_at</code>; endereços devolvidos não recebem mais email. Recusas temporárias (<code>4xx</code>) e
+recusas do lado do remetente (<code>5.7.x</code>, <code>530</code>, <code>535</code>) não mudam nada. Os relatórios de entrega
+guardam só os códigos de status SMTP; o texto da resposta e os endereços ficam de fora.
+Adicionar o endereço de novo com <code>--confirmed</code> o deixa ativo (com um token novo).</p>
+<h2 id="direitos-do-titular-lgpd-art-18"><a class="anchor" href="#direitos-do-titular-lgpd-art-18">Direitos do titular (LGPD, art. 18)</a></h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Direito</th>
+<th>Email</th>
+<th>Bot do Telegram (no chat)</th>
+<th>Bot do Telegram (responsável)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acesso / portabilidade</td>
+<td><code>herald subscribers export &lt;email&gt;</code> (JSON)</td>
+<td><code>/export</code></td>
+<td><code>herald subscribers export telegram:&lt;chat_id&gt;</code></td>
+</tr>
+<tr>
+<td>Correção</td>
+<td>rode <code>add</code> de novo com o novo idioma</td>
+<td><code>/lang</code>, <code>/follow</code>, <code>/unfollow</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Eliminação</td>
+<td><code>herald subscribers delete &lt;email&gt;</code></td>
+<td><code>/delete</code></td>
+<td><code>herald subscribers delete telegram:&lt;chat_id&gt;</code></td>
+</tr>
+<tr>
+<td>Revogação do consentimento</td>
+<td><code>herald subscribers unsubscribe &lt;email&gt;</code></td>
+<td><code>/stop</code></td>
+<td><code>herald subscribers unsubscribe telegram:&lt;chat_id&gt;</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>No bot, <code>/privacy</code> resume esta página. A eliminação apaga o registro inteiro de uma vez.</p>
+<h2 id="retenção"><a class="anchor" href="#retenção">Retenção</a></h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Registro</th>
+<th>Mantido por</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inscrições por email pendentes (não confirmadas)</td>
+<td>7 dias; depois, apagadas</td>
+</tr>
+<tr>
+<td><code>/start</code> pendente no bot (só o id do chat e o idioma)</td>
+<td>24 horas; depois, apagado</td>
+</tr>
+<tr>
+<td>Registros cancelados (email e bot)</td>
+<td>30 dias (prova do cancelamento); depois, apagados</td>
+</tr>
+<tr>
+<td>Registros de email devolvidos</td>
+<td>30 dias; depois, apagados</td>
+</tr>
+<tr>
+<td>Assinantes ativos (email e bot)</td>
+<td>enquanto durar a inscrição</td>
+</tr>
+<tr>
+<td>Notícias publicadas (sem dados pessoais)</td>
+<td><code>history.retention_days</code> (padrão 365)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A limpeza roda automaticamente no fim de cada execução do pipeline, ou manualmente com
+<code>herald subscribers prune</code>.</p>
+<h2 id="armazenamento-e-compartilhamento"><a class="anchor" href="#armazenamento-e-compartilhamento">Armazenamento e compartilhamento</a></h2>
+<p>Os dados dos assinantes (email e bot) ficam num arquivo SQLite próprio, <code>&lt;data_dir&gt;/subscribers.db</code>,
+separado do histórico de notícias (<code>herald.db</code>), para que possam ficar fora de caches e de backups
+compartilhados. O workflow do GitHub Actions que vem com o Herald não guarda esse arquivo em cache;
+rode o notificador de email e o bot numa máquina que você controla. Os dados só são compartilhados
+com o provedor de email configurado pelo responsável (o servidor SMTP, ou o Resend com
+<code>transport: &quot;resend&quot;</code>; endereços de email) e com o Telegram (ids de chat, para entregar as
+mensagens), para fazer a entrega; cada um trata os dados sob os próprios termos. Mantenha o arquivo
+privado e faça backup criptografado dele.</p>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/pt-BR/privacy.md">Editar esta página no GitHub</a></p>
+          <nav class="pager" aria-label="Anterior e próximo"><a class="prev" href="/pt/docs/mcp/" rel="prev"><span>Anterior</span>Servidor MCP</a><a class="next" href="/pt/docs/development/" rel="next"><span>Próximo</span>Desenvolvimento</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>O Herald é código aberto, sob a licença MIT. © Felipe Bossolani.</p><p>Este site não grava cookies, não tem analytics e não carrega nada de outros servidores.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Código no GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

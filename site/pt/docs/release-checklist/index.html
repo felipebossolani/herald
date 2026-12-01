@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checklist de lançamento · Documentação do Herald</title>
+  <meta name="description" content="Cada caminho de entrega é provado isoladamente antes de uma versão que o altere: um canal, uma execução real, nada mais no circuito. Três camadas rodam…">
+  <link rel="canonical" href="https://herald.day/pt/docs/release-checklist/">
+  <link rel="alternate" hreflang="en" href="https://herald.day/docs/release-checklist/">
+  <link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/release-checklist/">
+  <link rel="alternate" hreflang="x-default" href="https://herald.day/docs/release-checklist/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Checklist de lançamento · Documentação do Herald">
+  <meta property="og:description" content="Cada caminho de entrega é provado isoladamente antes de uma versão que o altere: um canal, uma execução real, nada mais no circuito. Três camadas rodam…">
+  <meta property="og:url" content="https://herald.day/pt/docs/release-checklist/">
+  <meta property="og:image" content="https://herald.day/og/pt/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Checklist de lançamento · Documentação do Herald">
+  <meta name="twitter:description" content="Cada caminho de entrega é provado isoladamente antes de uma versão que o altere: um canal, uma execução real, nada mais no circuito. Três camadas rodam…">
+  <meta name="twitter:image" content="https://herald.day/og/pt/docs.png">
+  <meta name="twitter:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/copy.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/pt/"}, {"@type": "ListItem", "position": 2, "name": "Documentação", "item": "https://herald.day/pt/docs/"}, {"@type": "ListItem", "position": 3, "name": "Checklist de lançamento", "item": "https://herald.day/pt/docs/release-checklist/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentação · Português e inglês · Código aberto</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Idioma: </span><span class="code" aria-hidden="true">PT</span><span class="name">Português</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Idioma">
+          <li><a href="/docs/release-checklist/" hreflang="en" lang="en"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+          <li><a href="/pt/docs/release-checklist/" hreflang="pt-BR" lang="pt-BR" aria-current="true"><span class="name">Português</span><span class="code" aria-hidden="true">PT</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/pt/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Seções">
+      <ul class="sections">
+      <li><a href="/pt/">Início</a></li>
+      <li><a href="/pt/story/">A história</a></li>
+      <li><a href="/pt/how-it-works/">Como funciona</a></li>
+      <li><a href="/pt/get-started/">Comece</a></li>
+      <li><a href="/pt/docs/" aria-current="page">Documentação</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>Todos os guias <span>Checklist de lançamento</span></summary>
+        <nav aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/docs/channels/" hreflang="en">Canais (em inglês)</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/docs/integrations/" hreflang="en">Receitas para plataformas de agentes (em inglês)</a></li>
+<li><a href="/docs/integrations/claude/" hreflang="en">Claude Desktop e Code (em inglês)</a></li>
+<li><a href="/docs/integrations/hermes/" hreflang="en">Hermes Agent (em inglês)</a></li>
+<li><a href="/docs/integrations/n8n/" hreflang="en">n8n (em inglês)</a></li>
+<li><a href="/docs/integrations/openbot/" hreflang="en">OpenBot (em inglês)</a></li>
+<li><a href="/docs/integrations/openclaw/" hreflang="en">OpenClaw (em inglês)</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/docs/architecture/" hreflang="en">Arquitetura (em inglês)</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/" aria-current="page">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/docs/channels/" hreflang="en">Canais (em inglês)</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/docs/integrations/" hreflang="en">Receitas para plataformas de agentes (em inglês)</a></li>
+<li><a href="/docs/integrations/claude/" hreflang="en">Claude Desktop e Code (em inglês)</a></li>
+<li><a href="/docs/integrations/hermes/" hreflang="en">Hermes Agent (em inglês)</a></li>
+<li><a href="/docs/integrations/n8n/" hreflang="en">n8n (em inglês)</a></li>
+<li><a href="/docs/integrations/openbot/" hreflang="en">OpenBot (em inglês)</a></li>
+<li><a href="/docs/integrations/openclaw/" hreflang="en">OpenClaw (em inglês)</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/docs/architecture/" hreflang="en">Arquitetura (em inglês)</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/" aria-current="page">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Projeto</p>
+<h1 id="checklist-de-lançamento">Checklist de lançamento</h1>
+        </header>
+<nav class="toc" aria-label="Nesta página">
+<p>Nesta página</p>
+<ol>
+<li><a href="#como-cada-verificação-roda">Como cada verificação roda</a></li>
+<li><a href="#status-dos-conectores">Status dos conectores</a></li>
+<li><a href="#varredura-de-contratos-na-suíte-de-testes">Varredura de contratos (na suíte de testes)</a></li>
+<li><a href="#coberto-pelo-teste-ponta-a-ponta-local">Coberto pelo teste ponta a ponta local</a></li>
+<li><a href="#verificações-ao-vivo-por-importância-para-o-lançamento">Verificações ao vivo, por importância para o lançamento</a></li>
+<li><a href="#outras-verificações-do-lançamento">Outras verificações do lançamento</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>Cada caminho de entrega é provado isoladamente antes de uma versão que o altere: um canal, uma
+execução real, nada mais no circuito. Três camadas rodam sem nenhuma conta nos serviços (a suíte de
+testes, a varredura de contratos e o teste ponta a ponta local); o que elas não conseguem provar
+precisa das contas reais do dono. Issue de acompanhamento: #21.</p>
+<h2 id="como-cada-verificação-roda"><a class="anchor" href="#como-cada-verificação-roda">Como cada verificação roda</a></h2>
+<p>Toda verificação tem dois passos:</p>
+<ol>
+<li><strong>Prévia, offline.</strong> <code>herald notify preview --sample --channel &lt;type&gt;</code> imprime as requisições
+exatas que o canal enviaria, com a rede desligada. As credenciais só precisam estar definidas.</li>
+<li><strong>Envio ao vivo.</strong> <code>herald notify send --sample --channel &lt;type&gt;</code> entrega de verdade o briefing
+de exemplo incluído, pelo mesmo código do notifier, imprime <code>-&gt; ok</code> ou <code>-&gt; failed</code> por entrega e
+sai com código 1 quando uma delas falha. Adicione <code>--alert</code> para mandar no lugar o alerta de
+execução com falha.</li>
+</ol>
+<p><code>--channel</code> escolhe todos os notifiers daquele tipo na configuração, ligados ou não, e nada mais.
+Se a sua configuração tem dois notifiers do mesmo tipo (dois webhooks, digamos), use uma cópia só
+com o que está em teste. Os assinantes vêm do banco, nunca dos exemplos: rode os envios ao vivo com
+um <code>--data-dir</code> descartável, para que só o chat do operador configurado (<code>chat_id</code>, <code>room_id</code>,
+tópico) seja alcançado, e adicione ali um assinante de teste quando o canal manda para uma lista
+(email). Nunca aponte uma verificação ao vivo para o <code>data/</code> de produção.</p>
+<p>Os comandos abaixo supõem o <code>.env</code> real carregado e um diretório de dados descartável. O exemplo
+incluído tem 3 notícias; para as verificações de tamanho, copie para lá um dia longo de verdade (os
+dados da execução não guardam credenciais, e o <code>subscribers.db</code> fica de fora):</p>
+<pre><code class="language-bash">D=&quot;$(mktemp -d)&quot;
+cp -r data/briefings data/herald.db &quot;$D&quot;/   # optional: then add --date YYYY-MM-DD to a send
+</code></pre>
+<h2 id="status-dos-conectores"><a class="anchor" href="#status-dos-conectores">Status dos conectores</a></h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Conector</th>
+<th>Testes com um fake</th>
+<th>Contrato do serviço</th>
+<th>Varredura longa em seis idiomas</th>
+<th>Ponta a ponta local</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Email por SMTP</td>
+<td><code>test_email.py</code>, <code>test_notify.py</code></td>
+<td>cabeçalhos brutos verificados</td>
+<td>n/a (SMTP)</td>
+<td>Mailpit, seis idiomas</td>
+<td>e2e local passa; corrigido em #139, #140</td>
+</tr>
+<tr>
+<td>Email pelo Resend</td>
+<td><code>test_email.py</code> (<code>FakeResend</code>)</td>
+<td><code>resend.json</code></td>
+<td>sim</td>
+<td>nenhum (só API)</td>
+<td>só contrato</td>
+</tr>
+<tr>
+<td>Canal do Telegram</td>
+<td><code>test_notify.py</code>, <code>test_preview.py</code></td>
+<td><code>telegram.json</code></td>
+<td>sim</td>
+<td>nenhum</td>
+<td>só contrato; ao vivo em 2026-11-30</td>
+</tr>
+<tr>
+<td>Bot do Telegram</td>
+<td><code>test_bot.py</code> (<code>FakeBotAPI</code>)</td>
+<td><code>telegram.json</code></td>
+<td>n/a</td>
+<td>nenhum</td>
+<td>só contrato</td>
+</tr>
+<tr>
+<td>WhatsApp Cloud API</td>
+<td><code>test_whatsapp.py</code></td>
+<td><code>whatsapp.json</code></td>
+<td>sim, template e texto</td>
+<td>nenhum</td>
+<td>só contrato</td>
+</tr>
+<tr>
+<td>Slack</td>
+<td><code>test_chat.py</code></td>
+<td><code>slack.json</code></td>
+<td>sim</td>
+<td>nenhum</td>
+<td>só contrato; corrigido em #141</td>
+</tr>
+<tr>
+<td>Discord</td>
+<td><code>test_chat.py</code></td>
+<td><code>discord.json</code></td>
+<td>sim</td>
+<td>nenhum</td>
+<td>só contrato; corrigido em #141</td>
+</tr>
+<tr>
+<td>Microsoft Teams</td>
+<td><code>test_teams.py</code></td>
+<td><code>teams.json</code></td>
+<td>sim</td>
+<td>nenhum</td>
+<td>só contrato</td>
+</tr>
+<tr>
+<td>Google Chat</td>
+<td><code>test_google_chat.py</code></td>
+<td><code>google_chat.json</code></td>
+<td>sim</td>
+<td>nenhum</td>
+<td>só contrato</td>
+</tr>
+<tr>
+<td>Matrix</td>
+<td><code>test_matrix.py</code></td>
+<td><code>matrix.json</code></td>
+<td>sim</td>
+<td>Conduit: briefing e alerta</td>
+<td>e2e local passa</td>
+</tr>
+<tr>
+<td>ntfy</td>
+<td><code>test_push.py</code></td>
+<td><code>ntfy.json</code></td>
+<td>sim</td>
+<td>ntfy auto-hospedado: briefing, alerta, link de clique</td>
+<td>e2e local passa</td>
+</tr>
+<tr>
+<td>Pushover</td>
+<td><code>test_push.py</code></td>
+<td><code>pushover.json</code></td>
+<td>sim</td>
+<td>nenhum</td>
+<td>só contrato</td>
+</tr>
+<tr>
+<td>Webhook (HMAC, Standard Webhooks, bearer)</td>
+<td><code>test_webhook.py</code>, <code>test_integration_docs.py</code></td>
+<td><code>docs/schemas/herald-event-v1.json</code></td>
+<td>sim, completo e com limite de 64 KiB</td>
+<td><code>herald dev sink</code>: briefing, <code>run.failed</code>, credencial errada recusada</td>
+<td>e2e local passa</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>&quot;Só contrato&quot; significa que cada requisição que o Herald monta é conferida contra a API documentada
+do serviço, mas nenhum servidor do serviço respondeu a ela nesta versão: a verificação ao vivo
+abaixo é a prova.</p>
+<h2 id="varredura-de-contratos-na-suíte-de-testes"><a class="anchor" href="#varredura-de-contratos-na-suíte-de-testes">Varredura de contratos (na suíte de testes)</a></h2>
+<p><code>tests/test_connector_contracts.py</code> roda <code>herald notify preview</code> para cada canal de serviço com um
+briefing longo nos seis idiomas de saída (<code>tests/long_briefing.py</code>: 60 notícias em 24 seções mais
+uma agenda, 63-72 KB de Markdown por idioma, montado com o renderizador real e semeado com
+colchetes, <code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code>, uma URL de 300 caracteres e um emoji). Cada requisição gravada precisa
+passar no contrato do canal em <code>tests/contracts/</code> (ou no schema de evento publicado) e no limite de
+tamanho do serviço, e, nos canais que levam o briefing inteiro, as mensagens de cada idioma juntas
+precisam conter as 60 notícias. Ela roda no gate do Docker e no CI.</p>
+<p>No que um idioma longo se transforma: Telegram 18-21 mensagens, Discord 37-41, WhatsApp em texto
+17-19, Matrix 6 eventos, Teams 4 cards, Google Chat 3-4 mensagens, Slack 1 mensagem de cerca de
+26 blocos (75 KB), email 1 mensagem (HTML cortado em seções inteiras abaixo de 100 KB), os canais
+de push e o template do WhatsApp 1 mensagem curta.</p>
+<h2 id="coberto-pelo-teste-ponta-a-ponta-local"><a class="anchor" href="#coberto-pelo-teste-ponta-a-ponta-local">Coberto pelo teste ponta a ponta local</a></h2>
+<p><code>scripts/e2e-local.sh &lt;channel|all&gt;</code> sobe substitutos locais a partir do <code>docker-compose.e2e.yml</code>
+(Mailpit, um homeserver Matrix Conduit, um servidor ntfy auto-hospedado e três receptores
+<code>herald dev sink</code>) e então, um canal por vez, com uma configuração que só tem aquele notifier
+(<code>scripts/e2e/&lt;channel&gt;.json</code>) e um volume de dados novo, roda <code>herald notify send --sample</code> (e
+<code>--alert</code> quando o canal manda alertas) na imagem de runtime e confere a entrega pela API do
+próprio substituto. Ele imprime PASS/FAIL por canal e sai com código diferente de zero numa falha.
+Precisa de Docker, <code>curl</code> e <code>openssl</code>, gera credenciais de webhook novas a cada execução, abre
+portas só em 127.0.0.1 e remove tudo no fim (<code>E2E_KEEP=1</code> mantém os substitutos no ar para você
+dar uma olhada; <code>docker compose -p herald-e2e down -v</code> os remove depois). É opcional e nunca roda
+no CI.</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Canal</th>
+<th>Substituto</th>
+<th>Verificado por</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>email</code> (SMTP)</td>
+<td>Mailpit</td>
+<td>um assinante por idioma: assunto naquele idioma, partes de texto e HTML, <code>&lt;html lang&gt;</code>, um <code>List-Unsubscribe: &lt;https://...&gt;</code> literal e o <code>List-Unsubscribe-Post</code> de um clique nos cabeçalhos brutos (<code>scripts/e2e/check_email.py</code>)</td>
+</tr>
+<tr>
+<td><code>matrix</code></td>
+<td>Conduit (usuário do bot e sala registrados pelo script)</td>
+<td><code>GET /rooms/{room}/messages</code>: <code>m.text</code> com um <code>formatted_body</code> <code>org.matrix.custom.html</code>, a manchete do exemplo e depois o alerta</td>
+</tr>
+<tr>
+<td><code>ntfy</code></td>
+<td>ntfy auto-hospedado</td>
+<td><code>GET /&lt;topic&gt;/json?poll=1</code>: a manchete principal, o link <code>click</code> para a página do dia e depois o alerta</td>
+</tr>
+<tr>
+<td><code>webhook-hmac</code></td>
+<td><code>herald dev sink --secret</code></td>
+<td>envelopes <code>briefing.published</code> e <code>run.failed</code> salvos pelo sink, que os valida contra o schema; um segredo errado é recusado com 401</td>
+</tr>
+<tr>
+<td><code>webhook-standard-webhooks</code></td>
+<td><code>herald dev sink --standard-webhooks-secret</code></td>
+<td>o mesmo, com assinatura Standard Webhooks</td>
+</tr>
+<tr>
+<td><code>webhook-bearer</code></td>
+<td><code>herald dev sink --token</code></td>
+<td>o mesmo, com <code>Authorization: Bearer</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>[ ] <code>scripts/e2e-local.sh all</code> imprime PASS para todos os canais no commit da versão.</li>
+</ul>
+<p>O teste local prova o lado do Herald em cada protocolo. Ele não substitui as verificações com
+contas reais abaixo para os serviços hospedados (ntfy.sh, um homeserver público, um provedor SMTP
+real).</p>
+<h2 id="verificações-ao-vivo-por-importância-para-o-lançamento"><a class="anchor" href="#verificações-ao-vivo-por-importância-para-o-lançamento">Verificações ao vivo, por importância para o lançamento</a></h2>
+<p>Cada item: de que conta você precisa, o que configurar, o que rodar, o que procurar. Rode a prévia
+primeiro; ela precisa imprimir <code>-&gt; ok</code> para cada idioma antes que qualquer coisa saia.</p>
+<ul>
+<li>[ ] <strong>Email por um provedor real</strong> (Resend com um domínio verificado, ou o seu provedor SMTP).
+<ul>
+<li>Conta: o provedor, um (sub)domínio de envio com SPF, DKIM e DMARC (<a href="/pt/docs/email/">email.md</a>),
+uma caixa de entrada do Gmail e mais uma (Outlook ou Apple Mail).</li>
+<li>Configure: uma cópia da configuração só com o bloco <code>email</code>: <code>transport</code>, <code>from</code> naquele
+domínio e uma <code>unsubscribe_base_url</code> <code>https://</code> que você controla; <code>RESEND_API_KEY</code> ou
+<code>SMTP_*</code> no <code>.env</code>.</li>
+<li>Rode:<pre><code class="language-bash">uv run herald --config config.email.json notify preview --sample --channel email
+uv run herald --config config.email.json --data-dir &quot;$D&quot; subscribers add you@gmail.com --lang pt-BR --confirmed
+uv run herald --config config.email.json --data-dir &quot;$D&quot; notify send --sample --channel email
+uv run herald --config config.email.json --data-dir &quot;$D&quot; notify send --date YYYY-MM-DD --channel email
+</code></pre>
+</li>
+<li>Procure: o botão <strong>Cancelar inscrição</strong> do Gmail ao lado do remetente (um clique: apertá-lo
+precisa chegar ao seu endpoint como um <code>POST</code> com <code>List-Unsubscribe=One-Click</code>); <em>Mostrar
+original</em> diz <code>PASS</code> para SPF, DKIM e DMARC; no dia longo, nada de &quot;[Mensagem cortada]&quot;, e o
+email termina com o aviso &quot;N de M seções (cortado pelo limite de tamanho)&quot; e um link para a
+página completa (com <code>site.enabled</code> e <code>site.base_url</code>); os modos claro e escuro legíveis.
+Envie uma vez para o <a href="https://www.mail-tester.com/">mail-tester.com</a>.</li>
+</ul>
+</li>
+<li>[x] <strong>Canal do Telegram</strong>: validado para a 0.1.0-beta em 2026-11-30. Confira de novo com um dia
+longo:<pre><code class="language-bash">uv run herald --data-dir &quot;$D&quot; notify send --date YYYY-MM-DD --channel telegram
+</code></pre>
+Procure: cerca de 20 mensagens por idioma, em ordem, links como links de texto, nenhum erro
+&quot;can't parse entities&quot;. O Telegram permite cerca de 20 mensagens por minuto num grupo: num chat
+de grupo, a execução espera o <code>retry_after</code> em vez de falhar.</li>
+<li>[ ] <strong>Bot do Telegram</strong> (precisa de uma segunda conta do Telegram como assinante).
+<ul>
+<li>Configure: <code>&quot;subscribers&quot;: true</code> no bloco <code>telegram</code>; rode
+<code>uv run herald --data-dir &quot;$D&quot; bot telegram</code> num terminal.</li>
+<li>Rode, da segunda conta, num chat privado: <code>/start</code>, aperte confirmar, <code>/lang en</code>,
+<code>/follow br</code>, <code>/today</code>, <code>/export</code>; depois, do seu terminal,
+<code>uv run herald --data-dir &quot;$D&quot; notify send --sample --channel telegram</code>; por fim <code>/stop</code>,
+<code>/start</code> de novo e <code>/delete</code>.</li>
+<li>Procure: respostas no idioma escolhido; o <code>/today</code> chega inteiro em várias mensagens; o
+<code>notify send</code> chega ao assinante em inglês; <code>uv run herald --data-dir &quot;$D&quot; subscribers list</code>
+mostra o chat depois da confirmação e nada depois do <code>/delete</code>.</li>
+</ul>
+</li>
+<li>[ ] <strong>WhatsApp</strong> (Cloud API). Comece cedo: a Meta demora a aprovar o template.
+<ul>
+<li>Conta: um app do Meta Business com WhatsApp, o número de teste (ou um real) e o seu telefone
+verificado como destinatário; um token de System User; o template <code>herald_daily</code> aprovado em
+<code>pt_BR</code> (e <code>en_US</code>) com exatamente cinco variáveis
+(<a href="/docs/channels/#whatsapp-official-cloud-api">channels.md</a>).</li>
+<li>Configure: <code>WHATSAPP_PHONE_NUMBER_ID</code>, <code>WHATSAPP_TOKEN</code>, o seu número em <code>recipients</code>.</li>
+<li>Rode:<pre><code class="language-bash">uv run herald notify preview --sample --channel whatsapp
+uv run herald --data-dir &quot;$D&quot; notify send --sample --channel whatsapp
+</code></pre>
+</li>
+<li>Procure: o template com a data, o número de notícias e três manchetes, no idioma certo. Os
+erros 132000 ou 132001 querem dizer que as variáveis ou o idioma do template não batem. Depois,
+mande uma mensagem do seu telefone para o bot e, dentro de 24 horas, teste <code>&quot;mode&quot;: &quot;text&quot;</code> com
+um dia longo: cerca de 18 mensagens, em ordem.</li>
+</ul>
+</li>
+<li>[ ] <strong>Push por webhook para o OpenBot</strong> (Standard Webhooks), conforme
+<a href="/docs/integrations/openbot/">integrations/openbot.md</a>:<pre><code class="language-bash">uv run herald --config config.openbot.json notify preview --sample --channel webhook
+uv run herald --config config.openbot.json --data-dir &quot;$D&quot; notify send --sample --channel webhook
+uv run herald --config config.openbot.json --data-dir &quot;$D&quot; notify send --sample --alert --channel webhook
+</code></pre>
+Procure: a rotina dispara uma vez por evento e verifica a assinatura; um dia longo fica abaixo do
+limite de 64 KiB do OpenBot com <code>max_body_bytes</code> (corpo <code>markdown</code> truncado).</li>
+<li>[x] <strong>OpenBot via MCP</strong>: validado para a 0.1.0-beta em 2026-11-30 (veja
+<a href="/docs/integrations/openbot/">integrations/openbot.md</a>). Confira de novo:
+<code>uv run herald-mcp --http</code>, depois peça <code>herald_briefing</code> ao agente do OpenBot.</li>
+<li>[ ] <strong>Push por webhook para o Hermes</strong>, conforme
+<a href="/docs/integrations/hermes/">integrations/hermes.md</a>: os mesmos três comandos com
+<code>config.hermes.json</code> (uma cópia só com o webhook do Hermes).</li>
+<li>[ ] <strong>Webhook genérico</strong> contra um request bin e cada receita restante em
+<a href="/docs/integrations/">integrations/</a>: os mesmos comandos com a cópia de configuração daquela receita.</li>
+<li>[ ] <strong>Slack</strong> (um workspace onde você possa adicionar um app com incoming webhook num canal de
+teste).<pre><code class="language-bash">uv run herald notify preview --sample --channel slack
+uv run herald --data-dir &quot;$D&quot; notify send --sample --channel slack
+uv run herald --data-dir &quot;$D&quot; notify send --date YYYY-MM-DD --channel slack
+</code></pre>
+Procure: uma mensagem por idioma, com títulos de seção em negrito e links como rótulos. O dia
+longo é a questão em aberto: o Slack documenta 3.000 caracteres por bloco e 50 blocos por
+mensagem, mas nenhum tamanho total, e um dia longo é uma mensagem de cerca de 26 blocos. Se o
+Slack responder <code>invalid_blocks</code>, <code>msg_too_long</code> ou algo parecido, abra uma issue com a resposta.</li>
+<li>[ ] <strong>Discord</strong> (um servidor de teste onde você possa criar um webhook de canal).<pre><code class="language-bash">uv run herald notify preview --sample --channel discord
+uv run herald --data-dir &quot;$D&quot; notify send --date YYYY-MM-DD --channel discord
+</code></pre>
+Procure: de 20 a 40 mensagens por idioma, em ordem, sem prévia de links e sem marcar ninguém;
+<code>-&gt; ok</code> mesmo quando o Discord limita a taxa (a execução pausa e reenvia).</li>
+<li>[ ] <strong>Microsoft Teams</strong> (uma equipe onde você possa adicionar o fluxo de trabalho &quot;Post to a
+channel when a webhook request is received&quot;).<pre><code class="language-bash">uv run herald notify preview --sample --channel teams
+uv run herald --data-dir &quot;$D&quot; notify send --date YYYY-MM-DD --channel teams
+</code></pre>
+Procure: alguns cards em ordem, com títulos de seção em negrito e links que funcionam; o
+histórico de execuções do fluxo mostra que todas deram certo.</li>
+<li>[ ] <strong>Google Chat</strong> (uma conta do Google Workspace cujo admin permita webhooks, e um espaço).<pre><code class="language-bash">uv run herald notify preview --sample --channel google_chat
+uv run herald --data-dir &quot;$D&quot; notify send --date YYYY-MM-DD --channel google_chat
+uv run herald --data-dir &quot;$D&quot; notify send --sample --alert --channel google_chat
+</code></pre>
+Procure: todas as mensagens do dia, e o alerta, numa única thread <code>herald-&lt;date&gt;</code>; cards com
+títulos de seção e links.</li>
+<li>[ ] <strong>ntfy no ntfy.sh</strong> (o app do ntfy no seu celular, inscrito num tópico longo e aleatório).<pre><code class="language-bash">uv run herald --data-dir &quot;$D&quot; notify send --sample --channel ntfy
+uv run herald --data-dir &quot;$D&quot; notify send --sample --alert --channel ntfy
+</code></pre>
+Procure: o push com a data, o número de notícias e três manchetes; com <code>site.base_url</code>, tocar
+nele abre a página do dia; o alerta chega com prioridade alta.</li>
+<li>[ ] <strong>Pushover</strong> (um token de aplicativo e a sua user key).<pre><code class="language-bash">uv run herald notify preview --sample --channel pushover
+uv run herald --data-dir &quot;$D&quot; notify send --sample --channel pushover
+</code></pre>
+Procure: o mesmo push curto, o link da página (com <code>site.base_url</code>) e o alerta com prioridade
+alta com <code>--alert</code>.</li>
+<li>[ ] <strong>Matrix num homeserver público</strong> (uma conta de bot e uma sala sem criptografia em que ela
+entrou).<pre><code class="language-bash">uv run herald --data-dir &quot;$D&quot; notify send --date YYYY-MM-DD --channel matrix
+</code></pre>
+Procure: o Element renderiza títulos, negrito e links; um dia longo dá cerca de 6 eventos, em
+ordem.</li>
+</ul>
+<h2 id="outras-verificações-do-lançamento"><a class="anchor" href="#outras-verificações-do-lançamento">Outras verificações do lançamento</a></h2>
+<ul>
+<li>[ ] <strong>Site estático e feeds no GitHub Pages</strong>: o workflow <code>pages</code> publica; abra a página do dia e
+valide as URLs do RSS, do Atom e do JSON Feed.</li>
+<li>[ ] <strong>Alerta de falha, forçado.</strong> Primeiro por canal (<code>--alert</code> acima), depois uma execução real
+com falha:<pre><code class="language-bash">uv run herald notify preview --sample --alert
+# a real failure: an invalid AI key makes scoring fail and the run sends the alert
+ANTHROPIC_API_KEY=invalid HERALD_AI_PROVIDER=anthropic uv run herald --data-dir &quot;$D&quot; run --hours 6
+</code></pre>
+</li>
+<li>[ ] <strong>Imagem Docker do GHCR numa máquina limpa</strong> (sem checkout, só uma configuração e o <code>.env</code>):<pre><code class="language-bash">docker run --rm --env-file .env -v &quot;$PWD/config.json:/app/config.json:ro&quot; \
+  ghcr.io/felipebossolani/herald:&lt;version&gt; notify preview --sample --channel telegram
+docker run --rm --env-file .env -v &quot;$PWD/config.json:/app/config.json:ro&quot; \
+  -v herald-check:/app/data ghcr.io/felipebossolani/herald:&lt;version&gt; run
+docker volume rm herald-check
+</code></pre>
+</li>
+<li>[ ] <strong>Credenciais trocadas antes do lançamento público.</strong></li>
+</ul>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/pt-BR/release-checklist.md">Editar esta página no GitHub</a></p>
+          <nav class="pager" aria-label="Anterior e próximo"><a class="prev" href="/pt/docs/development/" rel="prev"><span>Anterior</span>Desenvolvimento</a><a class="next" href="/pt/docs/brand/" rel="next"><span>Próximo</span>Guia de marca</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>O Herald é código aberto, sob a licença MIT. © Felipe Bossolani.</p><p>Este site não grava cookies, não tem analytics e não carrega nada de outros servidores.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Código no GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>
