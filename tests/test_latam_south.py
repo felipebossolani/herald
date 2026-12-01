@@ -58,7 +58,9 @@ def test_Should_LabelThePoliticalSpectrumOfEverySouthAmericaPoliticsSource(catal
 
 
 def test_Should_NotDuplicateAnOutletAlreadyInAnotherCatalog(catalog):
-    others = {_host(u) for s in catalog if s.file != "latam-south.yaml"
+    # Sports catalogs carry the sports section feed of general outlets on purpose.
+    skip = {"latam-south.yaml", "sports.yaml", "sports-world.yaml"}
+    others = {_host(u) for s in catalog if s.file not in skip
               for u in (s.site, s.feed_url) if u}  # fmt: skip
     for s in _south(catalog):
         assert _host(s.site) not in others, s.id
