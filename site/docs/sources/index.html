@@ -283,6 +283,10 @@ wrote them. A <code>note</code> is replaced only when the status changes or the 
 you wrote on a source whose status holds is kept. Entries marked <code>pinned: true</code> keep their
 researched status and note (only <code>checked_at</code> moves); when a pinned source validates <code>ok</code> again,
 the command lists it so you can review the note and remove <code>pinned</code> by hand.</p>
+<p>When a catalog file or the report cannot be written, as in the published Docker image where
+<code>/app/sources</code> is read-only, the command still checks and logs every source, prints
+<code>results not saved to &lt;file&gt;</code> (or <code>report not saved to &lt;file&gt;</code>) and exits 0. Mount your own
+<code>sources/</code> folder, or run from a checkout, to keep the results.</p>
 <p><strong>Central banks and statistics offices without a feed.</strong> Many official sites publish a feed that
 autodiscovery misses: an RSS index page (<code>/rss-feeds/</code>, <code>rss_eng</code>), English-language channels or
 a press-release channel. Check those first; Norges Bank, the CNB, GUS, KSH, INE Portugal and

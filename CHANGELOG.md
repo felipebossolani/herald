@@ -8,6 +8,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 ### Fixed
 - The Reddit source requests its OAuth token inside the fetch concurrency limit, like every
   other source request, so under full load it waits for a slot instead of timing out (#133).
+- `herald sources validate` no longer crashes when a catalog file or the report is read-only,
+  as in the published Docker image: it checks and logs every source, prints
+  `results not saved to <file>` and exits 0 (#151).
 
 ## [0.3.4-beta] - 2026-12-01
 

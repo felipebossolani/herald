@@ -137,6 +137,11 @@ you wrote on a source whose status holds is kept. Entries marked `pinned: true` 
 researched status and note (only `checked_at` moves); when a pinned source validates `ok` again,
 the command lists it so you can review the note and remove `pinned` by hand.
 
+When a catalog file or the report cannot be written, as in the published Docker image where
+`/app/sources` is read-only, the command still checks and logs every source, prints
+`results not saved to <file>` (or `report not saved to <file>`) and exits 0. Mount your own
+`sources/` folder, or run from a checkout, to keep the results.
+
 **Central banks and statistics offices without a feed.** Many official sites publish a feed that
 autodiscovery misses: an RSS index page (`/rss-feeds/`, `rss_eng`), English-language channels or
 a press-release channel. Check those first; Norges Bank, the CNB, GUS, KSH, INE Portugal and

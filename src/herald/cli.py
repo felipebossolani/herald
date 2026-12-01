@@ -256,7 +256,10 @@ def sources_command(cfg, args) -> int:
             for pattern in cfg.sources.catalog:
                 path = cfg.path(pattern).parent / file
                 if path.exists():
-                    pinned_ok += apply_results(path, results, date.today())
+                    try:
+                        pinned_ok += apply_results(path, results, date.today())
+                    except OSError as e:  # read-only catalog, e.g. /app/sources in the image
+                        print(f"results not saved to {path} ({e.strerror or e})", file=sys.stderr)
                     break
         if pinned_ok:
             print(
@@ -264,8 +267,12 @@ def sources_command(cfg, args) -> int:
                 + ", ".join(sorted(pinned_ok))
             )
         specs = load_catalog(cfg)
-    Path(args.report).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.report).write_text(render_report(specs) + "\n", encoding="utf-8")
+    try:
+        Path(args.report).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.report).write_text(render_report(specs) + "\n", encoding="utf-8")
+    except OSError as e:
+        print(f"report not saved to {args.report} ({e.strerror or e})", file=sys.stderr)
+        return 0
     print(f"report written to {args.report}")
     return 0
 
