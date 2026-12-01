@@ -3,8 +3,8 @@
 #
 # Every port is bound to 127.0.0.1 only, nothing is stored outside throwaway volumes, and the
 # webhook secrets (E2E_HMAC_SECRET, E2E_SW_SECRET, E2E_BEARER_TOKEN) are random per run,
-# generated and exported by the script; nothing secret is committed. `docker compose -f docker-compose.e2e.yml down -v`
-# removes it all.
+# generated and exported by the script; nothing secret is committed. `docker compose -p
+# herald-e2e down -v` removes it all (`-f` with this file would ask for those variables).
 name: herald-e2e
 
 x-herald: &herald
