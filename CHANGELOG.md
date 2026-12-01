@@ -67,6 +67,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
   switcher (#82).
 - `README.fr.md`, a French translation of the README, linked from every README's language
   switcher (#81).
+- `README.es.md`, a full Spanish translation of the README, linked from every README's
+  language switcher (#80).
 
 ### Changed
 - The `latam-*` and `eu-*` profile rubrics name every covered country (all of Latin America and
