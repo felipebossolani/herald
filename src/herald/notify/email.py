@@ -18,6 +18,7 @@ import secrets
 import smtplib
 import ssl
 from collections.abc import Callable
+from email import policy
 from email.message import EmailMessage
 from email.utils import make_msgid, parseaddr
 from typing import Any
@@ -41,6 +42,10 @@ OK, BOUNCED, FAILED, FATAL = "ok", "bounced", "failed", "fatal"
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 _ENHANCED = re.compile(rb"\b([245]\.\d{1,3}\.\d{1,3})\b")
 SMTP_AUTH_CODES = {530, 535}  # authentication required / failed: the sender's problem
+# Headers fold only past RFC 5322's 998-character line limit. At the default 78, the email
+# package turns a List-Unsubscribe URL that does not fit on a line into RFC 2047 encoded-words,
+# which RFC 2369 parsers (the mailbox providers' unsubscribe buttons) do not decode.
+HEADER_POLICY = policy.default.clone(max_line_length=998)
 
 
 def smtp_factory(conf: dict) -> smtplib.SMTP:
@@ -202,6 +207,9 @@ class EmailNotifier(Notifier):
             logo_dark_url=logo_dark,
         )
         msg.add_alternative(html, subtype="html")
+        # set last: the parts above were already encoded under the default policy (76-character
+        # quoted-printable or base64 lines); from here on it only changes how headers fold
+        msg.policy = HEADER_POLICY
         return msg
 
     async def send(self, briefing: Briefing) -> DeliveryResult:

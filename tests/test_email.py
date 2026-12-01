@@ -149,6 +149,22 @@ def test_Should_OfferOneClickOnlyOverHttps_When_SettingListUnsubscribe(tmp_path)
     assert "List-Unsubscribe-Post" not in msg and "mailto:" in msg["List-Unsubscribe"]
 
 
+def test_Should_KeepListUnsubscribeUrisLiteral_When_SerializingForSmtp(tmp_path):
+    long_base = "https://herald.example.com/email/preferences/unsubscribe"
+    conf = {**EMAIL_CONF, "unsubscribe_base_url": long_base}
+    token = "unsubscribe-token-for-tests-0001"
+    msg = EmailNotifier(conf, make_ctx(tmp_path)).build(briefing(), "a@example.com", token)
+    raw = msg.as_bytes(policy=msg.policy.clone(linesep="\r\n"))  # what smtplib sends
+    head = raw.split(b"\r\n\r\n", 1)[0].decode("ascii")
+    assert (
+        f"\r\nList-Unsubscribe: <{long_base}?action=unsubscribe&token={token}>, "
+        f"<mailto:herald@example.com?subject=unsubscribe%20{token}>\r\n"
+    ) in head
+    assert "\r\nList-Unsubscribe-Post: List-Unsubscribe=One-Click\r\n" in head
+    # the bodies keep short transfer-encoded lines
+    assert max(len(line) for line in raw.split(b"\r\n\r\n", 1)[1].split(b"\r\n")) <= 78
+
+
 # Resend --------------------------------------------------------------------------------------
 async def test_Should_PostContractValidRequests_When_SendingThroughResend(tmp_path):
     fake = FakeResend()
