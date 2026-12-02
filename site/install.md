@@ -188,10 +188,11 @@ also saved in `data/briefings/`.
 | `pushover` | `PUSHOVER_TOKEN`, `PUSHOVER_USER` | | https://herald.day/docs/channels/#phone-push-ntfy-and-pushover |
 | `webhook` | `HERALD_WEBHOOK_URL`, `HERALD_WEBHOOK_SECRET` | | https://herald.day/docs/channels/#webhook-for-agents |
 | `whatsapp` | `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID` | `recipients`, `template` | https://herald.day/docs/channels/#whatsapp-official-cloud-api |
-| `email` | `SMTP_FROM`, `HERALD_UNSUBSCRIBE_URL`, plus `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD` or `RESEND_API_KEY` | `transport` | https://herald.day/docs/channels/#email-subscribers |
+| `email` | `SMTP_FROM`; `SMTP_HOST`, plus `SMTP_USER` and `SMTP_PASSWORD` if the server needs a login, or `RESEND_API_KEY`; optional `HERALD_UNSUBSCRIBE_URL` | `transport`, `smtp_port`, `starttls`, `ssl` | https://herald.day/docs/channels/#email-subscribers |
 
-WhatsApp needs a Meta business account and an approved template, and email needs the user's own
-domain and an unsubscribe endpoint: say so before the user picks them.
+WhatsApp needs a Meta business account and an approved template. Email needs an SMTP server (or a
+Resend account) that accepts the sender address; mailing other people also needs the user's own
+domain and an unsubscribe endpoint. Say so before the user picks them.
 
 Then save the languages from step 2, the channels and the time zone from step 1:
 
@@ -208,7 +209,21 @@ step 10). Every channel gets all the languages. Each command prints what it save
 with an error naming a value it doesn't know.
 
 The fields in the table's "Other" column are the only hand edits: change them in that channel's
-block in `notifiers` in `config.json` with your file-editing tool, and keep it valid JSON.
+block in `notifiers` in `config.json` with your file-editing tool, and keep it valid JSON. For
+email, ask the server's port and TLS: the block ships with `"smtp_port": 587` and
+`"starttls": true`; port 465 needs `"ssl": true`, and a server without TLS (a local relay)
+`"starttls": false`.
+
+**Email only: the recipients.** Email goes only to confirmed subscribers, and none exist yet. Ask
+which address should receive the briefing (recommend the user's own) and in which of the
+languages, then add it; the user consents for their own address, hence `--confirmed`:
+
+```bash
+./herald subscribers add you@example.com --lang en --confirmed
+```
+
+Replace `you@example.com` and `en`. One address gets one language. Other people should subscribe
+themselves through the confirmation email (https://herald.day/docs/channels/#email-subscribers).
 
 ## 7. The user fills in .env
 
@@ -226,7 +241,9 @@ Send the user one message with:
   `CONGRESS_API_KEY` for the US calendar;
 - that they should never paste a key into this chat.
 
-Wait until they say they are done, then check each key you asked for, one command per key:
+Wait until they say they are done, then check each required key you asked for, one command per
+key (optional keys, such as `SMTP_USER` for a server without login or `HERALD_UNSUBSCRIBE_URL`,
+may stay empty):
 
 ```bash
 grep -c '^ANTHROPIC_API_KEY=.' .env
@@ -260,8 +277,10 @@ For each enabled channel, print what it would send, without sending:
 ./herald notify preview --sample --channel telegram
 ```
 
-Replace `telegram` with each channel. It prints the requests with secrets redacted and exits 0.
-Don't paste the output; tell the user it worked, or fix the error it names.
+Replace `telegram` with each channel. It prints the requests with secrets redacted and ends with
+`-> ok: N requests built, not sent` (exit 0), or with `-> failed:` and the setting that is missing
+(exit 1), the same check a real send makes. Don't paste the output; tell the user it worked, or
+fix the error it names.
 
 Then build a briefing with no AI at all. It fetches every source (a few minutes; the first run
 also downloads the embedding model into `data/models/`), sends nothing and costs nothing:
@@ -284,6 +303,9 @@ Send the bundled sample briefing to each channel, to prove it arrives (no AI cos
 ```bash
 ./herald notify send --sample --channel telegram
 ```
+
+`-> ok:` means delivered; ask the user to confirm it arrived. `-> warning: no active ...
+subscribers` (exit 1) means the email recipient from step 6 is missing or in another language.
 
 Then the first real run. It uses the AI provider (with an API key, usually under US$ 1; with a
 subscription, it counts against the plan), takes a few minutes, delivers to every enabled
@@ -370,6 +392,8 @@ In their language, briefly:
   (the full list; the others go off), `./herald config set languages en es` or
   `./herald config set timezone Europe/Lisbon`. A new channel's keys go in `.env`; test it with
   `./herald notify preview --sample --channel <type>`.
+- **Email recipients:** `./herald subscribers add <address> --lang <language> --confirmed`,
+  `./herald subscribers list`, `./herald subscribers unsubscribe <address>`.
 - **Past runs:** `./herald runs`. Docs: https://herald.day/docs/
 
 ## Updating

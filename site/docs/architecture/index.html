@@ -903,7 +903,7 @@ enabled.</li>
   &quot;site&quot;: { &quot;enabled&quot;: false, &quot;dir&quot;: &quot;docs/briefings&quot;, &quot;base_url&quot;: null, &quot;feed_days&quot;: 30 },
   &quot;notifiers&quot;: [
     { &quot;type&quot;: &quot;telegram&quot;, &quot;enabled&quot;: false, &quot;languages&quot;: [&quot;pt-BR&quot;], &quot;bot_token&quot;: &quot;${TELEGRAM_BOT_TOKEN}&quot;, &quot;chat_id&quot;: &quot;${TELEGRAM_CHAT_ID}&quot; },
-    { &quot;type&quot;: &quot;email&quot;, &quot;enabled&quot;: false, &quot;languages&quot;: [&quot;pt-BR&quot;], &quot;smtp_host&quot;: &quot;${SMTP_HOST}&quot;, &quot;smtp_port&quot;: 587, &quot;username&quot;: &quot;${SMTP_USER}&quot;, &quot;password&quot;: &quot;${SMTP_PASSWORD}&quot;, &quot;from&quot;: &quot;${SMTP_FROM}&quot; }
+    { &quot;type&quot;: &quot;email&quot;, &quot;enabled&quot;: false, &quot;languages&quot;: [&quot;pt-BR&quot;], &quot;smtp_host&quot;: &quot;${SMTP_HOST}&quot;, &quot;smtp_port&quot;: 587, &quot;username&quot;: &quot;${SMTP_USER:-}&quot;, &quot;password&quot;: &quot;${SMTP_PASSWORD:-}&quot;, &quot;from&quot;: &quot;${SMTP_FROM}&quot; }
   ]
 }
 </code></pre>

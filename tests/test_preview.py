@@ -297,3 +297,46 @@ def test_Should_ExitOne_When_ALiveSendFails(tmp_path, monkeypatch, capsys):
 
     assert main([*argv, "--sample", "--channel", "matrix"]) == 1
     assert "-> failed: room_id must be a room ID" in capsys.readouterr().out
+
+
+async def test_Should_FailThePreviewLikeASend_When_TheSmtpPasswordIsMissing(tmp_path, monkeypatch):
+    cfg, _ = sample_config(tmp_path, monkeypatch, enable=False)
+    email = next(c for c in cfg.notifiers if c["type"] == "email")
+    email["password"] = ""  # "${SMTP_PASSWORD:-}" with SMTP_PASSWORD unset; the user is set
+    lines: list[str] = []
+
+    recorder = await preview(cfg, sample=True, channel="email", out=lines.append)
+
+    assert [r.ok for r in recorder.results] == [False]
+    assert "-> failed: ValueError: missing configuration: email password" in "\n".join(lines)
+
+
+def example_args(tmp_path: Path) -> list[str]:
+    """`--config --data-dir` for config.example.json with the shipped profiles."""
+    raw = json.loads(EXAMPLE.read_text())
+    raw["profiles"] = {**raw.get("profiles", {}), "dir": str(ROOT / "profiles")}
+    path = tmp_path / "config.json"
+    path.write_text(json.dumps(raw))
+    return ["--config", str(path), "--data-dir", str(tmp_path / "data")]
+
+
+def test_Should_ExitOne_When_APreviewFindsTheSenderMissing(tmp_path, monkeypatch, capsys):
+    sample_config(tmp_path, monkeypatch, enable=False)
+    monkeypatch.delenv("SMTP_FROM")  # .env.example ships it empty
+    argv = [*example_args(tmp_path), "notify", "preview", "--sample", "--channel", "email"]
+
+    assert main(argv) == 1
+    assert "-> failed: ValueError: missing configuration: email from" in capsys.readouterr().out
+
+
+def test_Should_WarnAndExitOne_When_ASendReachesNoSubscriber(tmp_path, monkeypatch, capsys):
+    from herald.notify.email import EmailNotifier
+
+    sample_config(tmp_path, monkeypatch, enable=False)
+    monkeypatch.setattr(EmailNotifier, "connect", staticmethod(lambda conf: FakeSMTP()))
+    argv = [*example_args(tmp_path), "notify", "send", "--sample", "--channel", "email"]
+
+    assert main(argv) == 1
+    out = capsys.readouterr().out
+    assert "-> warning: no active pt-BR subscribers" in out
+    assert "herald subscribers add <address> --lang pt-BR --confirmed" in out

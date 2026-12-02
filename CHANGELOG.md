@@ -5,6 +5,26 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- Email works with an SMTP server without login: `config.example.json` reads
+  `"username": "${SMTP_USER:-}"` and `"password": "${SMTP_PASSWORD:-}"`, and Herald logs in only
+  when the user is set. To keep your login working, keep both variables set in `.env`; a
+  `config.json` copied from an older example still requires them. `SMTP_FROM` ships empty in
+  `.env.example`, so a check that it has a value means you set it (#168).
+- `herald notify preview` checks the settings a send needs, resolved, before it builds anything:
+  a missing email `from`, SMTP host or half-set login is `-> failed:` (exit code 1), like the
+  send would be, instead of `ok`. A channel that worked ends with `-> ok: N requests built, not
+  sent` instead of the made-up vendor answer, such as `delivered` (#168, #171).
+
+### Fixed
+- A delivery that reaches nobody is no longer a silent success: `herald notify send` prints
+  `-> warning: no active <lang> subscribers (herald subscribers add <address> --lang <lang>
+  --confirmed)` and exits with code 1, and the run report lists it under `warnings:`. The agent
+  runbook adds the owner's address as a confirmed subscriber, lets the agent set the email
+  block's `smtp_port`, `starttls` and `ssl`, and marks `SMTP_USER`, `SMTP_PASSWORD` and
+  `HERALD_UNSUBSCRIBE_URL` as optional (without the endpoint the unsubscribe link is a `mailto:`)
+  (#168).
+
 ## [0.3.6-beta] - 2026-12-01
 
 Patch beta: install with an AI agent, plus the install friction fixes found while building it.

@@ -667,7 +667,7 @@ Secrets are only referenced, never stored in `config.json`.
   "site": { "enabled": false, "dir": "docs/briefings", "base_url": null, "feed_days": 30 },
   "notifiers": [
     { "type": "telegram", "enabled": false, "languages": ["pt-BR"], "bot_token": "${TELEGRAM_BOT_TOKEN}", "chat_id": "${TELEGRAM_CHAT_ID}" },
-    { "type": "email", "enabled": false, "languages": ["pt-BR"], "smtp_host": "${SMTP_HOST}", "smtp_port": 587, "username": "${SMTP_USER}", "password": "${SMTP_PASSWORD}", "from": "${SMTP_FROM}" }
+    { "type": "email", "enabled": false, "languages": ["pt-BR"], "smtp_host": "${SMTP_HOST}", "smtp_port": 587, "username": "${SMTP_USER:-}", "password": "${SMTP_PASSWORD:-}", "from": "${SMTP_FROM}" }
   ]
 }
 ```

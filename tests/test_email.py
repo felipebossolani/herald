@@ -431,3 +431,23 @@ def test_Should_RenderBriefingDateInEnglish_When_LanguageIsEnglish(tmp_path):
     html = EmailNotifier(EMAIL_CONF, make_ctx(tmp_path)).build(b, "a@example.com", "T")
     html = html.get_body(("html",)).get_content()
     assert "Monday, November 30, 2026" in html and "Unsubscribe" in html
+
+
+def test_Should_SkipTheSmtpLogin_When_UserAndPasswordAreUnset(monkeypatch):
+    import json
+    from pathlib import Path
+
+    from herald.config import interpolate
+    from herald.notify.email import smtp_settings
+
+    example = json.loads((Path(__file__).parents[1] / "config.example.json").read_text())
+    block = next(c for c in example["notifiers"] if c["type"] == "email")
+    monkeypatch.setenv("SMTP_HOST", "mail.internal")
+    monkeypatch.delenv("SMTP_USER", raising=False)
+    monkeypatch.delenv("SMTP_PASSWORD", raising=False)
+    assert smtp_settings(interpolate(block)) == ("mail.internal", 587, None)
+
+    monkeypatch.setenv("SMTP_USER", "herald")
+    monkeypatch.setenv("SMTP_PASSWORD", "password-for-tests")
+    login = ("herald", "password-for-tests")
+    assert smtp_settings(interpolate(block)) == ("mail.internal", 587, login)

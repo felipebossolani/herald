@@ -39,7 +39,8 @@ Uma pergunta por vez, cada uma com uma resposta sugerida, no idioma em que você
    um clone com uv quando o seu provedor precisa da máquina (`claude-code`, `codex`, `ollama`).
    Ele grava ali um pequeno lançador `herald`, então todo comando fica `./herald ...`.
 3. Pega `config.json` e `.env` dos exemplos do Herald, roda `herald init` com o seu provedor e as
-   suas categorias, e `herald config set` com os seus idiomas, canais e fuso horário.
+   suas categorias, e `herald config set` com os seus idiomas, canais e fuso horário. Para o
+   email, cadastra o seu endereço como assinante confirmado.
 4. Diz quais chaves preencher no `.env` e onde conseguir cada uma, e depois confere se cada uma
    está preenchida, sem ler o valor.
 5. Testa a instalação sem custo: `herald --version`, `herald notify preview --sample` para cada

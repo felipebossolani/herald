@@ -58,14 +58,18 @@ uv run herald notify preview --sample --alert
 ```
 
 As credenciais só precisam estar definidas, não válidas, então você vê o que o WhatsApp ou qualquer
-outro canal enviaria antes de abrir conta no serviço. Sem `--sample`, ele lê
+outro canal enviaria antes de abrir conta no serviço. Cada canal termina com `-> ok: N requests
+built, not sent` ou com `-> failed:` e a configuração que falta: a prévia resolve e confere as
+mesmas configurações de que um envio precisa (o `from` do email, o login SMTP) e sai com código 1
+quando algum canal falha. Sem `--sample`, ele lê
 `data/briefings/<date>.<lang>.md` (`--date`, por padrão o mais recente), as notícias da execução
 daquele dia e uma cópia somente leitura dos seus assinantes; nada é gravado. `--sample` ignora
 `--date`; o briefing de exemplo está escrito nos seis idiomas de saída, então qualquer `languages`
 de canal tem algo para mostrar.
 
 `herald notify send` aceita as mesmas opções e entrega de verdade, mostrando só o resultado de cada
-entrega (código de saída 1 quando alguma falha). Com `--sample`, ele envia o briefing de exemplo,
+entrega (código de saída 1 quando alguma falha ou não chega a ninguém: `-> warning: no active pt-BR
+subscribers` quer dizer que a lista de email ainda não tem endereço confirmado nesse idioma). Com `--sample`, ele envia o briefing de exemplo,
 mas nunca os assinantes de exemplo: os destinatários vêm do seu banco, então use um `--data-dir`
 descartável num teste. Os passos de cada canal no lançamento de uma versão estão em
 [`docs/release-checklist.md`](release-checklist.md).
@@ -434,13 +438,18 @@ key ou um token errado), a `key` e o `token` saem ocultos e redirecionamentos nu
 
 ## Email para assinantes
 
-O email só vai para quem confirmou a assinatura:
+O email só vai para quem confirmou a assinatura, então adicione pelo menos o seu próprio endereço,
+com `--confirmed`, já que você consente por si (sem ele o Herald manda antes um link de
+confirmação). Cada endereço recebe um idioma; adicioná-lo de novo com outro `--lang` troca o idioma.
 
 ```bash
 uv run herald subscribers add someone@example.com --lang pt-BR --source "site form"
 uv run herald subscribers confirm <token>       # usually triggered by the confirmation link
 uv run herald subscribers list|export|unsubscribe|delete|prune
 ```
+
+Uma execução ou um `notify send` que não encontra endereço confirmado num idioma avisa (o relatório
+da execução lista o aviso em `warnings:`) em vez de dar sucesso calado.
 
 Veja [`docs/privacy.md`](privacy.md) para as regras de consentimento, descadastro e retenção.
 
@@ -453,13 +462,15 @@ defina `logo_url` ou publique o [site estático](#site-estático-e-feeds) com `s
 Herald usa a cópia que ele põe ao lado dos briefings. Sem nenhum dos dois, o email mostra o nome em
 texto. Todo email leva um link de descadastro e os headers `List-Unsubscribe`; com um
 `unsubscribe_base_url` em `https://`, o Gmail e o Yahoo mostram um botão de descadastro com um
-clique (RFC 8058).
+clique (RFC 8058). O endpoint é opcional: sem ele (`HERALD_UNSUBSCRIBE_URL` vazio) o link é um
+`mailto:` para o remetente, o que basta quando você manda para si mesmo; uma lista com outras
+pessoas deve ter um ([email.md](email.md)).
 
 Dois transportes enviam a mesma mensagem:
 
 | `transport` | Chaves | Observações |
 |---|---|---|
-| `smtp` (padrão) | `smtp_host`, `smtp_port`, `starttls` ou `ssl`, `username`, `password` | Qualquer provedor ou um servidor próprio |
+| `smtp` (padrão) | `smtp_host`, `smtp_port` (padrão 587), `starttls` (padrão `true`) ou `ssl` (porta 465), `username`, `password` | Qualquer provedor ou um servidor próprio. Ajuste a porta e os campos de TLS no bloco para um servidor que não use a 587 com STARTTLS. Com `username` vazio (`SMTP_USER` não definido, como o `${SMTP_USER:-}` permite) o Herald não faz login |
 | `resend` | `api_key: "${RESEND_API_KEY}"` | API do [Resend](https://resend.com); repete 429, 5xx e erros de rede com uma chave de idempotência, então uma nova tentativa dentro da janela de idempotência de 24 horas do Resend nunca envia o email duas vezes |
 
 ```json

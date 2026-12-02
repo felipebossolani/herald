@@ -206,7 +206,7 @@ class WebhookNotifier(Notifier):
 
     async def send(self, briefing: Briefing) -> DeliveryResult:
         if "briefing.published" not in self.events:
-            return DeliveryResult(self.name, True, "skipped: briefing.published not in events")
+            return DeliveryResult(self.name, True, "skipped: briefing.published not in events", 0)
         base = self.ctx.cfg.site.base_url
         url = f"{base.rstrip('/')}/{briefing.day}.{briefing.lang}.html" if base else None
         data = briefing_data(briefing, self.ctx.profiles, url)

@@ -224,7 +224,8 @@ def notify_command(cfg, args) -> int:
     except ValueError as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
-    return 1 if live and not all(r.ok for r in recorder.results) else 0
+    # a failed channel, or one that reached nobody (no subscribers yet), is an error to scripts
+    return 0 if all(r.ok and not r.empty for r in recorder.results) else 1
 
 
 def sources_command(cfg, args) -> int:
