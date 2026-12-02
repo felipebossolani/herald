@@ -287,11 +287,12 @@ A saída é gravada em `<data-dir>/briefings/YYYY-MM-DD.<lang>.md`; uma edição
 Markdown de origem, uma página HTML por dia e idioma, um `index.html` e um `.nojekyll`
 (o Jekyll do GitHub Pages também renderiza arquivos `.md` sem front matter, nos mesmos caminhos
 `.html`). Com `site.base_url` definido, cada idioma ganha `<lang>/feed.xml` (RSS 2.0),
-`<lang>/atom.xml` (Atom 1.0) e `<lang>/feed.json` (JSON Feed 1.1) com os últimos
-`site.feed_days` briefings, montados com a stdlib (ElementTree, json). Tudo é reconstruído a
-partir dos arquivos de origem a cada execução: páginas cujo arquivo de origem sumiu são apagadas,
-e os feeds também, quando `base_url` não está definido. O `published` de uma entrada é o dia
-dela às 00:00 em `timezone`; o `updated` vem do `.feed-state.json` (hash do arquivo de origem +
+`<lang>/atom.xml` (Atom 1.0) e `<lang>/feed.json` (JSON Feed 1.1) com os briefings dos últimos
+`site.feed_days` dias (todas as edições de cada um), montados com a stdlib (ElementTree, json).
+Tudo é reconstruído a partir dos arquivos de origem a cada execução: páginas cujo arquivo de
+origem sumiu são apagadas, e os feeds também, quando `base_url` não está definido. O `published`
+de uma entrada é o dia dela às 00:00 em `timezone` (numa edição que não seja a padrão, o horário
+de início dela); o `updated` vem do `.feed-state.json` (hash do arquivo de origem +
 horário de modificação), que só muda quando o texto muda, então arquivos inalterados geram os
 mesmos bytes e os ids continuam sendo as URLs das páginas. O conteúdo é Markdown escapado e
 renderizado em HTML; `<a href>` só aceita http(s), mailto e fragmentos, e `<img src>` só

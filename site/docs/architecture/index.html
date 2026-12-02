@@ -488,10 +488,11 @@ Fontes / Sources: [Best](url) · também em / also covered by: A, B, C
 Markdown source, an HTML page per day and language, an <code>index.html</code> and a <code>.nojekyll</code>
 (GitHub Pages' Jekyll renders front-matter-less <code>.md</code> files too, onto the same <code>.html</code> paths).
 With <code>site.base_url</code> set, each language gets <code>&lt;lang&gt;/feed.xml</code> (RSS 2.0), <code>&lt;lang&gt;/atom.xml</code>
-(Atom 1.0) and <code>&lt;lang&gt;/feed.json</code> (JSON Feed 1.1) with the latest <code>site.feed_days</code> briefings,
-built with the stdlib (ElementTree, json). Everything is rebuilt from the sources on each run:
-pages whose source is gone are deleted, and so are the feeds when <code>base_url</code> is unset. An
-entry's <code>published</code> is its day at 00:00 in <code>timezone</code>; its <code>updated</code> comes from
+(Atom 1.0) and <code>&lt;lang&gt;/feed.json</code> (JSON Feed 1.1) with the briefings of the latest
+<code>site.feed_days</code> days (every edition of each), built with the stdlib (ElementTree, json).
+Everything is rebuilt from the sources on each run: pages whose source is gone are deleted, and
+so are the feeds when <code>base_url</code> is unset. An entry's <code>published</code> is its day at 00:00 in
+<code>timezone</code> (an edition's start time for an edition other than the default); its <code>updated</code> comes from
 <code>.feed-state.json</code> (source hash + modified time), which moves only when the text changes, so
 unchanged sources rebuild byte for byte while ids stay the page URLs. Content is escaped
 Markdown rendered to HTML; <code>&lt;a href&gt;</code> keeps only http(s), mailto and fragments, <code>&lt;img src&gt;</code>

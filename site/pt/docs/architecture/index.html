@@ -492,11 +492,12 @@ Fontes / Sources: [Best](url) · também em / also covered by: A, B, C
 Markdown de origem, uma página HTML por dia e idioma, um <code>index.html</code> e um <code>.nojekyll</code>
 (o Jekyll do GitHub Pages também renderiza arquivos <code>.md</code> sem front matter, nos mesmos caminhos
 <code>.html</code>). Com <code>site.base_url</code> definido, cada idioma ganha <code>&lt;lang&gt;/feed.xml</code> (RSS 2.0),
-<code>&lt;lang&gt;/atom.xml</code> (Atom 1.0) e <code>&lt;lang&gt;/feed.json</code> (JSON Feed 1.1) com os últimos
-<code>site.feed_days</code> briefings, montados com a stdlib (ElementTree, json). Tudo é reconstruído a
-partir dos arquivos de origem a cada execução: páginas cujo arquivo de origem sumiu são apagadas,
-e os feeds também, quando <code>base_url</code> não está definido. O <code>published</code> de uma entrada é o dia
-dela às 00:00 em <code>timezone</code>; o <code>updated</code> vem do <code>.feed-state.json</code> (hash do arquivo de origem +
+<code>&lt;lang&gt;/atom.xml</code> (Atom 1.0) e <code>&lt;lang&gt;/feed.json</code> (JSON Feed 1.1) com os briefings dos últimos
+<code>site.feed_days</code> dias (todas as edições de cada um), montados com a stdlib (ElementTree, json).
+Tudo é reconstruído a partir dos arquivos de origem a cada execução: páginas cujo arquivo de
+origem sumiu são apagadas, e os feeds também, quando <code>base_url</code> não está definido. O <code>published</code>
+de uma entrada é o dia dela às 00:00 em <code>timezone</code> (numa edição que não seja a padrão, o horário
+de início dela); o <code>updated</code> vem do <code>.feed-state.json</code> (hash do arquivo de origem +
 horário de modificação), que só muda quando o texto muda, então arquivos inalterados geram os
 mesmos bytes e os ids continuam sendo as URLs das páginas. O conteúdo é Markdown escapado e
 renderizado em HTML; <code>&lt;a href&gt;</code> só aceita http(s), mailto e fragmentos, e <code>&lt;img src&gt;</code> só
