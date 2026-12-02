@@ -367,6 +367,12 @@ funcionar.</p>
 <p>O Herald respeita o robots.txt e os limites de acesso em cada redirecionamento e envia um
 User-Agent descritivo. Nunca passa de um paywall. Fontes que recusam acesso automatizado são
 marcadas como <code>blocked</code> e deixadas de lado.</p>
+<p>O GDELT pede no máximo uma requisição a cada 5 segundos. Todas as fontes <code>gdelt</code> de uma execução
+dividem uma única fila de requisições: elas saem uma por vez, com 6 segundos de intervalo, a
+checagem do robots.txt conta como uma requisição dessa fila, e um 429 espera o <code>Retry-After</code> antes
+de uma nova tentativa limitada. O GDELT também restringe alguns endereços (servidores movimentados
+ou compartilhados) abaixo desse limite; neles, as fontes <code>gdelt</code> continuam falhando com HTTP 429, e
+o <code>herald sources health</code> acaba apontando-as como mortas.</p>
 <h2 id="credenciais-de-api-opcionais"><a class="anchor" href="#credenciais-de-api-opcionais">Credenciais de API opcionais</a></h2>
 <div class="table-wrap" tabindex="0">
 <table>

@@ -13,6 +13,7 @@ from urllib.parse import urljoin
 import httpx
 from selectolax.lexbor import LexborHTMLParser
 
+from ..http import Fetcher, RobotsDisallowed
 from ..models import Item
 from .base import Source, clean_text, parse_date, register
 
@@ -218,10 +219,11 @@ class GdeltSource(Source):
     codes), keywords, max_records.
 
     GDELT asks for at most one request every 5 seconds, so every gdelt source in a run shares
-    one request slot: requests are serialized and spaced INTERVAL_S apart, a 429 waits for its
-    Retry-After before a bounded retry, and a source's BUDGET_S starts once it holds the slot
-    (queueing behind the other gdelt sources does not count against it, but a source gives up
-    after QUEUE_S without the slot, so the fetch stage stays bounded)."""
+    one request slot: requests are serialized and spaced INTERVAL_S apart (the robots.txt check
+    is a request to the same host and takes its own turn), a 429 waits for its Retry-After
+    before a bounded retry, and a source's BUDGET_S starts once it holds the slot (queueing
+    behind the other gdelt sources does not count against it, but a source gives up after
+    QUEUE_S without the slot, so the fetch stage stays bounded)."""
 
     type = "gdelt"
     API = "https://api.gdeltproject.org/api/v2/doc/doc"
@@ -236,6 +238,7 @@ class GdeltSource(Source):
     _lock: asyncio.Lock | None = None
     _loop: asyncio.AbstractEventLoop | None = None
     _last = 0.0
+    _robots_for: Fetcher | None = None  # the fetcher whose robots.txt check took its turn
     _sleep = staticmethod(asyncio.sleep)
 
     @staticmethod
@@ -243,7 +246,19 @@ class GdeltSource(Source):
         loop = asyncio.get_running_loop()
         if GdeltSource._lock is None or GdeltSource._loop is not loop:
             GdeltSource._lock, GdeltSource._loop, GdeltSource._last = asyncio.Lock(), loop, 0.0
+            GdeltSource._robots_for = None
         return GdeltSource._lock
+
+    async def _robots_turn(self) -> None:
+        """Fetch robots.txt as a paced request of its own, not milliseconds before the API call
+        (two requests inside GDELT's 5-second limit). Later requests read the cached copy."""
+        if not self.fetcher.respect_robots or GdeltSource._robots_for is self.fetcher:
+            return
+        GdeltSource._robots_for = self.fetcher
+        allowed = await self.fetcher.allowed(self.API)
+        GdeltSource._last = asyncio.get_running_loop().time()
+        if not allowed:
+            raise RobotsDisallowed(self.API)
 
     def _retry_delay(self, resp: httpx.Response, attempt: int) -> float:
         """Retry-After as seconds (decimals allowed) or an HTTP-date; else a linear backoff."""
@@ -268,6 +283,7 @@ class GdeltSource(Source):
                 f"gave up after {self.QUEUE_S:.0f}s waiting for the shared GDELT request slot"
             ) from None
         try:
+            await self._robots_turn()
             return await self._attempts(params)
         finally:
             lock.release()

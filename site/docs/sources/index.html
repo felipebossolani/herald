@@ -361,6 +361,11 @@ brings a source back once it works again.</p>
 <p>Herald respects robots.txt and rate limits on every redirect hop, and sends a descriptive
 User-Agent. It never bypasses paywalls. Sources that refuse automated access are marked <code>blocked</code>
 and left alone.</p>
+<p>GDELT asks for at most one request every 5 seconds. All <code>gdelt</code> sources of a run share one
+request slot: requests go out one at a time, 6 seconds apart, the robots.txt check takes a turn of
+its own, and a 429 waits for its <code>Retry-After</code> before a bounded retry. GDELT also throttles some
+addresses (busy or shared servers) below that limit; there the <code>gdelt</code> sources keep failing with
+HTTP 429, and <code>herald sources health</code> eventually reports them dead.</p>
 <h2 id="optional-api-credentials"><a class="anchor" href="#optional-api-credentials">Optional API credentials</a></h2>
 <div class="table-wrap" tabindex="0">
 <table>

@@ -104,7 +104,7 @@ class Fetcher:
     async def __aexit__(self, *exc: object) -> None:
         await self.client.aclose()
 
-    async def _allowed(self, url: str) -> bool:
+    async def allowed(self, url: str) -> bool:
         if not self.respect_robots:
             return True
         parts = urlsplit(url)
@@ -141,7 +141,7 @@ class Fetcher:
         timeout: float | None = None,
     ) -> httpx.Response:
         """GET with robots.txt check, per-host pacing and retries on 429/5xx."""
-        if check_robots and not await self._allowed(url):
+        if check_robots and not await self.allowed(url):
             raise RobotsDisallowed(url)
         host = urlsplit(url).netloc
         hdrs = dict(headers or {})
@@ -188,7 +188,7 @@ class Fetcher:
                 if resp.next_request
                 else urljoin(str(resp.url), resp.headers.get("location", ""))
             )
-            if check_robots and not await self._allowed(nxt):
+            if check_robots and not await self.allowed(nxt):
                 raise RobotsDisallowed(nxt)
             resp = await self._send(nxt, headers=headers, follow_redirects=False, **kw)
         return resp

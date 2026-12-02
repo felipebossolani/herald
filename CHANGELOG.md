@@ -41,6 +41,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
   configuration" line each: a run logs one line per plugin and reason (`reddit: 6 sources
   skipped, ...`), and the run report lists skipped sources and why under `skipped sources (not
   errors)`. They still never count toward `herald sources health` (#180).
+- GDELT: the robots.txt check of `api.gdeltproject.org` now takes its own turn in the shared GDELT
+  request slot. It went out milliseconds before the first API call of a run, two requests inside
+  GDELT's documented one-per-5-seconds limit, so the first call of every run broke the limit. GDELT
+  can still answer 429 to busy or shared addresses that stay within it (#180).
 
 ## [0.3.8-beta] - 2026-12-02
 

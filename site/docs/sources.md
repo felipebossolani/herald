@@ -218,6 +218,12 @@ Herald respects robots.txt and rate limits on every redirect hop, and sends a de
 User-Agent. It never bypasses paywalls. Sources that refuse automated access are marked `blocked`
 and left alone.
 
+GDELT asks for at most one request every 5 seconds. All `gdelt` sources of a run share one
+request slot: requests go out one at a time, 6 seconds apart, the robots.txt check takes a turn of
+its own, and a 429 waits for its `Retry-After` before a bounded retry. GDELT also throttles some
+addresses (busy or shared servers) below that limit; there the `gdelt` sources keep failing with
+HTTP 429, and `herald sources health` eventually reports them dead.
+
 ## Optional API credentials
 
 | Variable | Unlocks |

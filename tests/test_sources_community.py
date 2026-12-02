@@ -7,10 +7,13 @@ GDELT rate-limited the recording host)."""
 import asyncio
 import json
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 
 import httpx
 import pytest
 
+from herald.catalog import load_catalog
+from herald.config import load_config
 from herald.sources.community import (
     GdeltSource,
     GitHubReleases,
@@ -257,6 +260,45 @@ async def test_Should_SerializeAndSpaceRequests_When_SeveralGdeltSourcesRun(tmp_
     assert peak == 1
     spacing = [s for s in sleeps if s > GdeltSource.INTERVAL_S - 1]
     assert len(spacing) == 2
+
+
+async def test_Should_KeepEveryRequestFiveSecondsApart_When_AllGdeltSourcesRunWithRobots(
+    tmp_path, monkeypatch
+):
+    """A fake GDELT that enforces its documented limit ("one every 5 seconds") on every request
+    to its host, robots.txt included, on a virtual clock that GDELT's waits advance."""
+    loop = asyncio.get_running_loop()
+    skew = 0.0
+
+    async def virtual_sleep(seconds: float) -> None:
+        nonlocal skew
+        skew += seconds
+
+    monkeypatch.setattr(GdeltSource, "_sleep", staticmethod(virtual_sleep))
+    hits: list[float] = []
+    too_soon: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        now = loop.time() + skew
+        early = bool(hits) and now - hits[-1] < 5.0
+        hits.append(now)
+        if early:
+            too_soon.append(request.url.path)
+            return httpx.Response(429, text="Please limit requests to one every 5 seconds")
+        if request.url.path == "/robots.txt":
+            return httpx.Response(404)
+        return httpx.Response(200, json={"articles": []})
+
+    ctx = make_ctx(tmp_path, httpx.MockTransport(handler))
+    ctx.fetcher.respect_robots = True
+    example = load_config(Path(__file__).parent.parent / "config.example.json")
+    catalog = [s for s in load_catalog(example) if s.type == "gdelt"]
+    assert len(catalog) >= 2
+    sources = [GdeltSource(s, ctx.fetcher) for s in catalog]
+    got = await asyncio.gather(*(s.fetch(HOUR_AGO) for s in sources))
+    assert got == [[]] * len(catalog)
+    assert too_soon == []
+    assert len(hits) == len(catalog) + 1  # one robots.txt, one request per source
 
 
 async def test_Should_NotChargeQueueTimeToTheBudget_When_WaitingBehindAnotherGdeltSource(
