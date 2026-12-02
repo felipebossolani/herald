@@ -5,6 +5,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.7-beta] - 2026-12-02
+
+Patch beta: fixes from two blind installs of the agent runbook: email setup, DST-safe scheduling
+with `run --at`, runbook and output polish.
+
 ### Added
 - `herald run --at HH:MM [--days 1-5]` for an hourly cron entry: it runs the briefing only in the
   hour that starts at `HH:MM` in `config.json`'s `timezone`, on those weekdays there (cron
@@ -19,6 +24,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - `herald config set provider NAME` sets `HERALD_AI_PROVIDER` in `.env` alone, like `init` does
   but without touching the categories: the runbook switches to `none` while the user's AI key is
   still to come, and back once it is set (#171).
+- The reference guides in Brazilian Portuguese at https://herald.day/pt/docs/, translated file
+  for file in `docs/pt-BR/` (the sources report stays English), with a language menu and
+  hreflang alternates on every docs page; the Portuguese site pages and `README.pt-BR.md` link
+  to them. A test keeps the translation in step with `docs/`: the same guides, headings and code
+  blocks, and links that resolve. They shipped in 0.3.6 without an entry here (#155).
 - Every docs guide is also served as Markdown next to its page, `/docs/<page>.md` (and
   `/pt/docs/<page>.md`), linked from the page as `rel="alternate" type="text/markdown"`, for
   agents and tools that read Markdown better than HTML (#171).
@@ -446,7 +456,8 @@ job on your own machine.
   workflow for API-key providers, cron recipe for subscription providers.
 - READMEs in English and Brazilian Portuguese.
 
-[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.3.6-beta...HEAD
+[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.3.7-beta...HEAD
+[0.3.7-beta]: https://github.com/felipebossolani/herald/compare/v0.3.6-beta...v0.3.7-beta
 [0.3.6-beta]: https://github.com/felipebossolani/herald/compare/v0.3.5-beta...v0.3.6-beta
 [0.3.5-beta]: https://github.com/felipebossolani/herald/compare/v0.3.4-beta...v0.3.5-beta
 [0.3.4-beta]: https://github.com/felipebossolani/herald/compare/v0.3.3-beta...v0.3.4-beta
