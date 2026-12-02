@@ -186,11 +186,13 @@ example with <code>date -d 'TZ=&quot;Asia/Kolkata&quot; 06:10' +%M</code> on Lin
 <p>Cron does not load your shell profile, so <code>PATH</code> must include <code>uv</code> (and <code>claude</code>/<code>codex</code> if you
 use them). Set <code>schedule.skip_non_business_days</code> to <code>true</code> to skip B3 holidays.</p>
 <p><strong>Start early enough.</strong> A run takes a while: it fetches every source, embeds the stories and, with
-an AI provider, waits for the model. With no AI, a few hundred sources take about 4 minutes on 2
-vCPUs (<a href="/docs/getting-started/#how-it-works">Getting started</a>). Measure it instead of guessing: every
-run report starts with <code>took 12m 05s</code>. Run <code>HERALD_AI_PROVIDER=none herald --dry-run</code> (free) and
-one real run, take the longer, add a margin (a third, at least five minutes), and start that much
-before the time you want to read it. Keep an eye on <code>took</code> in <code>data/cron.log</code> as you add
+an AI provider, waits for the model. With no AI, a few hundred sources take 4 to 7 minutes on 2
+vCPUs, and the same setup can vary by half from one run to the next, mostly in the fetch
+(<a href="/docs/getting-started/#how-it-works">Getting started</a>). Measure it instead of guessing: every
+run report starts with <code>took 12m 05s</code>, and <code>herald runs</code> lists each run's duration. Run
+<code>HERALD_AI_PROVIDER=none herald --dry-run</code> (free) and one real run, take the slowest, add a
+margin (a third, at least five minutes), and start that much before the time you want to read
+it. Keep an eye on <code>took</code> in <code>data/cron.log</code> as you add
 categories or languages.</p>
 <h2 id="docker"><a class="anchor" href="#docker">Docker</a></h2>
 <p>From a clone, with <code>compose.yaml</code> (it builds the image locally):</p>

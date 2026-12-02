@@ -187,12 +187,13 @@ com <code>date -d 'TZ=&quot;Asia/Kolkata&quot; 06:10' +%M</code> no Linux.</p>
 <code>claude</code>/<code>codex</code>, se você os usar). Defina <code>schedule.skip_non_business_days</code> como <code>true</code> para
 pular os feriados da B3.</p>
 <p><strong>Comece com folga.</strong> Uma execução leva um tempo: busca todas as fontes, calcula os embeddings das
-notícias e, com um provedor de IA, espera o modelo. Sem IA, algumas centenas de fontes levam uns 4
-minutos em 2 vCPUs (<a href="/pt/docs/getting-started/#como-funciona">Primeiros passos</a>). Meça em vez de chutar:
-todo relatório de execução começa com <code>took 12m 05s</code>. Rode
-<code>HERALD_AI_PROVIDER=none herald --dry-run</code> (de graça) e uma execução de verdade, pegue a mais
-longa, some uma margem (um terço, no mínimo cinco minutos) e comece esse tanto antes da hora em
-que você quer ler. Fique de olho no <code>took</code> do <code>data/cron.log</code> quando acrescentar categorias ou
+notícias e, com um provedor de IA, espera o modelo. Sem IA, algumas centenas de fontes levam de 4
+a 7 minutos em 2 vCPUs, e a mesma configuração pode variar pela metade de uma execução para outra,
+quase tudo na busca (<a href="/pt/docs/getting-started/#como-funciona">Primeiros passos</a>). Meça em vez de chutar:
+todo relatório de execução começa com <code>took 12m 05s</code>, e o <code>herald runs</code> lista a duração de cada
+execução. Rode <code>HERALD_AI_PROVIDER=none herald --dry-run</code> (de graça) e uma execução de verdade,
+pegue a mais lenta, some uma margem (um terço, no mínimo cinco minutos) e comece esse tanto antes
+da hora em que você quer ler. Fique de olho no <code>took</code> do <code>data/cron.log</code> quando acrescentar categorias ou
 idiomas.</p>
 <h2 id="docker"><a class="anchor" href="#docker">Docker</a></h2>
 <p>A partir de um clone, com o <code>compose.yaml</code> (ele constrói a imagem localmente):</p>

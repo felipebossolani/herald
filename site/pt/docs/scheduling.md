@@ -34,12 +34,13 @@ O cron não carrega o perfil do seu shell, então o `PATH` precisa incluir o `uv
 pular os feriados da B3.
 
 **Comece com folga.** Uma execução leva um tempo: busca todas as fontes, calcula os embeddings das
-notícias e, com um provedor de IA, espera o modelo. Sem IA, algumas centenas de fontes levam uns 4
-minutos em 2 vCPUs ([Primeiros passos](getting-started.md#como-funciona)). Meça em vez de chutar:
-todo relatório de execução começa com `took 12m 05s`. Rode
-`HERALD_AI_PROVIDER=none herald --dry-run` (de graça) e uma execução de verdade, pegue a mais
-longa, some uma margem (um terço, no mínimo cinco minutos) e comece esse tanto antes da hora em
-que você quer ler. Fique de olho no `took` do `data/cron.log` quando acrescentar categorias ou
+notícias e, com um provedor de IA, espera o modelo. Sem IA, algumas centenas de fontes levam de 4
+a 7 minutos em 2 vCPUs, e a mesma configuração pode variar pela metade de uma execução para outra,
+quase tudo na busca ([Primeiros passos](getting-started.md#como-funciona)). Meça em vez de chutar:
+todo relatório de execução começa com `took 12m 05s`, e o `herald runs` lista a duração de cada
+execução. Rode `HERALD_AI_PROVIDER=none herald --dry-run` (de graça) e uma execução de verdade,
+pegue a mais lenta, some uma margem (um terço, no mínimo cinco minutos) e comece esse tanto antes
+da hora em que você quer ler. Fique de olho no `took` do `data/cron.log` quando acrescentar categorias ou
 idiomas.
 
 ## Docker

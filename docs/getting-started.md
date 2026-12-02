@@ -21,7 +21,8 @@ briefing, delivers it to the channels you enabled, records what was published an
 run it once a day with a scheduler (cron, systemd, Docker, GitHub Actions).
 
 A run with no AI over a few hundred sources (one region plus a few topics, about 7,000 items)
-takes about 4 minutes on 2 vCPUs and needs about 0.8 GB of memory at its peak; an AI provider
+takes 4 to 7 minutes on 2 vCPUs (the fetch varies with the sources' answers and retries) and
+needs about 0.8 GB of memory at its peak; an AI provider
 adds the time of its calls. Most of the time goes into embedding each item once with the local
 model (about 40 items a second on 2 vCPUs), so a run grows with the items your categories bring
 in. The log shows each stage with its counts and duration, and a long stage shows its progress

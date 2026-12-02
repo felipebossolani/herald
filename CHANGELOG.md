@@ -13,6 +13,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
   launcher from `HERALD_COMMAND` (`./herald subscribers add ...`) and says an address gets one
   language. `notify preview --sample` says its recipients are placeholders. The agent runbook
   explains the one-language-per-address rule when languages change with email on (#185).
+- Run time: the agent runbook and the guides give a range (a no-AI run over 300 to 500 sources
+  took 3m45s to 7m20s on 2 vCPUs, mostly from the fetch) instead of "about 4 minutes", and the
+  cron head start is sized from the slowest measured run, not the last one (#185).
 
 ### Fixed
 - An every-day schedule ran nothing: the agent runbook said "every day is `*`", so the cron line
