@@ -288,7 +288,10 @@ daquele dia e uma cópia somente leitura dos seus assinantes; nada é gravado. <
 <code>--date</code>; o briefing de exemplo está escrito nos seis idiomas de saída, então qualquer <code>languages</code>
 de canal tem algo para mostrar.</p>
 <p><code>herald notify send</code> aceita as mesmas opções e entrega de verdade, mostrando só o resultado de cada
-entrega (código de saída 1 quando alguma falha ou não chega a ninguém: <code>-&gt; warning: no active pt-BR subscribers</code> quer dizer que a lista de email ainda não tem endereço confirmado nesse idioma). Com <code>--sample</code>, ele envia o briefing de exemplo,
+entrega (código de saída 1 quando alguma falha, ou quando um canal não chega a ninguém em nenhum
+dos seus idiomas: <code>-&gt; warning: email reaches nobody in any of its languages</code>). Um idioma sem
+endereço confirmado enquanto outro tem algum mostra <code>-&gt; nobody: no active en subscribers</code> e não é
+erro: cada endereço recebe um idioma. Com <code>--sample</code>, ele envia o briefing de exemplo,
 mas nunca os assinantes de exemplo: os destinatários vêm do seu banco, então use um <code>--data-dir</code>
 descartável num teste. Os passos de cada canal no lançamento de uma versão estão em
 <a href="/pt/docs/release-checklist/"><code>docs/release-checklist.md</code></a>.</p>
@@ -646,8 +649,10 @@ confirmação). Cada endereço recebe um idioma; adicioná-lo de novo com outro 
 uv run herald subscribers confirm &lt;token&gt;       # usually triggered by the confirmation link
 uv run herald subscribers list|export|unsubscribe|delete|prune
 </code></pre>
-<p>Uma execução ou um <code>notify send</code> que não encontra endereço confirmado num idioma avisa (o relatório
-da execução lista o aviso em <code>warnings:</code>) em vez de dar sucesso calado.</p>
+<p>Cada endereço recebe um idioma; adicioná-lo de novo com outro <code>--lang</code> troca o idioma dele. Uma
+execução ou um <code>notify send</code> cujo canal de email não encontra endereço confirmado em nenhum dos
+seus idiomas avisa (o relatório da execução lista o aviso em <code>warnings:</code>) em vez de dar sucesso
+calado. Um idioma sem ninguém enquanto outro tem assinantes vira só uma linha de info no log.</p>
 <p>Veja <a href="/pt/docs/privacy/"><code>docs/privacy.md</code></a> para as regras de consentimento, descadastro e retenção.</p>
 <p>O email é uma página HTML responsiva no visual do Herald (fonte serifada sobre papel, um único
 destaque em cor quente) que fica boa no Gmail, no Outlook e no Apple Mail, no tema claro ou escuro,

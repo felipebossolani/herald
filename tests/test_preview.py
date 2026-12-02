@@ -338,5 +338,41 @@ def test_Should_WarnAndExitOne_When_ASendReachesNoSubscriber(tmp_path, monkeypat
 
     assert main(argv) == 1
     out = capsys.readouterr().out
-    assert "-> warning: no active pt-BR subscribers" in out
+    assert "-> nobody: no active pt-BR subscribers" in out
     assert "herald subscribers add <address> --lang pt-BR --confirmed" in out
+    assert out.count("-> warning:") == 1  # once per channel, not per language
+    assert "-> warning: email reaches nobody in any of its languages" in out
+
+
+def test_Should_ExitZero_When_OnlyOneLanguageHasNoSubscriber(tmp_path, monkeypatch, capsys):
+    """An address gets one language: an owner reading pt-BR leaves `en` with nobody on purpose,
+    so `en` is a note and the send still exits 0; the hint names the launcher (#185)."""
+    from herald.notify.email import EmailNotifier
+
+    sample_config(tmp_path, monkeypatch, enable=False)
+    monkeypatch.setenv("HERALD_COMMAND", "./herald")
+    monkeypatch.setattr(EmailNotifier, "connect", staticmethod(lambda conf: FakeSMTP()))
+    seed_store(tmp_path / "data")  # one pt-BR subscriber
+    raw = json.loads(EXAMPLE.read_text())
+    raw["profiles"] = {**raw.get("profiles", {}), "dir": str(ROOT / "profiles")}
+    raw["output"] = {**raw.get("output", {}), "languages": ["pt-BR", "en"], "primary": "pt-BR"}
+    next(c for c in raw["notifiers"] if c["type"] == "email")["languages"] = ["pt-BR", "en"]
+    path = tmp_path / "config.json"
+    path.write_text(json.dumps(raw))
+    argv = ["--config", str(path), "--data-dir", str(tmp_path / "data"), "notify", "send"]
+
+    assert main([*argv, "--sample", "--channel", "email"]) == 0
+    out = capsys.readouterr().out
+    assert "-> ok: 1 emails" in out
+    assert out.count("-> nobody: no active en subscribers") == 1
+    assert "./herald subscribers add <address> --lang en --confirmed" in out
+    assert "warning" not in out
+
+
+async def test_Should_LabelThePlaceholderRecipients_When_PreviewingTheSample(tmp_path, monkeypatch):
+    cfg, _ = sample_config(tmp_path, monkeypatch, enable=False)
+    lines: list[str] = []
+
+    await preview(cfg, sample=True, channel="email", out=lines.append)
+
+    assert lines[1].startswith("recipients: placeholders") and "not yours" in lines[1]
