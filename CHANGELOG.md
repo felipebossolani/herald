@@ -13,11 +13,14 @@ and the project uses [Semantic Versioning](https://semver.org/).
   lists every category with its time. One fixed cron line, `*/15 * * * * herald run --scheduled`,
   runs each distinct time as its own edition: only the enabled categories at that time, so only
   their sources are fetched, delivered as its own message titled `· 20:00` when it is not the
-  default one. A time is due for 3 hours from its start, once a day, so a missed call catches up
-  and a time near midnight works across the date change; a lock file keeps one scheduled run at a
-  time, and a call with nothing due logs at most one `not due` line an hour. The default edition
-  carries the calendars (the earliest one when no category uses the default time). The
-  published-URL and embedding history keeps a story of one edition out of the next.
+  default one. A time is due for 3 hours from its start for its categories that have not run that
+  day (kept per category, so changing a time never runs a category twice in a day), so a missed
+  call catches up and a time near midnight works across the date change. A failed run is retried
+  once at a later call, then waits for the next day. A lock file keeps one scheduled run at a
+  time, and a call with nothing due logs at most one `not due` line an hour; `--dry-run` is
+  refused with `--scheduled` (`herald run --dry-run --profile <category>` tries one edition). The
+  default edition carries the calendars (the earliest one when no category uses the default
+  time). The published-URL and embedding history keeps a story of one edition out of the next.
 - Other editions write `data/briefings/<date>.<HHMM>.<lang>.md` (and their own site page); the
   bot's `/today` and the MCP `herald_briefing` return every edition of the latest day in time
   order, `notify preview` shows each as its own message, Telegram bot subscribers get only the

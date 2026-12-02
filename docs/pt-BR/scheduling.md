@@ -19,13 +19,17 @@ herald schedule days 1-5         # optional: Monday to Friday; every day by defa
 ```
 
 Cada chamada calcula o que está na hora no `timezone` do `config.json` e roda. Um horário fica
-pendente desse momento até 3 horas depois, uma vez por dia (o dia em que ele começou fica guardado
-no `data/herald.db`), então uma chamada perdida porque a máquina estava desligada ou uma execução
-ainda estava rodando é recuperada na chamada seguinte, e um horário perto da meia-noite funciona na
-virada da data. `days` usa a sintaxe de dias da semana do cron (`1-5`, `0,6`; `0` ou `7` é
-domingo); `herald schedule days all` volta para todo dia. Mudar o horário depois é um comando
-`herald schedule`: a linha do cron não muda nunca. O `run --scheduled` sem horário no
-`config.json` para com uma dica para rodar `herald schedule set HH:MM`.
+pendente desse momento até 3 horas depois, para as categorias dele que ainda não rodaram no dia
+(o `data/herald.db` guarda o dia em que cada categoria rodou pela última vez), então uma chamada
+perdida porque a máquina estava desligada ou uma execução ainda estava rodando é recuperada na
+chamada seguinte, e um horário perto da meia-noite funciona na virada da data. Uma execução que
+falha é tentada mais uma vez numa chamada seguinte dentro dessas 3 horas; se falhar de novo, as
+categorias dela esperam o dia seguinte. `days` usa a sintaxe de dias da semana do cron (`1-5`,
+`0,6`; `0` ou `7` é domingo); `herald schedule days all` volta para todo dia. Mudar o horário
+depois é um comando `herald schedule`: a linha do cron não muda nunca, e nenhuma categoria roda
+duas vezes no mesmo dia (uma que já rodou espera o dia seguinte). O `run --scheduled` sem horário
+no `config.json` para com uma dica para rodar `herald schedule set HH:MM`. Ele não aceita
+`--dry-run`: para ver o que uma edição enviaria, rode `herald run --dry-run --profile <category>`.
 
 Uma chamada sem nada pendente sai na hora com código 0 e registra no máximo uma linha por hora,
 `not due: next edition <dia> <hora> <fuso>; nothing to do`, então o `data/cron.log` mostra que o
@@ -86,7 +90,9 @@ edições estão pendentes na mesma chamada, elas rodam uma depois da outra.
 - **Sem repetição.** Uma notícia publicada numa edição não se repete numa edição seguinte, do
   mesmo jeito que as notícias não se repetem nos dias seguintes.
 - **Arquivos.** A edição padrão grava `data/briefings/<date>.<lang>.md`, como antes; as outras,
-  `<date>.<HHMM>.<lang>.md`, como `2026-12-02.2000.pt-BR.md` (um dry run acrescenta `.dry-run`). O
+  `<date>.<HHMM>.<lang>.md`, como `2026-12-02.2000.pt-BR.md`; uma categoria movida para um
+  horário que já saiu naquele dia ganha o horário da chamada que a roda, para nenhuma edição
+  sobrescrever outra (um dry run acrescenta `.dry-run`). O
   `/today` do bot e a ferramenta MCP `herald_briefing` devolvem todas as edições do dia mais
   recente, em ordem de horário; o `herald notify preview` mostra cada uma como uma mensagem própria;
   com o `site` ligado, cada edição ganha a sua página.

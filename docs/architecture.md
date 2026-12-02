@@ -64,11 +64,13 @@ least every 30 s (`progress.py`), so a run is never silent for long.
 - `herald run --scheduled` (`schedule.py`, from a cron entry every 15 minutes) groups the
   enabled categories by start time (`schedule.time`, or a category's own in
   `schedule.categories`): each time is one edition, `run()` with `only_profiles`, so fetch
-  skips the sources that cannot feed it. A slot is due for 3 hours from its start, once a day
-  (the `state` table keeps the day it last started); a lock file in the data dir keeps one
-  scheduled run at a time. The default edition carries the calendars (the earliest edition
-  when no category uses the default time). The published-URL and embedding history keeps a
-  story of one edition out of the next.
+  skips the sources that cannot feed it. A slot is open for 3 hours from its start and runs its
+  categories that have not run that day: the `state` table keeps, per category (and for the
+  calendars), the day it last ran, so changing a time never runs a category twice. They count
+  as done once the run succeeds; a failed run gets one retry at a later call, then they count
+  as done. A lock file in the data dir keeps one scheduled run at a time. The default edition
+  carries the calendars (the earliest edition when no category uses the default time). The
+  published-URL and embedding history keeps a story of one edition out of the next.
 
 ### 1.2 Fetch
 

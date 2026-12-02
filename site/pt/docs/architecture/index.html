@@ -261,9 +261,12 @@ Verificado: <code>holidays.financial_holidays(&quot;BVMF&quot;)</code> cobre a B
 <li><code>herald run --scheduled</code> (<code>schedule.py</code>, chamado por uma entrada do cron a cada 15 minutos)
 agrupa as categorias ligadas por horário de início (<code>schedule.time</code>, ou o horário próprio da
 categoria em <code>schedule.categories</code>): cada horário é uma edição, um <code>run()</code> com <code>only_profiles</code>,
-então a busca pula as fontes que não a alimentam. Um horário fica pendente por 3 horas a partir
-do início, uma vez por dia (a tabela <code>state</code> guarda o dia em que ele começou pela última vez);
-um arquivo de lock na pasta de dados garante uma execução agendada por vez. A edição padrão leva
+então a busca pula as fontes que não a alimentam. Um horário fica aberto por 3 horas a partir
+do início e roda as categorias dele que ainda não rodaram no dia: a tabela <code>state</code> guarda, por
+categoria (e para os calendários), o dia em que ela rodou pela última vez, então mudar um
+horário nunca roda uma categoria duas vezes. Elas contam como feitas quando a execução dá certo;
+uma execução que falha ganha uma nova tentativa numa chamada seguinte, e depois elas contam como
+feitas. Um arquivo de lock na pasta de dados garante uma execução agendada por vez. A edição padrão leva
 os calendários (a edição mais cedo, quando nenhuma categoria usa o horário padrão). O histórico
 de URLs e embeddings publicados mantém uma notícia de uma edição fora da seguinte.</li>
 </ul>
