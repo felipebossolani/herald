@@ -5,6 +5,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.6-beta] - 2026-12-01
+
+Patch beta: install with an AI agent, plus the install friction fixes found while building it.
+
 ### Added
 - Install with an AI agent: paste one line into Claude Code, Codex, Gemini CLI or any coding
   agent with shell access, and it follows the runbook at https://herald.day/install.md. It asks
@@ -384,7 +388,8 @@ job on your own machine.
   workflow for API-key providers, cron recipe for subscription providers.
 - READMEs in English and Brazilian Portuguese.
 
-[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.3.5-beta...HEAD
+[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.3.6-beta...HEAD
+[0.3.6-beta]: https://github.com/felipebossolani/herald/compare/v0.3.5-beta...v0.3.6-beta
 [0.3.5-beta]: https://github.com/felipebossolani/herald/compare/v0.3.4-beta...v0.3.5-beta
 [0.3.4-beta]: https://github.com/felipebossolani/herald/compare/v0.3.3-beta...v0.3.4-beta
 [0.3.3-beta]: https://github.com/felipebossolani/herald/compare/v0.3.2-beta...v0.3.3-beta
