@@ -1,10 +1,11 @@
 """The local embedder fits a small box (#170): ONNX Runtime gets only the CPUs the process may
-use, texts are batched by length and returned in input order, and a text shared by several items
-is embedded once. No network and no model: fastembed's model class is replaced by a fake that
-records how it is called."""
+use, texts are batched by length and returned in input order, a text shared by several items is
+embedded once, and the HF Hub's HF_TOKEN hint is not shown. No network and no model:
+fastembed's model class is replaced by a fake that records how it is called."""
 
 from __future__ import annotations
 
+import logging
 import os
 
 import numpy as np
@@ -91,6 +92,20 @@ def test_Should_CapCpusAtTheContainerQuota_When_CgroupV1(tmp_path, twelve_cores,
 
 def test_Should_UseEveryCpu_When_NoQuotaIsSet(tmp_path, twelve_cores):
     assert embed.cpu_budget(tmp_path) == 12
+
+
+def test_Should_HideHfTokenHint_But_KeepOtherHubWarnings(fake_model, caplog):
+    embed.FastEmbedder("model")
+    hub = logging.getLogger("huggingface_hub.utils._http")
+    caplog.set_level(logging.WARNING)
+
+    hub.warning(
+        "Warning: You are sending unauthenticated requests to the HF Hub. "
+        "Please set a HF_TOKEN to enable higher rate limits and faster downloads."
+    )
+    hub.warning("Retrying in 1s [Retry 1/5].")
+
+    assert [r.getMessage() for r in caplog.records] == ["Retrying in 1s [Retry 1/5]."]
 
 
 def test_Should_EmbedSharedTextOnce_When_OutletsSyndicateACopy(ctx):
