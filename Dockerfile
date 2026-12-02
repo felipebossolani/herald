@@ -31,7 +31,7 @@ COPY docs/*.md ./docs/
 COPY .github ./.github
 COPY site ./site
 COPY scripts ./scripts
-COPY .gitleaks.toml ./
+COPY .gitleaks.toml Dockerfile ./
 CMD ["sh", "-c", "uv run --no-sync ruff check src tests && uv run --no-sync ruff format --check src tests && uv run --no-sync pytest -q"]
 
 FROM base AS runtime
@@ -39,6 +39,12 @@ RUN useradd --create-home herald && mkdir -p /app/data && chown herald /app/data
 USER herald
 VOLUME ["/app/data"]
 
+# Runs as any uid (`docker run --user "$(id -u):$(id -g)"`, so mounted files stay yours): the
+# commands run straight from the virtualenv, with no uv cache to create, and HOME is /tmp
+# (world-writable) for library caches, since a uid with no passwd entry gets HOME=/.
+ENV PATH="/app/.venv/bin:$PATH" \
+    HOME=/tmp
+
 # Mount your config at /app/config.json and pass secrets as environment variables.
-ENTRYPOINT ["uv", "run", "--no-sync", "herald", "--config", "/app/config.json"]
+ENTRYPOINT ["herald", "--config", "/app/config.json"]
 CMD ["run"]

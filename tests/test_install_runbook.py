@@ -7,6 +7,7 @@ point at a page the site serves, and the one-line prompt must read the same ever
 
 import contextlib
 import io
+import json
 import re
 import shlex
 from pathlib import Path
@@ -154,6 +155,19 @@ def test_Should_CoverTheWholeInstall_When_RunbookIsFollowed():
         for env, a in parsed
     )
     assert any(a.command == "run" and not a.dry_run and not env for env, a in parsed)
+
+
+def test_Should_RunAsTheUserWithNoHomeOverride_When_DockerLauncherIsUsed():
+    """The launcher runs the image as the user's uid, so config.json, .env and data/ stay theirs;
+    the image works as any uid on its own: no uv cache to create, a world-writable HOME."""
+    text = RUNBOOK.read_text(encoding="utf-8").replace("\\\n", " ")
+    launcher = next(line for line in text.splitlines() if line.startswith("exec docker run"))
+    assert '--user "$(id -u):$(id -g)"' in launcher
+    assert "HOME" not in launcher
+    runtime = (ROOT / "Dockerfile").read_text(encoding="utf-8").split("AS runtime", 1)[1]
+    entrypoint = json.loads(re.search(r"^ENTRYPOINT (.+)$", runtime, re.M).group(1))
+    assert entrypoint[0] == "herald"
+    assert re.search(r"^\s*HOME=/tmp\b", runtime, re.M)
 
 
 def test_Should_BeServedAndListed_When_SiteIsPublished():

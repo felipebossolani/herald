@@ -39,7 +39,7 @@ With the published image instead of a clone, set it up as in
 line (without `-it`) from cron, for example:
 
 ```
-0 6 * * 1-5  cd /path/to/herald && docker run --rm -v "$PWD/config.json:/app/config.json" -v "$PWD/.env:/app/.env" -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta >> data/cron.log 2>&1
+0 6 * * 1-5  cd /path/to/herald && docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/config.json:/app/config.json" -v "$PWD/.env:/app/.env" -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta >> data/cron.log 2>&1
 ```
 
 ## GitHub Actions

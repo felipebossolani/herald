@@ -58,7 +58,7 @@ Docker:
 mkdir -p herald/data && cd herald
 docker run --rm --entrypoint cat ghcr.io/felipebossolani/herald:beta /app/config.example.json > config.json
 docker run --rm --entrypoint cat ghcr.io/felipebossolani/herald:beta /app/.env.example > .env
-alias herald='docker run --rm -it -v "$PWD/config.json:/app/config.json" -v "$PWD/.env:/app/.env" -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta'
+alias herald='docker run --rm -it --user "$(id -u):$(id -g)" -v "$PWD/config.json:/app/config.json" -v "$PWD/.env:/app/.env" -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta'
 
 herald init        # pick the AI provider and categories; then put the provider's key in .env
 herald --dry-run   # builds today's briefing in data/briefings/, sends nothing
@@ -72,8 +72,10 @@ herald             # real run: delivers to the enabled channels and records hist
   `sources.catalog`, partem da pasta do arquivo de configuração, então uma configuração montada em
   outro lugar não encontra as categorias que vêm com a imagem (o `herald init` mostra a pasta em
   que procurou).
-- A imagem roda como um usuário com uid 1000. Se o seu uid for outro (`id -u`), deixe `data/`
-  gravável para esse usuário ou, em vez disso, use um volume nomeado (`-v herald-data:/app/data`).
+- `--user "$(id -u):$(id -g)"` roda o contêiner como você, então ele consegue salvar o
+  `config.json` e `data/` continua sendo seu. A imagem roda com qualquer uid; sem `--user`, roda
+  com o uid 1000, e quando esse usuário não pode gravar um arquivo montado, `herald init` e
+  `herald categories` param com um erro que mostra o arquivo.
 - Histórico, briefings, relatórios de execução e o modelo de embeddings ficam em `data/`.
 - A imagem só funciona com provedores de chave de API; `claude-code` e `codex` precisam do host,
   onde o CLI está logado (veja [provedores](providers.md#usando-uma-assinatura-do-claude-ou-do-chatgpt-claude-code-codex)).

@@ -100,7 +100,7 @@ cat > herald <<'EOF'
 # Runs Herald from the Docker image with this folder's config.json, .env and data/.
 cd "$(dirname "$0")" || exit 1
 export PATH="$HOME/.local/bin:/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:$PATH"
-exec docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e HERALD_AI_PROVIDER \
+exec docker run --rm --user "$(id -u):$(id -g)" -e HERALD_AI_PROVIDER \
   -v "$PWD/config.json:/app/config.json" -v "$PWD/.env:/app/.env" -v "$PWD/data:/app/data" \
   ghcr.io/felipebossolani/herald:beta "$@"
 EOF
