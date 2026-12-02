@@ -595,10 +595,13 @@ Claude Code, n8n) estão em [`docs/integrations/README.md`](integrations/README.
 Com `site.enabled`, cada briefing também é publicado em `site.dir` (padrão `docs/briefings`) como
 HTML simples, que qualquer hospedagem estática serve: uma página por dia e idioma
 (`2026-11-30.en.html`), o Markdown de origem (`2026-11-30.en.md`) e um histórico em `index.html`,
-além dos logos em PNG que o email usa (`email-logo.png`, `email-logo-dark.png`).
+além dos logos em PNG que o email usa (`email-logo.png`, `email-logo-dark.png`). Com
+[horários por categoria](scheduling.md#horários-por-categoria), cada edição que não seja a padrão
+ganha a sua página, como `2026-11-30.2000.en.html`.
 
 Defina `site.base_url` com a URL pública dessa pasta e cada idioma ganha também três feeds, com uma
-entrada por dia e os últimos `site.feed_days` briefings (padrão 30):
+entrada por briefing (cada edição de um dia é uma entrada) cobrindo os últimos `site.feed_days`
+dias (padrão 30):
 
 | Arquivo | Formato |
 |---|---|

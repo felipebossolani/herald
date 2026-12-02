@@ -4,7 +4,8 @@
 (`YYYY-MM-DD.<lang>.html`), plus `index.html` and `.nojekyll` (Jekyll would otherwise render the
 `.md` files onto the same `.html` paths when the folder is the Pages source). With
 `site.base_url` set, each language also gets `<lang>/feed.xml` (RSS 2.0), `<lang>/atom.xml`
-(Atom 1.0) and `<lang>/feed.json` (JSON Feed 1.1) with the latest `site.feed_days` briefings.
+(Atom 1.0) and `<lang>/feed.json` (JSON Feed 1.1) with the briefings of the latest
+`site.feed_days` days (every edition of each).
 It also holds the PNG logos the email template loads (`email-logo.png`, `email-logo-dark.png`;
 Gmail does not show SVG). Everything is rebuilt from the Markdown sources on each publish. `.feed-state.json` keeps a hash
 and a modified time per source, so an entry's `updated` moves only when its text changes and
@@ -119,7 +120,10 @@ def rebuild(cfg: Config, now: datetime | None = None) -> None:
     feed_langs = langs if base else []  # feeds need absolute URLs
     _remove_stale_feeds(root, set(feed_langs))
     for lang in feed_langs:
-        items = [e for e in entries if e.lang == lang][: cfg.site.feed_days]
+        items = [e for e in entries if e.lang == lang]
+        # the latest `feed_days` days, however many editions each one has
+        days = sorted({e.day for e in items}, reverse=True)[: cfg.site.feed_days]
+        items = [e for e in items if e.day in days]
         out = root / lang
         out.mkdir(exist_ok=True)
         (out / "feed.xml").write_text(rss(items, lang, base), encoding="utf-8")

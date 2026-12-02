@@ -789,9 +789,12 @@ Claude Code, n8n) estão em <a href="/pt/docs/integrations/"><code>docs/integrat
 <p>Com <code>site.enabled</code>, cada briefing também é publicado em <code>site.dir</code> (padrão <code>docs/briefings</code>) como
 HTML simples, que qualquer hospedagem estática serve: uma página por dia e idioma
 (<code>2026-11-30.en.html</code>), o Markdown de origem (<code>2026-11-30.en.md</code>) e um histórico em <code>index.html</code>,
-além dos logos em PNG que o email usa (<code>email-logo.png</code>, <code>email-logo-dark.png</code>).</p>
+além dos logos em PNG que o email usa (<code>email-logo.png</code>, <code>email-logo-dark.png</code>). Com
+<a href="/pt/docs/scheduling/#hor%C3%A1rios-por-categoria">horários por categoria</a>, cada edição que não seja a padrão
+ganha a sua página, como <code>2026-11-30.2000.en.html</code>.</p>
 <p>Defina <code>site.base_url</code> com a URL pública dessa pasta e cada idioma ganha também três feeds, com uma
-entrada por dia e os últimos <code>site.feed_days</code> briefings (padrão 30):</p>
+entrada por briefing (cada edição de um dia é uma entrada) cobrindo os últimos <code>site.feed_days</code>
+dias (padrão 30):</p>
 <div class="table-wrap" tabindex="0">
 <table>
 <thead>

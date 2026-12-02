@@ -61,6 +61,24 @@ def test_Should_PublishEachEditionOnItsOwnPage_When_ADayHasSeveral(tmp_path):
     assert parsedate_to_datetime(items[0].findtext("pubDate")).hour == 20
 
 
+def test_Should_CoverTheLatestDays_When_DaysHaveSeveralEditions(tmp_path):
+    """`feed_days` counts days, not entries: a day with three editions does not push the
+    oldest days out."""
+    cfg, out = site(tmp_path, days=3, langs=("en",), feed_days=2)
+    day = date(2026, 11, 3)
+    for at in ("07:00", "20:00"):
+        publish_site(cfg, day, {"en": briefing(day)}, at)
+
+    items = ET.parse(out / "en" / "feed.xml").getroot().find("channel").findall("item")
+
+    assert [i.findtext("link") for i in items] == [
+        BASE + "2026-11-03.2000.en.html",
+        BASE + "2026-11-03.0700.en.html",
+        BASE + "2026-11-03.en.html",
+        BASE + "2026-11-02.en.html",
+    ]
+
+
 def test_Should_WriteNoFeeds_When_BaseUrlIsMissing(tmp_path):
     _, out = site(tmp_path, base_url=None)
     assert (out / "2026-11-01.en.html").is_file()

@@ -584,10 +584,13 @@ Code, n8n) are in [`docs/integrations/README.md`](integrations/README.md).
 With `site.enabled`, every briefing is also published to `site.dir` (default `docs/briefings`)
 as plain HTML that any static host can serve: one page per day and language
 (`2026-11-30.en.html`), its Markdown source (`2026-11-30.en.md`) and an `index.html` archive,
-plus the PNG logos the email uses (`email-logo.png`, `email-logo-dark.png`).
+plus the PNG logos the email uses (`email-logo.png`, `email-logo-dark.png`). With
+[per-category times](scheduling.md#per-category-times), each edition other than the default one
+gets its own page, such as `2026-11-30.2000.en.html`.
 
 Set `site.base_url` to the public URL of that folder and each language also gets three feeds,
-one entry per day, with the latest `site.feed_days` briefings (default 30):
+one entry per briefing (each edition of a day is its own), covering the latest
+`site.feed_days` days (default 30):
 
 | File | Format |
 |---|---|
