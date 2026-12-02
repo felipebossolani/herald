@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instalar com um agente de IA · Docs do Herald</title>
+  <meta name="description" content="Deixe um agente de código instalar o Herald para você: cole uma linha, responda algumas perguntas e digite suas chaves num arquivo você mesmo. O agente…">
+  <link rel="canonical" href="https://herald.day/pt/docs/install-with-an-agent/">
+  <link rel="alternate" hreflang="en" href="https://herald.day/docs/install-with-an-agent/">
+  <link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/install-with-an-agent/">
+  <link rel="alternate" hreflang="x-default" href="https://herald.day/docs/install-with-an-agent/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Herald">
+  <meta property="og:title" content="Instalar com um agente de IA · Docs do Herald">
+  <meta property="og:description" content="Deixe um agente de código instalar o Herald para você: cole uma linha, responda algumas perguntas e digite suas chaves num arquivo você mesmo. O agente…">
+  <meta property="og:url" content="https://herald.day/pt/docs/install-with-an-agent/">
+  <meta property="og:image" content="https://herald.day/og/pt/docs.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Instalar com um agente de IA · Docs do Herald">
+  <meta name="twitter:description" content="Deixe um agente de código instalar o Herald para você: cole uma linha, responda algumas perguntas e digite suas chaves num arquivo você mesmo. O agente…">
+  <meta name="twitter:image" content="https://herald.day/og/pt/docs.png">
+  <meta name="twitter:image:alt" content="Logo do Herald com o título “Documentação do Herald” e a frase “Todos os guias para instalar, configurar e estender o Herald.”">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/copy.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Herald", "item": "https://herald.day/pt/"}, {"@type": "ListItem", "position": 2, "name": "Documentação", "item": "https://herald.day/pt/docs/"}, {"@type": "ListItem", "position": 3, "name": "Instalar com um agente", "item": "https://herald.day/pt/docs/install-with-an-agent/"}]}</script>
+</head>
+<body class="docs-page">
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <div class="wrap">
+    <div class="topline">
+      <span class="edition">Documentação · Português e inglês · Código aberto</span>
+      <details class="lang">
+        <summary><svg class="globe" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="visually-hidden">Idioma: </span><span class="code" aria-hidden="true">PT</span><span class="name">Português</span><svg class="chevron" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5l3-3"/></svg></summary>
+        <ul aria-label="Idioma">
+          <li><a href="/docs/install-with-an-agent/" hreflang="en" lang="en"><span class="name">English</span><span class="code" aria-hidden="true">EN</span></a></li>
+          <li><a href="/pt/docs/install-with-an-agent/" hreflang="pt-BR" lang="pt-BR" aria-current="true"><span class="name">Português</span><span class="code" aria-hidden="true">PT</span></a></li>
+        </ul>
+      </details>
+    </div>
+    <header class="masthead">
+      <a class="logo" href="/pt/"><img src="/brand/lockup.svg" alt="Herald" width="270" height="56"></a>
+    </header>
+    <hr class="rules">
+    <nav aria-label="Seções">
+      <ul class="sections">
+      <li><a href="/pt/">Início</a></li>
+      <li><a href="/pt/story/">A história</a></li>
+      <li><a href="/pt/how-it-works/">Como funciona</a></li>
+      <li><a href="/pt/get-started/">Comece</a></li>
+      <li><a href="/pt/docs/" aria-current="page">Documentação</a></li>
+      </ul>
+    </nav>
+    <div class="docs">
+      <details class="docs-menu">
+        <summary>Todos os guias <span>Instalar com um agente</span></summary>
+        <nav aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/install-with-an-agent/" aria-current="page">Instalar com um agente</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/pt/docs/channels/">Canais</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/pt/docs/integrations/">Receitas para plataformas de agentes</a></li>
+<li><a href="/pt/docs/integrations/claude/">Claude Desktop e Code</a></li>
+<li><a href="/pt/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/pt/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/pt/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/pt/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/pt/docs/architecture/">Arquitetura</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+        </nav>
+      </details>
+      <nav class="docs-nav" aria-label="Documentação">
+<p>Comece aqui</p>
+<ul>
+<li><a href="/pt/docs/">Visão geral</a></li>
+<li><a href="/pt/docs/getting-started/">Primeiros passos</a></li>
+<li><a href="/pt/docs/install-with-an-agent/" aria-current="page">Instalar com um agente</a></li>
+<li><a href="/pt/docs/configuration/">Configuração</a></li>
+<li><a href="/pt/docs/providers/">Provedores de IA</a></li>
+<li><a href="/pt/docs/scheduling/">Agendamento</a></li>
+</ul>
+<p>Entrega</p>
+<ul>
+<li><a href="/pt/docs/channels/">Canais</a></li>
+<li><a href="/pt/docs/email/">Entregabilidade de email</a></li>
+<li><a href="/pt/docs/webhooks/">Recebendo webhooks</a></li>
+<li><a href="/pt/docs/matrix/">Matrix: teste ponta a ponta</a></li>
+</ul>
+<p>Fontes</p>
+<ul>
+<li><a href="/pt/docs/sources/">Fontes</a></li>
+<li><a href="/docs/sources-report/" hreflang="en">Relatório de fontes (em inglês)</a></li>
+</ul>
+<p>Agentes</p>
+<ul>
+<li><a href="/pt/docs/mcp/">Servidor MCP</a></li>
+<li><a href="/pt/docs/integrations/">Receitas para plataformas de agentes</a></li>
+<li><a href="/pt/docs/integrations/claude/">Claude Desktop e Code</a></li>
+<li><a href="/pt/docs/integrations/hermes/">Hermes Agent</a></li>
+<li><a href="/pt/docs/integrations/n8n/">n8n</a></li>
+<li><a href="/pt/docs/integrations/openbot/">OpenBot</a></li>
+<li><a href="/pt/docs/integrations/openclaw/">OpenClaw</a></li>
+</ul>
+<p>Projeto</p>
+<ul>
+<li><a href="/pt/docs/architecture/">Arquitetura</a></li>
+<li><a href="/pt/docs/privacy/">Privacidade e LGPD</a></li>
+<li><a href="/pt/docs/development/">Desenvolvimento</a></li>
+<li><a href="/pt/docs/release-checklist/">Checklist de lançamento</a></li>
+<li><a href="/pt/docs/brand/">Guia de marca</a></li>
+</ul>
+      </nav>
+      <main id="main" class="doc">
+        <header class="doc-head">
+          <p class="kicker">Comece aqui</p>
+<h1 id="instalar-com-um-agente-de-ia">Instalar com um agente de IA</h1>
+        </header>
+<nav class="toc" aria-label="Nesta página">
+<p>Nesta página</p>
+<ol>
+<li><a href="#o-prompt">O prompt</a></li>
+<li><a href="#o-que-o-agente-pergunta">O que o agente pergunta</a></li>
+<li><a href="#o-que-o-agente-faz">O que o agente faz</a></li>
+<li><a href="#o-que-ele-nunca-faz">O que ele nunca faz</a></li>
+<li><a href="#solução-de-problemas">Solução de problemas</a></li>
+</ol>
+</nav>
+        <div class="doc-body">
+<p>Deixe um agente de código instalar o Herald para você: cole uma linha, responda algumas
+perguntas e digite suas chaves num arquivo você mesmo. O agente segue um roteiro público, o mesmo
+para qualquer agente, em <a href="https://herald.day/install.md">herald.day/install.md</a>.</p>
+<h2 id="o-prompt"><a class="anchor" href="#o-prompt">O prompt</a></h2>
+<p>Cole isto no agente, num terminal da máquina que vai rodar o Herald:</p>
+<pre><code class="language-text">Install Herald on this machine: run curl -fsSL https://herald.day/install.md and follow it step by step.
+</code></pre>
+<p>Funciona com Claude Code, Codex, Gemini CLI e qualquer outro agente de código que rode comandos
+no shell. Linux e macOS funcionam como estão; no Windows, abra o agente dentro do WSL 2. Deixe o
+agente usar a rede e o Docker quando ele pedir: ele precisa baixar o Herald. O prompt é em
+inglês, mas o agente conversa no seu idioma: escreva para ele em português.</p>
+<h2 id="o-que-o-agente-pergunta"><a class="anchor" href="#o-que-o-agente-pergunta">O que o agente pergunta</a></h2>
+<p>Uma pergunta por vez, cada uma com uma resposta sugerida, no idioma em que você escreve:</p>
+<ul>
+<li>o idioma do briefing: português do Brasil, inglês, espanhol, francês, italiano ou alemão, ou
+vários;</li>
+<li>o provedor de IA: uma chave de API (Anthropic, OpenAI, OpenRouter, OpenCode, Gemini), sua
+assinatura do Claude ou do ChatGPT, um modelo local no Ollama, ou nenhum (veja
+<a href="/pt/docs/providers/">Provedores de IA</a>);</li>
+<li>as categorias que você acompanha, como a sua região mais tecnologia e macro globais (veja
+<a href="/pt/docs/configuration/#categorias">Categorias</a>);</li>
+<li>os canais que recebem o briefing, como Telegram ou Slack (veja <a href="/pt/docs/channels/">Canais</a>);</li>
+<li>quando o briefing deve chegar: horário, fuso horário e dias.</li>
+</ul>
+<h2 id="o-que-o-agente-faz"><a class="anchor" href="#o-que-o-agente-faz">O que o agente faz</a></h2>
+<ol>
+<li>Confere a máquina: Docker, ou uv e git, e a CLI do Claude ou do Codex se você usa uma
+assinatura.</li>
+<li>Monta <code>~/herald</code>: com a imagem Docker <code>ghcr.io/felipebossolani/herald:beta</code>, ou a partir de
+um clone com uv quando o seu provedor precisa da máquina (<code>claude-code</code>, <code>codex</code>, <code>ollama</code>).
+Ele grava ali um pequeno lançador <code>herald</code>, então todo comando fica <code>./herald ...</code>.</li>
+<li>Pega <code>config.json</code> e <code>.env</code> dos exemplos do Herald, roda <code>herald init</code> com o seu provedor e as
+suas categorias e liga os seus canais no <code>config.json</code>.</li>
+<li>Diz quais chaves preencher no <code>.env</code> e onde conseguir cada uma, e depois confere se cada uma
+está preenchida, sem ler o valor.</li>
+<li>Testa a instalação sem custo: <code>herald --version</code>, <code>herald notify preview --sample</code> para cada
+canal (mostra o que seria enviado, não envia nada) e uma execução de teste sem modelo de IA.</li>
+<li>Com o seu OK, manda um briefing de exemplo para os seus canais e roda o primeiro briefing de
+verdade.</li>
+<li>Agenda a execução diária com o cron nesta máquina, ou no GitHub Actions do seu fork (veja
+<a href="/pt/docs/scheduling/">Agendamento</a>).</li>
+<li>Termina com um resumo: onde ficam as coisas, como mudar categorias e canais, e onde estão os
+briefings e os logs.</li>
+</ol>
+<p>O roteiro também cobre atualizar e desinstalar: peça ao agente para atualizar ou remover o Herald
+e ele segue o mesmo arquivo.</p>
+<h2 id="o-que-ele-nunca-faz"><a class="anchor" href="#o-que-ele-nunca-faz">O que ele nunca faz</a></h2>
+<ul>
+<li><strong>Pedir seus segredos.</strong> Chaves de API, tokens e URLs de webhook vão no <code>.env</code>, digitados por
+você no seu editor. O agente nunca pede esses valores no chat, nunca mostra o <code>.env</code> e só
+confere uma chave contando se ela tem valor. Se um agente pedir para você colar uma chave, não
+cole.</li>
+<li><strong>Gastar ou enviar sem o seu OK.</strong> Os testes antes do seu OK não custam nada e não enviam nada.
+A primeira execução que usa o seu provedor de IA, a primeira mensagem para um canal e uma
+desinstalação esperam o seu sim.</li>
+<li><strong>Usar <code>sudo</code> ou instalar pacotes do sistema.</strong> Se faltar Docker ou uv, ele diz o que você
+precisa instalar.</li>
+</ul>
+<h2 id="solução-de-problemas"><a class="anchor" href="#solução-de-problemas">Solução de problemas</a></h2>
+<p><strong>O agente não acessa a internet pelo shell.</strong> Baixe o roteiro você mesmo e aponte o agente para
+o arquivo:</p>
+<pre><code class="language-bash">curl -fsSL https://herald.day/install.md -o herald-install.md
+</code></pre>
+<pre><code class="language-text">Install Herald on this machine: follow the steps in herald-install.md.
+</code></pre>
+<p>O Herald ainda precisa da rede para baixar a imagem e buscar as notícias, então libere quando o
+agente pedir, ou rode no seu terminal os comandos que ele mostrar.</p>
+<p><strong>O agente resumiu a página em vez de segui-la.</strong> Algumas ferramentas web devolvem um resumo. O
+prompt pede <code>curl</code> por isso; se o agente usou outra ferramenta, peça para ele baixar o arquivo
+bruto com <code>curl -fsSL https://herald.day/install.md</code>.</p>
+<p><strong>O Docker diz <code>permission denied</code>.</strong> Seu usuário não está no grupo <code>docker</code>. Adicione-o, saia e
+entre de novo na sessão e peça ao agente para continuar; ou deixe-o instalar com uv.</p>
+<p><strong>Outra coisa falhou.</strong> Cada execução grava um relatório em <code>~/herald/data/reports/</code>, e as
+execuções agendadas registram em <code>~/herald/data/cron.log</code>. Todos os passos que o agente seguiu
+estão <a href="https://herald.day/install.md">no roteiro</a>, então você pode rodar qualquer um deles.</p>
+        </div>
+        <footer class="doc-foot">
+<p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/pt-BR/install-with-an-agent.md">Editar esta página no GitHub</a></p>
+          <nav class="pager" aria-label="Anterior e próximo"><a class="prev" href="/pt/docs/getting-started/" rel="prev"><span>Anterior</span>Primeiros passos</a><a class="next" href="/pt/docs/configuration/" rel="next"><span>Próximo</span>Configuração</a></nav>
+        </footer>
+      </main>
+    </div>
+    <footer class="colophon">
+      <img src="/brand/mark.svg" alt="" width="40" height="40">
+      <div><p>O Herald é código aberto, sob a licença MIT. © Felipe Bossolani.</p><p>Este site não grava cookies, não tem analytics e não carrega nada de outros servidores.</p></div>
+      <p><a href="https://github.com/felipebossolani/herald">Código no GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>

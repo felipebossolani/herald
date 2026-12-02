@@ -3,7 +3,8 @@
 How a run works, the two ways to install Herald (the Docker image or from source) and the commands
 you use day to day. Once it runs, pick your [categories](configuration.md#categories), an
 [AI provider](providers.md), the [channels](channels.md) that receive the briefing and a
-[schedule](scheduling.md).
+[schedule](scheduling.md). To have a coding agent do all of it for you, see
+[Install with an agent](install-with-an-agent.md).
 
 ## How it works
 

@@ -3,7 +3,8 @@
 Como uma execução funciona, as duas formas de instalar o Herald (a imagem Docker ou pelo
 código-fonte) e os comandos do dia a dia. Quando ele estiver rodando, escolha suas
 [categorias](configuration.md#categorias), um [provedor de IA](providers.md), os
-[canais](channels.md) que recebem o briefing e um [agendamento](scheduling.md).
+[canais](channels.md) que recebem o briefing e um [agendamento](scheduling.md). Para que um
+agente de código faça tudo isso por você, veja [Instalar com um agente](install-with-an-agent.md).
 
 ## Como funciona
 
