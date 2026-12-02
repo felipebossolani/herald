@@ -103,7 +103,9 @@ Objetivo: reduzir ~3–5 mil itens brutos a algumas centenas de candidatos.
 
 Para cada item, em ordem:
 
-1. **Recência**: fora da janela → descarta.
+1. **Recência**: fora da janela → descarta. Uma URL cujo caminho traz uma data (`/2023/06/16/`)
+   mais de 2 dias anterior à data do feed vale pela data da URL, porque feeds redatam páginas
+   atualizadas ou reaproveitadas (o Valor redata todo dia o link de um ao vivo de 2023).
 2. **Roteamento** → perfis candidatos (§3.2).
 3. **Regras fixas** por perfil (do front matter do perfil):
    - palavras-chave/regex de `exclude` → descarta para aquele perfil;

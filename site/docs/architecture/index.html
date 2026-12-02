@@ -305,7 +305,9 @@ cluster centroid against recently published stories (§1.6).</p>
 <p>Goal: cut ~3–5k raw items to a few hundred candidates.</p>
 <p>For each item, in order:</p>
 <ol>
-<li><strong>Recency</strong>: outside the window → drop.</li>
+<li><strong>Recency</strong>: outside the window → drop. A URL whose path carries a date (<code>/2023/06/16/</code>)
+more than 2 days before the feed's date counts from the URL's date, because feeds re-date
+updated or recycled pages (Valor re-dates a 2023 live-blog permalink every day).</li>
 <li><strong>Routing</strong> → candidate profiles (§3.2).</li>
 <li><strong>Hard rules</strong> per profile (from profile front matter):
 <ul>

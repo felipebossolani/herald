@@ -106,7 +106,9 @@ Goal: cut ~3–5k raw items to a few hundred candidates.
 
 For each item, in order:
 
-1. **Recency**: outside the window → drop.
+1. **Recency**: outside the window → drop. A URL whose path carries a date (`/2023/06/16/`)
+   more than 2 days before the feed's date counts from the URL's date, because feeds re-date
+   updated or recycled pages (Valor re-dates a 2023 live-blog permalink every day).
 2. **Routing** → candidate profiles (§3.2).
 3. **Hard rules** per profile (from profile front matter):
    - `exclude` keywords/regex → drop for that profile;

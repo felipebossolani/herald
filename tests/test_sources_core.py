@@ -1,6 +1,6 @@
 """RSS, Hacker News and Google News plugins against recorded responses."""
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 import httpx
 
@@ -48,6 +48,28 @@ async def test_Should_DropOldEntries_When_OutsideWindow(tmp_path):
     ctx = make_ctx(tmp_path, transport({"https://feed.test/": fixture_bytes("rss/infomoney.xml")}))
     src = RSSSource(spec("infomoney", feed_url="https://feed.test/rss"), ctx.fetcher)
     assert await src.fetch(datetime(2100, 1, 1, tzinfo=UTC)) == []
+
+
+async def test_Should_DropTheItem_When_TheFeedRedatesAnOldDatedPermalink(tmp_path):
+    """Valor's feed (recorded 2026-12-02) dates a 2023 live-blog permalink to the day before."""
+    from herald.pipeline.fetch import fetch_one
+    from herald.pipeline.normalize import normalize
+    from herald.pipeline.prefilter import prefilter
+
+    feed = fixture_bytes("rss/valor-economico.xml")
+    ctx = make_ctx(tmp_path, transport({"https://pox.globo.com/": feed}))
+    ctx.now = datetime(2026, 12, 2, 4, 0, tzinfo=UTC)
+    ctx.since = ctx.now - timedelta(hours=24)
+    valor = spec(
+        "valor-economico", feed_url="https://pox.globo.com/rss/valor/", tier=1, route=["markets"]
+    )
+    fetched, _ = await fetch_one(ctx, valor)
+    assert any("/ao-vivo/2023/06/16/" in it.url for it in fetched)  # the feed calls it fresh
+
+    kept = prefilter(ctx, normalize(ctx, fetched))
+    assert [it.url.split("/")[-1] for it in kept] == [
+        "ibovespa-cai-mais-de-2percent-com-bancos-acoes-do-bb-destoam-e-sobem-28percent.ghtml"
+    ]
 
 
 async def test_Should_NeverKeepFullText_When_SourceIsPaywalled(tmp_path):
