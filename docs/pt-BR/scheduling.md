@@ -45,9 +45,40 @@ Com a imagem publicada em vez de um clone, prepare tudo como em
 
 ## GitHub Actions
 
-O `.github/workflows/daily.yml` roda às 06:00 BRT, de segunda a sexta. Para ligá-lo:
+O `.github/workflows/daily.yml` roda às 06:00 BRT, de segunda a sexta (a linha `cron` está em
+UTC). Para ligá-lo no seu fork:
 - defina a variável de repositório `HERALD_DAILY=true`;
-- adicione `HERALD_CONFIG_JSON` e suas chaves de API como secrets.
+- adicione o seu `config.json` como o secret `HERALD_CONFIG_JSON`;
+- adicione cada variável que você preencheu no `.env` como um secret com o mesmo nome.
 
-Ele só funciona com provedores de chave de API e nunca guarda dados de assinantes em cache. Você
-também pode iniciá-lo à mão.
+```bash
+gh variable set HERALD_DAILY --body true
+gh secret set HERALD_CONFIG_JSON < config.json
+gh secret set ANTHROPIC_API_KEY    # prompts for the value
+```
+
+O workflow passa cada variável do `.env.example` a partir do secret com o mesmo nome; um secret
+que você não definiu chega vazio, e o Herald o trata como não definido:
+
+| Secrets | Para |
+|---|---|
+| `HERALD_AI_PROVIDER`, `HERALD_SCORING_MODEL`, `HERALD_ENRICH_MODEL` | O provedor de IA (`anthropic` quando não definido) e seus modelos |
+| `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `OPENCODE_API_KEY`, `GEMINI_API_KEY` | A chave do provedor |
+| `FRED_API_KEY`, `CONGRESS_API_KEY`, `SEC_USER_AGENT` | APIs de dados dos EUA e o contato que a SEC pede |
+| `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET` | As fontes do Reddit |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Telegram |
+| `SMTP_FROM`, `HERALD_UNSUBSCRIBE_URL`, `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD`, `RESEND_API_KEY` | Email |
+| `SLACK_WEBHOOK_URL`, `DISCORD_WEBHOOK_URL`, `TEAMS_WEBHOOK_URL`, `GOOGLE_CHAT_WEBHOOK_URL` | Slack, Discord, Teams, Google Chat |
+| `HERALD_WEBHOOK_URL`, `HERALD_WEBHOOK_SECRET`, `HERALD_WEBHOOK_TOKEN` | O webhook |
+| `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID` | WhatsApp |
+| `MATRIX_TOKEN` | Matrix |
+| `NTFY_TOPIC`, `NTFY_TOKEN`, `PUSHOVER_TOKEN`, `PUSHOVER_USER` | ntfy e Pushover |
+| `GITHUB_TOKEN` | O limite de requisições da fonte do GitHub: é o token do próprio workflow, nada a adicionar |
+| `HERALD_MCP_TOKEN` | Não é usado pela execução diária |
+
+Ele funciona com os provedores de chave de API (`anthropic`, `openai`, `openrouter`, `opencode`,
+`gemini`) e com `none`; `claude-code` e `codex` precisam do seu CLI logado, e `ollama` de um
+servidor que o runner alcance. Todos os canais funcionam, menos o email: os dados de assinantes
+(`data/subscribers.db`) nunca vão para o cache do Actions, então envie o email de um host seu.
+Você também pode iniciá-lo à mão: `gh workflow run daily.yml`, com `-f dry_run=true` para não
+enviar nada.

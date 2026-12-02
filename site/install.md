@@ -294,8 +294,9 @@ Ask, one at a time: the delivery time (recommend 06:30), the time zone (recommen
 `config.json`) and the days (recommend weekdays, `1-5`; every day is `*`). If the zone changes,
 update `"timezone"` in `config.json`.
 
-Recommend this machine (cron) when it is on at that hour. Offer GitHub Actions when it is not and
-the provider is `anthropic`.
+Recommend this machine (cron) when it is on at that hour. Offer GitHub Actions when it is not,
+unless the provider is `claude-code`, `codex` or `ollama` (they need this machine) or a channel
+is `email` (its subscriber list lives in `data/`, which Actions doesn't keep).
 
 ### On this machine (cron)
 
@@ -316,8 +317,9 @@ crontab lines. Docker Desktop (on macOS) must be running and the machine awake a
 ### On GitHub Actions
 
 The workflow `.github/workflows/daily.yml` runs in the user's fork of the repository. It works
-with `anthropic` and the `telegram`, `slack`, `discord` and `webhook` channels (those are the
-keys it reads), and it keeps no subscriber data. It needs `gh`, signed in (`gh auth status`).
+with `anthropic`, `openai`, `openrouter`, `opencode`, `gemini` and `none`, and with every
+channel except `email`: it reads each `.env` key from the GitHub secret of the same name, and it
+keeps no subscriber data. It needs `gh`, signed in (`gh auth status`).
 
 ```bash
 gh repo fork felipebossolani/herald --clone=false
@@ -328,11 +330,14 @@ fork starts with them off). Then, with their GitHub user in place of `OWNER`:
 
 ```bash
 gh secret set HERALD_CONFIG_JSON --repo OWNER/herald < config.json
+gh secret set HERALD_AI_PROVIDER --body anthropic --repo OWNER/herald
 gh variable set HERALD_DAILY --body true --repo OWNER/herald
 ```
 
-Ask the user to run `gh secret set NAME --repo OWNER/herald` in their own terminal for each key
-from step 7 (it prompts for the value), then check the names, never the values:
+Replace `anthropic` with the chosen provider. Ask the user to run
+`gh secret set NAME --repo OWNER/herald` in their own terminal for each key from step 7,
+`HERALD_SCORING_MODEL` and `HERALD_ENRICH_MODEL` included (it prompts for the value), then check
+the names, never the values:
 
 ```bash
 gh secret list --repo OWNER/herald

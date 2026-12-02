@@ -191,13 +191,89 @@ logado. As mudanças de cada versão estão no <a href="https://github.com/felip
 <pre><code>0 6 * * 1-5  cd /path/to/herald &amp;&amp; docker run --rm --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD/config.json:/app/config.json&quot; -v &quot;$PWD/.env:/app/.env&quot; -v &quot;$PWD/data:/app/data&quot; ghcr.io/felipebossolani/herald:beta &gt;&gt; data/cron.log 2&gt;&amp;1
 </code></pre>
 <h2 id="github-actions"><a class="anchor" href="#github-actions">GitHub Actions</a></h2>
-<p>O <code>.github/workflows/daily.yml</code> roda às 06:00 BRT, de segunda a sexta. Para ligá-lo:</p>
+<p>O <code>.github/workflows/daily.yml</code> roda às 06:00 BRT, de segunda a sexta (a linha <code>cron</code> está em
+UTC). Para ligá-lo no seu fork:</p>
 <ul>
 <li>defina a variável de repositório <code>HERALD_DAILY=true</code>;</li>
-<li>adicione <code>HERALD_CONFIG_JSON</code> e suas chaves de API como secrets.</li>
+<li>adicione o seu <code>config.json</code> como o secret <code>HERALD_CONFIG_JSON</code>;</li>
+<li>adicione cada variável que você preencheu no <code>.env</code> como um secret com o mesmo nome.</li>
 </ul>
-<p>Ele só funciona com provedores de chave de API e nunca guarda dados de assinantes em cache. Você
-também pode iniciá-lo à mão.</p>
+<pre><code class="language-bash">gh variable set HERALD_DAILY --body true
+gh secret set HERALD_CONFIG_JSON &lt; config.json
+gh secret set ANTHROPIC_API_KEY    # prompts for the value
+</code></pre>
+<p>O workflow passa cada variável do <code>.env.example</code> a partir do secret com o mesmo nome; um secret
+que você não definiu chega vazio, e o Herald o trata como não definido:</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Secrets</th>
+<th>Para</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HERALD_AI_PROVIDER</code>, <code>HERALD_SCORING_MODEL</code>, <code>HERALD_ENRICH_MODEL</code></td>
+<td>O provedor de IA (<code>anthropic</code> quando não definido) e seus modelos</td>
+</tr>
+<tr>
+<td><code>ANTHROPIC_API_KEY</code>, <code>OPENAI_API_KEY</code>, <code>OPENROUTER_API_KEY</code>, <code>OPENCODE_API_KEY</code>, <code>GEMINI_API_KEY</code></td>
+<td>A chave do provedor</td>
+</tr>
+<tr>
+<td><code>FRED_API_KEY</code>, <code>CONGRESS_API_KEY</code>, <code>SEC_USER_AGENT</code></td>
+<td>APIs de dados dos EUA e o contato que a SEC pede</td>
+</tr>
+<tr>
+<td><code>REDDIT_CLIENT_ID</code>, <code>REDDIT_CLIENT_SECRET</code></td>
+<td>As fontes do Reddit</td>
+</tr>
+<tr>
+<td><code>TELEGRAM_BOT_TOKEN</code>, <code>TELEGRAM_CHAT_ID</code></td>
+<td>Telegram</td>
+</tr>
+<tr>
+<td><code>SMTP_FROM</code>, <code>HERALD_UNSUBSCRIBE_URL</code>, <code>SMTP_HOST</code>, <code>SMTP_USER</code>, <code>SMTP_PASSWORD</code>, <code>RESEND_API_KEY</code></td>
+<td>Email</td>
+</tr>
+<tr>
+<td><code>SLACK_WEBHOOK_URL</code>, <code>DISCORD_WEBHOOK_URL</code>, <code>TEAMS_WEBHOOK_URL</code>, <code>GOOGLE_CHAT_WEBHOOK_URL</code></td>
+<td>Slack, Discord, Teams, Google Chat</td>
+</tr>
+<tr>
+<td><code>HERALD_WEBHOOK_URL</code>, <code>HERALD_WEBHOOK_SECRET</code>, <code>HERALD_WEBHOOK_TOKEN</code></td>
+<td>O webhook</td>
+</tr>
+<tr>
+<td><code>WHATSAPP_TOKEN</code>, <code>WHATSAPP_PHONE_NUMBER_ID</code></td>
+<td>WhatsApp</td>
+</tr>
+<tr>
+<td><code>MATRIX_TOKEN</code></td>
+<td>Matrix</td>
+</tr>
+<tr>
+<td><code>NTFY_TOPIC</code>, <code>NTFY_TOKEN</code>, <code>PUSHOVER_TOKEN</code>, <code>PUSHOVER_USER</code></td>
+<td>ntfy e Pushover</td>
+</tr>
+<tr>
+<td><code>GITHUB_TOKEN</code></td>
+<td>O limite de requisições da fonte do GitHub: é o token do próprio workflow, nada a adicionar</td>
+</tr>
+<tr>
+<td><code>HERALD_MCP_TOKEN</code></td>
+<td>Não é usado pela execução diária</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Ele funciona com os provedores de chave de API (<code>anthropic</code>, <code>openai</code>, <code>openrouter</code>, <code>opencode</code>,
+<code>gemini</code>) e com <code>none</code>; <code>claude-code</code> e <code>codex</code> precisam do seu CLI logado, e <code>ollama</code> de um
+servidor que o runner alcance. Todos os canais funcionam, menos o email: os dados de assinantes
+(<code>data/subscribers.db</code>) nunca vão para o cache do Actions, então envie o email de um host seu.
+Você também pode iniciá-lo à mão: <code>gh workflow run daily.yml</code>, com <code>-f dry_run=true</code> para não
+enviar nada.</p>
         </div>
         <footer class="doc-foot">
 <p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/pt-BR/scheduling.md">Editar esta página no GitHub</a></p>

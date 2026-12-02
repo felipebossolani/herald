@@ -44,9 +44,39 @@ line (without `-it`) from cron, for example:
 
 ## GitHub Actions
 
-`.github/workflows/daily.yml` runs at 06:00 BRT on weekdays. To turn it on:
+`.github/workflows/daily.yml` runs at 06:00 BRT on weekdays (the `cron` line is in UTC). To turn
+it on in your fork:
 - set the repository variable `HERALD_DAILY=true`;
-- add `HERALD_CONFIG_JSON` and your API keys as secrets.
+- add your `config.json` as the `HERALD_CONFIG_JSON` secret;
+- add each variable you filled in `.env` as a secret of the same name.
 
-It works with API-key providers only, and never caches subscriber data. You can also start it
-by hand.
+```bash
+gh variable set HERALD_DAILY --body true
+gh secret set HERALD_CONFIG_JSON < config.json
+gh secret set ANTHROPIC_API_KEY    # prompts for the value
+```
+
+The workflow passes every variable of `.env.example` from the secret of the same name; a secret
+you don't set arrives empty, which Herald treats as unset:
+
+| Secrets | For |
+|---|---|
+| `HERALD_AI_PROVIDER`, `HERALD_SCORING_MODEL`, `HERALD_ENRICH_MODEL` | The AI provider (`anthropic` when unset) and its models |
+| `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `OPENCODE_API_KEY`, `GEMINI_API_KEY` | The provider's key |
+| `FRED_API_KEY`, `CONGRESS_API_KEY`, `SEC_USER_AGENT` | US data APIs and the contact the SEC asks for |
+| `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET` | The Reddit sources |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Telegram |
+| `SMTP_FROM`, `HERALD_UNSUBSCRIBE_URL`, `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD`, `RESEND_API_KEY` | Email |
+| `SLACK_WEBHOOK_URL`, `DISCORD_WEBHOOK_URL`, `TEAMS_WEBHOOK_URL`, `GOOGLE_CHAT_WEBHOOK_URL` | Slack, Discord, Teams, Google Chat |
+| `HERALD_WEBHOOK_URL`, `HERALD_WEBHOOK_SECRET`, `HERALD_WEBHOOK_TOKEN` | The webhook |
+| `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID` | WhatsApp |
+| `MATRIX_TOKEN` | Matrix |
+| `NTFY_TOPIC`, `NTFY_TOKEN`, `PUSHOVER_TOKEN`, `PUSHOVER_USER` | ntfy and Pushover |
+| `GITHUB_TOKEN` | The GitHub source's rate limit: the workflow's own token, nothing to add |
+| `HERALD_MCP_TOKEN` | Not used by the daily run |
+
+It works with the API-key providers (`anthropic`, `openai`, `openrouter`, `opencode`,
+`gemini`) and `none`; `claude-code` and `codex` need your signed-in CLI, and `ollama` a server
+the runner can reach. Every channel works except email: subscriber data
+(`data/subscribers.db`) is never cached on Actions, so send email from a host of your own. You
+can also start it by hand: `gh workflow run daily.yml`, with `-f dry_run=true` to send nothing.
