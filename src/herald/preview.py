@@ -310,16 +310,18 @@ def stored_data(cfg: Config, store: Store, day: date | None) -> list[PreviewData
 
 
 def stored_briefs(cfg: Config, store: Store, day: date, edition: str | None = None) -> list[Brief]:
-    """Briefs of the latest run of `edition` that started on `day` (local time) and got that
-    far."""
+    """Briefs of the latest run of `edition` for `day` that got that far. A run's day is the
+    briefing's (a slot near midnight runs after the date change); a run stored before it was
+    kept counts by the local day it started."""
     tz = ZoneInfo(cfg.timezone)
     for run in store.list_runs(limit=500):
         try:
             started = datetime.fromisoformat(run["started_at"]).astimezone(tz).date()
+            run_day = date.fromisoformat(run["day"]) if run.get("day") else started
         except (TypeError, ValueError):
             continue
         if (
-            started == day
+            run_day == day
             and run.get("edition") == edition
             and (data := store.load_stage(run["id"], "briefs"))
         ):

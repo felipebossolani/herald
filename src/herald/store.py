@@ -166,7 +166,8 @@ class Store:
             "SELECT id, started_at, finished_at, status, window_hours, "
             "json_extract(stats_json, '$.dry_run') AS dry_run, "
             "json_extract(stats_json, '$.profiles') AS profiles, "
-            "json_extract(stats_json, '$.edition') AS edition FROM runs "
+            "json_extract(stats_json, '$.edition') AS edition, "
+            "json_extract(stats_json, '$.day') AS day FROM runs "
             "ORDER BY started_at DESC LIMIT ?",
             (limit,),
         )
