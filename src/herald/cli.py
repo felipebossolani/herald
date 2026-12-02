@@ -333,6 +333,13 @@ def main(argv: list[str] | None = None) -> int:
             if args.command == "init":
                 return init(Path(args.config), categories=args.categories, provider=args.provider)
             return categories_command(Path(args.config), args.action, args.values, args.lang)
+        except PermissionError as e:  # a mounted config.json or .env owned by another uid
+            print(
+                f"error: permission denied on {e.filename or e}; with Docker, run the container "
+                'as the file\'s owner: --user "$(id -u):$(id -g)"',
+                file=sys.stderr,
+            )
+            return 2
         except (ValueError, EOFError, KeyboardInterrupt) as e:
             print(f"error: {e}" if str(e) else "aborted", file=sys.stderr)
             return 2

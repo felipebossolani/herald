@@ -98,10 +98,18 @@ def render_list(cats: dict[str, Profile], enabled: list[str], lang: str = "pt-BR
     return "\n".join(lines).lstrip("\n")
 
 
-def save_categories(config_path: Path, ids: list[str]) -> None:
-    raw = json.loads(config_path.read_text(encoding="utf-8"))
-    raw.setdefault("profiles", {})["enabled"] = ids
+def read_config(config_path: Path) -> dict:
+    return json.loads(config_path.read_text(encoding="utf-8"))
+
+
+def write_config(config_path: Path, raw: dict) -> None:
     config_path.write_text(json.dumps(raw, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def save_categories(config_path: Path, ids: list[str]) -> None:
+    raw = read_config(config_path)
+    raw.setdefault("profiles", {})["enabled"] = ids
+    write_config(config_path, raw)
 
 
 def set_env(env_path: Path, key: str, value: str) -> None:
