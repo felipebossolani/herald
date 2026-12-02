@@ -82,6 +82,15 @@ def format_report(stats: RunStats, tz_label: str = "") -> str:
         lines += [f"  - {s.source_id}: {s.error}" for s in errors[:30]]
         if len(errors) > 30:
             lines.append(f"  ... {len(errors) - 30} more")
+    skipped: dict[str, list[str]] = {}
+    for s in stats.sources:
+        if s.status == "skipped":
+            skipped.setdefault(s.error or "no reason given", []).append(s.source_id)
+    if skipped:
+        lines.append("skipped sources (not errors):")
+        for why, ids in skipped.items():
+            more = f", ... {len(ids) - 5} more" if len(ids) > 5 else ""
+            lines.append(f"  - {len(ids)}: {why} ({', '.join(ids[:5])}{more})")
     if stats.warnings:
         lines.append("warnings:")
         lines += [f"  - {w}" for w in stats.warnings]

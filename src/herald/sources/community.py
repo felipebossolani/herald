@@ -13,7 +13,6 @@ from urllib.parse import urljoin
 import httpx
 from selectolax.lexbor import LexborHTMLParser
 
-from ..config import require
 from ..models import Item
 from .base import Source, clean_text, parse_date, register
 
@@ -35,8 +34,9 @@ class RedditSource(Source):
     async def _auth(self) -> str:
         if RedditSource._token:
             return RedditSource._token
-        cid = require(os.environ.get("REDDIT_CLIENT_ID"), "REDDIT_CLIENT_ID")
-        secret = require(os.environ.get("REDDIT_CLIENT_SECRET"), "REDDIT_CLIENT_SECRET")
+        cid, secret = os.environ.get("REDDIT_CLIENT_ID"), os.environ.get("REDDIT_CLIENT_SECRET")
+        if not (cid and secret):  # optional: without them the run skips Reddit, one log line
+            raise ValueError("missing configuration: REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET not set")
         resp = await self.fetcher.post(
             "https://www.reddit.com/api/v1/access_token",
             data={"grant_type": "client_credentials"},

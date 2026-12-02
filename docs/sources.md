@@ -228,4 +228,12 @@ and left alone.
 | `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET` | Reddit via the official API |
 | `GITHUB_TOKEN` | Higher GitHub API rate limits |
 
-Without them the affected sources are skipped and reported as `skipped`.
+Without them the affected sources are skipped, which is not an error. The log has one line per
+plugin and reason:
+
+```text
+reddit: 6 sources skipped, missing configuration: REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET not set
+```
+
+The run report lists them and the reason under `skipped sources (not errors)`, and
+`herald sources health` never counts them or marks them dead.

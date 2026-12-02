@@ -37,6 +37,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
   the Docker bridge gateway is explained once for any local service (SMTP relay, ntfy, webhook);
   and `grep 'status=' data/cron.log` shows each run's status, `partial` included, which still
   exits 0.
+- Without `REDDIT_CLIENT_ID`/`REDDIT_CLIENT_SECRET`, Reddit sources no longer log a "missing
+  configuration" line each: a run logs one line per plugin and reason (`reddit: 6 sources
+  skipped, ...`), and the run report lists skipped sources and why under `skipped sources (not
+  errors)`. They still never count toward `herald sources health` (#180).
 
 ## [0.3.8-beta] - 2026-12-02
 

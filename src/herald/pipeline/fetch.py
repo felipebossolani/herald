@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import time
+from collections import defaultdict
 
 from ..catalog import SourceSpec
 from ..http import redact
@@ -26,8 +27,8 @@ async def fetch_one(ctx: RunContext, spec: SourceSpec) -> tuple[list[Item], Sour
             cls(spec, ctx.fetcher, ctx.cfg.watchlists).fetch(ctx.since), cls.fetch_timeout_s
         )
     except Exception as e:
-        if isinstance(e, ValueError) and "configur" in str(e):  # credentials not set
-            log.info("source %s skipped: %s", spec.id, e)
+        # credentials not set: logged once per type and reason by fetch_all
+        if isinstance(e, ValueError) and "configur" in str(e):
             return [], SourceOutcome(
                 source_id=spec.id, status="skipped", error=redact(str(e))[:300]
             )
@@ -68,9 +69,14 @@ async def fetch_all(ctx: RunContext, specs: list[SourceSpec]) -> list[Item]:
     async with progress.ticking():
         results = await asyncio.gather(*(one(s) for s in specs))
     items: list[Item] = []
-    for got, outcome in results:
+    skipped: dict[tuple[str, str], int] = defaultdict(int)
+    for spec, (got, outcome) in zip(specs, results, strict=True):
         items += got
         ctx.stats.sources.append(outcome)
+        if outcome.status == "skipped":
+            skipped[(spec.type, outcome.error or "")] += 1
+    for (kind, why), n in skipped.items():
+        log.info("%s: %d source%s skipped, %s", kind, n, "" if n == 1 else "s", why)
     attempted = [o for _, o in results if o.status != "skipped"]
     if attempted and all(o.status == "error" for o in attempted):
         raise RuntimeError("every enabled source failed; see fetch report")

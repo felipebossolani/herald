@@ -230,6 +230,46 @@ async def test_Should_MarkSourceSkipped_When_CredentialsMissing(ctx, monkeypatch
     assert items == [] and outcome.status == "skipped"
 
 
+async def test_Should_LogOneLineAndReportWhy_When_RedditSourcesRunWithoutCredentials(
+    tmp_path, monkeypatch, caplog
+):
+    import logging
+
+    import httpx
+
+    from herald.health import dead_sources, source_health
+    from herald.pipeline.fetch import fetch_all
+    from herald.pipeline.report import format_report
+    from herald.sources.community import RedditSource
+    from tests.conftest import make_ctx
+
+    monkeypatch.delenv("REDDIT_CLIENT_ID", raising=False)
+    monkeypatch.setenv("REDDIT_CLIENT_SECRET", "set-but-useless-alone")
+    monkeypatch.setattr(RedditSource, "_token", None)
+    empty_feed = httpx.Response(200, content=b"<rss version='2.0'><channel/></rss>")
+    ctx = make_ctx(tmp_path, httpx.MockTransport(lambda r: empty_feed))
+    subs = ("brasil", "investimentos", "economics")
+    reddit = [spec(f"r-{s}", type="reddit", options={"subreddit": s}) for s in subs]
+
+    with caplog.at_level(logging.INFO, logger="herald.pipeline.fetch"):
+        await fetch_all(ctx, [*reddit, spec("feed", feed_url="https://feed.example/rss")])
+
+    why = "missing configuration: REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET not set"
+    assert [r.getMessage() for r in caplog.records if "skipped" in r.getMessage()] == [
+        f"reddit: 3 sources skipped, {why}"
+    ]
+    report = format_report(ctx.stats)
+    assert (
+        f"skipped sources (not errors):\n  - 3: {why} (r-brasil, r-investimentos, r-economics)"
+        in report
+    )
+    assert "source errors" not in report
+    stored = ctx.stats.model_dump(mode="json")
+    runs = [{**stored, "status": "ok", "started_at": f"2026-11-{d:02d}"} for d in range(1, 9)]
+    health = source_health(runs)
+    assert dead_sources(health) == [] and "r-brasil" not in health
+
+
 def test_Should_CutTheSummaryAtAWord_When_NoAIWritesIt():
     from herald.pipeline.enrich import fallback_brief
 

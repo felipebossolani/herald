@@ -400,7 +400,12 @@ marcadas como <code>blocked</code> e deixadas de lado.</p>
 </tbody>
 </table>
 </div>
-<p>Sem elas, as fontes afetadas são puladas e aparecem no relatório como <code>skipped</code>.</p>
+<p>Sem elas, as fontes afetadas são puladas, o que não é um erro. O log traz uma linha por plugin e
+motivo:</p>
+<pre><code class="language-text">reddit: 6 sources skipped, missing configuration: REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET not set
+</code></pre>
+<p>O relatório da execução as lista com o motivo em <code>skipped sources (not errors)</code>, e o
+<code>herald sources health</code> nunca as conta nem as marca como mortas.</p>
         </div>
         <footer class="doc-foot">
 <p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/pt-BR/sources.md">Editar esta página no GitHub</a></p>
