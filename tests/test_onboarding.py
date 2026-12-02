@@ -242,6 +242,7 @@ def test_Should_SwitchTheProviderAlone_When_TheKeyComesLater(workdir, capsys, mo
 
 def test_Should_PrintTheFolderPathAndAFreeCheck_When_InitEnds(workdir, capsys, monkeypatch):
     monkeypatch.chdir(workdir)  # the launcher's folder; /app in the Docker image
+    monkeypatch.delenv("HERALD_COMMAND", raising=False)
     cfg = str(workdir / "config.json")
 
     assert main(["--config", cfg, "init", "--provider", "anthropic", "--categories", "br"]) == 0
@@ -250,6 +251,21 @@ def test_Should_PrintTheFolderPathAndAFreeCheck_When_InitEnds(workdir, capsys, m
     assert "(HERALD_AI_PROVIDER in .env)" in out and str(workdir) not in out
     assert "`HERALD_AI_PROVIDER=none herald --dry-run` checks the setup for free" in out
     assert "calls the AI provider and spends tokens" in out
+
+
+@pytest.mark.parametrize("provider", ["anthropic", "none"])
+def test_Should_HintTheLaunchersCommand_When_ALauncherNamesIt(
+    workdir, capsys, monkeypatch, provider
+):
+    """The runbook's launchers (Docker or uv) are `./herald`; there is no `herald` on PATH."""
+    monkeypatch.setenv("HERALD_COMMAND", "./herald")
+    cfg = str(workdir / "config.json")
+
+    assert main(["--config", cfg, "init", "--provider", provider, "--categories", "br"]) == 0
+
+    out = capsys.readouterr().out
+    assert "./herald --dry-run`" in out
+    assert " herald --dry-run" not in out and "`herald --dry-run" not in out
 
 
 def test_Should_ListReadableRunsWithDryRunsMarked_When_RunsIsCalled(workdir, capsys):

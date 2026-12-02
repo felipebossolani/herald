@@ -1,6 +1,9 @@
 """Top-level command line behavior."""
 
 import json
+import logging
+import subprocess
+import sys
 from datetime import datetime, time, timedelta
 from importlib.metadata import version
 from zoneinfo import ZoneInfo
@@ -74,3 +77,36 @@ def test_Should_RunThePipeline_When_ItIsTheScheduledTime(tmp_path, monkeypatch):
 def test_Should_RefuseTheSchedule_When_TimeOrDaysAreMalformed(bad):
     with pytest.raises(SystemExit):
         parse_args(["run", *bad])
+
+
+def test_Should_WriteOneTimestampedLine_When_CronCallsOffHour(tmp_path):
+    """An hourly cron entry leaves one line per off-hour call in the cron log, so it shows the
+    schedule is alive before the first run, stamped in the briefing's zone with its offset."""
+    config = tmp_path / "config.json"
+    config.write_text(json.dumps({"timezone": "Asia/Tokyo", "data_dir": str(tmp_path)}))
+    later = (datetime.now(ZoneInfo("Asia/Tokyo")) + timedelta(hours=3)).strftime("%H:%M")
+    argv = ["--config", str(config), "run", "--at", later, "--days", "1-5"]
+
+    done = subprocess.run(
+        [sys.executable, "-m", "herald.cli", *argv], capture_output=True, text=True, timeout=60
+    )
+
+    assert done.returncode == 0 and done.stdout == ""
+    (line,) = done.stderr.splitlines()
+    stamp, _, message = line.partition(" INFO herald: ")
+    assert datetime.fromisoformat(stamp).utcoffset() == timedelta(hours=9)
+    assert message == f"not due: runs at {later} Asia/Tokyo on Mon Tue Wed Thu Fri; nothing to do"
+
+
+def test_Should_StampLogsInTheBriefingZone_When_TheConfigIsRead():
+    from herald.cli import LogFormatter
+
+    record = logging.LogRecord("herald", logging.INFO, __file__, 1, "hello", None, None)
+    record.created = datetime(2026, 12, 2, 4, 40, 1, tzinfo=ZoneInfo("UTC")).timestamp()
+
+    zoned = LogFormatter("%(asctime)s %(message)s")
+    zoned.zone = ZoneInfo("America/Sao_Paulo")
+    assert zoned.format(record) == "2026-12-02 01:40:01-03:00 hello"
+    # before the config is read: the machine's zone, with its offset
+    local = datetime.fromisoformat(LogFormatter("%(asctime)s").format(record))
+    assert local.utcoffset() is not None and local.timestamp() == record.created

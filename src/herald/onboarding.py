@@ -8,6 +8,7 @@ config), so ${VAR} placeholders and key order survive.
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 from collections.abc import Callable
@@ -199,13 +200,17 @@ def init(
     say(f"\nprovider: {provider} (HERALD_AI_PROVIDER in {shown(env_path)})")
     say(f"categories ({len(ids)}): {', '.join(ids)}")
     say(f"sources to fetch: {source_count(config_path)}")
+    # how the user calls Herald: the install runbook's launchers say `./herald`
+    herald = os.environ.get("HERALD_COMMAND") or "herald"
     if provider == "none":
-        say("next: `herald --dry-run` builds a briefing from the feed text, free; nothing is sent")
+        say(
+            f"next: `{herald} --dry-run` builds a briefing from the feed text, free; nothing is sent"
+        )
     else:
         say(
             f"next: the provider's key in {shown(env_path)} (if it needs one). "
-            "`HERALD_AI_PROVIDER=none herald --dry-run` checks the setup for free; a plain "
-            "`herald --dry-run` calls the AI provider and spends tokens"
+            f"`HERALD_AI_PROVIDER=none {herald} --dry-run` checks the setup for free; a plain "
+            f"`{herald} --dry-run` calls the AI provider and spends tokens"
         )
     return 0
 

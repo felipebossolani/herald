@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import contextlib
 import json
 import logging
 import re
@@ -45,6 +46,21 @@ def _weekdays(value: str) -> set[int]:
     except ValueError:
         raise argparse.ArgumentTypeError("use cron weekdays: 1-5, 0,6 or *") from None
     return days
+
+
+class LogFormatter(logging.Formatter):
+    """Log times carry their UTC offset and, once the config is read, use the briefing's time
+    zone: on a server in UTC the log then reads the same clock as the run report."""
+
+    zone: ZoneInfo | None = None
+
+    def formatTime(self, record: logging.LogRecord, datefmt: str | None = None) -> str:
+        return (
+            datetime.fromtimestamp(record.created).astimezone(self.zone).isoformat(" ", "seconds")
+        )
+
+
+LOG_FORMAT = LogFormatter("%(asctime)s %(levelname)s %(name)s: %(message)s")
 
 
 def due(now: datetime, at: time, days: set[int] | None = None) -> bool:
@@ -377,9 +393,9 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(list(sys.argv[1:] if argv is None else argv))
-    logging.basicConfig(
-        level=args.log_level, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
-    )
+    handler = logging.StreamHandler()
+    handler.setFormatter(LOG_FORMAT)
+    logging.basicConfig(level=args.log_level, handlers=[handler])
     logging.getLogger("httpx").setLevel(logging.WARNING)
     if args.command == "dev":
         from pathlib import Path
@@ -416,6 +432,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"error: {e}" if str(e) else "aborted", file=sys.stderr)
             return 2
     cfg = load_config(args.config)
+    with contextlib.suppress(KeyError, ValueError):  # a bad zone is reported where it's used
+        LOG_FORMAT.zone = ZoneInfo(cfg.timezone)
     if args.data_dir:
         cfg.data_dir = args.data_dir
 
@@ -449,7 +467,11 @@ def main(argv: list[str] | None = None) -> int:
         print("error: --days needs --at", file=sys.stderr)
         return 2
     if args.at and not due(datetime.now(ZoneInfo(cfg.timezone)), args.at, args.days):
-        logging.getLogger("herald").debug("not %s in %s: nothing to do", args.at, cfg.timezone)
+        # one line per hourly call, so the cron log shows the schedule is alive
+        days = "" if args.days in (None, set(range(1, 8))) else " on " + _day_names(args.days)
+        logging.getLogger("herald").info(
+            "not due: runs at %s %s%s; nothing to do", f"{args.at:%H:%M}", cfg.timezone, days
+        )
         return 0
     try:
         result = asyncio.run(
@@ -462,6 +484,10 @@ def main(argv: list[str] | None = None) -> int:
     for lang, path in result.paths.items():
         print(f"briefing {lang}: {path}")
     return 0 if result.stats.status in ("ok", "partial", "skipped") else 1
+
+
+def _day_names(days: set[int]) -> str:
+    return " ".join(("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")[d - 1] for d in sorted(days))
 
 
 def _insert_run(argv: list[str]) -> list[str]:

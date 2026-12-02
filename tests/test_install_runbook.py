@@ -240,3 +240,37 @@ def test_Should_ShowTheSamePrompt_When_InstallWithAnAgentIsOffered(path):
     assert PROMPT in text
     if path.suffix == ".html":
         assert "docs/install-with-an-agent/" in text
+
+
+def test_Should_NotMatchTheAgentsOwnShell_When_PkillStopsTheReceiver():
+    """`pkill -f 'herald dev sink'` also matches a wrapper shell whose command line holds that
+    text, so an agent killed its own shell (#178); `[h]erald` matches only the receiver."""
+    patterns = re.findall(r"pkill -f '([^']+)'", RUNBOOK.read_text(encoding="utf-8"))
+    assert patterns and all(re.fullmatch(r"\[\w\]\w*.*", p) for p in patterns), patterns
+    assert all(re.search(p, "uv run herald dev sink --port 8787") for p in patterns)
+    assert not any(re.search(p, f"bash -c \"pkill -f '{p}'\"") for p in patterns)
+
+
+def test_Should_TurnTheWebhookOff_When_TheTestReceiverIsStopped():
+    """A stopped test receiver with the webhook channel still on makes every later run
+    `partial` with a failed delivery, and cron hides it (#178)."""
+    text = RUNBOOK.read_text(encoding="utf-8")
+    stopped_at = text[: text.rindex("docker rm -f herald-sink")].count("\n")
+    later = [t for t in MD.parse(text) if t.type == "fence" and t.map[0] > stopped_at]
+    channels = [
+        parse_args(argv)
+        for block in later
+        for line in block.content.splitlines()
+        for _, argv in herald_calls(line)
+        if argv[:3] == ["config", "set", "channels"]
+    ]
+    assert channels and all("webhook" not in a.values for a in channels)
+
+
+def test_Should_NameTheLauncher_When_HeraldSuggestsACommand():
+    """Both launchers tell Herald it is called as `./herald`, so `init`'s hints match (#178)."""
+    text = RUNBOOK.read_text(encoding="utf-8").replace("\\\n", " ")
+    docker = next(line for line in text.splitlines() if line.startswith("exec docker run"))
+    assert "-e HERALD_COMMAND=./herald" in docker
+    uv_launcher = text.split("# Runs Herald from this clone with uv.", 1)[1].split("EOF", 1)[0]
+    assert "export HERALD_COMMAND=./herald" in uv_launcher
