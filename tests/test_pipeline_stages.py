@@ -269,6 +269,35 @@ async def test_Should_MarkSourceSkipped_When_CredentialsMissing(ctx, monkeypatch
     assert items == [] and outcome.status == "skipped"
 
 
+async def test_Should_KeepTheErrorsFirstLine_When_ASourceAnswers403(ctx, monkeypatch, caplog):
+    """httpx appends "For more information check: <mozilla docs>" on a second line, which broke
+    the log and the report's `source errors:` list (#185)."""
+    import httpx
+
+    from herald.pipeline.fetch import fetch_one
+    from herald.sources import SOURCES
+
+    class Forbidden:
+        fetch_timeout_s = 5
+
+        def __init__(self, *args):
+            pass
+
+        async def fetch(self, since):
+            request = httpx.Request("GET", "https://example.com/feed")
+            httpx.Response(403, request=request).raise_for_status()
+
+    monkeypatch.setitem(SOURCES, "forbidden", Forbidden)
+
+    _, outcome = await fetch_one(ctx, spec("f", type="forbidden"))
+
+    assert outcome.status == "error"
+    assert outcome.error == (
+        "HTTPStatusError: Client error '403 Forbidden' for url 'https://example.com/feed'"
+    )
+    assert "\n" not in caplog.text.strip() and "mozilla" not in caplog.text
+
+
 async def test_Should_LogOneLineAndReportWhy_When_RedditSourcesRunWithoutCredentials(
     tmp_path, monkeypatch, caplog
 ):

@@ -32,7 +32,8 @@ async def fetch_one(ctx: RunContext, spec: SourceSpec) -> tuple[list[Item], Sour
             return [], SourceOutcome(
                 source_id=spec.id, status="skipped", error=redact(str(e))[:300]
             )
-        error = redact(f"{type(e).__name__}: {e}")
+        # first line only: httpx adds "For more information check: <mozilla docs>" on a second
+        error = redact(f"{type(e).__name__}: {next(iter(str(e).splitlines()), '')}")
         log.warning("source %s failed: %s", spec.id, error)
         return [], SourceOutcome(
             source_id=spec.id,
