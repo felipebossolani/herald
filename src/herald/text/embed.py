@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import logging
+import math
+import os
+from pathlib import Path
 from typing import Protocol
 
 import numpy as np
@@ -10,6 +13,10 @@ import numpy as np
 from ..config import EmbeddingsConfig, require
 
 log = logging.getLogger(__name__)
+
+# Small batches of texts of similar length. On a CPU this is faster than large padded batches
+# (37 vs 17 texts/s on 2 vCPUs) and keeps ONNX Runtime's memory arena small.
+BATCH_SIZE = 8
 
 
 class Embedder(Protocol):
@@ -25,16 +32,49 @@ def _normalize(m: np.ndarray) -> np.ndarray:
     return m / norms
 
 
+CGROUP = Path("/sys/fs/cgroup")
+
+
+def cpu_budget(cgroup: Path = CGROUP) -> int:
+    """CPUs this process may use: its affinity, capped by a cgroup CPU quota (`docker --cpus`).
+
+    ONNX Runtime sizes its thread pool from the host's cores. In a 2-CPU container on a 12-core
+    host that is several threads per CPU; they wait on each other and the quota, and a run
+    takes several times longer."""
+    n = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count() or 1
+    try:
+        quota, period = (cgroup / "cpu.max").read_text().split()  # cgroup v2
+    except (OSError, ValueError):
+        try:  # cgroup v1
+            quota = (cgroup / "cpu" / "cpu.cfs_quota_us").read_text().strip()
+            period = (cgroup / "cpu" / "cpu.cfs_period_us").read_text().strip()
+        except OSError:
+            return n
+    try:
+        return n if quota in ("max", "-1") else min(n, max(1, math.ceil(int(quota) / int(period))))
+    except ValueError:
+        return n
+
+
 class FastEmbedder:
     def __init__(self, model: str, cache_dir: str | None = None) -> None:
         from fastembed import TextEmbedding  # optional dependency
 
-        self._model = TextEmbedding(model_name=model, cache_dir=cache_dir)
+        # ONNX Runtime's default (a thread per physical core) holds unless the process may use
+        # fewer CPUs than the host has
+        budget = cpu_budget()
+        threads = budget if budget < (os.cpu_count() or budget) else None
+        log.info("embeddings: loading %s (%s threads)", model, threads or "default")
+        self._model = TextEmbedding(model_name=model, cache_dir=cache_dir, threads=threads)
 
     def embed(self, texts: list[str]) -> np.ndarray:
         if not texts:
             return np.zeros((0, 1), dtype=np.float32)
-        return _normalize(np.vstack(list(self._model.embed(texts, batch_size=64))))
+        order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
+        vecs = list(self._model.embed([texts[i] for i in order], batch_size=BATCH_SIZE))
+        out = np.empty((len(texts), len(vecs[0])), dtype=np.float32)
+        out[order] = vecs  # back to input order
+        return _normalize(out)
 
 
 class OpenAIEmbedder:

@@ -7,6 +7,7 @@ import unicodedata
 from functools import lru_cache
 
 
+@lru_cache(maxsize=256)  # the pre-filter matches one item's text against every profile's lists
 def fold(text: str) -> str:
     """Lowercase and strip accents: 'Câmara' -> 'camara'."""
     nfkd = unicodedata.normalize("NFKD", text)
