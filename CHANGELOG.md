@@ -5,6 +5,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.0-beta] - 2026-12-02
+
+Minor beta: each category can have its own delivery time, with one default time for the rest,
+set from the CLI (`herald schedule`) and run by one fixed cron line (`herald run --scheduled`).
+
 ### Added
 - Per-category delivery times, set from the CLI (#190). `herald schedule set 06:15` saves the
   default time in `config.json` (`schedule.time`), `herald schedule set br-sports 07:00` a
@@ -608,7 +613,8 @@ job on your own machine.
   workflow for API-key providers, cron recipe for subscription providers.
 - READMEs in English and Brazilian Portuguese.
 
-[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.3.10-beta...HEAD
+[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.4.0-beta...HEAD
+[0.4.0-beta]: https://github.com/felipebossolani/herald/compare/v0.3.10-beta...v0.4.0-beta
 [0.3.10-beta]: https://github.com/felipebossolani/herald/compare/v0.3.9-beta...v0.3.10-beta
 [0.3.9-beta]: https://github.com/felipebossolani/herald/compare/v0.3.8-beta...v0.3.9-beta
 [0.3.8-beta]: https://github.com/felipebossolani/herald/compare/v0.3.7-beta...v0.3.8-beta
