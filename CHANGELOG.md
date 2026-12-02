@@ -32,6 +32,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
   first (`cd ~`), removes `~/.cache/huggingface` and that folder, removes the shell-profile line
   before the uv binary (the other order broke every login shell), and removes uv's receipt and
   fish snippet (#185).
+- The agent runbook's update section uses `~/.local/bin/uv` when `uv` is not on the shell's
+  `PATH`, as step 4b does: an agent's shell often misses the line uv's installer added (#185).
 
 ## [0.3.9-beta] - 2026-12-02
 
