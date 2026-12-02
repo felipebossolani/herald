@@ -17,7 +17,7 @@ from herald.config import Config, interpolate
 from herald.models import Brief, BriefText, SourceRef
 from herald.notify import NOTIFIERS, DeliveryResult, Notifier, _load_plugins
 from herald.notify import telegram as tg
-from herald.preview import Sanitizer, preview
+from herald.preview import Sanitizer, preview, stored_data
 from herald.store import Store
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -246,6 +246,33 @@ async def test_Should_PreviewEachEditionAsItsOwnMessage_When_TheDayHasSeveral(
     assert not any("Ensaio" in text for text in texts)  # a dry run is never previewed
     assert "\n=== telegram (pt-BR)" in lines and "\n=== telegram (20:00 pt-BR)" in lines
     assert "2 editions" in lines[0]
+
+
+def test_Should_FindTheEditionsStories_When_ItsSlotRanAfterMidnight(tmp_path, monkeypatch):
+    """A 23:50 slot first runs at the 00:00 call: the run starts the next day, but its stats
+    keep the briefing's day, which is what the preview matches."""
+    cfg, _ = sample_config(tmp_path, monkeypatch, enable=False)
+    data = tmp_path / "data"
+    (data / "briefings").mkdir(parents=True)
+    (data / "briefings" / "2026-11-29.2350.pt-BR.md").write_text("# Herald · 23:50\n\nNoite\n")
+    store = Store(data / "herald.db")
+    started = datetime(2026, 11, 30, 3, 0, tzinfo=UTC).isoformat()  # 00:00 in São Paulo
+    stats = {"started_at": started, "status": "ok", "day": "2026-11-29", "edition": "23:50"}
+    store.save_run("late", stats)
+    brief = Brief(
+        story_id="y",
+        profile="br-sports",
+        score=8,
+        text={"pt-BR": BriefText(headline="Jogo da noite", summary="s")},
+        sources=[SourceRef(name="GE", url="https://ge.globo.com")],
+    )
+    store.save_stage("late", "briefs", [brief.model_dump(mode="json")])
+
+    (late,) = stored_data(cfg, store, None)
+    store.close()
+
+    assert (late.day.isoformat(), late.edition) == ("2026-11-29", "23:50")
+    assert [b.text["pt-BR"].headline for b in late.briefs] == ["Jogo da noite"]
 
 
 def test_Should_RedactSecretsAndMaskPeople_When_Formatting():

@@ -86,6 +86,7 @@ async def open_context(
         window_hours=hours,
         profiles=only_profiles or [],
         edition=edition,
+        day=day or now.astimezone(ZoneInfo(cfg.timezone)).date(),
         dry_run=dry_run,
     )
     meter = Meter(cfg.ai.pricing)
@@ -112,7 +113,6 @@ async def open_context(
         now=now,
         specs={s.id: s for s in specs},
         dry_run=dry_run,
-        day=day,
     )
     try:
         yield ctx
@@ -126,7 +126,8 @@ async def open_context(
 
 
 def local_day(ctx: RunContext) -> date:
-    return ctx.day or ctx.now.astimezone(ZoneInfo(ctx.cfg.timezone)).date()
+    """The briefing's day: the one stored in the run's stats, else `now` in the config's zone."""
+    return ctx.stats.day or ctx.now.astimezone(ZoneInfo(ctx.cfg.timezone)).date()
 
 
 def _save(ctx: RunContext, stage: str, objs: list[Any]) -> None:

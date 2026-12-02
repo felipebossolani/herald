@@ -118,6 +118,9 @@ class RunStats(BaseModel):
     window_hours: int
     profiles: list[str] = Field(default_factory=list)  # --profile subset, empty = all
     edition: str | None = None  # HH:MM of a `run --scheduled` edition other than the default
+    # the briefing's day in the config's time zone: a scheduled slot's, which can be the day
+    # before the run started (a slot near midnight); None in runs stored before it
+    day: date | None = None
     status: str = "running"
     funnel: dict[str, int] = Field(default_factory=dict)
     sources: list[SourceOutcome] = Field(default_factory=list)
