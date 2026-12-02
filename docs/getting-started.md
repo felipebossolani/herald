@@ -20,6 +20,14 @@ Herald is a **job, not a server**. Each run collects the last N hours of news, b
 briefing, delivers it to the channels you enabled, records what was published and exits. You
 run it once a day with a scheduler (cron, systemd, Docker, GitHub Actions).
 
+A run with no AI over a few hundred sources (one region plus a few topics, about 7,000 items)
+takes about 4 minutes on 2 vCPUs and needs about 0.8 GB of memory at its peak; an AI provider
+adds the time of its calls. Most of the time goes into embedding each item once with the local
+model (about 40 items a second on 2 vCPUs), so a run grows with the items your categories bring
+in. The log shows each stage with its counts and duration, and a long stage shows its progress
+at least every 30 seconds. On a 1 GB machine, add swap, or set `embeddings.provider` to `none`:
+ranking by keywords alone takes under a minute and about 200 MB, but is less precise.
+
 ```
 06:00  scheduler starts `herald`
        fetch ~1,240 sources → normalize → drop already published → pre-filter (no LLM)

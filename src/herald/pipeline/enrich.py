@@ -13,6 +13,7 @@ from ..extract import extract_text
 from ..http import redact
 from ..models import Brief, BriefText, SourceRef, Story
 from ..profiles import Profile
+from ..progress import Progress
 from ..sources.base import clean_text
 from .context import RunContext
 from .prompts import enrichment_system, enrichment_user
@@ -105,6 +106,7 @@ async def enrich(ctx: RunContext, stories: list[Story]) -> list[Brief]:
     groups = language_groups(languages, ctx.cfg.ai.enrichment.max_tokens)
     ctx.stats.enrichment_calls_per_story = len(groups)
     sem = asyncio.Semaphore(ctx.cfg.ai.enrichment.concurrency)
+    progress = Progress("enrich", len(stories), "stories")
 
     async def one(s: Story) -> Brief | None:
         async with sem:
@@ -115,8 +117,11 @@ async def enrich(ctx: RunContext, stories: list[Story]) -> list[Brief]:
                 log.warning("%s", msg)
                 ctx.stats.failures.append(f"enrich {s.id} ({s.primary.title[:60]}): {msg}"[:300])
                 return None
+            finally:
+                progress.advance()
 
-    results = await asyncio.gather(*(one(s) for s in stories))
+    async with progress.ticking():
+        results = await asyncio.gather(*(one(s) for s in stories))
     briefs = [b for b in results if b is not None]
     ctx.stats.funnel["enriched"] = len(briefs)
     return briefs

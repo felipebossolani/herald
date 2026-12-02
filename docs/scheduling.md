@@ -26,10 +26,12 @@ Cron does not load your shell profile, so `PATH` must include `uv` (and `claude`
 use them). Set `schedule.skip_non_business_days` to `true` to skip B3 holidays.
 
 **Start early enough.** A run takes a while: it fetches every source, embeds the stories and, with
-an AI provider, waits for the model. Measure it instead of guessing: every run report starts with
-`took 12m 05s`. Run `HERALD_AI_PROVIDER=none herald --dry-run` (free) and one real run, take the
-longer, add a margin (a third, at least five minutes), and start that much before the time you
-want to read it. Keep an eye on `took` in `data/cron.log` as you add categories or languages.
+an AI provider, waits for the model. With no AI, a few hundred sources take about 4 minutes on 2
+vCPUs ([Getting started](getting-started.md#how-it-works)). Measure it instead of guessing: every
+run report starts with `took 12m 05s`. Run `HERALD_AI_PROVIDER=none herald --dry-run` (free) and
+one real run, take the longer, add a margin (a third, at least five minutes), and start that much
+before the time you want to read it. Keep an eye on `took` in `data/cron.log` as you add
+categories or languages.
 
 ## Docker
 

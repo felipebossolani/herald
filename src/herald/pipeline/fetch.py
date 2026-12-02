@@ -9,6 +9,7 @@ import time
 from ..catalog import SourceSpec
 from ..http import redact
 from ..models import Item, SourceOutcome
+from ..progress import Progress
 from ..sources import SOURCES
 from .context import RunContext
 
@@ -52,12 +53,20 @@ async def fetch_all(ctx: RunContext, specs: list[SourceSpec]) -> list[Item]:
     # bounded so ~1300 sources never queue in the connection pool; a source's timeout
     # starts only once it has a slot
     sem = asyncio.Semaphore(ctx.fetcher.limits.max_concurrency)
+    progress = Progress("fetch", len(specs), "sources")
+    got_items = 0
 
     async def one(spec: SourceSpec) -> tuple[list[Item], SourceOutcome]:
+        nonlocal got_items
         async with sem:
-            return await fetch_one(ctx, spec)
+            got, outcome = await fetch_one(ctx, spec)
+        got_items += len(got)
+        progress.detail = f"{got_items:,} items"
+        progress.advance()
+        return got, outcome
 
-    results = await asyncio.gather(*(one(s) for s in specs))
+    async with progress.ticking():
+        results = await asyncio.gather(*(one(s) for s in specs))
     items: list[Item] = []
     for got, outcome in results:
         items += got

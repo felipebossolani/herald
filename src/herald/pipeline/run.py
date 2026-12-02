@@ -4,6 +4,7 @@ so a run can be inspected or resumed stage by stage (CLI and MCP)."""
 from __future__ import annotations
 
 import logging
+import time
 import uuid
 from collections import Counter
 from contextlib import asynccontextmanager
@@ -127,6 +128,15 @@ def _save(ctx: RunContext, stage: str, objs: list[Any]) -> None:
     ctx.store.save_run(ctx.stats.run_id, ctx.stats.model_dump(mode="json"))
 
 
+def _start(stage: str, what: str) -> float:
+    log.info("%s: %s", stage, what)
+    return time.monotonic()
+
+
+def _end(stage: str, started: float, what: str) -> None:
+    log.info("%s: %s in %.1fs", stage, what, time.monotonic() - started)
+
+
 # stages ------------------------------------------------------------------------------
 
 
@@ -141,26 +151,34 @@ async def stage_fetch(ctx: RunContext, source_ids: list[str] | None = None) -> l
         if s.route == "auto"
         or any(p in ctx.profiles for p in ([s.route] if isinstance(s.route, str) else s.route))
     ]
+    started = _start("fetch", f"{len(specs):,} sources")
     items = await fetch_all(ctx, specs)
+    _end("fetch", started, f"{len(items):,} items")
     _save(ctx, "fetched", items)
     return items
 
 
 def stage_prefilter(ctx: RunContext, items: list[Item]) -> list[Item]:
-    items = prefilter(ctx, drop_seen(ctx, normalize(ctx, items)))
-    _save(ctx, "candidates", items)
-    return items
+    started = _start("prefilter", f"{len(items):,} items")
+    out = prefilter(ctx, drop_seen(ctx, normalize(ctx, items)))
+    _end("prefilter", started, f"{len(out):,} candidates")
+    _save(ctx, "candidates", out)
+    return out
 
 
 def stage_cluster(ctx: RunContext, items: list[Item]) -> list[Story]:
+    started = _start("cluster", f"{len(items):,} candidates")
     ctx.embed_items(items, lambda i: f"{i.title}. {i.lede[:300]}")
     stories = cluster(ctx, items)
+    _end("cluster", started, f"{len(stories):,} stories")
     _save(ctx, "stories", stories)
     return stories
 
 
 async def stage_score(ctx: RunContext, stories: list[Story]) -> list[Story]:
+    started = _start("score", f"{len(stories):,} stories")
     stories = await score(ctx, stories)
+    _end("score", started, f"{ctx.stats.funnel.get('scored', 0):,} scored")
     _save(ctx, "scored", stories)
     return stories
 
@@ -168,17 +186,21 @@ async def stage_score(ctx: RunContext, stories: list[Story]) -> list[Story]:
 async def stage_select(
     ctx: RunContext, stories: list[Story], candidates: list[Item] | None = None
 ) -> list[Story]:
+    started = _start("select", f"{len(stories):,} stories")
     stories = await dedupe(ctx, stories)
     # embeddings are not persisted between MCP calls; diversity needs them
     ctx.embed_items([m for s in stories for m in s.members], lambda i: f"{i.title}. {i.lede[:300]}")
     selected = select(ctx, stories)
     spectrum_stats(ctx, candidates or [m for s in stories for m in s.members], selected)
+    _end("select", started, f"{len(selected):,} selected")
     _save(ctx, "selected", selected)
     return selected
 
 
 async def stage_enrich(ctx: RunContext, stories: list[Story]) -> list[Brief]:
+    started = _start("enrich", f"{len(stories):,} stories")
     briefs = await enrich(ctx, stories)
+    _end("enrich", started, f"{len(briefs):,} briefs")
     order = {s.id: n for n, s in enumerate(stories)}
     briefs.sort(key=lambda b: order.get(b.story_id, 0))
     _save(ctx, "briefs", briefs)
@@ -332,7 +354,9 @@ async def run(
                 raise RuntimeError(
                     "enrichment failed for every selected story: check the AI provider"
                 )
+            started = _start("calendars", f"{len(cfg.calendars.enabled)} enabled")
             result.upcoming = await upcoming_events(ctx, day)
+            _end("calendars", started, f"{len(result.upcoming)} events")
             result.briefs = briefs
             result.markdown, result.paths = stage_render(ctx, briefs, result.upcoming)
             if cfg.site.enabled and not dry_run:
@@ -340,7 +364,9 @@ async def run(
             if not dry_run:  # before delivery: a later failure must not re-send these stories
                 record_history(ctx, selected, briefs)
             if deliver and not dry_run:
+                started = _start("deliver", "sending")
                 await deliver_all(ctx, day, result)
+                _end("deliver", started, "done")
             if not dry_run:
                 ctx.store.prune(cfg.history.retention_days)
                 ctx.store.prune_subscribers()

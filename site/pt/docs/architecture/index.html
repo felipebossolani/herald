@@ -246,7 +246,9 @@ receba nota uma vez só. A fusão de texto de agência (syndication) faz parte d
 <p>Cada etapa tem a assinatura <code>stage(ctx: RunContext, items) -&gt; items</code> e acrescenta seus
 contadores em <code>ctx.stats</code>. O <code>RunContext</code> carrega a configuração, os perfis, o cliente HTTP, os
 clientes de IA, o store e a janela de tempo. <code>pipeline.run()</code> é uma sequência direta de
-chamadas; não existe motor de DAG.</p>
+chamadas; não existe motor de DAG. Cada etapa registra no log o início e o fim, com contagens e
+duração, e as longas (fetch, embeddings, scoring, enrichment) registram o progresso pelo menos a
+cada 30 s (<code>progress.py</code>), então uma execução nunca fica muito tempo em silêncio.</p>
 <h3 id="11-janela-de-tempo"><a class="anchor" href="#11-janela-de-tempo">1.1 Janela de tempo</a></h3>
 <ul>
 <li><code>since = now - hours</code>, padrão <code>24</code>; o <code>--hours</code> da CLI tem precedência sobre a configuração.</li>
@@ -325,11 +327,18 @@ alemão ou polonês é ranqueada pelo sentido, como a versão dela em inglês.</
 estratificado por perfil, para que nenhum perfil fique sem nada.</li>
 </ol>
 <p>Embeddings: por padrão, <code>fastembed</code> com um modelo multilíngue pequeno
-(<code>paraphrase-multilingual-MiniLM-L12-v2</code>, CPU, ~120 MB, mais de 50 idiomas), ou um endpoint
-<code>/embeddings</code> compatível com a OpenAI. Com os embeddings desligados, o pré-filtro usa só
+(<code>paraphrase-multilingual-MiniLM-L12-v2</code>, CPU, download de ~235 MB, mais de 50 idiomas), ou um
+endpoint <code>/embeddings</code> compatível com a OpenAI. Com os embeddings desligados, o pré-filtro usa só
 palavras-chave + tier; aí um item num idioma que as palavras-chave do perfil não cobrem só passa
 com um <code>route</code> fixo ou com uma palavra-chave que sobrevive à tradução (nomes, tickers, siglas).
-Os embeddings das descrições de perfil são calculados uma vez por execução.</p>
+Os embeddings das descrições de perfil são calculados uma vez por execução. Calcular o embedding
+de cada item é quase todo o tempo de CPU de uma execução sem IA. Quando o processo pode usar menos
+CPUs do que a máquina tem (a afinidade dele, ou a cota de CPU do cgroup de um contêiner), o ONNX
+Runtime recebe esse número de threads em vez de uma por núcleo da máquina: com mais threads que
+CPUs, elas esperam umas pelas outras e tudo fica várias vezes mais lento. Os textos vão em lotes
+de 8 de tamanho parecido, e um texto compartilhado por vários itens é calculado uma vez. Cerca
+de 40 itens por segundo em 2 vCPUs, ~0,8 GB de memória no pico (o tokenizer e o modelo ocupam
+~650 MB disso).</p>
 <h3 id="16-agrupamento"><a class="anchor" href="#16-agrupamento">1.6 Agrupamento</a></h3>
 <ol>
 <li><strong>Exato</strong>: mesma URL canônica (já fundido).</li>

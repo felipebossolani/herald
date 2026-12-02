@@ -11,6 +11,7 @@ from typing import Protocol
 import numpy as np
 
 from ..config import EmbeddingsConfig, require
+from ..progress import Progress
 
 log = logging.getLogger(__name__)
 
@@ -83,7 +84,11 @@ class FastEmbedder:
         if not texts:
             return np.zeros((0, 1), dtype=np.float32)
         order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
-        vecs = list(self._model.embed([texts[i] for i in order], batch_size=BATCH_SIZE))
+        progress = Progress("embed", len(texts), "texts")
+        vecs = []
+        for vec in self._model.embed([texts[i] for i in order], batch_size=BATCH_SIZE):
+            vecs.append(vec)
+            progress.advance()
         out = np.empty((len(texts), len(vecs[0])), dtype=np.float32)
         out[order] = vecs  # back to input order
         return _normalize(out)
@@ -100,9 +105,11 @@ class OpenAIEmbedder:
         if not texts:
             return np.zeros((0, 1), dtype=np.float32)
         out = []
+        progress = Progress("embed", len(texts), "texts")
         for i in range(0, len(texts), 256):
             resp = self._client.embeddings.create(model=self._model, input=texts[i : i + 256])
             out.extend(d.embedding for d in resp.data)
+            progress.advance(len(resp.data))
         return _normalize(np.array(out))
 
 

@@ -249,7 +249,9 @@ clustering.</p>
 <p>Each stage has the signature <code>stage(ctx: RunContext, items) -&gt; items</code> and
 appends its counters to <code>ctx.stats</code>. <code>RunContext</code> carries config, profiles,
 the HTTP client, the AI clients, the store and the time window. <code>pipeline.run()</code>
-is a straight sequence of calls; there is no DAG engine.</p>
+is a straight sequence of calls; there is no DAG engine. Each stage logs its start and end with
+counts and duration, and the long ones (fetch, embedding, scoring, enrichment) log progress at
+least every 30 s (<code>progress.py</code>), so a run is never silent for long.</p>
 <h3 id="11-time-window"><a class="anchor" href="#11-time-window">1.1 Time window</a></h3>
 <ul>
 <li><code>since = now - hours</code>, default <code>24</code>, CLI <code>--hours</code> overrides config.</li>
@@ -328,12 +330,17 @@ Polish story is ranked by meaning, like its English version.</li>
 stratified per profile so no profile starves.</li>
 </ol>
 <p>Embeddings: <code>fastembed</code> with a small multilingual model
-(<code>paraphrase-multilingual-MiniLM-L12-v2</code>, CPU, ~120 MB, 50+ languages) by default,
+(<code>paraphrase-multilingual-MiniLM-L12-v2</code>, CPU, ~235 MB download, 50+ languages) by default,
 or an OpenAI-compatible <code>/embeddings</code> endpoint. If embeddings are disabled the
 pre-filter falls back to keyword + tier only; then an item in a language its
 profile's keywords do not cover only passes on a fixed <code>route</code> or a keyword that
 survives translation (names, tickers, acronyms). Profile description embeddings
-are computed once per run.</p>
+are computed once per run. Embedding every item is most of a no-AI run's CPU time. When the
+process may use fewer CPUs than the host has (its affinity, or a container's cgroup CPU quota),
+ONNX Runtime gets that many threads instead of one per host core: more threads than CPUs wait on
+each other and run several times slower. Texts go in batches of 8 of similar length, and a text
+shared by several items is embedded once. About 40 items a second on 2 vCPUs, ~0.8 GB peak
+memory (the tokenizer and the model take ~650 MB of it).</p>
 <h3 id="16-cluster"><a class="anchor" href="#16-cluster">1.6 Cluster</a></h3>
 <ol>
 <li><strong>Exact</strong>: same canonical URL (already merged).</li>

@@ -8,6 +8,7 @@ from collections import defaultdict
 
 from ..ai.base import parse_json
 from ..models import Story
+from ..progress import Progress
 from .context import RunContext
 from .prompts import scoring_system, scoring_user
 
@@ -85,6 +86,8 @@ async def score(ctx: RunContext, stories: list[Story]) -> list[Story]:
         for i in range(0, len(todo), size):
             jobs.append((pid, todo[i : i + size]))
 
+    progress = Progress("score", len(jobs), "batches")
+
     async def run(pid: str, batch: list[Story]) -> None:
         async with sem:
             got = await _score_batch(ctx, pid, batch)
@@ -93,8 +96,10 @@ async def score(ctx: RunContext, stories: list[Story]) -> list[Story]:
         ctx.store.cache_scores(
             [(sid, pid, _cache_key(ctx, pid), v[0], v[1]) for sid, v in got.items()]
         )
+        progress.advance()
 
-    await asyncio.gather(*(run(pid, b) for pid, b in jobs))
+    async with progress.ticking():
+        await asyncio.gather(*(run(pid, b) for pid, b in jobs))
 
     for s in stories:
         best: tuple[float, str, str] | None = None

@@ -45,7 +45,9 @@ receba nota uma vez só. A fusão de texto de agência (syndication) faz parte d
 Cada etapa tem a assinatura `stage(ctx: RunContext, items) -> items` e acrescenta seus
 contadores em `ctx.stats`. O `RunContext` carrega a configuração, os perfis, o cliente HTTP, os
 clientes de IA, o store e a janela de tempo. `pipeline.run()` é uma sequência direta de
-chamadas; não existe motor de DAG.
+chamadas; não existe motor de DAG. Cada etapa registra no log o início e o fim, com contagens e
+duração, e as longas (fetch, embeddings, scoring, enrichment) registram o progresso pelo menos a
+cada 30 s (`progress.py`), então uma execução nunca fica muito tempo em silêncio.
 
 ### 1.1 Janela de tempo
 
@@ -123,11 +125,18 @@ Para cada item, em ordem:
    estratificado por perfil, para que nenhum perfil fique sem nada.
 
 Embeddings: por padrão, `fastembed` com um modelo multilíngue pequeno
-(`paraphrase-multilingual-MiniLM-L12-v2`, CPU, ~120 MB, mais de 50 idiomas), ou um endpoint
-`/embeddings` compatível com a OpenAI. Com os embeddings desligados, o pré-filtro usa só
+(`paraphrase-multilingual-MiniLM-L12-v2`, CPU, download de ~235 MB, mais de 50 idiomas), ou um
+endpoint `/embeddings` compatível com a OpenAI. Com os embeddings desligados, o pré-filtro usa só
 palavras-chave + tier; aí um item num idioma que as palavras-chave do perfil não cobrem só passa
 com um `route` fixo ou com uma palavra-chave que sobrevive à tradução (nomes, tickers, siglas).
-Os embeddings das descrições de perfil são calculados uma vez por execução.
+Os embeddings das descrições de perfil são calculados uma vez por execução. Calcular o embedding
+de cada item é quase todo o tempo de CPU de uma execução sem IA. Quando o processo pode usar menos
+CPUs do que a máquina tem (a afinidade dele, ou a cota de CPU do cgroup de um contêiner), o ONNX
+Runtime recebe esse número de threads em vez de uma por núcleo da máquina: com mais threads que
+CPUs, elas esperam umas pelas outras e tudo fica várias vezes mais lento. Os textos vão em lotes
+de 8 de tamanho parecido, e um texto compartilhado por vários itens é calculado uma vez. Cerca
+de 40 itens por segundo em 2 vCPUs, ~0,8 GB de memória no pico (o tokenizer e o modelo ocupam
+~650 MB disso).
 
 ### 1.6 Agrupamento
 
