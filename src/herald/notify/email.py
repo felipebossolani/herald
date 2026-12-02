@@ -50,9 +50,29 @@ HEADER_POLICY = policy.default.clone(max_line_length=998)
 HTML_BUDGET_BYTES = 100_000
 
 
-def smtp_factory(conf: dict) -> smtplib.SMTP:
+def smtp_settings(conf: dict) -> tuple[str, int, tuple[str, str] | None]:
+    """(host, port, login or None), resolved: the checks a delivery and a preview share.
+
+    No login when `username` is empty (`${SMTP_USER:-}` with SMTP_USER unset): a relay or a
+    local server without authentication."""
     host = require(conf.get("smtp_host"), "email smtp_host")
-    port = int(conf.get("smtp_port", 587))
+    try:
+        port = int(conf.get("smtp_port", 587))
+    except (TypeError, ValueError):
+        raise ValueError(
+            f"email smtp_port must be a number (got {conf.get('smtp_port')!r})"
+        ) from None
+    if not conf.get("username"):
+        return host, port, None
+    login = (
+        require(conf["username"], "email username"),
+        require(conf.get("password"), "email password"),
+    )
+    return host, port, login
+
+
+def smtp_factory(conf: dict) -> smtplib.SMTP:
+    host, port, login = smtp_settings(conf)
     if conf.get("ssl") or port == 465:
         server: smtplib.SMTP = smtplib.SMTP_SSL(
             host, port, context=ssl.create_default_context(), timeout=30
@@ -61,11 +81,8 @@ def smtp_factory(conf: dict) -> smtplib.SMTP:
         server = smtplib.SMTP(host, port, timeout=30)
         if conf.get("starttls", True):
             server.starttls(context=ssl.create_default_context())
-    if conf.get("username"):
-        server.login(
-            require(conf["username"], "email username"),
-            require(conf.get("password"), "email password"),
-        )
+    if login:
+        server.login(*login)
     return server
 
 
@@ -237,12 +254,24 @@ class EmailNotifier(Notifier):
             budget = budget * 9 // 10
         return html
 
+    def check(self) -> None:
+        """Raise on a setting the transport needs that is missing or an unresolved `${VAR}`.
+        Runs before the subscribers are read, so a preview catches what a send would hit."""
+        require(self.conf.get("from"), "email from")
+        if self.transport == "resend":
+            require(self.conf.get("api_key"), "email api_key")
+        else:
+            smtp_settings(self.conf)
+
     async def send(self, briefing: Briefing) -> DeliveryResult:
         if self.transport not in ("smtp", "resend"):
             return DeliveryResult(self.type, False, f"unknown transport: {self.transport}")
+        self.check()
         recipients = self.ctx.store.active_subscribers(briefing.lang)
         if not recipients:
-            return DeliveryResult(self.type, True, "no active subscribers for this language")
+            lang = briefing.lang
+            hint = f"herald subscribers add <address> --lang {lang} --confirmed"
+            return DeliveryResult(self.type, True, f"no active {lang} subscribers ({hint})", 0)
         messages = [self.build(briefing, email, token) for email, token in recipients]
         if self.transport == "resend":
             outcomes = await self._resend_all(messages, self.ctx.http.client)
@@ -269,7 +298,7 @@ class EmailNotifier(Notifier):
         if errors:
             failed = sum(1 for _, o, _ in outcomes if o in (FAILED, FATAL))
             parts.append(f"{failed} failed: {errors[0]}")
-        return DeliveryResult(self.type, ok, mask_emails(", ".join(parts))[:500])
+        return DeliveryResult(self.type, ok, mask_emails(", ".join(parts))[:500], sent)
 
     # SMTP ------------------------------------------------------------------
     def _smtp_all(self, messages: list[EmailMessage]) -> list[tuple[str, str, str]]:

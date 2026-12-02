@@ -109,6 +109,7 @@ class FakeSMTP:
 
 
 EMAIL_CONF = {
+    "smtp_host": "smtp.example.com",
     "from": "Herald <herald@example.com>",
     "unsubscribe_base_url": "https://herald.example.com/s",
     "privacy_url": "https://herald.example.com/privacy",
@@ -138,6 +139,22 @@ async def test_Should_EmailOnlyConfirmedSubscribersOfThatLanguage(tmp_path):
     assert msg["List-Unsubscribe-Post"] == "List-Unsubscribe=One-Click"
     html = msg.get_body(("html",)).get_content()
     assert "Cancelar inscrição" in html and "https://herald.example.com/privacy" in html
+
+
+async def test_Should_WarnInTheRunReport_When_EmailReachesNoSubscriber(tmp_path):
+    from herald.notify import deliver_all
+    from herald.pipeline.report import format_report
+    from herald.pipeline.run import RunResult
+
+    ctx = make_ctx(tmp_path, notifiers=[{**EMAIL_CONF, "type": "email", "enabled": True}])
+
+    results = await deliver_all(
+        ctx, date(2026, 11, 30), RunResult(ctx.stats, markdown={"pt-BR": MD})
+    )
+
+    assert [r.ok for r in results] == [True] and not ctx.stats.failures
+    report = format_report(ctx.stats)
+    assert "warnings:\n  - deliver email/pt-BR: no active pt-BR subscribers" in report
 
 
 def test_Should_UseMailtoUnsubscribe_When_NoEndpointConfigured(tmp_path):

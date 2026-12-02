@@ -57,14 +57,18 @@ uv run herald notify preview --sample --alert
 ```
 
 Credentials only need to be set, not valid, so you can check what WhatsApp or any other channel
-would send before you open a vendor account. Without `--sample` it reads
+would send before you open a vendor account. Each channel ends with `-> ok: N requests built, not
+sent`, or `-> failed:` and the setting it misses: the preview resolves and checks the same
+settings a send needs (an email `from`, the SMTP login), and exits with code 1 when a channel
+fails. Without `--sample` it reads
 `data/briefings/<date>.<lang>.md` (`--date`, default the latest), the stories of that day's run
 and a read-only copy of your subscribers; nothing is written. `--sample` ignores `--date`; its
 briefing is written in all six output languages, so every channel `languages` setting has
 something to show.
 
 `herald notify send` takes the same options and delivers for real, printing only the outcome of
-each delivery (exit code 1 when one fails). With `--sample` it sends the sample briefing but never
+each delivery (exit code 1 when one fails, or reaches nobody: `-> warning: no active pt-BR
+subscribers` means the email list has no confirmed address in that language yet). With `--sample` it sends the sample briefing but never
 sample subscribers: recipients come from your store, so use a throwaway `--data-dir` for a test.
 The per-channel steps for a release are in [`docs/release-checklist.md`](release-checklist.md).
 
@@ -425,13 +429,18 @@ never followed.
 
 ## Email subscribers
 
-Email goes only to people who confirmed their subscription:
+Email goes only to people who confirmed their subscription, so add at least your own address,
+with `--confirmed` since you consent for yourself (without it Herald mails a confirmation link
+first). Each address gets one language; adding it again with another `--lang` changes it.
 
 ```bash
 uv run herald subscribers add someone@example.com --lang pt-BR --source "site form"
 uv run herald subscribers confirm <token>       # usually triggered by the confirmation link
 uv run herald subscribers list|export|unsubscribe|delete|prune
 ```
+
+A run or a `notify send` that finds no confirmed address in a language reports a warning (the
+run report lists it under `warnings:`) instead of a silent success.
 
 See [`docs/privacy.md`](privacy.md) for consent, unsubscribe and retention rules.
 
@@ -443,13 +452,15 @@ static site. The logo is a PNG: set `logo_url`, or publish
 the [static site](#static-site-and-feeds) with `site.base_url` and Herald uses the copy it puts
 next to the briefings. Without either, the email shows the name as text. Every email carries an
 unsubscribe link and `List-Unsubscribe` headers; with an `https://` `unsubscribe_base_url`,
-Gmail and Yahoo show a one-click unsubscribe button (RFC 8058).
+Gmail and Yahoo show a one-click unsubscribe button (RFC 8058). The endpoint is optional: without
+it (`HERALD_UNSUBSCRIBE_URL` empty) the link is a `mailto:` to the sender, enough when you mail
+yourself; a list of other people should have one ([email.md](email.md)).
 
 Two transports send the same message:
 
 | `transport` | Keys | Notes |
 |---|---|---|
-| `smtp` (default) | `smtp_host`, `smtp_port`, `starttls` or `ssl`, `username`, `password` | Any provider or your own server |
+| `smtp` (default) | `smtp_host`, `smtp_port` (default 587), `starttls` (default `true`) or `ssl` (port 465), `username`, `password` | Any provider or your own server. Set the port and TLS fields in the block for a server that is not on 587 with STARTTLS. With `username` empty (`SMTP_USER` unset, as `${SMTP_USER:-}` allows) Herald does not log in |
 | `resend` | `api_key: "${RESEND_API_KEY}"` | [Resend](https://resend.com) API; retries 429, 5xx and network errors with an idempotency key, so a retry within Resend's 24-hour idempotency window never sends the email twice |
 
 ```json

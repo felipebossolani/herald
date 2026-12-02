@@ -170,18 +170,19 @@ class TelegramNotifier(Notifier):
         api = self._api()
         chat_id = self._chat_id()
         details: list[str] = []
-        ok = True
+        ok, reached = True, 0
         if chat_id and briefing.lang in super().languages:
             try:
                 details.append(f"{await api.send(chat_id, briefing.markdown)} messages")
+                reached += 1
             except TelegramError as e:  # still deliver to subscribers below
                 ok = False
                 details.append(f"chat_id failed: {redact(e.description)}")
         if self.subscribers_mode:
             sent, failed = await self._send_subscribers(api, briefing)
             details.append(f"{sent} subscribers" + (f", {failed} failed" if failed else ""))
-            ok = ok and not failed
-        return DeliveryResult(self.type, ok, ", ".join(details))
+            ok, reached = ok and not failed, reached + sent
+        return DeliveryResult(self.type, ok, ", ".join(details), reached)
 
     async def _send_subscribers(self, api: TelegramAPI, briefing: Briefing) -> tuple[int, int]:
         from ..bot.commands import TEXT, enabled_categories, personalize

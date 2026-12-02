@@ -31,6 +31,16 @@ class DeliveryResult:
     notifier: str
     ok: bool
     detail: str = ""
+    sent: int | None = None  # messages or recipients reached; None: one when ok
+
+    @property
+    def count(self) -> int:
+        return self.sent if self.sent is not None else int(self.ok)
+
+    @property
+    def empty(self) -> bool:
+        """It worked but reached nobody (no subscribers yet): a warning, not a failure."""
+        return self.ok and self.count == 0
 
 
 class Notifier:
@@ -97,6 +107,9 @@ async def deliver_all(ctx: RunContext, day: date, result: RunResult) -> list[Del
             if not res.ok:
                 log.warning("delivery %s/%s failed: %s", cls.type, lang, res.detail)
                 ctx.stats.failures.append(f"deliver {cls.type}/{lang}: {res.detail}"[:300])
+            elif res.empty:
+                log.warning("delivery %s/%s reached nobody: %s", cls.type, lang, res.detail)
+                ctx.stats.warnings.append(f"deliver {cls.type}/{lang}: {res.detail}"[:300])
             out.append(res)
     return out
 

@@ -457,10 +457,17 @@ async def preview(
                     for req in recorder.requests[first:]:
                         out("")
                         out(format_request(req, sanitizer))
-                    if len(recorder.requests) == first and not live:
+                    built = len(recorder.requests) - first
+                    if not built and not live:
                         out("(no request)")
-                    status = "ok" if res.ok else "failed"
-                    out(f"\n-> {status}: {sanitizer.text(res.detail)}")
+                    if not res.ok:
+                        out(f"\n-> failed: {sanitizer.text(res.detail)}")
+                    elif res.empty:
+                        out(f"\n-> warning: {sanitizer.text(res.detail)}")
+                    elif live:
+                        out(f"\n-> ok: {sanitizer.text(res.detail)}")
+                    else:  # the vendor's answer was made up: say what was built, not "delivered"
+                        out(f"\n-> ok: {built} request{'s' if built != 1 else ''} built, not sent")
     finally:
         await client.aclose()
         store.close()

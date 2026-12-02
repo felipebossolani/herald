@@ -125,6 +125,7 @@ class RunStats(BaseModel):
     spectrum: dict[str, dict[str, int]] = Field(default_factory=dict)
     languages: list[str] = Field(default_factory=list)  # output languages written
     enrichment_calls_per_story: int = 0  # > 1 when the languages were split (output size)
+    warnings: list[str] = Field(default_factory=list)  # delivered to nobody, for example
 
     @property
     def cost_usd(self) -> float | None:

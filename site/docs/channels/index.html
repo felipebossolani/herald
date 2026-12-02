@@ -278,13 +278,15 @@ WHATSAPP_TOKEN=dummy WHATSAPP_PHONE_NUMBER_ID=123 \
 uv run herald notify preview --sample --alert
 </code></pre>
 <p>Credentials only need to be set, not valid, so you can check what WhatsApp or any other channel
-would send before you open a vendor account. Without <code>--sample</code> it reads
+would send before you open a vendor account. Each channel ends with <code>-&gt; ok: N requests built, not sent</code>, or <code>-&gt; failed:</code> and the setting it misses: the preview resolves and checks the same
+settings a send needs (an email <code>from</code>, the SMTP login), and exits with code 1 when a channel
+fails. Without <code>--sample</code> it reads
 <code>data/briefings/&lt;date&gt;.&lt;lang&gt;.md</code> (<code>--date</code>, default the latest), the stories of that day's run
 and a read-only copy of your subscribers; nothing is written. <code>--sample</code> ignores <code>--date</code>; its
 briefing is written in all six output languages, so every channel <code>languages</code> setting has
 something to show.</p>
 <p><code>herald notify send</code> takes the same options and delivers for real, printing only the outcome of
-each delivery (exit code 1 when one fails). With <code>--sample</code> it sends the sample briefing but never
+each delivery (exit code 1 when one fails, or reaches nobody: <code>-&gt; warning: no active pt-BR subscribers</code> means the email list has no confirmed address in that language yet). With <code>--sample</code> it sends the sample briefing but never
 sample subscribers: recipients come from your store, so use a throwaway <code>--data-dir</code> for a test.
 The per-channel steps for a release are in <a href="/docs/release-checklist/"><code>docs/release-checklist.md</code></a>.</p>
 <h2 id="telegram-in-five-minutes"><a class="anchor" href="#telegram-in-five-minutes">Telegram in five minutes</a></h2>
@@ -627,11 +629,15 @@ of posting it twice. Errors show Google's status (for example
 <code>UNAUTHENTICATED</code> for a wrong key or token), the <code>key</code> and <code>token</code> are redacted, and redirects are
 never followed.</p>
 <h2 id="email-subscribers"><a class="anchor" href="#email-subscribers">Email subscribers</a></h2>
-<p>Email goes only to people who confirmed their subscription:</p>
+<p>Email goes only to people who confirmed their subscription, so add at least your own address,
+with <code>--confirmed</code> since you consent for yourself (without it Herald mails a confirmation link
+first). Each address gets one language; adding it again with another <code>--lang</code> changes it.</p>
 <pre><code class="language-bash">uv run herald subscribers add someone@example.com --lang pt-BR --source &quot;site form&quot;
 uv run herald subscribers confirm &lt;token&gt;       # usually triggered by the confirmation link
 uv run herald subscribers list|export|unsubscribe|delete|prune
 </code></pre>
+<p>A run or a <code>notify send</code> that finds no confirmed address in a language reports a warning (the
+run report lists it under <code>warnings:</code>) instead of a silent success.</p>
 <p>See <a href="/docs/privacy/"><code>docs/privacy.md</code></a> for consent, unsubscribe and retention rules.</p>
 <p>The email is a responsive HTML page in the Herald look (serif type on paper, one warm accent)
 that reads well in Gmail, Outlook and Apple Mail, light or dark, with a plain-text alternative
@@ -641,7 +647,9 @@ static site. The logo is a PNG: set <code>logo_url</code>, or publish
 the <a href="#static-site-and-feeds">static site</a> with <code>site.base_url</code> and Herald uses the copy it puts
 next to the briefings. Without either, the email shows the name as text. Every email carries an
 unsubscribe link and <code>List-Unsubscribe</code> headers; with an <code>https://</code> <code>unsubscribe_base_url</code>,
-Gmail and Yahoo show a one-click unsubscribe button (RFC 8058).</p>
+Gmail and Yahoo show a one-click unsubscribe button (RFC 8058). The endpoint is optional: without
+it (<code>HERALD_UNSUBSCRIBE_URL</code> empty) the link is a <code>mailto:</code> to the sender, enough when you mail
+yourself; a list of other people should have one (<a href="/docs/email/">email.md</a>).</p>
 <p>Two transports send the same message:</p>
 <div class="table-wrap" tabindex="0">
 <table>
@@ -655,8 +663,8 @@ Gmail and Yahoo show a one-click unsubscribe button (RFC 8058).</p>
 <tbody>
 <tr>
 <td><code>smtp</code> (default)</td>
-<td><code>smtp_host</code>, <code>smtp_port</code>, <code>starttls</code> or <code>ssl</code>, <code>username</code>, <code>password</code></td>
-<td>Any provider or your own server</td>
+<td><code>smtp_host</code>, <code>smtp_port</code> (default 587), <code>starttls</code> (default <code>true</code>) or <code>ssl</code> (port 465), <code>username</code>, <code>password</code></td>
+<td>Any provider or your own server. Set the port and TLS fields in the block for a server that is not on 587 with STARTTLS. With <code>username</code> empty (<code>SMTP_USER</code> unset, as <code>${SMTP_USER:-}</code> allows) Herald does not log in</td>
 </tr>
 <tr>
 <td><code>resend</code></td>

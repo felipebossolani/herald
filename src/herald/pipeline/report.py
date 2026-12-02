@@ -47,6 +47,9 @@ def format_report(stats: RunStats, tz_label: str = "") -> str:
         lines += [f"  - {s.source_id}: {s.error}" for s in errors[:30]]
         if len(errors) > 30:
             lines.append(f"  ... {len(errors) - 30} more")
+    if stats.warnings:
+        lines.append("warnings:")
+        lines += [f"  - {w}" for w in stats.warnings]
     if stats.failures:
         lines.append("failures:")
         lines += [f"  - {f}" for f in stats.failures]

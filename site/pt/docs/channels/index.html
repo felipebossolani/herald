@@ -279,13 +279,15 @@ WHATSAPP_TOKEN=dummy WHATSAPP_PHONE_NUMBER_ID=123 \
 uv run herald notify preview --sample --alert
 </code></pre>
 <p>As credenciais só precisam estar definidas, não válidas, então você vê o que o WhatsApp ou qualquer
-outro canal enviaria antes de abrir conta no serviço. Sem <code>--sample</code>, ele lê
+outro canal enviaria antes de abrir conta no serviço. Cada canal termina com <code>-&gt; ok: N requests built, not sent</code> ou com <code>-&gt; failed:</code> e a configuração que falta: a prévia resolve e confere as
+mesmas configurações de que um envio precisa (o <code>from</code> do email, o login SMTP) e sai com código 1
+quando algum canal falha. Sem <code>--sample</code>, ele lê
 <code>data/briefings/&lt;date&gt;.&lt;lang&gt;.md</code> (<code>--date</code>, por padrão o mais recente), as notícias da execução
 daquele dia e uma cópia somente leitura dos seus assinantes; nada é gravado. <code>--sample</code> ignora
 <code>--date</code>; o briefing de exemplo está escrito nos seis idiomas de saída, então qualquer <code>languages</code>
 de canal tem algo para mostrar.</p>
 <p><code>herald notify send</code> aceita as mesmas opções e entrega de verdade, mostrando só o resultado de cada
-entrega (código de saída 1 quando alguma falha). Com <code>--sample</code>, ele envia o briefing de exemplo,
+entrega (código de saída 1 quando alguma falha ou não chega a ninguém: <code>-&gt; warning: no active pt-BR subscribers</code> quer dizer que a lista de email ainda não tem endereço confirmado nesse idioma). Com <code>--sample</code>, ele envia o briefing de exemplo,
 mas nunca os assinantes de exemplo: os destinatários vêm do seu banco, então use um <code>--data-dir</code>
 descartável num teste. Os passos de cada canal no lançamento de uma versão estão em
 <a href="/pt/docs/release-checklist/"><code>docs/release-checklist.md</code></a>.</p>
@@ -636,11 +638,15 @@ continua igual entre essas tentativas, então o Chat pode devolver a mensagem qu
 postá-la duas vezes. Os erros mostram o status do Google (por exemplo <code>UNAUTHENTICATED</code> para uma
 key ou um token errado), a <code>key</code> e o <code>token</code> saem ocultos e redirecionamentos nunca são seguidos.</p>
 <h2 id="email-para-assinantes"><a class="anchor" href="#email-para-assinantes">Email para assinantes</a></h2>
-<p>O email só vai para quem confirmou a assinatura:</p>
+<p>O email só vai para quem confirmou a assinatura, então adicione pelo menos o seu próprio endereço,
+com <code>--confirmed</code>, já que você consente por si (sem ele o Herald manda antes um link de
+confirmação). Cada endereço recebe um idioma; adicioná-lo de novo com outro <code>--lang</code> troca o idioma.</p>
 <pre><code class="language-bash">uv run herald subscribers add someone@example.com --lang pt-BR --source &quot;site form&quot;
 uv run herald subscribers confirm &lt;token&gt;       # usually triggered by the confirmation link
 uv run herald subscribers list|export|unsubscribe|delete|prune
 </code></pre>
+<p>Uma execução ou um <code>notify send</code> que não encontra endereço confirmado num idioma avisa (o relatório
+da execução lista o aviso em <code>warnings:</code>) em vez de dar sucesso calado.</p>
 <p>Veja <a href="/pt/docs/privacy/"><code>docs/privacy.md</code></a> para as regras de consentimento, descadastro e retenção.</p>
 <p>O email é uma página HTML responsiva no visual do Herald (fonte serifada sobre papel, um único
 destaque em cor quente) que fica boa no Gmail, no Outlook e no Apple Mail, no tema claro ou escuro,
@@ -651,7 +657,9 @@ defina <code>logo_url</code> ou publique o <a href="#site-est%C3%A1tico-e-feeds"
 Herald usa a cópia que ele põe ao lado dos briefings. Sem nenhum dos dois, o email mostra o nome em
 texto. Todo email leva um link de descadastro e os headers <code>List-Unsubscribe</code>; com um
 <code>unsubscribe_base_url</code> em <code>https://</code>, o Gmail e o Yahoo mostram um botão de descadastro com um
-clique (RFC 8058).</p>
+clique (RFC 8058). O endpoint é opcional: sem ele (<code>HERALD_UNSUBSCRIBE_URL</code> vazio) o link é um
+<code>mailto:</code> para o remetente, o que basta quando você manda para si mesmo; uma lista com outras
+pessoas deve ter um (<a href="/pt/docs/email/">email.md</a>).</p>
 <p>Dois transportes enviam a mesma mensagem:</p>
 <div class="table-wrap" tabindex="0">
 <table>
@@ -665,8 +673,8 @@ clique (RFC 8058).</p>
 <tbody>
 <tr>
 <td><code>smtp</code> (padrão)</td>
-<td><code>smtp_host</code>, <code>smtp_port</code>, <code>starttls</code> ou <code>ssl</code>, <code>username</code>, <code>password</code></td>
-<td>Qualquer provedor ou um servidor próprio</td>
+<td><code>smtp_host</code>, <code>smtp_port</code> (padrão 587), <code>starttls</code> (padrão <code>true</code>) ou <code>ssl</code> (porta 465), <code>username</code>, <code>password</code></td>
+<td>Qualquer provedor ou um servidor próprio. Ajuste a porta e os campos de TLS no bloco para um servidor que não use a 587 com STARTTLS. Com <code>username</code> vazio (<code>SMTP_USER</code> não definido, como o <code>${SMTP_USER:-}</code> permite) o Herald não faz login</td>
 </tr>
 <tr>
 <td><code>resend</code></td>
