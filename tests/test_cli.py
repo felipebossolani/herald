@@ -79,6 +79,18 @@ def test_Should_RefuseTheSchedule_When_TimeOrDaysAreMalformed(bad):
         parse_args(["run", *bad])
 
 
+def test_Should_SayToQuoteTheStar_When_TheShellExpandedTheDays(capsys):
+    """Cron's `sh` expands a bare `--days *` to the file names in $HOME, such as `herald`."""
+    with pytest.raises(SystemExit):
+        parse_args(["run", "--at", "06:10", "--days", "herald"])
+    err = capsys.readouterr().err
+    assert "unquoted *" in err and "leave --days out" in err and '--days "*"' in err
+
+    with pytest.raises(SystemExit):
+        parse_args(["run", "--days", "1-8"])
+    assert "unquoted" not in capsys.readouterr().err  # a typo in the days is not a glob
+
+
 def test_Should_WriteOneTimestampedLine_When_CronCallsOffHour(tmp_path):
     """An hourly cron entry leaves one line per off-hour call in the cron log, so it shows the
     schedule is alive before the first run, stamped in the briefing's zone with its offset."""

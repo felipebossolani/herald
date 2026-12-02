@@ -5,6 +5,12 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- An every-day schedule ran nothing: the agent runbook said "every day is `*`", so the cron line
+  got `--days *`, which cron's shell expands to the file names in the home folder, and every call
+  failed. The runbook and the scheduling guide now leave `--days` out for every day (it is the
+  default), and a `--days` value that looks like a file name says to quote the `*` (#185).
+
 ## [0.3.9-beta] - 2026-12-02
 
 Patch beta from the third blind install: agent runbook round 2, embedding threads capped when the
