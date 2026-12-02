@@ -180,7 +180,8 @@ política, regulação e esportes a ciência, saúde, clima e energia, cultura e
 monta o briefing, entrega nos canais que você ligou, registra o que foi publicado e termina. Você
 o roda uma vez por dia com um agendador (cron, systemd, Docker, GitHub Actions).</p>
 <p>Uma execução sem IA com algumas centenas de fontes (uma região e alguns temas, cerca de 7.000
-itens) leva uns 4 minutos em 2 vCPUs e usa cerca de 0,8 GB de memória no pico; um provedor de IA
+itens) leva de 4 a 7 minutos em 2 vCPUs (a busca varia com as respostas das fontes e as novas
+tentativas) e usa cerca de 0,8 GB de memória no pico; um provedor de IA
 soma o tempo das chamadas dele. Quase todo o tempo vai para calcular uma vez o embedding de cada
 item com o modelo local (cerca de 40 itens por segundo em 2 vCPUs), então a execução cresce com
 os itens que suas categorias trazem. O log mostra cada etapa com contagens e duração, e uma etapa

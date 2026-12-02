@@ -359,10 +359,11 @@ the subscribers: `./herald subscribers list` shows those. Don't paste the output
 worked, or fix the error it names.
 
 Then build a briefing with no AI at all (untranslated feed text, see step 3). It fetches and
-ranks every source (about 4 minutes for a few hundred sources on 2 vCPUs, with a progress line at
-least every 30 seconds; the first run also downloads the embedding model into `data/models/`),
-sends nothing and costs nothing. Its `embeddings: loading ... (N threads: <why>)` line says how
-many threads rank the items. If the run takes much longer and N is above the CPUs the machine
+ranks every source (3 to 8 minutes for 300 to 500 sources on 2 vCPUs, with a progress line at
+least every 30 seconds; the fetch varies from run to run with the sources' answers and retries,
+and the first run also downloads the embedding model into `data/models/`), sends nothing and
+costs nothing. Its `embeddings: loading ... (N threads: <why>)` line says how many threads rank
+the items. If the run takes longer than that and N is above the CPUs the machine
 really has (a VPS plan names them; on some LXC VPSes and in Docker inside a container, `nproc`
 shows the host's), set `"threads"` to that number in the `embeddings` block of `config.json`
 (https://herald.day/docs/configuration/#configuration-reference) and run it again:
@@ -430,12 +431,13 @@ is `email` (its subscriber list lives in `data/`, which Actions doesn't keep).
 
 ### On this machine (cron)
 
-Start the run early enough to be done by the delivery time, from what you measured, not a
-guess: the `took` time of the run in step 9, or, if it was skipped, of the dry run in step 8.
-Add 10 minutes for the AI calls when that run had none (the dry run, or a run on `none` while
-the key is pending), unless the user wants no AI at all. Then add a third (at least 5 minutes)
-and round up to 5 minutes. For example, a 12-minute run starts 20 minutes early: delivery 06:30,
-start 06:10. After a pending key is in, the first scheduled run with it shows the real time
+Start the run early enough to be done by the delivery time, from the slowest run you measured,
+not a guess: the longest `took` among the dry run in step 8 and the run in step 9, leaving out a
+run from before a `threads` change (`./herald runs` lists each run's duration). The same setup can vary by half from one run to the
+next, so never size it from the fastest. Add 10 minutes for the AI calls when that run had none
+(a dry run on `none`, or a run on `none` while the key is pending), unless the user wants no AI
+at all. Then add a third (at least 5 minutes) and round up to 5 minutes. For example, a 12-minute
+run starts 20 minutes early: delivery 06:30, start 06:10. After a pending key is in, the first scheduled run with it shows the real time
 (`grep 'status=' data/cron.log | tail -n 1`); if its `took` passes the head start, start earlier.
 
 Cron reads times in the machine's zone, so Herald picks the hour itself: cron calls it every
