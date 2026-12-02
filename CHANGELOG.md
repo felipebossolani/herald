@@ -22,6 +22,13 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - A failed source's warning and its `source errors:` entry in the run report keep only the first
   line of the error: httpx's second line ("For more information check: ...") leaked unindented
   into both and broke the report's list (#185).
+- ONNX Runtime, under the local embedding model, ships Microsoft's telemetry and wrote a
+  persistent device id to `~/.cache/Microsoft/DeveloperTools/.onnxruntime/` on every run. Herald
+  now sets `ORT_DISABLE_TELEMETRY=1` before loading it (a value you set is kept), and nothing is
+  written there; the privacy guide says so. The agent runbook's uninstall leaves the folder
+  first (`cd ~`), removes `~/.cache/huggingface` and that folder, removes the shell-profile line
+  before the uv binary (the other order broke every login shell), and removes uv's receipt and
+  fish snippet (#185).
 
 ## [0.3.9-beta] - 2026-12-02
 

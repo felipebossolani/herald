@@ -92,7 +92,10 @@ class FastEmbedder:
     def __init__(
         self, model: str, cache_dir: str | None = None, threads: int | None = None
     ) -> None:
-        from fastembed import TextEmbedding  # optional dependency
+        # ONNX Runtime ships Microsoft's telemetry, which on import writes a persistent device id
+        # under ~/.cache/Microsoft/DeveloperTools/.onnxruntime/; this turns it off (#185)
+        os.environ.setdefault("ORT_DISABLE_TELEMETRY", "1")
+        from fastembed import TextEmbedding  # optional dependency; imports onnxruntime
 
         logging.getLogger("huggingface_hub.utils._http").addFilter(_NO_TOKEN_HINT)
         n, why = embed_threads(threads)

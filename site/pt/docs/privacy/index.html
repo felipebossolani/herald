@@ -162,6 +162,7 @@
 <li><a href="#direitos-do-titular-lgpd-art-18">Direitos do titular (LGPD, art. 18)</a></li>
 <li><a href="#retenção">Retenção</a></li>
 <li><a href="#armazenamento-e-compartilhamento">Armazenamento e compartilhamento</a></li>
+<li><a href="#arquivos-fora-da-pasta-de-dados">Arquivos fora da pasta de dados</a></li>
 </ol>
 </nav>
         <div class="doc-body">
@@ -386,6 +387,16 @@ com o provedor de email configurado pelo responsável (o servidor SMTP, ou o Res
 <code>transport: &quot;resend&quot;</code>; endereços de email) e com o Telegram (ids de chat, para entregar as
 mensagens), para fazer a entrega; cada um trata os dados sob os próprios termos. Mantenha o arquivo
 privado e faça backup criptografado dele.</p>
+<h2 id="arquivos-fora-da-pasta-de-dados"><a class="anchor" href="#arquivos-fora-da-pasta-de-dados">Arquivos fora da pasta de dados</a></h2>
+<p>O modelo de embeddings local (<code>embeddings.provider: &quot;fastembed&quot;</code>) roda no ONNX Runtime, que traz a
+telemetria da Microsoft: ao ser importado, ele grava um id de dispositivo persistente e um pequeno
+banco de eventos em <code>~/.cache/Microsoft/DeveloperTools/.onnxruntime/</code> (<code>deviceid</code>,
+<code>onnxruntime.db</code>). O Herald define <code>ORT_DISABLE_TELEMETRY=1</code> antes de carregá-lo, o que desliga
+isso: nenhum id de dispositivo é gravado. Um valor que você mesmo definiu é mantido. Versões
+anteriores do Herald podem ter deixado a pasta; apague-a.</p>
+<p>O modelo em si fica em <code>data/models/</code>, mas a biblioteca do Hugging Face Hub que o baixa também
+grava logs em <code>~/.cache/huggingface/</code>. Nenhuma das duas pastas guarda dados pessoais; os
+<a href="https://herald.day/install.md">passos de desinstalação</a> removem as duas.</p>
         </div>
         <footer class="doc-foot">
 <p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/pt-BR/privacy.md">Editar esta página no GitHub</a></p>

@@ -123,3 +123,15 @@ control. It is shared only with the email provider configured by the operator (t
 or Resend with `transport: "resend"`; email addresses) and with Telegram (chat ids, to deliver
 messages), for delivery; each processes the data under its own terms. Keep the file private
 and back it up encrypted.
+
+## Files outside the data folder
+
+The local embedding model (`embeddings.provider: "fastembed"`) runs on ONNX Runtime, which ships
+Microsoft's telemetry: on import it writes a persistent device id and a small event database to
+`~/.cache/Microsoft/DeveloperTools/.onnxruntime/` (`deviceid`, `onnxruntime.db`). Herald sets
+`ORT_DISABLE_TELEMETRY=1` before loading it, which turns that off: no device id is written. A
+value you set yourself is kept. Earlier Herald versions may have left the folder; delete it.
+
+The model itself is cached in `data/models/`, but the Hugging Face Hub library that downloads it
+also writes logs under `~/.cache/huggingface/`. Neither folder holds personal data; the
+[uninstall steps](https://herald.day/install.md) remove both.

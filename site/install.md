@@ -550,31 +550,40 @@ https://github.com/felipebossolani/herald/blob/main/CHANGELOG.md
 
 ## Uninstalling (OK required)
 
-This deletes the briefings, the history and any subscribers. Remove the schedule, anything
-still running (a test receiver from step 6), then the folder:
+This deletes the briefings, the history and any subscribers. Leave the Herald folder first (a
+shell left inside a deleted folder fails later commands), then remove the schedule, anything
+still running (a test receiver from step 6), the folder and what the embedding model left in the
+home folder's cache:
 
 ```bash
+cd ~
 crontab -l | grep -v 'herald/herald' | crontab -
 docker ps -aq --filter ancestor=ghcr.io/felipebossolani/herald:beta | xargs -r docker rm -f
 docker image rm ghcr.io/felipebossolani/herald:beta
 pkill -f '[h]erald dev sink'
 rm -rf ~/herald
 rm -f ~/.config/herald/claude-token
+rm -rf ~/.cache/huggingface ~/.cache/Microsoft/DeveloperTools/.onnxruntime
 uv cache clean
 ```
 
-Skip the lines that don't apply: the `docker` lines on the uv path, `pkill` and
-`uv cache clean` on the Docker path (`pkill` exits 1 when nothing was running). If you installed
-uv in step 3, remove it too, unless the user wants to keep it:
+Skip the lines that don't apply: the `docker` lines on the uv path; `pkill`, the `~/.cache` line
+and `uv cache clean` on the Docker path (`pkill` exits 1 when nothing was running). The
+`~/.cache` line removes the Hugging Face Hub's logs and the device id older Herald versions let
+ONNX Runtime write (https://herald.day/docs/privacy/#files-outside-the-data-folder); keep `~/.cache/huggingface` if the user
+runs other Hugging Face tools.
+
+If you installed uv in step 3, remove it too, unless the user wants to keep it. First, with your
+file-editing tool, delete the line the uv installer added to the shell profiles
+(`. "$HOME/.local/bin/env"` in `~/.profile`, `~/.bashrc` and `~/.zshrc`), and nothing else; if
+the installer created `~/.zshrc` and it is now empty, delete the file. Do this before removing
+uv: without its `env` file, that line makes every new login shell print an error. Then:
 
 ```bash
-rm -rf "$(uv python dir)" "$(uv tool dir)"
+rm -rf "$(~/.local/bin/uv python dir)" "$(~/.local/bin/uv tool dir)" "$(~/.local/bin/uv cache dir)"
 rm -f ~/.local/bin/uv ~/.local/bin/uvx ~/.local/bin/env ~/.local/bin/env.fish
+rm -f ~/.config/uv/uv-receipt.json ~/.config/fish/conf.d/uv.env.fish
 ```
-
-Then, with your file-editing tool, delete the line the uv installer added to the shell
-profiles (`. "$HOME/.local/bin/env"` in `~/.profile`, `~/.bashrc`, `~/.zshrc`, or the fish
-config), and nothing else.
 
 On GitHub Actions, turn the job off with
 `gh variable set HERALD_DAILY --body false --repo OWNER/herald`, or let the user delete the fork.
