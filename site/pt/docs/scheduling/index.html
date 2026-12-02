@@ -178,13 +178,17 @@ herald schedule days 1-5         # optional: Monday to Friday; every day by defa
 <pre><code>*/15 * * * *  cd /path/to/herald &amp;&amp; PATH=$HOME/.local/bin:/usr/bin:/bin uv run herald run --scheduled &gt;&gt; data/cron.log 2&gt;&amp;1
 </code></pre>
 <p>Cada chamada calcula o que está na hora no <code>timezone</code> do <code>config.json</code> e roda. Um horário fica
-pendente desse momento até 3 horas depois, uma vez por dia (o dia em que ele começou fica guardado
-no <code>data/herald.db</code>), então uma chamada perdida porque a máquina estava desligada ou uma execução
-ainda estava rodando é recuperada na chamada seguinte, e um horário perto da meia-noite funciona na
-virada da data. <code>days</code> usa a sintaxe de dias da semana do cron (<code>1-5</code>, <code>0,6</code>; <code>0</code> ou <code>7</code> é
-domingo); <code>herald schedule days all</code> volta para todo dia. Mudar o horário depois é um comando
-<code>herald schedule</code>: a linha do cron não muda nunca. O <code>run --scheduled</code> sem horário no
-<code>config.json</code> para com uma dica para rodar <code>herald schedule set HH:MM</code>.</p>
+pendente desse momento até 3 horas depois, para as categorias dele que ainda não rodaram no dia
+(o <code>data/herald.db</code> guarda o dia em que cada categoria rodou pela última vez), então uma chamada
+perdida porque a máquina estava desligada ou uma execução ainda estava rodando é recuperada na
+chamada seguinte, e um horário perto da meia-noite funciona na virada da data. Uma execução que
+falha é tentada mais uma vez numa chamada seguinte dentro dessas 3 horas; se falhar de novo, as
+categorias dela esperam o dia seguinte. <code>days</code> usa a sintaxe de dias da semana do cron (<code>1-5</code>,
+<code>0,6</code>; <code>0</code> ou <code>7</code> é domingo); <code>herald schedule days all</code> volta para todo dia. Mudar o horário
+depois é um comando <code>herald schedule</code>: a linha do cron não muda nunca, e nenhuma categoria roda
+duas vezes no mesmo dia (uma que já rodou espera o dia seguinte). O <code>run --scheduled</code> sem horário
+no <code>config.json</code> para com uma dica para rodar <code>herald schedule set HH:MM</code>. Ele não aceita
+<code>--dry-run</code>: para ver o que uma edição enviaria, rode <code>herald run --dry-run --profile &lt;category&gt;</code>.</p>
 <p>Uma chamada sem nada pendente sai na hora com código 0 e registra no máximo uma linha por hora,
 <code>not due: next edition &lt;dia&gt; &lt;hora&gt; &lt;fuso&gt;; nothing to do</code>, então o <code>data/cron.log</code> mostra que o
 cron está chamando. Uma execução agendada por vez: uma chamada que encontra outra ainda rodando
@@ -233,7 +237,9 @@ assinantes do bot do Telegram recebem só as edições com alguma categoria que 
 <li><strong>Sem repetição.</strong> Uma notícia publicada numa edição não se repete numa edição seguinte, do
 mesmo jeito que as notícias não se repetem nos dias seguintes.</li>
 <li><strong>Arquivos.</strong> A edição padrão grava <code>data/briefings/&lt;date&gt;.&lt;lang&gt;.md</code>, como antes; as outras,
-<code>&lt;date&gt;.&lt;HHMM&gt;.&lt;lang&gt;.md</code>, como <code>2026-12-02.2000.pt-BR.md</code> (um dry run acrescenta <code>.dry-run</code>). O
+<code>&lt;date&gt;.&lt;HHMM&gt;.&lt;lang&gt;.md</code>, como <code>2026-12-02.2000.pt-BR.md</code>; uma categoria movida para um
+horário que já saiu naquele dia ganha o horário da chamada que a roda, para nenhuma edição
+sobrescrever outra (um dry run acrescenta <code>.dry-run</code>). O
 <code>/today</code> do bot e a ferramenta MCP <code>herald_briefing</code> devolvem todas as edições do dia mais
 recente, em ordem de horário; o <code>herald notify preview</code> mostra cada uma como uma mensagem própria;
 com o <code>site</code> ligado, cada edição ganha a sua página.</li>

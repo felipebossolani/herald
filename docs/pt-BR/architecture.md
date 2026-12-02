@@ -61,9 +61,12 @@ cada 30 s (`progress.py`), então uma execução nunca fica muito tempo em silê
 - `herald run --scheduled` (`schedule.py`, chamado por uma entrada do cron a cada 15 minutos)
   agrupa as categorias ligadas por horário de início (`schedule.time`, ou o horário próprio da
   categoria em `schedule.categories`): cada horário é uma edição, um `run()` com `only_profiles`,
-  então a busca pula as fontes que não a alimentam. Um horário fica pendente por 3 horas a partir
-  do início, uma vez por dia (a tabela `state` guarda o dia em que ele começou pela última vez);
-  um arquivo de lock na pasta de dados garante uma execução agendada por vez. A edição padrão leva
+  então a busca pula as fontes que não a alimentam. Um horário fica aberto por 3 horas a partir
+  do início e roda as categorias dele que ainda não rodaram no dia: a tabela `state` guarda, por
+  categoria (e para os calendários), o dia em que ela rodou pela última vez, então mudar um
+  horário nunca roda uma categoria duas vezes. Elas contam como feitas quando a execução dá certo;
+  uma execução que falha ganha uma nova tentativa numa chamada seguinte, e depois elas contam como
+  feitas. Um arquivo de lock na pasta de dados garante uma execução agendada por vez. A edição padrão leva
   os calendários (a edição mais cedo, quando nenhuma categoria usa o horário padrão). O histórico
   de URLs e embeddings publicados mantém uma notícia de uma edição fora da seguinte.
 

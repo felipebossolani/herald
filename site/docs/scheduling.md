@@ -18,12 +18,16 @@ herald schedule days 1-5         # optional: Monday to Friday; every day by defa
 ```
 
 Each call works out what is due in `config.json`'s `timezone` and runs it. A time is due from
-that moment until 3 hours later, once a day (the day it started is kept in `data/herald.db`), so a
-call missed because the machine was off or a run was still going catches up at the next one, and
-a time near midnight works across the date change. `days` takes cron's weekday syntax (`1-5`,
+that moment until 3 hours later, for its categories that have not run that day
+(`data/herald.db` keeps the day each category last ran), so a call missed because the machine was
+off or a run was still going catches up at the next one, and a time near midnight works across
+the date change. A run that fails is tried once more at a later call within those 3 hours; if
+that fails too, its categories wait for the next day. `days` takes cron's weekday syntax (`1-5`,
 `0,6`; `0` or `7` is Sunday); `herald schedule days all` goes back to every day. Changing the
-time later is one `herald schedule` command: the cron line never changes. `run --scheduled`
-without a time in `config.json` stops with a hint to run `herald schedule set HH:MM`.
+time later is one `herald schedule` command: the cron line never changes, and no category runs
+twice in a day (one that already ran waits for the next day). `run --scheduled` without a time
+in `config.json` stops with a hint to run `herald schedule set HH:MM`. It takes no `--dry-run`:
+to try what an edition would send, run `herald run --dry-run --profile <category>`.
 
 A call with nothing due exits at once with code 0 and logs at most one line an hour,
 `not due: next edition <day> <time> <zone>; nothing to do`, so `data/cron.log` shows that cron is
@@ -82,7 +86,9 @@ are due at the same call, they run one after the other.
 - **No repeats.** A story published in one edition is not repeated in a later one, the same way
   stories are not repeated on later days.
 - **Files.** The default edition writes `data/briefings/<date>.<lang>.md`, as before; the others
-  `<date>.<HHMM>.<lang>.md`, such as `2026-12-02.2000.pt-BR.md` (a dry run adds `.dry-run`). The
+  `<date>.<HHMM>.<lang>.md`, such as `2026-12-02.2000.pt-BR.md`; a category moved to a time
+  that already went out that day gets the time of the call that runs it, so no edition
+  overwrites another (a dry run adds `.dry-run`). The
   bot's `/today` and the MCP `herald_briefing` tool return every edition of the latest day, in
   time order; `herald notify preview` shows each one as its own message; with `site` on, each
   edition gets its own page.

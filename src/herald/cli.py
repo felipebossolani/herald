@@ -495,7 +495,14 @@ def main(argv: list[str] | None = None) -> int:
                 file=sys.stderr,
             )
             return 2
-        return run_scheduled(cfg, hours=args.hours, dry_run=args.dry_run)
+        if args.dry_run:
+            print(
+                "error: --scheduled does not take --dry-run; to test one edition, run "
+                "`herald run --dry-run --profile <category>` (repeat --profile per category)",
+                file=sys.stderr,
+            )
+            return 2
+        return run_scheduled(cfg, hours=args.hours)
     if args.days is not None and not args.at:
         print("error: --days needs --at", file=sys.stderr)
         return 2
@@ -524,23 +531,23 @@ def run_once(cfg, **kwargs) -> int:
     return 0 if result.stats.status in ("ok", "partial", "skipped") else 1
 
 
-def run_scheduled(
-    cfg, hours: int | None = None, dry_run: bool = False, now: datetime | None = None
-) -> int:
-    """`run --scheduled`: every edition that is due, one after the other (see schedule.py).
-    Each is marked started in the `state` table before it runs; a dry run marks nothing."""
+def run_scheduled(cfg, hours: int | None = None, now: datetime | None = None) -> int:
+    """`run --scheduled`: every edition that is due, one after the other (see schedule.py),
+    with only its categories that have not run that day. They count as done once the run
+    succeeds; a failed run is tried once more at a later call, and then counts as done."""
+    from . import schedule as s
     from .pipeline.run import open_store
-    from .schedule import LOCK_FILE, editions, lock, next_start, pending, quiet_hour, state_key
 
     log = logging.getLogger("herald")
     try:
-        eds = editions(cfg)
+        eds = s.editions(cfg)
     except ValueError as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
     tz = ZoneInfo(cfg.timezone)
     days = cfg.schedule.weekdays()
-    with lock(cfg.path(cfg.data_dir) / LOCK_FILE) as held:
+    everything = {c for ed in eds for c in ed.profiles}
+    with s.lock(cfg.path(cfg.data_dir) / s.LOCK_FILE) as held:
         if not held:
             log.info(
                 "busy: another scheduled run is still going; what is due runs at the next call"
@@ -549,35 +556,42 @@ def run_scheduled(
         now = (now or datetime.now(tz)).astimezone(tz)
         store = open_store(cfg)
         try:
-            due_now = sorted(
-                (day, ed.time, ed)
-                for ed in eds
-                if (day := pending(now, ed.time, days, store.get_state(state_key(ed.time))))
-            )
+            due_now = []
+            for ed in eds:
+                day = s.open_day(now, ed.time, days)
+                todo = [c for c in ed.profiles if day and not s.done(store, c, day)]
+                if day and todo:
+                    due_now.append((day, ed.time, ed, todo))
             if not due_now:
-                if quiet_hour(store, now):
-                    nxt = next_start(now, [ed.time for ed in eds], days)
+                if s.quiet_hour(store, now):
+                    nxt = s.next_start(now, [ed.time for ed in eds], days)
                     when = f"{nxt:%a %Y-%m-%d %H:%M} {cfg.timezone}" if nxt else "none"
                     log.info("not due: next edition %s; nothing to do", when)
                 return 0
             code = 0
-            for day, at, ed in due_now:
-                if not dry_run:
-                    store.set_state(state_key(at), day.isoformat())
-                log.info("edition %s (%s): %s", at, day, ", ".join(ed.profiles))
-                code = max(
-                    code,
-                    run_once(
-                        cfg,
-                        hours=hours,
-                        # one edition is every enabled category: a plain run, as before
-                        only_profiles=ed.profiles if len(eds) > 1 else None,
-                        dry_run=dry_run,
-                        edition=None if ed.default else at,
-                        calendars=ed.calendars,
-                        day=day,
-                    ),
+            for day, at, ed, todo in sorted(due_now, key=lambda d: (d[0], d[1])):
+                calendars = ed.calendars and not s.done(store, s.CALENDARS, day)
+                keys = todo + ([s.CALENDARS] if calendars else [])
+                retry = s.last_attempt(store, keys, day)
+                s.mark_done(store, retry, day)  # the retry is the last attempt that day
+                label = s.edition_label(cfg, day, ed, now)
+                log.info("edition %s (%s): %s", at, day, ", ".join(todo))
+                result = run_once(
+                    cfg,
+                    hours=hours,
+                    # every enabled category at once: a plain run, as before
+                    only_profiles=None if set(todo) == everything else todo,
+                    edition=label,
+                    calendars=calendars,
+                    day=day,
                 )
+                if result == 0:
+                    s.mark_done(store, keys, day)
+                elif retry:
+                    log.warning("edition %s failed again: skipped until tomorrow", at)
+                else:
+                    log.warning("edition %s failed: tried once more at the next call", at)
+                code = max(code, result)
             return code
         finally:
             store.close()

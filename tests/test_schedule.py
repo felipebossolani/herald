@@ -16,7 +16,7 @@ from herald.config import load_config
 from herald.http import Fetcher
 from herald.models import CalendarEvent, RunStats
 from herald.pipeline.render import day_editions
-from herald.schedule import LOCK_FILE, Edition, editions, lock, pending
+from herald.schedule import LOCK_FILE, Edition, editions, lock, open_day
 from herald.store import Store
 from tests.conftest import FakeLLM, make_config, make_ctx
 from tests.test_integration import handler
@@ -33,37 +33,34 @@ def sp(stamp: str) -> datetime:
 
 
 @pytest.mark.parametrize(
-    ("now", "last", "expected"),
+    ("now", "expected"),
     [
-        ("2026-12-02 06:15", None, date(2026, 12, 2)),  # on time
-        ("2026-12-02 06:14", None, None),  # not yet
-        ("2026-12-02 09:14", None, date(2026, 12, 2)),  # a missed call catches up
-        ("2026-12-02 09:15", None, None),  # three hours late: wait for tomorrow
-        ("2026-12-02 07:00", "2026-12-02", None),  # already started today
-        ("2026-12-02 07:00", "2026-12-01", date(2026, 12, 2)),  # started yesterday only
+        ("2026-12-02 06:15", date(2026, 12, 2)),  # on time
+        ("2026-12-02 06:14", None),  # not yet
+        ("2026-12-02 09:14", date(2026, 12, 2)),  # a missed call catches up
+        ("2026-12-02 09:15", None),  # three hours late: wait for tomorrow
     ],
 )
-def test_Should_BeDueOnceADayForThreeHours_When_TheSlotTimeComes(now, last, expected):
-    assert pending(sp(now), "06:15", None, last) == expected
+def test_Should_OpenTheSlotForThreeHours_When_ItsTimeComes(now, expected):
+    assert open_day(sp(now), "06:15", None) == expected
 
 
 def test_Should_KeepTheSlotsDay_When_ASlotNearMidnightRunsAfterTheDateChange():
     # a 23:50 slot is first seen by the 00:00 call: it belongs to the day before
-    assert pending(sp("2026-12-03 00:00"), "23:50", None, None) == date(2026, 12, 2)
-    assert pending(sp("2026-12-03 00:00"), "23:50", None, "2026-12-02") is None
-    assert pending(sp("2026-12-03 23:50"), "23:50", None, "2026-12-02") == date(2026, 12, 3)
+    assert open_day(sp("2026-12-03 00:00"), "23:50", None) == date(2026, 12, 2)
+    assert open_day(sp("2026-12-03 23:50"), "23:50", None) == date(2026, 12, 3)
     # the weekdays are the slot's: Friday's runs early on Saturday, Saturday's does not run
     weekdays = {1, 2, 3, 4, 5}
-    assert pending(sp("2026-12-05 00:00"), "23:50", weekdays, None) == date(2026, 12, 4)
-    assert pending(sp("2026-12-06 00:00"), "23:50", weekdays, None) is None
-    assert pending(sp("2026-12-05 06:15"), "06:15", weekdays, None) is None
+    assert open_day(sp("2026-12-05 00:00"), "23:50", weekdays) == date(2026, 12, 4)
+    assert open_day(sp("2026-12-06 00:00"), "23:50", weekdays) is None
+    assert open_day(sp("2026-12-05 06:15"), "06:15", weekdays) is None
 
 
 def test_Should_CountRealTime_When_DaylightSavingStartsInsideTheWindow():
     """Lisbon moves from 01:00 to 02:00 on 2026-03-29: 23:30 to 03:15 is 2h45 of real time."""
     lisbon = ZoneInfo("Europe/Lisbon")
     now = datetime(2026, 3, 29, 3, 15, tzinfo=lisbon)
-    assert pending(now, "23:30", None, None) == date(2026, 3, 28)
+    assert open_day(now, "23:30", None) == date(2026, 3, 28)
 
 
 # ---- editions ----------------------------------------------------------------------------
@@ -98,14 +95,25 @@ def test_Should_LeaveOutADisabledCategory_When_ItKeepsItsOwnTime(tmp_path):
 # ---- run --scheduled ---------------------------------------------------------------------
 
 
+class Runs(list):
+    """The pipeline runs `run --scheduled` asked for (their keyword arguments), without running.
+    `outcomes` gives the next ones a status, or an exception to raise; "ok" when empty."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.outcomes: list = []
+
+
 @pytest.fixture
-def ran(monkeypatch):
-    """The pipeline runs `run --scheduled` asked for (keyword arguments), without running."""
-    calls: list[dict] = []
+def ran(monkeypatch) -> Runs:
+    calls = Runs()
 
     async def fake_run(cfg, **kwargs):
         calls.append(kwargs)
-        stats = RunStats(run_id="r", started_at=datetime.now(UTC), window_hours=24, status="ok")
+        outcome = calls.outcomes.pop(0) if calls.outcomes else "ok"
+        if isinstance(outcome, Exception):
+            raise outcome
+        stats = RunStats(run_id="r", started_at=datetime.now(UTC), window_hours=24, status=outcome)
         return pipeline.RunResult(stats=stats)
 
     monkeypatch.setattr(pipeline, "run", fake_run)
@@ -116,8 +124,13 @@ def herald_lines(caplog) -> list[str]:
     return [r.getMessage() for r in caplog.records if r.name == "herald"]
 
 
+def two_editions(tmp_path, **own):
+    """markets at the default 06:15, tech at its own time (20:00 unless given)."""
+    return make_config(tmp_path, schedule={"time": "06:15", "categories": {"tech": "20:00", **own}})
+
+
 def test_Should_RunEveryDueEditionInTimeOrder_When_TwoAreDueAtTheSameCall(tmp_path, ran):
-    cfg = make_config(tmp_path, schedule={"time": "06:15", "categories": {"tech": "07:00"}})
+    cfg = two_editions(tmp_path, tech="07:00")
 
     # the machine was off until 08:00: both slots are still due, the earlier one first
     assert run_scheduled(cfg, now=sp("2026-12-02 08:00")) == 0
@@ -125,7 +138,7 @@ def test_Should_RunEveryDueEditionInTimeOrder_When_TwoAreDueAtTheSameCall(tmp_pa
         (None, ["markets"], True, date(2026, 12, 2)),
         ("07:00", ["tech"], False, date(2026, 12, 2)),
     ]
-    # exactly once a day per slot
+    # exactly once a day per category
     assert run_scheduled(cfg, now=sp("2026-12-02 08:15")) == 0
     assert len(ran) == 2
     assert run_scheduled(cfg, now=sp("2026-12-03 06:15")) == 0
@@ -135,11 +148,104 @@ def test_Should_RunEveryDueEditionInTimeOrder_When_TwoAreDueAtTheSameCall(tmp_pa
 def test_Should_RunEverythingAsOnePlainRun_When_NoCategoryHasItsOwnTime(tmp_path, ran):
     cfg = make_config(tmp_path, schedule={"time": "06:15"})
 
-    run_scheduled(cfg, dry_run=True, now=sp("2026-12-02 06:15"))
-    run_scheduled(cfg, dry_run=True, now=sp("2026-12-02 06:30"))  # a dry run marks nothing
+    run_scheduled(cfg, now=sp("2026-12-02 06:15"))
+    run_scheduled(cfg, now=sp("2026-12-02 06:30"))
 
-    expected = {"only_profiles": None, "edition": None, "calendars": True, "dry_run": True}
-    assert [{k: r[k] for k in expected} for r in ran] == [expected, expected]
+    assert [(r["only_profiles"], r["edition"], r["calendars"]) for r in ran] == [(None, None, True)]
+
+
+def test_Should_NotRunTheDefaultEditionAgain_When_ItsTimeChangesAfterItRan(tmp_path, ran):
+    """`schedule set 06:00` at 07:30, after the 06:15 edition went out: nothing re-runs, so
+    nothing is overwritten or sent twice."""
+    cfg = two_editions(tmp_path)
+    run_scheduled(cfg, now=sp("2026-12-02 06:15"))
+
+    cfg.schedule.time = "06:00"
+    for stamp in ("07:30", "07:45", "08:45"):
+        assert run_scheduled(cfg, now=sp(f"2026-12-02 {stamp}")) == 0
+
+    assert [r["only_profiles"] for r in ran] == [["markets"]]
+
+
+def test_Should_NotRunACategoryAgain_When_MovedLaterAfterItRan(tmp_path, ran):
+    cfg = two_editions(tmp_path, tech="07:00")
+    run_scheduled(cfg, now=sp("2026-12-02 07:00"))
+
+    cfg.schedule.categories["tech"] = "20:00"
+    assert run_scheduled(cfg, now=sp("2026-12-02 20:00")) == 0
+
+    assert [r["only_profiles"] for r in ran] == [["markets"], ["tech"]]  # both at 07:00 only
+    assert run_scheduled(cfg, now=sp("2026-12-03 20:00")) == 0  # the next day, at its new time
+    assert ran[-1]["only_profiles"] == ["tech"] and ran[-1]["edition"] == "20:00"
+
+
+def test_Should_RunACategoryAtItsNewTime_When_MovedBeforeItRan(tmp_path, ran):
+    cfg = two_editions(tmp_path)
+    run_scheduled(cfg, now=sp("2026-12-02 06:15"))
+
+    cfg.schedule.categories["tech"] = "11:00"
+    assert run_scheduled(cfg, now=sp("2026-12-02 10:45")) == 0
+    assert run_scheduled(cfg, now=sp("2026-12-02 11:00")) == 0
+    assert run_scheduled(cfg, now=sp("2026-12-02 20:00")) == 0
+
+    assert [(r["only_profiles"], r["edition"]) for r in ran] == [
+        (["markets"], None),
+        (["tech"], "11:00"),
+    ]
+
+
+def test_Should_NameItByTheCurrentTime_When_ACategoryMovesIntoASlotThatAlreadyRan(tmp_path, ran):
+    """The 06:15 edition wrote <date>.<lang>.md; tech, moved to 06:15 before its own run, goes
+    out at the next call under its own name instead of overwriting it."""
+    cfg = two_editions(tmp_path)
+    run_scheduled(cfg, now=sp("2026-12-02 06:15"))
+    out = cfg.path(cfg.data_dir) / "briefings"
+    out.mkdir(parents=True)
+    (out / "2026-12-02.pt-BR.md").write_text("the 06:15 edition")
+
+    cfg.schedule.categories["tech"] = "06:15"
+    assert run_scheduled(cfg, now=sp("2026-12-02 07:00")) == 0
+
+    assert (ran[-1]["only_profiles"], ran[-1]["edition"]) == (["tech"], "07:00")
+    assert ran[-1]["calendars"] is False  # the 06:15 edition carried them already
+
+
+def test_Should_SendTheCalendarsOnce_When_TheCarrierChangesAfterTheyWentOut(tmp_path, ran):
+    cfg = two_editions(tmp_path)
+    run_scheduled(cfg, now=sp("2026-12-02 06:15"))
+
+    # no category at the default time any more: the 20:00 edition would carry the calendars
+    cfg.schedule.categories["markets"] = "21:00"
+    run_scheduled(cfg, now=sp("2026-12-02 20:00"))
+
+    assert [(r["only_profiles"], r["calendars"]) for r in ran] == [
+        (["markets"], True),
+        (["tech"], False),
+    ]
+
+
+@pytest.mark.parametrize("failure", ["error", RuntimeError("provider down")])
+def test_Should_RetryOnceThenWaitForTomorrow_When_AnEditionFails(tmp_path, ran, failure):
+    cfg = two_editions(tmp_path)
+    ran.outcomes += [failure, failure]
+
+    assert run_scheduled(cfg, now=sp("2026-12-02 06:15")) == 1
+    assert run_scheduled(cfg, now=sp("2026-12-02 06:30")) == 1  # the one retry
+    assert run_scheduled(cfg, now=sp("2026-12-02 06:45")) == 0  # given up for the day
+    assert run_scheduled(cfg, now=sp("2026-12-03 06:15")) == 0  # back the next day
+
+    assert [r["day"] for r in ran] == [date(2026, 12, 2)] * 2 + [date(2026, 12, 3)]
+    assert all(r["calendars"] for r in ran)
+
+
+def test_Should_CountItDone_When_TheRetrySucceeds(tmp_path, ran):
+    cfg = two_editions(tmp_path)
+    ran.outcomes += ["error"]
+
+    for stamp in ("06:15", "06:30", "06:45", "07:00"):
+        run_scheduled(cfg, now=sp(f"2026-12-02 {stamp}"))
+
+    assert len(ran) == 2
 
 
 def test_Should_LogOneLineAndLeaveTheSlotPending_When_AnotherScheduledRunHoldsTheLock(
@@ -181,6 +287,17 @@ def test_Should_RefuseAtDaysAndProfile_When_Scheduled(tmp_path, ran, capsys):
     for extra in (["--at", "06:15"], ["--days", "1-5"], ["--profile", "markets"]):
         assert main(["--config", str(config), "run", "--scheduled", *extra]) == 2
     assert "leave out --at, --days and --profile" in capsys.readouterr().err
+    assert ran == []
+
+
+def test_Should_RefuseADryRunWithAHint_When_Scheduled(tmp_path, ran, capsys):
+    """A dry run records nothing, so it would run again at every call for 3 hours."""
+    config = tmp_path / "config.json"
+    config.write_text(json.dumps({"data_dir": str(tmp_path), "schedule": {"time": "06:15"}}))
+
+    assert main(["--config", str(config), "run", "--scheduled", "--dry-run"]) == 2
+
+    assert "`herald run --dry-run --profile <category>`" in capsys.readouterr().err
     assert ran == []
     assert parse_args(["--config", "c.json", "--scheduled"]).scheduled  # `run` is the default
 
@@ -425,3 +542,4 @@ async def test_Should_NeverRepeatAStory_When_TwoEditionsRunTheSameDay(pipeline_c
     assert second.paths["pt-BR"].name == "2026-12-02.2000.pt-BR.md"
     assert first.paths["pt-BR"].exists() and second.paths["pt-BR"].exists()
     assert second.stats.profiles == ["tech"] and second.stats.edition == "20:00"
+    assert second.stats.day == date(2026, 12, 2)  # stored with the run, for notify preview

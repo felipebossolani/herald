@@ -177,12 +177,16 @@ herald schedule days 1-5         # optional: Monday to Friday; every day by defa
 <pre><code>*/15 * * * *  cd /path/to/herald &amp;&amp; PATH=$HOME/.local/bin:/usr/bin:/bin uv run herald run --scheduled &gt;&gt; data/cron.log 2&gt;&amp;1
 </code></pre>
 <p>Each call works out what is due in <code>config.json</code>'s <code>timezone</code> and runs it. A time is due from
-that moment until 3 hours later, once a day (the day it started is kept in <code>data/herald.db</code>), so a
-call missed because the machine was off or a run was still going catches up at the next one, and
-a time near midnight works across the date change. <code>days</code> takes cron's weekday syntax (<code>1-5</code>,
+that moment until 3 hours later, for its categories that have not run that day
+(<code>data/herald.db</code> keeps the day each category last ran), so a call missed because the machine was
+off or a run was still going catches up at the next one, and a time near midnight works across
+the date change. A run that fails is tried once more at a later call within those 3 hours; if
+that fails too, its categories wait for the next day. <code>days</code> takes cron's weekday syntax (<code>1-5</code>,
 <code>0,6</code>; <code>0</code> or <code>7</code> is Sunday); <code>herald schedule days all</code> goes back to every day. Changing the
-time later is one <code>herald schedule</code> command: the cron line never changes. <code>run --scheduled</code>
-without a time in <code>config.json</code> stops with a hint to run <code>herald schedule set HH:MM</code>.</p>
+time later is one <code>herald schedule</code> command: the cron line never changes, and no category runs
+twice in a day (one that already ran waits for the next day). <code>run --scheduled</code> without a time
+in <code>config.json</code> stops with a hint to run <code>herald schedule set HH:MM</code>. It takes no <code>--dry-run</code>:
+to try what an edition would send, run <code>herald run --dry-run --profile &lt;category&gt;</code>.</p>
 <p>A call with nothing due exits at once with code 0 and logs at most one line an hour,
 <code>not due: next edition &lt;day&gt; &lt;time&gt; &lt;zone&gt;; nothing to do</code>, so <code>data/cron.log</code> shows that cron is
 calling. One scheduled run goes at a time: a call that finds another one still going (it holds
@@ -229,7 +233,9 @@ subscribers get only the editions with a category they follow.</li>
 <li><strong>No repeats.</strong> A story published in one edition is not repeated in a later one, the same way
 stories are not repeated on later days.</li>
 <li><strong>Files.</strong> The default edition writes <code>data/briefings/&lt;date&gt;.&lt;lang&gt;.md</code>, as before; the others
-<code>&lt;date&gt;.&lt;HHMM&gt;.&lt;lang&gt;.md</code>, such as <code>2026-12-02.2000.pt-BR.md</code> (a dry run adds <code>.dry-run</code>). The
+<code>&lt;date&gt;.&lt;HHMM&gt;.&lt;lang&gt;.md</code>, such as <code>2026-12-02.2000.pt-BR.md</code>; a category moved to a time
+that already went out that day gets the time of the call that runs it, so no edition
+overwrites another (a dry run adds <code>.dry-run</code>). The
 bot's <code>/today</code> and the MCP <code>herald_briefing</code> tool return every edition of the latest day, in
 time order; <code>herald notify preview</code> shows each one as its own message; with <code>site</code> on, each
 edition gets its own page.</li>
