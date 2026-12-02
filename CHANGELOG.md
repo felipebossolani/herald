@@ -5,6 +5,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.8-beta] - 2026-12-02
+
+Patch beta: performance: a run without AI on a small VPS goes from about half an hour to about
+four minutes, with progress logs per stage.
+
 ### Added
 - The log shows progress: each stage logs its start and its end with counts and duration
   (`fetch: 316 sources` … `fetch: 6,943 items in 55.0s`), and fetch, embedding, scoring and
@@ -474,7 +479,8 @@ job on your own machine.
   workflow for API-key providers, cron recipe for subscription providers.
 - READMEs in English and Brazilian Portuguese.
 
-[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.3.7-beta...HEAD
+[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.3.8-beta...HEAD
+[0.3.8-beta]: https://github.com/felipebossolani/herald/compare/v0.3.7-beta...v0.3.8-beta
 [0.3.7-beta]: https://github.com/felipebossolani/herald/compare/v0.3.6-beta...v0.3.7-beta
 [0.3.6-beta]: https://github.com/felipebossolani/herald/compare/v0.3.5-beta...v0.3.6-beta
 [0.3.5-beta]: https://github.com/felipebossolani/herald/compare/v0.3.4-beta...v0.3.5-beta
