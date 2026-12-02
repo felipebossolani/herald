@@ -15,8 +15,9 @@ ele escolha a hora no seu fuso:
 
 `--at 06:10` roda o briefing só na hora que começa às 06:10 no `timezone` do `config.json`, e
 `--days 1-5` só de segunda a sexta nesse fuso (a sintaxe de dias da semana do cron: `0` ou `7` é
-domingo, `*` todo dia, o padrão). Todas as outras chamadas saem na hora com código 0, sem imprimir
-nada. O cron lê o agendamento no fuso da máquina, quase sempre UTC num servidor, e a maioria das
+domingo, `*` todo dia, o padrão). Todas as outras chamadas saem na hora com código 0 e registram
+uma linha, `not due: runs at 06:10 <fuso> ...`, então o `data/cron.log` mostra que o cron está
+chamando. As linhas de log saem no fuso do briefing, com o deslocamento de UTC. O cron lê o agendamento no fuso da máquina, quase sempre UTC num servidor, e a maioria das
 versões do cron não aceita outro; assim nem esse fuso nem a mudança de horário de verão mexem no
 briefing, e os dias da semana são os seus, não os do servidor. Mantenha o minuto do cron igual ao
 minuto do `--at` para a execução começar na hora. O minuto do cron só muda quando um dos dois fusos

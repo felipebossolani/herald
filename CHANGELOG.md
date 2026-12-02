@@ -10,6 +10,16 @@ and the project uses [Semantic Versioning](https://semver.org/).
   `embeddings: loading` log line says how many it uses and why: the CPU quota, the CPU affinity,
   the cap below, or the setting (#179).
 
+### Changed
+- An off-hour `run --at` call logs one line (`not due: runs at 06:40 America/Sao_Paulo on Mon
+  Tue Wed Thu Fri; nothing to do`), so `data/cron.log` shows that cron is calling before the
+  first run. A run without `--at` is unchanged (#178).
+- Log times carry their UTC offset and use the briefing's time zone once the config is read
+  (`2026-12-02 01:40:01-03:00`), the clock of the run report, instead of the machine's, which is
+  UTC on most servers (#178).
+- `herald init`'s next-step hint names the command the launcher sets in `HERALD_COMMAND`, so the
+  agent runbook's launchers get `./herald --dry-run` instead of a bare `herald` (#178).
+
 ### Fixed
 - With no CPU limit in sight, embedding uses at most 4 threads instead of one per host core. A
   limit on a parent cgroup (Docker inside a 2-CPU container, many LXC/OpenVZ VPSes) is invisible
@@ -18,6 +28,15 @@ and the project uses [Semantic Versioning](https://semver.org/).
   (10.4 s at best, 12.1 s with ONNX Runtime's default) and, under a hidden 2-CPU limit, 27 s
   (21 s at best, 89 s with the default). The agent runbook says how to read the log line and
   when to set `embeddings.threads` (#179).
+- Agent runbook, round 2 from a third blind install (#178): after the webhook test it stops the
+  test receiver and turns the `webhook` channel off unless the user has a real receiver (left on,
+  every later run ended `partial`); `pkill -f '[h]erald dev sink'` can't match the agent's own
+  shell and is skipped on the Docker path; one "no key yet" branch (the intended provider at
+  init, `none` until the key exists, the command to switch back); the head start adds the AI
+  margin when the measured run had none, with the command to check the first run with the key;
+  the Docker bridge gateway is explained once for any local service (SMTP relay, ntfy, webhook);
+  and `grep 'status=' data/cron.log` shows each run's status, `partial` included, which still
+  exits 0.
 
 ## [0.3.8-beta] - 2026-12-02
 

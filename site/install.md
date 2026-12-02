@@ -75,6 +75,9 @@ each extra language adds writing cost. Remember the list; the first one is the p
 | `ollama` | A local Ollama server with the models pulled (`ollama list`) | uv |
 | `none` | Nothing: a free briefing from the feed text, no AI. Stories keep their source's language and wording (headline and lede, untranslated): good for a first look, not what the AI briefing reads like | Docker or uv |
 
+- **No key yet.** If the user wants an AI provider but will add its key later, choose that
+  provider anyway: step 7 runs on `none` until the key exists and gives the command to switch
+  back. Choose `none` here only for a user who wants no AI at all.
 - If the user has no API key but `claude` or `codex` was found in step 1, offer their
   subscription. It is for personal use: a briefing sent to other people should use an API key.
   Details: https://herald.day/docs/providers/
@@ -95,7 +98,8 @@ each extra language adds writing cost. Remember the list; the first one is the p
 ## 4. Set up the folder
 
 Follow 4a or 4b, then check the launcher in 4c. The launcher, `~/herald/herald`, runs Herald with
-this folder's `config.json`, `.env` and `data/`. Every later step calls it as `./herald`.
+this folder's `config.json`, `.env` and `data/`. Every later step calls it as `./herald`, and so do
+the commands Herald suggests (`HERALD_COMMAND` in the launcher).
 
 ### 4a. Docker
 
@@ -114,7 +118,7 @@ cat > herald <<'EOF'
 # Runs Herald from the Docker image with this folder's config.json, .env and data/.
 cd "$(dirname "$0")" || exit 1
 export PATH="$HOME/.local/bin:/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:$PATH"
-exec docker run --rm --user "$(id -u):$(id -g)" -e HERALD_AI_PROVIDER \
+exec docker run --rm --user "$(id -u):$(id -g)" -e HERALD_AI_PROVIDER -e HERALD_COMMAND=./herald \
   -v "$PWD/config.json:/app/config.json" -v "$PWD/.env:/app/.env" -v "$PWD/data:/app/data" \
   ghcr.io/felipebossolani/herald:beta "$@"
 EOF
@@ -144,6 +148,7 @@ cat > herald <<'EOF'
 # Runs Herald from this clone with uv.
 cd "$(dirname "$0")" || exit 1
 export PATH="$HOME/.local/bin:/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:$PATH"
+export HERALD_COMMAND=./herald
 if [ -r "$HOME/.config/herald/claude-token" ]; then
   CLAUDE_CODE_OAUTH_TOKEN=$(cat "$HOME/.config/herald/claude-token")
   export CLAUDE_CODE_OAUTH_TOKEN
@@ -248,6 +253,17 @@ languages, then add it; the user consents for their own address, hence `--confir
 Replace `you@example.com` and `en`. One address gets one language. Other people should subscribe
 themselves through the confirmation email (https://herald.day/docs/channels/#email-subscribers).
 
+**Docker path: services on this machine.** Inside the container, `localhost` and `127.0.0.1` are
+the Herald container itself, not this machine. A service running here (an SMTP relay, a
+self-hosted ntfy server, the test webhook receiver below) is reached at the Docker bridge's
+gateway address, which this prints; use the address it prints (it varies, such as `172.17.0.1`
+or `172.18.0.1`) in `.env` or `config.json`. The service must listen on that address or on
+`0.0.0.0`, not only on `127.0.0.1`.
+
+```bash
+docker network inspect bridge --format '{{(index .IPAM.Config 0).Gateway}}'
+```
+
 **Webhook with no receiver yet.** To try the `webhook` channel, run Herald's test receiver; it
 accepts any signature and saves each event as a file in `data/sink/`. On the uv path, in the
 background:
@@ -258,19 +274,16 @@ nohup ./herald dev sink --port 8787 --out data/sink > data/sink.log 2>&1 &
 ```
 
 The URL for step 7 is `http://127.0.0.1:8787/`. On the Docker path, the receiver needs its own
-container with the port published, and Herald's container reaches it at the Docker bridge's
-gateway address, which the second command prints (usually `172.17.0.1`):
+container with the port published, and the URL is `http://<gateway address>:8787/`, with the
+address printed above:
 
 ```bash
 docker run -d --name herald-sink --user "$(id -u):$(id -g)" -p 8787:8787 -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta dev sink --host 0.0.0.0 --port 8787 --out /app/data/sink
-docker network inspect bridge --format '{{(index .IPAM.Config 0).Gateway}}'
 ```
 
-The URL is then `http://<that address>:8787/`. The user puts it in `HERALD_WEBHOOK_URL` and any
-value in `HERALD_WEBHOOK_SECRET` (step 7); after the sample send in step 9, `ls data/sink` shows
-one `.json` file per event. It is a test tool: stop it once the user has seen it work
-(`docker rm -f herald-sink`, or `pkill -f 'herald dev sink'` on the uv path) and point them to
-https://herald.day/docs/webhooks/ for a real receiver.
+The user puts the URL in `HERALD_WEBHOOK_URL` and any value in `HERALD_WEBHOOK_SECRET` (step 7);
+after the sample send in step 9, `ls data/sink` shows one `.json` file per event. It is a test
+tool: step 9 stops it and turns the channel off.
 
 ## 7. The user fills in .env
 
@@ -298,14 +311,16 @@ grep -c '^ANTHROPIC_API_KEY=.' .env
 
 `1` means set. On `0`, tell them which key is still empty and wait again.
 
-If the user would rather add the AI provider's key later, don't wait: switch to `none`, so the
-checks below and any scheduled run work for free meanwhile, and tell them the briefing stays
-untranslated feed text until then. Once they say the key is in, check it as above and switch
-back with `./herald config set provider anthropic` (their provider).
+**No key yet** (step 3): don't wait for it. Switch to `none`, so the checks below and any
+scheduled run work for free meanwhile, and tell the user the briefing stays untranslated feed
+text until then:
 
 ```bash
 ./herald config set provider none
 ```
+
+Only once they say the key is in, check it as above and switch back to their provider with
+`./herald config set provider anthropic` (replace `anthropic`).
 
 **`claude-code` only.** A browser sign-in expires, so a daily job needs a long-lived token. Ask
 the user to run `claude setup-token` in their own terminal and save the token it prints in
@@ -383,6 +398,20 @@ If the user would rather read it before anything is sent, run `./herald --dry-ru
 also spends tokens but sends nothing. Show the `total` cost line of the report, and note its
 `took` time for step 10.
 
+**Only if the webhook went to the test receiver from step 6** (skip this otherwise): once the
+user has seen it work, stop the receiver, with `docker rm -f herald-sink` on the Docker path or
+`pkill -f '[h]erald dev sink'` on the uv path (the brackets keep `pkill` from matching your own
+shell). Then, unless the user points `HERALD_WEBHOOK_URL` at a real receiver now
+(https://herald.day/docs/webhooks/), turn the channel off, or every run ends `partial` with a
+failed webhook delivery:
+
+```bash
+./herald config set channels telegram
+```
+
+Replace `telegram` with the channels from step 6 without `webhook` (`none` if it was the only
+one).
+
 ## 10. Schedule it
 
 Ask, one at a time: the delivery time (recommend 06:30) and the days (recommend weekdays, `1-5`;
@@ -396,15 +425,18 @@ is `email` (its subscriber list lives in `data/`, which Actions doesn't keep).
 ### On this machine (cron)
 
 Start the run early enough to be done by the delivery time, from what you measured, not a
-guess: the `took` time of the run in step 9, or, if it was skipped, of the dry run in step 8 plus
-10 minutes for the AI calls (unless the provider is `none`). Add a third (at least 5 minutes) and
-round up to 5 minutes. For example, a 12-minute run starts 20 minutes early: delivery 06:30,
-start 06:10.
+guess: the `took` time of the run in step 9, or, if it was skipped, of the dry run in step 8.
+Add 10 minutes for the AI calls when that run had none (the dry run, or a run on `none` while
+the key is pending), unless the user wants no AI at all. Then add a third (at least 5 minutes)
+and round up to 5 minutes. For example, a 12-minute run starts 20 minutes early: delivery 06:30,
+start 06:10. After a pending key is in, the first scheduled run with it shows the real time
+(`grep 'status=' data/cron.log | tail -n 1`); if its `took` passes the head start, start earlier.
 
 Cron reads times in the machine's zone, so Herald picks the hour itself: cron calls it every
 hour, and `run --at` runs the briefing only in the hour from the start time in the briefing's
-zone, on the `--days` there (cron weekday syntax); every other call exits at once. Daylight
-saving and a server in UTC then change nothing.
+zone, on the `--days` there (cron weekday syntax); every other call exits at once and logs one
+line (`not due: ...`), so `data/cron.log` shows that cron is calling. Daylight saving and a
+server in UTC then change nothing; log times are in the briefing's zone.
 
 ```bash
 crontab -l
@@ -463,8 +495,10 @@ In their language, briefly:
   briefings in `data/briefings/<date>.<lang>.md`, run reports in `data/reports/`, the cron log in
   `data/cron.log`.
 - **Schedule:** the delivery time, the start time, the time zone and days, and where it runs.
-  The `took` line in `data/cron.log` shows how long each run takes; if it grows past the head
-  start (more categories or languages), start earlier.
+  Each run's report line in `data/cron.log` (`grep 'status=' data/cron.log`) shows its status
+  and how long it took; if `took` grows past the head start (more categories or languages),
+  start earlier. A `partial` run went out but something failed, named on its `failures` line,
+  such as a channel; it still exits 0, so cron doesn't flag it.
 - **Change categories:** `./herald categories list`, `add`, `remove` or `set`, for example
   `./herald categories add sports`.
 - **Change channels, languages or time zone:** `./herald config set channels telegram slack`
@@ -506,15 +540,15 @@ still running (a test receiver from step 6), then the folder:
 crontab -l | grep -v 'herald/herald' | crontab -
 docker ps -aq --filter ancestor=ghcr.io/felipebossolani/herald:beta | xargs -r docker rm -f
 docker image rm ghcr.io/felipebossolani/herald:beta
-pkill -f 'herald dev sink'
+pkill -f '[h]erald dev sink'
 rm -rf ~/herald
 rm -f ~/.config/herald/claude-token
 uv cache clean
 ```
 
-Skip the lines that don't apply: the `docker` lines on the uv path, `uv cache clean` on the
-Docker path (`pkill` exits 1 when nothing was running). If you installed uv in step 3, remove it
-too, unless the user wants to keep it:
+Skip the lines that don't apply: the `docker` lines on the uv path, `pkill` and
+`uv cache clean` on the Docker path (`pkill` exits 1 when nothing was running). If you installed
+uv in step 3, remove it too, unless the user wants to keep it:
 
 ```bash
 rm -rf "$(uv python dir)" "$(uv tool dir)"
