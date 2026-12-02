@@ -394,7 +394,12 @@ and left alone.</p>
 </tbody>
 </table>
 </div>
-<p>Without them the affected sources are skipped and reported as <code>skipped</code>.</p>
+<p>Without them the affected sources are skipped, which is not an error. The log has one line per
+plugin and reason:</p>
+<pre><code class="language-text">reddit: 6 sources skipped, missing configuration: REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET not set
+</code></pre>
+<p>The run report lists them and the reason under <code>skipped sources (not errors)</code>, and
+<code>herald sources health</code> never counts them or marks them dead.</p>
         </div>
         <footer class="doc-foot">
 <p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/sources.md">Edit this page on GitHub</a></p>

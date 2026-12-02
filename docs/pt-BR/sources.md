@@ -234,4 +234,12 @@ marcadas como `blocked` e deixadas de lado.
 | `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET` | Reddit pela API oficial |
 | `GITHUB_TOKEN` | Limites de acesso maiores na API do GitHub |
 
-Sem elas, as fontes afetadas são puladas e aparecem no relatório como `skipped`.
+Sem elas, as fontes afetadas são puladas, o que não é um erro. O log traz uma linha por plugin e
+motivo:
+
+```text
+reddit: 6 sources skipped, missing configuration: REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET not set
+```
+
+O relatório da execução as lista com o motivo em `skipped sources (not errors)`, e o
+`herald sources health` nunca as conta nem as marca como mortas.
