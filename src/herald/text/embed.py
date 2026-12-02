@@ -56,10 +56,22 @@ def cpu_budget(cgroup: Path = CGROUP) -> int:
         return n
 
 
+class _NoTokenHint(logging.Filter):
+    """The Hugging Face Hub asks anonymous downloads to set HF_TOKEN. The model is public and
+    needs no token, so the hint only sends people off to create one."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        return "HF_TOKEN" not in record.getMessage()
+
+
+_NO_TOKEN_HINT = _NoTokenHint()
+
+
 class FastEmbedder:
     def __init__(self, model: str, cache_dir: str | None = None) -> None:
         from fastembed import TextEmbedding  # optional dependency
 
+        logging.getLogger("huggingface_hub.utils._http").addFilter(_NO_TOKEN_HINT)
         # ONNX Runtime's default (a thread per physical core) holds unless the process may use
         # fewer CPUs than the host has
         budget = cpu_budget()
