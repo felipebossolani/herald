@@ -171,9 +171,13 @@ hour in your time zone:</p>
 </code></pre>
 <p><code>--at 06:10</code> runs the briefing only in the hour that starts at 06:10 in <code>config.json</code>'s
 <code>timezone</code>, and <code>--days 1-5</code> only from Monday to Friday there (cron's weekday syntax: <code>0</code> or <code>7</code>
-is Sunday, <code>*</code> every day, the default). Every other call exits at once with code 0 and logs one
-line, <code>not due: runs at 06:10 &lt;zone&gt; ...</code>, so <code>data/cron.log</code> shows that cron is calling. Log
-lines are stamped in the briefing's time zone, with its UTC offset. Cron reads its schedule in the machine's time zone, usually UTC on a server, and most
+is Sunday). For every day, leave <code>--days</code> out: every day is the default. Don't write <code>--days *</code>
+in a crontab: cron runs the line with <code>sh</code> in your home folder, which expands a bare <code>*</code> to the
+file names there, and every call fails; quote it (<code>--days &quot;*&quot;</code>) if you must spell it. Every other
+call exits at once with code 0 and logs one line, <code>not due: runs at 06:10 &lt;zone&gt; ...</code>, so
+<code>data/cron.log</code> shows that cron is calling. Log lines are stamped in the briefing's time zone,
+with its UTC offset.</p>
+<p>Cron reads its schedule in the machine's time zone, usually UTC on a server, and most
 cron versions can't be told another one; this way neither that zone nor a daylight saving change
 moves the briefing, and the weekdays are yours, not the server's. Keep the cron minute equal to
 the <code>--at</code> minute so the run starts on time. Only when one of the two zones is offset by a half

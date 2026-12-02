@@ -44,7 +44,13 @@ def _weekdays(value: str) -> set[int]:
                 raise ValueError
             days |= {7 if d == 0 else d for d in range(lo, hi + 1)}
     except ValueError:
-        raise argparse.ArgumentTypeError("use cron weekdays: 1-5, 0,6 or *") from None
+        hint = "use cron weekdays: 1-5, 0,6 or *"
+        if not re.fullmatch(r"[\d,\s*-]*", value):  # a file name: the shell expanded a bare *
+            hint += (
+                f" (got {value!r}: the shell expanded an unquoted *; for every day leave"
+                ' --days out, it is the default, or quote it: --days "*")'
+            )
+        raise argparse.ArgumentTypeError(hint) from None
     return days
 
 

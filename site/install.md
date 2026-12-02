@@ -415,7 +415,7 @@ one).
 ## 10. Schedule it
 
 Ask, one at a time: the delivery time (recommend 06:30) and the days (recommend weekdays, `1-5`;
-every day is `*`). Both are in the briefing's time zone from step 6; if the user wants another,
+or every day). Both are in the briefing's time zone from step 6; if the user wants another,
 save it with `./herald config set timezone <zone>`.
 
 Recommend this machine (cron) when it is on at that hour. Offer GitHub Actions when it is not,
@@ -447,7 +447,15 @@ crontab -l
 ```
 
 Replace `06:10` with the start time, `10` (the cron minute) with its minute, and `1-5` with the
-days. Only when the machine's zone or the briefing's is offset by a half hour (India, Iran,
+days in cron weekday syntax (`1-5`, `0,6`). For every day, leave `--days 1-5` out: every day is
+the default. Never write `--days *`: cron's shell expands a bare `*` to the file names in the home
+folder, and every call then fails. The every-day line:
+
+```bash
+(crontab -l 2>/dev/null; echo '10 * * * * "$HOME/herald/herald" run --at 06:10 >> "$HOME/herald/data/cron.log" 2>&1') | crontab -
+```
+
+Install only one of the two lines. Only when the machine's zone or the briefing's is offset by a half hour (India, Iran,
 Newfoundland, central Australia) does the cron minute differ: on Linux,
 `date -d 'TZ="Asia/Kolkata" 06:10' +%M` prints it (with the briefing's zone and start time).
 Keep the user's other crontab lines. Docker Desktop (on macOS) must be running and the machine

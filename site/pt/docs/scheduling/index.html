@@ -172,9 +172,12 @@ ele escolha a hora no seu fuso:</p>
 </code></pre>
 <p><code>--at 06:10</code> roda o briefing só na hora que começa às 06:10 no <code>timezone</code> do <code>config.json</code>, e
 <code>--days 1-5</code> só de segunda a sexta nesse fuso (a sintaxe de dias da semana do cron: <code>0</code> ou <code>7</code> é
-domingo, <code>*</code> todo dia, o padrão). Todas as outras chamadas saem na hora com código 0 e registram
-uma linha, <code>not due: runs at 06:10 &lt;fuso&gt; ...</code>, então o <code>data/cron.log</code> mostra que o cron está
-chamando. As linhas de log saem no fuso do briefing, com o deslocamento de UTC. O cron lê o agendamento no fuso da máquina, quase sempre UTC num servidor, e a maioria das
+domingo). Para todo dia, deixe o <code>--days</code> de fora: todo dia é o padrão. Não escreva <code>--days *</code>
+num crontab: o cron roda a linha com <code>sh</code> na sua pasta pessoal, que troca um <code>*</code> solto pelos nomes
+dos arquivos dali, e toda chamada falha; ponha aspas (<code>--days &quot;*&quot;</code>) se precisar escrevê-lo. Todas
+as outras chamadas saem na hora com código 0 e registram uma linha, <code>not due: runs at 06:10 &lt;fuso&gt; ...</code>, então o <code>data/cron.log</code> mostra que o cron está chamando. As linhas de log saem no
+fuso do briefing, com o deslocamento de UTC.</p>
+<p>O cron lê o agendamento no fuso da máquina, quase sempre UTC num servidor, e a maioria das
 versões do cron não aceita outro; assim nem esse fuso nem a mudança de horário de verão mexem no
 briefing, e os dias da semana são os seus, não os do servidor. Mantenha o minuto do cron igual ao
 minuto do <code>--at</code> para a execução começar na hora. O minuto do cron só muda quando um dos dois fusos

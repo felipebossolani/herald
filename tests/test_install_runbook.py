@@ -164,22 +164,41 @@ def test_Should_CoverTheWholeInstall_When_RunbookIsFollowed():
     assert any(a.command == "run" and not a.dry_run and not env for env, a in parsed)
 
 
-def test_Should_ScheduleAnHourlyGuardedRun_When_CronIsSetUp():
-    """Cron reads the machine's zone (UTC on most servers) and Ubuntu's has no CRON_TZ, so the
-    entry fires hourly and `run --at` keeps the run at the local time, through DST."""
-    entries = [
+def cron_entries() -> list[str]:
+    return [
         entry
         for line in shell_lines(RUNBOOK)
         if "crontab -" in line
         for entry in re.findall(r"echo '([^']+)'", line)
     ]
-    assert len(entries) == 1, entries
-    minute, hour, day, month, weekday, *command = entries[0].split()
-    assert (hour, day, month, weekday) == ("*", "*", "*", "*")
-    ((env, argv),) = herald_calls(" ".join(command))
-    args = parse_args(argv)
-    assert args.command == "run" and args.at and args.at.minute == int(minute)
-    assert args.days is not None  # the days are the briefing zone's, not cron's
+
+
+def test_Should_ScheduleAnHourlyGuardedRun_When_CronIsSetUp():
+    """Cron reads the machine's zone (UTC on most servers) and Ubuntu's has no CRON_TZ, so the
+    entry fires hourly and `run --at` keeps the run at the local time, through DST. One line
+    for chosen weekdays, one for every day."""
+    entries = cron_entries()
+    assert len(entries) == 2, entries
+    days = []
+    for entry in entries:
+        minute, hour, day, month, weekday, *command = entry.split()
+        assert (hour, day, month, weekday) == ("*", "*", "*", "*")
+        ((env, argv),) = herald_calls(" ".join(command))
+        args = parse_args(argv)
+        assert args.command == "run" and args.at and args.at.minute == int(minute)
+        days.append(args.days)  # the days are the briefing zone's, not cron's
+    assert days == [{1, 2, 3, 4, 5}, None]  # None: every day, the default
+
+
+def test_Should_NotLeaveAStarToTheShell_When_TheEveryDayLineIsInstalled():
+    """Cron runs the command with `sh` in $HOME, where a bare `*` turns into file names (#185):
+    `--days *` became `--days herald` and every call failed."""
+    for entry in cron_entries():
+        command = entry.split(None, 5)[5]
+        lexer = shlex.shlex(command, posix=False, punctuation_chars=False)
+        lexer.whitespace_split = True
+        assert "*" not in list(lexer), entry  # posix=False keeps quotes: "*" stays quoted
+    assert "every day is `*`" not in RUNBOOK.read_text(encoding="utf-8")
 
 
 def test_Should_InstallTheLatestReleaseWithoutDevTools_When_TheUvPathIsUsed():
