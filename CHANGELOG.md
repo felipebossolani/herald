@@ -5,6 +5,15 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- Email reach: an address gets one language, so a language with no subscriber while another has
+  some is now an info line, not a warning on every run, and `notify send` exits 0 for it. The
+  warning (and exit 1) is for a channel that reaches nobody in any of its languages, printed once
+  per channel; the run report lists it as `deliver email: reached nobody: ...`. The hint names the
+  launcher from `HERALD_COMMAND` (`./herald subscribers add ...`) and says an address gets one
+  language. `notify preview --sample` says its recipients are placeholders. The agent runbook
+  explains the one-language-per-address rule when languages change with email on (#185).
+
 ### Fixed
 - An every-day schedule ran nothing: the agent runbook said "every day is `*`", so the cron line
   got `--days *`, which cron's shell expands to the file names in the home folder, and every call

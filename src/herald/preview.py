@@ -38,7 +38,7 @@ from .config import Config
 from .http import Fetcher
 from .i18n import alert_text
 from .models import Brief, RunStats
-from .notify import DeliveryResult
+from .notify import DeliveryResult, reached_nobody
 from .store import SUBSCRIBERS_SCHEMA, Store
 
 SAMPLE = Path(__file__).with_name("preview_sample.json")
@@ -415,6 +415,8 @@ async def preview(
         out(f"herald notify send: {what}; delivering for real")
     else:
         out(f"herald notify preview: {what}; nothing is sent (network disabled)")
+        if sample:  # an ok here proves the settings, not that a real subscriber exists
+            out("recipients: placeholders (reader.<lang>@example.com, chat 10000...), not yours")
     try:
         with nullcontext() if live else no_network():
             for conf in confs:
@@ -444,6 +446,7 @@ async def preview(
                         jobs.append((code, notifier.send(b)))
                     if not jobs:
                         out(f"\n=== {kind}: no briefing in its languages, skipped")
+                first_result = len(recorder.results)
                 for label, job in jobs:
                     name = f"{kind} ({label})"
                     recorder.current = name
@@ -462,12 +465,14 @@ async def preview(
                         out("(no request)")
                     if not res.ok:
                         out(f"\n-> failed: {sanitizer.text(res.detail)}")
-                    elif res.empty:
-                        out(f"\n-> warning: {sanitizer.text(res.detail)}")
+                    elif res.empty:  # a note; the channel's warning comes once, below
+                        out(f"\n-> nobody: {sanitizer.text(res.detail)}")
                     elif live:
                         out(f"\n-> ok: {sanitizer.text(res.detail)}")
                     else:  # the vendor's answer was made up: say what was built, not "delivered"
                         out(f"\n-> ok: {built} request{'s' if built != 1 else ''} built, not sent")
+                if reached_nobody(recorder.results[first_result:]):
+                    out(f"\n-> warning: {kind} reaches nobody in any of its languages")
     finally:
         await client.aclose()
         store.close()

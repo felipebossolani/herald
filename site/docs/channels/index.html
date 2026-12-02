@@ -287,7 +287,10 @@ and a read-only copy of your subscribers; nothing is written. <code>--sample</co
 briefing is written in all six output languages, so every channel <code>languages</code> setting has
 something to show.</p>
 <p><code>herald notify send</code> takes the same options and delivers for real, printing only the outcome of
-each delivery (exit code 1 when one fails, or reaches nobody: <code>-&gt; warning: no active pt-BR subscribers</code> means the email list has no confirmed address in that language yet). With <code>--sample</code> it sends the sample briefing but never
+each delivery (exit code 1 when one fails, or when a channel reaches nobody in any of its
+languages: <code>-&gt; warning: email reaches nobody in any of its languages</code>). A language with no
+confirmed address while another has some prints <code>-&gt; nobody: no active en subscribers</code> and is not
+an error: an address gets one language. With <code>--sample</code> it sends the sample briefing but never
 sample subscribers: recipients come from your store, so use a throwaway <code>--data-dir</code> for a test.
 The per-channel steps for a release are in <a href="/docs/release-checklist/"><code>docs/release-checklist.md</code></a>.</p>
 <h2 id="telegram-in-five-minutes"><a class="anchor" href="#telegram-in-five-minutes">Telegram in five minutes</a></h2>
@@ -637,8 +640,10 @@ first). Each address gets one language; adding it again with another <code>--lan
 uv run herald subscribers confirm &lt;token&gt;       # usually triggered by the confirmation link
 uv run herald subscribers list|export|unsubscribe|delete|prune
 </code></pre>
-<p>A run or a <code>notify send</code> that finds no confirmed address in a language reports a warning (the
-run report lists it under <code>warnings:</code>) instead of a silent success.</p>
+<p>Each address gets one language; adding it again with another <code>--lang</code> switches it. A run or a
+<code>notify send</code> whose email channel finds no confirmed address in any of its languages reports a
+warning (the run report lists it under <code>warnings:</code>) instead of a silent success. A language with
+nobody while another has subscribers is only an info line in the log.</p>
 <p>See <a href="/docs/privacy/"><code>docs/privacy.md</code></a> for consent, unsubscribe and retention rules.</p>
 <p>The email is a responsive HTML page in the Herald look (serif type on paper, one warm accent)
 that reads well in Gmail, Outlook and Apple Mail, light or dark, with a plain-text alternative

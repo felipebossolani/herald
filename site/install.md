@@ -250,8 +250,11 @@ languages, then add it; the user consents for their own address, hence `--confir
 ./herald subscribers add you@example.com --lang en --confirmed
 ```
 
-Replace `you@example.com` and `en`. One address gets one language. Other people should subscribe
-themselves through the confirmation email (https://herald.day/docs/channels/#email-subscribers).
+Replace `you@example.com` and `en`. One address gets one language: adding it again with another
+`--lang` switches it. With several languages, tell the user that the others reach nobody by email
+unless another address subscribes in them; Herald notes that (`-> nobody:`) without treating it
+as an error. Other people should subscribe themselves through the confirmation email
+(https://herald.day/docs/channels/#email-subscribers).
 
 **Docker path: services on this machine.** Inside the container, `localhost` and `127.0.0.1` are
 the Herald container itself, not this machine. A service running here (an SMTP relay, a
@@ -350,8 +353,10 @@ For each enabled channel, print what it would send, without sending:
 
 Replace `telegram` with each channel. It prints the requests with secrets redacted and ends with
 `-> ok: N requests built, not sent` (exit 0), or with `-> failed:` and the setting that is missing
-(exit 1), the same check a real send makes. Don't paste the output; tell the user it worked, or
-fix the error it names.
+(exit 1), the same check a real send makes. Its recipients are placeholders
+(`reader.<lang>@example.com`, as its second line says), so for email it checks the settings, not
+the subscribers: `./herald subscribers list` shows those. Don't paste the output; tell the user it
+worked, or fix the error it names.
 
 Then build a briefing with no AI at all (untranslated feed text, see step 3). It fetches and
 ranks every source (about 4 minutes for a few hundred sources on 2 vCPUs, with a progress line at
@@ -382,9 +387,10 @@ Send the bundled sample briefing to each channel, to prove it arrives (no AI cos
 ./herald notify send --sample --channel telegram
 ```
 
-`-> ok:` means delivered; ask the user to confirm it arrived. For email, `-> warning:` (exit 1)
-means no confirmed subscriber in that language: the recipient from step 6 is missing or has
-another `--lang`.
+`-> ok:` means delivered; ask the user to confirm it arrived. For email, `-> nobody:` on one
+language is expected when the user's address reads another (one language per address; exit 0).
+`-> warning: email reaches nobody` (exit 1) means no confirmed subscriber in any language: the
+recipient from step 6 is missing.
 
 Then the first real run. It uses the AI provider (with an API key, usually under US$ 1; with a
 subscription, it counts against the plan), takes a few minutes, delivers to every enabled
@@ -512,7 +518,10 @@ In their language, briefly:
 - **Change channels, languages or time zone:** `./herald config set channels telegram slack`
   (the full list; the others go off), `./herald config set languages en es` or
   `./herald config set timezone Europe/Lisbon`. A new channel's keys go in `.env`; test it with
-  `./herald notify preview --sample --channel <type>`.
+  `./herald notify preview --sample --channel <type>`. When the languages change with email on,
+  explain that each address gets one language, so a new language reaches nobody by email until
+  an address subscribes in it; ask which language the user wants for their own address (adding
+  it again with another `--lang` switches it) and offer another address for the other.
 - **Email recipients:** `./herald subscribers add <address> --lang <language> --confirmed`,
   `./herald subscribers list`, `./herald subscribers unsubscribe <address>`.
 - **Past runs:** `./herald runs` (dry runs are marked). Docs: https://herald.day/docs/

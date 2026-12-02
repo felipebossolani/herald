@@ -67,8 +67,10 @@ briefing is written in all six output languages, so every channel `languages` se
 something to show.
 
 `herald notify send` takes the same options and delivers for real, printing only the outcome of
-each delivery (exit code 1 when one fails, or reaches nobody: `-> warning: no active pt-BR
-subscribers` means the email list has no confirmed address in that language yet). With `--sample` it sends the sample briefing but never
+each delivery (exit code 1 when one fails, or when a channel reaches nobody in any of its
+languages: `-> warning: email reaches nobody in any of its languages`). A language with no
+confirmed address while another has some prints `-> nobody: no active en subscribers` and is not
+an error: an address gets one language. With `--sample` it sends the sample briefing but never
 sample subscribers: recipients come from your store, so use a throwaway `--data-dir` for a test.
 The per-channel steps for a release are in [`docs/release-checklist.md`](release-checklist.md).
 
@@ -439,8 +441,10 @@ uv run herald subscribers confirm <token>       # usually triggered by the confi
 uv run herald subscribers list|export|unsubscribe|delete|prune
 ```
 
-A run or a `notify send` that finds no confirmed address in a language reports a warning (the
-run report lists it under `warnings:`) instead of a silent success.
+Each address gets one language; adding it again with another `--lang` switches it. A run or a
+`notify send` whose email channel finds no confirmed address in any of its languages reports a
+warning (the run report lists it under `warnings:`) instead of a silent success. A language with
+nobody while another has subscribers is only an info line in the log.
 
 See [`docs/privacy.md`](privacy.md) for consent, unsubscribe and retention rules.
 

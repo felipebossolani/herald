@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import os
 import re
 import secrets
 import smtplib
@@ -269,9 +270,11 @@ class EmailNotifier(Notifier):
         self.check()
         recipients = self.ctx.store.active_subscribers(briefing.lang)
         if not recipients:
-            lang = briefing.lang
-            hint = f"herald subscribers add <address> --lang {lang} --confirmed"
-            return DeliveryResult(self.type, True, f"no active {lang} subscribers ({hint})", 0)
+            lang, herald = briefing.lang, os.environ.get("HERALD_COMMAND") or "herald"
+            # one address gets one language: adding an existing one again switches it
+            hint = f"{herald} subscribers add <address> --lang {lang} --confirmed"
+            detail = f"no active {lang} subscribers ({hint}; an address gets one language)"
+            return DeliveryResult(self.type, True, detail, 0)
         messages = [self.build(briefing, email, token) for email, token in recipients]
         if self.transport == "resend":
             outcomes = await self._resend_all(messages, self.ctx.http.client)

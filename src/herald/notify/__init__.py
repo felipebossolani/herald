@@ -43,6 +43,14 @@ class DeliveryResult:
         return self.ok and self.count == 0
 
 
+def reached_nobody(results: list[DeliveryResult]) -> bool:
+    """A channel that worked but reached no one in any of its languages: a warning. A language
+    with nobody while another reaches people is only a note: an email address gets one
+    language, so a second language often has no subscriber on purpose."""
+    worked = [r for r in results if r.ok]
+    return bool(worked) and all(r.empty for r in worked)
+
+
 class Notifier:
     type: ClassVar[str]
 
@@ -97,6 +105,7 @@ async def deliver_all(ctx: RunContext, day: date, result: RunResult) -> list[Del
             continue
         notifier = cls(conf, ctx)
         delivered.setdefault(cls.type, 0)
+        results: list[tuple[str, DeliveryResult]] = []
         for lang in notifier.languages:
             if lang not in result.markdown:
                 continue
@@ -110,10 +119,16 @@ async def deliver_all(ctx: RunContext, day: date, result: RunResult) -> list[Del
             if not res.ok:
                 log.warning("delivery %s/%s failed: %s", cls.type, lang, res.detail)
                 ctx.stats.failures.append(f"deliver {cls.type}/{lang}: {res.detail}"[:300])
-            elif res.empty:
-                log.warning("delivery %s/%s reached nobody: %s", cls.type, lang, res.detail)
-                ctx.stats.warnings.append(f"deliver {cls.type}/{lang}: {res.detail}"[:300])
+            results.append((lang, res))
             out.append(res)
+        empty = [(lang, r) for lang, r in results if r.empty]
+        if empty and reached_nobody([r for _, r in results]):
+            detail = "; ".join(r.detail for _, r in empty)
+            log.warning("delivery %s reached nobody: %s", cls.type, detail)
+            ctx.stats.warnings.append(f"deliver {cls.type}: reached nobody: {detail}"[:300])
+        else:
+            for lang, r in empty:
+                log.info("delivery %s/%s reached nobody: %s", cls.type, lang, r.detail)
     return out
 
 

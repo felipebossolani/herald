@@ -300,8 +300,15 @@ def notify_command(cfg, args) -> int:
     except ValueError as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
-    # a failed channel, or one that reached nobody (no subscribers yet), is an error to scripts
-    return 0 if all(r.ok and not r.empty for r in recorder.results) else 1
+    from .notify import reached_nobody
+
+    # a failed channel, or one that reaches nobody in any of its languages (no subscribers
+    # yet), is an error to scripts; a language nobody subscribed to while others have is not
+    channels: dict[str, list] = {}
+    for r in recorder.results:
+        channels.setdefault(r.notifier, []).append(r)
+    failed = any(not r.ok for r in recorder.results)
+    return 1 if failed or any(map(reached_nobody, channels.values())) else 0
 
 
 def sources_command(cfg, args) -> int:

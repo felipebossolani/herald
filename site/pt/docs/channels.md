@@ -68,8 +68,10 @@ daquele dia e uma cópia somente leitura dos seus assinantes; nada é gravado. `
 de canal tem algo para mostrar.
 
 `herald notify send` aceita as mesmas opções e entrega de verdade, mostrando só o resultado de cada
-entrega (código de saída 1 quando alguma falha ou não chega a ninguém: `-> warning: no active pt-BR
-subscribers` quer dizer que a lista de email ainda não tem endereço confirmado nesse idioma). Com `--sample`, ele envia o briefing de exemplo,
+entrega (código de saída 1 quando alguma falha, ou quando um canal não chega a ninguém em nenhum
+dos seus idiomas: `-> warning: email reaches nobody in any of its languages`). Um idioma sem
+endereço confirmado enquanto outro tem algum mostra `-> nobody: no active en subscribers` e não é
+erro: cada endereço recebe um idioma. Com `--sample`, ele envia o briefing de exemplo,
 mas nunca os assinantes de exemplo: os destinatários vêm do seu banco, então use um `--data-dir`
 descartável num teste. Os passos de cada canal no lançamento de uma versão estão em
 [`docs/release-checklist.md`](release-checklist.md).
@@ -448,8 +450,10 @@ uv run herald subscribers confirm <token>       # usually triggered by the confi
 uv run herald subscribers list|export|unsubscribe|delete|prune
 ```
 
-Uma execução ou um `notify send` que não encontra endereço confirmado num idioma avisa (o relatório
-da execução lista o aviso em `warnings:`) em vez de dar sucesso calado.
+Cada endereço recebe um idioma; adicioná-lo de novo com outro `--lang` troca o idioma dele. Uma
+execução ou um `notify send` cujo canal de email não encontra endereço confirmado em nenhum dos
+seus idiomas avisa (o relatório da execução lista o aviso em `warnings:`) em vez de dar sucesso
+calado. Um idioma sem ninguém enquanto outro tem assinantes vira só uma linha de info no log.
 
 Veja [`docs/privacy.md`](privacy.md) para as regras de consentimento, descadastro e retenção.
 

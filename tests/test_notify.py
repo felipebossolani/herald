@@ -154,7 +154,34 @@ async def test_Should_WarnInTheRunReport_When_EmailReachesNoSubscriber(tmp_path)
 
     assert [r.ok for r in results] == [True] and not ctx.stats.failures
     report = format_report(ctx.stats)
-    assert "warnings:\n  - deliver email/pt-BR: no active pt-BR subscribers" in report
+    assert "warnings:\n  - deliver email: reached nobody: no active pt-BR subscribers" in report
+
+
+async def test_Should_OnlyNoteTheLanguage_When_EmailReachesSomeoneInAnother(
+    tmp_path, monkeypatch, caplog
+):
+    """An address gets one language, so an owner reading pt-BR leaves `en` with nobody on
+    purpose: that is an info line, not a warning on every run (#185)."""
+    from herald.notify import deliver_all
+    from herald.pipeline.report import format_report
+    from herald.pipeline.run import RunResult
+
+    monkeypatch.setenv("HERALD_COMMAND", "./herald")
+    conf = {**EMAIL_CONF, "type": "email", "enabled": True, "languages": ["pt-BR", "en"]}
+    ctx = make_ctx(tmp_path, notifiers=[conf])
+    ctx.store.add_subscriber("a@example.com", "pt-BR", "test", confirmed=True)
+    monkeypatch.setattr(EmailNotifier, "connect", staticmethod(lambda conf: FakeSMTP()))
+    caplog.set_level("INFO", logger="herald.notify")
+
+    results = await deliver_all(
+        ctx, date(2026, 11, 30), RunResult(ctx.stats, markdown={"pt-BR": MD, "en": MD})
+    )
+
+    assert [(r.ok, r.count) for r in results] == [(True, 1), (True, 0)]
+    assert not ctx.stats.warnings and "warnings:" not in format_report(ctx.stats)
+    notes = [r for r in caplog.records if "reached nobody" in r.getMessage()]
+    assert [r.levelname for r in notes] == ["INFO"]
+    assert "./herald subscribers add <address> --lang en" in notes[0].getMessage()
 
 
 async def test_Should_SummarizeDeliveriesPerChannel_When_ARunDelivers(tmp_path, monkeypatch):
