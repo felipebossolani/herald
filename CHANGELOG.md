@@ -5,6 +5,18 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.10-beta] - 2026-12-02
+
+Patch beta from the fourth blind install: every-day schedules run, email language changes are
+explained and warned, dry runs keep their own file, and ONNX Runtime's telemetry is turned off.
+
+### Security
+- ONNX Runtime, under the local embedding model, ships Microsoft's telemetry and wrote a
+  persistent device id to `~/.cache/Microsoft/DeveloperTools/.onnxruntime/` on every run. Herald
+  now sets `ORT_DISABLE_TELEMETRY=1` before loading it (a value you set is kept), and nothing is
+  written there; the privacy guide says so, and the agent runbook's uninstall removes that folder
+  (#185).
+
 ### Changed
 - Email reach: an address gets one language, so a language with no subscriber while another has
   some is now an info line, not a warning on every run, and `notify send` exits 0 for it. The
@@ -31,13 +43,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - A failed source's warning and its `source errors:` entry in the run report keep only the first
   line of the error: httpx's second line ("For more information check: ...") leaked unindented
   into both and broke the report's list (#185).
-- ONNX Runtime, under the local embedding model, ships Microsoft's telemetry and wrote a
-  persistent device id to `~/.cache/Microsoft/DeveloperTools/.onnxruntime/` on every run. Herald
-  now sets `ORT_DISABLE_TELEMETRY=1` before loading it (a value you set is kept), and nothing is
-  written there; the privacy guide says so. The agent runbook's uninstall leaves the folder
-  first (`cd ~`), removes `~/.cache/huggingface` and that folder, removes the shell-profile line
-  before the uv binary (the other order broke every login shell), and removes uv's receipt and
-  fish snippet (#185).
+- The agent runbook's uninstall leaves the install folder first (`cd ~`), removes
+  `~/.cache/huggingface`, removes the shell-profile line before the uv binary (the other order
+  broke every login shell), and removes uv's receipt and fish snippet (#185).
 - The agent runbook's update section uses `~/.local/bin/uv` when `uv` is not on the shell's
   `PATH`, as step 4b does: an agent's shell often misses the line uv's installer added (#185).
 - A dry run writes its briefing to `data/briefings/<date>.<lang>.dry-run.md`: on the same day it
@@ -572,7 +580,8 @@ job on your own machine.
   workflow for API-key providers, cron recipe for subscription providers.
 - READMEs in English and Brazilian Portuguese.
 
-[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.3.9-beta...HEAD
+[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.3.10-beta...HEAD
+[0.3.10-beta]: https://github.com/felipebossolani/herald/compare/v0.3.9-beta...v0.3.10-beta
 [0.3.9-beta]: https://github.com/felipebossolani/herald/compare/v0.3.8-beta...v0.3.9-beta
 [0.3.8-beta]: https://github.com/felipebossolani/herald/compare/v0.3.7-beta...v0.3.8-beta
 [0.3.7-beta]: https://github.com/felipebossolani/herald/compare/v0.3.6-beta...v0.3.7-beta
