@@ -5,6 +5,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.9-beta] - 2026-12-02
+
+Patch beta from the third blind install: agent runbook round 2, embedding threads capped when the
+CPU limit is hidden, and quieter, cleaner sources on a fresh install.
+
 ### Added
 - `embeddings.threads` sets the CPU threads of the local embedding model, and the
   `embeddings: loading` log line says how many it uses and why: the CPU quota, the CPU affinity,
@@ -528,7 +533,8 @@ job on your own machine.
   workflow for API-key providers, cron recipe for subscription providers.
 - READMEs in English and Brazilian Portuguese.
 
-[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.3.8-beta...HEAD
+[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.3.9-beta...HEAD
+[0.3.9-beta]: https://github.com/felipebossolani/herald/compare/v0.3.8-beta...v0.3.9-beta
 [0.3.8-beta]: https://github.com/felipebossolani/herald/compare/v0.3.7-beta...v0.3.8-beta
 [0.3.7-beta]: https://github.com/felipebossolani/herald/compare/v0.3.6-beta...v0.3.7-beta
 [0.3.6-beta]: https://github.com/felipebossolani/herald/compare/v0.3.5-beta...v0.3.6-beta
