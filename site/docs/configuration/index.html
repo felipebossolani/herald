@@ -516,6 +516,9 @@ Brazilian Portuguese and English; six languages are supported:</p>
 <pre><code class="language-json">&quot;output&quot;: { &quot;languages&quot;: [&quot;pt-BR&quot;, &quot;en&quot;, &quot;es&quot;], &quot;primary&quot;: &quot;pt-BR&quot; }
 </code></pre>
 <ul>
+<li><code>herald config set languages pt-BR en es</code> writes both keys (the first code is <code>primary</code>) and
+gives every channel in <code>notifiers</code> the same <code>languages</code>; to send a channel fewer, edit its
+<code>languages</code> afterwards. Codes are checked before anything is saved.</li>
 <li>Unknown codes are rejected when the config loads, in <code>output.languages</code> and in every
 notifier's <code>languages</code>.</li>
 <li><code>primary</code> is the language of a notifier without <code>languages</code> and the bot's fallback. Left out,
@@ -546,7 +549,7 @@ bot replies are translated in <code>src/herald/i18n.py</code>; category names ar
 <tbody>
 <tr>
 <td><code>window_hours</code>, <code>timezone</code>, <code>schedule</code></td>
-<td>Time window, local time, skipping B3/NYSE holidays</td>
+<td>Time window, local time (an IANA name; <code>herald config set timezone Europe/Lisbon</code> checks and saves it), skipping B3/NYSE holidays</td>
 </tr>
 <tr>
 <td><code>sources</code></td>
@@ -590,7 +593,7 @@ bot replies are translated in <code>src/herald/i18n.py</code>; category names ar
 </tr>
 <tr>
 <td><code>notifiers</code></td>
-<td>Delivery channels</td>
+<td>Delivery channels (<a href="/docs/channels/">Channels</a>); <code>herald config set channels telegram slack</code> turns those types on and every other one off</td>
 </tr>
 </tbody>
 </table>

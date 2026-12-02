@@ -104,8 +104,12 @@ def test_Should_RefuseEmptySelection_When_RemovingEverything(workdir, capsys):
 
 @pytest.mark.parametrize(
     "argv",
-    [["init", "--provider", "none", "--categories", "br"], ["categories", "add", "sports"]],
-    ids=["init", "categories"],
+    [
+        ["init", "--provider", "none", "--categories", "br"],
+        ["categories", "add", "sports"],
+        ["config", "set", "timezone", "UTC"],
+    ],
+    ids=["init", "categories", "config"],
 )
 def test_Should_NameTheFileAndTheUserFlag_When_ConfigIsNotWritable(
     workdir, capsys, monkeypatch, argv
@@ -157,3 +161,66 @@ def test_Should_NameProfilesDir_When_CategoriesFolderIsEmpty(no_profiles, capsys
     err = capsys.readouterr().err
     assert f"{no_profiles / 'profiles'} has no category profiles" in err
     assert "`profiles.dir`" in err
+
+
+def _raw(path: Path) -> dict:
+    return json.loads(path.read_text())
+
+
+def test_Should_SetLanguagesChannelsAndTimezone_When_UsingConfigSet(workdir, capsys):
+    cfg_path = workdir / "config.json"
+    cfg = str(cfg_path)
+    main(["--config", cfg, "init", "--provider", "none", "--categories", "br"])
+    keys = list(_raw(cfg_path))
+
+    assert main(["--config", cfg, "config", "set", "languages", "en", "PT-br,es"]) == 0
+    assert main(["--config", cfg, "config", "set", "channels", "telegram", "slack"]) == 0
+    assert main(["--config", cfg, "config", "set", "timezone", "Europe/Lisbon"]) == 0
+    out = capsys.readouterr().out
+    assert "languages: en, pt-BR, es (primary en" in out and "channels: telegram, slack" in out
+
+    raw = _raw(cfg_path)
+    assert raw["output"] == {"languages": ["en", "pt-BR", "es"], "primary": "en"}
+    assert raw["timezone"] == "Europe/Lisbon"
+    assert {n["type"] for n in raw["notifiers"] if n["enabled"]} == {"telegram", "slack"}
+    # a channel only delivers languages that are written, so every channel gets them all
+    assert all(n["languages"] == ["en", "pt-BR", "es"] for n in raw["notifiers"])
+    # the raw JSON is edited: placeholders and key order survive, and the config still loads
+    assert list(raw) == keys
+    assert raw["notifiers"][0]["bot_token"] == "${TELEGRAM_BOT_TOKEN}"
+    assert "${HERALD_AI_PROVIDER:-anthropic}" in cfg_path.read_text()
+    loaded = load_config(cfg_path)
+    assert loaded.timezone == "Europe/Lisbon" and loaded.output.primary == "en"
+
+    assert main(["--config", cfg, "config", "set", "channels", "none"]) == 0
+    assert not any(n["enabled"] for n in _raw(cfg_path)["notifiers"])
+
+
+@pytest.mark.parametrize(
+    ("key", "value", "message"),
+    [
+        ("languages", "klingon", "unknown language 'klingon'"),
+        ("channels", "fax", "unknown channel 'fax'"),
+        ("timezone", "Mars/Olympus_Mons", "unknown time zone 'Mars/Olympus_Mons'"),
+        ("timezone", "../../etc/passwd", "unknown time zone"),
+    ],
+)
+def test_Should_RefuseAndKeepTheConfig_When_ConfigSetValueIsUnknown(
+    workdir, capsys, key, value, message
+):
+    cfg_path = workdir / "config.json"
+    main(["--config", str(cfg_path), "init", "--provider", "none", "--categories", "br"])
+    before = cfg_path.read_text()
+    assert main(["--config", str(cfg_path), "config", "set", key, value]) == 2
+    assert message in capsys.readouterr().err
+    assert cfg_path.read_text() == before
+
+
+def test_Should_NameTheMissingBlock_When_ConfigHasNoNotifierOfThatType(workdir, capsys):
+    cfg_path = workdir / "config.json"
+    main(["--config", str(cfg_path), "init", "--provider", "none", "--categories", "br"])
+    raw = _raw(cfg_path)
+    raw["notifiers"] = [n for n in raw["notifiers"] if n["type"] != "teams"]
+    cfg_path.write_text(json.dumps(raw))
+    assert main(["--config", str(cfg_path), "config", "set", "channels", "teams"]) == 2
+    assert "no teams block in `notifiers`" in capsys.readouterr().err

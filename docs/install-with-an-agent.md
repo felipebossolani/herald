@@ -37,7 +37,7 @@ One question at a time, each with a suggested answer, in the language you write 
    clone with uv when your provider needs the host (`claude-code`, `codex`, `ollama`). It writes
    a small `herald` launcher there, so every command is `./herald ...`.
 3. Gets `config.json` and `.env` from Herald's examples, runs `herald init` with your provider
-   and categories, and turns on your channels in `config.json`.
+   and categories, and `herald config set` with your languages, channels and time zone.
 4. Tells you which keys to fill in `.env` and where to get each one, then checks that each is
    set without reading it.
 5. Checks the setup at no cost: `herald --version`, `herald notify preview --sample` for each

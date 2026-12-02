@@ -96,6 +96,20 @@ def build_parser() -> argparse.ArgumentParser:
     )
     cat.add_argument("--lang", default="pt-BR", choices=LANGUAGES)
 
+    conf = sub.add_parser(
+        "config", help="set the briefing languages, the channels or the time zone in config.json"
+    )
+    conf.add_argument("action", choices=["set"])
+    conf.add_argument("key", choices=["languages", "channels", "timezone"])
+    conf.add_argument(
+        "values",
+        nargs="+",
+        metavar="VALUE",
+        help="languages: codes, the first is the primary (pt-BR en es fr it de); "
+        "channels: notifier types to turn on, the rest go off (or none); "
+        "timezone: an IANA name such as America/Sao_Paulo",
+    )
+
     src = sub.add_parser("sources", help="add sources, validate the catalog and write the report")
     src.add_argument("action", choices=["add", "validate", "report", "health"])
     src.add_argument("urls", nargs="*", help="add: site or feed URLs")
@@ -293,7 +307,8 @@ def sources_command(cfg, args) -> int:
 
 
 COMMANDS = (
-    "run", "history", "runs", "sources", "subscribers", "bot", "notify", "init", "categories", "dev",
+    "run", "history", "runs", "sources", "subscribers", "bot", "notify", "init", "categories",
+    "config", "dev",
 )  # fmt: skip
 
 
@@ -324,14 +339,16 @@ def main(argv: list[str] | None = None) -> int:
             Path(args.out),
             sw_secret=args.standard_webhooks_secret,
         )
-    if args.command in ("init", "categories"):
+    if args.command in ("init", "categories", "config"):
         from pathlib import Path
 
-        from .onboarding import categories_command, init
+        from .onboarding import categories_command, config_command, init
 
         try:
             if args.command == "init":
                 return init(Path(args.config), categories=args.categories, provider=args.provider)
+            if args.command == "config":
+                return config_command(Path(args.config), args.key, args.values)
             return categories_command(Path(args.config), args.action, args.values, args.lang)
         except PermissionError as e:  # a mounted config.json or .env owned by another uid
             print(

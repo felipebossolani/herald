@@ -14,6 +14,12 @@ and the project uses [Semantic Versioning](https://semver.org/).
   first real run or send. The guide is in `docs/install-with-an-agent.md`, the get-started page
   and the READMEs show the prompt, and `/llms.txt` points agents to the runbook and the docs. A
   test parses every `herald` command in the runbook with the real CLI (#160).
+- `herald config set languages|channels|timezone VALUE...` sets the briefing languages
+  (`output.languages`, the first one `output.primary`, and the same `languages` on every
+  channel), the channels that are on (the listed `notifiers` types; the others go off, `none`
+  turns all off) and the time zone (an IANA name). Values are checked before anything is saved,
+  and the raw JSON is edited like `herald categories` does, so `${VAR}` references and key order
+  survive. The agent runbook uses it instead of hand-editing `config.json` (#164).
 
 ### Fixed
 - The Docker image runs as any uid, so `docker run --user "$(id -u):$(id -g)"` keeps a mounted

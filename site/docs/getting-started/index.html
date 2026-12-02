@@ -214,14 +214,14 @@ herald             # real run: delivers to the enabled channels and records hist
 <ul>
 <li><code>config.json</code> and <code>.env</code> must exist before Docker mounts them (otherwise Docker creates
 directories in their place), which is what the two <code>cat</code> lines are for. They are mounted
-read-write, so <code>herald init</code> and <code>herald categories</code> can save your choices.</li>
+read-write, so <code>herald init</code>, <code>herald categories</code> and <code>herald config</code> can save your choices.</li>
 <li>Mount the config at <code>/app/config.json</code>. Relative paths in it, such as <code>profiles.dir</code> and
 <code>sources.catalog</code>, start at the config file's folder, so a config mounted elsewhere does not
 find the shipped categories (<code>herald init</code> then names the folder it looked in).</li>
 <li><code>--user &quot;$(id -u):$(id -g)&quot;</code> runs the container as you, so it can save <code>config.json</code> and
 <code>data/</code> stays yours. The image runs as any uid; without <code>--user</code> it runs as uid 1000, and when
-that user can't write a mounted file, <code>herald init</code> and <code>herald categories</code> stop with an error
-naming the file.</li>
+that user can't write a mounted file, <code>herald init</code>, <code>herald categories</code> and <code>herald config</code>
+stop with an error naming the file.</li>
 <li>History, briefings, run reports and the embedding model live in <code>data/</code>.</li>
 <li>The image works with API-key providers only; <code>claude-code</code> and <code>codex</code> need the host, where
 the CLI is signed in (see <a href="/docs/providers/#using-a-claude-or-chatgpt-subscription-claude-code-codex">providers</a>).</li>
@@ -245,12 +245,20 @@ uv run herald                    # real run: delivers to enabled channels and re
 </ul>
 <p>For scripts, pass both as flags: <code>herald init --provider anthropic --categories br eu-politics sports</code>.
 The providers and their keys are in <a href="/docs/providers/">AI providers</a>.</p>
+<p>The briefing languages, the channels and the time zone are one command each:</p>
+<pre><code class="language-bash">herald config set languages en pt-BR         # written in both; the first is the primary
+herald config set channels telegram slack    # these channels on, every other one off
+herald config set timezone Europe/Lisbon     # an IANA name; it sets the briefing's date
+</code></pre>
+<p>Every channel gets all the languages (<a href="/docs/configuration/#output-languages">Output languages</a>),
+and a channel's keys go in <code>.env</code> (<a href="/docs/channels/">Channels</a>).</p>
 <p><strong>Zero-cost smoke test</strong>, with no keys at all: <code>HERALD_AI_PROVIDER=none uv run herald --dry-run</code>.
 Pre-filter relevance becomes the score and entries use the feed text.</p>
 <h2 id="day-to-day"><a class="anchor" href="#day-to-day">Day to day</a></h2>
 <pre><code>herald [--config config.json] [--data-dir DIR] [--log-level INFO] run [--hours 24] [--profile ID ...] [--dry-run]
 herald init [--provider NAME] [--categories ID ...]          # onboarding
 herald categories list|set|add|remove [ID ...]               # the categories you follow
+herald config set languages|channels|timezone VALUE ...      # briefing languages, channels on, time zone
 herald --hours 6                                             # catch up on the last 6 hours
 herald --version                                             # the installed version
 herald history &quot;Copom&quot; [--days 30] [--profile br-economy]   # search past briefings, any language

@@ -1,7 +1,8 @@
-"""Onboarding and category management: which profiles (categories) a deployment follows.
+"""Onboarding and config edits: categories, languages, channels and time zone.
 
-Choices are written to `profiles.enabled` in config.json; the AI provider goes to `.env`.
-The raw JSON is edited (not the interpolated config), so ${VAR} placeholders survive.
+Choices are written to config.json (`profiles.enabled`, `output`, `notifiers[].enabled`,
+`timezone`); the AI provider goes to `.env`. The raw JSON is edited (not the interpolated
+config), so ${VAR} placeholders and key order survive.
 """
 
 from __future__ import annotations
@@ -11,10 +12,11 @@ import re
 import shutil
 from collections.abc import Callable
 from pathlib import Path
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from .catalog import load_catalog, select_sources
-from .config import Config, load_config
-from .i18n import REGIONS
+from .config import Config, check_languages, load_config
+from .i18n import LANGUAGES, REGIONS
 from .profiles import Profile, parse_profile
 
 # Shortcuts accepted wherever category ids are: a region selects all its categories.
@@ -189,6 +191,65 @@ def init(
     say(f"categories ({len(ids)}): {', '.join(ids)}")
     say(f"sources to fetch: {source_count(config_path)}")
     say("next: fill in the provider key in .env (if any), then `herald --dry-run`")
+    return 0
+
+
+CONFIG_KEYS = ("languages", "channels", "timezone")
+
+
+def config_command(config_path: Path, key: str, values: list[str]) -> int:
+    """`herald config set KEY VALUE...`: the briefing languages, the enabled channels or the
+    time zone. Values are checked before anything is written."""
+    if not config_path.exists():
+        raise ValueError(f"{config_path} not found: run `herald init` first")
+    raw = read_config(config_path)
+    tokens = [t for v in values for t in re.split(r"[,\s]+", v.strip()) if t]
+    if not tokens:
+        raise ValueError(f"give a value for {key}")
+    if key == "languages":
+        by_lower = {code.lower(): code for code in LANGUAGES}
+        langs = list(dict.fromkeys(by_lower.get(t.lower(), t) for t in tokens))
+        check_languages(langs, "languages")
+        output = raw.setdefault("output", {})
+        output["languages"], output["primary"] = langs, langs[0]
+        for conf in raw.get("notifiers", []):  # a channel skips a language that isn't written
+            conf["languages"] = langs
+        done = f"languages: {', '.join(langs)} (primary {langs[0]}, on every channel)"
+    elif key == "channels":
+        from .notify import NOTIFIERS, _load_plugins
+
+        _load_plugins()
+        wanted = list(dict.fromkeys(t.lower() for t in tokens))
+        wanted = [] if wanted == ["none"] else wanted
+        unknown = [t for t in wanted if t not in NOTIFIERS]
+        if unknown:
+            raise ValueError(
+                f"unknown channel {', '.join(map(repr, unknown))}; "
+                f"choose from {', '.join(sorted(NOTIFIERS))}, or none"
+            )
+        notifiers = raw.get("notifiers", [])
+        absent = [t for t in wanted if not any(n.get("type") == t for n in notifiers)]
+        if absent:
+            raise ValueError(
+                f"{config_path} has no {', '.join(absent)} block in `notifiers`; "
+                "copy it from config.example.json"
+            )
+        for conf in notifiers:
+            conf["enabled"] = conf.get("type") in wanted
+        done = f"channels: {', '.join(wanted) or 'none'}"
+    else:
+        zone = " ".join(tokens)
+        try:
+            ZoneInfo(zone)
+        except (ZoneInfoNotFoundError, ValueError):
+            raise ValueError(
+                f"unknown time zone {zone!r}; use an IANA name such as America/Sao_Paulo "
+                "or Europe/Lisbon"
+            ) from None
+        raw["timezone"] = zone
+        done = f"timezone: {zone}"
+    write_config(config_path, raw)
+    print(done)
     return 0
 
 
