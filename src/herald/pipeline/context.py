@@ -57,6 +57,8 @@ class RunContext:
         todo = [i for i in items if i.id not in self.vectors]
         if not todo:
             return
-        vecs = self.embedder.embed([text_fn(i) for i in todo])
-        for item, vec in zip(todo, vecs, strict=True):
-            self.vectors[item.id] = vec
+        texts = [text_fn(i) for i in todo]
+        unique = list(dict.fromkeys(texts))  # syndicated copies share their text
+        by_text = dict(zip(unique, self.embedder.embed(unique), strict=True))
+        for item, text in zip(todo, texts, strict=True):
+            self.vectors[item.id] = by_text[text]
