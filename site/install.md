@@ -173,8 +173,8 @@ fintech and crypto, macro), `topics` (science, health, climate and energy, cultu
 `sports`, or `all`. Recommend the user's region plus `global`, such as `br global` or
 `us global`; fewer categories make a faster, cheaper run. The groups `br`, `latam`, `us`, `eu`
 and `oceania` include that region's sports category (such as `br-sports`): say so, and if the
-user doesn't want it, remove it after init with `./herald categories remove br-sports`. For the full list of 40, with names in
-the primary language (`pt-BR`, `en`, `es`, `fr`, `it` or `de`):
+user doesn't want it, remove it after init with `./herald categories remove br-sports`. For the
+full list of 40, with names in the primary language (`pt-BR`, `en`, `es`, `fr`, `it` or `de`):
 
 ```bash
 ./herald categories list --lang en
@@ -253,6 +253,7 @@ accepts any signature and saves each event as a file in `data/sink/`. On the uv 
 background:
 
 ```bash
+mkdir -p data
 nohup ./herald dev sink --port 8787 --out data/sink > data/sink.log 2>&1 &
 ```
 
@@ -338,8 +339,8 @@ Replace `telegram` with each channel. It prints the requests with secrets redact
 fix the error it names.
 
 Then build a briefing with no AI at all (untranslated feed text, see step 3). It fetches every
-source (a few minutes; the first run
-also downloads the embedding model into `data/models/`), sends nothing and costs nothing:
+source (a few minutes; the first run also downloads the embedding model into `data/models/`),
+sends nothing and costs nothing:
 
 ```bash
 HERALD_AI_PROVIDER=none ./herald --dry-run
@@ -361,8 +362,9 @@ Send the bundled sample briefing to each channel, to prove it arrives (no AI cos
 ./herald notify send --sample --channel telegram
 ```
 
-`-> ok:` means delivered; ask the user to confirm it arrived. `-> warning: no active ...
-subscribers` (exit 1) means the email recipient from step 6 is missing or in another language.
+`-> ok:` means delivered; ask the user to confirm it arrived. For email, `-> warning:` (exit 1)
+means no confirmed subscriber in that language: the recipient from step 6 is missing or has
+another `--lang`.
 
 Then the first real run. It uses the AI provider (with an API key, usually under US$ 1; with a
 subscription, it counts against the plan), takes a few minutes, delivers to every enabled
@@ -516,7 +518,9 @@ rm -f ~/.local/bin/uv ~/.local/bin/uvx ~/.local/bin/env ~/.local/bin/env.fish
 
 Then, with your file-editing tool, delete the line the uv installer added to the shell
 profiles (`. "$HOME/.local/bin/env"` in `~/.profile`, `~/.bashrc`, `~/.zshrc`, or the fish
-config), and nothing else. On GitHub Actions, turn the job off with
+config), and nothing else.
+
+On GitHub Actions, turn the job off with
 `gh variable set HERALD_DAILY --body false --repo OWNER/herald`, or let the user delete the fork.
 
 ## Troubleshooting
