@@ -48,7 +48,9 @@ clustering.
 Each stage has the signature `stage(ctx: RunContext, items) -> items` and
 appends its counters to `ctx.stats`. `RunContext` carries config, profiles,
 the HTTP client, the AI clients, the store and the time window. `pipeline.run()`
-is a straight sequence of calls; there is no DAG engine.
+is a straight sequence of calls; there is no DAG engine. Each stage logs its start and end with
+counts and duration, and the long ones (fetch, embedding, scoring, enrichment) log progress at
+least every 30 s (`progress.py`), so a run is never silent for long.
 
 ### 1.1 Time window
 
@@ -126,12 +128,17 @@ For each item, in order:
    stratified per profile so no profile starves.
 
 Embeddings: `fastembed` with a small multilingual model
-(`paraphrase-multilingual-MiniLM-L12-v2`, CPU, ~120 MB, 50+ languages) by default,
+(`paraphrase-multilingual-MiniLM-L12-v2`, CPU, ~235 MB download, 50+ languages) by default,
 or an OpenAI-compatible `/embeddings` endpoint. If embeddings are disabled the
 pre-filter falls back to keyword + tier only; then an item in a language its
 profile's keywords do not cover only passes on a fixed `route` or a keyword that
 survives translation (names, tickers, acronyms). Profile description embeddings
-are computed once per run.
+are computed once per run. Embedding every item is most of a no-AI run's CPU time. When the
+process may use fewer CPUs than the host has (its affinity, or a container's cgroup CPU quota),
+ONNX Runtime gets that many threads instead of one per host core: more threads than CPUs wait on
+each other and run several times slower. Texts go in batches of 8 of similar length, and a text
+shared by several items is embedded once. About 40 items a second on 2 vCPUs, ~0.8 GB peak
+memory (the tokenizer and the model take ~650 MB of it).
 
 ### 1.6 Cluster
 

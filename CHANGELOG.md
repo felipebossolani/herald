@@ -5,6 +5,24 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- The log shows progress: each stage logs its start and its end with counts and duration
+  (`fetch: 316 sources` … `fetch: 6,943 items in 55.0s`), and fetch, embedding, scoring and
+  enrichment log `done/total` at least every 30 seconds, so a long run no longer looks hung
+  (#170).
+
+### Fixed
+- A no-AI run over a few hundred sources (316 sources, ~6,900 items) takes 4 minutes on 2 vCPUs
+  instead of 31, uses 5 CPU-minutes instead of 58, and peaks at 0.8 GB of memory instead of
+  1.2 GB. Embedding every item is almost all of that time: ONNX Runtime now gets only as many
+  threads as the process may use (in a `docker --cpus 2` container it started one per host core,
+  and they spent most of the run waiting on each other), texts go in batches of 8 of similar
+  length instead of 64 mixed ones, and a text shared by syndicated copies is embedded once. A
+  replayed fetch gives the same candidates, stories and selection. Getting started and
+  Scheduling state the time and memory to expect (#170).
+- The Hugging Face Hub's "set a HF_TOKEN" hint no longer appears when the embedding model
+  downloads: the model is public and needs no token (#170).
+
 ## [0.3.7-beta] - 2026-12-02
 
 Patch beta: fixes from two blind installs of the agent runbook: email setup, DST-safe scheduling

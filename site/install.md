@@ -338,8 +338,9 @@ Replace `telegram` with each channel. It prints the requests with secrets redact
 (exit 1), the same check a real send makes. Don't paste the output; tell the user it worked, or
 fix the error it names.
 
-Then build a briefing with no AI at all (untranslated feed text, see step 3). It fetches every
-source (a few minutes; the first run also downloads the embedding model into `data/models/`),
+Then build a briefing with no AI at all (untranslated feed text, see step 3). It fetches and
+ranks every source (about 4 minutes for a few hundred sources on 2 vCPUs, with a progress line at
+least every 30 seconds; the first run also downloads the embedding model into `data/models/`),
 sends nothing and costs nothing:
 
 ```bash
