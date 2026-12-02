@@ -567,7 +567,7 @@ bot replies are translated in <code>src/herald/i18n.py</code>; category names ar
 </tr>
 <tr>
 <td><code>prefilter</code>, <code>embeddings</code>, <code>cluster</code>, <code>routing</code></td>
-<td>The cheap relevance stage and clustering</td>
+<td>The cheap relevance stage and clustering; <code>embeddings.threads</code>, the CPU threads of the local model (default: the CPUs Herald may use, at most 4 when no container CPU limit is visible; the <code>embeddings: loading</code> log line says how many and why). Set it to the machine's CPUs when a limit is hidden, such as 2 on a 2-CPU LXC VPS or Docker inside a container, or higher on a big machine</td>
 </tr>
 <tr>
 <td><code>ai.scoring</code>, <code>ai.enrichment</code>, <code>ai.pricing</code></td>

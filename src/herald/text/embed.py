@@ -35,14 +35,16 @@ def _normalize(m: np.ndarray) -> np.ndarray:
 
 CGROUP = Path("/sys/fs/cgroup")
 
+# Threads when no CPU quota is visible. A limit on a parent cgroup (Docker inside a container,
+# many LXC/OpenVZ VPSes) can't be seen, and a thread per host core then runs several times
+# slower. 1,000 texts on a 12-core host (#179), seconds for 2/4/6/8/12 threads: 20.6/12.9/10.4/
+# 11.9/12.2 with every CPU, 20.7/27.3/35.5/52.7/87.2 under a 2-CPU limit; 4 stays close to the
+# best in both.
+MAX_THREADS = 4
 
-def cpu_budget(cgroup: Path = CGROUP) -> int:
-    """CPUs this process may use: its affinity, capped by a cgroup CPU quota (`docker --cpus`).
 
-    ONNX Runtime sizes its thread pool from the host's cores. In a 2-CPU container on a 12-core
-    host that is several threads per CPU; they wait on each other and the quota, and a run
-    takes several times longer."""
-    n = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count() or 1
+def cpu_quota(cgroup: Path = CGROUP) -> int | None:
+    """CPUs allowed by this process's cgroup CPU quota (`docker --cpus`), None when unlimited."""
     try:
         quota, period = (cgroup / "cpu.max").read_text().split()  # cgroup v2
     except (OSError, ValueError):
@@ -50,11 +52,29 @@ def cpu_budget(cgroup: Path = CGROUP) -> int:
             quota = (cgroup / "cpu" / "cpu.cfs_quota_us").read_text().strip()
             period = (cgroup / "cpu" / "cpu.cfs_period_us").read_text().strip()
         except OSError:
-            return n
+            return None
     try:
-        return n if quota in ("max", "-1") else min(n, max(1, math.ceil(int(quota) / int(period))))
+        return None if quota in ("max", "-1") else max(1, math.ceil(int(quota) / int(period)))
     except ValueError:
-        return n
+        return None
+
+
+def embed_threads(configured: int | None = None, cgroup: Path = CGROUP) -> tuple[int, str]:
+    """ONNX Runtime threads, and why: `embeddings.threads`, else the CPUs this process may use
+    (its affinity, capped by a visible cgroup quota), else at most MAX_THREADS.
+
+    ONNX Runtime's own default is a thread per host core. With fewer CPUs than that, the
+    threads wait on each other and the quota, and a run takes several times longer."""
+    if configured:
+        return configured, "embeddings.threads"
+    cpus = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count()
+    cpus = cpus or 1
+    quota = cpu_quota(cgroup)
+    if quota is not None:
+        return min(cpus, quota), "CPU quota" if quota < cpus else "CPU affinity"
+    if cpus <= MAX_THREADS:
+        return cpus, "CPU affinity"
+    return MAX_THREADS, f"no CPU quota visible, capped at {MAX_THREADS}"
 
 
 class _NoTokenHint(logging.Filter):
@@ -69,16 +89,15 @@ _NO_TOKEN_HINT = _NoTokenHint()
 
 
 class FastEmbedder:
-    def __init__(self, model: str, cache_dir: str | None = None) -> None:
+    def __init__(
+        self, model: str, cache_dir: str | None = None, threads: int | None = None
+    ) -> None:
         from fastembed import TextEmbedding  # optional dependency
 
         logging.getLogger("huggingface_hub.utils._http").addFilter(_NO_TOKEN_HINT)
-        # ONNX Runtime's default (a thread per physical core) holds unless the process may use
-        # fewer CPUs than the host has
-        budget = cpu_budget()
-        threads = budget if budget < (os.cpu_count() or budget) else None
-        log.info("embeddings: loading %s (%s threads)", model, threads or "default")
-        self._model = TextEmbedding(model_name=model, cache_dir=cache_dir, threads=threads)
+        n, why = embed_threads(threads)
+        log.info("embeddings: loading %s (%d threads: %s)", model, n, why)
+        self._model = TextEmbedding(model_name=model, cache_dir=cache_dir, threads=n)
 
     def embed(self, texts: list[str]) -> np.ndarray:
         if not texts:
@@ -119,7 +138,7 @@ def make_embedder(cfg: EmbeddingsConfig) -> Embedder | None:
         return None
     try:
         if cfg.provider == "fastembed":
-            return FastEmbedder(cfg.model, cfg.cache_dir)
+            return FastEmbedder(cfg.model, cfg.cache_dir, cfg.threads)
         return OpenAIEmbedder(cfg.model, cfg.base_url, cfg.api_key)
     except ImportError:
         log.warning("fastembed not installed (uv sync --extra embed); using keyword-only mode")

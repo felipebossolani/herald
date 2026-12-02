@@ -1,7 +1,8 @@
-"""The local embedder fits a small box (#170): ONNX Runtime gets only the CPUs the process may
-use, texts are batched by length and returned in input order, a text shared by several items is
-embedded once, and the HF Hub's HF_TOKEN hint is not shown. No network and no model:
-fastembed's model class is replaced by a fake that records how it is called."""
+"""The local embedder fits a small box (#170, #179): ONNX Runtime gets only the CPUs the process
+may use, and a few threads when no CPU limit is visible (or `embeddings.threads`); texts are
+batched by length and returned in input order, a text shared by several items is embedded once,
+and the HF Hub's HF_TOKEN hint is not shown. No network and no model: fastembed's model class is
+replaced by a fake that records how it is called, and the cgroup files and affinity are faked."""
 
 from __future__ import annotations
 
@@ -55,43 +56,82 @@ def test_Should_ReturnVectorsInInputOrder_When_BatchedByLength(fake_model):
     assert [t for b in batches for t in b] == sorted(texts, key=len)
 
 
-def test_Should_GiveOnnxRuntimeOnlyTheCpusTheProcessMayUse(fake_model, monkeypatch):
-    monkeypatch.setattr(os, "cpu_count", lambda: 12)
-    monkeypatch.setattr(embed, "cpu_budget", lambda: 2)
+def test_Should_GiveOnnxRuntimeTheDecidedThreads_And_LogWhy(fake_model, monkeypatch, caplog):
+    monkeypatch.setattr(embed, "embed_threads", lambda configured: (2, "CPU quota"))
+    caplog.set_level(logging.INFO, logger="herald.text.embed")
+
     embed.FastEmbedder("model")
+
     assert fake_model.last.threads == 2
+    assert "embeddings: loading model (2 threads: CPU quota)" in caplog.messages
 
 
-def test_Should_KeepOnnxRuntimeDefaultThreads_When_EveryCpuIsAvailable(fake_model, monkeypatch):
-    monkeypatch.setattr(os, "cpu_count", lambda: 12)
-    monkeypatch.setattr(embed, "cpu_budget", lambda: 12)
-    embed.FastEmbedder("model")
-    assert fake_model.last.threads is None
+def test_Should_PassTheConfiguredThreads_When_EmbeddingsThreadsIsSet(fake_model):
+    from herald.config import EmbeddingsConfig
+
+    embed.make_embedder(EmbeddingsConfig(threads=3))
+
+    assert fake_model.last.threads == 3
 
 
 @pytest.fixture
-def twelve_cores(monkeypatch):
-    monkeypatch.setattr(os, "sched_getaffinity", lambda pid: set(range(12)), raising=False)
+def cores(monkeypatch):
+    """Fake the CPUs the process may run on (its affinity mask)."""
+
+    def set_cores(n: int) -> None:
+        monkeypatch.setattr(os, "sched_getaffinity", lambda pid: set(range(n)), raising=False)
+
+    set_cores(12)
+    return set_cores
 
 
 @pytest.mark.parametrize(
-    ("cpu_max", "cpus"), [("200000 100000", 2), ("150000 100000", 2), ("max 100000", 12)]
+    ("cpu_max", "threads"), [("200000 100000", 2), ("150000 100000", 2), ("1600000 100000", 12)]
 )
-def test_Should_CapCpusAtTheContainerQuota_When_CgroupV2(tmp_path, twelve_cores, cpu_max, cpus):
+def test_Should_UseTheContainerQuota_When_CgroupV2HasOne(tmp_path, cores, cpu_max, threads):
     (tmp_path / "cpu.max").write_text(cpu_max + "\n")
-    assert embed.cpu_budget(tmp_path) == cpus
+    assert embed.embed_threads(cgroup=tmp_path)[0] == threads
 
 
-@pytest.mark.parametrize(("quota", "cpus"), [("100000", 1), ("-1", 12)])
-def test_Should_CapCpusAtTheContainerQuota_When_CgroupV1(tmp_path, twelve_cores, quota, cpus):
+@pytest.mark.parametrize(("quota", "threads"), [("100000", 1), ("800000", 8)])
+def test_Should_UseTheContainerQuota_When_CgroupV1HasOne(tmp_path, cores, quota, threads):
     (tmp_path / "cpu").mkdir()
     (tmp_path / "cpu" / "cpu.cfs_quota_us").write_text(quota + "\n")
     (tmp_path / "cpu" / "cpu.cfs_period_us").write_text("100000\n")
-    assert embed.cpu_budget(tmp_path) == cpus
+    assert embed.embed_threads(cgroup=tmp_path)[0] == threads
 
 
-def test_Should_UseEveryCpu_When_NoQuotaIsSet(tmp_path, twelve_cores):
-    assert embed.cpu_budget(tmp_path) == 12
+@pytest.mark.parametrize("cpu_max", ["max 100000", None])
+def test_Should_CapThreads_When_NoQuotaIsVisible(tmp_path, cores, cpu_max):
+    """A 2-CPU limit on a parent cgroup (nested Docker, LXC) looks like no limit at all: a
+    thread per host core then ran ~4x slower than 2 threads (#179)."""
+    if cpu_max:
+        (tmp_path / "cpu.max").write_text(cpu_max + "\n")
+    assert embed.embed_threads(cgroup=tmp_path) == (
+        embed.MAX_THREADS,
+        f"no CPU quota visible, capped at {embed.MAX_THREADS}",
+    )
+
+
+def test_Should_UseTheAffinity_When_ItIsBelowTheCapOrTheQuota(tmp_path, cores):
+    cores(2)  # docker --cpuset-cpus 0,1, taskset
+    assert embed.embed_threads(cgroup=tmp_path) == (2, "CPU affinity")
+    (tmp_path / "cpu.max").write_text("400000 100000\n")
+    assert embed.embed_threads(cgroup=tmp_path) == (2, "CPU affinity")
+
+
+def test_Should_UseEmbeddingsThreads_When_Set(tmp_path, cores):
+    (tmp_path / "cpu.max").write_text("200000 100000\n")
+    assert embed.embed_threads(8, cgroup=tmp_path) == (8, "embeddings.threads")
+
+
+def test_Should_RejectZeroThreads_When_ConfigIsLoaded():
+    from pydantic import ValidationError
+
+    from herald.config import EmbeddingsConfig
+
+    with pytest.raises(ValidationError):
+        EmbeddingsConfig(threads=0)
 
 
 def test_Should_HideHfTokenHint_But_KeepOtherHubWarnings(fake_model, caplog):
