@@ -21,6 +21,7 @@ from urllib.parse import urlsplit
 
 SITE = "site/"  # published at the site root by pages.yml
 NOT_INDEXED = {"404.html"}  # noindex
+NOT_PAGES = {"install.md", "llms.txt"}  # read by agents; no page renders or links them
 KEY = re.compile(r"[A-Za-z0-9-]{8,128}")  # what IndexNow accepts
 LOC = "{http://www.sitemaps.org/schemas/sitemap/0.9}loc"
 
@@ -46,7 +47,7 @@ def changed_urls(changed: list[str] | None, sitemap: list[str]) -> list[str]:
         if not path.startswith(SITE):
             continue
         rel = path.removeprefix(SITE)
-        if rel in NOT_INDEXED:
+        if rel in NOT_INDEXED or rel in NOT_PAGES:
             continue
         if rel == "index.html" or rel.endswith("/index.html"):
             urls.append(root + rel.removesuffix("index.html"))
