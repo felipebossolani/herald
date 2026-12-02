@@ -25,7 +25,10 @@ takes about 4 minutes on 2 vCPUs and needs about 0.8 GB of memory at its peak; a
 adds the time of its calls. Most of the time goes into embedding each item once with the local
 model (about 40 items a second on 2 vCPUs), so a run grows with the items your categories bring
 in. The log shows each stage with its counts and duration, and a long stage shows its progress
-at least every 30 seconds. On a 1 GB machine, add swap, or set `embeddings.provider` to `none`:
+at least every 30 seconds. If a run takes several times longer and the `embeddings: loading`
+line shows more threads than the machine has CPUs (a limit Herald can't see, as on some LXC VPSes
+or with Docker inside a container), set `embeddings.threads` to the CPU count
+([Configuration](configuration.md#configuration-reference)). On a 1 GB machine, add swap, or set `embeddings.provider` to `none`:
 ranking by keywords alone takes under a minute and about 200 MB, but is less precise.
 
 ```

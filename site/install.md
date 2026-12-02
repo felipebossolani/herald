@@ -341,7 +341,11 @@ fix the error it names.
 Then build a briefing with no AI at all (untranslated feed text, see step 3). It fetches and
 ranks every source (about 4 minutes for a few hundred sources on 2 vCPUs, with a progress line at
 least every 30 seconds; the first run also downloads the embedding model into `data/models/`),
-sends nothing and costs nothing:
+sends nothing and costs nothing. Its `embeddings: loading ... (N threads: <why>)` line says how
+many threads rank the items. If the run takes much longer and N is above the CPUs the machine
+really has (a VPS plan names them; on some LXC VPSes and in Docker inside a container, `nproc`
+shows the host's), set `"threads"` to that number in the `embeddings` block of `config.json`
+(https://herald.day/docs/configuration/#configuration-reference) and run it again:
 
 ```bash
 HERALD_AI_PROVIDER=none ./herald --dry-run

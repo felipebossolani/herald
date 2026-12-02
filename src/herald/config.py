@@ -122,6 +122,7 @@ class EmbeddingsConfig(BaseModel):
     base_url: str | None = None
     api_key: str | None = None
     cache_dir: str | None = None
+    threads: int | None = Field(default=None, ge=1)  # fastembed: ONNX Runtime threads; None = auto
 
 
 class ClusterConfig(BaseModel):

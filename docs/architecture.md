@@ -133,10 +133,14 @@ or an OpenAI-compatible `/embeddings` endpoint. If embeddings are disabled the
 pre-filter falls back to keyword + tier only; then an item in a language its
 profile's keywords do not cover only passes on a fixed `route` or a keyword that
 survives translation (names, tickers, acronyms). Profile description embeddings
-are computed once per run. Embedding every item is most of a no-AI run's CPU time. When the
-process may use fewer CPUs than the host has (its affinity, or a container's cgroup CPU quota),
-ONNX Runtime gets that many threads instead of one per host core: more threads than CPUs wait on
-each other and run several times slower. Texts go in batches of 8 of similar length, and a text
+are computed once per run. Embedding every item is most of a no-AI run's CPU time. ONNX Runtime
+gets as many threads as the process may use CPUs (its affinity, or a container's cgroup CPU
+quota) instead of one per host core: more threads than CPUs wait on each other and run several
+times slower. A limit on a parent cgroup (Docker inside a container, many LXC/OpenVZ VPSes) is
+invisible, so with no quota in sight it takes at most 4: on a 12-core host that is within a
+quarter of the best time with every CPU free, and 1.3x the best instead of 4x under a hidden
+2-CPU limit. `embeddings.threads` sets the number, and the `embeddings: loading` log line says
+how many and why. Texts go in batches of 8 of similar length, and a text
 shared by several items is embedded once. About 40 items a second on 2 vCPUs, ~0.8 GB peak
 memory (the tokenizer and the model take ~650 MB of it).
 

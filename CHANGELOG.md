@@ -5,6 +5,20 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- `embeddings.threads` sets the CPU threads of the local embedding model, and the
+  `embeddings: loading` log line says how many it uses and why: the CPU quota, the CPU affinity,
+  the cap below, or the setting (#179).
+
+### Fixed
+- With no CPU limit in sight, embedding uses at most 4 threads instead of one per host core. A
+  limit on a parent cgroup (Docker inside a 2-CPU container, many LXC/OpenVZ VPSes) is invisible
+  to Herald, and a thread per host core made ranking about 4 times slower: a no-AI run took
+  10 minutes instead of about 3. On a 12-core host, 1,000 texts take 12.9 s with 4 threads
+  (10.4 s at best, 12.1 s with ONNX Runtime's default) and, under a hidden 2-CPU limit, 27 s
+  (21 s at best, 89 s with the default). The agent runbook says how to read the log line and
+  when to set `embeddings.threads` (#179).
+
 ## [0.3.8-beta] - 2026-12-02
 
 Patch beta: performance: a run without AI on a small VPS goes from about half an hour to about

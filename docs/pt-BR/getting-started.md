@@ -25,7 +25,11 @@ itens) leva uns 4 minutos em 2 vCPUs e usa cerca de 0,8 GB de memória no pico; 
 soma o tempo das chamadas dele. Quase todo o tempo vai para calcular uma vez o embedding de cada
 item com o modelo local (cerca de 40 itens por segundo em 2 vCPUs), então a execução cresce com
 os itens que suas categorias trazem. O log mostra cada etapa com contagens e duração, e uma etapa
-longa mostra o progresso pelo menos a cada 30 segundos. Numa máquina de 1 GB, adicione swap ou
+longa mostra o progresso pelo menos a cada 30 segundos. Se a execução demorar várias vezes mais e
+a linha `embeddings: loading` mostrar mais threads do que a máquina tem de CPUs (um limite que o
+Herald não enxerga, como em algumas VPS LXC ou no Docker dentro de um contêiner), defina
+`embeddings.threads` com o número de CPUs ([Configuração](configuration.md#referência-da-configuração)).
+Numa máquina de 1 GB, adicione swap ou
 defina `embeddings.provider` como `none`: o ranking só por palavras-chave leva menos de um minuto
 e uns 200 MB, mas é menos preciso.
 

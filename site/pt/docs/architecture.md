@@ -130,10 +130,14 @@ endpoint `/embeddings` compatível com a OpenAI. Com os embeddings desligados, o
 palavras-chave + tier; aí um item num idioma que as palavras-chave do perfil não cobrem só passa
 com um `route` fixo ou com uma palavra-chave que sobrevive à tradução (nomes, tickers, siglas).
 Os embeddings das descrições de perfil são calculados uma vez por execução. Calcular o embedding
-de cada item é quase todo o tempo de CPU de uma execução sem IA. Quando o processo pode usar menos
-CPUs do que a máquina tem (a afinidade dele, ou a cota de CPU do cgroup de um contêiner), o ONNX
-Runtime recebe esse número de threads em vez de uma por núcleo da máquina: com mais threads que
-CPUs, elas esperam umas pelas outras e tudo fica várias vezes mais lento. Os textos vão em lotes
+de cada item é quase todo o tempo de CPU de uma execução sem IA. O ONNX Runtime recebe tantas
+threads quantas CPUs o processo pode usar (a afinidade dele, ou a cota de CPU do cgroup de um
+contêiner) em vez de uma por núcleo da máquina: com mais threads que CPUs, elas esperam umas pelas
+outras e tudo fica várias vezes mais lento. Um limite num cgroup pai (Docker dentro de um
+contêiner, muitas VPS LXC/OpenVZ) é invisível, então, sem cota à vista, ele usa no máximo 4: numa
+máquina de 12 núcleos isso fica a menos de um quarto do melhor tempo com todas as CPUs livres, e
+1,3x o melhor em vez de 4x sob um limite oculto de 2 CPUs. `embeddings.threads` fixa o número, e a
+linha de log `embeddings: loading` diz quantas e por quê. Os textos vão em lotes
 de 8 de tamanho parecido, e um texto compartilhado por vários itens é calculado uma vez. Cerca
 de 40 itens por segundo em 2 vCPUs, ~0,8 GB de memória no pico (o tokenizer e o modelo ocupam
 ~650 MB disso).
