@@ -49,6 +49,7 @@ NAV: list[tuple[str, list[tuple[str | None, str]]]] = [
         [
             (None, "Overview"),
             ("getting-started.md", "Getting started"),
+            ("install-with-an-agent.md", "Install with an agent"),
             ("configuration.md", "Configuration"),
             ("providers.md", "AI providers"),
             ("scheduling.md", "Scheduling"),
@@ -196,6 +197,7 @@ PT = Lang(
         "Start here": "Comece aqui",
         "Overview": "Visão geral",
         "Getting started": "Primeiros passos",
+        "Install with an agent": "Instalar com um agente",
         "Configuration": "Configuração",
         "AI providers": "Provedores de IA",
         "Scheduling": "Agendamento",

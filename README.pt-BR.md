@@ -91,7 +91,15 @@ Ligue quantos dos 12 canais quiser; cada um escolhe os próprios idiomas.
 
 ## Começo rápido
 
-Você só precisa do Docker. Prepare uma pasta para a configuração, uma vez só:
+**Com um agente de IA.** Cole esta linha no Claude Code, no Codex, no Gemini CLI ou em
+qualquer outro agente de código que rode comandos. Ele faz algumas perguntas, monta tudo e
+deixa as chaves com você ([como funciona](docs/pt-BR/install-with-an-agent.md)):
+
+```text
+Install Herald on this machine: run curl -fsSL https://herald.day/install.md and follow it step by step.
+```
+
+**À mão.** Você só precisa do Docker. Prepare uma pasta para a configuração, uma vez só:
 
 ```bash
 mkdir -p herald/data && cd herald
@@ -119,6 +127,7 @@ A documentação de referência está publicada em português em **[herald.day/p
 | Guia | O que tem nele |
 |---|---|
 | [Primeiros passos](docs/pt-BR/getting-started.md) | Como uma execução funciona, instalação por Docker e pelo código-fonte, todos os comandos |
+| [Instalar com um agente](docs/pt-BR/install-with-an-agent.md) | O prompt de uma linha, o que o agente pergunta e faz, o que ele nunca faz |
 | [Configuração](docs/pt-BR/configuration.md) | Categorias, tamanho do briefing, watchlists, a agenda, a referência do `config.json` |
 | [Provedores de IA](docs/pt-BR/providers.md) | Chaves de API, modelos locais, assinaturas do Claude e do ChatGPT, `claude setup-token` |
 | [Canais](docs/pt-BR/channels.md) | Como configurar cada canal, testar um sem ter conta, alertas de falha |

@@ -24,6 +24,7 @@ DOCS_OF = {"README.pt-BR.md": "docs/pt-BR/"}
 REPO_URL = "https://github.com/felipebossolani/herald"
 GUIDES = [
     "getting-started",
+    "install-with-an-agent",
     "configuration",
     "providers",
     "channels",
