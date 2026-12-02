@@ -538,7 +538,9 @@ Docker:
 docker pull ghcr.io/felipebossolani/herald:beta
 ```
 
-uv (the latest beta release, as in step 4b):
+uv (the latest beta release, as in step 4b). If `uv --version` says not found, write
+`~/.local/bin/uv` wherever a command says `uv`, as in step 4b: an agent's shell often misses the
+`PATH` line uv's installer added to the shell profile.
 
 ```bash
 cd ~/herald
