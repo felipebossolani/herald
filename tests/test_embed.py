@@ -56,6 +56,19 @@ def test_Should_ReturnVectorsInInputOrder_When_BatchedByLength(fake_model):
     assert [t for b in batches for t in b] == sorted(texts, key=len)
 
 
+def test_Should_TurnOnnxRuntimeTelemetryOff_When_TheModelLoads(fake_model, monkeypatch):
+    """ONNX Runtime writes a persistent device id under ~/.cache/Microsoft/DeveloperTools on
+    import unless ORT_DISABLE_TELEMETRY is set (#185); a value the user set is kept."""
+    monkeypatch.delenv("ORT_DISABLE_TELEMETRY", raising=False)
+
+    embed.FastEmbedder("model")
+
+    assert os.environ["ORT_DISABLE_TELEMETRY"] == "1"
+    monkeypatch.setenv("ORT_DISABLE_TELEMETRY", "0")
+    embed.FastEmbedder("model")
+    assert os.environ["ORT_DISABLE_TELEMETRY"] == "0"
+
+
 def test_Should_GiveOnnxRuntimeTheDecidedThreads_And_LogWhy(fake_model, monkeypatch, caplog):
     monkeypatch.setattr(embed, "embed_threads", lambda configured: (2, "CPU quota"))
     caplog.set_level(logging.INFO, logger="herald.text.embed")

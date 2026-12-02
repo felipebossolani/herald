@@ -128,3 +128,16 @@ com o provedor de email configurado pelo responsável (o servidor SMTP, ou o Res
 `transport: "resend"`; endereços de email) e com o Telegram (ids de chat, para entregar as
 mensagens), para fazer a entrega; cada um trata os dados sob os próprios termos. Mantenha o arquivo
 privado e faça backup criptografado dele.
+
+## Arquivos fora da pasta de dados
+
+O modelo de embeddings local (`embeddings.provider: "fastembed"`) roda no ONNX Runtime, que traz a
+telemetria da Microsoft: ao ser importado, ele grava um id de dispositivo persistente e um pequeno
+banco de eventos em `~/.cache/Microsoft/DeveloperTools/.onnxruntime/` (`deviceid`,
+`onnxruntime.db`). O Herald define `ORT_DISABLE_TELEMETRY=1` antes de carregá-lo, o que desliga
+isso: nenhum id de dispositivo é gravado. Um valor que você mesmo definiu é mantido. Versões
+anteriores do Herald podem ter deixado a pasta; apague-a.
+
+O modelo em si fica em `data/models/`, mas a biblioteca do Hugging Face Hub que o baixa também
+grava logs em `~/.cache/huggingface/`. Nenhuma das duas pastas guarda dados pessoais; os
+[passos de desinstalação](https://herald.day/install.md) removem as duas.
