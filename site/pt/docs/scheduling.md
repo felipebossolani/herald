@@ -1,0 +1,102 @@
+# Agendamento
+
+O Herald é um job, não um servidor: rode-o uma vez por dia com cron, Docker ou GitHub Actions.
+Para o bot do Telegram, que fica rodando o tempo todo, veja
+[Canais](channels.md#bot-do-telegram-para-assinantes).
+
+## cron
+
+Na máquina onde ficam suas chaves ou o login do CLI, chame o Herald de hora em hora e deixe que
+ele escolha a hora no seu fuso:
+
+```
+10 * * * *  cd /path/to/herald && PATH=$HOME/.local/bin:/usr/bin:/bin uv run herald run --at 06:10 --days 1-5 >> data/cron.log 2>&1
+```
+
+`--at 06:10` roda o briefing só na hora que começa às 06:10 no `timezone` do `config.json`, e
+`--days 1-5` só de segunda a sexta nesse fuso (a sintaxe de dias da semana do cron: `0` ou `7` é
+domingo, `*` todo dia, o padrão). Todas as outras chamadas saem na hora com código 0, sem imprimir
+nada. O cron lê o agendamento no fuso da máquina, quase sempre UTC num servidor, e a maioria das
+versões do cron não aceita outro; assim nem esse fuso nem a mudança de horário de verão mexem no
+briefing, e os dias da semana são os seus, não os do servidor. Mantenha o minuto do cron igual ao
+minuto do `--at` para a execução começar na hora. O minuto do cron só muda quando um dos dois fusos
+tem meia hora de diferença (Índia, Irã, Terra Nova, centro da Austrália): converta-o, por exemplo
+com `date -d 'TZ="Asia/Kolkata" 06:10' +%M` no Linux.
+
+O cron não carrega o perfil do seu shell, então o `PATH` precisa incluir o `uv` (e o
+`claude`/`codex`, se você os usar). Defina `schedule.skip_non_business_days` como `true` para
+pular os feriados da B3.
+
+**Comece com folga.** Uma execução leva um tempo: busca todas as fontes, calcula os embeddings das
+notícias e, com um provedor de IA, espera o modelo. Meça em vez de chutar: todo relatório de
+execução começa com `took 12m 05s`. Rode `HERALD_AI_PROVIDER=none herald --dry-run` (de graça) e
+uma execução de verdade, pegue a mais longa, some uma margem (um terço, no mínimo cinco minutos) e
+comece esse tanto antes da hora em que você quer ler. Fique de olho no `took` do `data/cron.log`
+quando acrescentar categorias ou idiomas.
+
+## Docker
+
+A partir de um clone, com o `compose.yaml` (ele constrói a imagem localmente):
+
+```bash
+cp config.example.json config.json && cp .env.example .env   # the files must exist before mounting
+docker compose build
+docker compose run --rm herald init                 # onboarding inside the container
+docker compose run --rm herald                      # one run; schedule with cron/systemd
+docker compose run --rm herald run --dry-run --hours 12
+```
+
+`config.json` e `.env` são montados com leitura e escrita, para que `init` e `categories` possam
+salvar suas escolhas. Histórico, briefings e o modelo de embeddings ficam no volume `herald-data`.
+Cada versão com tag também publica uma imagem pronta, `ghcr.io/felipebossolani/herald:<version>`,
+gerada pelo `.github/workflows/release.yml` depois que os testes isolados passam. A imagem Docker só
+funciona com provedores de chave de API; `claude-code` e `codex` precisam do host, onde o CLI está
+logado. As mudanças de cada versão estão no [`CHANGELOG.md`](../../CHANGELOG.md).
+
+Com a imagem publicada em vez de um clone, prepare tudo como em
+[Primeiros passos](getting-started.md#rodar-a-imagem-docker) e agende no cron a mesma linha
+`docker run` (sem `-it`), de hora em hora com `run --at` como [acima](#cron), por exemplo:
+
+```
+10 * * * *  cd /path/to/herald && docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/config.json:/app/config.json" -v "$PWD/.env:/app/.env" -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta run --at 06:10 --days 1-5 >> data/cron.log 2>&1
+```
+
+## GitHub Actions
+
+O `.github/workflows/daily.yml` roda às 06:00 BRT, de segunda a sexta (a linha `cron` está em
+UTC). Para ligá-lo no seu fork:
+- defina a variável de repositório `HERALD_DAILY=true`;
+- adicione o seu `config.json` como o secret `HERALD_CONFIG_JSON`;
+- adicione cada variável que você preencheu no `.env` como um secret com o mesmo nome.
+
+```bash
+gh variable set HERALD_DAILY --body true
+gh secret set HERALD_CONFIG_JSON < config.json
+gh secret set ANTHROPIC_API_KEY    # prompts for the value
+```
+
+O workflow passa cada variável do `.env.example` a partir do secret com o mesmo nome; um secret
+que você não definiu chega vazio, e o Herald o trata como não definido:
+
+| Secrets | Para |
+|---|---|
+| `HERALD_AI_PROVIDER`, `HERALD_SCORING_MODEL`, `HERALD_ENRICH_MODEL` | O provedor de IA (`anthropic` quando não definido) e seus modelos |
+| `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `OPENCODE_API_KEY`, `GEMINI_API_KEY` | A chave do provedor |
+| `FRED_API_KEY`, `CONGRESS_API_KEY`, `SEC_USER_AGENT` | APIs de dados dos EUA e o contato que a SEC pede |
+| `REDDIT_CLIENT_ID`, `REDDIT_CLIENT_SECRET` | As fontes do Reddit |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Telegram |
+| `SMTP_FROM`, `HERALD_UNSUBSCRIBE_URL`, `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD`, `RESEND_API_KEY` | Email |
+| `SLACK_WEBHOOK_URL`, `DISCORD_WEBHOOK_URL`, `TEAMS_WEBHOOK_URL`, `GOOGLE_CHAT_WEBHOOK_URL` | Slack, Discord, Teams, Google Chat |
+| `HERALD_WEBHOOK_URL`, `HERALD_WEBHOOK_SECRET`, `HERALD_WEBHOOK_TOKEN` | O webhook |
+| `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID` | WhatsApp |
+| `MATRIX_TOKEN` | Matrix |
+| `NTFY_TOPIC`, `NTFY_TOKEN`, `PUSHOVER_TOKEN`, `PUSHOVER_USER` | ntfy e Pushover |
+| `GITHUB_TOKEN` | O limite de requisições da fonte do GitHub: é o token do próprio workflow, nada a adicionar |
+| `HERALD_MCP_TOKEN` | Não é usado pela execução diária |
+
+Ele funciona com os provedores de chave de API (`anthropic`, `openai`, `openrouter`, `opencode`,
+`gemini`) e com `none`; `claude-code` e `codex` precisam do seu CLI logado, e `ollama` de um
+servidor que o runner alcance. Todos os canais funcionam, menos o email: os dados de assinantes
+(`data/subscribers.db`) nunca vão para o cache do Actions, então envie o email de um host seu.
+Você também pode iniciá-lo à mão: `gh workflow run daily.yml`, com `-f dry_run=true` para não
+enviar nada.

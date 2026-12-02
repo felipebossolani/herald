@@ -128,10 +128,11 @@ herald run --at 06:10 [--days 1-5]                           # from an hourly cr
 herald init [--provider NAME] [--categories ID ...]          # onboarding
 herald categories list|set|add|remove [ID ...]               # the categories you follow
 herald config set languages|channels|timezone VALUE ...      # briefing languages, channels on, time zone
+herald config set provider none                              # the AI provider (HERALD_AI_PROVIDER in .env)
 herald --hours 6                                             # catch up on the last 6 hours
 herald --version                                             # the installed version
 herald history "Copom" [--days 30] [--profile br-economy]   # search past briefings, any language
-herald runs                                                  # recent runs
+herald runs [--json]                                         # recent runs: start, duration, status, dry runs marked
 herald sources add URL [URL...] [--yes] [--file F]           # find the feed, AI fills the entry, confirm
 herald sources validate [--only ID,ID] [--status unchecked]  # re-check feeds, update status + report
 herald sources report                                        # regenerate docs/sources-report.md

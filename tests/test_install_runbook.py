@@ -86,7 +86,7 @@ def herald_calls(line: str) -> list[tuple[dict[str, str], list[str]]]:
         while plain and ASSIGNMENT.match(plain[0]):
             key, _, value = plain.pop(0).partition("=")
             env[key] = value
-        if plain[:1] == ["exec"]:
+        if plain[:1] in (["exec"], ["nohup"]):
             plain = plain[1:]
         if plain[:2] == ["uv", "run"]:
             rest = [w for w in plain[2:] if not w.startswith("-")]
@@ -146,7 +146,11 @@ def test_Should_CoverTheWholeInstall_When_RunbookIsFollowed():
     assert any(a.command == "init" and a.provider and a.categories for _, a in parsed)
     # languages, channels and the time zone are set by the CLI, not by hand edits
     keys = {a.key for _, a in parsed if a.command == "config" and a.action == "set"}
-    assert keys == {"languages", "channels", "timezone"}
+    assert {"languages", "channels", "timezone"} <= keys
+    # the AI key can come later: the provider switches to `none` meanwhile, alone
+    assert any(a.command == "config" and a.values == ["none"] for _, a in parsed)
+    # email goes only to confirmed subscribers: the owner is added as one
+    assert any(a.command == "subscribers" and a.action == "add" and a.confirmed for _, a in parsed)
     for action in ("preview", "send"):
         assert any(
             a.command == "notify" and a.action == action and a.sample and a.channel
@@ -176,6 +180,17 @@ def test_Should_ScheduleAnHourlyGuardedRun_When_CronIsSetUp():
     args = parse_args(argv)
     assert args.command == "run" and args.at and args.at.minute == int(minute)
     assert args.days is not None  # the days are the briefing zone's, not cron's
+
+
+def test_Should_InstallTheLatestReleaseWithoutDevTools_When_TheUvPathIsUsed():
+    lines = shell_lines(RUNBOOK)
+    syncs = [line for line in lines if line.startswith("uv sync")]
+    assert syncs and all(line == "uv sync --no-dev --extra embed" for line in syncs)
+    checkouts = [line for line in lines if line.startswith("git checkout")]
+    assert checkouts and all("git tag --list 'v*-beta' --sort=-v:refname" in c for c in checkouts)
+    text = RUNBOOK.read_text(encoding="utf-8")
+    assert 'exec uv run --no-sync herald "$@"' in text  # `uv run` alone adds the dev group
+    assert "git pull" not in text  # a release checkout is a detached HEAD
 
 
 def test_Should_RunAsTheUserWithNoHomeOverride_When_DockerLauncherIsUsed():

@@ -9,6 +9,7 @@
   <link rel="alternate" hreflang="en" href="https://herald.day/docs/install-with-an-agent/">
   <link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/install-with-an-agent/">
   <link rel="alternate" hreflang="x-default" href="https://herald.day/docs/install-with-an-agent/">
+  <link rel="alternate" type="text/markdown" href="/pt/docs/install-with-an-agent.md">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Herald">
   <meta property="og:title" content="Instalar com um agente de IA · Docs do Herald">
@@ -192,8 +193,9 @@ assinatura do Claude ou do ChatGPT, um modelo local no Ollama, ou nenhum (veja
 <li>Confere a máquina: Docker, ou uv e git, e a CLI do Claude ou do Codex se você usa uma
 assinatura.</li>
 <li>Monta <code>~/herald</code>: com a imagem Docker <code>ghcr.io/felipebossolani/herald:beta</code>, ou a partir de
-um clone com uv quando o seu provedor precisa da máquina (<code>claude-code</code>, <code>codex</code>, <code>ollama</code>).
-Ele grava ali um pequeno lançador <code>herald</code>, então todo comando fica <code>./herald ...</code>.</li>
+um clone da última versão beta com uv quando o seu provedor precisa da máquina
+(<code>claude-code</code>, <code>codex</code>, <code>ollama</code>) ou quando falta o Docker. Ele grava ali um pequeno lançador
+<code>herald</code>, então todo comando fica <code>./herald ...</code>.</li>
 <li>Pega <code>config.json</code> e <code>.env</code> dos exemplos do Herald, roda <code>herald init</code> com o seu provedor e as
 suas categorias, e <code>herald config set</code> com os seus idiomas, canais e fuso horário. Para o
 email, cadastra o seu endereço como assinante confirmado.</li>
@@ -221,8 +223,9 @@ cole.</li>
 <li><strong>Gastar ou enviar sem o seu OK.</strong> Os testes antes do seu OK não custam nada e não enviam nada.
 A primeira execução que usa o seu provedor de IA, a primeira mensagem para um canal e uma
 desinstalação esperam o seu sim.</li>
-<li><strong>Usar <code>sudo</code> ou instalar pacotes do sistema.</strong> Se faltar Docker ou uv, ele diz o que você
-precisa instalar.</li>
+<li><strong>Usar <code>sudo</code> ou instalar pacotes do sistema.</strong> Se faltarem o Docker e o uv, ele se oferece
+para instalar o uv só para o seu usuário (em <code>~/.local/bin</code>, sem <code>sudo</code>) e espera o seu sim;
+qualquer outra coisa, ele diz o que você precisa instalar.</li>
 </ul>
 <h2 id="solução-de-problemas"><a class="anchor" href="#solução-de-problemas">Solução de problemas</a></h2>
 <p><strong>O agente não acessa a internet pelo shell.</strong> Baixe o roteiro você mesmo e aponte o agente para

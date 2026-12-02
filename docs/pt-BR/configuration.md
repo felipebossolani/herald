@@ -33,7 +33,8 @@ herald categories set br eu-politics    # replace the whole selection
 
 Onde um id de categoria é aceito, você também pode usar:
 - o número mostrado por `list`;
-- uma região: `br`, `latam`, `us`, `eu`, `apac`, `oceania`, `mea`, `ca`, `global`;
+- uma região: `br`, `latam`, `us`, `eu`, `apac`, `oceania`, `mea`, `ca`, `global` (todas as
+  categorias da região, inclusive a de esportes, como `br-sports`);
 - `topics` (as cinco categorias de temas);
 - `sports` (as cinco categorias de esportes);
 - `all`.

@@ -13,6 +13,7 @@ from ..extract import extract_text
 from ..http import redact
 from ..models import Brief, BriefText, SourceRef, Story
 from ..profiles import Profile
+from ..sources.base import clean_text
 from .context import RunContext
 from .prompts import enrichment_system, enrichment_user
 
@@ -42,7 +43,8 @@ def source_refs(s: Story) -> list[SourceRef]:
 
 def fallback_brief(s: Story, languages: list[str]) -> Brief:
     """Brief without an LLM: headline + lede, untranslated (dry runs)."""
-    text = BriefText(headline=s.primary.title, summary=s.primary.lede[:400], why_it_matters="")
+    summary = clean_text(s.primary.lede, 400)  # cut at a word boundary, with an ellipsis
+    text = BriefText(headline=s.primary.title, summary=summary, why_it_matters="")
     return Brief(
         story_id=s.id,
         profile=s.profile or "",

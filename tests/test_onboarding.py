@@ -224,3 +224,53 @@ def test_Should_NameTheMissingBlock_When_ConfigHasNoNotifierOfThatType(workdir, 
     cfg_path.write_text(json.dumps(raw))
     assert main(["--config", str(cfg_path), "config", "set", "channels", "teams"]) == 2
     assert "no teams block in `notifiers`" in capsys.readouterr().err
+
+
+def test_Should_SwitchTheProviderAlone_When_TheKeyComesLater(workdir, capsys, monkeypatch):
+    cfg_path = workdir / "config.json"
+    cfg = str(cfg_path)
+    main(["--config", cfg, "init", "--provider", "anthropic", "--categories", "br-markets"])
+    monkeypatch.chdir(workdir)
+
+    assert main(["--config", cfg, "config", "set", "provider", "none"]) == 0
+    assert "provider: none (HERALD_AI_PROVIDER in .env)" in capsys.readouterr().out
+    assert "HERALD_AI_PROVIDER=none" in (workdir / ".env").read_text()
+    assert _enabled(cfg_path) == ["br-markets"]  # the categories stay
+    assert main(["--config", cfg, "config", "set", "provider", "gpt"]) == 2
+    assert "unknown provider 'gpt'" in capsys.readouterr().err
+
+
+def test_Should_PrintTheFolderPathAndAFreeCheck_When_InitEnds(workdir, capsys, monkeypatch):
+    monkeypatch.chdir(workdir)  # the launcher's folder; /app in the Docker image
+    cfg = str(workdir / "config.json")
+
+    assert main(["--config", cfg, "init", "--provider", "anthropic", "--categories", "br"]) == 0
+
+    out = capsys.readouterr().out
+    assert "(HERALD_AI_PROVIDER in .env)" in out and str(workdir) not in out
+    assert "`HERALD_AI_PROVIDER=none herald --dry-run` checks the setup for free" in out
+    assert "calls the AI provider and spends tokens" in out
+
+
+def test_Should_ListReadableRunsWithDryRunsMarked_When_RunsIsCalled(workdir, capsys):
+    from herald.store import Store
+
+    cfg = str(workdir / "config.json")
+    main(["--config", cfg, "init", "--provider", "none", "--categories", "br"])
+    store = Store(workdir / "data" / "herald.db")
+    for run_id, hour, dry in (("r-real", 9, False), ("r-dry", 2, True)):
+        start = f"2026-12-01T{hour:02d}:10:00+00:00"
+        end = f"2026-12-01T{hour:02d}:22:05+00:00"
+        stats = {"started_at": start, "finished_at": end, "status": "ok", "dry_run": dry}
+        store.save_run(run_id, stats)
+    store.close()
+    capsys.readouterr()
+
+    assert main(["--config", cfg, "runs"]) == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[0].startswith("started (America/Sao_Paulo)")
+    assert lines[1].split() == ["2026-12-01", "06:10", "12m", "05s", "ok", "run", "r-real"]
+    assert lines[2].split() == ["2026-11-30", "23:10", "12m", "05s", "ok", "dry", "run", "r-dry"]
+    assert main(["--config", cfg, "runs", "--json"]) == 0
+    rows = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
+    assert [(r["id"], r["dry_run"]) for r in rows] == [("r-real", 0), ("r-dry", 1)]

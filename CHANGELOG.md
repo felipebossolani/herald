@@ -14,8 +14,32 @@ and the project uses [Semantic Versioning](https://semver.org/).
   `10 * * * * ... herald run --at 06:10 --days 1-5` (#169).
 - The run report's first line says how long the run took (`took 12m 05s`), to size the
   schedule's head start from a measured run (#169).
+- The run report (and so the run's output and `data/cron.log`) has a delivery line per channel,
+  `delivered email 1, webhook 2`, or `delivered nothing (dry run)` (#171).
+- `herald config set provider NAME` sets `HERALD_AI_PROVIDER` in `.env` alone, like `init` does
+  but without touching the categories: the runbook switches to `none` while the user's AI key is
+  still to come, and back once it is set (#171).
+- Every docs guide is also served as Markdown next to its page, `/docs/<page>.md` (and
+  `/pt/docs/<page>.md`), linked from the page as `rel="alternate" type="text/markdown"`, for
+  agents and tools that read Markdown better than HTML (#171).
 
 ### Changed
+- `herald runs` prints one readable line per run (local start time, duration, status, and `dry
+  run` or `run`); `herald runs --json` keeps the JSON lines, now with `dry_run` (#171).
+- `herald init` names `.env` as you see it (`.env` in your Herald folder, not the container's
+  `/app/.env`), and its hint says that `herald --dry-run` calls the AI provider and spends tokens,
+  with `HERALD_AI_PROVIDER=none herald --dry-run` as the free check (#171).
+- With provider `none`, a story's summary is cut at a word with an ellipsis instead of mid-word
+  (#171).
+- The agent runbook, from the blind installs: an empty locale means English with an offer to
+  switch; without Docker, uv is the first choice (installed for the user only, called as
+  `~/.local/bin/uv` until a new shell), with the latest beta release checked out and
+  `uv sync --no-dev --extra embed`, and the launcher runs `uv run --no-sync`; a webhook test
+  recipe with `herald dev sink` that works on both paths without the agent reading `.env`; the
+  uninstall removes running Herald containers before the image, cleans the uv cache, and removes
+  uv if the agent installed it; it notes which checks exit 1 on an expected empty answer, that
+  region groups include the region's sports category, and that `none` output is untranslated
+  feed text. `herald dev sink` flushes each line, so its log shows events as they arrive (#171).
 - Email works with an SMTP server without login: `config.example.json` reads
   `"username": "${SMTP_USER:-}"` and `"password": "${SMTP_PASSWORD:-}"`, and Herald logs in only
   when the user is set. To keep your login working, keep both variables set in `.env`; a

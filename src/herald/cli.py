@@ -92,7 +92,8 @@ def build_parser() -> argparse.ArgumentParser:
     hist.add_argument("--days", type=_positive, default=30)
     hist.add_argument("--profile")
 
-    sub.add_parser("runs", help="list recent runs")
+    runs = sub.add_parser("runs", help="list recent runs")
+    runs.add_argument("--json", action="store_true", help="one JSON object per run")
 
     subs = sub.add_parser("subscribers", help="manage the email list (LGPD: opt-in, export, erase)")
     subs.add_argument(
@@ -147,17 +148,20 @@ def build_parser() -> argparse.ArgumentParser:
     cat.add_argument("--lang", default="pt-BR", choices=LANGUAGES)
 
     conf = sub.add_parser(
-        "config", help="set the briefing languages, the channels or the time zone in config.json"
+        "config",
+        help="set the briefing languages, the channels or the time zone in config.json, "
+        "or the AI provider in .env",
     )
     conf.add_argument("action", choices=["set"])
-    conf.add_argument("key", choices=["languages", "channels", "timezone"])
+    conf.add_argument("key", choices=["languages", "channels", "timezone", "provider"])
     conf.add_argument(
         "values",
         nargs="+",
         metavar="VALUE",
         help="languages: codes, the first is the primary (pt-BR en es fr it de); "
         "channels: notifier types to turn on, the rest go off (or none); "
-        "timezone: an IANA name such as America/Sao_Paulo",
+        "timezone: an IANA name such as America/Sao_Paulo; "
+        "provider: anthropic, openai, ..., none (HERALD_AI_PROVIDER in .env)",
     )
 
     src = sub.add_parser("sources", help="add sources, validate the catalog and write the report")
@@ -431,8 +435,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "notify":
         return notify_command(cfg, args)
     if args.command == "runs":
-        for row in open_store(cfg).list_runs():
-            print(json.dumps(row))
+        rows = open_store(cfg).list_runs()
+        if args.json:
+            for row in rows:
+                print(json.dumps(row))
+        else:
+            from .pipeline.report import format_runs
+
+            print(format_runs(rows, cfg.timezone))
         return 0
 
     if args.days is not None and not args.at:

@@ -126,6 +126,9 @@ class RunStats(BaseModel):
     languages: list[str] = Field(default_factory=list)  # output languages written
     enrichment_calls_per_story: int = 0  # > 1 when the languages were split (output size)
     warnings: list[str] = Field(default_factory=list)  # delivered to nobody, for example
+    dry_run: bool = False
+    # messages delivered per channel type; None until delivery runs ({}: no channel enabled)
+    deliveries: dict[str, int] | None = None
 
     @property
     def cost_usd(self) -> float | None:

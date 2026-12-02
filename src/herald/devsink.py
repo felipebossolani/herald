@@ -103,15 +103,18 @@ def serve(
     out: Path,
     sw_secret: str | None = None,
 ) -> int:
+    def say(line: str) -> None:  # flushed: the sink usually runs in the background, logged
+        print(line, flush=True)
+
     try:
-        server = make_sink(host, port, secret, token, out, sw_secret=sw_secret)
+        server = make_sink(host, port, secret, token, out, log=say, sw_secret=sw_secret)
     except ValueError as e:
-        print(f"herald sink: {e}")
+        say(f"herald sink: {e}")
         return 2
     auth = (
         "hmac" if secret else "standard-webhooks" if sw_secret else "bearer" if token else "no auth"
     )
-    print(f"herald sink on http://{host}:{server.server_port}/ ({auth}), saving to {out}/")
+    say(f"herald sink on http://{host}:{server.server_port}/ ({auth}), saving to {out}/")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

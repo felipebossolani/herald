@@ -36,8 +36,9 @@ Uma pergunta por vez, cada uma com uma resposta sugerida, no idioma em que você
 1. Confere a máquina: Docker, ou uv e git, e a CLI do Claude ou do Codex se você usa uma
    assinatura.
 2. Monta `~/herald`: com a imagem Docker `ghcr.io/felipebossolani/herald:beta`, ou a partir de
-   um clone com uv quando o seu provedor precisa da máquina (`claude-code`, `codex`, `ollama`).
-   Ele grava ali um pequeno lançador `herald`, então todo comando fica `./herald ...`.
+   um clone da última versão beta com uv quando o seu provedor precisa da máquina
+   (`claude-code`, `codex`, `ollama`) ou quando falta o Docker. Ele grava ali um pequeno lançador
+   `herald`, então todo comando fica `./herald ...`.
 3. Pega `config.json` e `.env` dos exemplos do Herald, roda `herald init` com o seu provedor e as
    suas categorias, e `herald config set` com os seus idiomas, canais e fuso horário. Para o
    email, cadastra o seu endereço como assinante confirmado.
@@ -66,8 +67,9 @@ e ele segue o mesmo arquivo.
 - **Gastar ou enviar sem o seu OK.** Os testes antes do seu OK não custam nada e não enviam nada.
   A primeira execução que usa o seu provedor de IA, a primeira mensagem para um canal e uma
   desinstalação esperam o seu sim.
-- **Usar `sudo` ou instalar pacotes do sistema.** Se faltar Docker ou uv, ele diz o que você
-  precisa instalar.
+- **Usar `sudo` ou instalar pacotes do sistema.** Se faltarem o Docker e o uv, ele se oferece
+  para instalar o uv só para o seu usuário (em `~/.local/bin`, sem `sudo`) e espera o seu sim;
+  qualquer outra coisa, ele diz o que você precisa instalar.
 
 ## Solução de problemas
 
