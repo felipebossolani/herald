@@ -205,7 +205,7 @@ total   $0.9814
 <pre><code class="language-bash">mkdir -p herald/data &amp;&amp; cd herald
 docker run --rm --entrypoint cat ghcr.io/felipebossolani/herald:beta /app/config.example.json &gt; config.json
 docker run --rm --entrypoint cat ghcr.io/felipebossolani/herald:beta /app/.env.example &gt; .env
-alias herald='docker run --rm -it -v &quot;$PWD/config.json:/app/config.json&quot; -v &quot;$PWD/.env:/app/.env&quot; -v &quot;$PWD/data:/app/data&quot; ghcr.io/felipebossolani/herald:beta'
+alias herald='docker run --rm -it --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD/config.json:/app/config.json&quot; -v &quot;$PWD/.env:/app/.env&quot; -v &quot;$PWD/data:/app/data&quot; ghcr.io/felipebossolani/herald:beta'
 
 herald init        # pick the AI provider and categories; then put the provider's key in .env
 herald --dry-run   # builds today's briefing in data/briefings/, sends nothing
@@ -218,8 +218,10 @@ read-write, so <code>herald init</code> and <code>herald categories</code> can s
 <li>Mount the config at <code>/app/config.json</code>. Relative paths in it, such as <code>profiles.dir</code> and
 <code>sources.catalog</code>, start at the config file's folder, so a config mounted elsewhere does not
 find the shipped categories (<code>herald init</code> then names the folder it looked in).</li>
-<li>The image runs as a user with uid 1000. If your own uid is different (<code>id -u</code>), make <code>data/</code>
-writable for it, or use a named volume (<code>-v herald-data:/app/data</code>) instead.</li>
+<li><code>--user &quot;$(id -u):$(id -g)&quot;</code> runs the container as you, so it can save <code>config.json</code> and
+<code>data/</code> stays yours. The image runs as any uid; without <code>--user</code> it runs as uid 1000, and when
+that user can't write a mounted file, <code>herald init</code> and <code>herald categories</code> stop with an error
+naming the file.</li>
 <li>History, briefings, run reports and the embedding model live in <code>data/</code>.</li>
 <li>The image works with API-key providers only; <code>claude-code</code> and <code>codex</code> need the host, where
 the CLI is signed in (see <a href="/docs/providers/#using-a-claude-or-chatgpt-subscription-claude-code-codex">providers</a>).</li>

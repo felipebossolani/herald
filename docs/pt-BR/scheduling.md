@@ -40,7 +40,7 @@ Com a imagem publicada em vez de um clone, prepare tudo como em
 `docker run` (sem `-it`), por exemplo:
 
 ```
-0 6 * * 1-5  cd /path/to/herald && docker run --rm -v "$PWD/config.json:/app/config.json" -v "$PWD/.env:/app/.env" -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta >> data/cron.log 2>&1
+0 6 * * 1-5  cd /path/to/herald && docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/config.json:/app/config.json" -v "$PWD/.env:/app/.env" -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta >> data/cron.log 2>&1
 ```
 
 ## GitHub Actions

@@ -15,6 +15,16 @@ and the project uses [Semantic Versioning](https://semver.org/).
   and the READMEs show the prompt, and `/llms.txt` points agents to the runbook and the docs. A
   test parses every `herald` command in the runbook with the real CLI (#160).
 
+### Fixed
+- The Docker image runs as any uid, so `docker run --user "$(id -u):$(id -g)"` keeps a mounted
+  `config.json`, `.env` and `data/` owned by you with no `HOME` override: the commands run
+  straight from the image's virtualenv (no uv cache to create) and `HOME` is `/tmp`. The
+  README and getting-started `docker run` lines pass `--user`, and the runbook's launcher drops
+  `-e HOME=/tmp` (#162).
+- When the container can't write a mounted file, `herald init` and `herald categories` print
+  one line naming it and the `--user "$(id -u):$(id -g)"` fix instead of a `PermissionError`
+  traceback (#162).
+
 ## [0.3.5-beta] - 2026-12-01
 
 Patch beta: CLI fixes found while checking the published image, plus the Reddit token fix.

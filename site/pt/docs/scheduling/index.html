@@ -188,7 +188,7 @@ logado. As mudanças de cada versão estão no <a href="https://github.com/felip
 <p>Com a imagem publicada em vez de um clone, prepare tudo como em
 <a href="/pt/docs/getting-started/#rodar-a-imagem-docker">Primeiros passos</a> e agende no cron a mesma linha
 <code>docker run</code> (sem <code>-it</code>), por exemplo:</p>
-<pre><code>0 6 * * 1-5  cd /path/to/herald &amp;&amp; docker run --rm -v &quot;$PWD/config.json:/app/config.json&quot; -v &quot;$PWD/.env:/app/.env&quot; -v &quot;$PWD/data:/app/data&quot; ghcr.io/felipebossolani/herald:beta &gt;&gt; data/cron.log 2&gt;&amp;1
+<pre><code>0 6 * * 1-5  cd /path/to/herald &amp;&amp; docker run --rm --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD/config.json:/app/config.json&quot; -v &quot;$PWD/.env:/app/.env&quot; -v &quot;$PWD/data:/app/data&quot; ghcr.io/felipebossolani/herald:beta &gt;&gt; data/cron.log 2&gt;&amp;1
 </code></pre>
 <h2 id="github-actions"><a class="anchor" href="#github-actions">GitHub Actions</a></h2>
 <p>O <code>.github/workflows/daily.yml</code> roda às 06:00 BRT, de segunda a sexta. Para ligá-lo:</p>

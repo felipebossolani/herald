@@ -187,7 +187,7 @@ Changes per version are in <a href="https://github.com/felipebossolani/herald/bl
 <p>With the published image instead of a clone, set it up as in
 <a href="/docs/getting-started/#run-the-docker-image">Getting started</a> and schedule the same <code>docker run</code>
 line (without <code>-it</code>) from cron, for example:</p>
-<pre><code>0 6 * * 1-5  cd /path/to/herald &amp;&amp; docker run --rm -v &quot;$PWD/config.json:/app/config.json&quot; -v &quot;$PWD/.env:/app/.env&quot; -v &quot;$PWD/data:/app/data&quot; ghcr.io/felipebossolani/herald:beta &gt;&gt; data/cron.log 2&gt;&amp;1
+<pre><code>0 6 * * 1-5  cd /path/to/herald &amp;&amp; docker run --rm --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD/config.json:/app/config.json&quot; -v &quot;$PWD/.env:/app/.env&quot; -v &quot;$PWD/data:/app/data&quot; ghcr.io/felipebossolani/herald:beta &gt;&gt; data/cron.log 2&gt;&amp;1
 </code></pre>
 <h2 id="github-actions"><a class="anchor" href="#github-actions">GitHub Actions</a></h2>
 <p><code>.github/workflows/daily.yml</code> runs at 06:00 BRT on weekdays. To turn it on:</p>

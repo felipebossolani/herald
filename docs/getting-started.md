@@ -57,7 +57,7 @@ Tagged releases publish a ready image, `ghcr.io/felipebossolani/herald`. Herald 
 mkdir -p herald/data && cd herald
 docker run --rm --entrypoint cat ghcr.io/felipebossolani/herald:beta /app/config.example.json > config.json
 docker run --rm --entrypoint cat ghcr.io/felipebossolani/herald:beta /app/.env.example > .env
-alias herald='docker run --rm -it -v "$PWD/config.json:/app/config.json" -v "$PWD/.env:/app/.env" -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta'
+alias herald='docker run --rm -it --user "$(id -u):$(id -g)" -v "$PWD/config.json:/app/config.json" -v "$PWD/.env:/app/.env" -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta'
 
 herald init        # pick the AI provider and categories; then put the provider's key in .env
 herald --dry-run   # builds today's briefing in data/briefings/, sends nothing
@@ -70,8 +70,10 @@ herald             # real run: delivers to the enabled channels and records hist
 - Mount the config at `/app/config.json`. Relative paths in it, such as `profiles.dir` and
   `sources.catalog`, start at the config file's folder, so a config mounted elsewhere does not
   find the shipped categories (`herald init` then names the folder it looked in).
-- The image runs as a user with uid 1000. If your own uid is different (`id -u`), make `data/`
-  writable for it, or use a named volume (`-v herald-data:/app/data`) instead.
+- `--user "$(id -u):$(id -g)"` runs the container as you, so it can save `config.json` and
+  `data/` stays yours. The image runs as any uid; without `--user` it runs as uid 1000, and when
+  that user can't write a mounted file, `herald init` and `herald categories` stop with an error
+  naming the file.
 - History, briefings, run reports and the embedding model live in `data/`.
 - The image works with API-key providers only; `claude-code` and `codex` need the host, where
   the CLI is signed in (see [providers](providers.md#using-a-claude-or-chatgpt-subscription-claude-code-codex)).

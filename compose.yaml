@@ -36,7 +36,7 @@ services:
     volumes:
       - ./config.json:/app/config.json:ro
       - herald-data:/app/data
-    entrypoint: ["uv", "run", "--no-sync", "herald-mcp"]
+    entrypoint: ["herald-mcp"]
     stdin_open: true
     profiles: ["mcp"]
 
