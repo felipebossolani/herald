@@ -117,7 +117,8 @@ herald             # a execução de verdade: entrega nos canais que você ligou
 ```
 
 Ainda sem chave? Escolha `none` no `herald init`: você recebe um briefing montado com o texto dos
-feeds, sem modelo nenhum. Para usar a assinatura do Claude ou do ChatGPT, instale pelo código-fonte
+feeds, sem modelo nenhum. As notícias ficam no idioma da fonte, sem tradução: só os títulos das
+seções seguem o idioma do briefing. Para usar a assinatura do Claude ou do ChatGPT, instale pelo código-fonte
 com uv (veja [Primeiros passos](docs/pt-BR/getting-started.md#instalar-pelo-código-fonte)).
 
 ## Próximos passos
