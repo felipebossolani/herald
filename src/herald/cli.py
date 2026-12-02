@@ -297,13 +297,16 @@ COMMANDS = (
 )  # fmt: skip
 
 
-def main(argv: list[str] | None = None) -> int:
-    argv = list(sys.argv[1:] if argv is None else argv)
-    parser = build_parser()
+def parse_args(argv: list[str]) -> argparse.Namespace:
+    """Parse a command line the way `herald` does, default command included."""
     # `herald --hours 12` is shorthand for `herald run --hours 12`
     if not any(a in (*COMMANDS, "-h", "--help", "--version") for a in argv):
         argv = _insert_run(argv)
-    args = parser.parse_args(argv)
+    return build_parser().parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(list(sys.argv[1:] if argv is None else argv))
     logging.basicConfig(
         level=args.log_level, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
     )
