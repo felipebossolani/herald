@@ -43,6 +43,7 @@ Resumo.
 *Gerado pelo Herald.*
 """
 EN = PT.replace("Mercados", "Markets").replace("Tecnologia", "Technology")
+MARKETS = PT.replace("## Tecnologia\n\n### Novo modelo de IA\n\nResumo.\n\n", "")  # an edition
 
 
 @pytest.fixture
@@ -217,15 +218,15 @@ def test_Should_SendLatestBriefingFilteredByCategories_When_Today(bot):
 
 
 def test_Should_SendEveryEditionWithTheFollowedCategories_When_TheDayHasSeveral(bot, cfg):
-    """With per-category times, /today brings every edition of the day in time order and
-    leaves out the ones with none of the followed categories."""
+    """With per-category times, /today brings every edition of the day in time order. One
+    with none of the followed categories is left out, unless it carries the calendar."""
     out = cfg.path(cfg.data_dir) / "briefings"
     tech = "## Tecnologia\n\n### Novo modelo de IA\n\nResumo.\n\n"
     evening = (
         "# Herald — segunda-feira, 30 de novembro de 2026 · 20:00\n\n1 destaque.\n\n"
         f"{tech}---\n*Gerado pelo Herald.*\n"
     )
-    (out / "2026-11-30.pt-BR.md").write_text(PT.replace(tech, ""))
+    (out / "2026-11-30.pt-BR.md").write_text(MARKETS)  # markets and the Agenda
     (out / "2026-11-30.2000.pt-BR.md").write_text(evening)
     (out / "2026-11-30.0700.pt-BR.md").write_text("# Herald · 07:00\n\n## Outra\n\n### Gol\n")
 
@@ -235,8 +236,13 @@ def test_Should_SendEveryEditionWithTheFollowedCategories_When_TheDayHasSeveral(
     subscribe(bot)
     bot.handle("1", "/follow tech")
     text = bot.handle("1", "/today").markdown
-    assert "Novo modelo" in text and "Copom" not in text and "Gol" not in text
-    assert text.startswith("# Herald — segunda-feira, 30 de novembro de 2026 · 20:00")
+    assert text.index("## Agenda") < text.index("Novo modelo")
+    assert "Copom" not in text and "Gol" not in text
+    assert "Nada nas suas categorias" not in text  # tech is there, in the 20:00 edition
+
+    (out / "2026-11-30.2000.pt-BR.md").unlink()
+    text = bot.handle("1", "/today").markdown
+    assert "## Agenda" in text and "Nada nas suas categorias hoje" in text
 
 
 def test_Should_SendWholeBriefing_When_NotSubscribed(bot):
@@ -460,11 +466,32 @@ async def test_Should_SendNothing_When_AnEditionHasNoneOfTheSubscribersCategorie
     ctx.profiles = {"markets": ctx.profiles["markets"]}
     ctx.stats.profiles = ["markets"]
     n = TelegramNotifier({"bot_token": "fake-telegram-token-for-tests", "subscribers": True}, ctx)
+    no_calendar = briefing()
+    no_calendar.markdown = MARKETS.replace("## Agenda\n\n- seg 30/11 · BR · Focus\n\n", "")
 
-    res = await n.send(briefing())
+    res = await n.send(no_calendar)
 
     assert res.ok and res.detail == "1 subscribers"
     assert {m["chat_id"] for m in fake.sent} == {"10"}  # "20" follows only tech
+
+
+async def test_Should_SendTheCalendarAlone_When_TheEditionCarryingItHasNoneOfTheirs(tmp_path):
+    """The default edition carries the calendar: a subscriber who follows only a category of a
+    later edition still gets it, without the "nothing in your categories" note."""
+    fake = FakeBotAPI()
+    ctx = notifier_ctx(tmp_path, fake)
+    ctx.profiles = {"markets": ctx.profiles["markets"]}
+    ctx.stats.profiles = ["markets"]
+    n = TelegramNotifier({"bot_token": "fake-telegram-token-for-tests", "subscribers": True}, ctx)
+    edition = briefing()
+    edition.markdown = MARKETS
+
+    res = await n.send(edition)
+
+    assert res.ok and res.detail == "2 subscribers"
+    tech_only = next(m["text"] for m in fake.sent if m["chat_id"] == "20")
+    assert "Agenda" in tech_only and "Focus" in tech_only
+    assert "Copom" not in tech_only and "Nada nas suas categorias" not in tech_only
 
 
 async def test_Should_AlsoSendFullBriefingToChatId_When_ConfiguredWithSubscribers(tmp_path):

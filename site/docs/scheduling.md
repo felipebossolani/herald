@@ -82,7 +82,8 @@ are due at the same call, they run one after the other.
 
 - **Delivery.** Each edition is its own message. One other than the default says which in its
   title or email subject, such as `Herald — Wednesday, December 2, 2026 · 20:00`. Telegram bot
-  subscribers get only the editions with a category they follow.
+  subscribers get only the editions with a category they follow, plus the calendar from the
+  edition that carries it.
 - **No repeats.** A story published in one edition is not repeated in a later one, the same way
   stories are not repeated on later days.
 - **Files.** The default edition writes `data/briefings/<date>.<lang>.md`, as before; the others

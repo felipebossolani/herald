@@ -185,19 +185,25 @@ class TelegramNotifier(Notifier):
         return DeliveryResult(self.type, ok, ", ".join(details), reached)
 
     async def _send_subscribers(self, api: TelegramAPI, briefing: Briefing) -> tuple[int, int]:
-        from ..bot.commands import TEXT, enabled_categories, personalize
+        from ..bot.commands import TEXT, enabled_categories, has_calendar, personalize
 
         store = self.ctx.store
         cats = enabled_categories(self.ctx.cfg)
         note = TEXT.get(briefing.lang, TEXT["en"])["today_empty"]
         # a run limited to some categories (an edition of `run --scheduled`, or --profile)
-        # skips subscribers who follow none of them
+        # skips subscribers who follow none of them, unless it carries the calendar: they get
+        # that, without the "nothing in your categories" note (theirs come in another edition)
         covered = set(self.ctx.profiles) if self.ctx.stats.profiles else None
+        calendar = has_calendar(briefing.markdown, briefing.lang)
         sent = failed = 0
         for sub in store.active_chat_subscribers(self.type, briefing.lang):
-            if covered is not None and sub["categories"] and not covered & set(sub["categories"]):
+            follow = sub["categories"]
+            outside = covered is not None and bool(follow) and not covered & set(follow)
+            if outside and not calendar:
                 continue
-            md = personalize(briefing.markdown, briefing.lang, sub["categories"], cats, note)
+            md = personalize(
+                briefing.markdown, briefing.lang, follow, cats, "" if outside else note
+            )
             try:
                 await api.send(sub["chat_id"], md)
                 sent += 1
