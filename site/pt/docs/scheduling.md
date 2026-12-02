@@ -86,7 +86,8 @@ edições estão pendentes na mesma chamada, elas rodam uma depois da outra.
 
 - **Entrega.** Cada edição é uma mensagem própria. Uma que não seja a padrão diz qual é no título
   ou no assunto do email, como `Herald — quarta-feira, 2 de dezembro de 2026 · 20:00`. Os
-  assinantes do bot do Telegram recebem só as edições com alguma categoria que eles seguem.
+  assinantes do bot do Telegram recebem só as edições com alguma categoria que eles seguem, mais
+  a agenda da edição que a leva.
 - **Sem repetição.** Uma notícia publicada numa edição não se repete numa edição seguinte, do
   mesmo jeito que as notícias não se repetem nos dias seguintes.
 - **Arquivos.** A edição padrão grava `data/briefings/<date>.<lang>.md`, como antes; as outras,

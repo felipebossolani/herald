@@ -24,8 +24,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Other editions write `data/briefings/<date>.<HHMM>.<lang>.md` (and their own site page); the
   bot's `/today` and the MCP `herald_briefing` return every edition of the latest day in time
   order, `notify preview` shows each as its own message, Telegram bot subscribers get only the
-  editions with a category they follow, webhook events get one id per edition, and `herald runs`
-  shows the categories each run covered (#190).
+  editions with a category they follow plus the calendar, webhook events get one id per edition,
+  and `herald runs` shows the categories each run covered (#190).
 
 ### Changed
 - The agent runbook schedules with `herald schedule set` and the `*/15` `run --scheduled` cron

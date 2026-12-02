@@ -21,7 +21,7 @@ from ..i18n import BOT as TEXT
 from ..i18n import BOT_LANGS as LANGS
 from ..i18n import REGIONS
 from ..onboarding import all_categories, enabled_ids, resolve
-from ..pipeline.render import day_editions
+from ..pipeline.render import day_editions, labels
 from ..profiles import Profile
 from ..store import Store
 
@@ -81,6 +81,12 @@ def has_followed(md: str, lang: str, follow: list[str], cats: dict[str, Profile]
     wanted = {cats[c].name(lang) for c in follow if c in cats}
     titles = re.findall(r"(?m)^## (.+)$", md)
     return not follow or any(title.strip() in wanted for title in titles)
+
+
+def has_calendar(md: str, lang: str) -> bool:
+    """The briefing carries the Upcoming section (calendar events), which every reader gets."""
+    title = labels(lang)["upcoming"]
+    return re.search(rf"(?m)^## {re.escape(title)}\s*$", md) is not None
 
 
 class Commands:
@@ -214,17 +220,20 @@ class Commands:
 
     def _today(self, chat_id: str, args: list[str], sub, lang: str) -> Reply:
         """Every edition of the latest day, in time order. An edition with none of the
-        followed categories is left out; when every one is, the first says so."""
+        followed categories and no calendar is left out; when the day has none of them, the
+        first edition says so."""
         t = TEXT[lang]
         editions = [p.read_text(encoding="utf-8") for _, p in day_editions(self.cfg, lang)]
         if not editions:
             return Reply(t["today_none"])
         follow = (sub or {}).get("categories") or []
         cats = enabled_categories(self.cfg)
-        kept = [md for md in editions if has_followed(md, lang, follow, cats)] or editions[:1]
-        return Reply(
-            "\n\n".join(personalize(md, lang, follow, cats, t["today_empty"]) for md in kept)
-        )
+        followed = [has_followed(md, lang, follow, cats) for md in editions]
+        kept = [
+            md for md, ok in zip(editions, followed, strict=True) if ok or has_calendar(md, lang)
+        ] or editions[:1]
+        note = "" if any(followed) else t["today_empty"]
+        return Reply("\n\n".join(personalize(md, lang, follow, cats, note) for md in kept))
 
     def _lang(self, chat_id: str, args: list[str], sub, lang: str) -> Reply:
         t = TEXT[lang]
