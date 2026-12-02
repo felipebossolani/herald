@@ -120,7 +120,8 @@ herald             # der echte Lauf: liefert an die Kanäle, die Sie eingeschalt
 ```
 
 Noch kein Schlüssel? Wählen Sie `none` in `herald init`: Sie erhalten ein Briefing aus dem Text
-der Feeds, ganz ohne Modell. Um ein Claude- oder ChatGPT-Abo zu nutzen, installieren Sie Herald
+der Feeds, ganz ohne Modell. Die Meldungen bleiben in der Sprache ihrer Quelle, unübersetzt:
+nur die Abschnittstitel folgen der Sprache des Briefings. Um ein Claude- oder ChatGPT-Abo zu nutzen, installieren Sie Herald
 stattdessen aus dem Quellcode mit uv (siehe
 [Getting started](docs/getting-started.md#install-from-source)).
 

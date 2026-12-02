@@ -17,10 +17,32 @@ default. If a provider block has no `api_key`, Herald reads the provider's envir
 | `ollama` | none | set explicitly | Local models (`http://localhost:11434/v1`) |
 | `claude-code` | your `claude` login | `haiku` / `opus` | Uses your Claude subscription through the installed CLI |
 | `codex` | your `codex` login | account default | Uses your ChatGPT subscription through the installed CLI |
-| `none` | | | No LLM: the stories are ranked by the pre-filter and keep their feed headline and lede, untranslated and cut at a word, in every briefing language. Free, for a first look or a test |
+| `none` | | | No LLM: the stories are ranked by the pre-filter and keep their feed headline and lede, untranslated and cut at a word, in every briefing language. Only the headings follow the briefing language: a Portuguese briefing has stories in English and other languages, and an English one has Portuguese text under English headings. Free, for a first look or a test |
 
 Scoring and writing can use different providers: edit `ai.scoring` and `ai.enrichment` in
 `config.json`.
+
+## Choosing model ids
+
+`anthropic`, `claude-code` and `codex` work with empty model settings (the defaults above).
+`openai`, `openrouter`, `opencode`, `gemini` and `ollama` have no default in Herald, because
+their catalogs change and differ by account: pick two ids from the provider's own list, and
+copy them exactly.
+
+- `HERALD_SCORING_MODEL`: a small, cheap model. It reads every candidate story, in batches.
+- `HERALD_ENRICH_MODEL`: a strong model. It writes the selected entries, in every briefing
+  language.
+
+| Provider | Where the ids are |
+|---|---|
+| `openai` | https://platform.openai.com/docs/models, or `GET /v1/models` with the key |
+| `openrouter` | https://openrouter.ai/models (ids look like `vendor/model`) |
+| `opencode` | the model list of your OpenCode plan (Go, or Zen with its `base_url`) |
+| `gemini` | https://ai.google.dev/gemini-api/docs/models |
+| `ollama` | `ollama list` on the machine that runs Ollama (pull the models first) |
+
+A wrong id fails the first AI call of a run, and the run report names the provider and the error.
+The first run with the key shows what the pair costs on the report's `total` line.
 
 ## Using a Claude or ChatGPT subscription (`claude-code`, `codex`)
 

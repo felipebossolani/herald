@@ -119,7 +119,8 @@ herald             # la ejecución real: entrega en los canales que activaste
 ```
 
 ¿Aún no tienes clave? Elige `none` en `herald init`: recibes un resumen hecho con el texto de los
-feeds, sin ningún modelo. Para usar una suscripción de Claude o de ChatGPT, instala desde el
+feeds, sin ningún modelo. Las noticias quedan en el idioma de su fuente, sin traducir: solo los
+títulos de las secciones siguen el idioma del resumen. Para usar una suscripción de Claude o de ChatGPT, instala desde el
 código fuente con uv (consulta [Getting started](docs/getting-started.md#install-from-source)).
 
 ## Próximos pasos

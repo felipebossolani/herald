@@ -178,7 +178,10 @@ def init(
 
     if provider is None:
         say("\nAI provider: " + ", ".join(PROVIDERS))
-        say("  (claude-code/codex use your signed-in CLI subscription; none = no AI)")
+        say(
+            "  (claude-code/codex use your signed-in CLI subscription; none = no AI: stories stay"
+            " in their source's language, untranslated)"
+        )
         provider = ask("provider [anthropic]: ").strip() or "anthropic"
     if provider not in PROVIDERS:
         raise ValueError(f"unknown provider {provider!r}; choose one of {', '.join(PROVIDERS)}")

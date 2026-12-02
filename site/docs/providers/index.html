@@ -155,6 +155,7 @@
 <nav class="toc" aria-label="On this page">
 <p>On this page</p>
 <ol>
+<li><a href="#choosing-model-ids">Choosing model ids</a></li>
 <li><a href="#using-a-claude-or-chatgpt-subscription-claude-code-codex">Using a Claude or ChatGPT subscription (<code>claude-code</code>, <code>codex</code>)</a></li>
 </ol>
 </nav>
@@ -227,13 +228,57 @@ default. If a provider block has no <code>api_key</code>, Herald reads the provi
 <td><code>none</code></td>
 <td></td>
 <td></td>
-<td>No LLM: the stories are ranked by the pre-filter and keep their feed headline and lede, untranslated and cut at a word, in every briefing language. Free, for a first look or a test</td>
+<td>No LLM: the stories are ranked by the pre-filter and keep their feed headline and lede, untranslated and cut at a word, in every briefing language. Only the headings follow the briefing language: a Portuguese briefing has stories in English and other languages, and an English one has Portuguese text under English headings. Free, for a first look or a test</td>
 </tr>
 </tbody>
 </table>
 </div>
 <p>Scoring and writing can use different providers: edit <code>ai.scoring</code> and <code>ai.enrichment</code> in
 <code>config.json</code>.</p>
+<h2 id="choosing-model-ids"><a class="anchor" href="#choosing-model-ids">Choosing model ids</a></h2>
+<p><code>anthropic</code>, <code>claude-code</code> and <code>codex</code> work with empty model settings (the defaults above).
+<code>openai</code>, <code>openrouter</code>, <code>opencode</code>, <code>gemini</code> and <code>ollama</code> have no default in Herald, because
+their catalogs change and differ by account: pick two ids from the provider's own list, and
+copy them exactly.</p>
+<ul>
+<li><code>HERALD_SCORING_MODEL</code>: a small, cheap model. It reads every candidate story, in batches.</li>
+<li><code>HERALD_ENRICH_MODEL</code>: a strong model. It writes the selected entries, in every briefing
+language.</li>
+</ul>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Where the ids are</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>openai</code></td>
+<td>https://platform.openai.com/docs/models, or <code>GET /v1/models</code> with the key</td>
+</tr>
+<tr>
+<td><code>openrouter</code></td>
+<td>https://openrouter.ai/models (ids look like <code>vendor/model</code>)</td>
+</tr>
+<tr>
+<td><code>opencode</code></td>
+<td>the model list of your OpenCode plan (Go, or Zen with its <code>base_url</code>)</td>
+</tr>
+<tr>
+<td><code>gemini</code></td>
+<td>https://ai.google.dev/gemini-api/docs/models</td>
+</tr>
+<tr>
+<td><code>ollama</code></td>
+<td><code>ollama list</code> on the machine that runs Ollama (pull the models first)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A wrong id fails the first AI call of a run, and the run report names the provider and the error.
+The first run with the key shows what the pair costs on the report's <code>total</code> line.</p>
 <h2 id="using-a-claude-or-chatgpt-subscription-claude-code-codex"><a class="anchor" href="#using-a-claude-or-chatgpt-subscription-claude-code-codex">Using a Claude or ChatGPT subscription (<code>claude-code</code>, <code>codex</code>)</a></h2>
 <p>Herald runs the unmodified CLI you installed and signed in to, as a subprocess, and reads its
 JSON output. It never reads or stores the CLI's credentials.</p>

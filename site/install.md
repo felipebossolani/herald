@@ -69,11 +69,11 @@ each extra language adds writing cost. Remember the list; the first one is the p
 | Provider | What the user needs | Install path |
 |---|---|---|
 | `anthropic` (recommended) | An Anthropic API key. Defaults to `claude-haiku-5-5` and `claude-opus-5-5`; a run usually costs well under US$ 1 | Docker or uv |
-| `openai`, `openrouter`, `opencode`, `gemini` | That provider's API key and the two model ids to use | Docker or uv |
+| `openai`, `openrouter`, `opencode`, `gemini` | That provider's API key and the two model ids to use (where to find them: https://herald.day/docs/providers/#choosing-model-ids) | Docker or uv |
 | `claude-code` | A Claude subscription, with the `claude` CLI signed in on this machine | uv |
 | `codex` | A ChatGPT subscription, with the `codex` CLI signed in on this machine | uv |
 | `ollama` | A local Ollama server with the models pulled (`ollama list`) | uv |
-| `none` | Nothing: a free briefing from the feed text, no AI. Stories keep their source's language and wording (headline and lede, untranslated): good for a first look, not what the AI briefing reads like | Docker or uv |
+| `none` | Nothing: a free briefing from the feed text, no AI. Stories keep their source's language and wording (headline and lede, untranslated); only the headings follow the briefing language, so a Portuguese briefing has English stories and an English one has Portuguese text under English headings. Good for a first look, not what the AI briefing reads like | Docker or uv |
 
 - **No key yet.** If the user wants an AI provider but will add its key later, choose that
   provider anyway: step 7 runs on `none` until the key exists and gives the command to switch
@@ -297,7 +297,8 @@ Send the user one message with:
 - the keys to fill, one `KEY=value` per line, no spaces around `=`: the provider's key
   (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `OPENCODE_API_KEY` or
   `GEMINI_API_KEY`), the model ids for `openai`, `openrouter`, `opencode`, `gemini` and `ollama`
-  (`HERALD_SCORING_MODEL` for a cheap model, `HERALD_ENRICH_MODEL` for a strong one), and the
+  (`HERALD_SCORING_MODEL` for a cheap model, `HERALD_ENRICH_MODEL` for a strong one; don't guess
+  ids: https://herald.day/docs/providers.md says where each provider lists them), and the
   keys of each channel from step 6, each with its setup guide link;
 - optional: `SEC_USER_AGENT` with their name and email if they follow US categories (the SEC
   asks automated clients for contact details), and the free `FRED_API_KEY` and
@@ -527,7 +528,8 @@ In their language, briefly:
 - **Email recipients:** `./herald subscribers add <address> --lang <language> --confirmed`,
   `./herald subscribers list`, `./herald subscribers unsubscribe <address>`.
 - **Past runs:** `./herald runs` (dry runs are marked). Docs: https://herald.day/docs/
-- **With `none`:** the briefing is untranslated feed text until an AI provider is set
+- **With `none`:** the briefing is untranslated feed text, each story in its source's language
+  whatever the briefing language, until an AI provider is set
   (`./herald config set provider <provider>` once its key is in `.env`).
 
 ## Updating

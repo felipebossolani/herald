@@ -18,10 +18,33 @@ provedor. Se um bloco de provedor não tiver `api_key`, o Herald lê a variável
 | `ollama` | nenhuma | definir explicitamente | Modelos locais (`http://localhost:11434/v1`) |
 | `claude-code` | seu login no `claude` | `haiku` / `opus` | Usa sua assinatura do Claude pelo CLI instalado |
 | `codex` | seu login no `codex` | padrão da conta | Usa sua assinatura do ChatGPT pelo CLI instalado |
-| `none` | | | Sem LLM: as notícias são ordenadas pelo pré-filtro e mantêm o título e o lide do feed, sem tradução e cortados numa palavra, em todos os idiomas do briefing. De graça, para uma primeira olhada ou um teste |
+| `none` | | | Sem LLM: as notícias são ordenadas pelo pré-filtro e mantêm o título e o lide do feed, sem tradução e cortados numa palavra, em todos os idiomas do briefing. Só os títulos das seções seguem o idioma do briefing: um briefing em português traz notícias em inglês e em outras línguas, e um em inglês traz texto em português sob títulos em inglês. De graça, para uma primeira olhada ou um teste |
 
 Nota e redação podem usar provedores diferentes: edite `ai.scoring` e `ai.enrichment` no
 `config.json`.
+
+## Escolhendo os ids dos modelos
+
+`anthropic`, `claude-code` e `codex` funcionam com os modelos vazios (os padrões acima). `openai`,
+`openrouter`, `opencode`, `gemini` e `ollama` não têm padrão no Herald, porque os catálogos mudam e
+variam de conta para conta: escolha dois ids na lista do próprio provedor e copie-os exatamente.
+
+- `HERALD_SCORING_MODEL`: um modelo pequeno e barato. Ele lê todas as notícias candidatas, em
+  lotes.
+- `HERALD_ENRICH_MODEL`: um modelo forte. Ele escreve as entradas escolhidas, em todos os idiomas
+  do briefing.
+
+| Provedor | Onde estão os ids |
+|---|---|
+| `openai` | https://platform.openai.com/docs/models, ou `GET /v1/models` com a chave |
+| `openrouter` | https://openrouter.ai/models (os ids têm a forma `fornecedor/modelo`) |
+| `opencode` | a lista de modelos do seu plano OpenCode (Go, ou Zen com o `base_url` dele) |
+| `gemini` | https://ai.google.dev/gemini-api/docs/models |
+| `ollama` | `ollama list` na máquina que roda o Ollama (baixe os modelos antes) |
+
+Um id errado faz falhar a primeira chamada de IA da execução, e o relatório da execução diz o
+provedor e o erro. A primeira execução com a chave mostra quanto o par custa na linha `total` do
+relatório.
 
 ## Usando uma assinatura do Claude ou do ChatGPT (`claude-code`, `codex`)
 

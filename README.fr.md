@@ -122,7 +122,8 @@ herald             # l'exécution réelle : livre sur les canaux que vous avez a
 ```
 
 Pas encore de clé ? Choisissez `none` dans `herald init` : vous obtenez un briefing construit à
-partir du texte des flux, sans aucun modèle. Pour utiliser un abonnement Claude ou ChatGPT,
+partir du texte des flux, sans aucun modèle. Les articles restent dans la langue de leur source,
+sans traduction : seuls les titres des sections suivent la langue du briefing. Pour utiliser un abonnement Claude ou ChatGPT,
 installez plutôt depuis les sources avec uv (voir
 [Getting started](docs/getting-started.md#install-from-source)).
 

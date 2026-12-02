@@ -115,7 +115,8 @@ herald             # the real run: delivers to the channels you turned on
 ```
 
 No key yet? Choose `none` in `herald init`: you get a briefing built from the feed text, with no
-model at all. To use a Claude or ChatGPT subscription, install from source with uv instead (see
+model at all. Its stories stay in their source's language, untranslated: only the headings
+follow the briefing language. To use a Claude or ChatGPT subscription, install from source with uv instead (see
 [Getting started](docs/getting-started.md#install-from-source)).
 
 ## Next steps

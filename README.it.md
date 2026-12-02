@@ -119,7 +119,8 @@ herald             # l'esecuzione vera: consegna sui canali che hai attivato
 ```
 
 Non hai ancora una chiave? Scegli `none` in `herald init`: ricevi un briefing costruito dal testo
-dei feed, senza alcun modello. Per usare un abbonamento a Claude o a ChatGPT, installa invece dal
+dei feed, senza alcun modello. Le notizie restano nella lingua della fonte, senza traduzione:
+solo i titoli delle sezioni seguono la lingua del briefing. Per usare un abbonamento a Claude o a ChatGPT, installa invece dal
 codice sorgente con uv (vedi [Getting started](docs/getting-started.md#install-from-source)).
 
 ## Prossimi passi

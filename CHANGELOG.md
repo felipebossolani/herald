@@ -16,6 +16,12 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Run time: the agent runbook and the guides give a range (a no-AI run over 300 to 500 sources
   took 3m45s to 7m20s on 2 vCPUs, mostly from the fetch) instead of "about 4 minutes", and the
   cron head start is sized from the slowest measured run, not the last one (#185).
+- The providers guide has a "Choosing model ids" section: `openai`, `openrouter`, `opencode`,
+  `gemini` and `ollama` have no default model in Herald, so it says where each lists its ids,
+  and the agent runbook points there instead of letting an agent guess. Wherever `none` is
+  offered (READMEs, providers guide, runbook, `herald init`), it now says plainly that stories
+  stay in their source's language: a Portuguese briefing has English stories, and an English
+  one Portuguese text under English headings (#185).
 
 ### Fixed
 - An every-day schedule ran nothing: the agent runbook said "every day is `*`", so the cron line
