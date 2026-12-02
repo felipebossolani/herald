@@ -374,7 +374,8 @@ HERALD_AI_PROVIDER=none ./herald --dry-run
 ```
 
 It ends with a run report (`status=ok`) and one `briefing <lang>:` line per language, pointing at
-`data/briefings/<date>.<lang>.md` (`/app/data` inside Docker is `~/herald/data`). Show the user
+`data/briefings/<date>.<lang>.dry-run.md` (`/app/data` inside Docker is `~/herald/data`; a dry
+run never overwrites the `<date>.<lang>.md` a real run delivered). Show the user
 the `funnel` line and offer to show the briefing. Note the `took` time on the report's first line:
 step 10 uses it. A `status=failed` report names the problem; the full report is in
 `data/reports/`.
@@ -509,7 +510,8 @@ In their language, briefly:
 
 - **Where things live** (`~/herald`): `config.json` (categories, channels, languages, time
   zone, watchlists), `.env` (keys; only they edit it), the launcher `herald`, and `data/`:
-  briefings in `data/briefings/<date>.<lang>.md`, run reports in `data/reports/`, the cron log in
+  briefings in `data/briefings/<date>.<lang>.md` (a dry run's in `<date>.<lang>.dry-run.md`), run
+  reports in `data/reports/`, the cron log in
   `data/cron.log`.
 - **Schedule:** the delivery time, the start time, the time zone and days, and where it runs.
   Each run's report line in `data/cron.log` (`grep 'status=' data/cron.log`) shows its status

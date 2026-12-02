@@ -407,7 +407,8 @@ a failed ping only logs a warning.
   any items. The run report adds a `health` line naming dead sources; `--apply` marks them
   `dead` in the catalog (pinned entries kept).
 - `--dry-run`: runs fetch → render, writes files, **no delivery and no history
-  write**. Combined with `scoring.provider = "none"` it skips all LLM calls
+  write**. Its briefing goes to `<date>.<lang>.dry-run.md`, so it never overwrites the one a real
+  run delivered that day, and the bot, the MCP server and `notify preview` ignore it. Combined with `scoring.provider = "none"` it skips all LLM calls
   (pre-filter relevance becomes the score) for zero-cost smoke tests.
 
 ---

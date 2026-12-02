@@ -629,7 +629,9 @@ erros, silenciosa = nunca trouxe nenhum item. O relatório da execução ganha u
 com o nome das fontes mortas; <code>--apply</code> as marca como <code>dead</code> no catálogo (entradas fixadas são
 mantidas).</li>
 <li><code>--dry-run</code>: roda da coleta à renderização e grava os arquivos, <strong>sem entrega e sem gravar no
-histórico</strong>. Junto com <code>scoring.provider = &quot;none&quot;</code>, pula todas as chamadas de LLM (a relevância
+histórico</strong>. O briefing dele vai para <code>&lt;date&gt;.&lt;lang&gt;.dry-run.md</code>, então nunca sobrescreve o que
+uma execução de verdade entregou no mesmo dia, e o bot, o servidor MCP e o <code>notify preview</code> o
+ignoram. Junto com <code>scoring.provider = &quot;none&quot;</code>, pula todas as chamadas de LLM (a relevância
 do pré-filtro vira a nota), para smoke tests de custo zero.</li>
 </ul>
 <hr />

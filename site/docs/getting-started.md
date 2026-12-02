@@ -103,7 +103,7 @@ uv sync --extra embed            # 'embed' adds local multilingual embeddings (f
 uv run herald init               # onboarding: creates config.json and .env, asks provider + categories
 # fill in the provider's key in .env, if it needs one (see docs/providers.md)
 
-uv run herald --dry-run          # writes data/briefings/<date>.*.md, sends nothing, records nothing
+uv run herald --dry-run          # writes data/briefings/<date>.<lang>.dry-run.md, sends nothing, records nothing
 uv run herald                    # real run: delivers to enabled channels and records history
 ```
 

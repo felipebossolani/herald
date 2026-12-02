@@ -57,6 +57,36 @@ def test_Should_ReturnLatestBriefing_When_NoDateGiven(deployment):
     assert res["date"] == "2026-11-29" and "Copom" in res["markdown"]
 
 
+def test_Should_KeepTheDeliveredBriefing_When_ADryRunRendersTheSameDay(tmp_path):
+    """A dry run writes <date>.<lang>.dry-run.md: the briefing a real run delivered that day
+    stays as it was, and the readers of data/briefings (bot, MCP, preview) never see it (#185)."""
+    from herald.pipeline.render import briefing_files
+    from herald.pipeline.run import local_day, stage_render
+    from tests.conftest import make_ctx
+
+    ctx = make_ctx(tmp_path)
+    delivered = stage_render(ctx, [])[1]
+    for path in delivered.values():
+        path.write_text("delivered")
+    ctx.dry_run = True
+
+    dry = stage_render(ctx, [])[1]
+
+    day = local_day(ctx).isoformat()
+    assert {p.name for p in dry.values()} == {f"{day}.{lang}.dry-run.md" for lang in dry}
+    assert all(p.read_text() == "delivered" for p in delivered.values())
+    assert briefing_files(ctx.cfg) == sorted(delivered.values(), reverse=True)
+
+
+def test_Should_ServeTheRealBriefing_When_ANewerDryRunExists(deployment):
+    out = deployment / "data" / "briefings"
+    (out / "2026-11-30.pt-BR.dry-run.md").write_text("dry run")
+
+    res = mcp_server.herald_briefing()
+
+    assert res["date"] == "2026-11-29" and "Copom" in res["markdown"]
+
+
 def test_Should_ReturnOneSection_When_CategoryGiven(deployment):
     res = mcp_server.herald_briefing(category="br-sports")
     assert res["category"] == "Esportes Brasil"
