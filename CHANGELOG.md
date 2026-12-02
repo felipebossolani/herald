@@ -24,6 +24,14 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - When the container can't write a mounted file, `herald init` and `herald categories` print
   one line naming it and the `--user "$(id -u):$(id -g)"` fix instead of a `PermissionError`
   traceback (#162).
+- The GitHub Actions daily run passes every variable of `.env.example` from the secret of the
+  same name, so it works with every API-key provider (`HERALD_AI_PROVIDER` and the model
+  variables included) and every channel but email, whose subscriber list Actions doesn't keep.
+  Before, the OpenRouter and OpenCode keys and the Resend, Teams, Google Chat, WhatsApp, Matrix,
+  ntfy and Pushover secrets never reached the run. `.env.example` gains `REDDIT_CLIENT_ID` and
+  `REDDIT_CLIENT_SECRET`, which the workflow already passed; a test keeps the two in sync, and
+  `docs/scheduling.md` lists the secrets. The agent runbook offers Actions for those providers
+  and channels (#163).
 
 ## [0.3.5-beta] - 2026-12-01
 

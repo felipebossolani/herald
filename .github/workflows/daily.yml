@@ -29,10 +29,18 @@ jobs:
     if: vars.HERALD_DAILY == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    # Every variable in .env.example, from the secret of the same name (unset secrets are empty,
+    # which Herald treats as unset). tests/test_daily_workflow.py keeps the two in sync.
+    # GITHUB_TOKEN is the workflow's own token.
     env:
       TZ: America/Sao_Paulo
+      HERALD_AI_PROVIDER: ${{ secrets.HERALD_AI_PROVIDER }}
+      HERALD_SCORING_MODEL: ${{ secrets.HERALD_SCORING_MODEL }}
+      HERALD_ENRICH_MODEL: ${{ secrets.HERALD_ENRICH_MODEL }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
       CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
@@ -41,14 +49,28 @@ jobs:
       REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      SMTP_FROM: ${{ secrets.SMTP_FROM }}
+      HERALD_UNSUBSCRIBE_URL: ${{ secrets.HERALD_UNSUBSCRIBE_URL }}
       SMTP_HOST: ${{ secrets.SMTP_HOST }}
       SMTP_USER: ${{ secrets.SMTP_USER }}
       SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
-      SMTP_FROM: ${{ secrets.SMTP_FROM }}
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
+      GOOGLE_CHAT_WEBHOOK_URL: ${{ secrets.GOOGLE_CHAT_WEBHOOK_URL }}
       HERALD_WEBHOOK_URL: ${{ secrets.HERALD_WEBHOOK_URL }}
       HERALD_WEBHOOK_SECRET: ${{ secrets.HERALD_WEBHOOK_SECRET }}
+      HERALD_WEBHOOK_TOKEN: ${{ secrets.HERALD_WEBHOOK_TOKEN }}
+      WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
+      WHATSAPP_PHONE_NUMBER_ID: ${{ secrets.WHATSAPP_PHONE_NUMBER_ID }}
+      MATRIX_TOKEN: ${{ secrets.MATRIX_TOKEN }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+      PUSHOVER_TOKEN: ${{ secrets.PUSHOVER_TOKEN }}
+      PUSHOVER_USER: ${{ secrets.PUSHOVER_USER }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      HERALD_MCP_TOKEN: ${{ secrets.HERALD_MCP_TOKEN }}
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.0

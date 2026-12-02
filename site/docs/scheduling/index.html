@@ -190,13 +190,88 @@ line (without <code>-it</code>) from cron, for example:</p>
 <pre><code>0 6 * * 1-5  cd /path/to/herald &amp;&amp; docker run --rm --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD/config.json:/app/config.json&quot; -v &quot;$PWD/.env:/app/.env&quot; -v &quot;$PWD/data:/app/data&quot; ghcr.io/felipebossolani/herald:beta &gt;&gt; data/cron.log 2&gt;&amp;1
 </code></pre>
 <h2 id="github-actions"><a class="anchor" href="#github-actions">GitHub Actions</a></h2>
-<p><code>.github/workflows/daily.yml</code> runs at 06:00 BRT on weekdays. To turn it on:</p>
+<p><code>.github/workflows/daily.yml</code> runs at 06:00 BRT on weekdays (the <code>cron</code> line is in UTC). To turn
+it on in your fork:</p>
 <ul>
 <li>set the repository variable <code>HERALD_DAILY=true</code>;</li>
-<li>add <code>HERALD_CONFIG_JSON</code> and your API keys as secrets.</li>
+<li>add your <code>config.json</code> as the <code>HERALD_CONFIG_JSON</code> secret;</li>
+<li>add each variable you filled in <code>.env</code> as a secret of the same name.</li>
 </ul>
-<p>It works with API-key providers only, and never caches subscriber data. You can also start it
-by hand.</p>
+<pre><code class="language-bash">gh variable set HERALD_DAILY --body true
+gh secret set HERALD_CONFIG_JSON &lt; config.json
+gh secret set ANTHROPIC_API_KEY    # prompts for the value
+</code></pre>
+<p>The workflow passes every variable of <code>.env.example</code> from the secret of the same name; a secret
+you don't set arrives empty, which Herald treats as unset:</p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Secrets</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HERALD_AI_PROVIDER</code>, <code>HERALD_SCORING_MODEL</code>, <code>HERALD_ENRICH_MODEL</code></td>
+<td>The AI provider (<code>anthropic</code> when unset) and its models</td>
+</tr>
+<tr>
+<td><code>ANTHROPIC_API_KEY</code>, <code>OPENAI_API_KEY</code>, <code>OPENROUTER_API_KEY</code>, <code>OPENCODE_API_KEY</code>, <code>GEMINI_API_KEY</code></td>
+<td>The provider's key</td>
+</tr>
+<tr>
+<td><code>FRED_API_KEY</code>, <code>CONGRESS_API_KEY</code>, <code>SEC_USER_AGENT</code></td>
+<td>US data APIs and the contact the SEC asks for</td>
+</tr>
+<tr>
+<td><code>REDDIT_CLIENT_ID</code>, <code>REDDIT_CLIENT_SECRET</code></td>
+<td>The Reddit sources</td>
+</tr>
+<tr>
+<td><code>TELEGRAM_BOT_TOKEN</code>, <code>TELEGRAM_CHAT_ID</code></td>
+<td>Telegram</td>
+</tr>
+<tr>
+<td><code>SMTP_FROM</code>, <code>HERALD_UNSUBSCRIBE_URL</code>, <code>SMTP_HOST</code>, <code>SMTP_USER</code>, <code>SMTP_PASSWORD</code>, <code>RESEND_API_KEY</code></td>
+<td>Email</td>
+</tr>
+<tr>
+<td><code>SLACK_WEBHOOK_URL</code>, <code>DISCORD_WEBHOOK_URL</code>, <code>TEAMS_WEBHOOK_URL</code>, <code>GOOGLE_CHAT_WEBHOOK_URL</code></td>
+<td>Slack, Discord, Teams, Google Chat</td>
+</tr>
+<tr>
+<td><code>HERALD_WEBHOOK_URL</code>, <code>HERALD_WEBHOOK_SECRET</code>, <code>HERALD_WEBHOOK_TOKEN</code></td>
+<td>The webhook</td>
+</tr>
+<tr>
+<td><code>WHATSAPP_TOKEN</code>, <code>WHATSAPP_PHONE_NUMBER_ID</code></td>
+<td>WhatsApp</td>
+</tr>
+<tr>
+<td><code>MATRIX_TOKEN</code></td>
+<td>Matrix</td>
+</tr>
+<tr>
+<td><code>NTFY_TOPIC</code>, <code>NTFY_TOKEN</code>, <code>PUSHOVER_TOKEN</code>, <code>PUSHOVER_USER</code></td>
+<td>ntfy and Pushover</td>
+</tr>
+<tr>
+<td><code>GITHUB_TOKEN</code></td>
+<td>The GitHub source's rate limit: the workflow's own token, nothing to add</td>
+</tr>
+<tr>
+<td><code>HERALD_MCP_TOKEN</code></td>
+<td>Not used by the daily run</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>It works with the API-key providers (<code>anthropic</code>, <code>openai</code>, <code>openrouter</code>, <code>opencode</code>,
+<code>gemini</code>) and <code>none</code>; <code>claude-code</code> and <code>codex</code> need your signed-in CLI, and <code>ollama</code> a server
+the runner can reach. Every channel works except email: subscriber data
+(<code>data/subscribers.db</code>) is never cached on Actions, so send email from a host of your own. You
+can also start it by hand: <code>gh workflow run daily.yml</code>, with <code>-f dry_run=true</code> to send nothing.</p>
         </div>
         <footer class="doc-foot">
 <p class="edit"><a href="https://github.com/felipebossolani/herald/edit/main/docs/scheduling.md">Edit this page on GitHub</a></p>
