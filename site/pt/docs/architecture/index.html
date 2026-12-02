@@ -302,7 +302,9 @@ notícias publicadas recentemente (§1.6).</p>
 <p>Objetivo: reduzir ~3–5 mil itens brutos a algumas centenas de candidatos.</p>
 <p>Para cada item, em ordem:</p>
 <ol>
-<li><strong>Recência</strong>: fora da janela → descarta.</li>
+<li><strong>Recência</strong>: fora da janela → descarta. Uma URL cujo caminho traz uma data (<code>/2023/06/16/</code>)
+mais de 2 dias anterior à data do feed vale pela data da URL, porque feeds redatam páginas
+atualizadas ou reaproveitadas (o Valor redata todo dia o link de um ao vivo de 2023).</li>
 <li><strong>Roteamento</strong> → perfis candidatos (§3.2).</li>
 <li><strong>Regras fixas</strong> por perfil (do front matter do perfil):
 <ul>

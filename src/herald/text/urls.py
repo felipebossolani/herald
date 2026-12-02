@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+from datetime import UTC, datetime
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 TRACKING_PARAMS = {
@@ -72,6 +73,20 @@ def canonical_url(url: str) -> str:
     ]
     query.sort()
     return urlunsplit((scheme, host, path, urlencode(query), ""))
+
+
+_PATH_DATE = re.compile(r"/((?:19|20)\d\d)/(0[1-9]|1[0-2])/(0[1-9]|[12]\d|3[01])(?:/|$)")
+
+
+def url_date(url: str) -> datetime | None:
+    """The day in a `/YYYY/MM/DD/` URL path (midnight UTC): when the page first went up."""
+    m = _PATH_DATE.search(urlsplit(url).path)
+    if not m:
+        return None
+    try:
+        return datetime(int(m[1]), int(m[2]), int(m[3]), tzinfo=UTC)
+    except ValueError:  # 2023/02/30
+        return None
 
 
 def url_id(url: str) -> str:

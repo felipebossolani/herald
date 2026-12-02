@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
+
 from ..models import Item
-from ..text.urls import canonical_url, url_id
+from ..text.urls import canonical_url, url_date, url_id
 from ..text.wire import detect_wire
 from .context import RunContext
+
+URL_DATE_SLACK = timedelta(days=2)  # time zones, late edits, a story posted near midnight
 
 
 def _richness(it: Item) -> tuple:
@@ -20,6 +24,11 @@ def normalize(ctx: RunContext, items: list[Item]) -> list[Item]:
         it.wire = detect_wire(it.url, it.author, f"{it.lede}\n{it.text or ''}")
         if it.published_at > ctx.now:  # future-dated feeds
             it.published_at = ctx.now
+        # a feed date days after the URL's date is an update or a recycled permalink (Valor
+        # re-dates a 2023 live blog every day), not new: prefilter's window then drops it
+        day = url_date(it.url)
+        if day and it.published_at - day > URL_DATE_SLACK:
+            it.published_at = day
         prev = by_id.get(it.id)
         if prev is None:
             by_id[it.id] = it

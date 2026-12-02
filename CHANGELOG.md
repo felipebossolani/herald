@@ -45,6 +45,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
   request slot. It went out milliseconds before the first API call of a run, two requests inside
   GDELT's documented one-per-5-seconds limit, so the first call of every run broke the limit. GDELT
   can still answer 429 to busy or shared addresses that stay within it (#180).
+- A page whose URL carries a date (`/2023/06/16/`) more than 2 days before its feed date now
+  counts from the URL's date, so the window drops it. Valor's feed dates a 2023 live-blog
+  permalink (`.../ao-vivo/2023/06/16/...`) to the current day, and it reached a briefing as
+  today's news (#180).
 
 ## [0.3.8-beta] - 2026-12-02
 
