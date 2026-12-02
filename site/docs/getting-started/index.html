@@ -213,7 +213,7 @@ total   $0.9814
 <h2 id="run-the-docker-image"><a class="anchor" href="#run-the-docker-image">Run the Docker image</a></h2>
 <p>Tagged releases publish a ready image, <code>ghcr.io/felipebossolani/herald</code>. Herald is in beta:
 <code>:beta</code> is the newest beta release, and every version also has its own tag, such as
-<code>:0.3.9-beta</code> (<code>:latest</code> arrives with the first stable release). Nothing to install but Docker:</p>
+<code>:0.3.10-beta</code> (<code>:latest</code> arrives with the first stable release). Nothing to install but Docker:</p>
 <pre><code class="language-bash">mkdir -p herald/data &amp;&amp; cd herald
 docker run --rm --entrypoint cat ghcr.io/felipebossolani/herald:beta /app/config.example.json &gt; config.json
 docker run --rm --entrypoint cat ghcr.io/felipebossolani/herald:beta /app/.env.example &gt; .env
