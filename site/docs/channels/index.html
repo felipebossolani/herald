@@ -173,7 +173,8 @@
         <div class="doc-body">
 <p>Every way Herald delivers the briefing, how to set each one up, how to test a channel without an
 account, and what happens when a run fails.</p>
-<p>Turn on one or more channels in the <code>notifiers</code> list in <code>config.json</code> (<code>&quot;enabled&quot;: true</code>). Each
+<p>Turn on one or more channels in the <code>notifiers</code> list in <code>config.json</code> (<code>&quot;enabled&quot;: true</code>), or
+with <code>herald config set channels telegram slack</code> (the types listed go on, every other one off). Each
 channel picks its own <code>languages</code> from <code>output.languages</code> (<code>pt-BR</code>, <code>en</code>, <code>es</code>, <code>fr</code>, <code>it</code>, <code>de</code>;
 see <a href="/docs/configuration/#output-languages">Output languages</a>); without <code>languages</code> it gets
 <code>output.primary</code>.</p>

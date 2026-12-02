@@ -195,6 +195,9 @@ Brasil e inglês; há suporte a seis idiomas:
 "output": { "languages": ["pt-BR", "en", "es"], "primary": "pt-BR" }
 ```
 
+- `herald config set languages pt-BR en es` grava as duas chaves (o primeiro código é o
+  `primary`) e dá a todo canal em `notifiers` os mesmos `languages`; para mandar menos idiomas a
+  um canal, edite o `languages` dele depois. Os códigos são conferidos antes de qualquer gravação.
 - Códigos desconhecidos são rejeitados ao carregar a configuração, tanto em `output.languages`
   quanto no `languages` de cada notifier.
 - `primary` é o idioma de um notifier sem `languages` e o idioma reserva do bot. Se ficar de fora,
@@ -220,7 +223,7 @@ padrões, está em `src/herald/config.py`.
 
 | Seção | Controla |
 |---|---|
-| `window_hours`, `timezone`, `schedule` | Janela de tempo, horário local, pular feriados da B3/NYSE |
+| `window_hours`, `timezone`, `schedule` | Janela de tempo, horário local (um nome IANA; `herald config set timezone Europe/Lisbon` confere e grava), pular feriados da B3/NYSE |
 | `sources` | Arquivos do catálogo, `max_tier`, listas para ligar e desligar fontes, `states` a seguir, limites por tier, limites de acesso (`rate_limit`: `per_host_interval_s`, `per_host_concurrency`, `timeout_s` e `max_concurrency`, o número de fontes buscadas ao mesmo tempo e o tamanho do pool de conexões, padrão 64) |
 | `profiles` | As categorias que você segue (`enabled`, gerenciado por `herald init` / `herald categories`); ajustes de `threshold`/`max_items` por categoria; `dir`, a pasta com os perfis das categorias (padrão `profiles`, relativa à pasta do arquivo de configuração; se ela não existir ou estiver vazia, `herald init` e `herald categories` param com um erro que mostra o caminho resolvido) |
 | `watchlists` | Tickers, empresas, pessoas, palavras-chave; documentos da CVM/SEC |
@@ -231,4 +234,4 @@ padrões, está em `src/herald/config.py`.
 | `history` | Janela para não repetir notícias e retenção |
 | `calendars` | Provedores da seção de agenda, datas do Copom e de outros bancos centrais, eventos manuais |
 | `site` | Site HTML estático e feeds; `base_url` (a URL pública dele) liga os feeds e faz os eventos de webhook, o botão do WhatsApp e as notificações push apontarem para cada página; `feed_days` |
-| `notifiers` | Canais de entrega |
+| `notifiers` | Canais de entrega ([Canais](channels.md)); `herald config set channels telegram slack` liga esses tipos e desliga todos os outros |

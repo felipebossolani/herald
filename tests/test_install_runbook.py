@@ -144,6 +144,9 @@ def test_Should_CoverTheWholeInstall_When_RunbookIsFollowed():
     assert ({}, ["--version"]) in calls
     assert any(a.command == "categories" and a.action == "list" for _, a in parsed)
     assert any(a.command == "init" and a.provider and a.categories for _, a in parsed)
+    # languages, channels and the time zone are set by the CLI, not by hand edits
+    keys = {a.key for _, a in parsed if a.command == "config" and a.action == "set"}
+    assert keys == {"languages", "channels", "timezone"}
     for action in ("preview", "send"):
         assert any(
             a.command == "notify" and a.action == action and a.sample and a.channel

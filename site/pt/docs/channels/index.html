@@ -173,7 +173,9 @@
         <div class="doc-body">
 <p>Todas as formas de o Herald entregar o briefing, como configurar cada uma, como testar um canal
 sem ter conta e o que acontece quando uma execução falha.</p>
-<p>Ligue um ou mais canais na lista <code>notifiers</code> do <code>config.json</code> (<code>&quot;enabled&quot;: true</code>). Cada canal
+<p>Ligue um ou mais canais na lista <code>notifiers</code> do <code>config.json</code> (<code>&quot;enabled&quot;: true</code>), ou com
+<code>herald config set channels telegram slack</code> (os tipos listados ligam, todos os outros
+desligam). Cada canal
 escolhe os próprios <code>languages</code> entre os de <code>output.languages</code> (<code>pt-BR</code>, <code>en</code>, <code>es</code>, <code>fr</code>, <code>it</code>,
 <code>de</code>; veja <a href="/pt/docs/configuration/#idiomas-de-sa%C3%ADda">Idiomas de saída</a>); sem <code>languages</code>, ele recebe o
 <code>output.primary</code>.</p>

@@ -66,14 +66,14 @@ herald             # real run: delivers to the enabled channels and records hist
 
 - `config.json` and `.env` must exist before Docker mounts them (otherwise Docker creates
   directories in their place), which is what the two `cat` lines are for. They are mounted
-  read-write, so `herald init` and `herald categories` can save your choices.
+  read-write, so `herald init`, `herald categories` and `herald config` can save your choices.
 - Mount the config at `/app/config.json`. Relative paths in it, such as `profiles.dir` and
   `sources.catalog`, start at the config file's folder, so a config mounted elsewhere does not
   find the shipped categories (`herald init` then names the folder it looked in).
 - `--user "$(id -u):$(id -g)"` runs the container as you, so it can save `config.json` and
   `data/` stays yours. The image runs as any uid; without `--user` it runs as uid 1000, and when
-  that user can't write a mounted file, `herald init` and `herald categories` stop with an error
-  naming the file.
+  that user can't write a mounted file, `herald init`, `herald categories` and `herald config`
+  stop with an error naming the file.
 - History, briefings, run reports and the embedding model live in `data/`.
 - The image works with API-key providers only; `claude-code` and `codex` need the host, where
   the CLI is signed in (see [providers](providers.md#using-a-claude-or-chatgpt-subscription-claude-code-codex)).
@@ -102,6 +102,17 @@ uv run herald                    # real run: delivers to enabled channels and re
 For scripts, pass both as flags: `herald init --provider anthropic --categories br eu-politics sports`.
 The providers and their keys are in [AI providers](providers.md).
 
+The briefing languages, the channels and the time zone are one command each:
+
+```bash
+herald config set languages en pt-BR         # written in both; the first is the primary
+herald config set channels telegram slack    # these channels on, every other one off
+herald config set timezone Europe/Lisbon     # an IANA name; it sets the briefing's date
+```
+
+Every channel gets all the languages ([Output languages](configuration.md#output-languages)),
+and a channel's keys go in `.env` ([Channels](channels.md)).
+
 **Zero-cost smoke test**, with no keys at all: `HERALD_AI_PROVIDER=none uv run herald --dry-run`.
 Pre-filter relevance becomes the score and entries use the feed text.
 
@@ -111,6 +122,7 @@ Pre-filter relevance becomes the score and entries use the feed text.
 herald [--config config.json] [--data-dir DIR] [--log-level INFO] run [--hours 24] [--profile ID ...] [--dry-run]
 herald init [--provider NAME] [--categories ID ...]          # onboarding
 herald categories list|set|add|remove [ID ...]               # the categories you follow
+herald config set languages|channels|timezone VALUE ...      # briefing languages, channels on, time zone
 herald --hours 6                                             # catch up on the last 6 hours
 herald --version                                             # the installed version
 herald history "Copom" [--days 30] [--profile br-economy]   # search past briefings, any language

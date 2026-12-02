@@ -190,6 +190,9 @@ Brazilian Portuguese and English; six languages are supported:
 "output": { "languages": ["pt-BR", "en", "es"], "primary": "pt-BR" }
 ```
 
+- `herald config set languages pt-BR en es` writes both keys (the first code is `primary`) and
+  gives every channel in `notifiers` the same `languages`; to send a channel fewer, edit its
+  `languages` afterwards. Codes are checked before anything is saved.
 - Unknown codes are rejected when the config loads, in `output.languages` and in every
   notifier's `languages`.
 - `primary` is the language of a notifier without `languages` and the bot's fallback. Left out,
@@ -213,7 +216,7 @@ Brazilian Portuguese and English; six languages are supported:
 
 | Section | Controls |
 |---|---|
-| `window_hours`, `timezone`, `schedule` | Time window, local time, skipping B3/NYSE holidays |
+| `window_hours`, `timezone`, `schedule` | Time window, local time (an IANA name; `herald config set timezone Europe/Lisbon` checks and saves it), skipping B3/NYSE holidays |
 | `sources` | Catalog files, `max_tier`, enable/disable lists, `states` to follow, per-tier caps, rate limits (`rate_limit`: `per_host_interval_s`, `per_host_concurrency`, `timeout_s`, and `max_concurrency`, the number of sources fetched at once and the connection pool size, default 64) |
 | `profiles` | The categories you follow (`enabled`, managed by `herald init` / `herald categories`); per-category `threshold`/`max_items` overrides; `dir`, the folder with the category profiles (default `profiles`, relative to the config file's folder; when it is missing or empty, `herald init` and `herald categories` stop with an error naming the resolved path) |
 | `watchlists` | Tickers, companies, people, keywords; CVM/SEC filings |
@@ -224,4 +227,4 @@ Brazilian Portuguese and English; six languages are supported:
 | `history` | Repeat-suppression window and retention |
 | `calendars` | Upcoming-section providers, Copom and other central-bank dates, manual events |
 | `site` | Static HTML site and feeds; `base_url` (its public URL) turns on the feeds and links webhook events, the WhatsApp button and the push notifications to each page; `feed_days` |
-| `notifiers` | Delivery channels |
+| `notifiers` | Delivery channels ([Channels](channels.md)); `herald config set channels telegram slack` turns those types on and every other one off |

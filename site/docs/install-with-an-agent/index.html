@@ -193,7 +193,7 @@ subscription.</li>
 clone with uv when your provider needs the host (<code>claude-code</code>, <code>codex</code>, <code>ollama</code>). It writes
 a small <code>herald</code> launcher there, so every command is <code>./herald ...</code>.</li>
 <li>Gets <code>config.json</code> and <code>.env</code> from Herald's examples, runs <code>herald init</code> with your provider
-and categories, and turns on your channels in <code>config.json</code>.</li>
+and categories, and <code>herald config set</code> with your languages, channels and time zone.</li>
 <li>Tells you which keys to fill in <code>.env</code> and where to get each one, then checks that each is
 set without reading it.</li>
 <li>Checks the setup at no cost: <code>herald --version</code>, <code>herald notify preview --sample</code> for each

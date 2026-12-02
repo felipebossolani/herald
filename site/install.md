@@ -24,7 +24,7 @@ Work from the raw text of this file. If a web tool gave you a summary, fetch it 
   that step.
 - **Exact commands.** Run them as written, from the Herald folder, `~/herald` (start with
   `cd ~/herald` if your shell does not keep the directory). Replace only what a step says to
-  replace: the provider, categories, channel, schedule or folder.
+  replace: the provider, categories, languages, channels, time zone, schedule or folder.
 - **Ask, don't escalate.** Don't use `sudo` or install system packages yourself; tell the user
   what to run.
 - Linux and macOS are supported; on Windows, run everything inside WSL 2.
@@ -170,7 +170,7 @@ Replace `anthropic` with the chosen provider and `br global` with the chosen cat
 `HERALD_AI_PROVIDER` in `.env` and `profiles.enabled` in `config.json`, and prints the categories
 and how many sources the run will fetch.
 
-## 6. Ask: the channels, then edit config.json
+## 6. Ask: the channels, then save the settings
 
 Where should the briefing arrive? Several channels are fine. Recommend Telegram: free, set up in
 five minutes, and it gets the whole briefing. "None for now" is fine too: every briefing is
@@ -193,14 +193,22 @@ also saved in `data/briefings/`.
 WhatsApp needs a Meta business account and an approved template, and email needs the user's own
 domain and an unsubscribe endpoint: say so before the user picks them.
 
-Edit `config.json` with your file-editing tool. Keep it valid JSON and change nothing else:
+Then save the languages from step 2, the channels and the time zone from step 1:
 
-- `output`: `"languages"` is the list from step 2 and `"primary"` its first entry, for example
-  `"output": { "languages": ["en"], "primary": "en" }`.
-- `"timezone"`: the zone from step 1, such as `"America/Sao_Paulo"`; it sets the briefing's date.
-  If step 1 found none, leave it for step 10.
-- In `notifiers`, on the block of each chosen `type`: `"enabled": true`, `"languages"` set to
-  the same list, and the fields from the table.
+```bash
+./herald config set languages en
+./herald config set channels telegram
+./herald config set timezone America/Sao_Paulo
+```
+
+Replace `en` with the languages, the primary one first (`en es` for several); `telegram` with
+the chosen channels (`telegram slack` for several, `none` for none); and `America/Sao_Paulo`
+with the zone, which sets the briefing's date (if step 1 found none, skip that line until
+step 10). Every channel gets all the languages. Each command prints what it saved, and stops
+with an error naming a value it doesn't know.
+
+The fields in the table's "Other" column are the only hand edits: change them in that channel's
+block in `notifiers` in `config.json` with your file-editing tool, and keep it valid JSON.
 
 ## 7. The user fills in .env
 
@@ -292,7 +300,7 @@ also spends tokens but sends nothing. Show the `total` cost line of the report.
 
 Ask, one at a time: the delivery time (recommend 06:30), the time zone (recommend the one now in
 `config.json`) and the days (recommend weekdays, `1-5`; every day is `*`). If the zone changes,
-update `"timezone"` in `config.json`.
+save it with `./herald config set timezone <zone>`.
 
 Recommend this machine (cron) when it is on at that hour. Offer GitHub Actions when it is not,
 unless the provider is `claude-code`, `codex` or `ollama` (they need this machine) or a channel
@@ -358,8 +366,10 @@ In their language, briefly:
 - **Schedule:** the time, time zone and days, and where it runs.
 - **Change categories:** `./herald categories list`, `add`, `remove` or `set`, for example
   `./herald categories add sports`.
-- **Change channels:** turn blocks in `notifiers` on or off in `config.json`, put their keys in
-  `.env`, then test with `./herald notify preview --sample --channel <type>`.
+- **Change channels, languages or time zone:** `./herald config set channels telegram slack`
+  (the full list; the others go off), `./herald config set languages en es` or
+  `./herald config set timezone Europe/Lisbon`. A new channel's keys go in `.env`; test it with
+  `./herald notify preview --sample --channel <type>`.
 - **Past runs:** `./herald runs`. Docs: https://herald.day/docs/
 
 ## Updating
