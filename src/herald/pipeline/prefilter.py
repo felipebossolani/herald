@@ -10,11 +10,15 @@ relevance(item, profile) = w_emb * sim + w_kw * keyword_score + w_tier * tier_sc
   embeddings the score is max(keyword_score, sim), so a German or Polish story is ranked by
   meaning instead of by English or Portuguese keywords.
 - tier_score: 1.0 / 0.5 / 0.0 for tiers 1 / 2 / 3.
+
+Items outside the window and reader polls or quizzes (`is_reader_prompt`) are dropped first.
 """
 
 from __future__ import annotations
 
+import re
 from collections import defaultdict
+from urllib.parse import urlsplit
 
 import numpy as np
 
@@ -25,6 +29,33 @@ from .context import RunContext
 
 SIM_FLOOR, SIM_CEIL = 0.10, 0.60
 TIER_SCORE = {1: 1.0, 2: 0.5, 3: 0.0}
+
+# Reader polls and quizzes are not news. Only unambiguous signals: a title that opens by asking
+# the reader's own opinion and ends in "?", a quiz label or a /quiz/ path. "Poll", "Umfrage",
+# "sondage", "encuesta", "sondaggio" and "enquete" are left alone: they also head reporting on
+# opinion surveys, and in French "enquête" is an investigation.
+_ASKS_READER = re.compile(
+    r"^\W*(?:para (?:você|vocês|ti|usted|ustedes)|na (?:sua|tua) opinião"
+    r"|o que (?:você|vocês) (?:acha|acham|pensa|pensam)"
+    r"|in your (?:opinion|view)|what do you think|have your say"
+    r"|en (?:su|tu) opinión|qué (?:opina|opinas|piensa|piensas)"
+    r"|selon vous|à votre avis|et vous|qu'en pensez-vous"
+    r"|secondo (?:voi|te)|cosa ne pensate|voi cosa ne pensate"
+    r"|was (?:meinen|denken|halten) sie|wie (?:finden|sehen) sie|ihre meinung)\b.*\?\W*$",
+    re.I | re.S,
+)
+_QUIZ_TITLE = re.compile(r"^\W*quiz\s*[:|–—-]", re.I)
+_QUIZ_PATH = re.compile(r"/quiz(?:z|zes)?(?:/|$)", re.I)
+
+
+def is_reader_prompt(it: Item) -> bool:
+    """A reader poll or quiz rather than a story."""
+    title = it.title.strip()
+    return bool(
+        _ASKS_READER.search(title)
+        or _QUIZ_TITLE.search(title)
+        or _QUIZ_PATH.search(urlsplit(it.url).path)
+    )
 
 
 def item_text(it: Item) -> str:
@@ -48,7 +79,7 @@ def prefilter(ctx: RunContext, items: list[Item]) -> list[Item]:
     watch_terms = cfg.watchlists.terms()
 
     # recency: sources already filter by window; enforce for safety
-    items = [i for i in items if i.published_at >= ctx.since]
+    items = [i for i in items if i.published_at >= ctx.since and not is_reader_prompt(i)]
 
     ctx.embed_items(items, item_text)
     if ctx.embedder is not None and not ctx.profile_vectors:

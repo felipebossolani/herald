@@ -108,7 +108,11 @@ For each item, in order:
 
 1. **Recency**: outside the window → drop. A URL whose path carries a date (`/2023/06/16/`)
    more than 2 days before the feed's date counts from the URL's date, because feeds re-date
-   updated or recycled pages (Valor re-dates a 2023 live-blog permalink every day).
+   updated or recycled pages (Valor re-dates a 2023 live-blog permalink every day). Reader polls
+   and quizzes → drop: a title that opens by asking the reader's opinion and ends in "?"
+   (`Para você, …?`, `In your opinion, …?`, `Selon vous, …?`, `Was meinen Sie …?`, and the like
+   in Spanish and Italian), a `Quiz:` title or a `/quiz/` path. Words such as "poll", "Umfrage"
+   or "sondage" do not count, since they also head reporting on opinion surveys.
 2. **Routing** → candidate profiles (§3.2).
 3. **Hard rules** per profile (from profile front matter):
    - `exclude` keywords/regex → drop for that profile;
