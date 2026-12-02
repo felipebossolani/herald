@@ -224,6 +224,30 @@ async def test_Should_UseTheStoredBriefingAndSubscribers_When_NotSample(tmp_path
         await preview(cfg, channel="email", day=date(2026, 11, 28), out=lambda s: None)
 
 
+async def test_Should_PreviewEachEditionAsItsOwnMessage_When_TheDayHasSeveral(
+    tmp_path, monkeypatch
+):
+    cfg, _ = sample_config(tmp_path, monkeypatch, enable=False)
+    out = tmp_path / "data" / "briefings"
+    out.mkdir(parents=True)
+    (out / "2026-11-29.pt-BR.md").write_text("# Herald\n\nManhã guardada\n")
+    (out / "2026-11-29.2000.pt-BR.md").write_text("# Herald · 20:00\n\nNoite guardada\n")
+    (out / "2026-11-29.2100.pt-BR.dry-run.md").write_text("# Herald\n\nEnsaio\n")
+    seed_store(tmp_path / "data")
+    next(c for c in cfg.notifiers if c["type"] == "telegram")["subscribers"] = True
+
+    lines: list[str] = []
+    recorder = await preview(cfg, channel="telegram", out=lines.append)
+
+    texts = [json.loads(r.body)["text"] for r in recorder.requests]
+    morning = [n for n, text in enumerate(texts) if "Manhã" in text]
+    evening = [n for n, text in enumerate(texts) if "Noite" in text]
+    assert morning and evening and max(morning) < min(evening)  # time order, one each
+    assert not any("Ensaio" in text for text in texts)  # a dry run is never previewed
+    assert "\n=== telegram (pt-BR)" in lines and "\n=== telegram (20:00 pt-BR)" in lines
+    assert "2 editions" in lines[0]
+
+
 def test_Should_RedactSecretsAndMaskPeople_When_Formatting():
     s = Sanitizer(
         {"token": "pushover-app-token", "user": "pushover-user-key", "chat_id": 123456789}

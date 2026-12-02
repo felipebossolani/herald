@@ -17,6 +17,7 @@ from herald.notify.markup import to_plain_text
 from herald.notify.webhook import (
     TEMPLATE_VARS,
     WebhookNotifier,
+    event_id,
     sign,
     sw_headers,
     sw_key,
@@ -79,6 +80,24 @@ async def test_Should_KeepEventIdStable_When_SameDayTypeAndLanguage(tmp_path):
     await n.send(briefing("en"))
     ids = [body(r)["id"] for r in rx.requests]
     assert ids[0] == ids[1] and ids[0] != ids[2]
+
+
+async def test_Should_GiveEachEditionItsOwnEventIdAndPage_When_ADayHasSeveral(tmp_path):
+    """A receiver that drops repeated ids must still get the 20:00 edition of `run --scheduled`."""
+    rx = FakeReceiver()
+    n = notifier(tmp_path, rx)
+    n.ctx.cfg.site.base_url = "https://me.github.io/herald"
+    evening = briefing()
+    evening.edition, evening.title = "20:00", "Herald · 20:00"
+
+    await n.send(briefing())
+    await n.send(evening)
+
+    first, second = (body(r) for r in rx.requests)
+    assert first["id"] != second["id"]
+    assert first["id"] == event_id("2026-11-30", "briefing.published", "pt-BR")  # as before
+    assert second["data"]["url"] == "https://me.github.io/herald/2026-11-30.2000.pt-BR.html"
+    assert second["data"]["title"] == "Herald · 20:00"
 
 
 @pytest.mark.parametrize(

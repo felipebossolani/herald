@@ -240,6 +240,8 @@ categorias da região, inclusive a de esportes, como <code>br-sports</code>);</l
 significa uma execução mais rápida. A configuração de exemplo segue as 13 categorias de negócios e
 política, sem América Latina, Europa, Ásia-Pacífico, Oceania, Oriente Médio e África, Canadá, temas
 ou esportes.</p>
+<p>Uma categoria também pode sair no seu próprio horário, como esportes às 07:00 e o resto às 06:15:
+<code>herald schedule set br-sports 07:00</code> (<a href="/pt/docs/scheduling/#hor%C3%A1rios-por-categoria">Horários por categoria</a>).</p>
 <h2 id="ajustando-o-conteúdo"><a class="anchor" href="#ajustando-o-conteúdo">Ajustando o conteúdo</a></h2>
 <p>Os <strong>perfis</strong> ficam em <code>profiles/*.md</code>. Cada um tem:</p>
 <ul>
@@ -558,7 +560,7 @@ padrões, está em <code>src/herald/config.py</code>.</p>
 <tbody>
 <tr>
 <td><code>window_hours</code>, <code>timezone</code>, <code>schedule</code></td>
-<td>Janela de tempo, horário local (um nome IANA; <code>herald config set timezone Europe/Lisbon</code> confere e grava), pular feriados da B3/NYSE</td>
+<td>Janela de tempo, horário local (um nome IANA; <code>herald config set timezone Europe/Lisbon</code> confere e grava), pular feriados da B3/NYSE (<code>skip_non_business_days</code>, <code>market_calendar</code>); os horários de entrega do <code>run --scheduled</code>: <code>time</code> (o padrão, HH:MM), <code>days</code> (dias da semana do cron, todo dia quando ausente) e <code>categories</code> (o horário próprio de cada categoria), geridos pelo <code>herald schedule</code> (<a href="/pt/docs/scheduling/#cron">Agendamento</a>)</td>
 </tr>
 <tr>
 <td><code>sources</code></td>

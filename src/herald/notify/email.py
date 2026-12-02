@@ -245,7 +245,7 @@ class EmailNotifier(Notifier):
             return html
         site = self.ctx.cfg.site if self.ctx else None
         base = _set(site.base_url) if site and site.enabled else None
-        url = f"{base.rstrip('/')}/{briefing.day}.{briefing.lang}.html" if base else None
+        url = f"{base.rstrip('/')}/{briefing.page}.html" if base else None
         # the HTML grows roughly in step with the Markdown: start there, shrink until it fits
         budget = len(briefing.markdown.encode()) * HTML_BUDGET_BYTES // size
         while (cut := truncate_markdown(briefing.markdown, briefing.lang, url, budget)) is not None:

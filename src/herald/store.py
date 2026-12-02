@@ -164,11 +164,14 @@ class Store:
     def list_runs(self, limit: int = 20) -> list[dict[str, Any]]:
         rows = self.db.execute(
             "SELECT id, started_at, finished_at, status, window_hours, "
-            "json_extract(stats_json, '$.dry_run') AS dry_run FROM runs "
+            "json_extract(stats_json, '$.dry_run') AS dry_run, "
+            "json_extract(stats_json, '$.profiles') AS profiles, "
+            "json_extract(stats_json, '$.edition') AS edition FROM runs "
             "ORDER BY started_at DESC LIMIT ?",
             (limit,),
         )
-        return [dict(r) for r in rows]
+        # profiles: the categories the run covered, [] for every enabled one
+        return [{**dict(r), "profiles": json.loads(r["profiles"] or "[]")} for r in rows]
 
     def recent_run_stats(self, limit: int) -> list[dict[str, Any]]:
         """Stored stats of the latest `limit` runs that did fetch (not skipped days)."""

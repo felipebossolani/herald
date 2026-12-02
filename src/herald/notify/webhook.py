@@ -208,7 +208,7 @@ class WebhookNotifier(Notifier):
         if "briefing.published" not in self.events:
             return DeliveryResult(self.name, True, "skipped: briefing.published not in events", 0)
         base = self.ctx.cfg.site.base_url
-        url = f"{base.rstrip('/')}/{briefing.day}.{briefing.lang}.html" if base else None
+        url = f"{base.rstrip('/')}/{briefing.page}.html" if base else None
         data = briefing_data(briefing, self.ctx.profiles, url)
         variables = {
             "date": data["date"],
@@ -219,7 +219,9 @@ class WebhookNotifier(Notifier):
             "url": url or "",
             "count": str(data["story_count"]),
         }
-        eid = event_id(data["date"], "briefing.published", briefing.lang)
+        # one id per edition: a receiver that drops repeated ids still gets every edition
+        key = f"{data['date']} {briefing.edition}" if briefing.edition else data["date"]
+        eid = event_id(key, "briefing.published", briefing.lang)
         return await self._deliver("briefing.published", eid, data, variables)
 
     async def alert(self, day: date, text: str, error: str = "") -> DeliveryResult:

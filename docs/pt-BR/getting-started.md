@@ -138,15 +138,17 @@ A relevância do pré-filtro vira a nota, e as entradas usam o texto do feed.
 
 ```
 herald [--config config.json] [--data-dir DIR] [--log-level INFO] run [--hours 24] [--profile ID ...] [--dry-run]
+herald run --scheduled                                       # from cron every 15 min: runs the times that are due
 herald run --at 06:10 [--days 1-5]                           # from an hourly cron: runs only at that local time
 herald init [--provider NAME] [--categories ID ...]          # onboarding
 herald categories list|set|add|remove [ID ...]               # the categories you follow
+herald schedule [set [ID ...] HH:MM | reset ID ... | days DAYS|all]  # delivery times, default and per category
 herald config set languages|channels|timezone VALUE ...      # briefing languages, channels on, time zone
 herald config set provider none                              # the AI provider (HERALD_AI_PROVIDER in .env)
 herald --hours 6                                             # catch up on the last 6 hours
 herald --version                                             # the installed version
 herald history "Copom" [--days 30] [--profile br-economy]   # search past briefings, any language
-herald runs [--json]                                         # recent runs: start, duration, status, dry runs marked
+herald runs [--json]                                         # recent runs: start, duration, status, dry runs marked, categories
 herald sources add URL [URL...] [--yes] [--file F]           # find the feed, AI fills the entry, confirm
 herald sources validate [--only ID,ID] [--status unchecked]  # re-check feeds, update status + report
 herald sources report                                        # regenerate docs/sources-report.md

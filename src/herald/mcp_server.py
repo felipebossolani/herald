@@ -25,7 +25,7 @@ from mcp.server.fastmcp import FastMCP
 from .config import load_config
 from .models import Brief, Item, RunStats, Story
 from .pipeline import run as pipeline
-from .pipeline.render import briefing_files
+from .pipeline.render import day_editions
 from .pipeline.report import format_report
 
 mcp = FastMCP("herald")
@@ -243,17 +243,21 @@ def herald_briefing(
 ) -> dict:
     """The latest briefing (or the one for `date`, YYYY-MM-DD) as Markdown.
 
+    With per-category times (`run --scheduled`) a day has several editions: they come in time
+    order, joined, and `editions` lists their times (null for the default one).
     `category` limits it to one section: a category id such as `br-markets` or its name.
     """
     cfg = _cfg()
-    files = [f for f in briefing_files(cfg) if f.name.endswith(f".{language}.md")]
-    if date:
-        files = [f for f in files if f.name.startswith(date)]
-    if not files:
+    editions = day_editions(cfg, language, date)
+    if not editions:
         raise ValueError(f"no {language} briefing found" + (f" for {date}" if date else ""))
-    md = files[0].read_text(encoding="utf-8")
-    day = files[0].name.split(".")[0]
-    header, sections = split_sections(md)
+    texts = [path.read_text(encoding="utf-8") for _, path in editions]
+    md = "\n\n".join(texts)
+    day = editions[0][1].name.split(".")[0]
+    sections: dict[str, str] = {}
+    for text in texts:
+        for title, body in split_sections(text)[1].items():
+            sections[title] = f"{sections[title]}\n\n{body}" if title in sections else body
     if category:
         from .onboarding import all_categories
 
@@ -263,7 +267,12 @@ def herald_briefing(
         if match is None:
             return {"date": day, "category": category, "markdown": "", "sections": list(sections)}
         return {"date": day, "category": match, "markdown": f"## {match}\n\n{sections[match]}"}
-    return {"date": day, "sections": list(sections), "markdown": md}
+    return {
+        "date": day,
+        "editions": [edition for edition, _ in editions],
+        "sections": list(sections),
+        "markdown": md,
+    }
 
 
 def _config_path() -> Path:

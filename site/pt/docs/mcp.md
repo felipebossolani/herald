@@ -8,7 +8,7 @@ Hermes, Claude Desktop, Claude Code e n8n; cada um tem uma receita em
 
 | Ferramenta | O que faz |
 |---|---|
-| `herald_briefing(date?, language?, category?)` | O briefing mais recente ou o de um dia; inteiro ou só uma categoria |
+| `herald_briefing(date?, language?, category?)` | O briefing mais recente ou o de um dia, com todas as edições desse dia em ordem de horário; inteiro ou só uma categoria |
 | `herald_history_search(query, days?)` | Busca notícias já publicadas, em qualquer idioma de saída; cada resultado tem `texts`: `{language: {headline, summary}}` |
 | `herald_categories()` | Todas as categorias e se você segue cada uma |
 | `herald_follow(categories)` / `herald_unfollow(categories)` | Muda o que você segue (ids ou grupos como `br`, `sports`) |

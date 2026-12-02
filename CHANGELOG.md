@@ -5,6 +5,30 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Per-category delivery times, set from the CLI (#190). `herald schedule set 06:15` saves the
+  default time in `config.json` (`schedule.time`), `herald schedule set br-sports 07:00` a
+  category's own (ids, numbers or groups, as in `categories`), `herald schedule reset` goes back
+  to the default, `herald schedule days 1-5` (or `all`) sets the weekdays, and `herald schedule`
+  lists every category with its time. One fixed cron line, `*/15 * * * * herald run --scheduled`,
+  runs each distinct time as its own edition: only the enabled categories at that time, so only
+  their sources are fetched, delivered as its own message titled `· 20:00` when it is not the
+  default one. A time is due for 3 hours from its start, once a day, so a missed call catches up
+  and a time near midnight works across the date change; a lock file keeps one scheduled run at a
+  time, and a call with nothing due logs at most one `not due` line an hour. The default edition
+  carries the calendars (the earliest one when no category uses the default time). The
+  published-URL and embedding history keeps a story of one edition out of the next.
+- Other editions write `data/briefings/<date>.<HHMM>.<lang>.md` (and their own site page); the
+  bot's `/today` and the MCP `herald_briefing` return every edition of the latest day in time
+  order, `notify preview` shows each as its own message, Telegram bot subscribers get only the
+  editions with a category they follow, webhook events get one id per edition, and `herald runs`
+  shows the categories each run covered (#190).
+
+### Changed
+- The agent runbook schedules with `herald schedule set` and the `*/15` `run --scheduled` cron
+  line instead of an hourly `run --at` line. `herald run` and `herald run --at HH:MM` work as
+  before, with one run of every enabled category; GitHub Actions keeps one daily run (#190).
+
 ## [0.3.10-beta] - 2026-12-02
 
 Patch beta from the fourth blind install: every-day schedules run, email language changes are

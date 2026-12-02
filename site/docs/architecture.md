@@ -61,6 +61,14 @@ least every 30 s (`progress.py`), so a run is never silent for long.
   on B3/ANBIMA holidays and weekends. Holiday calendar from the `holidays`
   package financial calendar for B3 when available, otherwise a shipped
   static list. Verified: `holidays.financial_holidays("BVMF")` covers B3.
+- `herald run --scheduled` (`schedule.py`, from a cron entry every 15 minutes) groups the
+  enabled categories by start time (`schedule.time`, or a category's own in
+  `schedule.categories`): each time is one edition, `run()` with `only_profiles`, so fetch
+  skips the sources that cannot feed it. A slot is due for 3 hours from its start, once a day
+  (the `state` table keeps the day it last started); a lock file in the data dir keeps one
+  scheduled run at a time. The default edition carries the calendars (the earliest edition
+  when no category uses the default time). The published-URL and embedding history keeps a
+  story of one edition out of the next.
 
 ### 1.2 Fetch
 
@@ -266,7 +274,9 @@ Fontes / Sources: [Best](url) · também em / also covered by: A, B, C
 <footer: run stats, unsubscribe link for email>
 ```
 
-Output written to `<data-dir>/briefings/YYYY-MM-DD.<lang>.md`. When
+Output written to `<data-dir>/briefings/YYYY-MM-DD.<lang>.md`; an edition of
+`run --scheduled` other than the default one writes `YYYY-MM-DD.<HHMM>.<lang>.md` and adds
+` · HH:MM` to its title. When
 `site.enabled`, also published to `site.dir` (`docs/briefings/`) by `site.py`: the
 Markdown source, an HTML page per day and language, an `index.html` and a `.nojekyll`
 (GitHub Pages' Jekyll renders front-matter-less `.md` files too, onto the same `.html` paths).
@@ -876,7 +886,7 @@ Bot tools read the rendered files and the config; they never run the pipeline:
 
 | Tool | Purpose |
 |---|---|
-| `herald_briefing(date?, language, category?)` | latest (or dated) `data/briefings/<date>.<lang>.md`, whole or one `##` section |
+| `herald_briefing(date?, language, category?)` | latest (or dated) `data/briefings/<date>.<lang>.md`, with every edition of that day in time order (`editions`), whole or one `##` section |
 | `herald_categories(language)` | every profile, region, followed flag |
 | `herald_follow(categories)` / `herald_unfollow(categories)` | edit `profiles.enabled` (same code as `herald categories`) |
 

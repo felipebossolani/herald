@@ -43,6 +43,9 @@ Sources whose categories you don't follow are not fetched at all, so a smaller s
 means a faster run. The example config follows the 13 business and politics categories, with no
 Latin America, Europe, Asia-Pacific, Oceania, Middle East and Africa, Canada, topics or sports.
 
+A category can also go out at its own time, such as sports at 07:00 and the rest at 06:15:
+`herald schedule set br-sports 07:00` ([Per-category times](scheduling.md#per-category-times)).
+
 ## Tuning the content
 
 **Profiles** live in `profiles/*.md`. Each one has:
@@ -217,7 +220,7 @@ Brazilian Portuguese and English; six languages are supported:
 
 | Section | Controls |
 |---|---|
-| `window_hours`, `timezone`, `schedule` | Time window, local time (an IANA name; `herald config set timezone Europe/Lisbon` checks and saves it), skipping B3/NYSE holidays |
+| `window_hours`, `timezone`, `schedule` | Time window, local time (an IANA name; `herald config set timezone Europe/Lisbon` checks and saves it), skipping B3/NYSE holidays (`skip_non_business_days`, `market_calendar`); the delivery times of `run --scheduled`: `time` (the default, HH:MM), `days` (cron weekdays, every day when unset) and `categories` (each category's own time), managed by `herald schedule` ([Scheduling](scheduling.md#cron)) |
 | `sources` | Catalog files, `max_tier`, enable/disable lists, `states` to follow, per-tier caps, rate limits (`rate_limit`: `per_host_interval_s`, `per_host_concurrency`, `timeout_s`, and `max_concurrency`, the number of sources fetched at once and the connection pool size, default 64) |
 | `profiles` | The categories you follow (`enabled`, managed by `herald init` / `herald categories`); per-category `threshold`/`max_items` overrides; `dir`, the folder with the category profiles (default `profiles`, relative to the config file's folder; when it is missing or empty, `herald init` and `herald categories` stop with an error naming the resolved path) |
 | `watchlists` | Tickers, companies, people, keywords; CVM/SEC filings |

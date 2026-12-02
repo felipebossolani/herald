@@ -24,6 +24,14 @@ class Briefing:
     markdown: str
     briefs: list[Brief]
     title: str
+    edition: str | None = None  # HH:MM of a `run --scheduled` edition other than the default
+
+    @property
+    def page(self) -> str:
+        """The file and site page name without its extension: `<date>[.<HHMM>].<lang>`."""
+        from ..pipeline.render import briefing_name
+
+        return briefing_name(self.day, self.lang, self.edition)[: -len(".md")]
 
 
 @dataclass
@@ -91,11 +99,12 @@ def _load_plugins() -> None:
 
 
 async def deliver_all(ctx: RunContext, day: date, result: RunResult) -> list[DeliveryResult]:
-    from ..pipeline.render import labels, long_date
+    from ..pipeline.render import briefing_title
 
     _load_plugins()
     out: list[DeliveryResult] = []
     delivered = ctx.stats.deliveries = {}  # per channel type, for the run report
+    edition = ctx.stats.edition
     for conf in ctx.cfg.notifiers:
         if not conf.get("enabled", False):
             continue
@@ -109,8 +118,8 @@ async def deliver_all(ctx: RunContext, day: date, result: RunResult) -> list[Del
         for lang in notifier.languages:
             if lang not in result.markdown:
                 continue
-            title = labels(lang)["title"].format(date=long_date(day, lang))
-            briefing = Briefing(day, lang, result.markdown[lang], result.briefs, title)
+            title = briefing_title(day, lang, edition)
+            briefing = Briefing(day, lang, result.markdown[lang], result.briefs, title, edition)
             try:
                 res = await notifier.send(briefing)
             except Exception as e:

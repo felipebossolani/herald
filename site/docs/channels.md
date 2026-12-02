@@ -109,7 +109,7 @@ the categories they follow.
 |---|---|
 | `/start` | Explains what the bot sends and stores, with a confirm button (double opt-in). Only `/start confirm` from the same chat within 24 hours subscribes, so a link cannot skip the explanation |
 | `/stop` | Unsubscribe |
-| `/today` | The latest briefing, limited to your categories |
+| `/today` | The latest briefing (with [per-category times](scheduling.md#per-category-times), every edition of the day), limited to your categories |
 | `/categories` | The categories this Herald publishes, marked with the ones you follow |
 | `/follow <id>`, `/unfollow <id>` | Change your categories; ids or groups (`br`, `us`, `eu`, `global`, `sports`, `all`). While you follow everything, the first `/follow` narrows to what you pick |
 | `/lang pt`, `/lang en`, `/lang es`, `/lang fr`, `/lang it` or `/lang de` | Language of the briefing and the replies (only the ones in `output.languages`) |

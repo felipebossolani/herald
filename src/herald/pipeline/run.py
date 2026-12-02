@@ -9,7 +9,7 @@ import uuid
 from collections import Counter
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -29,7 +29,7 @@ from .enrich import enrich
 from .fetch import fetch_all
 from .normalize import drop_seen, normalize
 from .prefilter import prefilter
-from .render import DRY_RUN, render
+from .render import briefing_name, render
 from .report import format_report
 from .score import score
 from .select import select
@@ -62,11 +62,15 @@ async def open_context(
     store: Store | None = None,
     fetcher: Fetcher | None = None,
     http: Fetcher | None = None,
+    edition: str | None = None,
+    day: date | None = None,
 ):
     """Build a RunContext (loads profiles, catalog, models) and clean up after.
 
     Sources use `fetcher`; calendars and notifiers use `http`, a separate client and
-    connection pool. An injected `fetcher` without `http` serves both."""
+    connection pool. An injected `fetcher` without `http` serves both. `edition` and `day`
+    come from `run --scheduled`: an edition's start time (HH:MM, None for the default one)
+    and the day its slot belongs to."""
     hours = hours or cfg.window_hours
     now = datetime.now(UTC)
     own_store = store is None
@@ -81,6 +85,7 @@ async def open_context(
         started_at=now,
         window_hours=hours,
         profiles=only_profiles or [],
+        edition=edition,
         dry_run=dry_run,
     )
     meter = Meter(cfg.ai.pricing)
@@ -107,6 +112,7 @@ async def open_context(
         now=now,
         specs={s.id: s for s in specs},
         dry_run=dry_run,
+        day=day,
     )
     try:
         yield ctx
@@ -119,8 +125,8 @@ async def open_context(
             store.close()
 
 
-def local_day(ctx: RunContext):
-    return ctx.now.astimezone(ZoneInfo(ctx.cfg.timezone)).date()
+def local_day(ctx: RunContext) -> date:
+    return ctx.day or ctx.now.astimezone(ZoneInfo(ctx.cfg.timezone)).date()
 
 
 def _save(ctx: RunContext, stage: str, objs: list[Any]) -> None:
@@ -224,9 +230,11 @@ def stage_render(
             ctx.stats,
             upcoming,
             ctx.cfg.timezone,
+            ctx.stats.edition,
         )
-        # a dry run must not overwrite the briefing a real run delivered the same day
-        path = out_dir / f"{day.isoformat()}.{lang}{f'.{DRY_RUN}' if ctx.dry_run else ''}.md"
+        # a dry run must not overwrite the briefing a real run delivered the same day, nor a
+        # later edition an earlier one
+        path = out_dir / briefing_name(day, lang, ctx.stats.edition, ctx.dry_run)
         path.write_text(md[lang], encoding="utf-8")
         paths[lang] = path
     return md, paths
@@ -323,12 +331,19 @@ async def run(
     only_profiles: list[str] | None = None,
     dry_run: bool = False,
     deliver: bool = True,
+    edition: str | None = None,
+    calendars: bool = True,
+    day: date | None = None,
 ) -> RunResult:
+    """One briefing. `run --scheduled` runs one per edition: `edition` (see open_context),
+    `calendars` False for every edition but the one that carries the Upcoming section."""
     from ..calendar import is_business_day, upcoming_events
     from ..notify import deliver_all
     from ..site import publish_site
 
-    async with open_context(cfg, hours=hours, only_profiles=only_profiles, dry_run=dry_run) as ctx:
+    async with open_context(
+        cfg, hours=hours, only_profiles=only_profiles, dry_run=dry_run, edition=edition, day=day
+    ) as ctx:
         result = RunResult(stats=ctx.stats)
         day = local_day(ctx)
         if cfg.schedule.skip_non_business_days and not is_business_day(
@@ -355,13 +370,14 @@ async def run(
                 raise RuntimeError(
                     "enrichment failed for every selected story: check the AI provider"
                 )
-            started = _start("calendars", f"{len(cfg.calendars.enabled)} enabled")
-            result.upcoming = await upcoming_events(ctx, day)
-            _end("calendars", started, f"{len(result.upcoming)} events")
+            if calendars:
+                started = _start("calendars", f"{len(cfg.calendars.enabled)} enabled")
+                result.upcoming = await upcoming_events(ctx, day)
+                _end("calendars", started, f"{len(result.upcoming)} events")
             result.briefs = briefs
             result.markdown, result.paths = stage_render(ctx, briefs, result.upcoming)
             if cfg.site.enabled and not dry_run:
-                publish_site(cfg, day, result.markdown)
+                publish_site(cfg, day, result.markdown, edition)
             if not dry_run:  # before delivery: a later failure must not re-send these stories
                 record_history(ctx, selected, briefs)
             if deliver and not dry_run:

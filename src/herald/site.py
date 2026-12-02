@@ -28,12 +28,13 @@ from . import __version__
 from .config import Config
 from .i18n import SITE, pick
 from .notify.markup import to_html_fragment
+from .pipeline.render import BRIEFING_NAME, briefing_name
 
 ATOM_NS = "http://www.w3.org/2005/Atom"
 JSON_FEED_VERSION = "https://jsonfeed.org/version/1.1"
 INDEX_DAYS = 120
-_SOURCE = re.compile(r"^(\d{4}-\d{2}-\d{2})\.([A-Za-z]{2,3}(?:-[A-Za-z0-9]+)*)\.md$")
-_PAGE = re.compile(r"^(\d{4}-\d{2}-\d{2})\.([A-Za-z]{2,3}(?:-[A-Za-z0-9]+)*)\.html$")
+_SOURCE = BRIEFING_NAME  # <date>[.<HHMM>].<lang>.md; HHMM: an edition of `run --scheduled`
+_PAGE = re.compile(r"^(\d{4}-\d{2}-\d{2})(?:\.\d{4})?\.([A-Za-z]{2,3}(?:-[A-Za-z0-9]+)*)\.html$")
 _LANG_DIR = re.compile(r"^[A-Za-z]{2,3}(?:-[A-Za-z0-9]+)*$")
 FEED_FILES = ("feed.xml", "atom.xml", "feed.json")
 STATE = ".feed-state.json"
@@ -62,9 +63,10 @@ a { color: var(--ember); } ul { padding-left: 1.2rem; } hr { border: 0; border-t
 class Entry:
     day: date
     lang: str
+    name: str  # the source's file name without `.md`, also the page's
     title: str
     body: str  # Markdown without the H1
-    published: datetime  # the day at 00:00 in `timezone`
+    published: datetime  # the day at 00:00 in `timezone` (an edition: at its start time)
     modified: datetime  # `published`, or the run that last changed the text
 
 
@@ -72,11 +74,13 @@ def text(lang: str) -> dict[str, str]:
     return pick(SITE, lang)
 
 
-def publish_site(cfg: Config, day: date, markdown: dict[str, str]) -> None:
+def publish_site(
+    cfg: Config, day: date, markdown: dict[str, str], edition: str | None = None
+) -> None:
     root = cfg.path(cfg.site.dir)
     root.mkdir(parents=True, exist_ok=True)
     for lang, md in markdown.items():
-        (root / f"{day.isoformat()}.{lang}.md").write_text(md, encoding="utf-8")
+        (root / briefing_name(day, lang, edition)).write_text(md, encoding="utf-8")
     rebuild(cfg)
 
 
@@ -92,12 +96,12 @@ def rebuild(cfg: Config, now: datetime | None = None) -> None:
     for path in sorted(root.glob("*.md")):
         if m := _SOURCE.match(path.name):
             entries.append(_read(path, m, tz, old.get(path.name), now, state))
-    entries.sort(key=lambda e: (e.day, e.lang), reverse=True)
+    entries.sort(key=lambda e: (e.published, e.lang), reverse=True)
     base = (cfg.site.base_url or "").rstrip("/")
     langs = sorted({e.lang for e in entries}, reverse=True)
-    pages = {f"{e.day.isoformat()}.{e.lang}.html" for e in entries}
+    pages = {f"{e.name}.html" for e in entries}
     for e in entries:
-        (root / f"{e.day.isoformat()}.{e.lang}.html").write_text(_page(e, base), encoding="utf-8")
+        (root / f"{e.name}.html").write_text(_page(e, base), encoding="utf-8")
     for orphan in root.glob("*.html"):  # its Markdown source was removed
         if _PAGE.match(orphan.name) and orphan.name not in pages:
             orphan.unlink()
@@ -150,7 +154,7 @@ def _read(
     head, _, body = raw.partition("\n")
     title = head[2:].strip() if head.startswith("# ") else "Herald"
     day = date.fromisoformat(m.group(1))
-    published = datetime.combine(day, time(0), tz)
+    published = datetime.combine(day, time(int(m[2] or 0), int(m[3] or 0)), tz)
     digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()
     if seen is None:  # first time this source is published
         modified = max(published, now) if day == now.date() else published
@@ -159,14 +163,14 @@ def _read(
     else:  # the text changed since the last run
         modified = max(published, now)
     state[path.name] = {"sha256": digest, "modified": modified.isoformat()}
-    return Entry(day, m.group(2), title, body.strip("\n") + "\n", published, modified)
+    return Entry(day, m[4], path.stem, title, body.strip("\n") + "\n", published, modified)
 
 
 # --- URLs ---------------------------------------------------------------------------------
 
 
 def page_url(base: str, e: Entry) -> str:
-    return f"{base}/{e.day.isoformat()}.{e.lang}.html"
+    return f"{base}/{e.name}.html"
 
 
 def feed_urls(base: str, lang: str) -> dict[str, tuple[str, str]]:
@@ -223,14 +227,15 @@ def _page(e: Entry, base: str) -> str:
 
 
 def _index(entries: list[Entry], langs: list[str], base: str) -> str:
-    by_day: dict[date, list[str]] = {}
+    by_day: dict[date, list[Entry]] = {}
     for e in entries:
-        by_day.setdefault(e.day, []).append(e.lang)
+        by_day.setdefault(e.day, []).append(e)
     rows = []
-    for day, day_langs in list(by_day.items())[:INDEX_DAYS]:
-        links = " · ".join(
-            f'<a href="{day.isoformat()}.{lang}.html" hreflang="{lang}">{lang}</a>'
-            for lang in sorted(day_langs, reverse=True)
+    for day, day_entries in list(by_day.items())[:INDEX_DAYS]:
+        links = " · ".join(  # an edition of `run --scheduled` adds its time to the link
+            f'<a href="{e.name}.html" hreflang="{e.lang}">'
+            f"{f'{e.published:%H:%M} ' if e.name.count('.') == 2 else ''}{e.lang}</a>"
+            for e in sorted(day_entries, key=lambda e: (e.published, e.lang), reverse=True)
         )
         rows.append(f"<li><time>{day.isoformat()}</time> · {links}</li>")
     feeds = ""

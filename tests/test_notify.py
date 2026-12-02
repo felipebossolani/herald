@@ -184,6 +184,37 @@ async def test_Should_OnlyNoteTheLanguage_When_EmailReachesSomeoneInAnother(
     assert "./herald subscribers add <address> --lang en" in notes[0].getMessage()
 
 
+async def test_Should_NameTheEditionInTitleAndLink_When_AnEditionIsDelivered(tmp_path, monkeypatch):
+    """Each edition of `run --scheduled` is its own message; one other than the default says
+    which in its title (the email subject) and links its own page."""
+    from herald.notify import NOTIFIERS, DeliveryResult, Notifier, deliver_all
+    from herald.notify.push import summary
+    from herald.pipeline.run import RunResult
+
+    got: list[Briefing] = []
+
+    class Pager(Notifier):
+        type = "pager"
+
+        async def send(self, briefing):
+            got.append(briefing)
+            return DeliveryResult(self.type, True, "paged")
+
+    monkeypatch.setitem(NOTIFIERS, "pager", Pager)
+    ctx = make_ctx(tmp_path, notifiers=[{"type": "pager", "enabled": True}])
+    ctx.stats.edition = "20:00"
+
+    await deliver_all(ctx, date(2026, 11, 30), RunResult(ctx.stats, markdown={"pt-BR": MD}))
+
+    (sent,) = got
+    assert sent.title == "Herald — segunda-feira, 30 de novembro de 2026 · 20:00"
+    assert sent.edition == "20:00" and sent.page == "2026-11-30.2000.pt-BR"
+    title, _, url = summary(sent, "https://news.example")
+    assert title.endswith(" · 20:00") and url == "https://news.example/2026-11-30.2000.pt-BR.html"
+    msg = EmailNotifier(EMAIL_CONF, ctx).build(sent, "a@example.com", "token")
+    assert msg["Subject"] == sent.title
+
+
 async def test_Should_SummarizeDeliveriesPerChannel_When_ARunDelivers(tmp_path, monkeypatch):
     from herald.notify import NOTIFIERS, DeliveryResult, Notifier, deliver_all
     from herald.pipeline.report import format_report

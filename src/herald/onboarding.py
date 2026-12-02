@@ -1,7 +1,7 @@
-"""Onboarding and config edits: categories, languages, channels and time zone.
+"""Onboarding and config edits: categories, delivery times, languages, channels and time zone.
 
-Choices are written to config.json (`profiles.enabled`, `output`, `notifiers[].enabled`,
-`timezone`); the AI provider goes to `.env`. The raw JSON is edited (not the interpolated
+Choices are written to config.json (`profiles.enabled`, `schedule`, `output`,
+`notifiers[].enabled`, `timezone`); the AI provider goes to `.env`. The raw JSON is edited (not the interpolated
 config), so ${VAR} placeholders and key order survive.
 """
 
@@ -16,7 +16,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from .catalog import load_catalog, select_sources
-from .config import Config, check_languages, load_config
+from .config import Config, check_languages, load_config, parse_clock, parse_weekdays
 from .i18n import LANGUAGES, REGIONS
 from .profiles import Profile, parse_profile
 
@@ -284,6 +284,91 @@ def config_command(config_path: Path, key: str, values: list[str]) -> int:
         done = f"timezone: {zone}"
     write_config(config_path, raw)
     print(done)
+    return 0
+
+
+def render_schedule(cfg: Config, cats: dict[str, Profile]) -> str:
+    """`herald schedule`: every category, whether it is on, its time (own or the default)
+    and the days, which apply to every edition."""
+    sched, enabled = cfg.schedule, set(enabled_ids(cfg, cats))
+    days = sched.days or "every day"
+    lines = [f"{'category':<24} {'on/off':<7} {'time':<16} days"]
+    for cid in _ordered(cats):
+        own = sched.categories.get(cid)
+        at = own or (f"{sched.time} (default)" if sched.time else "- (default)")
+        lines.append(f"{cid:<24} {'on' if cid in enabled else 'off':<7} {at:<16} {days}")
+    if not sched.time:
+        lines.append("\nno default time yet: set it with `herald schedule set HH:MM`")
+    lines.append(f"\ntimes are in {cfg.timezone}; cron runs `herald run --scheduled` every 15 min")
+    return "\n".join(lines)
+
+
+def schedule_command(config_path: Path, action: str, values: list[str]) -> int:
+    """`herald schedule [list|set|reset|days]`: the start times of `run --scheduled`, saved in
+    `schedule` in config.json. Turning categories on and off stays with `herald categories`; a
+    category that is off keeps its own time for when it is turned back on."""
+    if not config_path.exists():
+        raise ValueError(f"{config_path} not found: run `herald init` first")
+    cfg = load_config(config_path)
+    cats = require_categories(cfg, config_path)
+    if action == "list":
+        if values:
+            raise ValueError("`herald schedule` takes no values; to change it: set, reset, days")
+        print(render_schedule(cfg, cats))
+        return 0
+    if not values:
+        usage = {
+            "set": "herald schedule set [categories] HH:MM",
+            "reset": "herald schedule reset br-sports",
+            "days": "herald schedule days 1-5 (or all)",
+        }
+        raise ValueError(f"missing value: {usage[action]}")
+    raw = read_config(config_path)
+    sched = raw.setdefault("schedule", {})
+    if action == "days":
+        value = " ".join(values).strip()
+        if value.lower() in ("all", "*"):
+            sched.pop("days", None)
+            done = "days: every day"
+        else:
+            try:
+                parse_weekdays(value)
+            except ValueError:
+                raise ValueError(
+                    f"use cron weekdays such as 1-5 or 0,6, or all (got {value!r})"
+                ) from None
+            sched["days"] = value
+            done = f"days: {value}"
+    elif action == "set":
+        *who, at = values
+        clock = f"{parse_clock(at):%H:%M}"
+        if not who:
+            sched["time"] = clock
+            done = f"default time: {clock} {cfg.timezone}"
+        else:
+            picked = resolve(who, cats)
+            own = sched.setdefault("categories", {})
+            own.update(dict.fromkeys(picked, clock))
+            done = f"{', '.join(picked)}: {clock} {cfg.timezone}"
+            off = [c for c in picked if c not in enabled_ids(cfg, cats)]
+            if off:
+                done += (
+                    f"\nsaved, but off: {', '.join(off)}; the time applies once turned on "
+                    "(`herald categories add`)"
+                )
+    else:  # reset
+        picked = resolve(values, cats)
+        own = sched.get("categories") or {}
+        for cid in picked:
+            own.pop(cid, None)
+        if not own:
+            sched.pop("categories", None)
+        default = sched.get("time") or "not set yet"
+        done = f"{', '.join(picked)}: the default time ({default})"
+    write_config(config_path, raw)
+    print(done)
+    if not sched.get("time"):
+        print("next: the default time, `herald schedule set HH:MM`")
     return 0
 
 

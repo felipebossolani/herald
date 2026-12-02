@@ -216,6 +216,29 @@ def test_Should_SendLatestBriefingFilteredByCategories_When_Today(bot):
     assert "## Agenda" in text and text.rstrip().endswith("*Gerado pelo Herald.*")
 
 
+def test_Should_SendEveryEditionWithTheFollowedCategories_When_TheDayHasSeveral(bot, cfg):
+    """With per-category times, /today brings every edition of the day in time order and
+    leaves out the ones with none of the followed categories."""
+    out = cfg.path(cfg.data_dir) / "briefings"
+    tech = "## Tecnologia\n\n### Novo modelo de IA\n\nResumo.\n\n"
+    evening = (
+        "# Herald — segunda-feira, 30 de novembro de 2026 · 20:00\n\n1 destaque.\n\n"
+        f"{tech}---\n*Gerado pelo Herald.*\n"
+    )
+    (out / "2026-11-30.pt-BR.md").write_text(PT.replace(tech, ""))
+    (out / "2026-11-30.2000.pt-BR.md").write_text(evening)
+    (out / "2026-11-30.0700.pt-BR.md").write_text("# Herald · 07:00\n\n## Outra\n\n### Gol\n")
+
+    whole = bot.handle("9", "/today").markdown
+    assert whole.index("Copom") < whole.index("### Gol") < whole.index("Novo modelo")
+
+    subscribe(bot)
+    bot.handle("1", "/follow tech")
+    text = bot.handle("1", "/today").markdown
+    assert "Novo modelo" in text and "Copom" not in text and "Gol" not in text
+    assert text.startswith("# Herald — segunda-feira, 30 de novembro de 2026 · 20:00")
+
+
 def test_Should_SendWholeBriefing_When_NotSubscribed(bot):
     text = bot.handle("9", "/today", "en").markdown
     assert "## Markets" in text and "## Technology" in text
@@ -427,6 +450,21 @@ async def test_Should_SendPersonalizedBriefing_When_SubscribersMode(tmp_path):
     assert "Copom" in by_chat["10"] and "Novo modelo" in by_chat["10"]
     assert "Copom" not in by_chat["20"] and "Novo modelo" in by_chat["20"]
     assert all(m["link_preview_options"] == {"is_disabled": True} for m in fake.sent)
+
+
+async def test_Should_SendNothing_When_AnEditionHasNoneOfTheSubscribersCategories(tmp_path):
+    """An edition of `run --scheduled` covers some categories: a subscriber who follows none of
+    them gets no message, instead of an empty one."""
+    fake = FakeBotAPI()
+    ctx = notifier_ctx(tmp_path, fake)
+    ctx.profiles = {"markets": ctx.profiles["markets"]}
+    ctx.stats.profiles = ["markets"]
+    n = TelegramNotifier({"bot_token": "fake-telegram-token-for-tests", "subscribers": True}, ctx)
+
+    res = await n.send(briefing())
+
+    assert res.ok and res.detail == "1 subscribers"
+    assert {m["chat_id"] for m in fake.sent} == {"10"}  # "20" follows only tech
 
 
 async def test_Should_AlsoSendFullBriefingToChatId_When_ConfiguredWithSubscribers(tmp_path):

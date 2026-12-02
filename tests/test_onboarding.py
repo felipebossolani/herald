@@ -268,25 +268,34 @@ def test_Should_HintTheLaunchersCommand_When_ALauncherNamesIt(
     assert " herald --dry-run" not in out and "`herald --dry-run" not in out
 
 
-def test_Should_ListReadableRunsWithDryRunsMarked_When_RunsIsCalled(workdir, capsys):
+def test_Should_ListReadableRunsWithKindAndCategories_When_RunsIsCalled(workdir, capsys):
     from herald.store import Store
 
     cfg = str(workdir / "config.json")
     main(["--config", cfg, "init", "--provider", "none", "--categories", "br"])
     store = Store(workdir / "data" / "herald.db")
-    for run_id, hour, dry in (("r-real", 9, False), ("r-dry", 2, True)):
+    runs = (
+        ("r-sports", 10, False, ["br-sports", "us-sports"]),  # an edition of `run --scheduled`
+        ("r-real", 9, False, []),
+        ("r-dry", 2, True, []),
+    )
+    for run_id, hour, dry, profiles in runs:
         start = f"2026-12-01T{hour:02d}:10:00+00:00"
         end = f"2026-12-01T{hour:02d}:22:05+00:00"
         stats = {"started_at": start, "finished_at": end, "status": "ok", "dry_run": dry}
-        store.save_run(run_id, stats)
+        store.save_run(run_id, {**stats, "profiles": profiles})
     store.close()
     capsys.readouterr()
 
     assert main(["--config", cfg, "runs"]) == 0
     lines = capsys.readouterr().out.splitlines()
-    assert lines[0].startswith("started (America/Sao_Paulo)")
-    assert lines[1].split() == ["2026-12-01", "06:10", "12m", "05s", "ok", "run", "r-real"]
-    assert lines[2].split() == ["2026-11-30", "23:10", "12m", "05s", "ok", "dry", "run", "r-dry"]
+    assert lines[0].startswith("started (America/Sao_Paulo)") and lines[0].endswith("categories")
+    assert lines[1].split()[-2:] == ["r-sports", "br-sports,us-sports"]
+    assert lines[2].split() == ["2026-12-01", "06:10", "12m", "05s", "ok", "run", "r-real", "all"]
+    assert lines[3].split() == [
+        "2026-11-30", "23:10", "12m", "05s", "ok", "dry", "run", "r-dry", "all",
+    ]  # fmt: skip
     assert main(["--config", cfg, "runs", "--json"]) == 0
     rows = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
-    assert [(r["id"], r["dry_run"]) for r in rows] == [("r-real", 0), ("r-dry", 1)]
+    assert [(r["id"], r["dry_run"]) for r in rows] == [("r-sports", 0), ("r-real", 0), ("r-dry", 1)]
+    assert rows[0]["profiles"] == ["br-sports", "us-sports"] and rows[1]["profiles"] == []
