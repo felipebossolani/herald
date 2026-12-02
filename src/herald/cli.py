@@ -6,8 +6,11 @@ import argparse
 import asyncio
 import json
 import logging
+import re
 import sys
+from datetime import datetime, time, timedelta
 from importlib.metadata import version
+from zoneinfo import ZoneInfo
 
 from .config import load_config
 from .i18n import LANGUAGES
@@ -18,6 +21,39 @@ def _positive(value: str) -> int:
     if n <= 0:
         raise argparse.ArgumentTypeError("must be > 0")
     return n
+
+
+def _clock(value: str) -> time:
+    m = re.fullmatch(r"([01]?\d|2[0-3]):([0-5]\d)", value.strip())
+    if not m:
+        raise argparse.ArgumentTypeError("use HH:MM, such as 06:15")
+    return time(int(m[1]), int(m[2]))
+
+
+def _weekdays(value: str) -> set[int]:
+    """Cron's day-of-week field: `*`, `1-5`, `0,6` (0 and 7 are Sunday) -> ISO weekdays."""
+    if value.strip() == "*":
+        return set(range(1, 8))
+    days: set[int] = set()
+    try:
+        for part in value.split(","):
+            first, _, last = part.strip().partition("-")
+            lo, hi = int(first), int(last or first)
+            if not 0 <= lo <= hi <= 7:
+                raise ValueError
+            days |= {7 if d == 0 else d for d in range(lo, hi + 1)}
+    except ValueError:
+        raise argparse.ArgumentTypeError("use cron weekdays: 1-5, 0,6 or *") from None
+    return days
+
+
+def due(now: datetime, at: time, days: set[int] | None = None) -> bool:
+    """`now` (in the briefing's time zone) is in the hour that starts at `at`, on one of `days`
+    (ISO weekdays, None for every day). With an hourly cron entry exactly one run a day is due,
+    whatever the machine's zone and through daylight saving changes."""
+    start = now.replace(hour=at.hour, minute=at.minute, second=0, microsecond=0)
+    in_hour = timedelta(0) <= now - start < timedelta(hours=1)
+    return in_hour and (days is None or now.isoweekday() in days)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -35,6 +71,20 @@ def build_parser() -> argparse.ArgumentParser:
     )
     run.add_argument(
         "--dry-run", action="store_true", help="write files only: no delivery, no history update"
+    )
+    run.add_argument(
+        "--at",
+        type=_clock,
+        metavar="HH:MM",
+        help="for an hourly cron entry: run only in the hour from HH:MM in the config's time "
+        "zone, else exit 0 at once (DST-safe whatever the machine's zone)",
+    )
+    run.add_argument(
+        "--days",
+        type=_weekdays,
+        metavar="DAYS",
+        help="with --at: cron weekdays in the config's time zone (1-5 = Mon-Fri, 0 or 7 = Sun, "
+        "* = every day; default *)",
     )
 
     hist = sub.add_parser("history", help="search published stories")
@@ -385,6 +435,12 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(row))
         return 0
 
+    if args.days is not None and not args.at:
+        print("error: --days needs --at", file=sys.stderr)
+        return 2
+    if args.at and not due(datetime.now(ZoneInfo(cfg.timezone)), args.at, args.days):
+        logging.getLogger("herald").debug("not %s in %s: nothing to do", args.at, cfg.timezone)
+        return 0
     try:
         result = asyncio.run(
             run(cfg, hours=args.hours, only_profiles=args.profiles, dry_run=args.dry_run)

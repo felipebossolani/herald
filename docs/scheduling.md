@@ -5,15 +5,31 @@ long-running Telegram bot, see [Channels](channels.md#telegram-bot-for-subscribe
 
 ## cron
 
-On the machine where your keys or CLI login live:
+On the machine where your keys or CLI login live, call Herald every hour and let it pick the
+hour in your time zone:
 
 ```
-0 6 * * 1-5  cd /path/to/herald && PATH=$HOME/.local/bin:/usr/bin:/bin uv run herald >> data/cron.log 2>&1
+10 * * * *  cd /path/to/herald && PATH=$HOME/.local/bin:/usr/bin:/bin uv run herald run --at 06:10 --days 1-5 >> data/cron.log 2>&1
 ```
 
-This runs at 06:00 in the server's time zone, Monday to Friday. Cron does not load your shell
-profile, so `PATH` must include `uv` (and `claude`/`codex` if you use them). Set
-`schedule.skip_non_business_days` to `true` to skip B3 holidays.
+`--at 06:10` runs the briefing only in the hour that starts at 06:10 in `config.json`'s
+`timezone`, and `--days 1-5` only from Monday to Friday there (cron's weekday syntax: `0` or `7`
+is Sunday, `*` every day, the default). Every other call exits at once with code 0 and prints
+nothing. Cron reads its schedule in the machine's time zone, usually UTC on a server, and most
+cron versions can't be told another one; this way neither that zone nor a daylight saving change
+moves the briefing, and the weekdays are yours, not the server's. Keep the cron minute equal to
+the `--at` minute so the run starts on time. Only when one of the two zones is offset by a half
+hour (India, Iran, Newfoundland, central Australia) is the cron minute different: convert it, for
+example with `date -d 'TZ="Asia/Kolkata" 06:10' +%M` on Linux.
+
+Cron does not load your shell profile, so `PATH` must include `uv` (and `claude`/`codex` if you
+use them). Set `schedule.skip_non_business_days` to `true` to skip B3 holidays.
+
+**Start early enough.** A run takes a while: it fetches every source, embeds the stories and, with
+an AI provider, waits for the model. Measure it instead of guessing: every run report starts with
+`took 12m 05s`. Run `HERALD_AI_PROVIDER=none herald --dry-run` (free) and one real run, take the
+longer, add a margin (a third, at least five minutes), and start that much before the time you
+want to read it. Keep an eye on `took` in `data/cron.log` as you add categories or languages.
 
 ## Docker
 
@@ -36,10 +52,10 @@ Changes per version are in [`CHANGELOG.md`](../CHANGELOG.md).
 
 With the published image instead of a clone, set it up as in
 [Getting started](getting-started.md#run-the-docker-image) and schedule the same `docker run`
-line (without `-it`) from cron, for example:
+line (without `-it`) from cron, every hour with `run --at` as [above](#cron), for example:
 
 ```
-0 6 * * 1-5  cd /path/to/herald && docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/config.json:/app/config.json" -v "$PWD/.env:/app/.env" -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta >> data/cron.log 2>&1
+10 * * * *  cd /path/to/herald && docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/config.json:/app/config.json" -v "$PWD/.env:/app/.env" -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta run --at 06:10 --days 1-5 >> data/cron.log 2>&1
 ```
 
 ## GitHub Actions

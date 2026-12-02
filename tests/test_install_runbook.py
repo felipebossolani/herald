@@ -160,6 +160,24 @@ def test_Should_CoverTheWholeInstall_When_RunbookIsFollowed():
     assert any(a.command == "run" and not a.dry_run and not env for env, a in parsed)
 
 
+def test_Should_ScheduleAnHourlyGuardedRun_When_CronIsSetUp():
+    """Cron reads the machine's zone (UTC on most servers) and Ubuntu's has no CRON_TZ, so the
+    entry fires hourly and `run --at` keeps the run at the local time, through DST."""
+    entries = [
+        entry
+        for line in shell_lines(RUNBOOK)
+        if "crontab -" in line
+        for entry in re.findall(r"echo '([^']+)'", line)
+    ]
+    assert len(entries) == 1, entries
+    minute, hour, day, month, weekday, *command = entries[0].split()
+    assert (hour, day, month, weekday) == ("*", "*", "*", "*")
+    ((env, argv),) = herald_calls(" ".join(command))
+    args = parse_args(argv)
+    assert args.command == "run" and args.at and args.at.minute == int(minute)
+    assert args.days is not None  # the days are the briefing zone's, not cron's
+
+
 def test_Should_RunAsTheUserWithNoHomeOverride_When_DockerLauncherIsUsed():
     """The launcher runs the image as the user's uid, so config.json, .env and data/ stay theirs;
     the image works as any uid on its own: no uv cache to create, a world-writable HOME."""

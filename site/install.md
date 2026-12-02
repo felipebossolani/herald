@@ -46,8 +46,9 @@ readlink /etc/localtime
 - `docker version` printing a version means Docker works. "permission denied" means the user
   is not in the `docker` group; "command not found" or "Cannot connect" means Docker is missing
   or not running.
-- `readlink /etc/localtime` ends with the time zone, such as `America/Sao_Paulo`. Keep it for
-  step 6; if it prints nothing, you will ask in step 10.
+- `readlink /etc/localtime` ends with the machine's time zone, such as `America/Sao_Paulo`.
+  Keep it for step 6. Servers usually run in UTC (`Etc/UTC`, `UTC`, `Etc/GMT`), which is rarely
+  the user's zone.
 - If `~/herald` already exists, ask before touching it: it may be an install to update
   ([Updating](#updating)).
 
@@ -194,7 +195,11 @@ WhatsApp needs a Meta business account and an approved template. Email needs an 
 Resend account) that accepts the sender address; mailing other people also needs the user's own
 domain and an unsubscribe endpoint. Say so before the user picks them.
 
-Then save the languages from step 2, the channels and the time zone from step 1:
+Then ask the briefing's time zone: it dates the briefing and sets the delivery time. Recommend
+the machine's zone from step 1 only when it is not UTC; otherwise ask where the user lives and
+use that zone's IANA name, such as `America/Sao_Paulo` or `Europe/Lisbon`.
+
+Save the languages from step 2, the channels and the time zone:
 
 ```bash
 ./herald config set languages en
@@ -204,8 +209,7 @@ Then save the languages from step 2, the channels and the time zone from step 1:
 
 Replace `en` with the languages, the primary one first (`en es` for several); `telegram` with
 the chosen channels (`telegram slack` for several, `none` for none); and `America/Sao_Paulo`
-with the zone, which sets the briefing's date (if step 1 found none, skip that line until
-step 10). Every channel gets all the languages. Each command prints what it saved, and stops
+with the zone. Every channel gets all the languages. Each command prints what it saved, and stops
 with an error naming a value it doesn't know.
 
 The fields in the table's "Other" column are the only hand edits: change them in that channel's
@@ -291,8 +295,9 @@ HERALD_AI_PROVIDER=none ./herald --dry-run
 
 It ends with a run report (`status=ok`) and one `briefing <lang>:` line per language, pointing at
 `data/briefings/<date>.<lang>.md` (`/app/data` inside Docker is `~/herald/data`). Show the user
-the `funnel` line and offer to show the briefing. A `status=failed` report names the problem; the
-full report is in `data/reports/`.
+the `funnel` line and offer to show the briefing. Note the `took` time on the report's first line:
+step 10 uses it. A `status=failed` report names the problem; the full report is in
+`data/reports/`.
 
 ## 9. First send and first run (OK required)
 
@@ -316,12 +321,13 @@ channel and records what was published:
 ```
 
 If the user would rather read it before anything is sent, run `./herald --dry-run` instead: it
-also spends tokens but sends nothing. Show the `total` cost line of the report.
+also spends tokens but sends nothing. Show the `total` cost line of the report, and note its
+`took` time for step 10.
 
 ## 10. Schedule it
 
-Ask, one at a time: the delivery time (recommend 06:30), the time zone (recommend the one now in
-`config.json`) and the days (recommend weekdays, `1-5`; every day is `*`). If the zone changes,
+Ask, one at a time: the delivery time (recommend 06:30) and the days (recommend weekdays, `1-5`;
+every day is `*`). Both are in the briefing's time zone from step 6; if the user wants another,
 save it with `./herald config set timezone <zone>`.
 
 Recommend this machine (cron) when it is on at that hour. Offer GitHub Actions when it is not,
@@ -330,19 +336,31 @@ is `email` (its subscriber list lives in `data/`, which Actions doesn't keep).
 
 ### On this machine (cron)
 
-A run takes several minutes, so start it 15 minutes before the delivery time. Cron uses the
-machine's time zone (`date +%Z`): convert the start time to it if it differs.
+Start the run early enough to be done by the delivery time, from what you measured, not a
+guess: the `took` time of the run in step 9, or, if it was skipped, of the dry run in step 8 plus
+10 minutes for the AI calls (unless the provider is `none`). Add a third (at least 5 minutes) and
+round up to 5 minutes. For example, a 12-minute run starts 20 minutes early: delivery 06:30,
+start 06:10.
+
+Cron reads times in the machine's zone, so Herald picks the hour itself: cron calls it every
+hour, and `run --at` runs the briefing only in the hour from the start time in the briefing's
+zone, on the `--days` there (cron weekday syntax); every other call exits at once. Daylight
+saving and a server in UTC then change nothing.
 
 ```bash
 crontab -l
 ```
 
 ```bash
-(crontab -l 2>/dev/null; echo '15 6 * * 1-5 "$HOME/herald/herald" >> "$HOME/herald/data/cron.log" 2>&1') | crontab -
+(crontab -l 2>/dev/null; echo '10 * * * * "$HOME/herald/herald" run --at 06:10 --days 1-5 >> "$HOME/herald/data/cron.log" 2>&1') | crontab -
 ```
 
-Replace `15 6` with the start minute and hour and `1-5` with the days. Keep the user's other
-crontab lines. Docker Desktop (on macOS) must be running and the machine awake at that time.
+Replace `06:10` with the start time, `10` (the cron minute) with its minute, and `1-5` with the
+days. Only when the machine's zone or the briefing's is offset by a half hour (India, Iran,
+Newfoundland, central Australia) does the cron minute differ: on Linux,
+`date -d 'TZ="Asia/Kolkata" 06:10' +%M` prints it (with the briefing's zone and start time).
+Keep the user's other crontab lines. Docker Desktop (on macOS) must be running and the machine
+awake at that time.
 
 ### On GitHub Actions
 
@@ -385,7 +403,9 @@ In their language, briefly:
   zone, watchlists), `.env` (keys; only they edit it), the launcher `herald`, and `data/`:
   briefings in `data/briefings/<date>.<lang>.md`, run reports in `data/reports/`, the cron log in
   `data/cron.log`.
-- **Schedule:** the time, time zone and days, and where it runs.
+- **Schedule:** the delivery time, the start time, the time zone and days, and where it runs.
+  The `took` line in `data/cron.log` shows how long each run takes; if it grows past the head
+  start (more categories or languages), start earlier.
 - **Change categories:** `./herald categories list`, `add`, `remove` or `set`, for example
   `./herald categories add sports`.
 - **Change channels, languages or time zone:** `./herald config set channels telegram slack`
