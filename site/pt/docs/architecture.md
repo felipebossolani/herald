@@ -425,7 +425,9 @@ nenhuma página não enviam nada, e um ping que falha só registra um aviso.
   com o nome das fontes mortas; `--apply` as marca como `dead` no catálogo (entradas fixadas são
   mantidas).
 - `--dry-run`: roda da coleta à renderização e grava os arquivos, **sem entrega e sem gravar no
-  histórico**. Junto com `scoring.provider = "none"`, pula todas as chamadas de LLM (a relevância
+  histórico**. O briefing dele vai para `<date>.<lang>.dry-run.md`, então nunca sobrescreve o que
+  uma execução de verdade entregou no mesmo dia, e o bot, o servidor MCP e o `notify preview` o
+  ignoram. Junto com `scoring.provider = "none"`, pula todas as chamadas de LLM (a relevância
   do pré-filtro vira a nota), para smoke tests de custo zero.
 
 ---

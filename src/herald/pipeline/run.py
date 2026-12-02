@@ -29,7 +29,7 @@ from .enrich import enrich
 from .fetch import fetch_all
 from .normalize import drop_seen, normalize
 from .prefilter import prefilter
-from .render import render
+from .render import DRY_RUN, render
 from .report import format_report
 from .score import score
 from .select import select
@@ -225,7 +225,8 @@ def stage_render(
             upcoming,
             ctx.cfg.timezone,
         )
-        path = out_dir / f"{day.isoformat()}.{lang}.md"
+        # a dry run must not overwrite the briefing a real run delivered the same day
+        path = out_dir / f"{day.isoformat()}.{lang}{f'.{DRY_RUN}' if ctx.dry_run else ''}.md"
         path.write_text(md[lang], encoding="utf-8")
         paths[lang] = path
     return md, paths

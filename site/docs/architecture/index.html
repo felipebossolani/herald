@@ -611,7 +611,8 @@ stored runs: dead = an error in each of the last 5 runs, flaky = some errors, si
 any items. The run report adds a <code>health</code> line naming dead sources; <code>--apply</code> marks them
 <code>dead</code> in the catalog (pinned entries kept).</li>
 <li><code>--dry-run</code>: runs fetch → render, writes files, <strong>no delivery and no history
-write</strong>. Combined with <code>scoring.provider = &quot;none&quot;</code> it skips all LLM calls
+write</strong>. Its briefing goes to <code>&lt;date&gt;.&lt;lang&gt;.dry-run.md</code>, so it never overwrites the one a real
+run delivered that day, and the bot, the MCP server and <code>notify preview</code> ignore it. Combined with <code>scoring.provider = &quot;none&quot;</code> it skips all LLM calls
 (pre-filter relevance becomes the score) for zero-cost smoke tests.</li>
 </ul>
 <hr />

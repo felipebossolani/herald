@@ -40,6 +40,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
   fish snippet (#185).
 - The agent runbook's update section uses `~/.local/bin/uv` when `uv` is not on the shell's
   `PATH`, as step 4b does: an agent's shell often misses the line uv's installer added (#185).
+- A dry run writes its briefing to `data/briefings/<date>.<lang>.dry-run.md`: on the same day it
+  overwrote the `<date>.<lang>.md` a real run had delivered. The bot's `/today`, the MCP server
+  and `notify preview` read only real runs' briefings (#185).
 
 ## [0.3.9-beta] - 2026-12-02
 

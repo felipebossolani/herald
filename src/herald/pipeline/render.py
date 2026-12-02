@@ -10,11 +10,17 @@ from ..i18n import RENDER, long_date, pick, short_date
 from ..models import Brief, CalendarEvent, RunStats
 from ..profiles import Profile
 
+DRY_RUN = "dry-run"  # a dry run writes <date>.<lang>.dry-run.md, beside the real briefing
+
 
 def briefing_files(cfg) -> list[Path]:
-    """Rendered briefings, newest first (data/briefings/<date>.<lang>.md)."""
+    """Briefings of real runs, newest first (data/briefings/<date>.<lang>.md); a dry run's
+    file is left out, so the bot, the MCP server and the preview never serve it."""
     out_dir = cfg.path(cfg.data_dir) / "briefings"
-    return sorted(out_dir.glob("*.md"), reverse=True) if out_dir.exists() else []
+    if not out_dir.exists():
+        return []
+    files = (f for f in out_dir.glob("*.md") if not f.name.endswith(f".{DRY_RUN}.md"))
+    return sorted(files, reverse=True)
 
 
 def labels(lang: str) -> dict[str, str]:
