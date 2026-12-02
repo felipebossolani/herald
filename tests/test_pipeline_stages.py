@@ -228,3 +228,13 @@ async def test_Should_MarkSourceSkipped_When_CredentialsMissing(ctx, monkeypatch
     monkeypatch.delenv("REDDIT_CLIENT_ID", raising=False)
     items, outcome = await fetch_one(ctx, spec("r", type="reddit", options={"subreddit": "x"}))
     assert items == [] and outcome.status == "skipped"
+
+
+def test_Should_ShowHowLongTheRunTook_When_TheReportIsWritten(ctx):
+    from datetime import timedelta
+
+    from herald.pipeline.report import format_report
+
+    ctx.stats.finished_at = ctx.stats.started_at + timedelta(minutes=12, seconds=5)
+    header = format_report(ctx.stats, "Europe/Lisbon").splitlines()[0]
+    assert header.endswith("took 12m 05s  (Europe/Lisbon)")

@@ -45,7 +45,9 @@ One question at a time, each with a suggested answer, in the language you write 
    channel (prints what would be sent, sends nothing) and a dry run with no AI model.
 6. With your OK, sends a sample briefing to your channels and runs the first real briefing.
 7. Schedules the daily run with cron on this machine, or on GitHub Actions in your fork (see
-   [Scheduling](scheduling.md)).
+   [Scheduling](scheduling.md)). On this machine it starts the run as long before your delivery
+   time as the measured runs took, plus a margin, and cron calls Herald every hour so that the
+   briefing follows your time zone, daylight saving included, whatever the server's zone.
 8. Ends with a summary: where things live, how to change categories and channels, and where
    the briefings and logs are.
 

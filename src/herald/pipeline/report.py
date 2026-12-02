@@ -17,9 +17,19 @@ FUNNEL = [
 ]
 
 
+def duration(stats: RunStats) -> str:
+    """`12m 05s` from start to finish; what a schedule's head start is measured with."""
+    if stats.finished_at is None:
+        return ""
+    seconds = max(0, round((stats.finished_at - stats.started_at).total_seconds()))
+    return f"{seconds // 60}m {seconds % 60:02d}s"
+
+
 def format_report(stats: RunStats, tz_label: str = "") -> str:
+    took = duration(stats)
     lines = [
         f"Herald run {stats.run_id}  window={stats.window_hours}h  status={stats.status}"
+        + (f"  took {took}" if took else "")
         + (f"  ({tz_label})" if tz_label else ""),
         "funnel  " + " → ".join(f"{k} {stats.funnel[k]:,}" for k in FUNNEL if k in stats.funnel),
     ]

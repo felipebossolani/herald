@@ -124,6 +124,7 @@ A relevância do pré-filtro vira a nota, e as entradas usam o texto do feed.
 
 ```
 herald [--config config.json] [--data-dir DIR] [--log-level INFO] run [--hours 24] [--profile ID ...] [--dry-run]
+herald run --at 06:10 [--days 1-5]                           # from an hourly cron: runs only at that local time
 herald init [--provider NAME] [--categories ID ...]          # onboarding
 herald categories list|set|add|remove [ID ...]               # the categories you follow
 herald config set languages|channels|timezone VALUE ...      # briefing languages, channels on, time zone

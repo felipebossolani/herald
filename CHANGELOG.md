@@ -5,6 +5,16 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- `herald run --at HH:MM [--days 1-5]` for an hourly cron entry: it runs the briefing only in the
+  hour that starts at `HH:MM` in `config.json`'s `timezone`, on those weekdays there (cron
+  syntax), and otherwise exits 0 at once. Cron reads the machine's zone (UTC on most servers,
+  and Debian/Ubuntu cron has no `CRON_TZ`), so a fixed line drifted by an hour across daylight
+  saving and counted weekdays in the server's zone; `docs/scheduling.md` now schedules
+  `10 * * * * ... herald run --at 06:10 --days 1-5` (#169).
+- The run report's first line says how long the run took (`took 12m 05s`), to size the
+  schedule's head start from a measured run (#169).
+
 ### Changed
 - Email works with an SMTP server without login: `config.example.json` reads
   `"username": "${SMTP_USER:-}"` and `"password": "${SMTP_PASSWORD:-}"`, and Herald logs in only
@@ -24,6 +34,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
   block's `smtp_port`, `starttls` and `ssl`, and marks `SMTP_USER`, `SMTP_PASSWORD` and
   `HERALD_UNSUBSCRIBE_URL` as optional (without the endpoint the unsubscribe link is a `mailto:`)
   (#168).
+- The agent runbook asks the briefing's time zone instead of copying the machine's (UTC on most
+  servers, which dated briefings a day ahead), recommending the machine's only when it isn't
+  UTC; schedules with the hourly `run --at` entry; and sets the head start from the measured
+  `took` time of the dry run or first run plus a margin, instead of a fixed 15 minutes (#169).
 
 ## [0.3.6-beta] - 2026-12-01
 

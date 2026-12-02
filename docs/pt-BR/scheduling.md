@@ -6,15 +6,33 @@ Para o bot do Telegram, que fica rodando o tempo todo, veja
 
 ## cron
 
-Na máquina onde ficam suas chaves ou o login do CLI:
+Na máquina onde ficam suas chaves ou o login do CLI, chame o Herald de hora em hora e deixe que
+ele escolha a hora no seu fuso:
 
 ```
-0 6 * * 1-5  cd /path/to/herald && PATH=$HOME/.local/bin:/usr/bin:/bin uv run herald >> data/cron.log 2>&1
+10 * * * *  cd /path/to/herald && PATH=$HOME/.local/bin:/usr/bin:/bin uv run herald run --at 06:10 --days 1-5 >> data/cron.log 2>&1
 ```
 
-Isso roda às 06:00 no fuso horário do servidor, de segunda a sexta. O cron não carrega o perfil do
-seu shell, então o `PATH` precisa incluir o `uv` (e o `claude`/`codex`, se você os usar). Defina
-`schedule.skip_non_business_days` como `true` para pular os feriados da B3.
+`--at 06:10` roda o briefing só na hora que começa às 06:10 no `timezone` do `config.json`, e
+`--days 1-5` só de segunda a sexta nesse fuso (a sintaxe de dias da semana do cron: `0` ou `7` é
+domingo, `*` todo dia, o padrão). Todas as outras chamadas saem na hora com código 0, sem imprimir
+nada. O cron lê o agendamento no fuso da máquina, quase sempre UTC num servidor, e a maioria das
+versões do cron não aceita outro; assim nem esse fuso nem a mudança de horário de verão mexem no
+briefing, e os dias da semana são os seus, não os do servidor. Mantenha o minuto do cron igual ao
+minuto do `--at` para a execução começar na hora. O minuto do cron só muda quando um dos dois fusos
+tem meia hora de diferença (Índia, Irã, Terra Nova, centro da Austrália): converta-o, por exemplo
+com `date -d 'TZ="Asia/Kolkata" 06:10' +%M` no Linux.
+
+O cron não carrega o perfil do seu shell, então o `PATH` precisa incluir o `uv` (e o
+`claude`/`codex`, se você os usar). Defina `schedule.skip_non_business_days` como `true` para
+pular os feriados da B3.
+
+**Comece com folga.** Uma execução leva um tempo: busca todas as fontes, calcula os embeddings das
+notícias e, com um provedor de IA, espera o modelo. Meça em vez de chutar: todo relatório de
+execução começa com `took 12m 05s`. Rode `HERALD_AI_PROVIDER=none herald --dry-run` (de graça) e
+uma execução de verdade, pegue a mais longa, some uma margem (um terço, no mínimo cinco minutos) e
+comece esse tanto antes da hora em que você quer ler. Fique de olho no `took` do `data/cron.log`
+quando acrescentar categorias ou idiomas.
 
 ## Docker
 
@@ -37,10 +55,10 @@ logado. As mudanças de cada versão estão no [`CHANGELOG.md`](../../CHANGELOG.
 
 Com a imagem publicada em vez de um clone, prepare tudo como em
 [Primeiros passos](getting-started.md#rodar-a-imagem-docker) e agende no cron a mesma linha
-`docker run` (sem `-it`), por exemplo:
+`docker run` (sem `-it`), de hora em hora com `run --at` como [acima](#cron), por exemplo:
 
 ```
-0 6 * * 1-5  cd /path/to/herald && docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/config.json:/app/config.json" -v "$PWD/.env:/app/.env" -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta >> data/cron.log 2>&1
+10 * * * *  cd /path/to/herald && docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/config.json:/app/config.json" -v "$PWD/.env:/app/.env" -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta run --at 06:10 --days 1-5 >> data/cron.log 2>&1
 ```
 
 ## GitHub Actions

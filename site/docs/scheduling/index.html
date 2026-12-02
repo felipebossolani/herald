@@ -164,12 +164,26 @@
 <p>Herald is a job, not a server: run it once a day with cron, Docker or GitHub Actions. For the
 long-running Telegram bot, see <a href="/docs/channels/#telegram-bot-for-subscribers">Channels</a>.</p>
 <h2 id="cron"><a class="anchor" href="#cron">cron</a></h2>
-<p>On the machine where your keys or CLI login live:</p>
-<pre><code>0 6 * * 1-5  cd /path/to/herald &amp;&amp; PATH=$HOME/.local/bin:/usr/bin:/bin uv run herald &gt;&gt; data/cron.log 2&gt;&amp;1
+<p>On the machine where your keys or CLI login live, call Herald every hour and let it pick the
+hour in your time zone:</p>
+<pre><code>10 * * * *  cd /path/to/herald &amp;&amp; PATH=$HOME/.local/bin:/usr/bin:/bin uv run herald run --at 06:10 --days 1-5 &gt;&gt; data/cron.log 2&gt;&amp;1
 </code></pre>
-<p>This runs at 06:00 in the server's time zone, Monday to Friday. Cron does not load your shell
-profile, so <code>PATH</code> must include <code>uv</code> (and <code>claude</code>/<code>codex</code> if you use them). Set
-<code>schedule.skip_non_business_days</code> to <code>true</code> to skip B3 holidays.</p>
+<p><code>--at 06:10</code> runs the briefing only in the hour that starts at 06:10 in <code>config.json</code>'s
+<code>timezone</code>, and <code>--days 1-5</code> only from Monday to Friday there (cron's weekday syntax: <code>0</code> or <code>7</code>
+is Sunday, <code>*</code> every day, the default). Every other call exits at once with code 0 and prints
+nothing. Cron reads its schedule in the machine's time zone, usually UTC on a server, and most
+cron versions can't be told another one; this way neither that zone nor a daylight saving change
+moves the briefing, and the weekdays are yours, not the server's. Keep the cron minute equal to
+the <code>--at</code> minute so the run starts on time. Only when one of the two zones is offset by a half
+hour (India, Iran, Newfoundland, central Australia) is the cron minute different: convert it, for
+example with <code>date -d 'TZ=&quot;Asia/Kolkata&quot; 06:10' +%M</code> on Linux.</p>
+<p>Cron does not load your shell profile, so <code>PATH</code> must include <code>uv</code> (and <code>claude</code>/<code>codex</code> if you
+use them). Set <code>schedule.skip_non_business_days</code> to <code>true</code> to skip B3 holidays.</p>
+<p><strong>Start early enough.</strong> A run takes a while: it fetches every source, embeds the stories and, with
+an AI provider, waits for the model. Measure it instead of guessing: every run report starts with
+<code>took 12m 05s</code>. Run <code>HERALD_AI_PROVIDER=none herald --dry-run</code> (free) and one real run, take the
+longer, add a margin (a third, at least five minutes), and start that much before the time you
+want to read it. Keep an eye on <code>took</code> in <code>data/cron.log</code> as you add categories or languages.</p>
 <h2 id="docker"><a class="anchor" href="#docker">Docker</a></h2>
 <p>From a clone, with <code>compose.yaml</code> (it builds the image locally):</p>
 <pre><code class="language-bash">cp config.example.json config.json &amp;&amp; cp .env.example .env   # the files must exist before mounting
@@ -186,8 +200,8 @@ API-key providers only; <code>claude-code</code> and <code>codex</code> need the
 Changes per version are in <a href="https://github.com/felipebossolani/herald/blob/main/CHANGELOG.md"><code>CHANGELOG.md</code></a>.</p>
 <p>With the published image instead of a clone, set it up as in
 <a href="/docs/getting-started/#run-the-docker-image">Getting started</a> and schedule the same <code>docker run</code>
-line (without <code>-it</code>) from cron, for example:</p>
-<pre><code>0 6 * * 1-5  cd /path/to/herald &amp;&amp; docker run --rm --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD/config.json:/app/config.json&quot; -v &quot;$PWD/.env:/app/.env&quot; -v &quot;$PWD/data:/app/data&quot; ghcr.io/felipebossolani/herald:beta &gt;&gt; data/cron.log 2&gt;&amp;1
+line (without <code>-it</code>) from cron, every hour with <code>run --at</code> as <a href="#cron">above</a>, for example:</p>
+<pre><code>10 * * * *  cd /path/to/herald &amp;&amp; docker run --rm --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD/config.json:/app/config.json&quot; -v &quot;$PWD/.env:/app/.env&quot; -v &quot;$PWD/data:/app/data&quot; ghcr.io/felipebossolani/herald:beta run --at 06:10 --days 1-5 &gt;&gt; data/cron.log 2&gt;&amp;1
 </code></pre>
 <h2 id="github-actions"><a class="anchor" href="#github-actions">GitHub Actions</a></h2>
 <p><code>.github/workflows/daily.yml</code> runs at 06:00 BRT on weekdays (the <code>cron</code> line is in UTC). To turn

@@ -204,7 +204,9 @@ canal (mostra o que seria enviado, não envia nada) e uma execução de teste se
 <li>Com o seu OK, manda um briefing de exemplo para os seus canais e roda o primeiro briefing de
 verdade.</li>
 <li>Agenda a execução diária com o cron nesta máquina, ou no GitHub Actions do seu fork (veja
-<a href="/pt/docs/scheduling/">Agendamento</a>).</li>
+<a href="/pt/docs/scheduling/">Agendamento</a>). Nesta máquina, ele começa a execução com a antecedência que as
+execuções medidas levaram, mais uma margem, e o cron chama o Herald de hora em hora para que o
+briefing siga o seu fuso, com horário de verão e tudo, seja qual for o fuso do servidor.</li>
 <li>Termina com um resumo: onde ficam as coisas, como mudar categorias e canais, e onde estão os
 briefings e os logs.</li>
 </ol>

@@ -165,12 +165,28 @@
 Para o bot do Telegram, que fica rodando o tempo todo, veja
 <a href="/pt/docs/channels/#bot-do-telegram-para-assinantes">Canais</a>.</p>
 <h2 id="cron"><a class="anchor" href="#cron">cron</a></h2>
-<p>Na máquina onde ficam suas chaves ou o login do CLI:</p>
-<pre><code>0 6 * * 1-5  cd /path/to/herald &amp;&amp; PATH=$HOME/.local/bin:/usr/bin:/bin uv run herald &gt;&gt; data/cron.log 2&gt;&amp;1
+<p>Na máquina onde ficam suas chaves ou o login do CLI, chame o Herald de hora em hora e deixe que
+ele escolha a hora no seu fuso:</p>
+<pre><code>10 * * * *  cd /path/to/herald &amp;&amp; PATH=$HOME/.local/bin:/usr/bin:/bin uv run herald run --at 06:10 --days 1-5 &gt;&gt; data/cron.log 2&gt;&amp;1
 </code></pre>
-<p>Isso roda às 06:00 no fuso horário do servidor, de segunda a sexta. O cron não carrega o perfil do
-seu shell, então o <code>PATH</code> precisa incluir o <code>uv</code> (e o <code>claude</code>/<code>codex</code>, se você os usar). Defina
-<code>schedule.skip_non_business_days</code> como <code>true</code> para pular os feriados da B3.</p>
+<p><code>--at 06:10</code> roda o briefing só na hora que começa às 06:10 no <code>timezone</code> do <code>config.json</code>, e
+<code>--days 1-5</code> só de segunda a sexta nesse fuso (a sintaxe de dias da semana do cron: <code>0</code> ou <code>7</code> é
+domingo, <code>*</code> todo dia, o padrão). Todas as outras chamadas saem na hora com código 0, sem imprimir
+nada. O cron lê o agendamento no fuso da máquina, quase sempre UTC num servidor, e a maioria das
+versões do cron não aceita outro; assim nem esse fuso nem a mudança de horário de verão mexem no
+briefing, e os dias da semana são os seus, não os do servidor. Mantenha o minuto do cron igual ao
+minuto do <code>--at</code> para a execução começar na hora. O minuto do cron só muda quando um dos dois fusos
+tem meia hora de diferença (Índia, Irã, Terra Nova, centro da Austrália): converta-o, por exemplo
+com <code>date -d 'TZ=&quot;Asia/Kolkata&quot; 06:10' +%M</code> no Linux.</p>
+<p>O cron não carrega o perfil do seu shell, então o <code>PATH</code> precisa incluir o <code>uv</code> (e o
+<code>claude</code>/<code>codex</code>, se você os usar). Defina <code>schedule.skip_non_business_days</code> como <code>true</code> para
+pular os feriados da B3.</p>
+<p><strong>Comece com folga.</strong> Uma execução leva um tempo: busca todas as fontes, calcula os embeddings das
+notícias e, com um provedor de IA, espera o modelo. Meça em vez de chutar: todo relatório de
+execução começa com <code>took 12m 05s</code>. Rode <code>HERALD_AI_PROVIDER=none herald --dry-run</code> (de graça) e
+uma execução de verdade, pegue a mais longa, some uma margem (um terço, no mínimo cinco minutos) e
+comece esse tanto antes da hora em que você quer ler. Fique de olho no <code>took</code> do <code>data/cron.log</code>
+quando acrescentar categorias ou idiomas.</p>
 <h2 id="docker"><a class="anchor" href="#docker">Docker</a></h2>
 <p>A partir de um clone, com o <code>compose.yaml</code> (ele constrói a imagem localmente):</p>
 <pre><code class="language-bash">cp config.example.json config.json &amp;&amp; cp .env.example .env   # the files must exist before mounting
@@ -187,8 +203,8 @@ funciona com provedores de chave de API; <code>claude-code</code> e <code>codex<
 logado. As mudanças de cada versão estão no <a href="https://github.com/felipebossolani/herald/blob/main/CHANGELOG.md"><code>CHANGELOG.md</code></a>.</p>
 <p>Com a imagem publicada em vez de um clone, prepare tudo como em
 <a href="/pt/docs/getting-started/#rodar-a-imagem-docker">Primeiros passos</a> e agende no cron a mesma linha
-<code>docker run</code> (sem <code>-it</code>), por exemplo:</p>
-<pre><code>0 6 * * 1-5  cd /path/to/herald &amp;&amp; docker run --rm --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD/config.json:/app/config.json&quot; -v &quot;$PWD/.env:/app/.env&quot; -v &quot;$PWD/data:/app/data&quot; ghcr.io/felipebossolani/herald:beta &gt;&gt; data/cron.log 2&gt;&amp;1
+<code>docker run</code> (sem <code>-it</code>), de hora em hora com <code>run --at</code> como <a href="#cron">acima</a>, por exemplo:</p>
+<pre><code>10 * * * *  cd /path/to/herald &amp;&amp; docker run --rm --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD/config.json:/app/config.json&quot; -v &quot;$PWD/.env:/app/.env&quot; -v &quot;$PWD/data:/app/data&quot; ghcr.io/felipebossolani/herald:beta run --at 06:10 --days 1-5 &gt;&gt; data/cron.log 2&gt;&amp;1
 </code></pre>
 <h2 id="github-actions"><a class="anchor" href="#github-actions">GitHub Actions</a></h2>
 <p>O <code>.github/workflows/daily.yml</code> roda às 06:00 BRT, de segunda a sexta (a linha <code>cron</code> está em

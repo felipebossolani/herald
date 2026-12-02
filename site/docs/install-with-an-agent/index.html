@@ -201,7 +201,9 @@ set without reading it.</li>
 channel (prints what would be sent, sends nothing) and a dry run with no AI model.</li>
 <li>With your OK, sends a sample briefing to your channels and runs the first real briefing.</li>
 <li>Schedules the daily run with cron on this machine, or on GitHub Actions in your fork (see
-<a href="/docs/scheduling/">Scheduling</a>).</li>
+<a href="/docs/scheduling/">Scheduling</a>). On this machine it starts the run as long before your delivery
+time as the measured runs took, plus a margin, and cron calls Herald every hour so that the
+briefing follows your time zone, daylight saving included, whatever the server's zone.</li>
 <li>Ends with a summary: where things live, how to change categories and channels, and where
 the briefings and logs are.</li>
 </ol>
