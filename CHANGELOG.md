@@ -49,6 +49,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
   counts from the URL's date, so the window drops it. Valor's feed dates a 2023 live-blog
   permalink (`.../ao-vivo/2023/06/16/...`) to the current day, and it reached a briefing as
   today's news (#180).
+- Reader polls and quizzes no longer reach the briefing: the pre-filter drops a title that asks
+  the reader's opinion and ends in "?" (in the six README languages), a `Quiz:` title and a
+  `/quiz/` path. A Folha reader poll ("Para você, quais medidas devem ser tomadas ...?") had made
+  a top headline of a no-AI briefing (#180).
 
 ## [0.3.8-beta] - 2026-12-02
 

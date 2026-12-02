@@ -105,7 +105,12 @@ Para cada item, em ordem:
 
 1. **Recência**: fora da janela → descarta. Uma URL cujo caminho traz uma data (`/2023/06/16/`)
    mais de 2 dias anterior à data do feed vale pela data da URL, porque feeds redatam páginas
-   atualizadas ou reaproveitadas (o Valor redata todo dia o link de um ao vivo de 2023).
+   atualizadas ou reaproveitadas (o Valor redata todo dia o link de um ao vivo de 2023). Enquetes
+   e quizzes para o leitor → descarta: um título que abre pedindo a opinião do leitor e termina em
+   "?" (`Para você, …?`, `In your opinion, …?`, `Selon vous, …?`, `Was meinen Sie …?` e
+   equivalentes em espanhol e italiano), um título `Quiz:` ou um caminho `/quiz/`. Palavras como
+   "poll", "Umfrage" ou "sondage" não contam, porque também abrem reportagens sobre pesquisas de
+   opinião.
 2. **Roteamento** → perfis candidatos (§3.2).
 3. **Regras fixas** por perfil (do front matter do perfil):
    - palavras-chave/regex de `exclude` → descarta para aquele perfil;

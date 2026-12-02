@@ -30,6 +30,45 @@ def test_Should_RouteByKeywords_When_EmbeddingsDisabled(ctx):
     assert "Receita de bolo de cenoura" not in by_title
 
 
+@pytest.mark.parametrize(
+    ("title", "url"),
+    [
+        (  # pt-BR, Folha's Painel do Leitor in the 0.3.8 blind install
+            "Para você, quais medidas devem ser tomadas para melhorar a segurança pública?",
+            "https://www1.folha.uol.com.br/paineldoleitor/2026/12/para-voce.shtml",
+        ),
+        ("In your opinion, should the Fed cut rates in December?", "https://n.example/a"),
+        ("¿Qué opina usted de la reforma tributaria?", "https://n.example/b"),
+        ("Selon vous, faut-il taxer les superprofits ?", "https://n.example/c"),
+        ("Secondo voi, la BCE deve tagliare i tassi?", "https://n.example/d"),
+        ("Was meinen Sie: Soll die Schuldenbremse fallen?", "https://n.example/e"),
+        ("Quiz: how well do you know this week's markets", "https://n.example/f"),
+        ("Teste seus conhecimentos sobre a Selic", "https://n.example/quiz/selic"),
+    ],
+)
+def test_Should_DropTheItem_When_ItIsAReaderPollOrQuiz(ctx, title, url):
+    assert prefilter(ctx, [routed(make_item(title, url=url, tier=1), "markets")]) == []
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "O que as construtoras precisam para alavancar em 2027?",
+        "Para você que investe em CDB, o que muda com a nova regra",
+        "Poll: most voters back the Fed's rate cut",
+        "Encuesta: el 60% apoya la reforma tributaria",
+        "Sondage : la cote de Macron remonte",
+        "Enquête : les dessous de la faillite",
+        "Sondaggio: il 40% teme l'inflazione",
+        "Umfrage: Mehrheit für Schuldenbremse",
+        "Will the Fed cut rates again in December?",
+    ],
+)
+def test_Should_KeepTheItem_When_ItIsNewsPhrasedAsAQuestionOrAboutAPoll(ctx, title):
+    item = routed(make_item(title, url="https://n.example/news/1", tier=1), "markets")
+    assert prefilter(ctx, [item]) == [item]
+
+
 def test_Should_DropItem_When_ExcludeKeywordMatches(ctx):
     kept = prefilter(ctx, [routed(make_item("Horóscopo: Selic e juros", tier=1), "markets")])
     assert kept == []

@@ -307,7 +307,11 @@ cluster centroid against recently published stories (§1.6).</p>
 <ol>
 <li><strong>Recency</strong>: outside the window → drop. A URL whose path carries a date (<code>/2023/06/16/</code>)
 more than 2 days before the feed's date counts from the URL's date, because feeds re-date
-updated or recycled pages (Valor re-dates a 2023 live-blog permalink every day).</li>
+updated or recycled pages (Valor re-dates a 2023 live-blog permalink every day). Reader polls
+and quizzes → drop: a title that opens by asking the reader's opinion and ends in &quot;?&quot;
+(<code>Para você, …?</code>, <code>In your opinion, …?</code>, <code>Selon vous, …?</code>, <code>Was meinen Sie …?</code>, and the like
+in Spanish and Italian), a <code>Quiz:</code> title or a <code>/quiz/</code> path. Words such as &quot;poll&quot;, &quot;Umfrage&quot;
+or &quot;sondage&quot; do not count, since they also head reporting on opinion surveys.</li>
 <li><strong>Routing</strong> → candidate profiles (§3.2).</li>
 <li><strong>Hard rules</strong> per profile (from profile front matter):
 <ul>

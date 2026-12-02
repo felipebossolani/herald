@@ -304,7 +304,12 @@ notícias publicadas recentemente (§1.6).</p>
 <ol>
 <li><strong>Recência</strong>: fora da janela → descarta. Uma URL cujo caminho traz uma data (<code>/2023/06/16/</code>)
 mais de 2 dias anterior à data do feed vale pela data da URL, porque feeds redatam páginas
-atualizadas ou reaproveitadas (o Valor redata todo dia o link de um ao vivo de 2023).</li>
+atualizadas ou reaproveitadas (o Valor redata todo dia o link de um ao vivo de 2023). Enquetes
+e quizzes para o leitor → descarta: um título que abre pedindo a opinião do leitor e termina em
+&quot;?&quot; (<code>Para você, …?</code>, <code>In your opinion, …?</code>, <code>Selon vous, …?</code>, <code>Was meinen Sie …?</code> e
+equivalentes em espanhol e italiano), um título <code>Quiz:</code> ou um caminho <code>/quiz/</code>. Palavras como
+&quot;poll&quot;, &quot;Umfrage&quot; ou &quot;sondage&quot; não contam, porque também abrem reportagens sobre pesquisas de
+opinião.</li>
 <li><strong>Roteamento</strong> → perfis candidatos (§3.2).</li>
 <li><strong>Regras fixas</strong> por perfil (do front matter do perfil):
 <ul>
