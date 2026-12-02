@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from herald import onboarding
 from herald.cli import main
 from herald.config import load_config
 from herald.onboarding import all_categories, init, resolve
@@ -99,6 +100,29 @@ def test_Should_RefuseEmptySelection_When_RemovingEverything(workdir, capsys):
     main(["--config", cfg, "init", "--provider", "none", "--categories", "br-markets"])
     assert main(["--config", cfg, "categories", "remove", "br-markets"]) == 2
     assert _enabled(workdir / "config.json") == ["br-markets"]
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [["init", "--provider", "none", "--categories", "br"], ["categories", "add", "sports"]],
+    ids=["init", "categories"],
+)
+def test_Should_NameTheFileAndTheUserFlag_When_ConfigIsNotWritable(
+    workdir, capsys, monkeypatch, argv
+):
+    """A config.json mounted into the image but owned by another uid: one line, no traceback.
+    (Tests run as root in the image, so the write is refused here rather than by a chmod.)"""
+    cfg = workdir / "config.json"
+    cfg.write_text((workdir / "config.example.json").read_text())
+
+    def refused(path, raw):
+        raise PermissionError(13, "Permission denied", str(path))
+
+    monkeypatch.setattr(onboarding, "write_config", refused)
+    assert main(["--config", str(cfg), *argv]) == 2
+    err = capsys.readouterr().err
+    assert err.count("\n") == 1 and err.startswith("error: permission denied on ")
+    assert str(cfg) in err and '--user "$(id -u):$(id -g)"' in err
 
 
 def test_Should_AskToInit_When_ConfigMissing(workdir, capsys):
