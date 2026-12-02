@@ -52,7 +52,9 @@ your real `data/`. More in [`docs/development.md`](docs/development.md).
   blocks (`tests/test_docs_translation.py`). The guides are also published at
   https://herald.day/docs/ and https://herald.day/pt/docs/: after editing `docs/`, run
   `uv run python scripts/build_docs.py` and commit the regenerated `site/docs/`, `site/pt/docs/`
-  and `site/sitemap.xml` (a test fails when they are stale).
+  and `site/sitemap.xml` (a test fails when they are stale). The agent install runbook,
+  `site/install.md` (https://herald.day/install.md), follows the same rule for setup, commands,
+  config keys, providers, channels and scheduling; a test parses every `herald` command in it.
 - **Language.** Code, comments, commit messages and docs are in English. Only the translated
   READMEs (`README.*.md`), the Portuguese guides (`docs/pt-BR/`) and the Portuguese briefing are
   in other languages.
