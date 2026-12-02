@@ -34,8 +34,9 @@ One question at a time, each with a suggested answer, in the language you write 
 1. Checks the machine: Docker, or uv and git, and the Claude or Codex CLI if you use a
    subscription.
 2. Sets up `~/herald`: with the Docker image `ghcr.io/felipebossolani/herald:beta`, or from a
-   clone with uv when your provider needs the host (`claude-code`, `codex`, `ollama`). It writes
-   a small `herald` launcher there, so every command is `./herald ...`.
+   clone of the latest beta release with uv when your provider needs the host (`claude-code`,
+   `codex`, `ollama`) or Docker is missing. It writes a small `herald` launcher there, so every
+   command is `./herald ...`.
 3. Gets `config.json` and `.env` from Herald's examples, runs `herald init` with your provider
    and categories, and `herald config set` with your languages, channels and time zone. For
    email, it adds your address as a confirmed subscriber.
@@ -62,8 +63,9 @@ it follows the same file.
 - **Spend or send without your OK.** The checks before your OK cost nothing and send nothing.
   The first run that uses your AI provider, the first message to a channel and an uninstall each
   wait for your yes.
-- **Use `sudo` or install system packages.** If Docker or uv is missing, it tells you what to
-  install.
+- **Use `sudo` or install system packages.** If Docker and uv are both missing, it offers to
+  install uv for your user only (in `~/.local/bin`, no `sudo`) and waits for your yes; anything
+  else it tells you to install.
 
 ## Troubleshooting
 

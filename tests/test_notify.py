@@ -157,6 +157,37 @@ async def test_Should_WarnInTheRunReport_When_EmailReachesNoSubscriber(tmp_path)
     assert "warnings:\n  - deliver email/pt-BR: no active pt-BR subscribers" in report
 
 
+async def test_Should_SummarizeDeliveriesPerChannel_When_ARunDelivers(tmp_path, monkeypatch):
+    from herald.notify import NOTIFIERS, DeliveryResult, Notifier, deliver_all
+    from herald.pipeline.report import format_report
+    from herald.pipeline.run import RunResult
+
+    class Pager(Notifier):
+        type = "pager"
+
+        async def send(self, briefing):
+            return DeliveryResult(self.type, True, "paged")
+
+    monkeypatch.setitem(NOTIFIERS, "pager", Pager)
+    monkeypatch.setattr(EmailNotifier, "connect", staticmethod(lambda conf: FakeSMTP()))
+    ctx = make_ctx(
+        tmp_path,
+        output={"languages": ["pt-BR", "en"], "primary": "pt-BR"},
+        notifiers=[
+            {**EMAIL_CONF, "type": "email", "enabled": True},
+            {"type": "pager", "enabled": True, "languages": ["pt-BR", "en"]},
+        ],
+    )
+    ctx.store.add_subscriber("a@example.com", "pt-BR", "test", confirmed=True)
+
+    md = {"pt-BR": MD, "en": MD}
+    await deliver_all(ctx, date(2026, 11, 30), RunResult(ctx.stats, markdown=md))
+
+    assert "\ndelivered email 1, pager 2" in format_report(ctx.stats)
+    ctx.stats.deliveries, ctx.stats.dry_run = None, True
+    assert "\ndelivered nothing (dry run)" in format_report(ctx.stats)
+
+
 def test_Should_UseMailtoUnsubscribe_When_NoEndpointConfigured(tmp_path):
     ctx = make_ctx(tmp_path)
     n = EmailNotifier({"from": "herald@example.com"}, ctx)

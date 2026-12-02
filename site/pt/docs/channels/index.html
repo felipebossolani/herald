@@ -9,6 +9,7 @@
   <link rel="alternate" hreflang="en" href="https://herald.day/docs/channels/">
   <link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/channels/">
   <link rel="alternate" hreflang="x-default" href="https://herald.day/docs/channels/">
+  <link rel="alternate" type="text/markdown" href="/pt/docs/channels.md">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Herald">
   <meta property="og:title" content="Canais · Docs do Herald">
@@ -767,7 +768,16 @@ sem nenhuma plataforma de agentes, rode o receptor local e aponte <code>url</cod
 # HERALD_WEBHOOK_URL=http://127.0.0.1:8787/ in .env, then: uv run herald
 </code></pre>
 <p>Ele confere a assinatura (<code>--standard-webhooks-secret</code> para Standard Webhooks, <code>--token</code> para
-bearer), valida o envelope, imprime uma linha por evento e salva cada um como JSON em <code>--out</code>.</p>
+bearer), valida o envelope, imprime uma linha por evento e salva cada um como JSON em <code>--out</code>. Sem
+<code>--secret</code>, ele aceita qualquer assinatura, o que basta para ver os eventos chegarem sem pôr o
+segredo no seu shell.</p>
+<p>Com a imagem Docker, <code>127.0.0.1</code> dentro do contêiner do Herald é o próprio contêiner. Rode o
+receptor num contêiner próprio, com a porta publicada e ouvindo em todas as interfaces, e aponte a
+URL para o gateway da bridge do Docker, que o segundo comando mostra:</p>
+<pre><code class="language-bash">docker run -d --name herald-sink --user &quot;$(id -u):$(id -g)&quot; -p 8787:8787 -v &quot;$PWD/data:/app/data&quot; ghcr.io/felipebossolani/herald:beta dev sink --host 0.0.0.0 --port 8787 --out /app/data/sink
+docker network inspect bridge --format '{{(index .IPAM.Config 0).Gateway}}'
+# HERALD_WEBHOOK_URL=http://172.17.0.1:8787/ in .env (that gateway address)
+</code></pre>
 <p>Receitas passo a passo para plataformas de agentes (OpenBot, Hermes, OpenClaw, Claude Desktop /
 Claude Code, n8n) estão em <a href="/pt/docs/integrations/"><code>docs/integrations/README.md</code></a>.</p>
 <h2 id="site-estático-e-feeds"><a class="anchor" href="#site-estático-e-feeds">Site estático e feeds</a></h2>

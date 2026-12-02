@@ -163,7 +163,8 @@ class Store:
 
     def list_runs(self, limit: int = 20) -> list[dict[str, Any]]:
         rows = self.db.execute(
-            "SELECT id, started_at, finished_at, status, window_hours FROM runs "
+            "SELECT id, started_at, finished_at, status, window_hours, "
+            "json_extract(stats_json, '$.dry_run') AS dry_run FROM runs "
             "ORDER BY started_at DESC LIMIT ?",
             (limit,),
         )

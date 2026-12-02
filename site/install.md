@@ -3,7 +3,9 @@
 You are a coding agent with shell access, and the user asked you to install Herald on this
 machine. Herald is a self-hosted daily news briefing: a job that runs once a day, reads news
 sources, has an AI model choose and write the stories, and delivers one short page to the
-user's channels. Follow the steps in order. Reference docs: https://herald.day/docs/
+user's channels. Follow the steps in order. Reference docs: https://herald.day/docs/ (each
+guide is also served as Markdown at its address plus `.md`, such as
+https://herald.day/docs/channels.md: read that one rather than the HTML page).
 
 Work from the raw text of this file. If a web tool gave you a summary, fetch it again with
 `curl -fsSL https://herald.day/install.md`: the commands must be run exactly as written.
@@ -12,8 +14,9 @@ Work from the raw text of this file. If a web tool gave you a summary, fetch it 
 
 - **The user's language.** Talk to the user in the language they write in. If their only
   message was the English install prompt, take the language from the system locale
-  (`echo "${LC_ALL:-${LANG:-}}"`) and offer to switch. Commands, file names and config keys stay
-  as they are.
+  (`echo "${LC_ALL:-${LANG:-}}"`) and offer to switch. When that prints nothing, `C` or `POSIX`
+  (usual on servers), write in English and offer to switch. Commands, file names and config keys
+  stay as they are.
 - **One question at a time**, each with a recommended default the user can accept with "ok".
 - **Secrets never pass through you.** Never ask for API keys, tokens, passwords or webhook URLs
   in the chat. Never print, `cat`, `source` or open `.env`, and never show its lines. The user
@@ -27,6 +30,9 @@ Work from the raw text of this file. If a web tool gave you a summary, fetch it 
   replace: the provider, categories, languages, channels, time zone, schedule or folder.
 - **Ask, don't escalate.** Don't use `sudo` or install system packages yourself; tell the user
   what to run.
+- **Exit code 1 can be the expected answer.** `grep -c` prints `0` and exits 1 when a key is
+  empty, `command -v` exits 1 when it finds nothing, and `crontab -l` exits 1 with
+  `no crontab for <user>`. Read the output, not only the exit code.
 - Linux and macOS are supported; on Windows, run everything inside WSL 2.
 
 ## 1. Check the machine
@@ -62,22 +68,29 @@ each extra language adds writing cost. Remember the list; the first one is the p
 
 | Provider | What the user needs | Install path |
 |---|---|---|
-| `anthropic` (recommended) | An Anthropic API key. Defaults to `claude-haiku-5-5` and `claude-opus-5-5`; a run usually costs well under US$ 1 | Docker |
-| `openai`, `openrouter`, `opencode`, `gemini` | That provider's API key and the two model ids to use | Docker |
+| `anthropic` (recommended) | An Anthropic API key. Defaults to `claude-haiku-5-5` and `claude-opus-5-5`; a run usually costs well under US$ 1 | Docker or uv |
+| `openai`, `openrouter`, `opencode`, `gemini` | That provider's API key and the two model ids to use | Docker or uv |
 | `claude-code` | A Claude subscription, with the `claude` CLI signed in on this machine | uv |
 | `codex` | A ChatGPT subscription, with the `codex` CLI signed in on this machine | uv |
 | `ollama` | A local Ollama server with the models pulled (`ollama list`) | uv |
-| `none` | Nothing: a free briefing from the feed text, no AI | Docker |
+| `none` | Nothing: a free briefing from the feed text, no AI. Stories keep their source's language and wording (headline and lede, untranslated): good for a first look, not what the AI briefing reads like | Docker or uv |
 
 - If the user has no API key but `claude` or `codex` was found in step 1, offer their
   subscription. It is for personal use: a briefing sent to other people should use an API key.
   Details: https://herald.day/docs/providers/
 - `claude-code` and `codex` are not in the Docker image, and a container cannot reach a local
   Ollama server, so these three use the uv path.
-- Use the uv path too when Docker is missing but `uv` and `git` are installed (uv downloads
-  Python 3.12 itself). If neither works, ask the user to install Docker
-  (https://docs.docker.com/get-docker/), or offer to install uv with
-  `curl -LsSf https://astral.sh/uv/install.sh | sh` once they say yes.
+- The others use Docker when step 1 found it working. Without Docker, use the uv path: it
+  needs `git`, and uv downloads Python 3.12 itself. If `uv` is missing too, recommend installing
+  it for this user only (no `sudo`, into `~/.local/bin`) and run this once they say yes; the user
+  may prefer to install Docker (https://docs.docker.com/get-docker/) instead:
+
+  ```bash
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+  ```
+
+  Its `PATH` change reaches only new shells, so in step 4b write `~/.local/bin/uv` wherever a
+  command says `uv`.
 
 ## 4. Set up the folder
 
@@ -115,11 +128,15 @@ The container runs as the user (`--user`), so it can write `config.json`, `.env`
 ```bash
 git clone https://github.com/felipebossolani/herald ~/herald
 cd ~/herald
-uv sync --extra embed
+git checkout "$(git tag --list 'v*-beta' --sort=-v:refname | head -n 1)"
+uv sync --no-dev --extra embed
 cp config.example.json config.json
 cp .env.example .env
 chmod 600 .env
 ```
+
+The checkout picks the latest beta release, the version the Docker image `:beta` has (`main` may
+hold unreleased work); git's "detached HEAD" note is expected.
 
 ```bash
 cat > herald <<'EOF'
@@ -131,7 +148,7 @@ if [ -r "$HOME/.config/herald/claude-token" ]; then
   CLAUDE_CODE_OAUTH_TOKEN=$(cat "$HOME/.config/herald/claude-token")
   export CLAUDE_CODE_OAUTH_TOKEN
 fi
-exec uv run herald "$@"
+exec uv run --no-sync herald "$@"
 EOF
 chmod +x herald
 ```
@@ -154,7 +171,9 @@ A category is a topic in a region. The quickest answer is a group: `br` (Brazil)
 `eu`, `apac`, `oceania`, `mea` (Middle East and Africa), `ca` (Canada), `global` (tech and AI,
 fintech and crypto, macro), `topics` (science, health, climate and energy, culture, startups),
 `sports`, or `all`. Recommend the user's region plus `global`, such as `br global` or
-`us global`; fewer categories make a faster, cheaper run. For the full list of 40, with names in
+`us global`; fewer categories make a faster, cheaper run. The groups `br`, `latam`, `us`, `eu`
+and `oceania` include that region's sports category (such as `br-sports`): say so, and if the
+user doesn't want it, remove it after init with `./herald categories remove br-sports`. For the full list of 40, with names in
 the primary language (`pt-BR`, `en`, `es`, `fr`, `it` or `de`):
 
 ```bash
@@ -229,6 +248,29 @@ languages, then add it; the user consents for their own address, hence `--confir
 Replace `you@example.com` and `en`. One address gets one language. Other people should subscribe
 themselves through the confirmation email (https://herald.day/docs/channels/#email-subscribers).
 
+**Webhook with no receiver yet.** To try the `webhook` channel, run Herald's test receiver; it
+accepts any signature and saves each event as a file in `data/sink/`. On the uv path, in the
+background:
+
+```bash
+nohup ./herald dev sink --port 8787 --out data/sink > data/sink.log 2>&1 &
+```
+
+The URL for step 7 is `http://127.0.0.1:8787/`. On the Docker path, the receiver needs its own
+container with the port published, and Herald's container reaches it at the Docker bridge's
+gateway address, which the second command prints (usually `172.17.0.1`):
+
+```bash
+docker run -d --name herald-sink --user "$(id -u):$(id -g)" -p 8787:8787 -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta dev sink --host 0.0.0.0 --port 8787 --out /app/data/sink
+docker network inspect bridge --format '{{(index .IPAM.Config 0).Gateway}}'
+```
+
+The URL is then `http://<that address>:8787/`. The user puts it in `HERALD_WEBHOOK_URL` and any
+value in `HERALD_WEBHOOK_SECRET` (step 7); after the sample send in step 9, `ls data/sink` shows
+one `.json` file per event. It is a test tool: stop it once the user has seen it work
+(`docker rm -f herald-sink`, or `pkill -f 'herald dev sink'` on the uv path) and point them to
+https://herald.day/docs/webhooks/ for a real receiver.
+
 ## 7. The user fills in .env
 
 Send the user one message with:
@@ -254,6 +296,15 @@ grep -c '^ANTHROPIC_API_KEY=.' .env
 ```
 
 `1` means set. On `0`, tell them which key is still empty and wait again.
+
+If the user would rather add the AI provider's key later, don't wait: switch to `none`, so the
+checks below and any scheduled run work for free meanwhile, and tell them the briefing stays
+untranslated feed text until then. Once they say the key is in, check it as above and switch
+back with `./herald config set provider anthropic` (their provider).
+
+```bash
+./herald config set provider none
+```
 
 **`claude-code` only.** A browser sign-in expires, so a daily job needs a long-lived token. Ask
 the user to run `claude setup-token` in their own terminal and save the token it prints in
@@ -286,7 +337,8 @@ Replace `telegram` with each channel. It prints the requests with secrets redact
 (exit 1), the same check a real send makes. Don't paste the output; tell the user it worked, or
 fix the error it names.
 
-Then build a briefing with no AI at all. It fetches every source (a few minutes; the first run
+Then build a briefing with no AI at all (untranslated feed text, see step 3). It fetches every
+source (a few minutes; the first run
 also downloads the embedding model into `data/models/`), sends nothing and costs nothing:
 
 ```bash
@@ -414,7 +466,9 @@ In their language, briefly:
   `./herald notify preview --sample --channel <type>`.
 - **Email recipients:** `./herald subscribers add <address> --lang <language> --confirmed`,
   `./herald subscribers list`, `./herald subscribers unsubscribe <address>`.
-- **Past runs:** `./herald runs`. Docs: https://herald.day/docs/
+- **Past runs:** `./herald runs` (dry runs are marked). Docs: https://herald.day/docs/
+- **With `none`:** the briefing is untranslated feed text until an AI provider is set
+  (`./herald config set provider <provider>` once its key is in `.env`).
 
 ## Updating
 
@@ -424,12 +478,13 @@ Docker:
 docker pull ghcr.io/felipebossolani/herald:beta
 ```
 
-uv:
+uv (the latest beta release, as in step 4b):
 
 ```bash
-git -C ~/herald pull --ff-only
 cd ~/herald
-uv sync --extra embed
+git fetch --tags
+git checkout "$(git tag --list 'v*-beta' --sort=-v:refname | head -n 1)"
+uv sync --no-dev --extra embed
 ```
 
 Then check with `./herald --version`. New config keys and changes are listed in
@@ -437,17 +492,31 @@ https://github.com/felipebossolani/herald/blob/main/CHANGELOG.md
 
 ## Uninstalling (OK required)
 
-This deletes the briefings, the history and any subscribers. Remove the schedule, then the
-folder:
+This deletes the briefings, the history and any subscribers. Remove the schedule, anything
+still running (a test receiver from step 6), then the folder:
 
 ```bash
 crontab -l | grep -v 'herald/herald' | crontab -
+docker ps -aq --filter ancestor=ghcr.io/felipebossolani/herald:beta | xargs -r docker rm -f
+docker image rm ghcr.io/felipebossolani/herald:beta
+pkill -f 'herald dev sink'
 rm -rf ~/herald
 rm -f ~/.config/herald/claude-token
-docker image rm ghcr.io/felipebossolani/herald:beta
+uv cache clean
 ```
 
-Skip the lines that don't apply. On GitHub Actions, turn the job off with
+Skip the lines that don't apply: the `docker` lines on the uv path, `uv cache clean` on the
+Docker path (`pkill` exits 1 when nothing was running). If you installed uv in step 3, remove it
+too, unless the user wants to keep it:
+
+```bash
+rm -rf "$(uv python dir)" "$(uv tool dir)"
+rm -f ~/.local/bin/uv ~/.local/bin/uvx ~/.local/bin/env ~/.local/bin/env.fish
+```
+
+Then, with your file-editing tool, delete the line the uv installer added to the shell
+profiles (`. "$HOME/.local/bin/env"` in `~/.profile`, `~/.bashrc`, `~/.zshrc`, or the fish
+config), and nothing else. On GitHub Actions, turn the job off with
 `gh variable set HERALD_DAILY --body false --repo OWNER/herald`, or let the user delete the fork.
 
 ## Troubleshooting

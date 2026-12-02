@@ -17,7 +17,7 @@ default. If a provider block has no `api_key`, Herald reads the provider's envir
 | `ollama` | none | set explicitly | Local models (`http://localhost:11434/v1`) |
 | `claude-code` | your `claude` login | `haiku` / `opus` | Uses your Claude subscription through the installed CLI |
 | `codex` | your `codex` login | account default | Uses your ChatGPT subscription through the installed CLI |
-| `none` | | | No LLM |
+| `none` | | | No LLM: the stories are ranked by the pre-filter and keep their feed headline and lede, untranslated and cut at a word, in every briefing language. Free, for a first look or a test |
 
 Scoring and writing can use different providers: edit `ai.scoring` and `ai.enrichment` in
 `config.json`.

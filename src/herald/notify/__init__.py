@@ -87,6 +87,7 @@ async def deliver_all(ctx: RunContext, day: date, result: RunResult) -> list[Del
 
     _load_plugins()
     out: list[DeliveryResult] = []
+    delivered = ctx.stats.deliveries = {}  # per channel type, for the run report
     for conf in ctx.cfg.notifiers:
         if not conf.get("enabled", False):
             continue
@@ -95,6 +96,7 @@ async def deliver_all(ctx: RunContext, day: date, result: RunResult) -> list[Del
             out.append(DeliveryResult(conf.get("type", "?"), False, "unknown notifier type"))
             continue
         notifier = cls(conf, ctx)
+        delivered.setdefault(cls.type, 0)
         for lang in notifier.languages:
             if lang not in result.markdown:
                 continue
@@ -104,6 +106,7 @@ async def deliver_all(ctx: RunContext, day: date, result: RunResult) -> list[Del
                 res = await notifier.send(briefing)
             except Exception as e:
                 res = DeliveryResult(cls.type, False, redact(f"{type(e).__name__}: {e}"))
+            delivered[cls.type] += res.count if res.ok else 0
             if not res.ok:
                 log.warning("delivery %s/%s failed: %s", cls.type, lang, res.detail)
                 ctx.stats.failures.append(f"deliver {cls.type}/{lang}: {res.detail}"[:300])

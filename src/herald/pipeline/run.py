@@ -80,6 +80,7 @@ async def open_context(
         started_at=now,
         window_hours=hours,
         profiles=only_profiles or [],
+        dry_run=dry_run,
     )
     meter = Meter(cfg.ai.pricing)
     stats.ai = meter.stages  # same dict: report reads live usage

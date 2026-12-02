@@ -559,7 +559,18 @@ uv run herald dev sink --port 8787 --secret "$HERALD_WEBHOOK_SECRET" --out heral
 
 It checks the signature (`--standard-webhooks-secret` for Standard Webhooks, `--token` for
 bearer), validates the envelope, prints one line per
-event and saves each one as JSON in `--out`.
+event and saves each one as JSON in `--out`. Without `--secret` it accepts any signature, which is
+enough to see the events arrive without putting the secret in your shell.
+
+With the Docker image, `127.0.0.1` inside Herald's container is the container itself. Run the
+receiver in a container of its own with the port published, listening on every interface, and
+point the URL at the Docker bridge's gateway, which the second command prints:
+
+```bash
+docker run -d --name herald-sink --user "$(id -u):$(id -g)" -p 8787:8787 -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta dev sink --host 0.0.0.0 --port 8787 --out /app/data/sink
+docker network inspect bridge --format '{{(index .IPAM.Config 0).Gateway}}'
+# HERALD_WEBHOOK_URL=http://172.17.0.1:8787/ in .env (that gateway address)
+```
 
 Step-by-step recipes for agent platforms (OpenBot, Hermes, OpenClaw, Claude Desktop / Claude
 Code, n8n) are in [`docs/integrations/README.md`](integrations/README.md).

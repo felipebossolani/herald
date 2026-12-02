@@ -9,6 +9,7 @@
   <link rel="alternate" hreflang="en" href="https://herald.day/docs/install-with-an-agent/">
   <link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/install-with-an-agent/">
   <link rel="alternate" hreflang="x-default" href="https://herald.day/docs/install-with-an-agent/">
+  <link rel="alternate" type="text/markdown" href="/docs/install-with-an-agent.md">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Herald">
   <meta property="og:title" content="Install with an AI agent · Herald docs">
@@ -190,8 +191,9 @@ ChatGPT subscription, a local Ollama model, or none (see <a href="/docs/provider
 <li>Checks the machine: Docker, or uv and git, and the Claude or Codex CLI if you use a
 subscription.</li>
 <li>Sets up <code>~/herald</code>: with the Docker image <code>ghcr.io/felipebossolani/herald:beta</code>, or from a
-clone with uv when your provider needs the host (<code>claude-code</code>, <code>codex</code>, <code>ollama</code>). It writes
-a small <code>herald</code> launcher there, so every command is <code>./herald ...</code>.</li>
+clone of the latest beta release with uv when your provider needs the host (<code>claude-code</code>,
+<code>codex</code>, <code>ollama</code>) or Docker is missing. It writes a small <code>herald</code> launcher there, so every
+command is <code>./herald ...</code>.</li>
 <li>Gets <code>config.json</code> and <code>.env</code> from Herald's examples, runs <code>herald init</code> with your provider
 and categories, and <code>herald config set</code> with your languages, channels and time zone. For
 email, it adds your address as a confirmed subscriber.</li>
@@ -217,8 +219,9 @@ key only by counting whether it has a value. If an agent asks you to paste a key
 <li><strong>Spend or send without your OK.</strong> The checks before your OK cost nothing and send nothing.
 The first run that uses your AI provider, the first message to a channel and an uninstall each
 wait for your yes.</li>
-<li><strong>Use <code>sudo</code> or install system packages.</strong> If Docker or uv is missing, it tells you what to
-install.</li>
+<li><strong>Use <code>sudo</code> or install system packages.</strong> If Docker and uv are both missing, it offers to
+install uv for your user only (in <code>~/.local/bin</code>, no <code>sudo</code>) and waits for your yes; anything
+else it tells you to install.</li>
 </ul>
 <h2 id="troubleshooting"><a class="anchor" href="#troubleshooting">Troubleshooting</a></h2>
 <p><strong>The agent can't reach the internet from its shell.</strong> Download the runbook yourself and point

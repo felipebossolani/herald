@@ -125,6 +125,15 @@ def set_env(env_path: Path, key: str, value: str) -> None:
     env_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def shown(path: Path) -> str:
+    """A path as the user sees it: relative to the working folder when inside it. In the Docker
+    image that folder is /app, mounted from the user's Herald folder, so `/app/.env` is `.env`."""
+    try:
+        return str(path.resolve().relative_to(Path.cwd().resolve()))
+    except ValueError:
+        return str(path)
+
+
 def source_count(config_path: Path) -> int:
     """Sources the next run will fetch for the enabled categories."""
     cfg = load_config(config_path)
@@ -161,7 +170,7 @@ def init(
 ) -> int:
     """Interactive onboarding. Flags skip the matching questions (non-interactive use)."""
     if ensure_config(config_path):
-        say(f"created {config_path} from config.example.json")
+        say(f"created {shown(config_path)} from config.example.json")
     env_path = config_path.parent / ".env"
     cfg = load_config(config_path)
     cats = require_categories(cfg, config_path)
@@ -187,25 +196,42 @@ def init(
         raise ValueError("choose at least one category")
     save_categories(config_path, ids)
 
-    say(f"\nprovider: {provider} (in {env_path})")
+    say(f"\nprovider: {provider} (HERALD_AI_PROVIDER in {shown(env_path)})")
     say(f"categories ({len(ids)}): {', '.join(ids)}")
     say(f"sources to fetch: {source_count(config_path)}")
-    say("next: fill in the provider key in .env (if any), then `herald --dry-run`")
+    if provider == "none":
+        say("next: `herald --dry-run` builds a briefing from the feed text, free; nothing is sent")
+    else:
+        say(
+            f"next: the provider's key in {shown(env_path)} (if it needs one). "
+            "`HERALD_AI_PROVIDER=none herald --dry-run` checks the setup for free; a plain "
+            "`herald --dry-run` calls the AI provider and spends tokens"
+        )
     return 0
 
 
-CONFIG_KEYS = ("languages", "channels", "timezone")
+CONFIG_KEYS = ("languages", "channels", "timezone", "provider")
 
 
 def config_command(config_path: Path, key: str, values: list[str]) -> int:
-    """`herald config set KEY VALUE...`: the briefing languages, the enabled channels or the
-    time zone. Values are checked before anything is written."""
+    """`herald config set KEY VALUE...`: the briefing languages, the enabled channels, the
+    time zone, or the AI provider (in .env, like `init`). Values are checked before anything
+    is written."""
     if not config_path.exists():
         raise ValueError(f"{config_path} not found: run `herald init` first")
     raw = read_config(config_path)
     tokens = [t for v in values for t in re.split(r"[,\s]+", v.strip()) if t]
     if not tokens:
         raise ValueError(f"give a value for {key}")
+    if key == "provider":
+        if len(tokens) != 1 or tokens[0] not in PROVIDERS:
+            raise ValueError(
+                f"unknown provider {' '.join(tokens)!r}; choose one of {', '.join(PROVIDERS)}"
+            )
+        env_path = config_path.parent / ".env"
+        set_env(env_path, "HERALD_AI_PROVIDER", tokens[0])
+        print(f"provider: {tokens[0]} (HERALD_AI_PROVIDER in {shown(env_path)})")
+        return 0
     if key == "languages":
         by_lower = {code.lower(): code for code in LANGUAGES}
         langs = list(dict.fromkeys(by_lower.get(t.lower(), t) for t in tokens))

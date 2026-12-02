@@ -230,6 +230,18 @@ async def test_Should_MarkSourceSkipped_When_CredentialsMissing(ctx, monkeypatch
     assert items == [] and outcome.status == "skipped"
 
 
+def test_Should_CutTheSummaryAtAWord_When_NoAIWritesIt():
+    from herald.pipeline.enrich import fallback_brief
+
+    lede = "Copom mantém a Selic em quinze por cento ao ano " * 20
+    it = make_item("Copom mantém Selic", lede=lede.strip())
+    brief = fallback_brief(Story(id="s", primary=it, members=[it]), ["pt-BR"])
+
+    summary = brief.text["pt-BR"].summary
+    assert len(summary) <= 400 and summary.endswith("…")
+    assert lede.startswith(summary.removesuffix("…") + " ")  # whole words only
+
+
 def test_Should_ShowHowLongTheRunTook_When_TheReportIsWritten(ctx):
     from datetime import timedelta
 

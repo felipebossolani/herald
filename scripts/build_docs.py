@@ -3,7 +3,9 @@
     uv run python scripts/build_docs.py [--out DIR]
 
 docs/ stays the source of truth: this writes one page per guide to <out>/docs/<slug>/index.html,
-a /docs/ index, and the docs entries of <out>/sitemap.xml (default out: site/). The Brazilian
+the guide's Markdown as is next to it at <out>/docs/<slug>.md (for agents and other tools that
+read Markdown better than HTML), a /docs/ index, and the docs entries of <out>/sitemap.xml
+(default out: site/). The Brazilian
 Portuguese translation in docs/pt-BR/ (same file names) goes to <out>/pt/docs/ the same way; a
 guide with no translation (the generated sources report) is linked from the Portuguese sidebar in
 English. The pages are committed, so the Pages workflow publishes them as they are;
@@ -527,6 +529,9 @@ class Builder:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(self.page(doc, prev, nxt), encoding="utf-8")
                 written.append(path)
+                if doc.source:  # the Markdown twin: /docs/<slug>.md
+                    shutil.copyfile(DOCS / doc.source, target / f"{doc.slug}.md")
+                    written.append(target / f"{doc.slug}.md")
         for src, dest in sorted(self.assets.items()):
             (self.out / dest).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(src, self.out / dest)
@@ -640,6 +645,9 @@ class Builder:
             if alternates and d is not doc
         )
         script = '\n  <script src="/copy.js" defer></script>' if doc.has_code else ""
+        if doc.source:
+            markdown = f"/{lang.prefix}docs/{doc.slug}.md"
+            hreflang += f'\n  <link rel="alternate" type="text/markdown" href="{markdown}">'
         nav = self.nav(doc)
         toc = ""
         if doc.toc:

@@ -9,6 +9,7 @@
   <link rel="alternate" hreflang="en" href="https://herald.day/docs/channels/">
   <link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/channels/">
   <link rel="alternate" hreflang="x-default" href="https://herald.day/docs/channels/">
+  <link rel="alternate" type="text/markdown" href="/docs/channels.md">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Herald">
   <meta property="og:title" content="Channels · Herald docs">
@@ -757,7 +758,15 @@ without any agent platform, run the local receiver and point <code>url</code> at
 </code></pre>
 <p>It checks the signature (<code>--standard-webhooks-secret</code> for Standard Webhooks, <code>--token</code> for
 bearer), validates the envelope, prints one line per
-event and saves each one as JSON in <code>--out</code>.</p>
+event and saves each one as JSON in <code>--out</code>. Without <code>--secret</code> it accepts any signature, which is
+enough to see the events arrive without putting the secret in your shell.</p>
+<p>With the Docker image, <code>127.0.0.1</code> inside Herald's container is the container itself. Run the
+receiver in a container of its own with the port published, listening on every interface, and
+point the URL at the Docker bridge's gateway, which the second command prints:</p>
+<pre><code class="language-bash">docker run -d --name herald-sink --user &quot;$(id -u):$(id -g)&quot; -p 8787:8787 -v &quot;$PWD/data:/app/data&quot; ghcr.io/felipebossolani/herald:beta dev sink --host 0.0.0.0 --port 8787 --out /app/data/sink
+docker network inspect bridge --format '{{(index .IPAM.Config 0).Gateway}}'
+# HERALD_WEBHOOK_URL=http://172.17.0.1:8787/ in .env (that gateway address)
+</code></pre>
 <p>Step-by-step recipes for agent platforms (OpenBot, Hermes, OpenClaw, Claude Desktop / Claude
 Code, n8n) are in <a href="/docs/integrations/"><code>docs/integrations/README.md</code></a>.</p>
 <h2 id="static-site-and-feeds"><a class="anchor" href="#static-site-and-feeds">Static site and feeds</a></h2>

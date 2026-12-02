@@ -85,6 +85,18 @@ def test_Should_RenderEveryGuide_When_DocsSiteIsBuilt(lang):
         assert page.is_file(), f"no page for docs/{lang.folder}{guide}"
 
 
+@pytest.mark.parametrize("lang", LANGS, ids=lambda lang: lang.code)
+def test_Should_ServeTheMarkdownNextToThePage_When_AnAgentAsksForDocsPageMd(lang):
+    for guide in GUIDES[lang.code]:
+        slug = build_docs.slug_of(guide)
+        twin = SITE / lang.prefix / "docs" / f"{slug}.md"
+        assert twin.is_file(), f"no /{lang.prefix}docs/{slug}.md"
+        assert twin.read_bytes() == (ROOT / "docs" / lang.folder / guide).read_bytes()
+        page = (SITE / lang.prefix / "docs" / slug / "index.html").read_text(encoding="utf-8")
+        link = f'<link rel="alternate" type="text/markdown" href="/{lang.prefix}docs/{slug}.md">'
+        assert link in page
+
+
 def test_Should_MatchAFreshBuild_When_DocsPagesAreCommitted(tmp_path):
     build_docs.build(tmp_path)
 
