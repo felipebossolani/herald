@@ -51,6 +51,10 @@ def test_Should_SendTheWholeSitemap_When_ASharedFileChanged(
     assert indexnow.changed_urls(["site/story/index.html", shared], sitemap) == ALL
 
 
+def test_Should_SendNothing_When_OnlyTheAgentFilesChanged(sitemap: list[str]) -> None:
+    assert indexnow.changed_urls(["site/install.md", "site/llms.txt"], sitemap) == []
+
+
 def test_Should_SendTheWholeSitemap_When_TheDiffIsUnknown(sitemap: list[str]) -> None:
     assert indexnow.changed_urls(None, sitemap) == ALL  # manual run, first push, force push
 

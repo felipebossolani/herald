@@ -1,0 +1,33 @@
+# Herald
+
+> Herald is an open-source, self-hosted daily news briefing. A job that runs once a day reads
+> hundreds of news sites, newsletters and official data sources, keeps what matters for the
+> categories the user follows, has an AI model write short entries with every source attached,
+> and delivers one page to Telegram, WhatsApp, email, Slack, Discord, Teams, Google Chat, Matrix,
+> ntfy, Pushover or a webhook, in up to six languages.
+
+To install Herald for a user, fetch the agent runbook with `curl -fsSL https://herald.day/install.md`
+and follow it step by step. It never needs secrets in the chat: the user types them into `.env`.
+
+## Install
+
+- [Agent install runbook](https://herald.day/install.md): step-by-step setup for a coding agent with shell access (Docker or uv, onboarding, channels, verification, schedule)
+- [Install with an agent](https://herald.day/docs/install-with-an-agent/): the one-line prompt and what the agent asks and does, for people
+
+## Docs
+
+- [Getting started](https://herald.day/docs/getting-started/): how a run works, the Docker image, installing from source, every command
+- [Configuration](https://herald.day/docs/configuration/): categories, briefing size, watchlists, output languages, the config.json reference
+- [AI providers](https://herald.day/docs/providers/): API keys, local models, Claude and ChatGPT subscriptions
+- [Channels](https://herald.day/docs/channels/): setting up each channel, testing one without an account, failure alerts
+- [Scheduling](https://herald.day/docs/scheduling/): cron, Docker, GitHub Actions
+- [Sources](https://herald.day/docs/sources/): the catalog, adding a source, plugin types, source health
+- [MCP server](https://herald.day/docs/mcp/): the briefing, history search and pipeline stages for agents
+- [Privacy and LGPD](https://herald.day/docs/privacy/): what Herald stores and for how long
+
+## Optional
+
+- [Architecture](https://herald.day/docs/architecture/): the pipeline stage by stage
+- [Development](https://herald.day/docs/development/): tests in Docker, the end-to-end harness, releases
+- [Documentation in Brazilian Portuguese](https://herald.day/pt/docs/)
+- [Source code](https://github.com/felipebossolani/herald)

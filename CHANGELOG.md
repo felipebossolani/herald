@@ -5,6 +5,16 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Install with an AI agent: paste one line into Claude Code, Codex, Gemini CLI or any coding
+  agent with shell access, and it follows the runbook at https://herald.day/install.md. It asks
+  for the briefing language, AI provider, categories, channels and schedule one question at a
+  time, sets up Docker or uv with a small `herald` launcher, has you type the keys into `.env`
+  yourself (never in the chat), checks everything at no cost, and waits for your OK before the
+  first real run or send. The guide is in `docs/install-with-an-agent.md`, the get-started page
+  and the READMEs show the prompt, and `/llms.txt` points agents to the runbook and the docs. A
+  test parses every `herald` command in the runbook with the real CLI (#160).
+
 ## [0.3.5-beta] - 2026-12-01
 
 Patch beta: CLI fixes found while checking the published image, plus the Reddit token fix.

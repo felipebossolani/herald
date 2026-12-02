@@ -1,0 +1,404 @@
+# Install Herald: runbook for coding agents
+
+You are a coding agent with shell access, and the user asked you to install Herald on this
+machine. Herald is a self-hosted daily news briefing: a job that runs once a day, reads news
+sources, has an AI model choose and write the stories, and delivers one short page to the
+user's channels. Follow the steps in order. Reference docs: https://herald.day/docs/
+
+Work from the raw text of this file. If a web tool gave you a summary, fetch it again with
+`curl -fsSL https://herald.day/install.md`: the commands must be run exactly as written.
+
+## Rules
+
+- **The user's language.** Talk to the user in the language they write in. If their only
+  message was the English install prompt, take the language from the system locale
+  (`echo "${LC_ALL:-${LANG:-}}"`) and offer to switch. Commands, file names and config keys stay
+  as they are.
+- **One question at a time**, each with a recommended default the user can accept with "ok".
+- **Secrets never pass through you.** Never ask for API keys, tokens, passwords or webhook URLs
+  in the chat. Never print, `cat`, `source` or open `.env`, and never show its lines. The user
+  types secrets into `.env` in their own editor. To check a key, count it:
+  `grep -c '^ANTHROPIC_API_KEY=.' .env` prints `1` when it has a value and `0` when it is empty.
+- **Ask before anything that costs, sends or deletes.** Steps marked **(OK required)** spend
+  model tokens, deliver real messages or delete data. Run them only after the user says yes to
+  that step.
+- **Exact commands.** Run them as written, from the Herald folder, `~/herald` (start with
+  `cd ~/herald` if your shell does not keep the directory). Replace only what a step says to
+  replace: the provider, categories, channel, schedule or folder.
+- **Ask, don't escalate.** Don't use `sudo` or install system packages yourself; tell the user
+  what to run.
+- Linux and macOS are supported; on Windows, run everything inside WSL 2.
+
+## 1. Check the machine
+
+These commands only read. Note the results and don't ask anything yet.
+
+```bash
+uname -s
+id -u
+docker version --format '{{.Server.Version}}'
+uv --version
+git --version
+command -v claude codex ollama gh
+readlink /etc/localtime
+```
+
+- `docker version` printing a version means Docker works. "permission denied" means the user
+  is not in the `docker` group; "command not found" or "Cannot connect" means Docker is missing
+  or not running.
+- `readlink /etc/localtime` ends with the time zone, such as `America/Sao_Paulo`. Keep it for
+  step 6; if it prints nothing, you will ask in step 10.
+- If `~/herald` already exists, ask before touching it: it may be an install to update
+  ([Updating](#updating)).
+
+## 2. Ask: the briefing language
+
+Herald writes the briefing in `pt-BR` (Brazilian Portuguese), `en`, `es`, `fr`, `it` or `de`.
+Recommend the user's language when it is one of these, otherwise `en`. They may pick several;
+each extra language adds writing cost. Remember the list; the first one is the primary language.
+
+## 3. Ask: the AI provider
+
+| Provider | What the user needs | Install path |
+|---|---|---|
+| `anthropic` (recommended) | An Anthropic API key. Defaults to `claude-haiku-5-5` and `claude-opus-5-5`; a run usually costs well under US$ 1 | Docker |
+| `openai`, `openrouter`, `opencode`, `gemini` | That provider's API key and the two model ids to use | Docker |
+| `claude-code` | A Claude subscription, with the `claude` CLI signed in on this machine | uv |
+| `codex` | A ChatGPT subscription, with the `codex` CLI signed in on this machine | uv |
+| `ollama` | A local Ollama server with the models pulled (`ollama list`) | uv |
+| `none` | Nothing: a free briefing from the feed text, no AI | Docker |
+
+- If the user has no API key but `claude` or `codex` was found in step 1, offer their
+  subscription. It is for personal use: a briefing sent to other people should use an API key.
+  Details: https://herald.day/docs/providers/
+- `claude-code` and `codex` are not in the Docker image, and a container cannot reach a local
+  Ollama server, so these three use the uv path.
+- Use the uv path too when Docker is missing but `uv` and `git` are installed (uv downloads
+  Python 3.12 itself). If neither works, ask the user to install Docker
+  (https://docs.docker.com/get-docker/), or offer to install uv with
+  `curl -LsSf https://astral.sh/uv/install.sh | sh` once they say yes.
+
+## 4. Set up the folder
+
+Follow 4a or 4b, then check the launcher in 4c. The launcher, `~/herald/herald`, runs Herald with
+this folder's `config.json`, `.env` and `data/`. Every later step calls it as `./herald`.
+
+### 4a. Docker
+
+```bash
+mkdir -p ~/herald/data
+cd ~/herald
+docker pull ghcr.io/felipebossolani/herald:beta
+docker run --rm --entrypoint cat ghcr.io/felipebossolani/herald:beta /app/config.example.json > config.json
+docker run --rm --entrypoint cat ghcr.io/felipebossolani/herald:beta /app/.env.example > .env
+chmod 600 .env
+```
+
+```bash
+cat > herald <<'EOF'
+#!/bin/sh
+# Runs Herald from the Docker image with this folder's config.json, .env and data/.
+cd "$(dirname "$0")" || exit 1
+export PATH="$HOME/.local/bin:/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:$PATH"
+exec docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e HERALD_AI_PROVIDER \
+  -v "$PWD/config.json:/app/config.json" -v "$PWD/.env:/app/.env" -v "$PWD/data:/app/data" \
+  ghcr.io/felipebossolani/herald:beta "$@"
+EOF
+chmod +x herald
+```
+
+The container runs as the user (`--user`), so it can write `config.json`, `.env` and `data/`.
+
+### 4b. uv
+
+```bash
+git clone https://github.com/felipebossolani/herald ~/herald
+cd ~/herald
+uv sync --extra embed
+cp config.example.json config.json
+cp .env.example .env
+chmod 600 .env
+```
+
+```bash
+cat > herald <<'EOF'
+#!/bin/sh
+# Runs Herald from this clone with uv.
+cd "$(dirname "$0")" || exit 1
+export PATH="$HOME/.local/bin:/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:$PATH"
+if [ -r "$HOME/.config/herald/claude-token" ]; then
+  CLAUDE_CODE_OAUTH_TOKEN=$(cat "$HOME/.config/herald/claude-token")
+  export CLAUDE_CODE_OAUTH_TOKEN
+fi
+exec uv run herald "$@"
+EOF
+chmod +x herald
+```
+
+If `command -v claude`, `codex` or `uv` printed a folder that is not in the launcher's `PATH`
+line, add it there, so scheduled runs find it. The token file is only for `claude-code`
+(step 7).
+
+### 4c. Check
+
+```bash
+./herald --version
+```
+
+It prints `herald` and a version. The first Docker call can take a minute.
+
+## 5. Ask: the categories, then run init
+
+A category is a topic in a region. The quickest answer is a group: `br` (Brazil), `latam`, `us`,
+`eu`, `apac`, `oceania`, `mea` (Middle East and Africa), `ca` (Canada), `global` (tech and AI,
+fintech and crypto, macro), `topics` (science, health, climate and energy, culture, startups),
+`sports`, or `all`. Recommend the user's region plus `global`, such as `br global` or
+`us global`; fewer categories make a faster, cheaper run. For the full list of 40, with names in
+the primary language (`pt-BR`, `en`, `es`, `fr`, `it` or `de`):
+
+```bash
+./herald categories list --lang en
+```
+
+Groups, ids and list numbers can be mixed. Then save the provider and the categories:
+
+```bash
+./herald init --provider anthropic --categories br global
+```
+
+Replace `anthropic` with the chosen provider and `br global` with the chosen categories. It sets
+`HERALD_AI_PROVIDER` in `.env` and `profiles.enabled` in `config.json`, and prints the categories
+and how many sources the run will fetch.
+
+## 6. Ask: the channels, then edit config.json
+
+Where should the briefing arrive? Several channels are fine. Recommend Telegram: free, set up in
+five minutes, and it gets the whole briefing. "None for now" is fine too: every briefing is
+also saved in `data/briefings/`.
+
+| Channel | `.env` keys the user fills | Other `config.json` fields (ask; not secret) | Setup guide |
+|---|---|---|---|
+| `telegram` | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | | https://herald.day/docs/channels/#telegram-in-five-minutes |
+| `slack` | `SLACK_WEBHOOK_URL` | | https://herald.day/docs/channels/#slack-and-discord |
+| `discord` | `DISCORD_WEBHOOK_URL` | | https://herald.day/docs/channels/#slack-and-discord |
+| `teams` | `TEAMS_WEBHOOK_URL` | | https://herald.day/docs/channels/#microsoft-teams-workflows-webhook |
+| `google_chat` | `GOOGLE_CHAT_WEBHOOK_URL` | | https://herald.day/docs/channels/#google-chat-space-webhook |
+| `matrix` | `MATRIX_TOKEN` | `homeserver`, `room_id` | https://herald.day/docs/channels/#matrix |
+| `ntfy` | `NTFY_TOPIC` (and `NTFY_TOKEN` for a server with login) | `server` | https://herald.day/docs/channels/#phone-push-ntfy-and-pushover |
+| `pushover` | `PUSHOVER_TOKEN`, `PUSHOVER_USER` | | https://herald.day/docs/channels/#phone-push-ntfy-and-pushover |
+| `webhook` | `HERALD_WEBHOOK_URL`, `HERALD_WEBHOOK_SECRET` | | https://herald.day/docs/channels/#webhook-for-agents |
+| `whatsapp` | `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID` | `recipients`, `template` | https://herald.day/docs/channels/#whatsapp-official-cloud-api |
+| `email` | `SMTP_FROM`, `HERALD_UNSUBSCRIBE_URL`, plus `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD` or `RESEND_API_KEY` | `transport` | https://herald.day/docs/channels/#email-subscribers |
+
+WhatsApp needs a Meta business account and an approved template, and email needs the user's own
+domain and an unsubscribe endpoint: say so before the user picks them.
+
+Edit `config.json` with your file-editing tool. Keep it valid JSON and change nothing else:
+
+- `output`: `"languages"` is the list from step 2 and `"primary"` its first entry, for example
+  `"output": { "languages": ["en"], "primary": "en" }`.
+- `"timezone"`: the zone from step 1, such as `"America/Sao_Paulo"`; it sets the briefing's date.
+  If step 1 found none, leave it for step 10.
+- In `notifiers`, on the block of each chosen `type`: `"enabled": true`, `"languages"` set to
+  the same list, and the fields from the table.
+
+## 7. The user fills in .env
+
+Send the user one message with:
+
+- the full path of the file (run `echo ~/herald/.env`), to open in their own editor; it is
+  readable only by them;
+- the keys to fill, one `KEY=value` per line, no spaces around `=`: the provider's key
+  (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `OPENCODE_API_KEY` or
+  `GEMINI_API_KEY`), the model ids for `openai`, `openrouter`, `opencode`, `gemini` and `ollama`
+  (`HERALD_SCORING_MODEL` for a cheap model, `HERALD_ENRICH_MODEL` for a strong one), and the
+  keys of each channel from step 6, each with its setup guide link;
+- optional: `SEC_USER_AGENT` with their name and email if they follow US categories (the SEC
+  asks automated clients for contact details), and the free `FRED_API_KEY` and
+  `CONGRESS_API_KEY` for the US calendar;
+- that they should never paste a key into this chat.
+
+Wait until they say they are done, then check each key you asked for, one command per key:
+
+```bash
+grep -c '^ANTHROPIC_API_KEY=.' .env
+```
+
+`1` means set. On `0`, tell them which key is still empty and wait again.
+
+**`claude-code` only.** A browser sign-in expires, so a daily job needs a long-lived token. Ask
+the user to run `claude setup-token` in their own terminal and save the token it prints in
+`~/.config/herald/claude-token`, created like this:
+
+```bash
+mkdir -p ~/.config/herald
+touch ~/.config/herald/claude-token
+chmod 600 ~/.config/herald/claude-token
+```
+
+Check it without reading it, then set `"use_oauth_token_env": true` in both `ai.scoring` and
+`ai.enrichment` of `config.json`. The launcher hands the token to the `claude` CLI; Herald never
+reads it.
+
+```bash
+test -s ~/.config/herald/claude-token && echo set
+```
+
+## 8. Verify, at no cost
+
+For each enabled channel, print what it would send, without sending:
+
+```bash
+./herald notify preview --sample --channel telegram
+```
+
+Replace `telegram` with each channel. It prints the requests with secrets redacted and exits 0.
+Don't paste the output; tell the user it worked, or fix the error it names.
+
+Then build a briefing with no AI at all. It fetches every source (a few minutes; the first run
+also downloads the embedding model into `data/models/`), sends nothing and costs nothing:
+
+```bash
+HERALD_AI_PROVIDER=none ./herald --dry-run
+```
+
+It ends with a run report (`status=ok`) and one `briefing <lang>:` line per language, pointing at
+`data/briefings/<date>.<lang>.md` (`/app/data` inside Docker is `~/herald/data`). Show the user
+the `funnel` line and offer to show the briefing. A `status=failed` report names the problem; the
+full report is in `data/reports/`.
+
+## 9. First send and first run (OK required)
+
+Ask before each command and run it only after a yes.
+
+Send the bundled sample briefing to each channel, to prove it arrives (no AI cost):
+
+```bash
+./herald notify send --sample --channel telegram
+```
+
+Then the first real run. It uses the AI provider (with an API key, usually under US$ 1; with a
+subscription, it counts against the plan), takes a few minutes, delivers to every enabled
+channel and records what was published:
+
+```bash
+./herald
+```
+
+If the user would rather read it before anything is sent, run `./herald --dry-run` instead: it
+also spends tokens but sends nothing. Show the `total` cost line of the report.
+
+## 10. Schedule it
+
+Ask, one at a time: the delivery time (recommend 06:30), the time zone (recommend the one now in
+`config.json`) and the days (recommend weekdays, `1-5`; every day is `*`). If the zone changes,
+update `"timezone"` in `config.json`.
+
+Recommend this machine (cron) when it is on at that hour. Offer GitHub Actions when it is not and
+the provider is `anthropic`.
+
+### On this machine (cron)
+
+A run takes several minutes, so start it 15 minutes before the delivery time. Cron uses the
+machine's time zone (`date +%Z`): convert the start time to it if it differs.
+
+```bash
+crontab -l
+```
+
+```bash
+(crontab -l 2>/dev/null; echo '15 6 * * 1-5 "$HOME/herald/herald" >> "$HOME/herald/data/cron.log" 2>&1') | crontab -
+```
+
+Replace `15 6` with the start minute and hour and `1-5` with the days. Keep the user's other
+crontab lines. Docker Desktop (on macOS) must be running and the machine awake at that time.
+
+### On GitHub Actions
+
+The workflow `.github/workflows/daily.yml` runs in the user's fork of the repository. It works
+with `anthropic` and the `telegram`, `slack`, `discord` and `webhook` channels (those are the
+keys it reads), and it keeps no subscriber data. It needs `gh`, signed in (`gh auth status`).
+
+```bash
+gh repo fork felipebossolani/herald --clone=false
+```
+
+Ask the user to open `https://github.com/<their user>/herald/actions` and enable workflows (a
+fork starts with them off). Then, with their GitHub user in place of `OWNER`:
+
+```bash
+gh secret set HERALD_CONFIG_JSON --repo OWNER/herald < config.json
+gh variable set HERALD_DAILY --body true --repo OWNER/herald
+```
+
+Ask the user to run `gh secret set NAME --repo OWNER/herald` in their own terminal for each key
+from step 7 (it prompts for the value), then check the names, never the values:
+
+```bash
+gh secret list --repo OWNER/herald
+```
+
+It runs at 06:00 São Paulo time (`0 9 * * 1-5`, UTC) on weekdays. For another time, change the
+`cron` line (UTC) and `TZ` in the fork's `daily.yml`. A test run on demand spends tokens but
+sends nothing (OK required): `gh workflow run daily.yml --repo OWNER/herald -f dry_run=true`.
+
+## 11. Tell the user what they have
+
+In their language, briefly:
+
+- **Where things live** (`~/herald`): `config.json` (categories, channels, languages, time
+  zone, watchlists), `.env` (keys; only they edit it), the launcher `herald`, and `data/`:
+  briefings in `data/briefings/<date>.<lang>.md`, run reports in `data/reports/`, the cron log in
+  `data/cron.log`.
+- **Schedule:** the time, time zone and days, and where it runs.
+- **Change categories:** `./herald categories list`, `add`, `remove` or `set`, for example
+  `./herald categories add sports`.
+- **Change channels:** turn blocks in `notifiers` on or off in `config.json`, put their keys in
+  `.env`, then test with `./herald notify preview --sample --channel <type>`.
+- **Past runs:** `./herald runs`. Docs: https://herald.day/docs/
+
+## Updating
+
+Docker:
+
+```bash
+docker pull ghcr.io/felipebossolani/herald:beta
+```
+
+uv:
+
+```bash
+git -C ~/herald pull --ff-only
+cd ~/herald
+uv sync --extra embed
+```
+
+Then check with `./herald --version`. New config keys and changes are listed in
+https://github.com/felipebossolani/herald/blob/main/CHANGELOG.md
+
+## Uninstalling (OK required)
+
+This deletes the briefings, the history and any subscribers. Remove the schedule, then the
+folder:
+
+```bash
+crontab -l | grep -v 'herald/herald' | crontab -
+rm -rf ~/herald
+rm -f ~/.config/herald/claude-token
+docker image rm ghcr.io/felipebossolani/herald:beta
+```
+
+Skip the lines that don't apply. On GitHub Actions, turn the job off with
+`gh variable set HERALD_DAILY --body false --repo OWNER/herald`, or let the user delete the fork.
+
+## Troubleshooting
+
+- **`permission denied` on the Docker socket:** the user must join the `docker` group
+  (`sudo usermod -aG docker $USER`, then log out and in) or use the uv path.
+- **`error: no categories found`:** `config.json` is not where the launcher mounts it; run
+  `./herald` from `~/herald`.
+- **A key is set but the run says it is missing:** a space around `=`, or quotes that don't
+  match, in `.env`. Ask the user to check that line; don't read it yourself.
+- **The AI calls fail** (`status=failed`, no stories scored): wrong key, no credit, or an expired
+  CLI sign-in. The report in `data/reports/` says which provider failed.
+- Anything else: https://herald.day/docs/ and https://github.com/felipebossolani/herald/issues
