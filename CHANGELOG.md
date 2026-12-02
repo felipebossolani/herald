@@ -19,6 +19,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
   got `--days *`, which cron's shell expands to the file names in the home folder, and every call
   failed. The runbook and the scheduling guide now leave `--days` out for every day (it is the
   default), and a `--days` value that looks like a file name says to quote the `*` (#185).
+- A failed source's warning and its `source errors:` entry in the run report keep only the first
+  line of the error: httpx's second line ("For more information check: ...") leaked unindented
+  into both and broke the report's list (#185).
 
 ## [0.3.9-beta] - 2026-12-02
 
