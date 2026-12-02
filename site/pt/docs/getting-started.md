@@ -64,7 +64,7 @@ Detalhes do design: [`docs/architecture.md`](architecture.md) · Situação das 
 
 Cada versão com tag publica uma imagem pronta, `ghcr.io/felipebossolani/herald`. O Herald está em
 beta: `:beta` é a versão beta mais recente, e cada versão também tem a própria tag, como
-`:0.3.8-beta` (`:latest` chega com a primeira versão estável). Você não instala nada além do
+`:0.3.9-beta` (`:latest` chega com a primeira versão estável). Você não instala nada além do
 Docker:
 
 ```bash
