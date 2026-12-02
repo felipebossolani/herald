@@ -41,6 +41,13 @@ start), every README, in the same commit:
 - setup, scheduling, Docker, the GitHub Actions workflows
 - privacy behavior
 
+The agent install runbook, `site/install.md`, is served raw at https://herald.day/install.md and
+listed in `site/llms.txt`. It is hand-written in English for coding agents, not rendered from
+`docs/`. Update it in the same commit whenever setup, CLI commands or flags, config keys,
+providers, channels or scheduling change (with `docs/install-with-an-agent.md` and its pt-BR
+translation if what the agent asks or does changes). `tests/test_install_runbook.py` parses every
+`herald` command in it with the real CLI parser.
+
 Before finishing any task, check whether the READMEs and `docs/` still describe reality. Never
 let the READMEs drift apart: same sections, same order, same examples, and the same language
 switcher line listing every README (`tests/test_readme_docs.py` checks the headings, the

@@ -1,0 +1,192 @@
+"""The agent install runbook, site/install.md, served as is at https://herald.day/install.md.
+
+A coding agent runs its commands verbatim, so every `herald` command in it (and in the guide for
+people, docs/install-with-an-agent.md) must parse with the real CLI, every herald.day link must
+point at a page the site serves, and the one-line prompt must read the same everywhere.
+"""
+
+import contextlib
+import io
+import re
+import shlex
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import pytest
+from markdown_it import MarkdownIt
+
+from herald.cli import parse_args
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
+RUNBOOK = SITE / "install.md"
+LLMS = SITE / "llms.txt"
+GUIDES = [ROOT / "docs" / "install-with-an-agent.md", ROOT / "docs/pt-BR/install-with-an-agent.md"]
+READMES = sorted(ROOT.glob("README*.md"))
+GET_STARTED = sorted(SITE.glob("**/get-started/index.html"))
+BASE = "https://herald.day/"
+PROMPT = (
+    "Install Herald on this machine: run curl -fsSL https://herald.day/install.md "
+    "and follow it step by step."
+)
+IMAGE = "ghcr.io/felipebossolani/herald:beta"
+
+MD = MarkdownIt("commonmark")
+SHELL = {"bash", "sh"}
+OPERATORS = {"|", "||", "&&", ";", "&", "(", ")"}
+REDIRECTS = {">", ">>", "<", ">&", "<&", "&>", ">|"}
+ASSIGNMENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*=")
+HEREDOC = re.compile(r"<<-?\s*'?(\w+)'?")
+SITE_URL = re.compile(r"https://herald\.day/[^\s)`>\"'<]*")
+
+
+def shell_lines(path: Path) -> list[str]:
+    """Lines of the bash/sh code blocks, continuations joined, heredoc bodies left out."""
+    lines = []
+    for tok in MD.parse(path.read_text(encoding="utf-8")):
+        if tok.type != "fence" or tok.info.strip() not in SHELL:
+            continue
+        end = None
+        for line in tok.content.replace("\\\n", " ").splitlines():
+            if end:
+                end = None if line.strip() == end else end
+                continue
+            lines.append(line)
+            if m := HEREDOC.search(line):
+                end = m.group(1)
+    return lines
+
+
+def herald_calls(line: str) -> list[tuple[dict[str, str], list[str]]]:
+    """(environment, argv) of every `herald` call on a shell line: `./herald`, `uv run herald`,
+    or `docker run ... <image>`."""
+    lexer = shlex.shlex(line, posix=True, punctuation_chars=True)
+    lexer.whitespace_split = True
+    commands, current = [], []
+    for tok in lexer:
+        if tok in OPERATORS:
+            commands.append(current)
+            current = []
+        else:
+            current.append(tok)
+    commands.append(current)
+    calls = []
+    for words in commands:
+        plain, i = [], 0
+        while i < len(words):
+            if words[i] in REDIRECTS:
+                i += 2
+            elif words[i].isdigit() and i + 1 < len(words) and words[i + 1] in REDIRECTS:
+                i += 1
+            else:
+                plain.append(words[i])
+                i += 1
+        env = {}
+        while plain and ASSIGNMENT.match(plain[0]):
+            key, _, value = plain.pop(0).partition("=")
+            env[key] = value
+        if plain[:1] == ["exec"]:
+            plain = plain[1:]
+        if plain[:2] == ["uv", "run"]:
+            rest = [w for w in plain[2:] if not w.startswith("-")]
+            if rest[:1] == ["herald"]:
+                calls.append((env, plain[plain.index("herald") + 1 :]))
+        elif plain and (plain[0] == "herald" or plain[0].endswith("/herald")):
+            calls.append((env, plain[1:]))
+        elif plain[:2] == ["docker", "run"] and IMAGE in plain and "--entrypoint" not in plain:
+            calls.append((env, plain[plain.index(IMAGE) + 1 :]))
+    return calls
+
+
+def documented_calls(path: Path) -> list[tuple[dict[str, str], list[str]]]:
+    return [call for line in shell_lines(path) for call in herald_calls(line)]
+
+
+def parse_error(argv: list[str]) -> str | None:
+    """None when `herald <argv>` parses; argparse's message otherwise."""
+    err = io.StringIO()
+    try:
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+            parse_args(list(argv))
+    except SystemExit as e:
+        return None if e.code == 0 else err.getvalue().strip() or f"exit {e.code}"
+    return None
+
+
+CALLS = [
+    pytest.param(argv, id=f"{path.relative_to(ROOT)}: herald {' '.join(argv)}")
+    for path in [RUNBOOK, *GUIDES]
+    if path.exists()
+    for _, argv in documented_calls(path)
+]
+
+
+def test_Should_FindTheHeraldCommands_When_ShellLinesAreRead():
+    line = 'HERALD_AI_PROVIDER=none ./herald --dry-run >> "$HOME/x.log" 2>&1; uv run herald runs'
+    assert herald_calls(line) == [({"HERALD_AI_PROVIDER": "none"}, ["--dry-run"]), ({}, ["runs"])]
+    docker = f"docker run --rm -v a:/app/config.json {IMAGE} init --provider none"
+    assert herald_calls(docker) == [({}, ["init", "--provider", "none"])]
+    assert herald_calls(f"docker run --rm --entrypoint cat {IMAGE} /app/.env.example") == []
+    assert herald_calls("git clone https://github.com/felipebossolani/herald ~/herald") == []
+    assert parse_error(["notify", "preview", "--lang", "xx"])
+    assert parse_error(["--version"]) is None
+
+
+@pytest.mark.parametrize("argv", CALLS)
+def test_Should_ParseWithTheRealCli_When_AnAgentRunsTheCommand(argv):
+    assert parse_error(argv) is None
+
+
+def test_Should_CoverTheWholeInstall_When_RunbookIsFollowed():
+    calls = documented_calls(RUNBOOK)
+    parsed = [(env, parse_args(argv)) for env, argv in calls if argv != ["--version"]]
+    assert ({}, ["--version"]) in calls
+    assert any(a.command == "categories" and a.action == "list" for _, a in parsed)
+    assert any(a.command == "init" and a.provider and a.categories for _, a in parsed)
+    for action in ("preview", "send"):
+        assert any(
+            a.command == "notify" and a.action == action and a.sample and a.channel
+            for _, a in parsed
+        ), action
+    # the zero-cost check: no model at all, nothing sent or recorded
+    assert any(
+        a.command == "run" and a.dry_run and env.get("HERALD_AI_PROVIDER") == "none"
+        for env, a in parsed
+    )
+    assert any(a.command == "run" and not a.dry_run and not env for env, a in parsed)
+
+
+def test_Should_BeServedAndListed_When_SiteIsPublished():
+    assert RUNBOOK.read_text(encoding="utf-8").startswith("# ")
+    pages = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+    assert "cp -R site/. _site/" in pages  # site/ is published as is, so /install.md is served
+    llms = LLMS.read_text(encoding="utf-8").splitlines()
+    assert llms[0] == "# Herald"
+    assert any(line.startswith("> ") for line in llms)
+    text = "\n".join(llms)
+    assert f"({BASE}install.md)" in text and f"({BASE}docs/install-with-an-agent/)" in text
+
+
+@pytest.mark.parametrize("path", [RUNBOOK, LLMS, *GUIDES], ids=lambda p: p.name)
+def test_Should_PointAtServedPages_When_HeraldDayIsLinked(path):
+    problems = []
+    for url in SITE_URL.findall(path.read_text(encoding="utf-8")):
+        parts = urlsplit(url.rstrip(".,:;"))
+        target = SITE / parts.path.lstrip("/")
+        if parts.path.endswith("/"):
+            target = target / "index.html"
+        if not target.is_file():
+            problems.append(f"{url}: no {target.relative_to(ROOT)}")
+        elif parts.fragment and f'id="{parts.fragment}"' not in target.read_text("utf-8"):
+            problems.append(f"{url}: no #{parts.fragment} in {target.relative_to(ROOT)}")
+    assert not problems, "\n".join(problems)
+
+
+@pytest.mark.parametrize(
+    "path", [*GUIDES, *READMES, *GET_STARTED], ids=lambda p: str(p.relative_to(ROOT))
+)
+def test_Should_ShowTheSamePrompt_When_InstallWithAnAgentIsOffered(path):
+    text = path.read_text(encoding="utf-8")
+    assert PROMPT in text
+    if path.suffix == ".html":
+        assert "docs/install-with-an-agent/" in text
