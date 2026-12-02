@@ -112,7 +112,7 @@ categorias que acompanha.
 |---|---|
 | `/start` | Explica o que o bot envia e o que guarda, com um botão de confirmação (double opt-in). Só um `/start confirm` vindo do mesmo chat em até 24 horas conclui a assinatura, então um link não consegue pular a explicação |
 | `/stop` | Cancela a assinatura |
-| `/today` | O último briefing, só com as suas categorias |
+| `/today` | O último briefing (com [horários por categoria](scheduling.md#horários-por-categoria), todas as edições do dia), só com as suas categorias |
 | `/categories` | As categorias que este Herald publica, com as que você acompanha marcadas |
 | `/follow <id>`, `/unfollow <id>` | Muda as suas categorias; ids ou grupos (`br`, `us`, `eu`, `global`, `sports`, `all`). Enquanto você acompanha tudo, o primeiro `/follow` restringe ao que você escolher |
 | `/lang pt`, `/lang en`, `/lang es`, `/lang fr`, `/lang it` ou `/lang de` | Idioma do briefing e das respostas (só os que estão em `output.languages`) |

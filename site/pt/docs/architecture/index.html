@@ -258,6 +258,14 @@ cada 30 s (<code>progress.py</code>), então uma execução nunca fica muito tem
 B3/ANBIMA e nos fins de semana. O calendário de feriados vem do calendário financeiro da B3 no
 pacote <code>holidays</code>, quando disponível; senão, de uma lista estática que acompanha o código.
 Verificado: <code>holidays.financial_holidays(&quot;BVMF&quot;)</code> cobre a B3.</li>
+<li><code>herald run --scheduled</code> (<code>schedule.py</code>, chamado por uma entrada do cron a cada 15 minutos)
+agrupa as categorias ligadas por horário de início (<code>schedule.time</code>, ou o horário próprio da
+categoria em <code>schedule.categories</code>): cada horário é uma edição, um <code>run()</code> com <code>only_profiles</code>,
+então a busca pula as fontes que não a alimentam. Um horário fica pendente por 3 horas a partir
+do início, uma vez por dia (a tabela <code>state</code> guarda o dia em que ele começou pela última vez);
+um arquivo de lock na pasta de dados garante uma execução agendada por vez. A edição padrão leva
+os calendários (a edição mais cedo, quando nenhuma categoria usa o horário padrão). O histórico
+de URLs e embeddings publicados mantém uma notícia de uma edição fora da seguinte.</li>
 </ul>
 <h3 id="12-coleta"><a class="anchor" href="#12-coleta">1.2 Coleta</a></h3>
 <ul>
@@ -474,7 +482,9 @@ Fontes / Sources: [Best](url) · também em / also covered by: A, B, C
 ---
 &lt;footer: run stats, unsubscribe link for email&gt;
 </code></pre>
-<p>A saída é gravada em <code>&lt;data-dir&gt;/briefings/YYYY-MM-DD.&lt;lang&gt;.md</code>. Com
+<p>A saída é gravada em <code>&lt;data-dir&gt;/briefings/YYYY-MM-DD.&lt;lang&gt;.md</code>; uma edição do
+<code>run --scheduled</code> que não seja a padrão grava <code>YYYY-MM-DD.&lt;HHMM&gt;.&lt;lang&gt;.md</code> e acrescenta
+<code> · HH:MM</code> ao título. Com
 <code>site.enabled</code>, ela também é publicada em <code>site.dir</code> (<code>docs/briefings/</code>) pelo <code>site.py</code>: o
 Markdown de origem, uma página HTML por dia e idioma, um <code>index.html</code> e um <code>.nojekyll</code>
 (o Jekyll do GitHub Pages também renderiza arquivos <code>.md</code> sem front matter, nos mesmos caminhos
@@ -1114,7 +1124,7 @@ pipeline:</p>
 <tbody>
 <tr>
 <td><code>herald_briefing(date?, language, category?)</code></td>
-<td>o <code>data/briefings/&lt;date&gt;.&lt;lang&gt;.md</code> mais recente (ou de uma data), inteiro ou uma seção <code>##</code></td>
+<td>o <code>data/briefings/&lt;date&gt;.&lt;lang&gt;.md</code> mais recente (ou de uma data), com todas as edições desse dia em ordem de horário (<code>editions</code>), inteiro ou uma seção <code>##</code></td>
 </tr>
 <tr>
 <td><code>herald_categories(language)</code></td>

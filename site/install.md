@@ -438,36 +438,41 @@ not a guess: the longest `took` among the dry run in step 8 and the run in step 
 run from before a `threads` change (`./herald runs` lists each run's duration). The same setup can vary by half from one run to the
 next, so never size it from the fastest. Add 10 minutes for the AI calls when that run had none
 (a dry run on `none`, or a run on `none` while the key is pending), unless the user wants no AI
-at all. Then add a third (at least 5 minutes) and round up to 5 minutes. For example, a 12-minute
-run starts 20 minutes early: delivery 06:30, start 06:10. After a pending key is in, the first scheduled run with it shows the real time
+at all. Then add a third (at least 5 minutes) and move the start back to the quarter hour before
+it (:00, :15, :30 or :45), when cron calls. For example, a 12-minute run needs 17 minutes:
+delivery 06:30, start 06:00. After a pending key is in, the first scheduled run with it shows the real time
 (`grep 'status=' data/cron.log | tail -n 1`); if its `took` passes the head start, start earlier.
 
-Cron reads times in the machine's zone, so Herald picks the hour itself: cron calls it every
-hour, and `run --at` runs the briefing only in the hour from the start time in the briefing's
-zone, on the `--days` there (cron weekday syntax); every other call exits at once and logs one
-line (`not due: ...`), so `data/cron.log` shows that cron is calling. Daylight saving and a
-server in UTC then change nothing; log times are in the briefing's zone.
+Save the start time, and the days unless it is every day, in `config.json`:
+
+```bash
+./herald schedule set 06:00
+```
+
+```bash
+./herald schedule days 1-5
+```
+
+Replace `06:00` with the start time and `1-5` with the days in cron weekday syntax (`1-5`,
+`0,6`); for every day, skip `schedule days`. Then one fixed cron line calls Herald every 15
+minutes: cron reads times in the machine's zone, so Herald picks the time itself, and
+`run --scheduled` runs the briefing when the saved start time comes in the briefing's zone, on
+the saved days. Every other call exits at once and logs at most one line an hour
+(`not due: ...`), so `data/cron.log` shows that cron is calling. Daylight saving and a server in
+UTC then change nothing; log times are in the briefing's zone. Changing the time later is only
+`./herald schedule set`, never a crontab edit.
 
 ```bash
 crontab -l
 ```
 
-```bash
-(crontab -l 2>/dev/null; echo '10 * * * * "$HOME/herald/herald" run --at 06:10 --days 1-5 >> "$HOME/herald/data/cron.log" 2>&1') | crontab -
-```
-
-Replace `06:10` with the start time, `10` (the cron minute) with its minute, and `1-5` with the
-days in cron weekday syntax (`1-5`, `0,6`). For every day, leave `--days 1-5` out: every day is
-the default. Never write `--days *`: cron's shell expands a bare `*` to the file names in the home
-folder, and every call then fails. The every-day line:
+If it lists a Herald line from an earlier install (`run --at`), remove it first with the
+`grep -v` command under Uninstalling, then:
 
 ```bash
-(crontab -l 2>/dev/null; echo '10 * * * * "$HOME/herald/herald" run --at 06:10 >> "$HOME/herald/data/cron.log" 2>&1') | crontab -
+(crontab -l 2>/dev/null; echo '*/15 * * * * "$HOME/herald/herald" run --scheduled >> "$HOME/herald/data/cron.log" 2>&1') | crontab -
 ```
 
-Install only one of the two lines. Only when the machine's zone or the briefing's is offset by a half hour (India, Iran,
-Newfoundland, central Australia) does the cron minute differ: on Linux,
-`date -d 'TZ="Asia/Kolkata" 06:10' +%M` prints it (with the briefing's zone and start time).
 Keep the user's other crontab lines. Docker Desktop (on macOS) must be running and the machine
 awake at that time.
 
@@ -516,8 +521,10 @@ In their language, briefly:
 - **Schedule:** the delivery time, the start time, the time zone and days, and where it runs.
   Each run's report line in `data/cron.log` (`grep 'status=' data/cron.log`) shows its status
   and how long it took; if `took` grows past the head start (more categories or languages),
-  start earlier. A `partial` run went out but something failed, named on its `failures` line,
-  such as a channel; it still exits 0, so cron doesn't flag it.
+  start earlier (`./herald schedule set <time>`). A `partial` run went out but something failed,
+  named on its `failures` line, such as a channel; it still exits 0, so cron doesn't flag it.
+- **Per-category times** (cron only): a category can go out at its own time, as its own message,
+  for example `./herald schedule set br-sports 07:00`; `./herald schedule` lists them all.
 - **Change categories:** `./herald categories list`, `add`, `remove` or `set`, for example
   `./herald categories add sports`.
 - **Change channels, languages or time zone:** `./herald config set channels telegram slack`

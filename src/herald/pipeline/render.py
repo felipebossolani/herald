@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date, datetime, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -11,6 +12,17 @@ from ..models import Brief, CalendarEvent, RunStats
 from ..profiles import Profile
 
 DRY_RUN = "dry-run"  # a dry run writes <date>.<lang>.dry-run.md, beside the real briefing
+# <date>[.<HHMM>].<lang>.md: the HHMM part names an edition of `run --scheduled`
+BRIEFING_NAME = re.compile(
+    r"^(\d{4}-\d{2}-\d{2})(?:\.(\d{2})(\d{2}))?\.([A-Za-z]{2,3}(?:-[A-Za-z0-9]+)*)\.md$"
+)
+
+
+def briefing_name(day: date, lang: str, edition: str | None = None, dry_run: bool = False) -> str:
+    """`<date>.<lang>.md`. An edition other than the default one adds its start time
+    (`<date>.2000.<lang>.md`) and a dry run `.dry-run`, so neither overwrites another file."""
+    slot = f".{edition.replace(':', '')}" if edition else ""
+    return f"{day.isoformat()}{slot}.{lang}{f'.{DRY_RUN}' if dry_run else ''}.md"
 
 
 def briefing_files(cfg) -> list[Path]:
@@ -23,8 +35,29 @@ def briefing_files(cfg) -> list[Path]:
     return sorted(files, reverse=True)
 
 
+def day_editions(cfg, lang: str, day: str | None = None) -> list[tuple[str | None, Path]]:
+    """Every edition of the latest day (or of `day`, YYYY-MM-DD) in `lang`, in time order:
+    (None, the default edition's file) and ("20:00", <date>.2000.<lang>.md) for the others.
+    The default edition sorts at `schedule.time`."""
+    days: dict[str, list[tuple[str | None, Path]]] = {}
+    for f in briefing_files(cfg):
+        m = BRIEFING_NAME.match(f.name)
+        if m and m[4] == lang and (day is None or m[1] == day):
+            days.setdefault(m[1], []).append((f"{m[2]}:{m[3]}" if m[2] else None, f))
+    if not days:
+        return []
+    default = cfg.schedule.time or ""
+    return sorted(days[max(days)], key=lambda e: e[0] or default)
+
+
 def labels(lang: str) -> dict[str, str]:
     return pick(RENDER, lang)
+
+
+def briefing_title(day: date, lang: str, edition: str | None = None) -> str:
+    """The title (H1, email subject); an edition other than the default one adds its time."""
+    title = labels(lang)["title"].format(date=long_date(day, lang))
+    return f"{title} · {edition}" if edition else title
 
 
 def localize(ev: CalendarEvent, tz: str) -> CalendarEvent:
@@ -69,9 +102,10 @@ def render(
     stats: RunStats,
     upcoming: list[CalendarEvent] | None = None,
     tz: str = "America/Sao_Paulo",
+    edition: str | None = None,
 ) -> str:
     L = labels(lang)
-    out = [f"# {L['title'].format(date=long_date(day, lang))}", ""]
+    out = [f"# {briefing_title(day, lang, edition)}", ""]
     ok_sources = sum(1 for s in stats.sources if s.status in ("ok", "empty"))
     out += [
         L["counts"].format(

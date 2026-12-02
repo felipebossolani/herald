@@ -58,6 +58,14 @@ cada 30 s (`progress.py`), então uma execução nunca fica muito tempo em silê
   B3/ANBIMA e nos fins de semana. O calendário de feriados vem do calendário financeiro da B3 no
   pacote `holidays`, quando disponível; senão, de uma lista estática que acompanha o código.
   Verificado: `holidays.financial_holidays("BVMF")` cobre a B3.
+- `herald run --scheduled` (`schedule.py`, chamado por uma entrada do cron a cada 15 minutos)
+  agrupa as categorias ligadas por horário de início (`schedule.time`, ou o horário próprio da
+  categoria em `schedule.categories`): cada horário é uma edição, um `run()` com `only_profiles`,
+  então a busca pula as fontes que não a alimentam. Um horário fica pendente por 3 horas a partir
+  do início, uma vez por dia (a tabela `state` guarda o dia em que ele começou pela última vez);
+  um arquivo de lock na pasta de dados garante uma execução agendada por vez. A edição padrão leva
+  os calendários (a edição mais cedo, quando nenhuma categoria usa o horário padrão). O histórico
+  de URLs e embeddings publicados mantém uma notícia de uma edição fora da seguinte.
 
 ### 1.2 Coleta
 
@@ -269,7 +277,9 @@ Fontes / Sources: [Best](url) · também em / also covered by: A, B, C
 <footer: run stats, unsubscribe link for email>
 ```
 
-A saída é gravada em `<data-dir>/briefings/YYYY-MM-DD.<lang>.md`. Com
+A saída é gravada em `<data-dir>/briefings/YYYY-MM-DD.<lang>.md`; uma edição do
+`run --scheduled` que não seja a padrão grava `YYYY-MM-DD.<HHMM>.<lang>.md` e acrescenta
+` · HH:MM` ao título. Com
 `site.enabled`, ela também é publicada em `site.dir` (`docs/briefings/`) pelo `site.py`: o
 Markdown de origem, uma página HTML por dia e idioma, um `index.html` e um `.nojekyll`
 (o Jekyll do GitHub Pages também renderiza arquivos `.md` sem front matter, nos mesmos caminhos
@@ -897,7 +907,7 @@ pipeline:
 
 | Ferramenta | Para quê |
 |---|---|
-| `herald_briefing(date?, language, category?)` | o `data/briefings/<date>.<lang>.md` mais recente (ou de uma data), inteiro ou uma seção `##` |
+| `herald_briefing(date?, language, category?)` | o `data/briefings/<date>.<lang>.md` mais recente (ou de uma data), com todas as edições desse dia em ordem de horário (`editions`), inteiro ou uma seção `##` |
 | `herald_categories(language)` | todos os perfis, com região e se são seguidos |
 | `herald_follow(categories)` / `herald_unfollow(categories)` | edita `profiles.enabled` (o mesmo código do `herald categories`) |
 

@@ -125,7 +125,10 @@ class WhatsAppNotifier(Notifier):
         )
         titles = [b.text[lang].headline for b in stories[:3]]
         titles += ["—"] * (3 - len(titles))
-        components = [body([long_date(briefing.day, lang), str(len(stories)), *titles])]
+        when = long_date(briefing.day, lang)
+        if briefing.edition:
+            when += f" · {briefing.edition}"
+        components = [body([when, str(len(stories)), *titles])]
         if self.conf.get("url_button", False):
             # the template's dynamic URL button is "<site.base_url without trailing />/{{1}}";
             # Meta appends this suffix to it
@@ -134,9 +137,7 @@ class WhatsAppNotifier(Notifier):
                     "type": "button",
                     "sub_type": "url",
                     "index": "0",
-                    "parameters": [
-                        {"type": "text", "text": f"{briefing.day.isoformat()}.{lang}.html"}
-                    ],
+                    "parameters": [{"type": "text", "text": f"{briefing.page}.html"}],
                 }
             )
         return self._template_message(name, lang, components)

@@ -6,6 +6,7 @@ import json
 import logging
 import os
 import re
+from datetime import time
 from pathlib import Path
 from typing import Any, Literal
 
@@ -289,9 +290,54 @@ class CalendarsConfig(BaseModel):
     manual: list[dict[str, Any]] = Field(default_factory=list)
 
 
+def parse_clock(value: str) -> time:
+    """`06:15` (or `6:15`) -> time(6, 15)."""
+    m = re.fullmatch(r"([01]?\d|2[0-3]):([0-5]\d)", value.strip())
+    if not m:
+        raise ValueError(f"use HH:MM, such as 06:15 (got {value!r})")
+    return time(int(m[1]), int(m[2]))
+
+
+def parse_weekdays(value: str) -> set[int]:
+    """Cron's day-of-week field: `*`, `1-5`, `0,6` (0 and 7 are Sunday) -> ISO weekdays."""
+    if value.strip() == "*":
+        return set(range(1, 8))
+    days: set[int] = set()
+    try:
+        for part in value.split(","):
+            first, _, last = part.strip().partition("-")
+            lo, hi = int(first), int(last or first)
+            if not 0 <= lo <= hi <= 7:
+                raise ValueError
+            days |= {7 if d == 0 else d for d in range(lo, hi + 1)}
+    except ValueError:
+        raise ValueError("use cron weekdays: 1-5, 0,6 or *") from None
+    return days
+
+
 class ScheduleConfig(BaseModel):
     skip_non_business_days: bool = False
     market_calendar: Literal["B3", "NYSE"] = "B3"
+    # `herald run --scheduled`: the default start time (HH:MM in `timezone`), each category's
+    # own time, and the cron weekdays of every edition (None: every day)
+    time: str | None = None
+    days: str | None = None
+    categories: dict[str, str] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def _check(self) -> ScheduleConfig:
+        try:
+            if self.time is not None:
+                self.time = f"{parse_clock(self.time):%H:%M}"
+            self.categories = {c: f"{parse_clock(t):%H:%M}" for c, t in self.categories.items()}
+            if self.days is not None:
+                parse_weekdays(self.days)
+        except ValueError as e:
+            raise ValueError(f"schedule: {e}") from None
+        return self
+
+    def weekdays(self) -> set[int] | None:
+        return parse_weekdays(self.days) if self.days is not None else None
 
 
 class SiteConfig(BaseModel):

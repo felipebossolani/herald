@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import date, datetime
 
 import numpy as np
 
@@ -32,6 +32,7 @@ class RunContext:
     now: datetime
     specs: dict[str, SourceSpec] = field(default_factory=dict)
     dry_run: bool = False
+    day: date | None = None  # the briefing's day; default: `now` in the config's time zone
     vectors: dict[str, np.ndarray] = field(default_factory=dict)  # item id -> embedding
     profile_vectors: dict[str, np.ndarray] = field(default_factory=dict)
     # calendars and notifiers: their own connection pool, so a heavy fetch never starves

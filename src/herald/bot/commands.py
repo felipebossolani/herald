@@ -21,7 +21,7 @@ from ..i18n import BOT as TEXT
 from ..i18n import BOT_LANGS as LANGS
 from ..i18n import REGIONS
 from ..onboarding import all_categories, enabled_ids, resolve
-from ..pipeline.render import briefing_files
+from ..pipeline.render import day_editions
 from ..profiles import Profile
 from ..store import Store
 
@@ -74,6 +74,13 @@ def personalize(
     if empty_note and not any(b[3:].split("\n", 1)[0].strip() in wanted for b in kept):
         kept.insert(0, f"{empty_note}\n\n")
     return head + "".join(kept) + footer
+
+
+def has_followed(md: str, lang: str, follow: list[str], cats: dict[str, Profile]) -> bool:
+    """The briefing has a section of a followed category (following none means all)."""
+    wanted = {cats[c].name(lang) for c in follow if c in cats}
+    titles = re.findall(r"(?m)^## (.+)$", md)
+    return not follow or any(title.strip() in wanted for title in titles)
 
 
 class Commands:
@@ -206,13 +213,18 @@ class Commands:
         return self._change(chat_id, args, sub, lang, add=False)
 
     def _today(self, chat_id: str, args: list[str], sub, lang: str) -> Reply:
+        """Every edition of the latest day, in time order. An edition with none of the
+        followed categories is left out; when every one is, the first says so."""
         t = TEXT[lang]
-        files = [f for f in briefing_files(self.cfg) if f.name.endswith(f".{lang}.md")]
-        if not files:
+        editions = [p.read_text(encoding="utf-8") for _, p in day_editions(self.cfg, lang)]
+        if not editions:
             return Reply(t["today_none"])
-        md = files[0].read_text(encoding="utf-8")
         follow = (sub or {}).get("categories") or []
-        return Reply(personalize(md, lang, follow, enabled_categories(self.cfg), t["today_empty"]))
+        cats = enabled_categories(self.cfg)
+        kept = [md for md in editions if has_followed(md, lang, follow, cats)] or editions[:1]
+        return Reply(
+            "\n\n".join(personalize(md, lang, follow, cats, t["today_empty"]) for md in kept)
+        )
 
     def _lang(self, chat_id: str, args: list[str], sub, lang: str) -> Reply:
         t = TEXT[lang]

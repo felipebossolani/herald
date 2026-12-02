@@ -41,6 +41,26 @@ def test_Should_WriteFeedsPerLanguage_When_BaseUrlIsSet(tmp_path):
             assert (out / lang / name).is_file()
 
 
+def test_Should_PublishEachEditionOnItsOwnPage_When_ADayHasSeveral(tmp_path):
+    """An edition of `run --scheduled` never overwrites the day's earlier one on the site."""
+    cfg, out = site(tmp_path, days=1, langs=("en",))
+    day = date(2026, 11, 1)
+    evening = briefing(day).replace(day.isoformat(), f"{day.isoformat()} · 20:00", 1)
+
+    publish_site(cfg, day, {"en": evening}, "20:00")
+
+    assert (out / "2026-11-01.en.html").is_file() and (out / "2026-11-01.2000.en.html").is_file()
+    assert "· 20:00" in (out / "2026-11-01.2000.en.html").read_text()
+    index = (out / "index.html").read_text()
+    assert '<a href="2026-11-01.2000.en.html" hreflang="en">20:00 en</a>' in index
+    items = ET.parse(out / "en" / "feed.xml").getroot().find("channel").findall("item")
+    assert [i.findtext("link") for i in items] == [
+        BASE + "2026-11-01.2000.en.html",
+        BASE + "2026-11-01.en.html",
+    ]
+    assert parsedate_to_datetime(items[0].findtext("pubDate")).hour == 20
+
+
 def test_Should_WriteNoFeeds_When_BaseUrlIsMissing(tmp_path):
     _, out = site(tmp_path, base_url=None)
     assert (out / "2026-11-01.en.html").is_file()

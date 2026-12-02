@@ -6,28 +6,38 @@ Para o bot do Telegram, que fica rodando o tempo todo, veja
 
 ## cron
 
-Na máquina onde ficam suas chaves ou o login do CLI, chame o Herald de hora em hora e deixe que
-ele escolha a hora no seu fuso:
+Na máquina onde ficam suas chaves ou o login do CLI, salve o horário no `config.json` e deixe o
+cron chamar o Herald a cada 15 minutos:
+
+```bash
+herald schedule set 06:15        # the start time, in config.json's timezone
+herald schedule days 1-5         # optional: Monday to Friday; every day by default
+```
 
 ```
-10 * * * *  cd /path/to/herald && PATH=$HOME/.local/bin:/usr/bin:/bin uv run herald run --at 06:10 --days 1-5 >> data/cron.log 2>&1
+*/15 * * * *  cd /path/to/herald && PATH=$HOME/.local/bin:/usr/bin:/bin uv run herald run --scheduled >> data/cron.log 2>&1
 ```
 
-`--at 06:10` roda o briefing só na hora que começa às 06:10 no `timezone` do `config.json`, e
-`--days 1-5` só de segunda a sexta nesse fuso (a sintaxe de dias da semana do cron: `0` ou `7` é
-domingo). Para todo dia, deixe o `--days` de fora: todo dia é o padrão. Não escreva `--days *`
-num crontab: o cron roda a linha com `sh` na sua pasta pessoal, que troca um `*` solto pelos nomes
-dos arquivos dali, e toda chamada falha; ponha aspas (`--days "*"`) se precisar escrevê-lo. Todas
-as outras chamadas saem na hora com código 0 e registram uma linha, `not due: runs at 06:10
-<fuso> ...`, então o `data/cron.log` mostra que o cron está chamando. As linhas de log saem no
-fuso do briefing, com o deslocamento de UTC.
+Cada chamada calcula o que está na hora no `timezone` do `config.json` e roda. Um horário fica
+pendente desse momento até 3 horas depois, uma vez por dia (o dia em que ele começou fica guardado
+no `data/herald.db`), então uma chamada perdida porque a máquina estava desligada ou uma execução
+ainda estava rodando é recuperada na chamada seguinte, e um horário perto da meia-noite funciona na
+virada da data. `days` usa a sintaxe de dias da semana do cron (`1-5`, `0,6`; `0` ou `7` é
+domingo); `herald schedule days all` volta para todo dia. Mudar o horário depois é um comando
+`herald schedule`: a linha do cron não muda nunca. O `run --scheduled` sem horário no
+`config.json` para com uma dica para rodar `herald schedule set HH:MM`.
+
+Uma chamada sem nada pendente sai na hora com código 0 e registra no máximo uma linha por hora,
+`not due: next edition <dia> <hora> <fuso>; nothing to do`, então o `data/cron.log` mostra que o
+cron está chamando. Uma execução agendada por vez: uma chamada que encontra outra ainda rodando
+(ela segura o `data/schedule.lock`) registra `busy: ...`, sai com 0, e o que está pendente roda na
+chamada seguinte. As linhas de log saem no fuso do briefing, com o deslocamento de UTC.
 
 O cron lê o agendamento no fuso da máquina, quase sempre UTC num servidor, e a maioria das
 versões do cron não aceita outro; assim nem esse fuso nem a mudança de horário de verão mexem no
-briefing, e os dias da semana são os seus, não os do servidor. Mantenha o minuto do cron igual ao
-minuto do `--at` para a execução começar na hora. O minuto do cron só muda quando um dos dois fusos
-tem meia hora de diferença (Índia, Irã, Terra Nova, centro da Austrália): converta-o, por exemplo
-com `date -d 'TZ="Asia/Kolkata" 06:10' +%M` no Linux.
+briefing, e os dias da semana são os seus, não os do servidor. Com uma chamada a cada 15 minutos,
+um horário num quarto de hora (06:00, 06:15, 06:30, 06:45) começa no minuto; qualquer outro
+começa no quarto de hora seguinte.
 
 O cron não carrega o perfil do seu shell, então o `PATH` precisa incluir o `uv` (e o
 `claude`/`codex`, se você os usar). Defina `schedule.skip_non_business_days` como `true` para
@@ -42,6 +52,67 @@ execução. Rode `HERALD_AI_PROVIDER=none herald --dry-run` (de graça) e uma ex
 pegue a mais lenta, some uma margem (um terço, no mínimo cinco minutos) e comece esse tanto antes
 da hora em que você quer ler. Fique de olho no `took` do `data/cron.log` quando acrescentar categorias ou
 idiomas.
+
+### Horários por categoria
+
+Uma categoria pode ter o seu próprio horário; as outras usam o padrão. Por exemplo esportes às
+07:00, quando os resultados da noite já saíram, mercados Brasil às 20:00, depois do fechamento, e o
+resto às 06:15:
+
+```bash
+herald schedule                          # every category: on/off, time (own or default), days
+herald schedule set 06:15                # the default time
+herald schedule set br-sports 07:00      # category ids, numbers or groups, as in `categories`
+herald schedule set sports 07:00         # a group sets every category in it
+herald schedule reset br-sports          # back to the default time
+herald schedule days 1-5                 # or: herald schedule days all
+```
+
+Eles ficam salvos no `config.json`:
+
+```json
+"schedule": {"time": "06:15", "days": "1-5", "categories": {"br-sports": "07:00", "br-markets": "20:00"}}
+```
+
+Cada horário diferente é uma edição: uma execução das categorias ligadas que o usam, e só delas,
+então ela busca só as fontes que as alimentam. Categorias com o mesmo horário saem juntas. A edição
+padrão leva também os calendários (a seção Agenda); quando nenhuma categoria ligada usa o
+horário padrão, quem leva é a edição mais cedo. `days` vale para todas as edições. Quando duas
+edições estão pendentes na mesma chamada, elas rodam uma depois da outra.
+
+- **Entrega.** Cada edição é uma mensagem própria. Uma que não seja a padrão diz qual é no título
+  ou no assunto do email, como `Herald — quarta-feira, 2 de dezembro de 2026 · 20:00`. Os
+  assinantes do bot do Telegram recebem só as edições com alguma categoria que eles seguem.
+- **Sem repetição.** Uma notícia publicada numa edição não se repete numa edição seguinte, do
+  mesmo jeito que as notícias não se repetem nos dias seguintes.
+- **Arquivos.** A edição padrão grava `data/briefings/<date>.<lang>.md`, como antes; as outras,
+  `<date>.<HHMM>.<lang>.md`, como `2026-12-02.2000.pt-BR.md` (um dry run acrescenta `.dry-run`). O
+  `/today` do bot e a ferramenta MCP `herald_briefing` devolvem todas as edições do dia mais
+  recente, em ordem de horário; o `herald notify preview` mostra cada uma como uma mensagem própria;
+  com o `site` ligado, cada edição ganha a sua página.
+- O `herald runs` mostra as categorias que cada execução cobriu.
+- Ligar e desligar categorias continua com o `herald categories`. Uma categoria desligada guarda o
+  seu horário, que volta a valer quando ela é religada; `schedule set` numa categoria desligada
+  salva o horário e avisa.
+
+### Uma execução por dia num horário fixo
+
+Crontabs escritos antes do `run --scheduled` continuam funcionando: uma execução de todas as
+categorias ligadas, na hora que começa no `--at`, seja o que for que o `schedule` diga.
+
+```
+10 * * * *  cd /path/to/herald && PATH=$HOME/.local/bin:/usr/bin:/bin uv run herald run --at 06:10 --days 1-5 >> data/cron.log 2>&1
+```
+
+`--at 06:10` roda o briefing só na hora que começa às 06:10 no `timezone` do `config.json`, e
+`--days 1-5` só de segunda a sexta nesse fuso. Para todo dia, deixe o `--days` de fora: todo dia é
+o padrão. Não escreva `--days *` num crontab: o cron roda a linha com `sh` na sua pasta pessoal,
+que troca um `*` solto pelos nomes dos arquivos dali, e toda chamada falha; ponha aspas
+(`--days "*"`) se precisar escrevê-lo. Todas as outras chamadas saem na hora com código 0 e
+registram uma linha, `not due: runs at 06:10 <fuso> ...`. Mantenha o minuto do cron igual ao
+minuto do `--at` para a execução começar na hora. O minuto do cron só muda quando um dos dois fusos
+tem meia hora de diferença (Índia, Irã, Terra Nova, centro da Austrália): converta-o, por exemplo
+com `date -d 'TZ="Asia/Kolkata" 06:10' +%M` no Linux.
 
 ## Docker
 
@@ -63,17 +134,19 @@ funciona com provedores de chave de API; `claude-code` e `codex` precisam do hos
 logado. As mudanças de cada versão estão no [`CHANGELOG.md`](../../CHANGELOG.md).
 
 Com a imagem publicada em vez de um clone, prepare tudo como em
-[Primeiros passos](getting-started.md#rodar-a-imagem-docker) e agende no cron a mesma linha
-`docker run` (sem `-it`), de hora em hora com `run --at` como [acima](#cron), por exemplo:
+[Primeiros passos](getting-started.md#rodar-a-imagem-docker), salve o horário com a mesma linha
+`docker run` terminando em `schedule set 06:15` e agende essa linha (sem `-it`) no cron a cada 15
+minutos com `run --scheduled` como [acima](#cron), por exemplo:
 
 ```
-10 * * * *  cd /path/to/herald && docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/config.json:/app/config.json" -v "$PWD/.env:/app/.env" -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta run --at 06:10 --days 1-5 >> data/cron.log 2>&1
+*/15 * * * *  cd /path/to/herald && docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/config.json:/app/config.json" -v "$PWD/.env:/app/.env" -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta run --scheduled >> data/cron.log 2>&1
 ```
 
 ## GitHub Actions
 
 O `.github/workflows/daily.yml` roda às 06:00 BRT, de segunda a sexta (a linha `cron` está em
-UTC). Para ligá-lo no seu fork:
+UTC): uma execução por dia com todas as categorias, seja o que for que o `schedule` diga. Horários
+por categoria precisam de uma máquina com cron. Para ligá-lo no seu fork:
 - defina a variável de repositório `HERALD_DAILY=true`;
 - adicione o seu `config.json` como o secret `HERALD_CONFIG_JSON`;
 - adicione cada variável que você preencheu no `.env` como um secret com o mesmo nome.

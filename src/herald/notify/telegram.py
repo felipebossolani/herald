@@ -190,8 +190,13 @@ class TelegramNotifier(Notifier):
         store = self.ctx.store
         cats = enabled_categories(self.ctx.cfg)
         note = TEXT.get(briefing.lang, TEXT["en"])["today_empty"]
+        # a run limited to some categories (an edition of `run --scheduled`, or --profile)
+        # skips subscribers who follow none of them
+        covered = set(self.ctx.profiles) if self.ctx.stats.profiles else None
         sent = failed = 0
         for sub in store.active_chat_subscribers(self.type, briefing.lang):
+            if covered is not None and sub["categories"] and not covered & set(sub["categories"]):
+                continue
             md = personalize(briefing.markdown, briefing.lang, sub["categories"], cats, note)
             try:
                 await api.send(sub["chat_id"], md)

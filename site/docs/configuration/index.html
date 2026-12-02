@@ -239,6 +239,8 @@ category of that region, its sports one included, such as <code>br-sports</code>
 <p>Sources whose categories you don't follow are not fetched at all, so a smaller selection also
 means a faster run. The example config follows the 13 business and politics categories, with no
 Latin America, Europe, Asia-Pacific, Oceania, Middle East and Africa, Canada, topics or sports.</p>
+<p>A category can also go out at its own time, such as sports at 07:00 and the rest at 06:15:
+<code>herald schedule set br-sports 07:00</code> (<a href="/docs/scheduling/#per-category-times">Per-category times</a>).</p>
 <h2 id="tuning-the-content"><a class="anchor" href="#tuning-the-content">Tuning the content</a></h2>
 <p><strong>Profiles</strong> live in <code>profiles/*.md</code>. Each one has:</p>
 <ul>
@@ -551,7 +553,7 @@ bot replies are translated in <code>src/herald/i18n.py</code>; category names ar
 <tbody>
 <tr>
 <td><code>window_hours</code>, <code>timezone</code>, <code>schedule</code></td>
-<td>Time window, local time (an IANA name; <code>herald config set timezone Europe/Lisbon</code> checks and saves it), skipping B3/NYSE holidays</td>
+<td>Time window, local time (an IANA name; <code>herald config set timezone Europe/Lisbon</code> checks and saves it), skipping B3/NYSE holidays (<code>skip_non_business_days</code>, <code>market_calendar</code>); the delivery times of <code>run --scheduled</code>: <code>time</code> (the default, HH:MM), <code>days</code> (cron weekdays, every day when unset) and <code>categories</code> (each category's own time), managed by <code>herald schedule</code> (<a href="/docs/scheduling/#cron">Scheduling</a>)</td>
 </tr>
 <tr>
 <td><code>sources</code></td>

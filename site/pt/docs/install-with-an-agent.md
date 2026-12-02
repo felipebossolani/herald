@@ -49,11 +49,13 @@ Uma pergunta por vez, cada uma com uma resposta sugerida, no idioma em que você
 6. Com o seu OK, manda um briefing de exemplo para os seus canais e roda o primeiro briefing de
    verdade.
 7. Agenda a execução diária com o cron nesta máquina, ou no GitHub Actions do seu fork (veja
-   [Agendamento](scheduling.md)). Nesta máquina, ele começa a execução com a antecedência que as
-   execuções medidas levaram, mais uma margem, e o cron chama o Herald de hora em hora para que o
-   briefing siga o seu fuso, com horário de verão e tudo, seja qual for o fuso do servidor.
-8. Termina com um resumo: onde ficam as coisas, como mudar categorias e canais, e onde estão os
-   briefings e os logs.
+   [Agendamento](scheduling.md)). Nesta máquina, ele salva o horário de início com
+   `herald schedule set`, com a antecedência que as execuções medidas levaram, mais uma margem (e
+   os seus dias com `herald schedule days`), e o cron chama `herald run --scheduled` a cada 15
+   minutos, para que o briefing siga o seu fuso, com horário de verão e tudo, seja qual for o fuso
+   do servidor.
+8. Termina com um resumo: onde ficam as coisas, como mudar categorias, canais e horários (uma
+   categoria pode ter o seu próprio horário), e onde estão os briefings e os logs.
 
 O roteiro também cobre atualizar e desinstalar: peça ao agente para atualizar ou remover o Herald
 e ele segue o mesmo arquivo.

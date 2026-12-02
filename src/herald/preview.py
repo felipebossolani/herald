@@ -272,6 +272,7 @@ class PreviewData:
     markdown: dict[str, str]
     briefs: list[Brief]
     origin: str
+    edition: str | None = None  # HH:MM of a `run --scheduled` edition other than the default
 
 
 def sample_data() -> PreviewData:
@@ -284,34 +285,44 @@ def sample_data() -> PreviewData:
     )
 
 
-def stored_data(cfg: Config, store: Store, day: date | None) -> PreviewData:
-    from .pipeline.render import briefing_files
+def stored_data(cfg: Config, store: Store, day: date | None) -> list[PreviewData]:
+    """The stored briefing of `day` (default: the latest), one per edition in time order."""
+    from .pipeline.render import BRIEFING_NAME, briefing_files
 
     files = briefing_files(cfg)
     if day is None:
         if not files:
             raise ValueError("no stored briefing in data/briefings: run herald or use --sample")
         day = date.fromisoformat(files[0].name.split(".", 1)[0])
-    prefix = f"{day.isoformat()}."
-    markdown = {
-        f.name[len(prefix) : -3]: f.read_text(encoding="utf-8")
-        for f in files
-        if f.name.startswith(prefix)
-    }
-    if not markdown:
+    editions: dict[str | None, dict[str, str]] = {}
+    for f in files:
+        m = BRIEFING_NAME.match(f.name)
+        if m and m[1] == day.isoformat():
+            edition = f"{m[2]}:{m[3]}" if m[2] else None
+            editions.setdefault(edition, {})[m[4]] = f.read_text(encoding="utf-8")
+    if not editions:
         raise ValueError(f"no stored briefing for {day} in data/briefings: try --sample")
-    return PreviewData(day, markdown, stored_briefs(cfg, store, day), "stored run")
+    default = cfg.schedule.time or ""
+    return [
+        PreviewData(day, markdown, stored_briefs(cfg, store, day, edition), "stored run", edition)
+        for edition, markdown in sorted(editions.items(), key=lambda e: e[0] or default)
+    ]
 
 
-def stored_briefs(cfg: Config, store: Store, day: date) -> list[Brief]:
-    """Briefs of the latest run that started on `day` (local time) and got that far."""
+def stored_briefs(cfg: Config, store: Store, day: date, edition: str | None = None) -> list[Brief]:
+    """Briefs of the latest run of `edition` that started on `day` (local time) and got that
+    far."""
     tz = ZoneInfo(cfg.timezone)
     for run in store.list_runs(limit=500):
         try:
             started = datetime.fromisoformat(run["started_at"]).astimezone(tz).date()
         except (TypeError, ValueError):
             continue
-        if started == day and (data := store.load_stage(run["id"], "briefs")):
+        if (
+            started == day
+            and run.get("edition") == edition
+            and (data := store.load_stage(run["id"], "briefs"))
+        ):
             return [Brief.model_validate(b) for b in data]
     return []
 
@@ -370,7 +381,7 @@ async def preview(
     """
     from .notify import NOTIFIERS, Briefing, _load_plugins
     from .pipeline.context import RunContext
-    from .pipeline.render import labels, long_date
+    from .pipeline.render import briefing_title
     from .profiles import load_profiles
 
     _load_plugins()
@@ -386,7 +397,8 @@ async def preview(
             f"no {channel!r} notifier in the config" if channel else "no enabled notifier"
         )
     store = preview_store(cfg, sample and not live, sorted(NOTIFIERS))
-    data = sample_data() if sample else stored_data(cfg, store, day)
+    editions = [sample_data()] if sample else stored_data(cfg, store, day)
+    data = editions[0]
     recorder = Recorder()
     client = httpx.AsyncClient(
         transport=None if live else httpx.MockTransport(recorder.handle),
@@ -410,7 +422,10 @@ async def preview(
         now=now,
         dry_run=True,
     )
-    what = "failure alert" if alert else f"{data.origin} {data.day}, {len(data.briefs)} stories"
+    what = f"{data.origin} {data.day}, {sum(len(e.briefs) for e in editions)} stories"
+    if len(editions) > 1:
+        what += f" in {len(editions)} editions"
+    what = "failure alert" if alert else what
     if live:
         out(f"herald notify send: {what}; delivering for real")
     else:
@@ -438,12 +453,16 @@ async def preview(
                     else:
                         out(f"\n=== {kind}: alerts are off for this channel, skipped")
                 else:
-                    for code in notifier.languages:
-                        if (lang and code != lang) or code not in data.markdown:
-                            continue
-                        title = labels(code)["title"].format(date=long_date(data.day, code))
-                        b = Briefing(data.day, code, data.markdown[code], data.briefs, title)
-                        jobs.append((code, notifier.send(b)))
+                    for ed in editions:  # each edition is its own message, as when delivered
+                        for code in notifier.languages:
+                            if (lang and code != lang) or code not in ed.markdown:
+                                continue
+                            title = briefing_title(ed.day, code, ed.edition)
+                            b = Briefing(
+                                ed.day, code, ed.markdown[code], ed.briefs, title, ed.edition
+                            )
+                            label = f"{ed.edition} {code}" if ed.edition else code
+                            jobs.append((label, notifier.send(b)))
                     if not jobs:
                         out(f"\n=== {kind}: no briefing in its languages, skipped")
                 first_result = len(recorder.results)

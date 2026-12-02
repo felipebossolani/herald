@@ -203,11 +203,13 @@ set without reading it.</li>
 channel (prints what would be sent, sends nothing) and a dry run with no AI model.</li>
 <li>With your OK, sends a sample briefing to your channels and runs the first real briefing.</li>
 <li>Schedules the daily run with cron on this machine, or on GitHub Actions in your fork (see
-<a href="/docs/scheduling/">Scheduling</a>). On this machine it starts the run as long before your delivery
-time as the measured runs took, plus a margin, and cron calls Herald every hour so that the
-briefing follows your time zone, daylight saving included, whatever the server's zone.</li>
-<li>Ends with a summary: where things live, how to change categories and channels, and where
-the briefings and logs are.</li>
+<a href="/docs/scheduling/">Scheduling</a>). On this machine it saves the start time with
+<code>herald schedule set</code>, as long before your delivery time as the measured runs took, plus a
+margin (and your days with <code>herald schedule days</code>), and cron calls <code>herald run --scheduled</code>
+every 15 minutes, so the briefing follows your time zone, daylight saving included, whatever
+the server's zone.</li>
+<li>Ends with a summary: where things live, how to change categories, channels and times (a
+category can get its own time), and where the briefings and logs are.</li>
 </ol>
 <p>The runbook also covers updating and uninstalling: ask the agent to update or remove Herald and
 it follows the same file.</p>

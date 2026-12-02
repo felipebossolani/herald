@@ -44,6 +44,9 @@ significa uma execução mais rápida. A configuração de exemplo segue as 13 c
 política, sem América Latina, Europa, Ásia-Pacífico, Oceania, Oriente Médio e África, Canadá, temas
 ou esportes.
 
+Uma categoria também pode sair no seu próprio horário, como esportes às 07:00 e o resto às 06:15:
+`herald schedule set br-sports 07:00` ([Horários por categoria](scheduling.md#horários-por-categoria)).
+
 ## Ajustando o conteúdo
 
 Os **perfis** ficam em `profiles/*.md`. Cada um tem:
@@ -224,7 +227,7 @@ padrões, está em `src/herald/config.py`.
 
 | Seção | Controla |
 |---|---|
-| `window_hours`, `timezone`, `schedule` | Janela de tempo, horário local (um nome IANA; `herald config set timezone Europe/Lisbon` confere e grava), pular feriados da B3/NYSE |
+| `window_hours`, `timezone`, `schedule` | Janela de tempo, horário local (um nome IANA; `herald config set timezone Europe/Lisbon` confere e grava), pular feriados da B3/NYSE (`skip_non_business_days`, `market_calendar`); os horários de entrega do `run --scheduled`: `time` (o padrão, HH:MM), `days` (dias da semana do cron, todo dia quando ausente) e `categories` (o horário próprio de cada categoria), geridos pelo `herald schedule` ([Agendamento](scheduling.md#cron)) |
 | `sources` | Arquivos do catálogo, `max_tier`, listas para ligar e desligar fontes, `states` a seguir, limites por tier, limites de acesso (`rate_limit`: `per_host_interval_s`, `per_host_concurrency`, `timeout_s` e `max_concurrency`, o número de fontes buscadas ao mesmo tempo e o tamanho do pool de conexões, padrão 64) |
 | `profiles` | As categorias que você segue (`enabled`, gerenciado por `herald init` / `herald categories`); ajustes de `threshold`/`max_items` por categoria; `dir`, a pasta com os perfis das categorias (padrão `profiles`, relativa à pasta do arquivo de configuração; se ela não existir ou estiver vazia, `herald init` e `herald categories` param com um erro que mostra o caminho resolvido) |
 | `watchlists` | Tickers, empresas, pessoas, palavras-chave; documentos da CVM/SEC |

@@ -87,6 +87,26 @@ def test_Should_ServeTheRealBriefing_When_ANewerDryRunExists(deployment):
     assert res["date"] == "2026-11-29" and "Copom" in res["markdown"]
 
 
+def test_Should_ReturnEveryEditionInTimeOrder_When_TheDayHasSeveral(deployment):
+    """`run --scheduled` with per-category times: one file per edition, read in time order."""
+    out = deployment / "data" / "briefings"
+    evening = (
+        "# Herald · 20:00\n\n1 destaque.\n\n## Mercados EUA\n\n### Fed corta juros\n\nTexto.\n"
+    )
+    (out / "2026-11-29.2000.pt-BR.md").write_text(evening)
+    (out / "2026-11-29.0700.pt-BR.md").write_text("# Herald · 07:00\n\nNada.\n")
+    (out / "2026-11-29.2100.pt-BR.dry-run.md").write_text("dry run")
+
+    res = mcp_server.herald_briefing()
+
+    assert res["date"] == "2026-11-29" and res["editions"] == [None, "07:00", "20:00"]
+    md = res["markdown"]
+    assert md.index("Copom") < md.index("· 07:00") < md.index("Fed corta") and "dry run" not in md
+    assert res["sections"] == ["Mercados Brasil", "Esportes Brasil", "Mercados EUA"]
+    one = mcp_server.herald_briefing(category="us-markets")
+    assert "Fed corta" in one["markdown"] and "Copom" not in one["markdown"]
+
+
 def test_Should_ReturnOneSection_When_CategoryGiven(deployment):
     res = mcp_server.herald_briefing(category="br-sports")
     assert res["category"] == "Esportes Brasil"

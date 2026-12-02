@@ -50,8 +50,11 @@ def summary(briefing: Briefing, base_url: str | None) -> tuple[str, str, str | N
         "• " + clip(re.sub(r"\s+", " ", b.text[lang].headline).strip(), HEADLINE_LIMIT)
         for b in stories[:3]
     ]
-    url = f"{base_url.rstrip('/')}/{briefing.day}.{lang}.html" if base_url else None
-    return words["title"].format(date=long_date(briefing.day, lang)), "\n".join(lines), url
+    url = f"{base_url.rstrip('/')}/{briefing.page}.html" if base_url else None
+    title = words["title"].format(date=long_date(briefing.day, lang))
+    if briefing.edition:
+        title += f" · {briefing.edition}"
+    return title, "\n".join(lines), url
 
 
 class PushNotifier(Notifier):

@@ -261,6 +261,14 @@ least every 30 s (<code>progress.py</code>), so a run is never silent for long.<
 on B3/ANBIMA holidays and weekends. Holiday calendar from the <code>holidays</code>
 package financial calendar for B3 when available, otherwise a shipped
 static list. Verified: <code>holidays.financial_holidays(&quot;BVMF&quot;)</code> covers B3.</li>
+<li><code>herald run --scheduled</code> (<code>schedule.py</code>, from a cron entry every 15 minutes) groups the
+enabled categories by start time (<code>schedule.time</code>, or a category's own in
+<code>schedule.categories</code>): each time is one edition, <code>run()</code> with <code>only_profiles</code>, so fetch
+skips the sources that cannot feed it. A slot is due for 3 hours from its start, once a day
+(the <code>state</code> table keeps the day it last started); a lock file in the data dir keeps one
+scheduled run at a time. The default edition carries the calendars (the earliest edition
+when no category uses the default time). The published-URL and embedding history keeps a
+story of one edition out of the next.</li>
 </ul>
 <h3 id="12-fetch"><a class="anchor" href="#12-fetch">1.2 Fetch</a></h3>
 <ul>
@@ -471,7 +479,9 @@ Fontes / Sources: [Best](url) · também em / also covered by: A, B, C
 ---
 &lt;footer: run stats, unsubscribe link for email&gt;
 </code></pre>
-<p>Output written to <code>&lt;data-dir&gt;/briefings/YYYY-MM-DD.&lt;lang&gt;.md</code>. When
+<p>Output written to <code>&lt;data-dir&gt;/briefings/YYYY-MM-DD.&lt;lang&gt;.md</code>; an edition of
+<code>run --scheduled</code> other than the default one writes <code>YYYY-MM-DD.&lt;HHMM&gt;.&lt;lang&gt;.md</code> and adds
+<code> · HH:MM</code> to its title. When
 <code>site.enabled</code>, also published to <code>site.dir</code> (<code>docs/briefings/</code>) by <code>site.py</code>: the
 Markdown source, an HTML page per day and language, an <code>index.html</code> and a <code>.nojekyll</code>
 (GitHub Pages' Jekyll renders front-matter-less <code>.md</code> files too, onto the same <code>.html</code> paths).
@@ -1093,7 +1103,7 @@ days; <code>score_cache</code> 3 days; pending subscribers 7 days, unsubscribed 
 <tbody>
 <tr>
 <td><code>herald_briefing(date?, language, category?)</code></td>
-<td>latest (or dated) <code>data/briefings/&lt;date&gt;.&lt;lang&gt;.md</code>, whole or one <code>##</code> section</td>
+<td>latest (or dated) <code>data/briefings/&lt;date&gt;.&lt;lang&gt;.md</code>, with every edition of that day in time order (<code>editions</code>), whole or one <code>##</code> section</td>
 </tr>
 <tr>
 <td><code>herald_categories(language)</code></td>

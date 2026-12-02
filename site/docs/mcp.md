@@ -8,7 +8,7 @@ Claude Desktop, Claude Code and n8n; each has a recipe in
 
 | Tool | What it does |
 |---|---|
-| `herald_briefing(date?, language?, category?)` | The latest briefing, or one day's; whole or one category |
+| `herald_briefing(date?, language?, category?)` | The latest briefing, or one day's, with every edition of that day in time order; whole or one category |
 | `herald_history_search(query, days?)` | Search stories already published, in any output language; each hit has `texts`: `{language: {headline, summary}}` |
 | `herald_categories()` | Every category and whether you follow it |
 | `herald_follow(categories)` / `herald_unfollow(categories)` | Change what you follow (ids or groups such as `br`, `sports`) |

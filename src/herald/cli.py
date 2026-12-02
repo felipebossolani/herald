@@ -13,7 +13,7 @@ from datetime import datetime, time, timedelta
 from importlib.metadata import version
 from zoneinfo import ZoneInfo
 
-from .config import load_config
+from .config import load_config, parse_clock, parse_weekdays
 from .i18n import LANGUAGES
 
 
@@ -25,33 +25,24 @@ def _positive(value: str) -> int:
 
 
 def _clock(value: str) -> time:
-    m = re.fullmatch(r"([01]?\d|2[0-3]):([0-5]\d)", value.strip())
-    if not m:
-        raise argparse.ArgumentTypeError("use HH:MM, such as 06:15")
-    return time(int(m[1]), int(m[2]))
+    try:
+        return parse_clock(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError("use HH:MM, such as 06:15") from None
 
 
 def _weekdays(value: str) -> set[int]:
     """Cron's day-of-week field: `*`, `1-5`, `0,6` (0 and 7 are Sunday) -> ISO weekdays."""
-    if value.strip() == "*":
-        return set(range(1, 8))
-    days: set[int] = set()
     try:
-        for part in value.split(","):
-            first, _, last = part.strip().partition("-")
-            lo, hi = int(first), int(last or first)
-            if not 0 <= lo <= hi <= 7:
-                raise ValueError
-            days |= {7 if d == 0 else d for d in range(lo, hi + 1)}
-    except ValueError:
-        hint = "use cron weekdays: 1-5, 0,6 or *"
+        return parse_weekdays(value)
+    except ValueError as e:
+        hint = str(e)
         if not re.fullmatch(r"[\d,\s*-]*", value):  # a file name: the shell expanded a bare *
             hint += (
                 f" (got {value!r}: the shell expanded an unquoted *; for every day leave"
                 ' --days out, it is the default, or quote it: --days "*")'
             )
         raise argparse.ArgumentTypeError(hint) from None
-    return days
 
 
 class LogFormatter(logging.Formatter):
@@ -107,6 +98,12 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="DAYS",
         help="with --at: cron weekdays in the config's time zone (1-5 = Mon-Fri, 0 or 7 = Sun, "
         "* = every day; default *)",
+    )
+    run.add_argument(
+        "--scheduled",
+        action="store_true",
+        help="for a cron entry every 15 minutes: run the editions that are due by `schedule` "
+        "in config.json (see `herald schedule`), else exit 0 at once",
     )
 
     hist = sub.add_parser("history", help="search published stories")
@@ -168,6 +165,18 @@ def build_parser() -> argparse.ArgumentParser:
         help="category ids, numbers or groups (br latam us eu apac oceania mea ca topics sports all)",
     )
     cat.add_argument("--lang", default="pt-BR", choices=LANGUAGES)
+
+    sch = sub.add_parser(
+        "schedule", help="show or set the delivery times of `run --scheduled`, per category"
+    )
+    sch.add_argument("action", nargs="?", default="list", choices=["list", "set", "reset", "days"])
+    sch.add_argument(
+        "values",
+        nargs="*",
+        help="set: [categories] HH:MM (no categories: the default time); reset: categories, "
+        "back to the default time; days: cron weekdays such as 1-5, or all. Categories are "
+        "ids, numbers or groups, as in `categories`",
+    )
 
     conf = sub.add_parser(
         "config",
@@ -392,7 +401,7 @@ def sources_command(cfg, args) -> int:
 
 COMMANDS = (
     "run", "history", "runs", "sources", "subscribers", "bot", "notify", "init", "categories",
-    "config", "dev",
+    "schedule", "config", "dev",
 )  # fmt: skip
 
 
@@ -423,16 +432,18 @@ def main(argv: list[str] | None = None) -> int:
             Path(args.out),
             sw_secret=args.standard_webhooks_secret,
         )
-    if args.command in ("init", "categories", "config"):
+    if args.command in ("init", "categories", "schedule", "config"):
         from pathlib import Path
 
-        from .onboarding import categories_command, config_command, init
+        from .onboarding import categories_command, config_command, init, schedule_command
 
         try:
             if args.command == "init":
                 return init(Path(args.config), categories=args.categories, provider=args.provider)
             if args.command == "config":
                 return config_command(Path(args.config), args.key, args.values)
+            if args.command == "schedule":
+                return schedule_command(Path(args.config), args.action, args.values)
             return categories_command(Path(args.config), args.action, args.values, args.lang)
         except PermissionError as e:  # a mounted config.json or .env owned by another uid
             print(
@@ -450,7 +461,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.data_dir:
         cfg.data_dir = args.data_dir
 
-    from .pipeline.run import open_store, run
+    from .pipeline.run import open_store
 
     if args.command == "history":
         store = open_store(cfg)
@@ -476,6 +487,15 @@ def main(argv: list[str] | None = None) -> int:
             print(format_runs(rows, cfg.timezone))
         return 0
 
+    if args.scheduled:
+        if args.at or args.days is not None or args.profiles:
+            print(
+                "error: --scheduled reads the times, days and categories from config.json "
+                "(`herald schedule`); leave out --at, --days and --profile",
+                file=sys.stderr,
+            )
+            return 2
+        return run_scheduled(cfg, hours=args.hours, dry_run=args.dry_run)
     if args.days is not None and not args.at:
         print("error: --days needs --at", file=sys.stderr)
         return 2
@@ -486,10 +506,15 @@ def main(argv: list[str] | None = None) -> int:
             "not due: runs at %s %s%s; nothing to do", f"{args.at:%H:%M}", cfg.timezone, days
         )
         return 0
+    return run_once(cfg, hours=args.hours, only_profiles=args.profiles, dry_run=args.dry_run)
+
+
+def run_once(cfg, **kwargs) -> int:
+    """One pipeline run (see pipeline.run.run): its report on stdout, the exit code back."""
+    from .pipeline.run import run
+
     try:
-        result = asyncio.run(
-            run(cfg, hours=args.hours, only_profiles=args.profiles, dry_run=args.dry_run)
-        )
+        result = asyncio.run(run(cfg, **kwargs))
     except Exception as e:
         logging.getLogger("herald").error("run failed: %s", e)
         return 1
@@ -497,6 +522,65 @@ def main(argv: list[str] | None = None) -> int:
     for lang, path in result.paths.items():
         print(f"briefing {lang}: {path}")
     return 0 if result.stats.status in ("ok", "partial", "skipped") else 1
+
+
+def run_scheduled(
+    cfg, hours: int | None = None, dry_run: bool = False, now: datetime | None = None
+) -> int:
+    """`run --scheduled`: every edition that is due, one after the other (see schedule.py).
+    Each is marked started in the `state` table before it runs; a dry run marks nothing."""
+    from .pipeline.run import open_store
+    from .schedule import LOCK_FILE, editions, lock, next_start, pending, quiet_hour, state_key
+
+    log = logging.getLogger("herald")
+    try:
+        eds = editions(cfg)
+    except ValueError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    tz = ZoneInfo(cfg.timezone)
+    days = cfg.schedule.weekdays()
+    with lock(cfg.path(cfg.data_dir) / LOCK_FILE) as held:
+        if not held:
+            log.info(
+                "busy: another scheduled run is still going; what is due runs at the next call"
+            )
+            return 0
+        now = (now or datetime.now(tz)).astimezone(tz)
+        store = open_store(cfg)
+        try:
+            due_now = sorted(
+                (day, ed.time, ed)
+                for ed in eds
+                if (day := pending(now, ed.time, days, store.get_state(state_key(ed.time))))
+            )
+            if not due_now:
+                if quiet_hour(store, now):
+                    nxt = next_start(now, [ed.time for ed in eds], days)
+                    when = f"{nxt:%a %Y-%m-%d %H:%M} {cfg.timezone}" if nxt else "none"
+                    log.info("not due: next edition %s; nothing to do", when)
+                return 0
+            code = 0
+            for day, at, ed in due_now:
+                if not dry_run:
+                    store.set_state(state_key(at), day.isoformat())
+                log.info("edition %s (%s): %s", at, day, ", ".join(ed.profiles))
+                code = max(
+                    code,
+                    run_once(
+                        cfg,
+                        hours=hours,
+                        # one edition is every enabled category: a plain run, as before
+                        only_profiles=ed.profiles if len(eds) > 1 else None,
+                        dry_run=dry_run,
+                        edition=None if ed.default else at,
+                        calendars=ed.calendars,
+                        day=day,
+                    ),
+                )
+            return code
+        finally:
+            store.close()
 
 
 def _day_names(days: set[int]) -> str:

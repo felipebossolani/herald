@@ -173,21 +173,22 @@ def cron_entries() -> list[str]:
     ]
 
 
-def test_Should_ScheduleAnHourlyGuardedRun_When_CronIsSetUp():
+def test_Should_ScheduleAFixedRunEveryQuarterHour_When_CronIsSetUp():
     """Cron reads the machine's zone (UTC on most servers) and Ubuntu's has no CRON_TZ, so the
-    entry fires hourly and `run --at` keeps the run at the local time, through DST. One line
-    for chosen weekdays, one for every day."""
-    entries = cron_entries()
-    assert len(entries) == 2, entries
-    days = []
-    for entry in entries:
-        minute, hour, day, month, weekday, *command = entry.split()
-        assert (hour, day, month, weekday) == ("*", "*", "*", "*")
-        ((env, argv),) = herald_calls(" ".join(command))
-        args = parse_args(argv)
-        assert args.command == "run" and args.at and args.at.minute == int(minute)
-        days.append(args.days)  # the days are the briefing zone's, not cron's
-    assert days == [{1, 2, 3, 4, 5}, None]  # None: every day, the default
+    one entry fires every 15 minutes and `run --scheduled` runs at the time saved with
+    `herald schedule`, in the briefing's zone, through DST (#190)."""
+    (entry,) = cron_entries()
+    minute, hour, day, month, weekday, *command = entry.split()
+    assert (minute, hour, day, month, weekday) == ("*/15", "*", "*", "*", "*")
+    ((env, argv),) = herald_calls(" ".join(command))
+    args = parse_args(argv)
+    assert args.command == "run" and args.scheduled and not (args.at or args.days)
+    saved = [parse_args(argv) for _, argv in documented_calls(RUNBOOK) if argv != ["--version"]]
+    schedule = [(a.action, a.values) for a in saved if a.command == "schedule"]
+    assert [action for action, _ in schedule] == ["set", "days"]
+    start, days = (values for _, values in schedule)
+    assert len(start) == 1 and start[0].endswith(("00", "15", "30", "45"))  # cron's quarter hour
+    assert days == ["1-5"]  # the days are the briefing zone's, not cron's
 
 
 def test_Should_NotLeaveAStarToTheShell_When_TheEveryDayLineIsInstalled():
