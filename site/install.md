@@ -43,6 +43,7 @@ These commands only read. Note the results and don't ask anything yet.
 uname -s
 id -u
 docker version --format '{{.Server.Version}}'
+nproc
 uv --version
 git --version
 command -v claude codex ollama gh
@@ -369,6 +370,14 @@ Replace `telegram` with each channel. It prints the requests with secrets redact
 (`reader.<lang>@example.com`, as its second line says), so for email it checks the settings, not
 the subscribers: `./herald subscribers list` shows those. Don't paste the output; tell the user it
 worked, or fix the error it names.
+
+**Shared machine.** Ask whether this machine also runs other work (other services, CI runners,
+scheduled jobs); recommend "yes" for a server whose load you don't know. Herald ranks the items
+with up to 4 CPU threads for a few minutes, which slows that other work down. If the answer is
+yes, set `"threads"` in the `embeddings` block of `config.json` to half of what `nproc` printed
+in step 1 (rounded down, at least 1) with your file-editing tool, and keep it valid JSON
+(https://herald.day/docs/configuration/#configuration-reference). The run takes longer; step 10
+sizes the head start from it.
 
 Then build a briefing with no AI at all (untranslated feed text, see step 3). It fetches and
 ranks every source (3 to 8 minutes for 300 to 500 sources on 2 vCPUs, with a progress line at

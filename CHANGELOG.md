@@ -21,6 +21,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
   and `POSIX`, so the agent writes in English and offers to switch (#194).
 - Install runbook: uninstalling removes the crontab when Herald's line was the only one, instead
   of leaving an empty crontab (#194).
+- Install runbook: the agent asks whether the machine runs other work and, on a shared machine,
+  sets `embeddings.threads` to half the CPUs, so a run doesn't crowd out the other workloads
+  (#194). The configuration guide says the same.
 
 ## [0.4.0-beta] - 2026-12-02
 

@@ -397,3 +397,16 @@ def test_Should_LeaveNoEmptyCrontab_When_HeraldIsUninstalled(tmp_path, before, a
         assert not table.exists()
     else:
         assert table.read_text(encoding="utf-8").splitlines() == after
+
+
+def test_Should_CapTheEmbeddingThreads_When_TheMachineIsShared():
+    """Four ranking threads on a 6-CPU host that also ran a production job took the load to 25
+    (#194): the agent asks, and caps `embeddings.threads` at half of `nproc`."""
+    assert "nproc" in shell_lines(RUNBOOK)
+    text = RUNBOOK.read_text(encoding="utf-8")
+    shared = text.split("**Shared machine.**", 1)[1].split("\n\n", 1)[0]
+    assert "Ask whether this machine also runs other work" in shared
+    assert '`"threads"`' in shared and "`embeddings`" in shared and "half" in shared
+    assert text.index("**Shared machine.**") < text.index(
+        "HERALD_AI_PROVIDER=none ./herald --dry-run"
+    )

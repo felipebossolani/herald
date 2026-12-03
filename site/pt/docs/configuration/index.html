@@ -576,7 +576,7 @@ padrões, está em <code>src/herald/config.py</code>.</p>
 </tr>
 <tr>
 <td><code>prefilter</code>, <code>embeddings</code>, <code>cluster</code>, <code>routing</code></td>
-<td>A etapa barata de relevância e o agrupamento; <code>embeddings.threads</code>, as threads de CPU do modelo local (padrão: as CPUs que o Herald pode usar, no máximo 4 quando nenhum limite de CPU de contêiner está visível; a linha de log <code>embeddings: loading</code> diz quantas e por quê). Ponha o número de CPUs da máquina quando o limite fica oculto, como 2 numa VPS LXC de 2 CPUs ou no Docker dentro de um contêiner, ou mais numa máquina grande</td>
+<td>A etapa barata de relevância e o agrupamento; <code>embeddings.threads</code>, as threads de CPU do modelo local (padrão: as CPUs que o Herald pode usar, no máximo 4 quando nenhum limite de CPU de contêiner está visível; a linha de log <code>embeddings: loading</code> diz quantas e por quê). Ponha o número de CPUs da máquina quando o limite fica oculto, como 2 numa VPS LXC de 2 CPUs ou no Docker dentro de um contêiner, ou mais numa máquina grande. Numa máquina compartilhada com outros trabalhos (serviços, runners de CI), ponha cerca de metade das CPUs, para que uma execução não sufoque esses trabalhos</td>
 </tr>
 <tr>
 <td><code>ai.scoring</code>, <code>ai.enrichment</code>, <code>ai.pricing</code></td>
