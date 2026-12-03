@@ -66,9 +66,19 @@ def profile_text(p: Profile) -> str:
     return f"{p.description} {' '.join(p.keywords)}"
 
 
-def candidates(route: str | list[str], profiles: dict[str, Profile]) -> list[str]:
+CROSS_REGION = {None, "global", "topics"}
+
+
+def candidates(
+    route: str | list[str], profiles: dict[str, Profile], region: str | None = None
+) -> list[str]:
+    """Enabled profiles a source's items can go to. `auto` reaches the cross-region categories
+    and those of the source's own region (`SourceSpec.region`), so a Spanish outlet's story
+    never lands under Brazil Markets (#194)."""
     if route == "auto":
-        return list(profiles)
+        return [
+            pid for pid, p in profiles.items() if p.category in CROSS_REGION or p.category == region
+        ]
     wanted = [route] if isinstance(route, str) else route
     return [p for p in wanted if p in profiles]
 
@@ -89,7 +99,8 @@ def prefilter(ctx: RunContext, items: list[Item]) -> list[Item]:
     kept: list[Item] = []
     for it in items:
         route = it.meta.get("route", "auto")
-        cands = candidates(route, ctx.profiles)
+        spec = ctx.specs.get(it.source_id)
+        cands = candidates(route, ctx.profiles, spec.region if spec else None)
         if not cands:
             continue
         text = f"{it.title}\n{it.lede}"

@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from .catalog import load_catalog, select_sources
 from .config import Config, check_languages, load_config, parse_clock, parse_weekdays
 from .i18n import LANGUAGES, REGIONS
+from .pipeline.prefilter import candidates
 from .profiles import Profile, parse_profile
 
 # Shortcuts accepted wherever category ids are: a region selects all its categories.
@@ -139,13 +140,10 @@ def source_count(config_path: Path) -> int:
     """Sources the next run will fetch for the enabled categories."""
     cfg = load_config(config_path)
     cats = all_categories(cfg)
-    wanted = set(enabled_ids(cfg, cats))
-    n = 0
-    for s in select_sources(cfg, load_catalog(cfg)):
-        routes = [s.route] if isinstance(s.route, str) else s.route
-        if s.route == "auto" or wanted.intersection(routes):
-            n += 1
-    return n
+    enabled = {c: cats[c] for c in enabled_ids(cfg, cats) if c in cats}
+    return sum(
+        1 for s in select_sources(cfg, load_catalog(cfg)) if candidates(s.route, enabled, s.region)
+    )
 
 
 def ensure_config(config_path: Path) -> bool:

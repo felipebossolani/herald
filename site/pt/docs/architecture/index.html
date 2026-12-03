@@ -816,7 +816,7 @@ author e <code>meta</code> (engajamento, número de comentários etc.).</li>
 </tr>
 <tr>
 <td><code>&quot;auto&quot;</code></td>
-<td>candidatos: todos os perfis</td>
+<td>candidatos: os perfis que cruzam regiões (<code>global</code>, <code>topics</code>) e os da região da própria fonte, pelo <code>country</code> dela</td>
 </tr>
 </tbody>
 </table>
@@ -831,8 +831,8 @@ região (<code>brazil</code>, <code>latam</code>, <code>us</code>, <code>europe<
 brasileiros e globais. As categorias que uma instalação acompanha ficam em <code>profiles.enabled</code> no
 <code>config.json</code>, gravadas pelo <code>herald init</code> e pelo <code>herald categories</code> (<code>onboarding.py</code>, que
 edita o JSON cru para que os placeholders <code>${VAR}</code> sobrevivam). Só os perfis ativos são
-candidatos. Uma fonte cujo <code>route</code> não cita nenhum perfil ativo não é coletada; fontes <code>auto</code>
-sempre são.</p>
+candidatos. Uma fonte cujo <code>route</code> não cita nenhum perfil ativo não é coletada, nem uma fonte
+<code>auto</code> sem candidato (um veículo europeu quando só há categorias brasileiras ativas).</p>
 <h3 id="33-provedor-de-ia"><a class="anchor" href="#33-provedor-de-ia">3.3 Provedor de IA</a></h3>
 <pre><code class="language-python">@dataclass
 class Usage:

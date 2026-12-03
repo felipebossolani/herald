@@ -176,6 +176,12 @@ não estar em português ou em inglês:
 Sem embeddings (`embeddings.provider: "none"`), só as palavras-chave direcionam os itens, então dê
 um `route` fixo a uma fonte em língua estrangeira.
 
+Uma fonte `auto` chega às categorias que cruzam regiões (`global` e `topics`) e, entre as
+regionais, só às da própria região, que vem do `country` dela: a notícia de um veículo espanhol
+nunca cai em Mercados Brasil, e uma instalação que só acompanha categorias brasileiras nem coleta
+essa fonte. Uma fonte `auto` sem `country` só chega às categorias que cruzam regiões. Um `route`
+fixo vai para onde diz, seja qual for o país.
+
 ## Acompanhe o seu estado
 
 As fontes regionais e estaduais têm uma tag `state` (uma UF, como `RS`). Defina `sources.states` no

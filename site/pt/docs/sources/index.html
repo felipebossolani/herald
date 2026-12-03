@@ -326,6 +326,11 @@ distantes;</li>
 </ul>
 <p>Sem embeddings (<code>embeddings.provider: &quot;none&quot;</code>), só as palavras-chave direcionam os itens, então dê
 um <code>route</code> fixo a uma fonte em língua estrangeira.</p>
+<p>Uma fonte <code>auto</code> chega às categorias que cruzam regiões (<code>global</code> e <code>topics</code>) e, entre as
+regionais, só às da própria região, que vem do <code>country</code> dela: a notícia de um veículo espanhol
+nunca cai em Mercados Brasil, e uma instalação que só acompanha categorias brasileiras nem coleta
+essa fonte. Uma fonte <code>auto</code> sem <code>country</code> só chega às categorias que cruzam regiões. Um <code>route</code>
+fixo vai para onde diz, seja qual for o país.</p>
 <h2 id="acompanhe-o-seu-estado"><a class="anchor" href="#acompanhe-o-seu-estado">Acompanhe o seu estado</a></h2>
 <p>As fontes regionais e estaduais têm uma tag <code>state</code> (uma UF, como <code>RS</code>). Defina <code>sources.states</code> no
 config.json, por exemplo <code>&quot;states&quot;: [&quot;RS&quot;, &quot;SC&quot;]</code>, e o Herald busca as fontes marcadas desses

@@ -541,7 +541,7 @@ Per source, `route` is one of:
 |---|---|
 | `"br-markets"` | fixed profile |
 | `["br-markets", "br-economy"]` | candidates: best by pre-filter relevance |
-| `"auto"` | candidates: all profiles |
+| `"auto"` | candidates: the cross-region profiles (`global`, `topics`) and those of the source's own region, from its `country` |
 
 Resolution is cheap and deterministic: compute `r` for each candidate
 (§1.5) and keep the best; if the runner-up is within `routing.ambiguity_margin`
@@ -555,7 +555,8 @@ global outlets. The categories a deployment follows
 are `profiles.enabled` in `config.json`, written by `herald init` and
 `herald categories` (`onboarding.py`, which edits the raw JSON so `${VAR}`
 placeholders survive). Only enabled profiles are candidates. A source whose
-`route` names no enabled profile is not fetched; `auto` sources always are.
+`route` names no enabled profile is not fetched, nor is an `auto` source with no candidate (a
+European outlet when only Brazilian categories are enabled).
 
 ### 3.3 AI provider
 

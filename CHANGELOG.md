@@ -5,6 +5,13 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- `route: auto` sources stay in their own region (#194): their stories reach the cross-region
+  categories (`global`, `topics`) and only the regional categories of the source's `country`, so
+  a European outlet's story no longer lands under Mercados Brasil or Regulação Brasil, and a
+  Brazil-only setup no longer fetches European and US `auto` sources (162 sources instead of
+  243). Fixed routes are unchanged.
+
 ## [0.4.0-beta] - 2026-12-02
 
 Minor beta: each category can have its own delivery time, with one default time for the rest,
