@@ -17,6 +17,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
   when `HERALD_DOCKER_NETWORK` is set. Before, Herald sent to the bridge gateway, which ufw's
   inbound DROP blocked (`ConnectTimeout`), and the receiver was published with `-p 8787:8787`,
   open on every interface since Docker's published ports bypass ufw.
+- Install runbook: a `C.UTF-8` locale, Ubuntu servers' default, counts as no language, like `C`
+  and `POSIX`, so the agent writes in English and offers to switch (#194).
 
 ## [0.4.0-beta] - 2026-12-02
 
