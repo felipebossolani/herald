@@ -567,14 +567,20 @@ event and saves each one as JSON in `--out`. Without `--secret` it accepts any s
 enough to see the events arrive without putting the secret in your shell.
 
 With the Docker image, `127.0.0.1` inside Herald's container is the container itself. Run the
-receiver in a container of its own with the port published, listening on every interface, and
-point the URL at the Docker bridge's gateway, which the second command prints:
+receiver in a container of its own on a private Docker network, run Herald's container on the same
+network (`--network herald-test`), and point the URL at the receiver's container name. No port
+opens on the host, so a host firewall (ufw dropping inbound traffic) doesn't block the test:
 
 ```bash
-docker run -d --name herald-sink --user "$(id -u):$(id -g)" -p 8787:8787 -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta dev sink --host 0.0.0.0 --port 8787 --out /app/data/sink
-docker network inspect bridge --format '{{(index .IPAM.Config 0).Gateway}}'
-# HERALD_WEBHOOK_URL=http://172.17.0.1:8787/ in .env (that gateway address)
+docker network create herald-test
+docker run -d --name herald-sink --network herald-test --user "$(id -u):$(id -g)" -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta dev sink --host 0.0.0.0 --port 8787 --out /app/data/sink
+# HERALD_WEBHOOK_URL=http://herald-sink:8787/ in .env, then run Herald with --network herald-test
 ```
+
+Don't publish the receiver's port with `-p 8787:8787`: it has no authentication and writes
+files, and Docker's published ports bypass host firewalls such as ufw. If a host port is really
+needed, bind it to the host only, `-p 127.0.0.1:8787:8787`. Afterwards,
+`docker rm -f herald-sink` and `docker network rm herald-test` remove both.
 
 Step-by-step recipes for agent platforms (OpenBot, Hermes, OpenClaw, Claude Desktop / Claude
 Code, n8n) are in [`docs/integrations/README.md`](integrations/README.md).

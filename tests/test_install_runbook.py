@@ -294,3 +294,41 @@ def test_Should_NameTheLauncher_When_HeraldSuggestsACommand():
     assert "-e HERALD_COMMAND=./herald" in docker
     uv_launcher = text.split("# Runs Herald from this clone with uv.", 1)[1].split("EOF", 1)[0]
     assert "export HERALD_COMMAND=./herald" in uv_launcher
+
+
+def test_Should_ReachTheTestReceiverByName_When_TheDockerPathSendsToIt():
+    """Behind a host firewall (ufw dropping inbound), a container can't reach the host's bridge
+    gateway, so the sample send timed out (#194). Herald and the receiver share a Docker network
+    and Herald addresses the receiver by its container name."""
+    text = RUNBOOK.read_text(encoding="utf-8").replace("\\\n", " ")
+    lines = shell_lines(RUNBOOK)
+    assert "docker network create herald-test" in lines
+    sink = next(line for line in lines if "--name herald-sink" in line)
+    assert "--network herald-test" in sink
+    assert "http://herald-sink:8787/" in text
+    launcher = next(line for line in text.splitlines() if line.startswith("exec docker run"))
+    assert '${HERALD_DOCKER_NETWORK:+--network "$HERALD_DOCKER_NETWORK"}' in launcher
+    sends = [
+        parse_args(argv)
+        for env, argv in documented_calls(RUNBOOK)
+        if env.get("HERALD_DOCKER_NETWORK") == "herald-test"
+    ]
+    assert any(
+        a.command == "notify" and a.action == "send" and a.channel == "webhook" for a in sends
+    )
+    assert "docker network rm herald-test" in text
+
+
+@pytest.mark.parametrize(
+    "path",
+    [RUNBOOK, ROOT / "docs/channels.md", ROOT / "docs/pt-BR/channels.md"],
+    ids=lambda p: str(p.relative_to(ROOT)),
+)
+def test_Should_NotPublishTheReceiverOnEveryInterface_When_ItRunsInDocker(path):
+    """`-p 8787:8787` binds 0.0.0.0 and Docker's published ports bypass ufw, so the receiver, which
+    has no authentication and writes files, was open to the internet (#194)."""
+    sinks = [line for line in shell_lines(path) if "dev sink" in line and "docker run" in line]
+    assert sinks
+    for line in sinks:
+        published = re.findall(r"(?:-p|--publish)[ =](\S+)", line)
+        assert all(p.startswith("127.0.0.1:") for p in published), line

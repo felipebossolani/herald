@@ -578,14 +578,20 @@ bearer), valida o envelope, imprime uma linha por evento e salva cada um como JS
 segredo no seu shell.
 
 Com a imagem Docker, `127.0.0.1` dentro do contêiner do Herald é o próprio contêiner. Rode o
-receptor num contêiner próprio, com a porta publicada e ouvindo em todas as interfaces, e aponte a
-URL para o gateway da bridge do Docker, que o segundo comando mostra:
+receptor num contêiner próprio, numa rede Docker privada, rode o contêiner do Herald na mesma rede
+(`--network herald-test`) e aponte a URL para o nome do contêiner do receptor. Nenhuma porta abre
+no host, então um firewall no host (o ufw descartando o tráfego de entrada) não bloqueia o teste:
 
 ```bash
-docker run -d --name herald-sink --user "$(id -u):$(id -g)" -p 8787:8787 -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta dev sink --host 0.0.0.0 --port 8787 --out /app/data/sink
-docker network inspect bridge --format '{{(index .IPAM.Config 0).Gateway}}'
-# HERALD_WEBHOOK_URL=http://172.17.0.1:8787/ in .env (that gateway address)
+docker network create herald-test
+docker run -d --name herald-sink --network herald-test --user "$(id -u):$(id -g)" -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta dev sink --host 0.0.0.0 --port 8787 --out /app/data/sink
+# HERALD_WEBHOOK_URL=http://herald-sink:8787/ in .env, then run Herald with --network herald-test
 ```
+
+Não publique a porta do receptor com `-p 8787:8787`: ele não tem autenticação e grava arquivos, e
+as portas publicadas pelo Docker passam por cima de firewalls no host, como o ufw. Se uma porta no
+host for mesmo necessária, prenda-a só ao host, `-p 127.0.0.1:8787:8787`. Depois,
+`docker rm -f herald-sink` e `docker network rm herald-test` removem os dois.
 
 Receitas passo a passo para plataformas de agentes (OpenBot, Hermes, OpenClaw, Claude Desktop /
 Claude Code, n8n) estão em [`docs/integrations/README.md`](integrations/README.md).
