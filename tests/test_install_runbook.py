@@ -8,8 +8,10 @@ point at a page the site serves, and the one-line prompt must read the same ever
 import contextlib
 import io
 import json
+import os
 import re
 import shlex
+import subprocess
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -341,3 +343,57 @@ def test_Should_TreatCUtf8LikeC_When_TheLocaleGivesNoLanguage():
     )
     for value in ("`C`", "`C.UTF-8`", "`POSIX`"):
         assert value in rule
+
+
+FAKE_CRONTAB = """#!/bin/sh
+case "$1" in
+  -l) [ -f "$CRONTAB_FILE" ] || { echo "no crontab for test" >&2; exit 1; }; cat "$CRONTAB_FILE" ;;
+  -r) [ -f "$CRONTAB_FILE" ] || { echo "no crontab for test" >&2; exit 1; }; rm "$CRONTAB_FILE" ;;
+  -) cat > "$CRONTAB_FILE.new"; mv "$CRONTAB_FILE.new" "$CRONTAB_FILE" ;;  # as cron: no partial file
+esac
+"""
+
+
+def uninstall_crontab_lines() -> list[str]:
+    text = RUNBOOK.read_text(encoding="utf-8")
+    section = text.split("## Uninstalling", 1)[1].split("\n## ", 1)[0]
+    return [line for line in shell_lines_of(section) if "crontab" in line]
+
+
+def shell_lines_of(text: str) -> list[str]:
+    return [
+        line
+        for tok in MD.parse(text)
+        if tok.type == "fence" and tok.info.strip() in SHELL
+        for line in tok.content.splitlines()
+    ]
+
+
+@pytest.mark.parametrize(
+    ("before", "after"),
+    [
+        (None, None),
+        ([], None),
+        (["0 3 * * * backup"], ["0 3 * * * backup"]),
+    ],
+    ids=["no-crontab", "only-herald", "other-lines"],
+)
+def test_Should_LeaveNoEmptyCrontab_When_HeraldIsUninstalled(tmp_path, before, after):
+    """Uninstalling turned "no crontab" into an empty crontab (#194)."""
+    fake = tmp_path / "bin" / "crontab"
+    fake.parent.mkdir()
+    fake.write_text(FAKE_CRONTAB, encoding="utf-8")
+    fake.chmod(0o755)
+    table = tmp_path / "crontab.txt"
+    if before is not None:
+        (entry,) = cron_entries()
+        table.write_text("\n".join([*before, entry]) + "\n", encoding="utf-8")
+    env = {**os.environ, "PATH": f"{fake.parent}:{os.environ['PATH']}", "CRONTAB_FILE": str(table)}
+    lines = uninstall_crontab_lines()
+    assert lines
+    for line in lines:
+        subprocess.run(["sh", "-c", line], env=env, check=True, capture_output=True)
+    if after is None:
+        assert not table.exists()
+    else:
+        assert table.read_text(encoding="utf-8").splitlines() == after
