@@ -5,4 +5,4 @@ import warnings
 # trafilatura's dependency chain imports urllib3's optional SOCKS module at import time
 warnings.filterwarnings("ignore", message="SOCKS support in urllib3")
 
-__version__ = "0.4.0b0"
+__version__ = "0.4.1b0"
