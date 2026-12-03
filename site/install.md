@@ -592,6 +592,7 @@ home folder's cache:
 ```bash
 cd ~
 crontab -l | grep -v 'herald/herald' | crontab -
+[ -n "$(crontab -l 2>/dev/null)" ] || crontab -r
 docker ps -aq --filter ancestor=ghcr.io/felipebossolani/herald:beta | xargs -r docker rm -f
 docker network ls -q --filter name=^herald-test$ | xargs -r docker network rm
 docker image rm ghcr.io/felipebossolani/herald:beta
@@ -602,7 +603,8 @@ rm -rf ~/.cache/huggingface ~/.cache/Microsoft/DeveloperTools/.onnxruntime
 uv cache clean
 ```
 
-Skip the lines that don't apply: the `docker` lines on the uv path; `pkill`, the `~/.cache` line
+The second line removes the crontab when Herald's line was the only one, instead of leaving an
+empty one. Skip the lines that don't apply: the `docker` lines on the uv path; `pkill`, the `~/.cache` line
 and `uv cache clean` on the Docker path (`pkill` exits 1 when nothing was running). The
 `~/.cache` line removes the Hugging Face Hub's logs and the device id older Herald versions let
 ONNX Runtime write (https://herald.day/docs/privacy/#files-outside-the-data-folder); keep `~/.cache/huggingface` if the user

@@ -19,6 +19,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
   open on every interface since Docker's published ports bypass ufw.
 - Install runbook: a `C.UTF-8` locale, Ubuntu servers' default, counts as no language, like `C`
   and `POSIX`, so the agent writes in English and offers to switch (#194).
+- Install runbook: uninstalling removes the crontab when Herald's line was the only one, instead
+  of leaving an empty crontab (#194).
 
 ## [0.4.0-beta] - 2026-12-02
 
