@@ -171,6 +171,12 @@ being Portuguese or English:
 Without embeddings (`embeddings.provider: "none"`) only keywords route items, so give a
 foreign-language source a fixed `route`.
 
+An `auto` source reaches the cross-region categories (`global` and `topics`) and only the
+regional ones of its own region, which its `country` gives: a Spanish outlet's story never lands
+under Brazil Markets, and a setup that follows only Brazilian categories doesn't fetch it at all.
+An `auto` source with no `country` reaches only the cross-region categories. A fixed `route`
+goes where it says, whatever the country.
+
 ## Follow your state
 
 Regional and state-level sources carry a `state` tag (a Brazilian UF

@@ -14,6 +14,22 @@ from .config import Config
 
 Status = Literal["ok", "no_feed", "dead", "scrape_needed", "blocked", "unchecked"]
 
+# The region (a profile's `category`) of each country a source can name; `EU` is the Union's own
+# outlets. Only `route: auto` sources need it: their stories reach a region's categories only
+# when the outlet is from that region (pipeline.prefilter.candidates).
+_REGION_COUNTRIES = {
+    "brazil": "BR",
+    "us": "US",
+    "canada": "CA",
+    "latam": "AR BB BO BS BZ CL CO CR CU DO EC GT GY HN HT JM MX NI PA PE PR PY SR SV TT UY VE",
+    "europe": "AD AL AT BA BE BG BY CH CY CZ DE DK EE ES EU FI FR GB GR HR HU IE IS IT LI LT LU "
+    "LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SK SM UA VA XK",
+    "apac": "BD CN HK ID IN JP KH KR LA LK MM MN MY NP PH PK SG TH TW VN",
+    "oceania": "AU FJ NZ PG SB TO VU WS",
+    "mea": "AE BH CG DZ EG ET GH IL IQ IR JO KE KW LB LY MA NG OM QA SA SY TN TR ZA",
+}
+REGION_OF = {c: region for region, codes in _REGION_COUNTRIES.items() for c in codes.split()}
+
 
 class SourceSpec(BaseModel):
     id: str
@@ -39,6 +55,10 @@ class SourceSpec(BaseModel):
     checked_at: date | None = None
     last_item_at: date | None = None
     file: str = Field(default="", exclude=True)
+
+    @property
+    def region(self) -> str | None:
+        return REGION_OF.get((self.country or "").upper())
 
     def cap(self, tier_caps: dict[str, int]) -> int:
         return self.max_items or tier_caps.get(str(self.tier), 10)

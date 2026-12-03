@@ -28,7 +28,7 @@ from .dedupe import dedupe
 from .enrich import enrich
 from .fetch import fetch_all
 from .normalize import drop_seen, normalize
-from .prefilter import prefilter
+from .prefilter import candidates, prefilter
 from .render import briefing_name, render
 from .report import format_report
 from .score import score
@@ -152,12 +152,7 @@ async def stage_fetch(ctx: RunContext, source_ids: list[str] | None = None) -> l
     if source_ids:
         specs = [ctx.specs[s] for s in source_ids if s in ctx.specs]
     # skip sources that cannot feed any enabled profile
-    specs = [
-        s
-        for s in specs
-        if s.route == "auto"
-        or any(p in ctx.profiles for p in ([s.route] if isinstance(s.route, str) else s.route))
-    ]
+    specs = [s for s in specs if candidates(s.route, ctx.profiles, s.region)]
     started = _start("fetch", f"{len(specs):,} sources")
     items = await fetch_all(ctx, specs)
     _end("fetch", started, f"{len(items):,} items")

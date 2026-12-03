@@ -561,7 +561,7 @@ Por fonte, `route` é um destes:
 |---|---|
 | `"br-markets"` | perfil fixo |
 | `["br-markets", "br-economy"]` | candidatos: o melhor pela relevância do pré-filtro |
-| `"auto"` | candidatos: todos os perfis |
+| `"auto"` | candidatos: os perfis que cruzam regiões (`global`, `topics`) e os da região da própria fonte, pelo `country` dela |
 
 A resolução é barata e determinística: calcula `r` para cada candidato (§1.5) e fica com o
 melhor; se o segundo colocado estiver dentro de `routing.ambiguity_margin` (padrão 0,05),
@@ -574,8 +574,8 @@ região (`brazil`, `latam`, `us`, `europe`, `apac`, `oceania`, `mea`, `canada`, 
 brasileiros e globais. As categorias que uma instalação acompanha ficam em `profiles.enabled` no
 `config.json`, gravadas pelo `herald init` e pelo `herald categories` (`onboarding.py`, que
 edita o JSON cru para que os placeholders `${VAR}` sobrevivam). Só os perfis ativos são
-candidatos. Uma fonte cujo `route` não cita nenhum perfil ativo não é coletada; fontes `auto`
-sempre são.
+candidatos. Uma fonte cujo `route` não cita nenhum perfil ativo não é coletada, nem uma fonte
+`auto` sem candidato (um veículo europeu quando só há categorias brasileiras ativas).
 
 ### 3.3 Provedor de IA
 

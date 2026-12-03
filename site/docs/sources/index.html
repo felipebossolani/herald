@@ -321,6 +321,11 @@ sharing names or numbers, and the LLM merge step groups looser cross-language co
 </ul>
 <p>Without embeddings (<code>embeddings.provider: &quot;none&quot;</code>) only keywords route items, so give a
 foreign-language source a fixed <code>route</code>.</p>
+<p>An <code>auto</code> source reaches the cross-region categories (<code>global</code> and <code>topics</code>) and only the
+regional ones of its own region, which its <code>country</code> gives: a Spanish outlet's story never lands
+under Brazil Markets, and a setup that follows only Brazilian categories doesn't fetch it at all.
+An <code>auto</code> source with no <code>country</code> reaches only the cross-region categories. A fixed <code>route</code>
+goes where it says, whatever the country.</p>
 <h2 id="follow-your-state"><a class="anchor" href="#follow-your-state">Follow your state</a></h2>
 <p>Regional and state-level sources carry a <code>state</code> tag (a Brazilian UF
 such as <code>RS</code>). Set <code>sources.states</code> in config.json, for example <code>&quot;states&quot;: [&quot;RS&quot;, &quot;SC&quot;]</code>, and

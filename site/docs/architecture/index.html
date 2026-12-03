@@ -796,7 +796,7 @@ empty), author, and <code>meta</code> (engagement, comments count, etc.).</li>
 </tr>
 <tr>
 <td><code>&quot;auto&quot;</code></td>
-<td>candidates: all profiles</td>
+<td>candidates: the cross-region profiles (<code>global</code>, <code>topics</code>) and those of the source's own region, from its <code>country</code></td>
 </tr>
 </tbody>
 </table>
@@ -812,7 +812,8 @@ global outlets. The categories a deployment follows
 are <code>profiles.enabled</code> in <code>config.json</code>, written by <code>herald init</code> and
 <code>herald categories</code> (<code>onboarding.py</code>, which edits the raw JSON so <code>${VAR}</code>
 placeholders survive). Only enabled profiles are candidates. A source whose
-<code>route</code> names no enabled profile is not fetched; <code>auto</code> sources always are.</p>
+<code>route</code> names no enabled profile is not fetched, nor is an <code>auto</code> source with no candidate (a
+European outlet when only Brazilian categories are enabled).</p>
 <h3 id="33-ai-provider"><a class="anchor" href="#33-ai-provider">3.3 AI provider</a></h3>
 <pre><code class="language-python">@dataclass
 class Usage:
