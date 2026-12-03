@@ -5,6 +5,12 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.1-beta] - 2026-12-03
+
+Patch beta from a full install on a shared production host: the webhook test works behind host
+firewalls without exposing a port, auto-routed sources stay in their own region, and shared hosts
+get a thread cap.
+
 ### Fixed
 - `route: auto` sources stay in their own region (#194): their stories reach the cross-region
   categories (`global`, `topics`) and only the regional categories of the source's `country`, so
@@ -633,7 +639,8 @@ job on your own machine.
   workflow for API-key providers, cron recipe for subscription providers.
 - READMEs in English and Brazilian Portuguese.
 
-[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.4.0-beta...HEAD
+[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.4.1-beta...HEAD
+[0.4.1-beta]: https://github.com/felipebossolani/herald/compare/v0.4.0-beta...v0.4.1-beta
 [0.4.0-beta]: https://github.com/felipebossolani/herald/compare/v0.3.10-beta...v0.4.0-beta
 [0.3.10-beta]: https://github.com/felipebossolani/herald/compare/v0.3.9-beta...v0.3.10-beta
 [0.3.9-beta]: https://github.com/felipebossolani/herald/compare/v0.3.8-beta...v0.3.9-beta
