@@ -119,6 +119,7 @@ cat > herald <<'EOF'
 cd "$(dirname "$0")" || exit 1
 export PATH="$HOME/.local/bin:/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:$PATH"
 exec docker run --rm --user "$(id -u):$(id -g)" -e HERALD_AI_PROVIDER -e HERALD_COMMAND=./herald \
+  ${HERALD_DOCKER_NETWORK:+--network "$HERALD_DOCKER_NETWORK"} \
   -v "$PWD/config.json:/app/config.json" -v "$PWD/.env:/app/.env" -v "$PWD/data:/app/data" \
   ghcr.io/felipebossolani/herald:beta "$@"
 EOF
@@ -126,6 +127,7 @@ chmod +x herald
 ```
 
 The container runs as the user (`--user`), so it can write `config.json`, `.env` and `data/`.
+`HERALD_DOCKER_NETWORK`, when set, puts it on that Docker network (the test receiver of step 6).
 
 ### 4b. uv
 
@@ -261,7 +263,9 @@ the Herald container itself, not this machine. A service running here (an SMTP r
 self-hosted ntfy server, the test webhook receiver below) is reached at the Docker bridge's
 gateway address, which this prints; use the address it prints (it varies, such as `172.17.0.1`
 or `172.18.0.1`) in `.env` or `config.json`. The service must listen on that address or on
-`0.0.0.0`, not only on `127.0.0.1`.
+`0.0.0.0`, not only on `127.0.0.1`. A host firewall that drops inbound traffic (ufw's default)
+also drops it from containers, so a send times out (`ConnectTimeout`): the user must allow that
+port from the Docker bridge (it needs `sudo`; tell them, don't run it).
 
 ```bash
 docker network inspect bridge --format '{{(index .IPAM.Config 0).Gateway}}'
@@ -276,13 +280,20 @@ mkdir -p data
 nohup ./herald dev sink --port 8787 --out data/sink > data/sink.log 2>&1 &
 ```
 
-The URL for step 7 is `http://127.0.0.1:8787/`. On the Docker path, the receiver needs its own
-container with the port published, and the URL is `http://<gateway address>:8787/`, with the
-address printed above:
+The URL for step 7 is `http://127.0.0.1:8787/`. On the Docker path, the receiver runs in its own
+container on a private Docker network, `herald-test`, and Herald joins that network to send to
+it, so no port opens on this machine and no firewall is in the way:
 
 ```bash
-docker run -d --name herald-sink --user "$(id -u):$(id -g)" -p 8787:8787 -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta dev sink --host 0.0.0.0 --port 8787 --out /app/data/sink
+docker network create herald-test
+docker run -d --name herald-sink --network herald-test --user "$(id -u):$(id -g)" -v "$PWD/data:/app/data" ghcr.io/felipebossolani/herald:beta dev sink --host 0.0.0.0 --port 8787 --out /app/data/sink
 ```
+
+The URL for step 7 is then `http://herald-sink:8787/` (the container's name), and the commands
+that send to it in step 9 start with `HERALD_DOCKER_NETWORK=herald-test`. Never publish the
+receiver's port (`-p 8787:8787`): it has no authentication, writes files, and Docker's published
+ports bypass host firewalls such as ufw, so it would be open to the internet. If a host port is
+really needed, bind it to this machine only: `-p 127.0.0.1:8787:8787`.
 
 The user puts the URL in `HERALD_WEBHOOK_URL` and any value in `HERALD_WEBHOOK_SECRET` (step 7);
 after the sample send in step 9, `ls data/sink` shows one `.json` file per event. It is a test
@@ -390,6 +401,12 @@ Send the bundled sample briefing to each channel, to prove it arrives (no AI cos
 ./herald notify send --sample --channel telegram
 ```
 
+On the Docker path with the test receiver from step 6, the webhook send joins its network:
+
+```bash
+HERALD_DOCKER_NETWORK=herald-test ./herald notify send --sample --channel webhook
+```
+
 `-> ok:` means delivered; ask the user to confirm it arrived. For email, `-> nobody:` on one
 language is expected when the user's address reads another (one language per address; exit 0).
 `-> warning: email reaches nobody` (exit 1) means no confirmed subscriber in any language: the
@@ -403,13 +420,15 @@ channel and records what was published:
 ./herald
 ```
 
-If the user would rather read it before anything is sent, run `./herald --dry-run` instead: it
+With the Docker test receiver, run it as `HERALD_DOCKER_NETWORK=herald-test ./herald`. If the
+user would rather read it before anything is sent, run `./herald --dry-run` instead: it
 also spends tokens but sends nothing. Show the `total` cost line of the report, and note its
 `took` time for step 10.
 
 **Only if the webhook went to the test receiver from step 6** (skip this otherwise): once the
-user has seen it work, stop the receiver, with `docker rm -f herald-sink` on the Docker path or
-`pkill -f '[h]erald dev sink'` on the uv path (the brackets keep `pkill` from matching your own
+user has seen it work, stop the receiver, with `docker rm -f herald-sink` and then
+`docker network rm herald-test` on the Docker path, or `pkill -f '[h]erald dev sink'` on the uv
+path (the brackets keep `pkill` from matching your own
 shell). Then, unless the user points `HERALD_WEBHOOK_URL` at a real receiver now
 (https://herald.day/docs/webhooks/), turn the channel off, or every run ends `partial` with a
 failed webhook delivery:
@@ -567,13 +586,14 @@ https://github.com/felipebossolani/herald/blob/main/CHANGELOG.md
 
 This deletes the briefings, the history and any subscribers. Leave the Herald folder first (a
 shell left inside a deleted folder fails later commands), then remove the schedule, anything
-still running (a test receiver from step 6), the folder and what the embedding model left in the
+still running (a test receiver from step 6, and its network), the folder and what the embedding model left in the
 home folder's cache:
 
 ```bash
 cd ~
 crontab -l | grep -v 'herald/herald' | crontab -
 docker ps -aq --filter ancestor=ghcr.io/felipebossolani/herald:beta | xargs -r docker rm -f
+docker network ls -q --filter name=^herald-test$ | xargs -r docker network rm
 docker image rm ghcr.io/felipebossolani/herald:beta
 pkill -f '[h]erald dev sink'
 rm -rf ~/herald

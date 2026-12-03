@@ -11,6 +11,12 @@ and the project uses [Semantic Versioning](https://semver.org/).
   a European outlet's story no longer lands under Mercados Brasil or Regulação Brasil, and a
   Brazil-only setup no longer fetches European and US `auto` sources (162 sources instead of
   243). Fixed routes are unchanged.
+- Install runbook: the Docker webhook test works behind a host firewall and no longer exposes
+  the receiver (#194). The test receiver and Herald share a private Docker network,
+  `herald-test`, and Herald sends to `http://herald-sink:8787/`; the launcher joins that network
+  when `HERALD_DOCKER_NETWORK` is set. Before, Herald sent to the bridge gateway, which ufw's
+  inbound DROP blocked (`ConnectTimeout`), and the receiver was published with `-p 8787:8787`,
+  open on every interface since Docker's published ports bypass ufw.
 
 ## [0.4.0-beta] - 2026-12-02
 
