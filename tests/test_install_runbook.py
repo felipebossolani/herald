@@ -332,3 +332,12 @@ def test_Should_NotPublishTheReceiverOnEveryInterface_When_ItRunsInDocker(path):
     for line in sinks:
         published = re.findall(r"(?:-p|--publish)[ =](\S+)", line)
         assert all(p.startswith("127.0.0.1:") for p in published), line
+
+
+def test_Should_TreatCUtf8LikeC_When_TheLocaleGivesNoLanguage():
+    """Ubuntu servers report `C.UTF-8`, which the rule left out (#194)."""
+    rule = next(
+        line for line in RUNBOOK.read_text(encoding="utf-8").split("\n- ") if "locale" in line
+    )
+    for value in ("`C`", "`C.UTF-8`", "`POSIX`"):
+        assert value in rule

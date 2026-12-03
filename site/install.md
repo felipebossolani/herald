@@ -14,8 +14,8 @@ Work from the raw text of this file. If a web tool gave you a summary, fetch it 
 
 - **The user's language.** Talk to the user in the language they write in. If their only
   message was the English install prompt, take the language from the system locale
-  (`echo "${LC_ALL:-${LANG:-}}"`) and offer to switch. When that prints nothing, `C` or `POSIX`
-  (usual on servers), write in English and offer to switch. Commands, file names and config keys
+  (`echo "${LC_ALL:-${LANG:-}}"`) and offer to switch. When that prints nothing, `C`, `C.UTF-8`
+  (Ubuntu's default) or `POSIX` (usual on servers), write in English and offer to switch. Commands, file names and config keys
   stay as they are.
 - **One question at a time**, each with a recommended default the user can accept with "ok".
 - **Secrets never pass through you.** Never ask for API keys, tokens, passwords or webhook URLs
