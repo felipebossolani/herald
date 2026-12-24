@@ -1,0 +1,33 @@
+<rss>
+	<channel>
+		<title>UOL Economia</title>
+		<link>http://economia.uol.com.br/</link>
+		<description>Últimas Notícias</description>
+		<language></language>
+		<category>Notícias</category>
+		<copyright></copyright>
+				<image>
+			<title>UOL Economia - Últimas Notícias</title>
+			<url>http://rss.i.uol.com.br/uol_rss.gif</url>
+			<link>http://economia.uol.com.br/ultimas/</link>
+		</image>
+	<item>
+		<title><![CDATA[Receita abre canal para sugestões técnicas sobre reforma tributária]]></title>
+		<link><![CDATA[https://economia.uol.com.br/noticias/redacao/2026/12/24/receita-canal-reforma-tributaria.ghtm]]></link>
+		
+		<pubDate>Qui, 24 Dez 2026 13:43:27 -0200</pubDate>
+	</item>
+<item>
+		<title><![CDATA[Projeto de Lei quer retirar de circulação notas de R$ 50, R$ 100 e R$ 200]]></title>
+		<link><![CDATA[https://economia.uol.com.br/noticias/redacao/2026/12/24/projeto-de-lei-retirar-circulacao-notas-r-50-r-100-r-200.ghtm]]></link>
+		
+		<pubDate>Qui, 24 Dez 2026 13:18:54 -0200</pubDate>
+	</item>
+<item>
+		<title><![CDATA[Salário mínimo de 2027 é oficializado; valor da hora de trabalho muda sem 6x1]]></title>
+		<link><![CDATA[https://economiareal.uol.com.br/noticia/economia/salario-minimo-de-2027-e-oficializado-valor-da-hora-de-trabalho-muda-sem-6x1-2367?utm_source=Feed%20UOL&utm_medium=site&xid=1138]]></link>
+		
+		<pubDate>Qui, 24 Dez 2026 11:38:00 -0200</pubDate>
+	</item>
+</channel>
+</rss>

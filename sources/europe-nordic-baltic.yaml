@@ -858,7 +858,7 @@
   site: https://icelandmonitor.mbl.is
   type: rss
   feed_url: https://icelandmonitor.mbl.is/rss/
-  status: ok
+  status: blocked
   tier: 2
   paywall: false
   lang: en
@@ -866,8 +866,8 @@
   route:
   - eu-politics
   - eu-economy
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  checked_at: '2026-12-24'
+  note: HTTP 403
 - id: visir
   name: Vísir
   site: https://www.visir.is
@@ -1140,7 +1140,7 @@
   site: https://www.baltictimes.com
   type: rss
   feed_url: https://www.baltictimes.com/rss/
-  status: ok
+  status: no_feed
   tier: 2
   paywall: false
   lang: en
@@ -1148,8 +1148,8 @@
   route:
   - eu-politics
   - eu-economy
-  checked_at: '2026-11-30'
-  note: feed has no dates
+  checked_at: '2026-12-24'
+  note: feed has no readable dates
 - id: latvijas-banka
   name: Latvijas Banka
   site: https://www.bank.lv/en/
@@ -1214,7 +1214,7 @@
   site: https://www.delfi.lt
   type: rss
   feed_url: https://www.delfi.lt/rss/feeds/daily.xml
-  status: ok
+  status: no_feed
   tier: 2
   paywall: false
   lang: lt
@@ -1222,8 +1222,10 @@
   route:
   - eu-politics
   - eu-economy
-  checked_at: '2026-11-30'
-  note: feed has no dates
+  pinned: true
+  checked_at: '2026-12-24'
+  note: the feed only lists section feeds, and the news ones stopped (Lithuania and world in August 2026); the site itself
+    answers HTTP 403
 - id: 15min
   name: 15min
   site: https://www.15min.lt

@@ -1,0 +1,106 @@
+<rss version="2.0" 
+xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+xmlns:wfw="http://wellformedweb.org/CommentAPI/" 
+xmlns:dc="http://purl.org/dc/elements/1.1/" 
+xmlns:atom="http://www.w3.org/2005/Atom" 
+xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" 
+xmlns:slash="http://purl.org/rss/1.0/modules/slash/" 
+xmlns:media="http://search.yahoo.com/mrss/" 
+>	<channel>
+	<title>Sportsnet.ca</title>
+	<atom:link href="http://sportsnet.ca/feed/" rel="self" type="application/rss+xml" />
+	<link>http://sportsnet.ca/feed/</link>
+	<description><![CDATA[Sports News: World and National Sports Headlines, Score Updates, Highlights, Stats &amp; Results]]></description>
+	<lastBuildDate>Thu, 24 Dec 2026 16:52:41 EST</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>hourly</sy:updatePeriod>
+	<sy:updateFrequency>1</sy:updateFrequency>
+
+	<item  importance="normal">
+		<title>Home Page Featured</title>
+		<headline><![CDATA[ ]]></headline>
+		<link><![CDATA[ https://www.sportsnet.ca/?sn-collection=6691484 ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/?sn-collection=6691484/#comments ]]></comments>
+		<pubDate>Fri, 28 Aug 2026 00:37:42 EDT</pubDate>
+		<modifiedDate>Fri, 28 Aug 2026 00:41:36 EDT</modifiedDate >
+		<dc:creator>Courtney Jacobsen</dc:creator>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-collection&#038;p=6691484&#038;oc=-1]]></guid>
+		
+		<sports/>		<leagues/>
+		<teams/>		<contentTags>
+<![CDATA[ |sportsnet.ca|na|na|sports|na|na ]]>		</contentTags>
+<collection id="6691484" /><newsItemLayout>four_cols_meta</newsItemLayout>		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-collection</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+<item  importance="normal">
+
+		<title>Raptors takeaways: Grizzlies&#8217; historically hot shooting too much to overcome</title>
+		<headline><![CDATA[Grizzlies' historically hot shooting too much to overcome for Raptors]]></headline>
+		<collectionId>6691484</collectionId>
+		<newsItemLayout>four_cols</newsItemLayout>
+		<imageLabel><![CDATA[]]></imageLabel>
+		<link><![CDATA[ https://www.sportsnet.ca/nba/article/raptors-takeaways-grizzlies-hot-shooting-too-much-to-overcome/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/nba/article/raptors-takeaways-grizzlies-hot-shooting-too-much-to-overcome//#comments ]]></comments>
+		<pubDate>Thu, 24 Dec 2026 01:04:45 EST</pubDate>
+		<modifiedDate>Thu, 24 Dec 2026 02:31:14 EST</modifiedDate >
+		<dc:creator>Zulfi Sheikh</dc:creator>
+		<category><![CDATA[Game coverage - recap]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6778743&#038;oc=-1]]></guid>
+		
+		
+		<sports>
+			<sport id="1166" url="https://www.sportsnet.ca/basketball/">Basketball</sport>
+		</sports>
+		<leagues>
+			<league id="1167" url="https://www.sportsnet.ca/basketball/nba/">NBA</league>
+		</leagues>
+		<teams>
+			<team id="1184">MEM</team>
+			<team id="1197">TOR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|basketball|nba|sports|memphis grizzlies ; toronto raptors|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+<item  importance="normal">
+
+		<title>Blue Jays prospect JoJo Parker looking to build on strong first pro season</title>
+		<headline><![CDATA[Jays' Parker looks to build on pro debut]]></headline>
+		<collectionId>6691484</collectionId>
+		<newsItemLayout>four_cols</newsItemLayout>
+		<imageLabel />
+		<link><![CDATA[ https://www.sportsnet.ca/mlb/article/blue-jays-prospect-jojo-parker-looking-to-build-on-strong-first-pro-season/ ]]></link>
+		<comments><![CDATA[ https://www.sportsnet.ca/mlb/article/blue-jays-prospect-jojo-parker-looking-to-build-on-strong-first-pro-season//#comments ]]></comments>
+		<pubDate>Thu, 24 Dec 2026 01:06:59 EST</pubDate>
+		<modifiedDate>Thu, 24 Dec 2026 01:07:19 EST</modifiedDate >
+		<dc:creator>Zach Worden</dc:creator>
+		<category><![CDATA[news]]></category>
+		<guid isPermaLink="false"><![CDATA[https://www.sportsnet.ca/?post_type=sn-article&#038;p=6779111&#038;oc=-1]]></guid>
+		
+		<sports>
+			<sport id="1131" url="https://www.sportsnet.ca/baseball/">Baseball</sport>
+		</sports>
+		<leagues>
+			<league id="1132" url="https://www.sportsnet.ca/baseball/mlb/">MLB</league>
+		</leagues>
+		<teams>
+			<team id="1162">TOR</team>
+		</teams>
+		<contentTags>
+<![CDATA[ |sportsnet.ca|baseball|mlb|sports|toronto blue jays|na ]]>		</contentTags>
+		<link type="app-deep-link-field"></link>
+				<gameCard/>
+		<post_type>sn-article</post_type>
+		<sponsorshipMatched></sponsorshipMatched>
+		<blackoutGame></blackoutGame>
+	</item>
+
+	</channel>
+</rss>

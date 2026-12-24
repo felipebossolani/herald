@@ -110,7 +110,7 @@
   site: https://www.sixthtone.com
   type: rss
   feed_url: https://www.sixthtone.com/rss
-  status: ok
+  status: no_feed
   tier: 3
   paywall: false
   lang: en
@@ -118,8 +118,8 @@
   route:
   - apac-politics
   - apac-tech
-  checked_at: '2026-11-30'
-  note: feed has no dates
+  checked_at: '2026-12-24'
+  note: feed has no readable dates
 - id: hong-kong-free-press
   name: Hong Kong Free Press
   site: https://hongkongfp.com
@@ -488,8 +488,8 @@
   name: The Hankyoreh (English)
   site: https://english.hani.co.kr
   type: rss
-  feed_url: https://english.hani.co.kr/rss/
-  status: ok
+  feed_url: https://english.hani.co.kr/rss/english_edition/
+  status: no_feed
   tier: 2
   paywall: false
   lang: en
@@ -497,8 +497,8 @@
   route:
   - apac-politics
   spectrum: center-left
-  checked_at: '2026-11-30'
-  note: feed has no dates
+  checked_at: '2026-12-24'
+  note: feed has no readable dates
 - id: yonhap-news
   name: Yonhap News Agency - Top News
   site: https://en.yna.co.kr
@@ -759,8 +759,8 @@
   route:
   - apac-politics
   spectrum: center
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-24'
 - id: rappler
   name: Rappler
   site: https://www.rappler.com
@@ -982,8 +982,8 @@
   - apac-economy
   - oceania-economy
   official: true
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-05'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-10'
 - id: rbi-press-releases
   name: Reserve Bank of India - Press Releases
   site: https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx

@@ -5,6 +5,21 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- RSS options `date_format`, for a feed whose dates follow no standard, and `url_date`, for a feed
+  without dates whose links carry one (#199).
+
+### Changed
+- `gdelt-br` and `gdelt-us` are tier 3, off by default (#199): GDELT refused about three of every
+  four requests (HTTP 429) below its published limit. Add them to `sources.enable` to try them on
+  your address.
+- `herald sources validate` marks a feed whose dates cannot be read as `no_feed` instead of `ok`,
+  unless the source sets `allow_undated`: a run drops every item of such a feed (#199).
+- About 1,220 sources are fetched by default, after a check of the ones that had stopped working
+  (#199). Outlets that now refuse automated access or have no usable feed are marked, not deleted.
+  Novasports replaces Gazzetta.gr for Greek sport, and Ekonomia Online (Kosovo) and Start-Up.ro
+  (Romania) move up to tier 2.
+
 ### Fixed
 - The same event no longer appears twice when only the written headlines show it (#198), such as a
   rate decision and an opinion column about it under a metaphor. The same-story merge now reads a
@@ -12,6 +27,14 @@ and the project uses [Semantic Versioning](https://semver.org/).
   all languages. The kept story lists every outlet, and the merged one does not return the next
   day. This adds one call to the scoring model per run; if it fails, the briefing goes out as
   before.
+- A story dated only by day counts as published at the end of that day, or now if the day is not
+  over (#199). Kept at midnight, one posted after the daily run was already out of the next run's
+  window, so Anthropic, Stripe, Apollo and B3 circulars never brought a story.
+- Portuguese month names in feed dates, and feeds that end an item with an empty second link
+  (#199): UOL Economia, UOL Esporte and Sportsnet bring stories again, as do Le Parisien, the FCA,
+  Interest.co.nz, RTCG and the CBBH with the new date options.
+- Agência FAPESP and the FDIC are read from their news pages, and Corriere Economia and Toronto Sun
+  Sports from their current feeds (#199).
 
 ### Removed
 - The `czso` calendar (#199): every iCalendar address of the Czech Statistical Office answers 404,

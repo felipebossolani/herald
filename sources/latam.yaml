@@ -579,8 +579,8 @@
   route:
   - latam-politics
   spectrum: center-left
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-24'
 - id: razon-publica
   name: Razón Pública
   site: https://razonpublica.com

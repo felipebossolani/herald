@@ -128,7 +128,8 @@ fetched.
 
 The validator does three things:
 - finds the feed when only `site` is set;
-- checks that the feed is alive and recent;
+- checks that the feed is alive and recent, and that its dates can be read (a feed without them is
+  `no_feed`, since a run would drop every item, unless the source sets `allow_undated`);
 - writes the `status` (`ok`, `no_feed`, `dead`, `scrape_needed`, `blocked`, `unchecked`) and
   updates `docs/sources-report.md`.
 
@@ -199,7 +200,15 @@ brings a source back once it works again.
 **Useful RSS options** (under `options:`):
 - `feeds`: extra feed URLs for the same source;
 - `timezone`: for dates without an offset;
+- `date_format`: the `strptime` format of a feed whose dates follow no standard, such as
+  `'%d.%m.%Y %H:%M:%S'`;
+- `url_date`: for feeds without dates whose links carry one: a regular expression whose first
+  group is the date, read with `date_format`;
 - `allow_undated`: for feeds without item dates.
+
+A story dated only by day (no time, or 00:00), in a feed or in an `html_list` page, counts as
+published at the end of that day, or now if the day is not over, so one posted after your daily run
+still reaches the next one.
 
 **Sites without a feed** use `html_list` with CSS selectors:
 
@@ -228,7 +237,9 @@ GDELT asks for at most one request every 5 seconds. All `gdelt` sources of a run
 request slot: requests go out one at a time, 6 seconds apart, the robots.txt check takes a turn of
 its own, and a 429 waits for its `Retry-After` before a bounded retry. GDELT also throttles some
 addresses (busy or shared servers) below that limit; there the `gdelt` sources keep failing with
-HTTP 429, and `herald sources health` eventually reports them dead.
+HTTP 429, and `herald sources health` eventually reports them dead. That is why `gdelt-br` and
+`gdelt-us` are tier 3, off by default; to try them on your address, add them to `sources.enable`
+in config.json: `"enable": ["gdelt-br", "gdelt-us"]`.
 
 ## Optional API credentials
 

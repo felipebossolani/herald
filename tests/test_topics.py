@@ -84,9 +84,10 @@ def test_Should_RouteEveryTopicSourceToValidProfilesWithValidTierAndStatus(cats,
         assert isinstance(s.route, list) and s.route, s.id
         assert all(r in cats for r in s.route), s.id
         assert set(s.route) & set(TOPICS), s.id
-        assert s.tier in (1, 2, 3) and s.status in statuses and s.type == "rss", s.id
+        assert s.tier in (1, 2, 3) and s.status in statuses, s.id
+        assert s.type in ("rss", "html_list"), s.id
         assert s.site and s.lang in ("pt-BR", "en"), s.id
-        assert s.status != "ok" or s.feed_url, s.id
+        assert s.status != "ok" or s.feed_url or s.options.get("list_url"), s.id
 
 
 def test_Should_GiveEveryTopicTenOrMoreLiveSourcesMixingBrazilAndGlobal(cfg, catalog):

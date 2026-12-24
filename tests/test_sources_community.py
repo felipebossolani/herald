@@ -21,7 +21,7 @@ from herald.sources.community import (
     LobstersSource,
     RedditSource,
 )
-from herald.sources.html_list import HtmlListSource
+from herald.sources.html_list import BRT, HtmlListSource
 from tests.conftest import FIXTURES, make_ctx, spec
 
 NOW = datetime.now(UTC)
@@ -397,7 +397,7 @@ def test_Should_ExtractListEntriesWithSelectors_When_ScrapingHtml(ctx):
     assert [i.url for i in items] == ["https://www.gov.br/noticias/1", "https://outro.gov.br/n/2"]
     assert (
         items[0].lede == "Resumo da norma."
-        and items[0].published_at.date().isoformat() == "2026-11-27"
+        and items[0].published_at.astimezone(BRT).date().isoformat() == "2026-11-27"
     )
 
 
@@ -410,6 +410,7 @@ def test_Should_UseFetchTime_When_EntryHasNoDate(ctx):
 def test_Should_ParseMonthNameDates_When_ScrapingHtml():
     from herald.sources.html_list import parse_any_date
 
-    assert parse_any_date("Nov 20, 2026", None).date().isoformat() == "2026-11-20"
-    assert parse_any_date(" November 29, 2026 ", "%B %d, %Y").date().isoformat() == "2026-11-29"
+    assert parse_any_date("Nov 20, 2026", None).astimezone(BRT).date().isoformat() == "2026-11-20"
+    named = parse_any_date(" November 29, 2026 ", "%B %d, %Y")
+    assert named.astimezone(BRT).date().isoformat() == "2026-11-29"
     assert parse_any_date("Publicado em 27/11/2026 10:00", "%d/%m/%Y %H:%M").hour == 13

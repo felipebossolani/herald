@@ -34,7 +34,7 @@ ranking by keywords alone takes under a minute and about 200 MB, but is less pre
 
 ```
 06:00  scheduler starts `herald`
-       fetch ~1,240 sources → normalize → drop already published → pre-filter (no LLM)
+       fetch ~1,220 sources → normalize → drop already published → pre-filter (no LLM)
        → cluster → score (cheap model) → select (thresholds, caps, diversity)
        → write (strong model, pt-BR + en in one call) → render Markdown
        → deliver (every enabled channel: Telegram, WhatsApp, email, Slack, ...)

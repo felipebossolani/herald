@@ -1296,14 +1296,16 @@
   site: https://www.vrt.be/vrtnws/en
   type: rss
   feed_url: https://www.vrt.be/vrtnws/en.rss.articles.xml
-  status: ok
+  status: dead
   tier: 2
   paywall: false
   lang: en
   country: BE
   route: auto
-  checked_at: '2026-11-29'
+  pinned: true
+  checked_at: '2026-12-24'
   last_item_at: '2026-11-29'
+  note: VRT closed its English, French and German news on 2026-12-01
 - id: irish-times
   name: The Irish Times
   site: https://www.irishtimes.com

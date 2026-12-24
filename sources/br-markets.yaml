@@ -215,8 +215,8 @@
   route: *id001
   options:
     timezone: America/Sao_Paulo
-  checked_at: '2026-11-29'
-  last_item_at: '2026-11-29'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-24'
 - id: cnn-brasil-economia
   name: CNN Brasil Economia
   site: https://cnnbrasil.com.br/economia
@@ -343,14 +343,15 @@
   site: https://epocanegocios.globo.com
   type: rss
   feed_url: https://epocanegocios.globo.com/rss/epocanegocios
-  status: ok
+  status: dead
   tier: 2
   paywall: false
   lang: pt-BR
   country: BR
   route: *id001
-  checked_at: '2026-11-29'
+  checked_at: '2026-12-24'
   last_item_at: '2026-11-16'
+  note: 'stale feed: newest item 2026-11-16'
 - id: forbes-brasil
   name: Forbes Brasil
   site: https://forbes.com.br

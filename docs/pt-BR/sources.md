@@ -131,7 +131,9 @@ repetido. Um id que não está no catálogo para o comando com um erro que o nom
 
 O validador faz três coisas:
 - encontra o feed quando só o `site` está preenchido;
-- confere se o feed está no ar e atualizado;
+- confere se o feed está no ar e atualizado, e se dá para ler as datas dele (um feed sem elas fica
+  `no_feed`, já que uma execução descartaria todos os itens, a não ser que a fonte defina
+  `allow_undated`);
 - grava o `status` (`ok`, `no_feed`, `dead`, `scrape_needed`, `blocked`, `unchecked`) e atualiza o
   `docs/sources-report.md`.
 
@@ -205,7 +207,15 @@ funcionar.
 **Opções úteis de RSS** (em `options:`):
 - `feeds`: URLs de feeds extras da mesma fonte;
 - `timezone`: para datas sem indicação de fuso;
+- `date_format`: o formato `strptime` de um feed cujas datas não seguem nenhum padrão, como
+  `'%d.%m.%Y %H:%M:%S'`;
+- `url_date`: para feeds sem datas cujos links trazem uma: uma expressão regular cujo primeiro
+  grupo é a data, lida com `date_format`;
 - `allow_undated`: para feeds cujos itens não têm data.
+
+Uma notícia datada só pelo dia (sem horário, ou 00:00), num feed ou numa página `html_list`, conta
+como publicada no fim daquele dia, ou agora se o dia ainda não acabou, então uma que saiu depois da
+sua execução diária ainda chega à seguinte.
 
 **Sites sem feed** usam `html_list` com seletores CSS:
 
@@ -235,7 +245,9 @@ dividem uma única fila de requisições: elas saem uma por vez, com 6 segundos 
 checagem do robots.txt conta como uma requisição dessa fila, e um 429 espera o `Retry-After` antes
 de uma nova tentativa limitada. O GDELT também restringe alguns endereços (servidores movimentados
 ou compartilhados) abaixo desse limite; neles, as fontes `gdelt` continuam falhando com HTTP 429, e
-o `herald sources health` acaba apontando-as como mortas.
+o `herald sources health` acaba apontando-as como mortas. Por isso `gdelt-br` e `gdelt-us` são tier
+3, desligadas por padrão; para testá-las no seu endereço, inclua-as em `sources.enable` no
+config.json: `"enable": ["gdelt-br", "gdelt-us"]`.
 
 ## Credenciais de API opcionais
 

@@ -193,7 +193,7 @@ Numa máquina de 1 GB, adicione swap ou
 defina <code>embeddings.provider</code> como <code>none</code>: o ranking só por palavras-chave leva menos de um minuto
 e uns 200 MB, mas é menos preciso.</p>
 <pre><code>06:00  scheduler starts `herald`
-       fetch ~1,240 sources → normalize → drop already published → pre-filter (no LLM)
+       fetch ~1,220 sources → normalize → drop already published → pre-filter (no LLM)
        → cluster → score (cheap model) → select (thresholds, caps, diversity)
        → write (strong model, pt-BR + en in one call) → render Markdown
        → deliver (every enabled channel: Telegram, WhatsApp, email, Slack, ...)

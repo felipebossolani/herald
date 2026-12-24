@@ -185,8 +185,8 @@
   lang: en
   country: US
   route: global-fintech-crypto
-  checked_at: '2026-11-29'
-  last_item_at: '2026-11-23'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-18'
 - id: plaid-blog
   name: Plaid blog
   site: https://plaid.com/blog
