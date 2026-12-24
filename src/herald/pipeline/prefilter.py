@@ -93,7 +93,7 @@ def prefilter(ctx: RunContext, items: list[Item]) -> list[Item]:
 
     ctx.embed_items(items, item_text)
     if ctx.embedder is not None and not ctx.profile_vectors:
-        vecs = ctx.embedder.embed([profile_text(p) for p in ctx.profiles.values()])
+        vecs = ctx.embed([profile_text(p) for p in ctx.profiles.values()])
         ctx.profile_vectors = dict(zip(ctx.profiles, vecs, strict=True))
 
     kept: list[Item] = []

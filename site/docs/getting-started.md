@@ -25,7 +25,9 @@ takes 4 to 7 minutes on 2 vCPUs (the fetch varies with the sources' answers and 
 needs about 0.8 GB of memory at its peak; an AI provider
 adds the time of its calls. Most of the time goes into embedding each item once with the local
 model (about 40 items a second on 2 vCPUs), so a run grows with the items your categories bring
-in. The log shows each stage with its counts and duration, and a long stage shows its progress
+in. Embeddings are kept for the length of the window (24 hours by default), so a run soon after
+another, such as the real run after a dry run, skips most of that work; the next day's run has
+new items and takes the full time. The log shows each stage with its counts and duration, and a long stage shows its progress
 at least every 30 seconds. If a run takes several times longer and the `embeddings: loading`
 line shows more threads than the machine has CPUs (a limit Herald can't see, as on some LXC VPSes
 or with Docker inside a container), set `embeddings.threads` to the CPU count
@@ -103,7 +105,7 @@ uv sync --extra embed            # 'embed' adds local multilingual embeddings (f
 uv run herald init               # onboarding: creates config.json and .env, asks provider + categories
 # fill in the provider's key in .env, if it needs one (see docs/providers.md)
 
-uv run herald --dry-run          # writes data/briefings/<date>.<lang>.dry-run.md, sends nothing, records nothing
+uv run herald --dry-run          # writes data/briefings/<date>.<lang>.dry-run.md, sends nothing, records no history
 uv run herald                    # real run: delivers to enabled channels and records history
 ```
 

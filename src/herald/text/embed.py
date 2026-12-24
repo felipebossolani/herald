@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import math
 import os
+from importlib.metadata import version
 from pathlib import Path
 from typing import Protocol
 
@@ -21,6 +23,9 @@ BATCH_SIZE = 8
 
 
 class Embedder(Protocol):
+    # everything besides the text that decides the vector; part of the cache key
+    cache_id: str
+
     def embed(self, texts: list[str]) -> np.ndarray:
         """Return an (n, d) float32 array of L2-normalized vectors."""
         ...
@@ -31,6 +36,20 @@ def _normalize(m: np.ndarray) -> np.ndarray:
     norms = np.linalg.norm(m, axis=1, keepdims=True)
     norms[norms == 0] = 1.0
     return m / norms
+
+
+def cache_key(embedder: Embedder, text: str) -> bytes:
+    """Key of a text's cached vector; the exact text the model gets, not a cleaned-up one."""
+    return hashlib.blake2b(f"{embedder.cache_id}\0{text}".encode(), digest_size=16).digest()
+
+
+def pack(vectors: np.ndarray) -> list[bytes]:
+    """Vectors as stored in the cache: half precision, 2 bytes a dimension."""
+    return [v.tobytes() for v in vectors.astype(np.float16)]
+
+
+def unpack(blobs: list[bytes]) -> np.ndarray:
+    return _normalize(np.stack([np.frombuffer(b, dtype=np.float16) for b in blobs]))
 
 
 CGROUP = Path("/sys/fs/cgroup")
@@ -100,6 +119,8 @@ class FastEmbedder:
         logging.getLogger("huggingface_hub.utils._http").addFilter(_NO_TOKEN_HINT)
         n, why = embed_threads(threads)
         log.info("embeddings: loading %s (%d threads: %s)", model, n, why)
+        # pooling, prefixes and the model file are fastembed's choice, per release
+        self.cache_id = f"fastembed {version('fastembed')} {model}"
         self._model = TextEmbedding(model_name=model, cache_dir=cache_dir, threads=n)
 
     def embed(self, texts: list[str]) -> np.ndarray:
@@ -122,6 +143,7 @@ class OpenAIEmbedder:
 
         self._client = OpenAI(base_url=base_url, api_key=require(api_key, "embeddings.api_key"))
         self._model = model
+        self.cache_id = f"openai {base_url} {model}"
 
     def embed(self, texts: list[str]) -> np.ndarray:
         if not texts:

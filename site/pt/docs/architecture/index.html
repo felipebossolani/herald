@@ -361,6 +361,14 @@ linha de log <code>embeddings: loading</code> diz quantas e por quê. Os textos 
 de 8 de tamanho parecido, e um texto compartilhado por vários itens é calculado uma vez. Cerca
 de 40 itens por segundo em 2 vCPUs, ~0,8 GB de memória no pico (o tokenizer e o modelo ocupam
 ~650 MB disso).</p>
+<p>Os vetores ficam em <code>embedding_cache</code> (seção 6.1), então execuções com janelas sobrepostas calculam
+cada texto uma vez: um dry run e a execução de verdade logo depois, uma nova tentativa após uma
+falha, edições com poucas horas de diferença, chamadas de etapas pelo MCP. Uma execução diária com
+a janela padrão de 24 horas ganha pouco, porque os itens são novos: numa semana de execuções de
+produção, cerca de 7% dos textos já tinham sido calculados no dia anterior. A chave é um hash do
+texto exato e de tudo o mais que define o vetor (provedor, modelo, endpoint ou versão do fastembed).
+Os vetores novos também passam pela forma guardada, em meia precisão, então cache frio e quente dão
+os mesmos números. Dry runs usam e preenchem o cache.</p>
 <h3 id="16-agrupamento"><a class="anchor" href="#16-agrupamento">1.6 Agrupamento</a></h3>
 <ol>
 <li><strong>Exato</strong>: mesma URL canônica (já fundido).</li>
@@ -655,7 +663,8 @@ erros, silenciosa = nunca trouxe nenhum item. O relatório da execução ganha u
 com o nome das fontes mortas; <code>--apply</code> as marca como <code>dead</code> no catálogo (entradas fixadas são
 mantidas).</li>
 <li><code>--dry-run</code>: roda da coleta à renderização e grava os arquivos, <strong>sem entrega e sem gravar no
-histórico</strong>. O briefing dele vai para <code>&lt;date&gt;.&lt;lang&gt;.dry-run.md</code>, então nunca sobrescreve o que
+histórico</strong> (ele guarda os snapshots das etapas e preenche os caches de notas e de embeddings).
+O briefing dele vai para <code>&lt;date&gt;.&lt;lang&gt;.dry-run.md</code>, então nunca sobrescreve o que
 uma execução de verdade entregou no mesmo dia, e o bot, o servidor MCP e o <code>notify preview</code> o
 ignoram. Junto com <code>scoring.provider = &quot;none&quot;</code>, pula todas as chamadas de LLM (a relevância
 do pré-filtro vira a nota), para smoke tests de custo zero.</li>
@@ -1111,6 +1120,7 @@ published(story_id TEXT, run_id, date, profile, url, canonical_url,
 published_fts USING fts5(headlines, summaries)  -- all languages of a row, same rowid
 score_cache(item_id, profile, prompt_hash, score, reason, created_at,
             PRIMARY KEY(item_id, profile, prompt_hash))
+embedding_cache(key BLOB PK, used_at, vector BLOB)   -- hash of model + text, float16 vector
 subscribers(email PK, status, language, created_at, consent_at, consent_source, token,
             unsubscribed_at, bounced_at)   -- status: pending | active | unsubscribed | bounced
 </code></pre>
@@ -1119,8 +1129,12 @@ subscribers(email PK, status, language, created_at, consent_at, consent_source, 
 transação: o texto vai para <code>texts_json</code> sob <code>pt-BR</code> e <code>en</code>, e o índice é reconstruído, para que
 as notícias antigas continuem pesquisáveis.</p>
 <p>Retenção: <code>published</code> é mantida por <code>history.retention_days</code>; <code>run_stages</code> por 7 dias;
-<code>score_cache</code> por 3 dias; assinantes pendentes por 7 dias; registros descadastrados e com bounce
-por 30 dias (<code>docs/privacy.md</code>). A limpeza roda no fim de cada execução.</p>
+<code>score_cache</code> por 3 dias; linhas de <code>embedding_cache</code> até que nenhuma execução as use por
+<code>window_hours</code> (um item não volta depois disso; a limpeza delas roda sempre que entram vetores,
+inclusive em dry runs); assinantes pendentes por 7 dias; registros descadastrados e com bounce
+por 30 dias (<code>docs/privacy.md</code>). A limpeza do resto roda no fim de cada execução.</p>
+<p>Um vetor em cache ocupa cerca de 1 KB com o modelo padrão. O cache guarda de uma a duas janelas de
+itens, então 27.000 itens por dia dão no máximo 55 MB, e o espaço liberado é reaproveitado.</p>
 <hr />
 <h2 id="7-servidor-mcp"><a class="anchor" href="#7-servidor-mcp">7. Servidor MCP</a></h2>
 <p>O <code>herald-mcp</code> (SDK oficial <code>mcp</code>) serve por stdio por padrão, ou por HTTP streamable com

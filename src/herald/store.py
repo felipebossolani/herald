@@ -45,6 +45,9 @@ CREATE TABLE IF NOT EXISTS score_cache (
     item_id TEXT, profile TEXT, prompt_hash TEXT, score REAL, reason TEXT, created_at TEXT,
     PRIMARY KEY (item_id, profile, prompt_hash)
 );
+CREATE TABLE IF NOT EXISTS embedding_cache (
+    key BLOB PRIMARY KEY, used_at INTEGER NOT NULL, vector BLOB NOT NULL
+) WITHOUT ROWID;
 """
 
 # Full-text index over the headlines and summaries of every language in `texts_json`
@@ -291,6 +294,35 @@ class Store:
             [(*r, _now()) for r in rows],
         )
         self.db.commit()
+
+    # embedding cache ------------------------------------------------------
+    def cached_embeddings(self, keys: list[bytes]) -> dict[bytes, bytes]:
+        out = {}
+        for key in keys:
+            row = self.db.execute(
+                "SELECT vector FROM embedding_cache WHERE key=?", (key,)
+            ).fetchone()
+            if row:
+                out[key] = row[0]
+        return out
+
+    def cache_embeddings(
+        self, hits: list[bytes], new: dict[bytes, bytes], now: datetime, ttl: timedelta
+    ) -> None:
+        """Add `new` vectors, mark `hits` as used and drop those unused for `ttl`. Dropping comes
+        before adding, so the new rows reuse the freed pages and the file stops growing."""
+        used_at = int(now.timestamp())
+        with self.db:
+            self.db.executemany(
+                "UPDATE embedding_cache SET used_at=? WHERE key=?", [(used_at, k) for k in hits]
+            )
+            self.db.execute(
+                "DELETE FROM embedding_cache WHERE used_at < ?", (int((now - ttl).timestamp()),)
+            )
+            self.db.executemany(
+                "INSERT OR REPLACE INTO embedding_cache VALUES (?,?,?)",
+                [(k, used_at, v) for k, v in new.items()],
+            )
 
     # subscribers (LGPD: explicit opt-in, unsubscribe, export, erasure) ------
     def add_subscriber(

@@ -52,8 +52,10 @@ notícias e, com um provedor de IA, espera o modelo. Sem IA, algumas centenas de
 a 7 minutos em 2 vCPUs, e a mesma configuração pode variar pela metade de uma execução para outra,
 quase tudo na busca ([Primeiros passos](getting-started.md#como-funciona)). Meça em vez de chutar:
 todo relatório de execução começa com `took 12m 05s`, e o `herald runs` lista a duração de cada
-execução. Rode `HERALD_AI_PROVIDER=none herald --dry-run` (de graça) e uma execução de verdade,
-pegue a mais lenta, some uma margem (um terço, no mínimo cinco minutos) e comece esse tanto antes
+execução. Rode `HERALD_AI_PROVIDER=none herald --dry-run` (de graça) e depois uma execução de
+verdade, que reaproveita os embeddings da primeira e por isso mostra menos do que uma execução
+agendada leva. Pegue o tempo da primeira, some os tempos de `score` e `enrich` da de verdade, que
+estão no log, some uma margem (um terço, no mínimo cinco minutos) e comece esse tanto antes
 da hora em que você quer ler. Fique de olho no `took` do `data/cron.log` quando acrescentar categorias ou
 idiomas.
 

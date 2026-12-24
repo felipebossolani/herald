@@ -190,7 +190,7 @@ async def stage_select(
 ) -> list[Story]:
     started = _start("select", f"{len(stories):,} stories")
     stories = await dedupe(ctx, stories)
-    # embeddings are not persisted between MCP calls; diversity needs them
+    # an MCP call starts without the vectors of the previous stage; diversity needs them
     ctx.embed_items([m for s in stories for m in s.members], lambda i: f"{i.title}. {i.lede[:300]}")
     selected = select(ctx, stories)
     spectrum_stats(ctx, candidates or [m for s in stories for m in s.members], selected)

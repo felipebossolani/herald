@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import numpy as np
 
@@ -14,7 +15,9 @@ from ..http import Fetcher
 from ..models import RunStats
 from ..profiles import Profile
 from ..store import Store
-from ..text.embed import Embedder
+from ..text.embed import Embedder, cache_key, pack, unpack
+
+log = logging.getLogger(__name__)
 
 
 @dataclass
@@ -50,15 +53,34 @@ class RunContext:
     def enrichment_enabled(self) -> bool:
         return self.cfg.ai.enrichment.provider != "none"
 
+    def embed(self, texts: list[str]) -> np.ndarray:
+        """One vector per text, from the store's cache or the model. New vectors go through the
+        cache's encoding too, so a cold and a warm cache give the same numbers."""
+        if not texts:
+            return np.zeros((0, 1), dtype=np.float32)
+        keys = [cache_key(self.embedder, t) for t in texts]
+        by_key = dict(zip(keys, texts, strict=True))  # syndicated copies share their text
+        blobs = self.store.cached_embeddings(list(by_key))
+        hits = list(blobs)
+        missing = [k for k in by_key if k not in blobs]
+        log.info("embeddings: %d texts, %d cached", len(by_key), len(hits))
+        new = {}
+        if missing:
+            vectors = self.embedder.embed([by_key[k] for k in missing])
+            new = dict(zip(missing, pack(vectors), strict=True))
+        # An item can only come back while it is inside the window, so a vector unused for longer
+        # than that is dead weight
+        ttl = timedelta(hours=max(self.stats.window_hours, self.cfg.window_hours))
+        self.store.cache_embeddings(hits, new, self.now, ttl)
+        blobs |= new
+        return unpack([blobs[k] for k in keys])
+
     def embed_items(self, items: list, text_fn) -> None:
-        """Compute and cache embeddings for items not embedded yet."""
+        """Compute embeddings for items not embedded yet."""
         if self.embedder is None:
             return
         todo = [i for i in items if i.id not in self.vectors]
         if not todo:
             return
-        texts = [text_fn(i) for i in todo]
-        unique = list(dict.fromkeys(texts))  # syndicated copies share their text
-        by_text = dict(zip(unique, self.embedder.embed(unique), strict=True))
-        for item, text in zip(todo, texts, strict=True):
-            self.vectors[item.id] = by_text[text]
+        for item, vec in zip(todo, self.embed([text_fn(i) for i in todo]), strict=True):
+            self.vectors[item.id] = vec

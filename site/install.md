@@ -387,7 +387,9 @@ costs nothing. Its `embeddings: loading ... (N threads: <why>)` line says how ma
 the items. If the run takes longer than that and N is above the CPUs the machine
 really has (a VPS plan names them; on some LXC VPSes and in Docker inside a container, `nproc`
 shows the host's), set `"threads"` to that number in the `embeddings` block of `config.json`
-(https://herald.day/docs/configuration/#configuration-reference) and run it again:
+(https://herald.day/docs/configuration/#configuration-reference) and run it again. If the slow run
+had already finished, first delete `data/herald.db`, which holds nothing but that dry run at this
+point; otherwise the new run reuses its embeddings and its time says nothing about N:
 
 ```bash
 HERALD_AI_PROVIDER=none ./herald --dry-run
@@ -464,10 +466,10 @@ is `email` (its subscriber list lives in `data/`, which Actions doesn't keep).
 Start the run early enough to be done by the delivery time, from the slowest run you measured,
 not a guess: the longest `took` among the dry run in step 8 and the run in step 9, leaving out a
 run from before a `threads` change (`./herald runs` lists each run's duration). The same setup can vary by half from one run to the
-next, so never size it from the fastest. Add 10 minutes for the AI calls when that run had none
-(a dry run on `none`, or a run on `none` while the key is pending), unless the user wants no AI
-at all. Then add a third (at least 5 minutes) and move the start back to the quarter hour before
-it (:00, :15, :30 or :45), when cron calls. For example, a 12-minute run needs 17 minutes:
+next, so never size it from the fastest. Add 10 minutes for the AI calls,
+unless the user wants no AI at all: the run in step 9 reused the embeddings of step 8, so even
+with AI it took less than a scheduled run will. Then add a third (at least 5 minutes) and move the start back to the quarter hour before
+it (:00, :15, :30 or :45), when cron calls. For example, 12 minutes with no AI to add need 17:
 delivery 06:30, start 06:00. After a pending key is in, the first scheduled run with it shows the real time
 (`grep 'status=' data/cron.log | tail -n 1`); if its `took` passes the head start, start earlier.
 

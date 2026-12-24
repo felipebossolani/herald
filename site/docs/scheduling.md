@@ -49,7 +49,9 @@ an AI provider, waits for the model. With no AI, a few hundred sources take 4 to
 vCPUs, and the same setup can vary by half from one run to the next, mostly in the fetch
 ([Getting started](getting-started.md#how-it-works)). Measure it instead of guessing: every
 run report starts with `took 12m 05s`, and `herald runs` lists each run's duration. Run
-`HERALD_AI_PROVIDER=none herald --dry-run` (free) and one real run, take the slowest, add a
+`HERALD_AI_PROVIDER=none herald --dry-run` (free), then one real run, which reuses the embeddings of
+the first and so shows less than a scheduled run takes. Take the first one's time, add the real
+run's `score` and `enrich` times from the log, add a
 margin (a third, at least five minutes), and start that much before the time you want to read
 it. Keep an eye on `took` in `data/cron.log` as you add
 categories or languages.

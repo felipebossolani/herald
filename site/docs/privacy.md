@@ -110,9 +110,11 @@ Adding the address again with `--confirmed` makes it active (with a fresh token)
 | Bounced email records | 30 days, then deleted |
 | Active subscribers (email and bot) | while subscribed |
 | Published stories (no personal data) | `history.retention_days` (default 365) |
+| Embedding cache (a hash and a vector per news item, no text) | until unused for `window_hours` (default 24) |
 
 Pruning runs automatically at the end of every pipeline run, or manually with
-`herald subscribers prune`.
+`herald subscribers prune` (subscriber records only). The embedding cache is pruned when a run
+adds to it, dry runs included.
 
 ## Storage and sharing
 

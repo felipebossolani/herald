@@ -373,11 +373,16 @@ Adicionar o endereço de novo com <code>--confirmed</code> o deixa ativo (com um
 <td>Notícias publicadas (sem dados pessoais)</td>
 <td><code>history.retention_days</code> (padrão 365)</td>
 </tr>
+<tr>
+<td>Cache de embeddings (um hash e um vetor por notícia, sem o texto)</td>
+<td>até ficar <code>window_hours</code> sem uso (padrão 24)</td>
+</tr>
 </tbody>
 </table>
 </div>
 <p>A limpeza roda automaticamente no fim de cada execução do pipeline, ou manualmente com
-<code>herald subscribers prune</code>.</p>
+<code>herald subscribers prune</code> (só os registros de assinantes). O cache de embeddings é limpo quando
+uma execução acrescenta algo a ele, inclusive em dry runs.</p>
 <h2 id="armazenamento-e-compartilhamento"><a class="anchor" href="#armazenamento-e-compartilhamento">Armazenamento e compartilhamento</a></h2>
 <p>Os dados dos assinantes (email e bot) ficam num arquivo SQLite próprio, <code>&lt;data_dir&gt;/subscribers.db</code>,
 separado do histórico de notícias (<code>herald.db</code>), para que possam ficar fora de caches e de backups
