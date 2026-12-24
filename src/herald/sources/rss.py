@@ -1,15 +1,27 @@
-"""RSS/Atom feeds (any number of feed URLs per source)."""
+"""RSS/Atom feeds (any number of feed URLs per source).
+
+options:
+  feeds: extra feed URLs for the same source
+  timezone: for dates without an offset (default: UTC)
+  date_format: strptime format of a feed whose dates follow no standard, e.g. "%d.%m.%Y %H:%M"
+  url_date: for a feed without dates, a regex whose first group is the date in the item's link,
+    read with date_format
+  allow_undated: keep items without a date as if they came out now
+"""
 
 from __future__ import annotations
 
 import calendar
+import re
 from datetime import UTC, datetime, tzinfo
 from zoneinfo import ZoneInfo
 
 import feedparser
 
 from ..models import Item
-from .base import Source, clean_text, parse_date, register
+from .base import Source, clean_text, day_end, day_only, parse_date, register
+
+RAW_DATES = ("published", "updated", "dc_date")
 
 
 def entry_date(entry: dict, naive_tz: tzinfo = UTC) -> datetime | None:
@@ -19,10 +31,44 @@ def entry_date(entry: dict, naive_tz: tzinfo = UTC) -> datetime | None:
         st = entry.get(key)
         if st:
             return datetime.fromtimestamp(calendar.timegm(st), tz=UTC)
-    for key in ("published", "updated", "dc_date"):
+    for key in RAW_DATES:
         if entry.get(key):
             return parse_date(entry[key], naive_tz)
     return None
+
+
+def item_date(entry: dict, options: dict) -> datetime | None:
+    """`entry_date` with the source's date options. A date without a time of day stands for the
+    whole day (`day_end`)."""
+    tz = ZoneInfo(options["timezone"]) if options.get("timezone") else UTC
+    raw = next((entry[k] for k in RAW_DATES if entry.get(k)), "")
+    if pattern := options.get("url_date"):
+        m = re.search(pattern, item_link(entry) or "")
+        raw = m[1] if m else ""
+    if fmt := options.get("date_format"):
+        try:
+            # "24th Dec" -> "24 Dec": strptime has no ordinals
+            dt = datetime.strptime(re.sub(r"(\d)(?:st|nd|rd|th)\b", r"\1", raw.strip()), fmt)
+        except ValueError:
+            return None
+        dt = dt if dt.tzinfo else dt.replace(tzinfo=tz)
+    else:
+        dt = entry_date(entry, tz)
+    if dt is None:
+        return None
+    return day_end(dt) if raw and day_only(raw) else dt.astimezone(UTC)
+
+
+def item_link(entry: dict) -> str | None:
+    """The entry's link; the first one with an address when a later empty <link> hides it."""
+    return entry.get("link") or next(
+        (
+            ln["href"]
+            for ln in entry.get("links", [])
+            if ln.get("href") and ln.get("rel", "alternate") == "alternate"
+        ),
+        None,
+    )
 
 
 def parse_feed(content: bytes) -> feedparser.FeedParserDict:
@@ -49,14 +95,11 @@ class RSSSource(Source):
         feed = parse_feed(content)
         if feed.bozo and not feed.entries:
             raise ValueError(f"unparseable feed: {feed.get('bozo_exception')}")
-        naive_tz = (
-            ZoneInfo(self.spec.options["timezone"]) if self.spec.options.get("timezone") else UTC
-        )
         out = []
         for e in feed.entries:
-            link = e.get("link")
+            link = item_link(e)
             title = e.get("title")
-            published = entry_date(e, naive_tz)
+            published = item_date(e, self.spec.options)
             synthetic = False
             if published is None and self.spec.options.get("allow_undated"):
                 published, synthetic = datetime.now(UTC), True  # e.g. RSS 1.0 without dc:date

@@ -191,7 +191,7 @@ or with Docker inside a container), set <code>embeddings.threads</code> to the C
 (<a href="/docs/configuration/#configuration-reference">Configuration</a>). On a 1 GB machine, add swap, or set <code>embeddings.provider</code> to <code>none</code>:
 ranking by keywords alone takes under a minute and about 200 MB, but is less precise.</p>
 <pre><code>06:00  scheduler starts `herald`
-       fetch ~1,240 sources → normalize → drop already published → pre-filter (no LLM)
+       fetch ~1,220 sources → normalize → drop already published → pre-filter (no LLM)
        → cluster → score (cheap model) → select (thresholds, caps, diversity)
        → write (strong model, pt-BR + en in one call) → render Markdown
        → deliver (every enabled channel: Telegram, WhatsApp, email, Slack, ...)

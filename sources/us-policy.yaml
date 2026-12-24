@@ -28,8 +28,8 @@
   - us-economy-fed
   - us-markets
   official: true
-  checked_at: '2026-11-29'
-  last_item_at: '2026-11-24'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-09'
 - id: fred-api
   name: FRED API
   site: https://fred.stlouisfed.org
@@ -132,8 +132,8 @@
   - us-regulatory
   - global-fintech-crypto
   official: true
-  checked_at: '2026-11-29'
-  last_item_at: '2026-11-25'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-11'
 - id: occ-news
   name: OCC news
   site: https://occ.gov
@@ -151,8 +151,7 @@
 - id: fdic-news
   name: FDIC news
   site: https://fdic.gov
-  type: rss
-  feed_url: https://fdic.gov/rss.xml
+  type: html_list
   status: ok
   tier: 2
   paywall: false
@@ -160,8 +159,16 @@
   country: US
   route: us-regulatory
   official: true
-  checked_at: '2026-11-29'
-  last_item_at: '2026-11-16'
+  options:
+    list_url: https://www.fdic.gov/news/press-releases
+    item: div.glider-card:has(a[href^="/news/press-releases/"])
+    link: .glider-card-title a
+    title: .glider-card-title
+    date: .glider-card-subtitle
+    date_format: PRESS RELEASE / %B %d, %Y
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-11'
+  note: 4 items in 30 days
 - id: finra-news
   name: FINRA news
   site: https://finra.org

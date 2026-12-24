@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0" xml:base="https://www.interest.co.nz/">
+  <channel>
+    <title>Latest stories from interest.co.nz</title>
+    <link>https://www.interest.co.nz/</link>
+    <description/>
+    <language>en</language>
+    
+    <item>
+  <title>Ten clients are not a qualification</title>
+  <link>https://www.interest.co.nz/business/141612/dave-ananth-examines-why-inland-revenue-deferred-replacing-ten-client-rule-and</link>
+  
+  <pubDate>24th Dec 26, 12:12pm</pubDate>
+    <dc:creator>Dave Ananth</dc:creator>
+    <guid isPermaLink="false">/business/141612/dave-ananth-examines-why-inland-revenue-deferred-replacing-ten-client-rule-and</guid>
+    </item>
+<item>
+  <title>NZ report card 2026: how the country fared in 28 key global and domestic rankings</title>
+  <link>https://www.interest.co.nz/economy/141611/how-one-law-professor-assessed-28-measures-how-we-ranked-globally-what-do-you-think</link>
+  
+  <pubDate>24th Dec 26, 6:00am</pubDate>
+    <dc:creator>Guest</dc:creator>
+    <guid isPermaLink="false">/economy/141611/how-one-law-professor-assessed-28-measures-how-we-ranked-globally-what-do-you-think</guid>
+    </item>
+<item>
+  <title>‘No requirement the transaction benefit New Zealand’</title>
+  <link>https://www.interest.co.nz/business/141567/wealthy-brazilian-reportedly-disputing-tax-brazilian-authorities-places-460m-worth</link>
+  
+  <pubDate>23rd Dec 26, 11:00pm</pubDate>
+    <dc:creator>Gareth Vaughan</dc:creator>
+    <guid isPermaLink="false">/business/141567/wealthy-brazilian-reportedly-disputing-tax-brazilian-authorities-places-460m-worth</guid>
+    </item>
+
+  </channel>
+</rss>

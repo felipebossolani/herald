@@ -286,7 +286,9 @@ repetido. Um id que não está no catálogo para o comando com um erro que o nom
 <p>O validador faz três coisas:</p>
 <ul>
 <li>encontra o feed quando só o <code>site</code> está preenchido;</li>
-<li>confere se o feed está no ar e atualizado;</li>
+<li>confere se o feed está no ar e atualizado, e se dá para ler as datas dele (um feed sem elas fica
+<code>no_feed</code>, já que uma execução descartaria todos os itens, a não ser que a fonte defina
+<code>allow_undated</code>);</li>
 <li>grava o <code>status</code> (<code>ok</code>, <code>no_feed</code>, <code>dead</code>, <code>scrape_needed</code>, <code>blocked</code>, <code>unchecked</code>) e atualiza o
 <code>docs/sources-report.md</code>.</li>
 </ul>
@@ -350,8 +352,15 @@ funcionar.</p>
 <ul>
 <li><code>feeds</code>: URLs de feeds extras da mesma fonte;</li>
 <li><code>timezone</code>: para datas sem indicação de fuso;</li>
+<li><code>date_format</code>: o formato <code>strptime</code> de um feed cujas datas não seguem nenhum padrão, como
+<code>'%d.%m.%Y %H:%M:%S'</code>;</li>
+<li><code>url_date</code>: para feeds sem datas cujos links trazem uma: uma expressão regular cujo primeiro
+grupo é a data, lida com <code>date_format</code>;</li>
 <li><code>allow_undated</code>: para feeds cujos itens não têm data.</li>
 </ul>
+<p>Uma notícia datada só pelo dia (sem horário, ou 00:00), num feed ou numa página <code>html_list</code>, conta
+como publicada no fim daquele dia, ou agora se o dia ainda não acabou, então uma que saiu depois da
+sua execução diária ainda chega à seguinte.</p>
 <p><strong>Sites sem feed</strong> usam <code>html_list</code> com seletores CSS:</p>
 <pre><code class="language-yaml">  type: html_list
   options:
@@ -377,7 +386,9 @@ dividem uma única fila de requisições: elas saem uma por vez, com 6 segundos 
 checagem do robots.txt conta como uma requisição dessa fila, e um 429 espera o <code>Retry-After</code> antes
 de uma nova tentativa limitada. O GDELT também restringe alguns endereços (servidores movimentados
 ou compartilhados) abaixo desse limite; neles, as fontes <code>gdelt</code> continuam falhando com HTTP 429, e
-o <code>herald sources health</code> acaba apontando-as como mortas.</p>
+o <code>herald sources health</code> acaba apontando-as como mortas. Por isso <code>gdelt-br</code> e <code>gdelt-us</code> são tier
+3, desligadas por padrão; para testá-las no seu endereço, inclua-as em <code>sources.enable</code> no
+config.json: <code>&quot;enable&quot;: [&quot;gdelt-br&quot;, &quot;gdelt-us&quot;]</code>.</p>
 <h2 id="credenciais-de-api-opcionais"><a class="anchor" href="#credenciais-de-api-opcionais">Credenciais de API opcionais</a></h2>
 <div class="table-wrap" tabindex="0">
 <table>

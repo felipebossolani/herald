@@ -223,7 +223,7 @@
   site: https://www.gdeltproject.org
   type: gdelt
   status: ok
-  tier: 2
+  tier: 3
   lang: pt-BR
   country: BR
   route:
@@ -242,13 +242,13 @@
     max_records: 75
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
-  note: 75 items in 30 days
+  note: 'off by default since 2026-12-24: GDELT refused about 3 of 4 requests (HTTP 429) below its published limit'
 - id: gdelt-us
   name: GDELT (United States)
   site: https://www.gdeltproject.org
   type: gdelt
   status: ok
-  tier: 2
+  tier: 3
   lang: en
   country: US
   route:
@@ -265,4 +265,4 @@
     max_records: 75
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
-  note: 75 items in 30 days
+  note: 'off by default since 2026-12-24: GDELT refused about 3 of 4 requests (HTTP 429) below its published limit'

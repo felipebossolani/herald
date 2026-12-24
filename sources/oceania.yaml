@@ -477,8 +477,8 @@
   route:
   - oceania-politics
   spectrum: center
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-24'
 - id: rnz-business
   name: RNZ - Business
   site: https://www.rnz.co.nz/news/business
@@ -491,8 +491,8 @@
   country: NZ
   route:
   - oceania-economy
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-24'
 - id: nz-herald
   name: The New Zealand Herald
   site: https://www.nzherald.co.nz
@@ -609,8 +609,11 @@
   country: NZ
   route:
   - oceania-economy
-  checked_at: '2026-11-30'
-  note: feed has no dates
+  options:
+    date_format: '%d %b %y, %I:%M%p'
+    timezone: Pacific/Auckland
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-23'
 - id: businessdesk-nz
   name: BusinessDesk
   site: https://businessdesk.co.nz
@@ -680,8 +683,8 @@
   route:
   - oceania-politics
   spectrum: center
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-24'
 - id: abc-pacific
   name: ABC Pacific
   site: https://www.abc.net.au/pacific
@@ -1034,8 +1037,8 @@
   route:
   - oceania-politics
   official: true
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-03'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-01'
 - id: solomon-times
   name: Solomon Times
   site: https://www.solomontimes.com
@@ -1121,5 +1124,5 @@
   route:
   - oceania-politics
   spectrum: center
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-24'

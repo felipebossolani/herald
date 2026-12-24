@@ -266,8 +266,8 @@
     date: p.blog-detail-info-date
     date_format: '%B %d, %Y'
     summary: div.blog-detail-content-fragments p
-  checked_at: '2026-11-29'
-  last_item_at: '2026-11-29'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-24'
   note: 10 items in 30 days
 - id: abnormal-returns
   name: Abnormal Returns

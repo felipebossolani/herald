@@ -283,7 +283,8 @@ fetched.</p>
 <p>The validator does three things:</p>
 <ul>
 <li>finds the feed when only <code>site</code> is set;</li>
-<li>checks that the feed is alive and recent;</li>
+<li>checks that the feed is alive and recent, and that its dates can be read (a feed without them is
+<code>no_feed</code>, since a run would drop every item, unless the source sets <code>allow_undated</code>);</li>
 <li>writes the <code>status</code> (<code>ok</code>, <code>no_feed</code>, <code>dead</code>, <code>scrape_needed</code>, <code>blocked</code>, <code>unchecked</code>) and
 updates <code>docs/sources-report.md</code>.</li>
 </ul>
@@ -344,8 +345,15 @@ brings a source back once it works again.</p>
 <ul>
 <li><code>feeds</code>: extra feed URLs for the same source;</li>
 <li><code>timezone</code>: for dates without an offset;</li>
+<li><code>date_format</code>: the <code>strptime</code> format of a feed whose dates follow no standard, such as
+<code>'%d.%m.%Y %H:%M:%S'</code>;</li>
+<li><code>url_date</code>: for feeds without dates whose links carry one: a regular expression whose first
+group is the date, read with <code>date_format</code>;</li>
 <li><code>allow_undated</code>: for feeds without item dates.</li>
 </ul>
+<p>A story dated only by day (no time, or 00:00), in a feed or in an <code>html_list</code> page, counts as
+published at the end of that day, or now if the day is not over, so one posted after your daily run
+still reaches the next one.</p>
 <p><strong>Sites without a feed</strong> use <code>html_list</code> with CSS selectors:</p>
 <pre><code class="language-yaml">  type: html_list
   options:
@@ -370,7 +378,9 @@ and left alone.</p>
 request slot: requests go out one at a time, 6 seconds apart, the robots.txt check takes a turn of
 its own, and a 429 waits for its <code>Retry-After</code> before a bounded retry. GDELT also throttles some
 addresses (busy or shared servers) below that limit; there the <code>gdelt</code> sources keep failing with
-HTTP 429, and <code>herald sources health</code> eventually reports them dead.</p>
+HTTP 429, and <code>herald sources health</code> eventually reports them dead. That is why <code>gdelt-br</code> and
+<code>gdelt-us</code> are tier 3, off by default; to try them on your address, add them to <code>sources.enable</code>
+in config.json: <code>&quot;enable&quot;: [&quot;gdelt-br&quot;, &quot;gdelt-us&quot;]</code>.</p>
 <h2 id="optional-api-credentials"><a class="anchor" href="#optional-api-credentials">Optional API credentials</a></h2>
 <div class="table-wrap" tabindex="0">
 <table>

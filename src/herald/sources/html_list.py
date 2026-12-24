@@ -23,7 +23,7 @@ from zoneinfo import ZoneInfo
 from selectolax.lexbor import LexborHTMLParser
 
 from ..models import Item
-from .base import Source, clean_text, parse_date, register
+from .base import Source, clean_text, day_end, day_only, english_months, parse_date, register
 
 BRT = ZoneInfo("America/Sao_Paulo")
 
@@ -33,18 +33,23 @@ MONTH_FORMATS = ("%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%d %B %Y")
 
 def parse_any_date(text: str, fmt: str | None) -> datetime | None:
     """Parse with `fmt` (on the whole text, then on its numeric part), else ISO/RFC 822,
-    else English month-name formats such as "Nov 20, 2026". Naive values are BRT."""
+    else month-name formats such as "Nov 20, 2026" or "20 de novembro de 2026". Naive values
+    are BRT; a date without a time of day stands for the whole day (`day_end`)."""
     text = " ".join(text.split())
     candidates = [text]
     if m := re.search(r"\d[\d/.\-: hT]*\d", text):
         candidates.append(m.group(0).strip())
+    if (named := english_months(text)) != text:
+        candidates.append(named)
     for fmt_ in ([fmt] if fmt else []) + list(MONTH_FORMATS):
         for value in candidates:
             try:
-                return datetime.strptime(value, fmt_).replace(tzinfo=BRT).astimezone(UTC)
+                dt = datetime.strptime(value, fmt_).replace(tzinfo=BRT)
             except ValueError:
                 continue
-    return parse_date(text, BRT) if not fmt else None
+            return day_end(dt) if day_only(value) else dt.astimezone(UTC)
+    dt = parse_date(text, BRT) if not fmt else None
+    return day_end(dt) if dt and day_only(text) else dt
 
 
 @register

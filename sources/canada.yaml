@@ -202,8 +202,8 @@
   - ca-politics
   - ca-economy
   spectrum: center
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-24'
 - id: toronto-star-politics
   name: Toronto Star - Politics
   site: https://www.thestar.com/politics/
@@ -245,8 +245,8 @@
   country: CA
   route:
   - ca-politics
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-23'
 - id: policy-options
   name: Policy Options (IRPP)
   site: https://policyoptions.irpp.org/
@@ -339,7 +339,7 @@
   site: https://vancouversun.com/
   type: rss
   feed_url: https://vancouversun.com/feed
-  status: ok
+  status: no_feed
   tier: 2
   paywall: false
   lang: en
@@ -347,8 +347,8 @@
   route:
   - ca-politics
   - ca-economy
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  checked_at: '2026-12-24'
+  note: no RSS/Atom feed found
 - id: calgary-herald
   name: Calgary Herald
   site: https://calgaryherald.com/
@@ -384,15 +384,15 @@
   site: https://ottawacitizen.com/
   type: rss
   feed_url: https://ottawacitizen.com/feed
-  status: ok
+  status: no_feed
   tier: 2
   paywall: false
   lang: en
   country: CA
   route:
   - ca-politics
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  checked_at: '2026-12-24'
+  note: no RSS/Atom feed found
 - id: montreal-gazette
   name: Montreal Gazette
   site: https://montrealgazette.com/
@@ -579,8 +579,8 @@
   route:
   - ca-economy
   official: true
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-16'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-09'
 - id: bank-of-canada-publications
   name: Bank of Canada - Publications
   site: https://www.bankofcanada.ca/publications/
@@ -609,8 +609,8 @@
   route:
   - ca-economy
   official: true
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-16'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-09'
 - id: statcan-the-daily
   name: Statistics Canada - The Daily
   site: https://www150.statcan.gc.ca/n1/dai-quo/index-eng.htm

@@ -190,8 +190,8 @@
   - mea-geopolitics
   - mea-economy
   spectrum: center
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-24'
 - id: middle-east-eye
   name: Middle East Eye
   site: https://www.middleeasteye.net
@@ -578,7 +578,7 @@
   site: https://www.moneyweb.co.za
   type: rss
   feed_url: https://www.moneyweb.co.za/feed/
-  status: ok
+  status: blocked
   tier: 2
   paywall: false
   lang: en
@@ -586,8 +586,8 @@
   route:
   - mea-economy
   - mea-fintech
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  checked_at: '2026-12-24'
+  note: HTTP 403
 - id: techcentral
   name: TechCentral
   site: https://techcentral.co.za
@@ -745,8 +745,8 @@
   name: Business Daily Africa
   site: https://www.businessdailyafrica.com
   type: rss
-  feed_url: https://www.businessdailyafrica.com/service/rss/bd/1939132/feed.rss
-  status: ok
+  feed_url: https://www.businessdailyafrica.com/bd/rss.xml
+  status: dead
   tier: 2
   paywall: true
   lang: en
@@ -754,8 +754,8 @@
   route:
   - mea-economy
   - mea-fintech
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  checked_at: '2026-12-24'
+  note: HTTP 404, though the home page advertises this feed (it answered once on 2026-12-24)
 - id: capital-fm-business
   name: Capital FM (Kenya) - Business
   site: https://www.capitalfm.co.ke/business/

@@ -33,7 +33,7 @@
   name: CVM dados abertos (fatos relevantes, ENET/RAD)
   site: https://dados.cvm.gov.br
   type: cvm_filings
-  status: ok
+  status: dead
   tier: 1
   paywall: false
   lang: pt-BR
@@ -42,9 +42,11 @@
   - br-markets
   - br-regulatory
   official: true
-  checked_at: '2026-11-29'
+  pinned: true
+  checked_at: '2026-12-24'
   last_item_at: '2026-11-27'
-  note: 223 items in 30 days
+  note: 'CVM rebuilds the dataset once a week, on Sunday, with filings up to Friday: none is ever inside a daily run''s 24
+    hours'
 - id: cvm-audiencias-publicas
   name: CVM audiências públicas
   site: https://conteudo.cvm.gov.br
@@ -57,8 +59,8 @@
   country: BR
   route: br-regulatory
   official: true
-  checked_at: '2026-11-29'
-  last_item_at: '2026-11-09'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-07'
 - id: banco-central-noticias-e-notas
   name: Banco Central notícias e notas
   site: https://bcb.gov.br
@@ -193,8 +195,8 @@
     date: .least-content
     date_format: '%d/%m/%y'
     summary: p.resumo-oficio
-  checked_at: '2026-11-29'
-  last_item_at: '2026-11-26'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-24'
   note: 10 items in 30 days
 - id: anbima
   name: ANBIMA
@@ -375,7 +377,7 @@
   site: https://portal.stf.jus.br
   type: rss
   feed_url: https://noticias.stf.jus.br/feed/?post_type=postsnoticias
-  status: ok
+  status: blocked
   tier: 2
   paywall: false
   lang: pt-BR
@@ -384,8 +386,8 @@
   - br-politics
   - br-regulatory
   official: true
-  checked_at: '2026-11-29'
-  last_item_at: '2026-11-28'
+  checked_at: '2026-12-24'
+  note: HTTP 403
 - id: stj-noticias
   name: STJ notícias
   site: https://stj.jus.br

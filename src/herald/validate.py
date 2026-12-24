@@ -21,7 +21,7 @@ from selectolax.lexbor import LexborHTMLParser as HTMLParser
 from .catalog import SourceSpec
 from .http import Fetcher, RobotsDisallowed
 from .sources import SOURCES
-from .sources.rss import entry_date, parse_feed
+from .sources.rss import item_date, parse_feed
 
 log = logging.getLogger(__name__)
 
@@ -96,7 +96,7 @@ def in_scope(site: str | None, url: str) -> bool:
     return section in (u.path + "?" + u.query).lower()
 
 
-async def check_feed(fetcher: Fetcher, url: str, now: datetime) -> Check:
+async def check_feed(fetcher: Fetcher, url: str, now: datetime, options: dict) -> Check:
     try:
         resp = await fetcher.get(url, retries=1)
     except RobotsDisallowed:
@@ -111,10 +111,13 @@ async def check_feed(fetcher: Fetcher, url: str, now: datetime) -> Check:
     feed = parse_feed(resp.content)
     if not feed.entries:
         return Check("no_feed", url, note="not a feed or empty")
-    dates = [d for d in (entry_date(e) for e in feed.entries) if d]
+    dates = [d for d in (item_date(e, options) for e in feed.entries) if d]
     newest = max(dates) if dates else None
     if newest is None:
-        return Check("ok", url, note="feed has no dates")
+        if options.get("allow_undated"):
+            return Check("ok", url, note="feed has no dates")
+        # a run would drop every item: nothing tells today's stories from old ones
+        return Check("no_feed", url, note="feed has no readable dates")
     if newest < now - timedelta(days=FRESH_DAYS):
         return Check("dead", url, newest.date(), f"stale feed: newest item {newest.date()}")
     return Check("ok", url, newest.date())
@@ -125,7 +128,7 @@ async def resolve_rss(fetcher: Fetcher, spec: SourceSpec, now: datetime) -> Chec
     explicit = [spec.feed_url] if spec.feed_url else []
     explicit += spec.options.get("feed_candidates", [])
     for url in dict.fromkeys(explicit):
-        c = await check_feed(fetcher, url, now)
+        c = await check_feed(fetcher, url, now, spec.options)
         if c.status == "ok":
             return c
         tried.append(c)
@@ -146,13 +149,13 @@ async def resolve_rss(fetcher: Fetcher, spec: SourceSpec, now: datetime) -> Chec
     out_of_scope = [u for u in discovered if not in_scope(spec.site, u)]
     discovered = [u for u in discovered if in_scope(spec.site, u)]
     for url in discovered[:6]:
-        c = await check_feed(fetcher, url, now)
+        c = await check_feed(fetcher, url, now, spec.options)
         if c.status == "ok":
             return c
         tried.append(c)
     if spec.site and not site_note:
         for url in common_candidates(spec.site):
-            c = await check_feed(fetcher, url, now)
+            c = await check_feed(fetcher, url, now, spec.options)
             if c.status == "ok":
                 return c
             if (c.status == "dead" and c.last_item) or (
@@ -164,6 +167,9 @@ async def resolve_rss(fetcher: Fetcher, spec: SourceSpec, now: datetime) -> Chec
     if stale:
         best = max(stale, key=lambda c: c.last_item)
         return Check("dead", best.feed_url, best.last_item, best.note)
+    undated = next((c for c in tried if c.note == "feed has no readable dates"), None)
+    if undated:
+        return undated
     blocked = [c for c in tried if c.status == "blocked"]
     if blocked:
         return Check("blocked", blocked[0].feed_url, note=blocked[0].note)

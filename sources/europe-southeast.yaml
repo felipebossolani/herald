@@ -395,7 +395,7 @@
   site: https://www.financialmirror.com
   type: rss
   feed_url: https://www.financialmirror.com/feed/
-  status: ok
+  status: blocked
   tier: 2
   paywall: false
   lang: en
@@ -403,8 +403,8 @@
   route:
   - eu-economy
   - eu-markets
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-27'
+  checked_at: '2026-12-24'
+  note: HTTP 403
 - id: stockwatch-cy
   name: Stockwatch
   site: https://www.stockwatch.com.cy/en
@@ -694,7 +694,7 @@
   site: https://www.srbija.gov.rs
   type: rss
   feed_url: https://www.srbija.gov.rs/rss
-  status: ok
+  status: no_feed
   tier: 2
   paywall: false
   lang: sr
@@ -702,8 +702,8 @@
   route:
   - eu-politics
   official: true
-  checked_at: '2026-11-30'
-  note: feed has no dates
+  checked_at: '2026-12-24'
+  note: feed has no readable dates
 - id: klix
   name: Klix.ba
   site: https://www.klix.ba
@@ -834,8 +834,11 @@
   - eu-economy
   - eu-markets
   official: true
-  checked_at: '2026-11-30'
-  note: feed has no dates
+  options:
+    date_format: '%d.%m.%Y %H:%M:%S'
+    timezone: Europe/Sarajevo
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-23'
 - id: vijesti
   name: Vijesti
   site: https://www.vijesti.me
@@ -877,8 +880,10 @@
   country: ME
   route:
   - eu-politics
-  checked_at: '2026-11-30'
-  note: feed has no dates
+  options:
+    date_format: '%d.%m.%YT%H:%M:%S %z'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-26'
 - id: pobjeda
   name: Pobjeda
   site: https://www.pobjeda.me
@@ -1283,14 +1288,14 @@
   type: rss
   feed_url: https://ekonomiaonline.com/feed/
   status: ok
-  tier: 3
+  tier: 2
   paywall: false
   lang: sq
   country: XK
   route:
   - eu-economy
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-24'
 - id: central-bank-of-kosovo
   name: Central Bank of the Republic of Kosovo
   site: https://bqk-kos.org/?lang=en
@@ -1585,15 +1590,15 @@
   site: https://insajderi.org
   type: rss
   feed_url: https://insajderi.org/feed/
-  status: ok
+  status: blocked
   tier: 2
   paywall: false
   lang: sq
   country: XK
   route:
   - eu-politics
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  checked_at: '2026-12-24'
+  note: HTTP 403
 - id: indeksonline
   name: Indeksonline
   site: https://indeksonline.net

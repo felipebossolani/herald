@@ -1,8 +1,7 @@
 - id: agencia-fapesp
   name: Agência FAPESP
   site: https://agencia.fapesp.br
-  type: rss
-  feed_url: https://agencia.fapesp.br/rss/
+  type: html_list
   status: ok
   tier: 1
   paywall: false
@@ -11,8 +10,16 @@
   route:
   - science
   - health
-  checked_at: '2026-11-30'
-  note: feed has no dates
+  options:
+    list_url: https://agencia.fapesp.br/noticias
+    item: ul.newsList li
+    link: h4 a
+    title: h4
+    date: small.subtitle
+    summary: div.description
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-23'
+  note: 30 items in 30 days
 - id: folha-ciencia
   name: Folha de S.Paulo - Ciência
   site: https://www1.folha.uol.com.br/ciencia
@@ -297,8 +304,8 @@
   route:
   - health
   official: true
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-26'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-22'
 - id: stat-news
   name: STAT
   site: https://www.statnews.com

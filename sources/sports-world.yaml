@@ -391,15 +391,15 @@
   site: https://rpp.pe/futbol
   type: rss
   feed_url: https://rpp.pe/feed/futbol
-  status: ok
+  status: no_feed
   tier: 2
   paywall: false
   lang: es
   country: PE
   route:
   - latam-sports
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  checked_at: '2026-12-24'
+  note: no RSS/Atom feed found
 - id: infobae-peru-deportes
   name: Infobae Perú Deportes
   site: https://www.infobae.com/peru/deportes/
@@ -692,8 +692,8 @@
   country: CA
   route:
   - us-sports
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-24'
 - id: cbc-sports
   name: CBC Sports
   site: https://www.cbc.ca/sports
@@ -835,15 +835,17 @@
   site: https://3downnation.com
   type: rss
   feed_url: https://3downnation.com/feed/
-  status: ok
+  status: blocked
   tier: 2
   paywall: false
   lang: en
   country: CA
   route:
   - us-sports
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  pinned: true
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-24'
+  note: the server accepts some connections and refuses others (HTTP 403), every recent daily run among them
 - id: canadian-premier-league
   name: Canadian Premier League
   site: https://canpl.ca
@@ -875,20 +877,20 @@
   site: https://ottawacitizen.com/category/sports/
   type: rss
   feed_url: https://ottawacitizen.com/category/sports/feed
-  status: ok
+  status: no_feed
   tier: 2
   paywall: true
   lang: en
   country: CA
   route:
   - us-sports
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  checked_at: '2026-12-24'
+  note: no RSS/Atom feed found
 - id: toronto-sun-sports
   name: Toronto Sun Sports
   site: https://torontosun.com/category/sports/
   type: rss
-  feed_url: https://torontosun.com/category/sports/feed
+  feed_url: https://torontosun.com/category/sports/feed.xml
   status: ok
   tier: 2
   paywall: false
@@ -896,8 +898,8 @@
   country: CA
   route:
   - us-sports
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-24'
 - id: canada-soccer
   name: Canada Soccer
   site: https://canadasoccer.com
@@ -1142,8 +1144,8 @@
   country: NZ
   route:
   - oceania-sports
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-24'
 - id: stuff-sport
   name: Stuff Sport
   site: https://www.stuff.co.nz/sport
@@ -1156,8 +1158,8 @@
   country: NZ
   route:
   - oceania-sports
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-24'
 - id: nz-herald-sport
   name: NZ Herald Sport
   site: https://www.nzherald.co.nz/sport/
@@ -1361,8 +1363,12 @@
   country: FR
   route:
   - eu-sports
-  checked_at: '2026-11-30'
-  note: feed has no dates
+  options:
+    url_date: -(\d\d-\d\d-\d{4})-
+    date_format: '%d-%m-%Y'
+    timezone: Europe/Paris
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-24'
 - id: sporza
   name: Sporza
   site: https://sporza.be
@@ -2170,15 +2176,29 @@
   site: https://www.gazzetta.gr
   type: rss
   feed_url: https://www.gazzetta.gr/rss
-  status: ok
+  status: blocked
   tier: 1
   paywall: false
   lang: el
   country: GR
   route:
   - eu-sports
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  checked_at: '2026-12-24'
+  note: HTTP 403
+- id: novasports-gr
+  name: Novasports
+  site: https://www.novasports.gr
+  type: rss
+  feed_url: https://www.novasports.gr/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: el
+  country: GR
+  route:
+  - eu-sports
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-24'
 - id: sport24-gr
   name: Sport24
   site: https://www.sport24.gr

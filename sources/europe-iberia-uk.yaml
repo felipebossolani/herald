@@ -536,9 +536,9 @@
   note: 'site unreachable: ConnectTimeout'
 - id: ara-andorra
   name: Ara Andorra
-  site: https://www.ara.ad
+  site: https://andorraara.com
   type: rss
-  feed_url: https://www.ara.ad/rss/
+  feed_url: https://andorraara.com/feed/
   status: ok
   tier: 3
   paywall: false
@@ -547,8 +547,8 @@
   route:
   - eu-politics
   - eu-economy
-  checked_at: '2026-11-30'
-  note: feed has no dates
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-24'
 - id: govern-andorra
   name: Govern d'Andorra
   site: https://www.govern.ad
@@ -821,8 +821,8 @@
   route:
   - eu-politics
   spectrum: left
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-24'
 - id: spectator
   name: The Spectator
   site: https://www.spectator.co.uk
@@ -912,5 +912,8 @@
   - eu-regulatory
   - eu-markets
   official: true
-  checked_at: '2026-11-30'
-  note: feed has no dates
+  options:
+    date_format: '%A, %B %d, %Y - %H:%M'
+    timezone: Europe/London
+  checked_at: '2026-12-24'
+  last_item_at: '2026-12-23'
