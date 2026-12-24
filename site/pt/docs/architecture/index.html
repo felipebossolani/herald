@@ -714,7 +714,7 @@ do pré-filtro vira a nota), para smoke tests de custo zero.</li>
 │   │   ├── rss.py hackernews.py google_news.py community.py html_list.py
 │   │   └── official/              # bcb.py (Focus, SGS, Copom, normativos)
 │   │                              # brazil.py (IBGE, Câmara, Senado, CVM) us.py (SEC, FRED, FedReg, Congress)
-│   ├── calendar/                  # business days + providers.py (Copom, Focus, IBGE, FOMC, BLS, BEA, central banks, ONS, StatCan, INE Spain, CZSO, INE Portugal, earnings)
+│   ├── calendar/                  # business days + providers.py (Copom, Focus, IBGE, FOMC, BLS, BEA, central banks, ONS, StatCan, INE Spain, INE Portugal, earnings)
 │   ├── bot/                       # commands.py (platform-neutral core) telegram.py (long polling)
 │   └── notify/                    # registry + telegram.py email.py (SMTP, Resend) email_html.py chat.py (Slack, Discord) teams.py google_chat.py webhook.py whatsapp.py matrix.py push.py markup.py
 └── tests/                         # fixtures/&lt;group&gt;/... recorded or documented-format responses
@@ -1051,7 +1051,7 @@ FRED (o bls.gov bloqueia clientes automatizados), decisões de juros de outros b
 (configuradas por banco, com link para a página oficial de calendário de cada um; nenhum
 publica uma agenda legível por máquina), CPI, PIB, mercado de trabalho e vendas no varejo do
 Reino Unido pela API do calendário de divulgações do ONS, as mesmas divulgações principais da
-Statistics Canada (JSON de indicadores-chave), do INE da Espanha, do CZSO e do INE de Portugal
+Statistics Canada (JSON de indicadores-chave), do INE da Espanha e do INE de Portugal
 (feeds iCalendar oficiais, lidos por um pequeno parser embutido) e balanços de empresas a
 partir de entradas manuais configuradas (não existe API gratuita e confiável).
 Dado que falta é omitido, nunca adivinhado.</li>

@@ -13,6 +13,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
   day. This adds one call to the scoring model per run; if it fails, the briefing goes out as
   before.
 
+### Removed
+- The `czso` calendar (#199): every iCalendar address of the Czech Statistical Office answers 404,
+  and no other official one was found. A config that still lists `czso` keeps working.
+
 ## [0.4.1-beta] - 2026-12-03
 
 Patch beta from a full install on a shared production host: the webhook test works behind host

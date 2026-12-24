@@ -21,7 +21,6 @@ STATCAN_KEY_INDICATORS = (
     "https://www150.statcan.gc.ca/n1/dai-quo/ssi/homepage/schedule-key_indicators-eng.json"
 )
 INE_ES_ICS = "https://www.ine.es/dynt3/Calendario/en/calendario.ics"
-CZSO_ICS = "https://csu.gov.cz/pdi-ws/external/ics/ri"
 INE_PT_ICS = "https://www.ine.pt/ine/calendario_ics.jsp?lang=EN"
 
 MONTHS = {
@@ -537,36 +536,6 @@ class INESpain(_IcsReleases):
     def link(self, description: str) -> str:
         m = re.search(r"https://www\.ine\.es/\S+", description)
         return m.group(0) if m else self.CALENDAR_PAGE
-
-
-@register
-class CZSO(_IcsReleases):
-    """Czech release dates from the CZSO news-release iCalendar (official, keyless), titled
-    with the English names it carries: CPI (flash and final), GDP, employment and retail."""
-
-    name = "czso"
-    URL = CZSO_ICS
-    TZ = "Europe/Prague"
-    COUNTRY = "CZ"
-    LABEL = "CZSO"
-    CALENDAR_PAGE = "https://csu.gov.cz/kalendar-vsech-produktu-csu-v-ical"
-    PREFIXES = (
-        ("Consumer price indices", "cpi"),
-        ("Flash estimate of CPI", "cpi"),
-        ("GDP Preliminary Estimate", "gdp"),
-        ("GDP Resources and Uses", "gdp"),
-        ("Rates of employment", "jobs"),
-        ("Retail trade", "retail"),
-    )
-
-    def title(self, summary: str, description: str) -> str:
-        m = re.search(r"Name: (.+)", description)
-        return m.group(1).strip() if m else summary
-
-    def link(self, description: str) -> str:
-        # the English URL follows the English name; the Czech one comes first
-        urls = re.findall(r"URL: (https://csu\.gov\.cz/\S+)", description)
-        return urls[-1] if urls else self.CALENDAR_PAGE
 
 
 @register

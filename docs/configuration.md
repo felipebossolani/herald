@@ -151,7 +151,6 @@ retail sales.
 | `ons` | Office for National Statistics (UK) | [Release calendar API](https://api.beta.ons.gov.uk/v1/search/releases) (JSON) |
 | `statcan` | Statistics Canada | [Key indicators schedule](https://www.statcan.gc.ca/en/developers/schedule-key_indicators-eng-json) (JSON); times are The Daily's 08:30 Eastern |
 | `ine_es` | INE (Spain) | [Statistics availability calendar](https://www.ine.es/en/daco/daco41/calen_ics_en.htm) (iCalendar) |
-| `czso` | Czech Statistical Office | [News releases calendar](https://csu.gov.cz/kalendar-vsech-produktu-csu-v-ical) (iCalendar, English titles) |
 | `ine_pt` | INE (Portugal) | [Releases calendar](https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ics_feeds&xlang=EN) (iCalendar, English titles) |
 
 No provider exists yet for these offices: no official, keyless machine-readable release
@@ -165,6 +164,7 @@ calendar that robots.txt allows has been found for them:
   disallows;
 - GUS (Poland) and KSH (Hungary): HTML release calendars only (their news feeds are in the
   catalog);
+- CZSO (Czechia): the iCalendar links on its site answer 404 (checked on 2026-12-24);
 - INE Chile, DANE (Colombia), INEI (Peru): HTML calendars only (DANE's calendar RSS lists past
   events and is stale);
 - INS (Romania): its site's TLS certificate chain does not verify, so nothing can be fetched.
