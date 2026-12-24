@@ -215,7 +215,8 @@ selection time by a diversity check (§1.8).
 1. Drop clusters below the profile `threshold` (except `must_keep` with score ≥ 4).
 2. Sort by `score`, tie-break by outlet count then tier.
 3. **Merge same-story duplicates** (`pipeline/dedupe.py`): one call to the scoring model
-   lists the eligible headlines (up to 150) and returns groups that report the same event,
+   lists the eligible headlines (up to 150), each with an excerpt of up to 160 characters,
+   and returns groups that report the same event,
    across outlets and languages. Each group collapses into its top-scored story, which keeps
    every outlet as a member ("also in"). Embeddings alone cannot do this: on real runs the
    same story told in two languages scores cosine 0.63–0.70, while two different matches of
@@ -257,6 +258,15 @@ selection time by a diversity check (§1.8).
   members (best source first, then "also covered by").
 - Bounded concurrency (`enrich.concurrency`, default 4). Failure of one story
   drops that story only; it is listed in the run report.
+- **Second same-story check** (`recheck` in `pipeline/dedupe.py`): some duplicates only show in
+  the written entry, such as an opinion column whose original headline is a metaphor. One more
+  call to the scoring model reads each written headline and the first 240 characters of its
+  summary, in one language (English when it is an output language, else the first), and its
+  answer applies to every language. The best-ranked story of a group keeps its text and takes
+  over the other stories' outlets, in its sources and in the history, so a merged story does not
+  return the next day. Freed slots are not refilled: the briefing is one story shorter. Without
+  an AI provider, on an invalid reply, or on a reply that would merge more than a quarter of the
+  stories (and more than two), nothing changes. The report counts these merges as `merged_late`.
 
 ### 1.10 Render
 
@@ -846,7 +856,7 @@ class Brief(BaseModel):
 
 class RunStats(BaseModel):
     run_id: str; started_at: datetime; window_hours: int
-    funnel: dict[str, int]              # fetched, normalized, unseen, prefiltered, clusters, scored, selected, enriched
+    funnel: dict[str, int]              # fetched, normalized, unseen, prefiltered, clusters, scored, merged, selected, enriched, merged_late
     sources: list[SourceOutcome]        # per source: status, items, latency, error
     ai: dict[str, StageUsage]           # scoring / enrichment / cluster_confirm
     cost_usd: float | None
@@ -922,7 +932,9 @@ tokens, `L` languages.
 |---|---|---|---|
 | Pre-filter / cluster | 0 LLM | – | – |
 | Scoring | `⌈K/B⌉` (+ per-profile split) | `K·t_row + ⌈K/B⌉·P` | `K·t_score` |
+| Same-story merge | 1 | up to 150 headlines with excerpts | groups only |
 | Enrichment | `S` | `S·(P + t_ctx)` | `S·L·t_brief` |
+| Second same-story check | 1 | `S` headlines with excerpts | groups only |
 
 Typical daily run at full catalog (~300 sources):
 

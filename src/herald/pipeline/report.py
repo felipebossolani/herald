@@ -17,6 +17,7 @@ FUNNEL = [
     "merged",
     "selected",
     "enriched",
+    "merged_late",
 ]
 
 

@@ -24,7 +24,7 @@ from ..store import Store
 from ..text.embed import make_embedder
 from .cluster import centroid, cluster
 from .context import RunContext
-from .dedupe import dedupe
+from .dedupe import dedupe, recheck
 from .enrich import enrich
 from .fetch import fetch_all
 from .normalize import drop_seen, normalize
@@ -205,6 +205,7 @@ async def stage_enrich(ctx: RunContext, stories: list[Story]) -> list[Brief]:
     _end("enrich", started, f"{len(briefs):,} briefs")
     order = {s.id: n for n, s in enumerate(stories)}
     briefs.sort(key=lambda b: order.get(b.story_id, 0))
+    briefs = await recheck(ctx, stories, briefs)
     _save(ctx, "briefs", briefs)
     return briefs
 

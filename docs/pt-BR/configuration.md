@@ -64,7 +64,9 @@ segue. Com `digest.max_items: "auto"` (o padrão) você recebe duas vagas por ca
 e 50: 50 com as 40 categorias, 20 com cinco. Ponha um número no lugar para fixar o tamanho. As vagas
 são preenchidas nesta ordem:
 1. A mesma notícia vinda de vários veículos, mesmo em idiomas diferentes, vira uma entrada só, que
-   lista todos os veículos. O modelo de nota toma essa decisão uma vez por execução.
+   lista todos os veículos. O modelo de nota decide isso uma vez antes de as vagas serem
+   preenchidas e mais uma vez sobre os textos redigidos; uma fusão nesse ponto deixa o briefing
+   com uma notícia a menos.
 2. Cada categoria que você segue ganha `digest.min_per_category` vagas (padrão 1), se tiver uma
    notícia acima da sua nota de corte.
 3. As vagas restantes vão para as maiores notas, até o `max_items` de cada categoria.

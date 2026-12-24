@@ -216,7 +216,8 @@ uma checagem de diversidade (§1.8).
 1. Descarta os grupos abaixo do `threshold` do perfil (exceto `must_keep` com nota ≥ 4).
 2. Ordena por `score`, com desempate pelo número de veículos e depois pelo tier.
 3. **Funde as duplicatas da mesma notícia** (`pipeline/dedupe.py`): uma chamada ao modelo de nota
-   lista as manchetes elegíveis (até 150) e devolve os grupos que reportam o mesmo evento, entre
+   lista as manchetes elegíveis (até 150), cada uma com um trecho de até 160 caracteres, e
+   devolve os grupos que reportam o mesmo evento, entre
    veículos e idiomas. Cada grupo se reduz à sua notícia de nota mais alta, que guarda todos os
    veículos como membros ("também em"). Só os embeddings não dão conta disso: em execuções
    reais, a mesma notícia contada em dois idiomas fica com cosseno de 0,63–0,70, enquanto dois
@@ -261,6 +262,15 @@ uma checagem de diversidade (§1.8).
   (a melhor fonte primeiro, depois "também em").
 - Concorrência limitada (`enrich.concurrency`, padrão 4). A falha de uma notícia derruba só
   aquela notícia, que aparece no relatório da execução.
+- **Segunda checagem de mesma notícia** (`recheck` em `pipeline/dedupe.py`): algumas duplicatas só
+  aparecem no texto redigido, como uma coluna de opinião cuja manchete original é uma metáfora.
+  Mais uma chamada ao modelo de nota lê cada manchete redigida e os primeiros 240 caracteres do
+  resumo, em um idioma (inglês, se for idioma de saída; senão, o primeiro), e a resposta vale para
+  todos os idiomas. A notícia mais bem colocada do grupo mantém o seu texto e assume os veículos
+  das outras, nas fontes e no histórico, então a notícia fundida não volta no dia seguinte. As
+  vagas liberadas não são preenchidas: o briefing fica com uma notícia a menos. Sem provedor de
+  IA, com uma resposta inválida ou com uma resposta que fundiria mais de um quarto das notícias (e
+  mais de duas), nada muda. O relatório conta essas fusões como `merged_late`.
 
 ### 1.10 Renderização
 
@@ -866,7 +876,7 @@ class Brief(BaseModel):
 
 class RunStats(BaseModel):
     run_id: str; started_at: datetime; window_hours: int
-    funnel: dict[str, int]              # fetched, normalized, unseen, prefiltered, clusters, scored, selected, enriched
+    funnel: dict[str, int]              # fetched, normalized, unseen, prefiltered, clusters, scored, merged, selected, enriched, merged_late
     sources: list[SourceOutcome]        # per source: status, items, latency, error
     ai: dict[str, StageUsage]           # scoring / enrichment / cluster_confirm
     cost_usd: float | None
@@ -943,7 +953,9 @@ perfil, `L` idiomas.
 |---|---|---|---|
 | Pré-filtro / agrupamento | 0 LLM | – | – |
 | Nota | `⌈K/B⌉` (+ divisão por perfil) | `K·t_row + ⌈K/B⌉·P` | `K·t_score` |
+| Fusão da mesma notícia | 1 | até 150 manchetes com trechos | só os grupos |
 | Redação | `S` | `S·(P + t_ctx)` | `S·L·t_brief` |
+| Segunda checagem de mesma notícia | 1 | `S` manchetes com trechos | só os grupos |
 
 Execução diária típica com o catálogo completo (~300 fontes):
 
