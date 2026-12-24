@@ -5,6 +5,14 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- The same event no longer appears twice when only the written headlines show it (#198), such as a
+  rate decision and an opinion column about it under a metaphor. The same-story merge now reads a
+  short excerpt next to each headline, and a second check compares the written entries, once for
+  all languages. The kept story lists every outlet, and the merged one does not return the next
+  day. This adds one call to the scoring model per run; if it fails, the briefing goes out as
+  before.
+
 ## [0.4.1-beta] - 2026-12-03
 
 Patch beta from a full install on a shared production host: the webhook test works behind host

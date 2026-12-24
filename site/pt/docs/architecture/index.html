@@ -416,7 +416,8 @@ selecionadas.</li>
 <li>Descarta os grupos abaixo do <code>threshold</code> do perfil (exceto <code>must_keep</code> com nota ≥ 4).</li>
 <li>Ordena por <code>score</code>, com desempate pelo número de veículos e depois pelo tier.</li>
 <li><strong>Funde as duplicatas da mesma notícia</strong> (<code>pipeline/dedupe.py</code>): uma chamada ao modelo de nota
-lista as manchetes elegíveis (até 150) e devolve os grupos que reportam o mesmo evento, entre
+lista as manchetes elegíveis (até 150), cada uma com um trecho de até 160 caracteres, e
+devolve os grupos que reportam o mesmo evento, entre
 veículos e idiomas. Cada grupo se reduz à sua notícia de nota mais alta, que guarda todos os
 veículos como membros (&quot;também em&quot;). Só os embeddings não dão conta disso: em execuções
 reais, a mesma notícia contada em dois idiomas fica com cosseno de 0,63–0,70, enquanto dois
@@ -469,6 +470,17 @@ da fonte tratado como dado não confiável.</p>
 <li>
 <p>Concorrência limitada (<code>enrich.concurrency</code>, padrão 4). A falha de uma notícia derruba só
 aquela notícia, que aparece no relatório da execução.</p>
+</li>
+<li>
+<p><strong>Segunda checagem de mesma notícia</strong> (<code>recheck</code> em <code>pipeline/dedupe.py</code>): algumas duplicatas só
+aparecem no texto redigido, como uma coluna de opinião cuja manchete original é uma metáfora.
+Mais uma chamada ao modelo de nota lê cada manchete redigida e os primeiros 240 caracteres do
+resumo, em um idioma (inglês, se for idioma de saída; senão, o primeiro), e a resposta vale para
+todos os idiomas. A notícia mais bem colocada do grupo mantém o seu texto e assume os veículos
+das outras, nas fontes e no histórico, então a notícia fundida não volta no dia seguinte. As
+vagas liberadas não são preenchidas: o briefing fica com uma notícia a menos. Sem provedor de
+IA, com uma resposta inválida ou com uma resposta que fundiria mais de um quarto das notícias (e
+mais de duas), nada muda. O relatório conta essas fusões como <code>merged_late</code>.</p>
 </li>
 </ul>
 <h3 id="110-renderização"><a class="anchor" href="#110-renderização">1.10 Renderização</a></h3>
@@ -1084,7 +1096,7 @@ class Brief(BaseModel):
 
 class RunStats(BaseModel):
     run_id: str; started_at: datetime; window_hours: int
-    funnel: dict[str, int]              # fetched, normalized, unseen, prefiltered, clusters, scored, selected, enriched
+    funnel: dict[str, int]              # fetched, normalized, unseen, prefiltered, clusters, scored, merged, selected, enriched, merged_late
     sources: list[SourceOutcome]        # per source: status, items, latency, error
     ai: dict[str, StageUsage]           # scoring / enrichment / cluster_confirm
     cost_usd: float | None
@@ -1224,10 +1236,22 @@ perfil, <code>L</code> idiomas.</p>
 <td><code>K·t_score</code></td>
 </tr>
 <tr>
+<td>Fusão da mesma notícia</td>
+<td>1</td>
+<td>até 150 manchetes com trechos</td>
+<td>só os grupos</td>
+</tr>
+<tr>
 <td>Redação</td>
 <td><code>S</code></td>
 <td><code>S·(P + t_ctx)</code></td>
 <td><code>S·L·t_brief</code></td>
+</tr>
+<tr>
+<td>Segunda checagem de mesma notícia</td>
+<td>1</td>
+<td><code>S</code> manchetes com trechos</td>
+<td>só os grupos</td>
 </tr>
 </tbody>
 </table>

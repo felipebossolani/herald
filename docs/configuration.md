@@ -63,7 +63,9 @@ follow. With `digest.max_items: "auto"` (the default) you get two slots per cate
 and 50: 50 with all 40 categories, 20 with five. Set a number instead to fix the size. Slots are
 filled in this order:
 1. The same story from several outlets, even in different languages, is merged into one entry
-   that lists every outlet. The scoring model makes this call once per run.
+   that lists every outlet. The scoring model decides this once before the slots are filled
+   and once more on the written entries; a merge at that point leaves the briefing one story
+   shorter.
 2. Every category you follow gets `digest.min_per_category` slots (default 1), if it has a story
    above its threshold.
 3. The remaining slots go to the highest scores, up to each category's `max_items`.

@@ -1,0 +1,73 @@
+{
+  "_note": "Economia Brasil, briefing of 2026-12-10 (#198). The pt-BR entries are the published ones, shortened. The original headlines are rebuilt from the article URLs and the English entries are translations, both written for this fixture; the column's feed excerpt was not kept, so it is empty.",
+  "stories": [
+    {
+      "source": "correio-do-estado",
+      "outlet": "Correio do Estado",
+      "url": "https://correiodoestado.com.br/economia/2026/12/09/bc-copom-mantem-selic-em-1375-ao-ano-como-esperado-pelo-mercado.html",
+      "score": 9,
+      "title": "BC: Copom mantém Selic em 13,75% ao ano, como esperado pelo mercado",
+      "text": {
+        "pt-BR": {
+          "headline": "Copom mantém Selic em 13,75% ao ano pela segunda reunião seguida, em decisão unânime",
+          "summary": "O Comitê de Política Monetária (Copom) do Banco Central manteve a Selic em 13,75% ao ano nesta quarta-feira (9), pela segunda reunião consecutiva, em decisão unânime e em linha com a expectativa do mercado."
+        },
+        "en": {
+          "headline": "Copom holds Selic at 13.75% for a second straight meeting in a unanimous decision",
+          "summary": "The Central Bank's Monetary Policy Committee (Copom) held the Selic at 13.75% a year on Wednesday (9), for a second straight meeting, in a unanimous decision in line with market expectations."
+        }
+      }
+    },
+    {
+      "source": "agencia-brasil",
+      "outlet": "Agência Brasil - Economia",
+      "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/poupanca-tem-maior-retirada-em-novembro-desde-1995",
+      "score": 8,
+      "title": "Poupança tem maior retirada em novembro desde 1995",
+      "text": {
+        "pt-BR": {
+          "headline": "Poupança tem saque líquido de R$ 14,74 bi em novembro, o maior para o mês desde 1995",
+          "summary": "A poupança teve retirada líquida de R$ 14,74 bilhões em novembro, segundo o Banco Central."
+        },
+        "en": {
+          "headline": "Savings accounts lose a net R$14.74 bn in November, the most for the month since 1995",
+          "summary": "Savings accounts had net withdrawals of R$14.74 billion in November, according to the Central Bank."
+        }
+      }
+    },
+    {
+      "source": "folha-mercado",
+      "outlet": "Folha Mercado",
+      "url": "https://www1.folha.uol.com.br/colunas/solange-srour/2026/12/o-custo-crescente-de-adiar-o-ajuste.shtml",
+      "score": 7.5,
+      "title": "O custo crescente de adiar o ajuste",
+      "text": {
+        "pt-BR": {
+          "headline": "Solange Srour, na Folha, defende âncora fiscal crível para abrir espaço a cortes da Selic",
+          "summary": "Em coluna na Folha, Solange Srour afirma que o PIB do terceiro trimestre pode ser prenúncio de uma desaceleração mais intensa, com consumo e investimento em queda."
+        },
+        "en": {
+          "headline": "Solange Srour, in Folha, argues for a credible fiscal anchor to make room for Selic cuts",
+          "summary": "In a Folha column, Solange Srour says third-quarter GDP may foreshadow a sharper slowdown, with consumption and investment falling."
+        }
+      }
+    },
+    {
+      "source": "estadao-economia",
+      "outlet": "Estadão Economia",
+      "url": "https://www.estadao.com.br/economia/celso-ming/criticar-juros-exorbitantes-e-reclamar-da-quimioterapia-e-nao-do-cancer/",
+      "score": 7,
+      "title": "Criticar juros exorbitantes é reclamar da quimioterapia e não do câncer",
+      "text": {
+        "pt-BR": {
+          "headline": "Copom mantém Selic em 13,75% ao ano e não indica corte na reunião de 27 de janeiro",
+          "summary": "O Copom manteve a Selic em 13,75% ao ano na quarta-feira (9) e não deu garantia de que voltará a reduzir os juros na reunião de 27 de janeiro."
+        },
+        "en": {
+          "headline": "Copom holds Selic at 13.75% and signals no cut at its January 27 meeting",
+          "summary": "Copom held the Selic at 13.75% a year on Wednesday (9) and gave no assurance that it will resume cutting rates at the January 27 meeting."
+        }
+      }
+    }
+  ]
+}

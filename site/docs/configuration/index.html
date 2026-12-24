@@ -258,7 +258,9 @@ and 50: 50 with all 40 categories, 20 with five. Set a number instead to fix the
 filled in this order:</p>
 <ol>
 <li>The same story from several outlets, even in different languages, is merged into one entry
-that lists every outlet. The scoring model makes this call once per run.</li>
+that lists every outlet. The scoring model decides this once before the slots are filled
+and once more on the written entries; a merge at that point leaves the briefing one story
+shorter.</li>
 <li>Every category you follow gets <code>digest.min_per_category</code> slots (default 1), if it has a story
 above its threshold.</li>
 <li>The remaining slots go to the highest scores, up to each category's <code>max_items</code>.</li>
