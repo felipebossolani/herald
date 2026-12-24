@@ -1,5 +1,5 @@
 """Central-bank and statistics-office calendar providers against config and recorded
-responses (ONS, StatCan, INE Spain, CZSO, INE Portugal)."""
+responses (ONS, StatCan, INE Spain, INE Portugal)."""
 
 import json
 from datetime import date, timedelta
@@ -11,7 +11,6 @@ import pytest
 from herald.calendar import upcoming_events
 from herald.calendar.providers import (
     CENTRAL_BANKS,
-    CZSO,
     ONS,
     CentralBanks,
     INEPortugal,
@@ -183,22 +182,6 @@ def test_Should_KeepHeadlineReleases_When_ParsingIneSpainIcs(ctx):
     assert all(e.source_url.startswith("https://www.ine.es/") for e in events)
 
 
-def test_Should_UseEnglishNamesAndLinks_When_ParsingCzsoIcs(ctx):
-    events = CZSO(ctx).parse(fixture_text("czso_news_releases.ics"))
-    by_title = {e.title: e for e in events}
-    assert {e.kind for e in events} == {"cpi", "gdp", "jobs", "retail"}
-    cpi = by_title["CZSO: Consumer price indices - inflation - November 2026"]
-    assert (cpi.date, cpi.time, cpi.tz, cpi.country) == (
-        date(2026, 12, 10),
-        "09:00",
-        "Europe/Prague",
-        "CZ",
-    )
-    assert cpi.source_url.startswith("https://csu.gov.cz/rychle-informace/consumer-price")
-    assert any(t.startswith("CZSO: Rates of employment, unemployment") for t in by_title)
-    assert not any("Industry" in t or "Producer price" in t for t in by_title)
-
-
 def test_Should_KeepHeadlineReleases_When_ParsingInePortugalIcs(ctx):
     events = INEPortugal(ctx).parse(fixture_text("ine_pt_calendar.ics"))
     got = [(e.date, e.time, e.kind, e.title) for e in events]
@@ -248,7 +231,6 @@ def test_Should_ConvertToOfficeTime_When_IcsStartIsUtcOrAllDay(ctx):
     [
         ("statcan", "www150.statcan.gc.ca", "statcan_key_indicators.json"),
         ("ine_es", "www.ine.es", "ine_es_calendar.ics"),
-        ("czso", "csu.gov.cz", "czso_news_releases.ics"),
         ("ine_pt", "www.ine.pt", "ine_pt_calendar.ics"),
     ],
 )

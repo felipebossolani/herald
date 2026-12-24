@@ -155,7 +155,6 @@ consumidor, PIB, mercado de trabalho e vendas no varejo.
 | `ons` | Office for National Statistics (Reino Unido) | [Release calendar API](https://api.beta.ons.gov.uk/v1/search/releases) (JSON) |
 | `statcan` | Statistics Canada | [Key indicators schedule](https://www.statcan.gc.ca/en/developers/schedule-key_indicators-eng-json) (JSON); os horários são os das 08:30 (hora do leste) do The Daily |
 | `ine_es` | INE (Espanha) | [Statistics availability calendar](https://www.ine.es/en/daco/daco41/calen_ics_en.htm) (iCalendar) |
-| `czso` | Instituto Tcheco de Estatística | [News releases calendar](https://csu.gov.cz/kalendar-vsech-produktu-csu-v-ical) (iCalendar, títulos em inglês) |
 | `ine_pt` | INE (Portugal) | [Releases calendar](https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ics_feeds&xlang=EN) (iCalendar, títulos em inglês) |
 
 Ainda não há provedor para estes institutos, porque não se encontrou para eles nenhum calendário de
@@ -169,6 +168,7 @@ divulgações oficial, legível por máquina, sem chave e permitido pelo robots.
   bloqueia;
 - GUS (Polônia) e KSH (Hungria): só calendários de divulgações em HTML (os feeds de notícias deles
   estão no catálogo);
+- CZSO (Tchéquia): os links de iCalendar do site dele respondem 404 (conferido em 2026-12-24);
 - INE Chile, DANE (Colômbia), INEI (Peru): só calendários em HTML (o RSS do calendário do DANE
   lista eventos passados e está desatualizado);
 - INS (Romênia): a cadeia de certificados TLS do site não passa na verificação, então nada pode
