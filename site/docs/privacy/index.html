@@ -369,11 +369,16 @@ Adding the address again with <code>--confirmed</code> makes it active (with a f
 <td>Published stories (no personal data)</td>
 <td><code>history.retention_days</code> (default 365)</td>
 </tr>
+<tr>
+<td>Embedding cache (a hash and a vector per news item, no text)</td>
+<td>until unused for <code>window_hours</code> (default 24)</td>
+</tr>
 </tbody>
 </table>
 </div>
 <p>Pruning runs automatically at the end of every pipeline run, or manually with
-<code>herald subscribers prune</code>.</p>
+<code>herald subscribers prune</code> (subscriber records only). The embedding cache is pruned when a run
+adds to it, dry runs included.</p>
 <h2 id="storage-and-sharing"><a class="anchor" href="#storage-and-sharing">Storage and sharing</a></h2>
 <p>Subscriber data (email and bot) lives in its own SQLite file, <code>&lt;data_dir&gt;/subscribers.db</code>, separate from the
 story history (<code>herald.db</code>), so it can be excluded from caches and shared backups. The bundled

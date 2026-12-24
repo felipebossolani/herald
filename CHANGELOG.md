@@ -8,6 +8,13 @@ and the project uses [Semantic Versioning](https://semver.org/).
 ### Added
 - RSS options `date_format`, for a feed whose dates follow no standard, and `url_date`, for a feed
   without dates whose links carry one (#199).
+- Embeddings are cached in `herald.db` for the length of the window, so a run soon after another
+  embeds only what is new (#186): the real run after a dry run, a retry, editions a few hours
+  apart. With 23,500 texts on 2 CPUs and no AI, everything after the fetch takes 35 seconds
+  instead of 8 to 9 minutes when all of them are cached, with identical results. A daily run with a
+  24-hour window gains little, since its items are new (about 7% repeat from one day to the next).
+  The cache adds up to 55 MB for 27,000 items a day. An existing database gets the new table when
+  it is opened.
 
 ### Changed
 - `gdelt-br` and `gdelt-us` are tier 3, off by default (#199): GDELT refused about three of every

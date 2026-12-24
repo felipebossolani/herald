@@ -163,12 +163,14 @@ def test_Should_HideHfTokenHint_But_KeepOtherHubWarnings(fake_model, caplog):
 
 def test_Should_EmbedSharedTextOnce_When_OutletsSyndicateACopy(ctx):
     class Counting:
+        cache_id = "counting"
+
         def __init__(self) -> None:
             self.texts: list[str] = []
 
         def embed(self, texts: list[str]) -> np.ndarray:
             self.texts += texts
-            return np.array([vector(t) for t in texts])
+            return embed._normalize(np.array([vector(t) for t in texts]))
 
     ctx.embedder = Counting()
     wire = [make_item("Copom mantém Selic", source=s) for s in ("g1", "uol", "estadao")]
@@ -178,4 +180,6 @@ def test_Should_EmbedSharedTextOnce_When_OutletsSyndicateACopy(ctx):
 
     assert sorted(ctx.embedder.texts) == ["Apple anuncia chip", "Copom mantém Selic"]
     assert len(ctx.vectors) == 4
-    assert all(np.array_equal(ctx.vectors[i.id], vector(i.title)) for i in [*wire, other])
+    for i in [*wire, other]:
+        expected = embed._normalize(np.array([vector(i.title)]))[0]
+        np.testing.assert_allclose(ctx.vectors[i.id], expected, atol=1e-3)

@@ -160,6 +160,14 @@ how many and why. Texts go in batches of 8 of similar length, and a text
 shared by several items is embedded once. About 40 items a second on 2 vCPUs, ~0.8 GB peak
 memory (the tokenizer and the model take ~650 MB of it).
 
+Vectors are kept in `embedding_cache` (section 6.1), so runs whose windows overlap embed a text
+once: a dry run and the real run after it, a retry after a failure, editions a few hours apart, MCP
+stage calls. A daily run with the default 24-hour window gains little, because its items are new:
+in a week of production runs about 7% of the texts had been embedded the day before. The key
+is a hash of the exact text and everything else that decides the vector (provider, model, endpoint
+or fastembed release). New vectors go through the stored half-precision form too, so a cold
+and a warm cache give the same numbers. Dry runs use and fill the cache.
+
 ### 1.6 Cluster
 
 1. **Exact**: same canonical URL (already merged).
@@ -430,7 +438,8 @@ a failed ping only logs a warning.
   any items. The run report adds a `health` line naming dead sources; `--apply` marks them
   `dead` in the catalog (pinned entries kept).
 - `--dry-run`: runs fetch → render, writes files, **no delivery and no history
-  write**. Its briefing goes to `<date>.<lang>.dry-run.md`, so it never overwrites the one a real
+  write** (it does keep its stage snapshots and fill the score and embedding caches).
+  Its briefing goes to `<date>.<lang>.dry-run.md`, so it never overwrites the one a real
   run delivered that day, and the bot, the MCP server and `notify preview` ignore it. Combined with `scoring.provider = "none"` it skips all LLM calls
   (pre-filter relevance becomes the score) for zero-cost smoke tests.
 
@@ -874,6 +883,7 @@ published(story_id TEXT, run_id, date, profile, url, canonical_url,
 published_fts USING fts5(headlines, summaries)  -- all languages of a row, same rowid
 score_cache(item_id, profile, prompt_hash, score, reason, created_at,
             PRIMARY KEY(item_id, profile, prompt_hash))
+embedding_cache(key BLOB PK, used_at, vector BLOB)   -- hash of model + text, float16 vector
 subscribers(email PK, status, language, created_at, consent_at, consent_source, token,
             unsubscribed_at, bounced_at)   -- status: pending | active | unsubscribed | bounced
 ```
@@ -884,8 +894,13 @@ transaction: the text moves into `texts_json` under `pt-BR` and `en`, and the in
 so old stories stay searchable.
 
 Retention: `published` kept `history.retention_days`; `run_stages` kept 7
-days; `score_cache` 3 days; pending subscribers 7 days, unsubscribed and bounced records 30 days
-(`docs/privacy.md`). Pruned at the end of each run.
+days; `score_cache` 3 days; `embedding_cache` rows until no run has used them for
+`window_hours` (an item cannot come back later than that; pruned whenever vectors are added, dry
+runs included); pending subscribers 7 days, unsubscribed and bounced records 30 days
+(`docs/privacy.md`). The rest is pruned at the end of each run.
+
+A cached vector takes about 1 KB with the default model. The cache holds one to two windows of
+items, so 27,000 items a day come to at most 55 MB, and freed space is reused.
 
 ---
 

@@ -114,9 +114,11 @@ No bot, `/privacy` resume esta página. A eliminação apaga o registro inteiro 
 | Registros de email devolvidos | 30 dias; depois, apagados |
 | Assinantes ativos (email e bot) | enquanto durar a inscrição |
 | Notícias publicadas (sem dados pessoais) | `history.retention_days` (padrão 365) |
+| Cache de embeddings (um hash e um vetor por notícia, sem o texto) | até ficar `window_hours` sem uso (padrão 24) |
 
 A limpeza roda automaticamente no fim de cada execução do pipeline, ou manualmente com
-`herald subscribers prune`.
+`herald subscribers prune` (só os registros de assinantes). O cache de embeddings é limpo quando
+uma execução acrescenta algo a ele, inclusive em dry runs.
 
 ## Armazenamento e compartilhamento
 

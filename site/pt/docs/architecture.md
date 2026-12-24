@@ -160,6 +160,15 @@ de 8 de tamanho parecido, e um texto compartilhado por vários itens é calculad
 de 40 itens por segundo em 2 vCPUs, ~0,8 GB de memória no pico (o tokenizer e o modelo ocupam
 ~650 MB disso).
 
+Os vetores ficam em `embedding_cache` (seção 6.1), então execuções com janelas sobrepostas calculam
+cada texto uma vez: um dry run e a execução de verdade logo depois, uma nova tentativa após uma
+falha, edições com poucas horas de diferença, chamadas de etapas pelo MCP. Uma execução diária com
+a janela padrão de 24 horas ganha pouco, porque os itens são novos: numa semana de execuções de
+produção, cerca de 7% dos textos já tinham sido calculados no dia anterior. A chave é um hash do
+texto exato e de tudo o mais que define o vetor (provedor, modelo, endpoint ou versão do fastembed).
+Os vetores novos também passam pela forma guardada, em meia precisão, então cache frio e quente dão
+os mesmos números. Dry runs usam e preenchem o cache.
+
 ### 1.6 Agrupamento
 
 1. **Exato**: mesma URL canônica (já fundido).
@@ -449,7 +458,8 @@ nenhuma página não enviam nada, e um ping que falha só registra um aviso.
   com o nome das fontes mortas; `--apply` as marca como `dead` no catálogo (entradas fixadas são
   mantidas).
 - `--dry-run`: roda da coleta à renderização e grava os arquivos, **sem entrega e sem gravar no
-  histórico**. O briefing dele vai para `<date>.<lang>.dry-run.md`, então nunca sobrescreve o que
+  histórico** (ele guarda os snapshots das etapas e preenche os caches de notas e de embeddings).
+  O briefing dele vai para `<date>.<lang>.dry-run.md`, então nunca sobrescreve o que
   uma execução de verdade entregou no mesmo dia, e o bot, o servidor MCP e o `notify preview` o
   ignoram. Junto com `scoring.provider = "none"`, pula todas as chamadas de LLM (a relevância
   do pré-filtro vira a nota), para smoke tests de custo zero.
@@ -894,6 +904,7 @@ published(story_id TEXT, run_id, date, profile, url, canonical_url,
 published_fts USING fts5(headlines, summaries)  -- all languages of a row, same rowid
 score_cache(item_id, profile, prompt_hash, score, reason, created_at,
             PRIMARY KEY(item_id, profile, prompt_hash))
+embedding_cache(key BLOB PK, used_at, vector BLOB)   -- hash of model + text, float16 vector
 subscribers(email PK, status, language, created_at, consent_at, consent_source, token,
             unsubscribed_at, bounced_at)   -- status: pending | active | unsubscribed | bounced
 ```
@@ -904,8 +915,13 @@ transação: o texto vai para `texts_json` sob `pt-BR` e `en`, e o índice é re
 as notícias antigas continuem pesquisáveis.
 
 Retenção: `published` é mantida por `history.retention_days`; `run_stages` por 7 dias;
-`score_cache` por 3 dias; assinantes pendentes por 7 dias; registros descadastrados e com bounce
-por 30 dias (`docs/privacy.md`). A limpeza roda no fim de cada execução.
+`score_cache` por 3 dias; linhas de `embedding_cache` até que nenhuma execução as use por
+`window_hours` (um item não volta depois disso; a limpeza delas roda sempre que entram vetores,
+inclusive em dry runs); assinantes pendentes por 7 dias; registros descadastrados e com bounce
+por 30 dias (`docs/privacy.md`). A limpeza do resto roda no fim de cada execução.
+
+Um vetor em cache ocupa cerca de 1 KB com o modelo padrão. O cache guarda de uma a duas janelas de
+itens, então 27.000 itens por dia dão no máximo 55 MB, e o espaço liberado é reaproveitado.
 
 ---
 

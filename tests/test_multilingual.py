@@ -22,6 +22,8 @@ LANGS = ["es", "fr", "de", "it", "nl", "pl", "sv"]
 
 
 class RecordedEmbedder:
+    cache_id = "recorded"
+
     def __init__(self) -> None:
         self.vectors = json.loads((FX / "vectors.json").read_text(encoding="utf-8"))["vectors"]
 
