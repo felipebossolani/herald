@@ -2,7 +2,7 @@
 
 import json
 import logging
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -23,6 +23,8 @@ from tests.test_integration import handler
 
 ROOT = Path(__file__).parent.parent
 SP = ZoneInfo("America/Sao_Paulo")
+# Not today, to tell it from a run's default day, but inside `history.repeat_window_days`.
+RUN_DAY = datetime.now(SP).date() - timedelta(days=1)
 
 
 def sp(stamp: str) -> datetime:
@@ -518,7 +520,7 @@ async def run_edition(cfg, profiles: list[str], at: str | None, calendars: bool)
         only_profiles=profiles,
         edition=at,
         calendars=calendars,
-        day=date(2026, 12, 2),
+        day=RUN_DAY,
     )
 
 
@@ -538,8 +540,8 @@ async def test_Should_NeverRepeatAStory_When_TwoEditionsRunTheSameDay(pipeline_c
 
     # the calendars go with the default edition only; each edition keeps its own file
     assert "Copom" in first.markdown["pt-BR"] and "Copom" not in second.markdown["pt-BR"]
-    assert first.paths["pt-BR"].name == "2026-12-02.pt-BR.md"
-    assert second.paths["pt-BR"].name == "2026-12-02.2000.pt-BR.md"
+    assert first.paths["pt-BR"].name == f"{RUN_DAY}.pt-BR.md"
+    assert second.paths["pt-BR"].name == f"{RUN_DAY}.2000.pt-BR.md"
     assert first.paths["pt-BR"].exists() and second.paths["pt-BR"].exists()
     assert second.stats.profiles == ["tech"] and second.stats.edition == "20:00"
-    assert second.stats.day == date(2026, 12, 2)  # stored with the run, for notify preview
+    assert second.stats.day == RUN_DAY  # stored with the run, for notify preview
