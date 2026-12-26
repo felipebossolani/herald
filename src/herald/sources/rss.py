@@ -20,7 +20,7 @@ import feedparser
 
 from ..models import Item
 from ..text.charset import repair_feed
-from .base import Source, clean_text, day_end, day_only, parse_date, register
+from .base import MIN_YEAR, Source, clean_text, day_end, day_only, parse_date, register
 
 RAW_DATES = ("published", "updated", "dc_date")
 
@@ -35,7 +35,7 @@ def entry_date(entry: dict, naive_tz: tzinfo = UTC) -> datetime | None:
             return dt
     for key in ("published_parsed", "updated_parsed", "created_parsed"):
         st = entry.get(key)
-        if st:
+        if st and st.tm_year >= MIN_YEAR:
             return datetime.fromtimestamp(calendar.timegm(st), tz=UTC)
     return None
 
@@ -76,8 +76,32 @@ def item_link(entry: dict) -> str | None:
     )
 
 
-def parse_feed(content: bytes) -> feedparser.FeedParserDict:
-    return feedparser.parse(repair_feed(content))
+_XML_ENCODING = re.compile(rb"""<\?xml[^>]{0,200}?encoding\s*=\s*["']([\w.:-]+)""", re.I)
+_HTTP_CHARSET = re.compile(r"charset\s*=\s*[\"']?([\w.:-]+)", re.I)
+
+
+def feed_charset(content: bytes, content_type: str = "") -> str | None:
+    """The charset of a feed that mislabels itself; None when feedparser finds it alone.
+
+    A single-byte code page decodes any bytes without an error, so a wrong label gives a feed of
+    garbage and no failure. Text that is valid UTF-8 is UTF-8 whatever the declaration says
+    (common in feeds that moved from windows-1256 or windows-1254). When it is not, and the XML
+    names no charset or a false UTF-8, the HTTP header is the only place that has it."""
+    declared = m[1].decode("ascii").lower() if (m := _XML_ENCODING.search(content[:300])) else ""
+    try:
+        content.decode("utf-8")
+    except UnicodeDecodeError:
+        header = m[1].lower() if (m := _HTTP_CHARSET.search(content_type)) else ""
+        return header if declared in ("", "utf-8", "utf8") and header else None
+    return "utf-8" if declared and not content.isascii() else None
+
+
+def parse_feed(content: bytes, content_type: str = "") -> feedparser.FeedParserDict:
+    """`content_type` is the response's header, for feeds that name their charset only there."""
+    content = repair_feed(content)
+    charset = feed_charset(content, content_type)
+    headers = {"content-type": f"application/xml; charset={charset}"} if charset else None
+    return feedparser.parse(content, response_headers=headers)
 
 
 @register
@@ -93,11 +117,11 @@ class RSSSource(Source):
         items: list[Item] = []
         for url in self.feed_urls():
             resp = await self.fetcher.get(url)
-            items += self.parse(resp.content, since)
+            items += self.parse(resp.content, since, resp.headers.get("content-type", ""))
         return items
 
-    def parse(self, content: bytes, since: datetime) -> list[Item]:
-        feed = parse_feed(content)
+    def parse(self, content: bytes, since: datetime, content_type: str = "") -> list[Item]:
+        feed = parse_feed(content, content_type)
         if feed.bozo and not feed.entries:
             raise ValueError(f"unparseable feed: {feed.get('bozo_exception')}")
         out = []

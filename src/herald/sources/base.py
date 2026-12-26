@@ -59,8 +59,13 @@ def register(cls: type[Source]) -> type[Source]:
 _TAGS = re.compile(r"<[^>]+>")
 _WS = re.compile(r"\s+")
 _BOILERPLATE = re.compile(
-    r"(The post .{1,300}? appeared first on .{1,120}?\.?\s*$"
-    r"|O post .{1,300}? apareceu primeiro em .{1,120}?\.?\s*$"
+    r"((?:\[(?:…|\.\.\.)\]\s*)?(?:"  # WordPress signs each feed item in the site's language
+    r"The post .{1,300}? (?:appeared first|first appeared) on"
+    r"|O post .{1,300}? apareceu primeiro em"
+    r"|L.article .{1,300}? est apparu en premier sur"
+    r"|ظهرت المقالة .{1,300}? أولاً على"
+    r"|הפוסט .{1,300}? הופיע לראשונה ב"
+    r") ?.{0,120}?\.?\s*$"
     r"|(Continue|Read more|Leia mais|Saiba mais)\W*$"
     r"|\[(…|\.\.\.)\]\s*$)",
     re.I,
@@ -84,20 +89,20 @@ def clean_text(text: str | None, limit: int | None = None) -> str:
     return text
 
 
-# Portuguese, then the Indonesian ones that differ from both
+# Portuguese, the Indonesian ones that differ from both, then the French ones
 _MONTHS = dict(
     zip(
         "jan fev mar abr mai jun jul ago set out nov dez mei agu okt des".split(),
         "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec May Aug Oct Dec".split(),
         strict=True,
     )
-)
-_MONTH = re.compile(rf"\b({'|'.join(_MONTHS)})[a-zç]*\b", re.I)
+) | {"fév": "Feb", "avr": "Apr", "juin": "Jun", "juil": "Jul", "aoû": "Aug", "déc": "Dec"}  # French
+_MONTH = re.compile(rf"\b({'|'.join(_MONTHS)})[a-zç]*\b\.?", re.I)
 
 
 def english_months(text: str) -> str:
-    """A date with Portuguese or Indonesian month names in English: `22 de dezembro de 2026` ->
-    `22 Dec 2026`."""
+    """A date with its Portuguese, Indonesian or French month name in English:
+    `22 de dezembro de 2026` and `22 déc. 2026` -> `22 Dec 2026`."""
     text = re.sub(r"\bde\s+", "", text, flags=re.I)
     return _MONTH.sub(lambda m: _MONTHS[m[1].lower()], text)
 
@@ -117,6 +122,11 @@ def day_end(midnight: datetime) -> datetime:
     run's window and never be seen."""
     end = midnight + timedelta(days=1) - timedelta(seconds=1)
     return min(end.astimezone(UTC), max(datetime.now(UTC), midnight.astimezone(UTC)))
+
+
+MIN_YEAR = 1900  # an earlier year is another calendar (Hijri 1448), not a date Herald can read
+# Arabic-Indic and Persian digits, in dates that parsers expect in ASCII
+ASCII_DIGITS = {ord(c): str(i % 10) for i, c in enumerate("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹")}
 
 
 # Year first: ISO 8601 and the East Asian forms, `2026/12/25 9:00`, `2026.12.25`, `2026年12月25日`
@@ -141,12 +151,14 @@ def _year_first(value: str) -> datetime | None:
 
 
 def parse_date(value: str | int | float | None, default_tz: tzinfo = UTC) -> datetime | None:
-    """Parse RFC 822 (English, Portuguese or Indonesian month names), ISO 8601, a year-first
-    date or a unix timestamp into an aware UTC datetime. Naive values are interpreted in `default_tz`."""
+    """Parse RFC 822 (English, Portuguese, Indonesian or French month names), ISO 8601, a
+    year-first date or a unix timestamp into an aware UTC datetime. Naive values are interpreted in
+    `default_tz`. None for a year of another calendar."""
     if value is None or value == "":
         return None
     if isinstance(value, int | float):
         return datetime.fromtimestamp(value, tz=UTC)
+    value = value.translate(ASCII_DIGITS)
     value = _OFFSET.sub(lambda m: f" {m[1]}{m[2]:0>2}{m[3] or '00'}", value)
     value = _ZONE.sub(lambda m: _ZONES[m[1]], value)
     try:
@@ -156,6 +168,8 @@ def parse_date(value: str | int | float | None, default_tz: tzinfo = UTC) -> dat
             dt = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
         except ValueError:
             return None
+    if dt.year < MIN_YEAR:
+        return None
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=default_tz)
     return dt.astimezone(UTC)

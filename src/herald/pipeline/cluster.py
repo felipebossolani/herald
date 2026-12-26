@@ -8,7 +8,8 @@ same agency and similar titles join regardless of outlet.
 Multilingual embeddings score a close translation lower than a same-language copy
 (0.79-0.95 in tests/fixtures/multilingual), so items in different languages join at a
 lower cosine when their headlines also share at least two anchors (names, acronyms,
-numbers). Looser cross-language pairs are left to the LLM merge in `dedupe`.
+numbers), or one number when a headline is in Arabic or Hebrew. Looser cross-language pairs
+are left to the LLM merge in `dedupe`.
 
 The default model also puts unrelated Korean headlines above the threshold: of 406 pairs it
 matched in one day of Korean news, 342 had next to no text in common. Two items in the
@@ -20,7 +21,7 @@ from __future__ import annotations
 import numpy as np
 
 from ..models import Item, Story
-from ..text.match import anchors, jaccard, shingles
+from ..text.match import jaccard, shared_names, shingles
 from ..text.wire import is_wire_origin
 from .context import RunContext
 
@@ -66,7 +67,7 @@ def _similar(ctx: RunContext, a: Item, b: Item, sa: set[str], sb: set[str]) -> b
         return (
             _base_lang(a) != _base_lang(b)
             and cos >= ctx.cfg.cluster.threshold - CROSS_LANGUAGE_MARGIN
-            and len(anchors(a.title) & anchors(b.title)) >= CROSS_LANGUAGE_ANCHORS
+            and shared_names(a.title, b.title, CROSS_LANGUAGE_ANCHORS)
         )
     return jaccard(sa, sb) >= ctx.cfg.cluster.lexical_threshold
 

@@ -192,6 +192,14 @@ O modelo padrão é mais fraco em coreano e pode tomar manchetes sem relação p
 isso, dois itens da mesma edição em chinês, japonês ou coreano só se juntam quando as manchetes
 também têm alguns caracteres em comum.
 
+Dois idiomas do catálogo, amárico e suaíli, não estão entre os que o modelo padrão aprendeu. Os
+itens deles ficam sem embedding: um `route` fixo e as palavras-chave os direcionam, e só manchetes
+com as mesmas palavras caem no mesmo grupo, até a etapa de fusão por LLM.
+
+Árabe, hebraico e turco são comparados sem as variantes de grafia (hamza, sinais de vogal, algarismos
+arábico-índicos, i com e sem pingo), e um termo da watchlist em árabe ou hebraico também é encontrado
+com "e", "em", "para" ou "o" colado nele.
+
 Sem embeddings (`embeddings.provider: "none"`), só as palavras-chave direcionam os itens, então dê
 um `route` fixo a uma fonte em língua estrangeira.
 
@@ -229,6 +237,9 @@ funcionar.
 - `url_date`: para feeds sem datas cujos links trazem uma: uma expressão regular cujo primeiro
   grupo é a data, lida com `date_format`;
 - `allow_undated`: para feeds cujos itens não têm data.
+
+Datas com meses em português ou francês ou com algarismos arábico-índicos são lidas sem opção
+nenhuma. Um feed datado só no calendário islâmico (Hijri) conta como feed sem datas legíveis.
 
 Uma notícia datada só pelo dia (sem horário, ou 00:00), num feed ou numa página `html_list`, conta
 como publicada no fim daquele dia, ou agora se o dia ainda não acabou, então uma que saiu depois da

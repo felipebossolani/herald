@@ -342,6 +342,12 @@ que esses nomes deixam de fora.</li>
 <p>O modelo padrão é mais fraco em coreano e pode tomar manchetes sem relação pela mesma notícia. Por
 isso, dois itens da mesma edição em chinês, japonês ou coreano só se juntam quando as manchetes
 também têm alguns caracteres em comum.</p>
+<p>Dois idiomas do catálogo, amárico e suaíli, não estão entre os que o modelo padrão aprendeu. Os
+itens deles ficam sem embedding: um <code>route</code> fixo e as palavras-chave os direcionam, e só manchetes
+com as mesmas palavras caem no mesmo grupo, até a etapa de fusão por LLM.</p>
+<p>Árabe, hebraico e turco são comparados sem as variantes de grafia (hamza, sinais de vogal, algarismos
+arábico-índicos, i com e sem pingo), e um termo da watchlist em árabe ou hebraico também é encontrado
+com &quot;e&quot;, &quot;em&quot;, &quot;para&quot; ou &quot;o&quot; colado nele.</p>
 <p>Sem embeddings (<code>embeddings.provider: &quot;none&quot;</code>), só as palavras-chave direcionam os itens, então dê
 um <code>route</code> fixo a uma fonte em língua estrangeira.</p>
 <p>Uma fonte <code>auto</code> chega às categorias que cruzam regiões (<code>global</code> e <code>topics</code>) e, entre as
@@ -374,6 +380,8 @@ funcionar.</p>
 grupo é a data, lida com <code>date_format</code>;</li>
 <li><code>allow_undated</code>: para feeds cujos itens não têm data.</li>
 </ul>
+<p>Datas com meses em português ou francês ou com algarismos arábico-índicos são lidas sem opção
+nenhuma. Um feed datado só no calendário islâmico (Hijri) conta como feed sem datas legíveis.</p>
 <p>Uma notícia datada só pelo dia (sem horário, ou 00:00), num feed ou numa página <code>html_list</code>, conta
 como publicada no fim daquele dia, ou agora se o dia ainda não acabou, então uma que saiu depois da
 sua execução diária ainda chega à seguinte.</p>

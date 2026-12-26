@@ -274,7 +274,10 @@ notícia acima da sua nota de corte.</li>
 <code>category:</code> (<code>brazil</code>, <code>latam</code>, <code>us</code>, <code>europe</code>, <code>apac</code>, <code>oceania</code>, <code>mea</code>, <code>canada</code>, <code>global</code>, <code>topics</code>). Depois, inclua-a em <code>digest.section_order</code> e
 em um grupo do digest.</p>
 <p>As <strong>watchlists</strong> no <code>config.json</code> cobrem tickers da B3 e dos EUA, empresas, pessoas e
-palavras-chave. Os itens que batem com elas sempre chegam à etapa de nota. As watchlists também
+palavras-chave. Os itens que batem com elas sempre chegam à etapa de nota. Tickers
+só são encontrados em maiúsculas, porque muitos também são palavras (<code>NU</code> é &quot;agora&quot; em holandês e
+sueco); o mesmo vale para qualquer termo de uma ou duas letras escrito em maiúsculas. O resto é
+encontrado sem diferenciar maiúsculas nem acentos. As watchlists também
 decidem de quais empresas o Herald busca fatos relevantes da CVM e 8-Ks da SEC.</p>
 <p><strong>Seção de agenda.</strong> Ela cobre:</p>
 <ul>

@@ -149,7 +149,8 @@ async def propose(cfg: Config, url: str, fetcher: Fetcher, llm: LLM) -> Proposal
     dup = find_duplicate(specs, url, check.feed_url)
     if dup:
         return Proposal(url, error=f"already in the catalog as '{dup.id}' ({dup.file})")
-    feed = parse_feed((await fetcher.get(check.feed_url, retries=1)).content)
+    resp = await fetcher.get(check.feed_url, retries=1)
+    feed = parse_feed(resp.content, resp.headers.get("content-type", ""))
     files = catalog_files(cfg)
     taken = {s.id for s in specs}
 

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>חדשות סרוגים</title>
+        <link>https://www.srugim.co.il/</link>
+        <description>סרוגים - אתר החדשות של הציונות הדתית. חדשות, עדכונים, דעות, תרבות, יהדות, הלכה, שיעורי תורה, בריאות, אוכל, טיולים ועוד.</description>
+        <lastBuildDate>Fri, 25 Dec 2026 13:35:46 GMT</lastBuildDate>
+        <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+        <generator>https://github.com/jpmonette/feed</generator>
+        <language>he</language>
+        <copyright>כל הזכויות שמורות</copyright>
+        <atom:link href="https://www.srugim.co.il/feed" rel="self" type="application/rss+xml"/>
+        <atom:link href="https://api.srugim.news/v1/websub/rss-articles/latest" rel="hub"/>
+        <item>
+            <title><![CDATA[רגע לפני שבת: איזנקוט במסר למפגיני הימין]]></title>
+            <link>https://www.srugim.co.il/101019996-רגע-לפני-שבת-איזנקוט-במסר-למפגיני-הימין</link>
+            <guid>https://www.srugim.co.il/101019996-רגע-לפני-שבת-איזנקוט-במסר-למפגיני-הימין</guid>
+            <pubDate>Fri, 25 Dec 2026 13:35:46 GMT</pubDate>
+            <description><![CDATA[ראש הממשלה גדי איזנקוט פרסם עדכון לציבור בו סיכם את אירועי השבוע האחרון ופנה למפגינים שמתכוונים להגיע למחאת הימין בקפלן]]></description>
+            
+            <enclosure url="https://images.srugim.co.il/2026/12/23/a768bca0-feb9-11f1-8a28-736ba5a0b4b4__h1686_w2048.jpg" length="0" type="image/jpg"/>
+        </item><item>
+            <title><![CDATA[השב"כ עצר תושב יו"ש בחשד שתכנן לפגוע ב"אישיות פוליטית בכירה"]]></title>
+            <link>https://www.srugim.co.il/101019995-השבכ-עצר-תושב-יוש-בחשד-שתכנן-לפגוע</link>
+            <guid>https://www.srugim.co.il/101019995-השבכ-עצר-תושב-יוש-בחשד-שתכנן-לפגוע</guid>
+            <pubDate>Fri, 25 Dec 2026 13:08:39 GMT</pubDate>
+            <description><![CDATA[השב"כ עצר צעיר בן 20, תושב יהודה ושומרון, בחשד שתכנן לפגוע ב"אישיות פוליטית בכירה". מעצרו במתקן שב"כ הוארך ב-10 ימים, ונאסר עליו להיפגש עם עורך דין]]></description>
+            
+            <enclosure url="https://images.srugim.co.il/2025/12/21/f57f74e0-52c2-11f1-a06f-4d6f863b8898__h480_w640.jpeg" length="0" type="image/jpeg"/>
+        </item><item>
+            <title><![CDATA[קרן טרנר בתגובה ראשונה לסערה סביבה]]></title>
+            <link>https://www.srugim.co.il/101019994-קרן-טרנר-בתגובה-ראשונה-לסערה-סביבה</link>
+            <guid>https://www.srugim.co.il/101019994-קרן-טרנר-בתגובה-ראשונה-לסערה-סביבה</guid>
+            <pubDate>Fri, 25 Dec 2026 12:19:35 GMT</pubDate>
+            <description><![CDATA[שרת התחבורה קרן טרנר התייחסה לראשונה לסערה סביב כוונתה להדיח את יו"ר רכבת ישראל מתפקידו: "הנה מה שאני מתכוונת לעשות כדי להחזיר את הרכבת לפסים, ומהר"]]></description>
+            
+            <enclosure url="https://images.srugim.co.il/2026/12/25/4017d950-005d-11f2-8a28-736ba5a0b4b4__h3931_w5893.jpg" length="0" type="image/jpg"/>
+        </item></channel></rss>

@@ -272,7 +272,9 @@ above its threshold.</li>
 <code>category:</code> region (<code>brazil</code>, <code>latam</code>, <code>us</code>, <code>europe</code>, <code>apac</code>, <code>oceania</code>, <code>mea</code>, <code>canada</code>, <code>global</code>, <code>topics</code>). Then add it to <code>digest.section_order</code> and
 to a digest group.</p>
 <p><strong>Watchlists</strong> in <code>config.json</code> cover B3/US tickers, companies, people and keywords. Matching
-items always reach the scorer. Watchlists also decide which companies get CVM material facts and
+items always reach the scorer. Tickers match only in capitals, because many are also words (<code>NU</code> is
+&quot;now&quot; in Dutch and Swedish); so does any one- or two-letter term you write in capitals. The rest
+matches without case or accents. Watchlists also decide which companies get CVM material facts and
 SEC 8-Ks fetched.</p>
 <p><strong>Upcoming section.</strong> It covers:</p>
 <ul>

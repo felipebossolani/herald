@@ -14,10 +14,10 @@ WIRES: dict[str, tuple[list[str], list[str]]] = {
     ),
     "estadao-conteudo": ([r"estad[ãa]o conte[úu]do", r"ag[êe]ncia estado"], []),
     "folhapress": ([r"folhapress"], []),
-    "reuters": ([r"\breuters\b"], ["reuters.com"]),
-    "ap": ([r"\bassociated press\b", r"ap\)", r"\bap photo\b"], ["apnews.com"]),
+    "reuters": ([r"\breuters\b", r"\bرويترز\b", r"\bרויטרס\b"], ["reuters.com"]),
+    "ap": ([r"\bassociated press\b", r"ap\)", r"\bap photo\b", r"\bأسوشيتد برس\b"], ["apnews.com"]),
     "bloomberg": ([r"\bbloomberg\b(?!\s+l[íi]nea)"], ["bloomberg.com"]),
-    "afp": ([r"\bafp\b", r"france[- ]presse"], ["afp.com"]),
+    "afp": ([r"\bafp\b", r"france[- ]presse", r"\bفرانس برس\b", r"\bأ ?ف ?ب\b"], ["afp.com"]),
     "efe": ([r"\bag[êe]ncia efe\b", r"\befe\b"], ["efe.com"]),
 }
 

@@ -107,8 +107,12 @@ class Watchlists(BaseModel):
     sec_ciks: dict[str, str] = Field(default_factory=dict)  # ticker -> CIK, optional override
     filings: FilingsConfig = Field(default_factory=FilingsConfig)
 
+    def tickers(self) -> list[str]:
+        return [*self.b3, *self.us]
+
     def terms(self) -> list[str]:
-        return [*self.b3, *self.us, *self.companies, *self.people, *self.keywords]
+        """What is matched without case or accents; tickers are not."""
+        return [*self.companies, *self.people, *self.keywords]
 
 
 class PrefilterWeights(BaseModel):

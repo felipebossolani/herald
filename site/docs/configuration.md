@@ -78,7 +78,9 @@ The shipped profiles are the 52 categories listed in
 to a digest group.
 
 **Watchlists** in `config.json` cover B3/US tickers, companies, people and keywords. Matching
-items always reach the scorer. Watchlists also decide which companies get CVM material facts and
+items always reach the scorer. Tickers match only in capitals, because many are also words (`NU` is
+"now" in Dutch and Swedish); so does any one- or two-letter term you write in capitals. The rest
+matches without case or accents. Watchlists also decide which companies get CVM material facts and
 SEC 8-Ks fetched.
 
 **Upcoming section.** It covers:

@@ -176,14 +176,17 @@ os mesmos números. Dry runs usam e preenchem o cache.
    relevância; o item entra num grupo quando cosseno(título+lide) ≥ `cluster.threshold`
    (padrão 0,86) **e** os dois foram publicados com até 36 h de diferença. Sem embeddings:
    Jaccard sobre shingles normalizados do título ≥ 0,6 (as stop words de pt, en, es, fr, it,
-   de, nl, pl e sv são ignoradas; títulos em chinês, japonês, tailandês e coreano são cortados em
-   pares de caracteres). Dois itens com o mesmo `lang` `ja`, `ko` ou `zh-*` também precisam de
-   Jaccard de título ≥ 0,05, porque o modelo padrão dá a manchetes coreanas sem relação uma
-   similaridade acima do limiar.
+   de, nl, pl, sv, tr, ar e he são ignoradas; títulos em chinês, japonês, tailandês e coreano são
+   cortados em pares de caracteres). Dois itens com o mesmo `lang` `ja`, `ko` ou `zh-*` também
+   precisam de Jaccard de título ≥ 0,05, porque o modelo padrão dá a manchetes coreanas sem relação
+   uma similaridade acima do limiar. Itens num idioma que o modelo local não aprendeu (amárico,
+   suaíli) não têm vetor e também são comparados pelo título, pelo mesmo motivo.
    **Entre idiomas**, o modelo multilíngue dá a uma notícia e à sua tradução uma similaridade
    menor que a de duas cópias no mesmo idioma, então itens com `lang` diferente entram no grupo
    a partir de `cluster.threshold − 0.08` quando as manchetes também têm pelo menos duas âncoras
-   em comum (nomes, siglas, números: "Lagarde", "2"). Pares entre idiomas mais distantes são
+   em comum (nomes, siglas, números: "Lagarde", "2"), ou um número que não seja um ano quando uma
+   manchete está em árabe ou hebraico, que não têm maiúsculas e transliteram os nomes. Pares entre
+   idiomas mais distantes são
    fundidos pelo LLM em §1.8.
 3. **Fusão de agência**: itens com o mesmo `wire` e título quase idêntico entram no mesmo
    grupo, seja qual for o veículo (§5.2).

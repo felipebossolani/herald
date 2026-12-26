@@ -8,7 +8,8 @@ relevance(item, profile) = w_emb * sim + w_kw * keyword_score + w_tier * tier_sc
 - keyword_score: min(1, hits / 2) over the profile keywords. For an item in a language the
   profile's keywords are not written in (`keyword_languages`), a miss is not evidence: with
   embeddings the score is max(keyword_score, sim), so a German or Polish story is ranked by
-  meaning instead of by English or Portuguese keywords.
+  meaning instead of by English or Portuguese keywords. An item in a language the model
+  cannot read (`FastEmbedder.unread`) has the neutral prior in both.
 - tier_score: 1.0 / 0.5 / 0.0 for tiers 1 / 2 / 3.
 
 Items outside the window and reader polls or quizzes (`is_reader_prompt`) are dropped first.
@@ -24,7 +25,7 @@ import numpy as np
 
 from ..models import Item
 from ..profiles import Profile
-from ..text.match import find_terms
+from ..text.match import find_terms, find_tickers
 from .context import RunContext
 
 SIM_FLOOR, SIM_CEIL = 0.10, 0.60
@@ -86,7 +87,7 @@ def candidates(
 def prefilter(ctx: RunContext, items: list[Item]) -> list[Item]:
     cfg = ctx.cfg
     w = cfg.prefilter.weights
-    watch_terms = cfg.watchlists.terms()
+    tickers, watch_terms = cfg.watchlists.tickers(), cfg.watchlists.terms()
 
     # recency: sources already filter by window; enforce for safety
     items = [i for i in items if i.published_at >= ctx.since and not is_reader_prompt(i)]
@@ -104,7 +105,7 @@ def prefilter(ctx: RunContext, items: list[Item]) -> list[Item]:
         if not cands:
             continue
         text = f"{it.title}\n{it.lede}"
-        it.watch_hits = find_terms(text, watch_terms)
+        it.watch_hits = find_tickers(text, tickers) + find_terms(text, watch_terms)
         it.must_keep = bool(it.watch_hits)
         fixed = isinstance(route, str) and route != "auto"
         vec = ctx.vectors.get(it.id)
@@ -121,7 +122,7 @@ def prefilter(ctx: RunContext, items: list[Item]) -> list[Item]:
             else:
                 sim = 0.6 if fixed else (0.4 if route != "auto" else 0.2)
             kw = min(1.0, len(find_terms(text, p.keywords)) / 2)
-            if vec is not None and not p.speaks(it.lang):
+            if ctx.embedder is not None and not p.speaks(it.lang):
                 kw = max(kw, sim)
             rel[pid] = round(
                 w.embedding * sim + w.keywords * kw + w.tier * TIER_SCORE.get(it.tier, 0), 4
