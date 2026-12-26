@@ -186,6 +186,14 @@ The default model is weaker in Korean, where it can take unrelated headlines for
 Two items in the same Chinese, Japanese or Korean edition therefore only join when their headlines
 also share some characters.
 
+Two languages in the catalog, Amharic and Swahili, are not among those the default model was trained
+on. Their items get no embedding: a fixed `route` and keywords place them, and only headlines with
+the same words cluster together, until the LLM merge step.
+
+Arabic, Hebrew and Turkish are compared without their spelling variants (hamza, vowel marks,
+Arabic-Indic digits, dotted and dotless i), and a watchlist term in Arabic or Hebrew also matches
+with "and", "in", "to" or "the" joined to it.
+
 Without embeddings (`embeddings.provider: "none"`) only keywords route items, so give a
 foreign-language source a fixed `route`.
 
@@ -222,6 +230,9 @@ brings a source back once it works again.
 - `url_date`: for feeds without dates whose links carry one: a regular expression whose first
   group is the date, read with `date_format`;
 - `allow_undated`: for feeds without item dates.
+
+Dates with Portuguese or French month names or with Arabic-Indic digits are read without options. A
+feed dated only in the Hijri calendar counts as a feed without readable dates.
 
 A story dated only by day (no time, or 00:00), in a feed or in an `html_list` page, counts as
 published at the end of that day, or now if the day is not over, so one posted after your daily run

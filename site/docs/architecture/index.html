@@ -375,14 +375,18 @@ and a warm cache give the same numbers. Dry runs use and fill the cache.</p>
 relevance; join a cluster when cosine(title+lede) ≥ <code>cluster.threshold</code>
 (default 0.86) <strong>and</strong> published within 36 h of each other. Without
 embeddings: Jaccard over normalized title shingles ≥ 0.6 (stop words for
-pt, en, es, fr, it, de, nl, pl and sv are ignored; Chinese, Japanese, Thai
-and Korean titles are cut into character pairs). Two items with the same <code>ja</code>,
+pt, en, es, fr, it, de, nl, pl, sv, tr, ar and he are ignored; Chinese, Japanese,
+Thai and Korean titles are cut into character pairs). Two items with the same <code>ja</code>,
 <code>ko</code> or <code>zh-*</code> <code>lang</code> also need a title Jaccard ≥ 0.05, because the default
-model scores unrelated Korean headlines above the threshold.
+model scores unrelated Korean headlines above the threshold. Items in a language
+the local model was not trained on (Amharic, Swahili) have no vector and are
+compared by title too, for the same reason.
 <strong>Across languages</strong> the multilingual model scores a story and its
 translation lower than two same-language copies, so items whose <code>lang</code>
 differs join at <code>cluster.threshold − 0.08</code> when their headlines also share
-at least two anchors (names, acronyms, numbers: &quot;Lagarde&quot;, &quot;2&quot;). Looser
+at least two anchors (names, acronyms, numbers: &quot;Lagarde&quot;, &quot;2&quot;), or one
+number other than a year when a headline is in Arabic or Hebrew, which have no
+capitals and transliterate names. Looser
 cross-language pairs are merged by the LLM in §1.8.</li>
 <li><strong>Wire collapse</strong>: items with the same <code>wire</code> and near-identical title
 join the same cluster regardless of outlet (§5.2).</li>

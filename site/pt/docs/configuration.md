@@ -80,7 +80,10 @@ Os perfis que vêm com o Herald são as 52 categorias listadas em
 em um grupo do digest.
 
 As **watchlists** no `config.json` cobrem tickers da B3 e dos EUA, empresas, pessoas e
-palavras-chave. Os itens que batem com elas sempre chegam à etapa de nota. As watchlists também
+palavras-chave. Os itens que batem com elas sempre chegam à etapa de nota. Tickers
+só são encontrados em maiúsculas, porque muitos também são palavras (`NU` é "agora" em holandês e
+sueco); o mesmo vale para qualquer termo de uma ou duas letras escrito em maiúsculas. O resto é
+encontrado sem diferenciar maiúsculas nem acentos. As watchlists também
 decidem de quais empresas o Herald busca fatos relevantes da CVM e 8-Ks da SEC.
 
 **Seção de agenda.** Ela cobre:

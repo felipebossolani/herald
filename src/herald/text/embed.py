@@ -107,7 +107,16 @@ class _NoTokenHint(logging.Filter):
 _NO_TOKEN_HINT = _NoTokenHint()
 
 
+# Catalog languages the default local model was not trained on. Their vectors say little about
+# the text: 5% of the pairs of unrelated BBC and Fana headlines in Amharic score 0.86 or more,
+# the clustering threshold, against none of the pairs in Arabic, Hebrew or Turkish. Such items are
+# routed and clustered by their words, as without embeddings.
+UNREAD_LANGUAGES = frozenset({"am", "sw"})
+
+
 class FastEmbedder:
+    unread = UNREAD_LANGUAGES
+
     def __init__(
         self, model: str, cache_dir: str | None = None, threads: int | None = None
     ) -> None:

@@ -14,11 +14,13 @@ from herald.pipeline.cluster import cluster
 from herald.pipeline.prefilter import item_text, prefilter
 from herald.pipeline.prompts import scoring_system, scoring_user
 from herald.profiles import load_profiles
+from herald.text.embed import FastEmbedder
 from tests.conftest import FIXTURES, make_ctx, make_item
 
 FX = FIXTURES / "multilingual"
 ROWS = json.loads((FX / "items.json").read_text(encoding="utf-8"))
-LANGS = ["es", "fr", "de", "it", "nl", "pl", "sv"]
+LANGS = ["es", "fr", "de", "it", "nl", "pl", "sv", "tr"]
+CASELESS = ["ar", "he"]
 # The model routes these as well as the others, but puts most of them at 0.55-0.80 from the
 # English headline: joining them across languages is left to the LLM merge
 ASIAN = ["ja", "zh-CN", "zh-TW", "ko", "hi", "id", "vi", "th", "ms"]
@@ -52,7 +54,7 @@ def item(story: str, lang: str):
     return it
 
 
-@pytest.mark.parametrize("lang", LANGS + ASIAN)
+@pytest.mark.parametrize("lang", LANGS + CASELESS + ASIAN)
 @pytest.mark.parametrize(("story", "profile"), [("ecb", "economy"), ("nvidia", "tech")])
 def test_Should_KeepAndRouteItemLikeItsEnglishVersion_When_WrittenInAnotherLanguage(
     mctx, story, profile, lang
@@ -94,11 +96,35 @@ def test_Should_ClusterWithTheEnglishDuplicate_When_WrittenInAnotherLanguage(mct
 
 
 def test_Should_GroupEveryLanguageIntoOneStory_And_KeepDistinctEventsApart(mctx):
-    items = [item(r["story"], r["lang"]) for r in ROWS if r["lang"] not in ASIAN]
+    items = [item(r["story"], r["lang"]) for r in ROWS if r["lang"] in ["en", *LANGS]]
     stories = _stories(mctx, items)
     by_story = {s.primary.title: {m.lang for m in s.members} for s in stories}
     assert len(stories) == 4
-    assert sorted(len(langs) for langs in by_story.values()) == [1, 1, 8, 8]
+    assert sorted(len(langs) for langs in by_story.values()) == [1, 1, 9, 9]
+
+
+def test_Should_JoinOnOneNumber_When_HeadlineIsInAScriptWithoutCapitals(mctx):
+    """`Lagarde` is لاغارد in Arabic: the 2% is all that the headlines share."""
+    en, ar = item("ecb", "en"), item("ecb", "ar")
+    assert len(_stories(mctx, [en, ar, item("boe", "en")])) == 2
+
+
+def test_Should_KeepDistinctEventsApart_When_LanguagesMixScripts(mctx):
+    stories = _stories(mctx, [item(r["story"], r["lang"]) for r in ROWS])
+    story_of = {r["title"]: r["story"] for r in ROWS}
+    assert all(len({story_of[m.title] for m in s.members}) == 1 for s in stories)
+
+
+def test_Should_NotEmbed_When_TheModelCannotReadTheLanguage(mctx):
+    """Vectors of unrelated Amharic headlines look alike, so they would merge into one story."""
+    mctx.embedder.unread = FastEmbedder.unread
+    a = make_item("በትግራይ በምግብ እጥረት ሰባት ሰዎች ሞቱ", source="a", lang="am")
+    b = make_item("ኢትዮጵያ ግብፅን በፀጥታው ምክር ቤት ከሰሰች", source="b", lang="am")
+    for it in (a, b):
+        it.meta["route"] = ["economy", "tech"]
+    kept = prefilter(mctx, [a, b])
+    assert not mctx.vectors
+    assert len(kept) == 2 and len(cluster(mctx, kept)) == 2
 
 
 def test_Should_JoinAtTheLowerCosine_Only_When_LanguagesDifferAndNamesMatch(mctx):

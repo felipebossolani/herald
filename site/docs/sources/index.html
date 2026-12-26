@@ -336,6 +336,12 @@ those names leave out.</li>
 <p>The default model is weaker in Korean, where it can take unrelated headlines for the same story.
 Two items in the same Chinese, Japanese or Korean edition therefore only join when their headlines
 also share some characters.</p>
+<p>Two languages in the catalog, Amharic and Swahili, are not among those the default model was trained
+on. Their items get no embedding: a fixed <code>route</code> and keywords place them, and only headlines with
+the same words cluster together, until the LLM merge step.</p>
+<p>Arabic, Hebrew and Turkish are compared without their spelling variants (hamza, vowel marks,
+Arabic-Indic digits, dotted and dotless i), and a watchlist term in Arabic or Hebrew also matches
+with &quot;and&quot;, &quot;in&quot;, &quot;to&quot; or &quot;the&quot; joined to it.</p>
 <p>Without embeddings (<code>embeddings.provider: &quot;none&quot;</code>) only keywords route items, so give a
 foreign-language source a fixed <code>route</code>.</p>
 <p>An <code>auto</code> source reaches the cross-region categories (<code>global</code> and <code>topics</code>) and only the
@@ -367,6 +373,8 @@ brings a source back once it works again.</p>
 group is the date, read with <code>date_format</code>;</li>
 <li><code>allow_undated</code>: for feeds without item dates.</li>
 </ul>
+<p>Dates with Portuguese or French month names or with Arabic-Indic digits are read without options. A
+feed dated only in the Hijri calendar counts as a feed without readable dates.</p>
 <p>A story dated only by day (no time, or 00:00), in a feed or in an <code>html_list</code> page, counts as
 published at the end of that day, or now if the day is not over, so one posted after your daily run
 still reaches the next one.</p>

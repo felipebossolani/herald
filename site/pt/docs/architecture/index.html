@@ -376,14 +376,17 @@ os mesmos números. Dry runs usam e preenchem o cache.</p>
 relevância; o item entra num grupo quando cosseno(título+lide) ≥ <code>cluster.threshold</code>
 (padrão 0,86) <strong>e</strong> os dois foram publicados com até 36 h de diferença. Sem embeddings:
 Jaccard sobre shingles normalizados do título ≥ 0,6 (as stop words de pt, en, es, fr, it,
-de, nl, pl e sv são ignoradas; títulos em chinês, japonês, tailandês e coreano são cortados em
-pares de caracteres). Dois itens com o mesmo <code>lang</code> <code>ja</code>, <code>ko</code> ou <code>zh-*</code> também precisam de
-Jaccard de título ≥ 0,05, porque o modelo padrão dá a manchetes coreanas sem relação uma
-similaridade acima do limiar.
+de, nl, pl, sv, tr, ar e he são ignoradas; títulos em chinês, japonês, tailandês e coreano são
+cortados em pares de caracteres). Dois itens com o mesmo <code>lang</code> <code>ja</code>, <code>ko</code> ou <code>zh-*</code> também
+precisam de Jaccard de título ≥ 0,05, porque o modelo padrão dá a manchetes coreanas sem relação
+uma similaridade acima do limiar. Itens num idioma que o modelo local não aprendeu (amárico,
+suaíli) não têm vetor e também são comparados pelo título, pelo mesmo motivo.
 <strong>Entre idiomas</strong>, o modelo multilíngue dá a uma notícia e à sua tradução uma similaridade
 menor que a de duas cópias no mesmo idioma, então itens com <code>lang</code> diferente entram no grupo
 a partir de <code>cluster.threshold − 0.08</code> quando as manchetes também têm pelo menos duas âncoras
-em comum (nomes, siglas, números: &quot;Lagarde&quot;, &quot;2&quot;). Pares entre idiomas mais distantes são
+em comum (nomes, siglas, números: &quot;Lagarde&quot;, &quot;2&quot;), ou um número que não seja um ano quando uma
+manchete está em árabe ou hebraico, que não têm maiúsculas e transliteram os nomes. Pares entre
+idiomas mais distantes são
 fundidos pelo LLM em §1.8.</li>
 <li><strong>Fusão de agência</strong>: itens com o mesmo <code>wire</code> e título quase idêntico entram no mesmo
 grupo, seja qual for o veículo (§5.2).</li>

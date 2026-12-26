@@ -26,7 +26,8 @@ _REGION_COUNTRIES = {
     "LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SK SM UA VA XK",
     "apac": "BD CN HK ID IN JP KH KR LA LK MM MN MY NP PH PK SG TH TW VN",
     "oceania": "AU FJ NZ PG SB TO VU WS",
-    "mea": "AE BH CG DZ EG ET GH IL IQ IR JO KE KW LB LY MA NG OM QA SA SY TN TR ZA",
+    "mea": "AE AO BH CD CG CI CM DJ DZ EG ET GH IL IQ IR JO KE KW LB LY MA MZ NG OM PS QA SA SN "
+    "SY TN TR TZ ZA",
 }
 REGION_OF = {c: region for region, codes in _REGION_COUNTRIES.items() for c in codes.split()}
 

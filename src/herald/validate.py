@@ -108,7 +108,7 @@ async def check_feed(fetcher: Fetcher, url: str, now: datetime, options: dict) -
         return Check("blocked" if code in (401, 403) else "dead", url, note=f"HTTP {code}")
     except Exception as e:
         return Check("dead", url, note=f"{type(e).__name__}: {e}"[:160])
-    feed = parse_feed(resp.content)
+    feed = parse_feed(resp.content, resp.headers.get("content-type", ""))
     if not feed.entries:
         return Check("no_feed", url, note="not a feed or empty")
     dates = [d for d in (item_date(e, options) for e in feed.entries) if d]

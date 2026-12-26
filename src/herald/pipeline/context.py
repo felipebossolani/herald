@@ -76,10 +76,16 @@ class RunContext:
         return unpack([blobs[k] for k in keys])
 
     def embed_items(self, items: list, text_fn) -> None:
-        """Compute embeddings for items not embedded yet."""
+        """Compute embeddings for items not embedded yet, except in a language the model cannot
+        read (`FastEmbedder.unread`)."""
         if self.embedder is None:
             return
-        todo = [i for i in items if i.id not in self.vectors]
+        unread = getattr(self.embedder, "unread", frozenset())
+        todo = [
+            i
+            for i in items
+            if i.id not in self.vectors and i.lang.split("-")[0].lower() not in unread
+        ]
         if not todo:
             return
         for item, vec in zip(todo, self.embed([text_fn(i) for i in todo]), strict=True):
