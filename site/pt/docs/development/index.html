@@ -257,6 +257,9 @@ pequenas, a lista de guias é um menu <code>&lt;details&gt;</code>.</li>
 o IndexNow vê quais mudaram. <code>tests/test_docs_site.py</code> as reconstrói num diretório temporário e
 falha quando a saída commitada está desatualizada; ele também confere a navegação, cada link e
 âncora, e os metadados.</p>
+<p>O briefing de exemplo em https://herald.day/sample/ e https://herald.day/pt/sample/ é uma execução
+real de um dia fixo, com o HTML versionado em <code>site/sample/</code> e <code>site/pt/sample/</code>. Nenhum script o
+gera de novo, e as notícias nunca são reescritas.</p>
 <h2 id="como-estender-o-herald"><a class="anchor" href="#como-estender-o-herald">Como estender o Herald</a></h2>
 <p><strong>Novo tipo de fonte:</strong> crie uma subclasse de <code>herald.sources.base.Source</code>, defina <code>type</code>,
 implemente <code>async fetch(since) -&gt; list[Item]</code>, decore-a com <code>@register</code> e adicione um teste

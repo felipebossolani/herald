@@ -107,6 +107,10 @@ The pages are committed, so the Pages workflow publishes them unchanged and Inde
 ones changed. `tests/test_docs_site.py` rebuilds them into a temporary directory and fails when
 the committed output is stale; it also checks the nav, every link and anchor, and the metadata.
 
+The sample briefing at https://herald.day/sample/ and https://herald.day/pt/sample/ is a real run
+of one fixed day, committed as HTML in `site/sample/` and `site/pt/sample/`. No script regenerates
+it, and its stories are never rewritten.
+
 ## Extending Herald
 
 **New source type:** subclass `herald.sources.base.Source`, set `type`, implement

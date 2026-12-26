@@ -128,6 +128,13 @@ def test_Should_ListEveryReadmeInOrder_When_LanguageSwitcherIsRead(readme):
     assert f'<p align="center">{expected}</p>' in text
 
 
+@pytest.mark.parametrize("readme", READMES)
+def test_Should_LinkTheSampleBriefingBeforeTheFirstSection_When_ReadmeIsOpened(readme):
+    intro = (ROOT / readme).read_text(encoding="utf-8").split("\n## ")[0]
+    page = "pt/sample/" if readme == "README.pt-BR.md" else "sample/"
+    assert f"](https://herald.day/{page})" in intro.strip().split("\n\n")[-1]
+
+
 def test_Should_ResolveEveryRelativeLink_When_ReadmesDocsAndContributingAreRead():
     problems = []
     for path in markdown_files():

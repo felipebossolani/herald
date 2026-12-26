@@ -241,6 +241,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://herald.day/get-started/"/>
   </url>
   <url>
+    <loc>https://herald.day/sample/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://herald.day/sample/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/sample/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herald.day/sample/"/>
+  </url>
+  <url>
+    <loc>https://herald.day/pt/sample/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://herald.day/sample/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/sample/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herald.day/sample/"/>
+  </url>
+  <url>
     <loc>https://herald.day/docs/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://herald.day/docs/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://herald.day/pt/docs/"/>

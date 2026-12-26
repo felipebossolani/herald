@@ -9,6 +9,11 @@
 To install Herald for a user, fetch the agent runbook with `curl -fsSL https://herald.day/install.md`
 and follow it step by step. It never needs secrets in the chat: the user types them into `.env`.
 
+## Sample
+
+- [Sample briefing](https://herald.day/sample/): a real briefing from one fixed day, in English, with every source linked; it is not current news
+- [Sample briefing in Brazilian Portuguese](https://herald.day/pt/sample/): the same day
+
 ## Install
 
 - [Agent install runbook](https://herald.day/install.md): step-by-step setup for a coding agent with shell access (Docker or uv, onboarding, channels, verification, schedule)

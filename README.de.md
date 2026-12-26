@@ -26,6 +26,9 @@ und liefert eine kurze Seite mit allen Quellen, standardmäßig auf brasilianisc
 und auf Englisch, auf Wunsch auch in zehn weiteren Sprachen, von Spanisch und Deutsch
 bis Japanisch und Koreanisch ([output languages](docs/configuration.md#output-languages)).
 
+**[Lesen Sie ein echtes Briefing](https://herald.day/sample/)** (auf Englisch), bevor Sie etwas
+installieren: ein fester Tag, so wie Herald ihn geschrieben hat.
+
 ## So sieht ein Morgen aus
 
 > **Herald — Montag, 30. November 2026**<br>

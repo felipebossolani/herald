@@ -26,6 +26,9 @@ las categorías que sigues y te entrega una página breve, con la fuente de cada
 portugués de Brasil y en inglés por defecto, o en otros diez idiomas, del español y el alemán al japonés y el coreano
 ([output languages](docs/configuration.md#output-languages)).
 
+**[Lee un briefing real](https://herald.day/sample/)** (en inglés) antes de instalar nada: un día
+fijo, tal como lo escribió Herald.
+
 ## Cómo es una mañana
 
 > **Herald — lunes, 30 de noviembre de 2026**<br>

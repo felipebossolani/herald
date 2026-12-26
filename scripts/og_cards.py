@@ -47,6 +47,7 @@ LINES = {
         "how-it-works": "A job, not a server: it runs once a day, then exits.",
         "get-started": "Run it on your own machine, with Docker or Python and uv.",
         "docs": "Every guide to install, configure and extend Herald.",
+        "sample": "A real briefing from one fixed day, every source linked.",
     },
     "pt-BR": {
         "home": "O Herald lê fontes do mundo todo para você ler uma página só.",
@@ -54,6 +55,7 @@ LINES = {
         "how-it-works": "Uma tarefa, não um servidor: roda uma vez por dia e encerra.",
         "get-started": "Rode na sua máquina, com Docker ou com Python e uv.",
         "docs": "Todos os guias para instalar, configurar e estender o Herald.",
+        "sample": "Um briefing real, de um dia fixo, com o link de cada fonte.",
     },
     "es": {
         "home": "Herald lee fuentes de todo el mundo para que leas una sola página.",
