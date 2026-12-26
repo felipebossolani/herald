@@ -238,8 +238,10 @@ selection time by a diversity check (§1.8).
    across outlets and languages. Each group collapses into its top-scored story, which keeps
    every outlet as a member ("also in"). Embeddings alone cannot do this: on real runs the
    same story told in two languages scores cosine 0.63–0.70, while two different matches of
-   one league reach 0.76. Without an AI provider, or on an invalid reply, stories pass
-   through unchanged.
+   one league reach 0.76. They do catch a wrong answer: a story joins a group only when it is at
+   least 0.50 close to the group's lead, since below that nearly every pair the model joined in
+   real runs was unrelated. One that is not stays a story of its own. Without an AI provider, or
+   on an invalid reply, stories pass through unchanged.
 4. **Floor:** every enabled category with an eligible story gets up to
    `digest.min_per_category` (default 1) slots, so a busy category cannot crowd out a quiet one.
    With more than 50 categories in the run there may be fewer slots than categories: the floor
@@ -285,7 +287,7 @@ selection time by a diversity check (§1.8).
   summary, in one language (English when it is an output language, else the first), and its
   answer applies to every language. The best-ranked story of a group keeps its text and takes
   over the other stories' outlets, in its sources and in the history, so a merged story does not
-  return the next day. Freed slots are not refilled: the briefing is one story shorter. Without
+  return the next day. The written entries must be 0.50 close here too. Freed slots are not refilled: the briefing is one story shorter. Without
   an AI provider, on an invalid reply, or on a reply that would merge more than a quarter of the
   stories (and more than two), nothing changes. The report counts these merges as `merged_late`.
 

@@ -240,8 +240,10 @@ uma checagem de diversidade (§1.8).
    veículos e idiomas. Cada grupo se reduz à sua notícia de nota mais alta, que guarda todos os
    veículos como membros ("também em"). Só os embeddings não dão conta disso: em execuções
    reais, a mesma notícia contada em dois idiomas fica com cosseno de 0,63–0,70, enquanto dois
-   jogos diferentes do mesmo campeonato chegam a 0,76. Sem provedor de IA, ou com uma resposta
-   inválida, as notícias passam sem mudança.
+   jogos diferentes do mesmo campeonato chegam a 0,76. Mas eles pegam uma resposta errada: uma
+   notícia só entra num grupo quando fica a pelo menos 0,50 da principal, porque abaixo disso quase
+   todo par que o modelo juntou em execuções reais não tinha relação. A que não fica continua
+   separada. Sem provedor de IA, ou com uma resposta inválida, as notícias passam sem mudança.
 4. **Piso:** toda categoria ativa com uma notícia elegível ganha até
    `digest.min_per_category` (padrão 1) vagas, para que uma categoria movimentada não tome o
    espaço de uma mais calma. Com mais de 50 categorias na execução pode haver menos vagas que
@@ -289,7 +291,8 @@ uma checagem de diversidade (§1.8).
   Mais uma chamada ao modelo de nota lê cada manchete redigida e os primeiros 240 caracteres do
   resumo, em um idioma (inglês, se for idioma de saída; senão, o primeiro), e a resposta vale para
   todos os idiomas. A notícia mais bem colocada do grupo mantém o seu texto e assume os veículos
-  das outras, nas fontes e no histórico, então a notícia fundida não volta no dia seguinte. As
+  das outras, nas fontes e no histórico, então a notícia fundida não volta no dia seguinte. Os
+  textos redigidos também precisam ficar a 0,50 um do outro. As
   vagas liberadas não são preenchidas: o briefing fica com uma notícia a menos. Sem provedor de
   IA, com uma resposta inválida ou com uma resposta que fundiria mais de um quarto das notícias (e
   mais de duas), nada muda. O relatório conta essas fusões como `merged_late`.
