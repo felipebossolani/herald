@@ -188,8 +188,9 @@ ChatGPT subscription, a local Ollama model, or none (see <a href="/docs/provider
 </ul>
 <h2 id="what-the-agent-does"><a class="anchor" href="#what-the-agent-does">What the agent does</a></h2>
 <ol>
-<li>Checks the machine: Docker, or uv and git, and the Claude or Codex CLI if you use a
-subscription.</li>
+<li>Checks the machine: Docker, or uv and git, the Claude or Codex CLI if you use a
+subscription, and cron for the daily run. If cron is missing or stopped, it tells you what to
+install or start before going on, or offers GitHub Actions.</li>
 <li>Sets up <code>~/herald</code>: with the Docker image <code>ghcr.io/felipebossolani/herald:beta</code>, or from a
 clone of the latest beta release with uv when your provider needs the host (<code>claude-code</code>,
 <code>codex</code>, <code>ollama</code>) or Docker is missing. It writes a small <code>herald</code> launcher there, so every

@@ -5,6 +5,24 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- `herald schedule` no longer reads as scheduled when nothing is (#205): without a default time
+  the enabled categories say `not scheduled`, and categories that are off show no days.
+- `herald runs` says `all enabled` instead of `all` for a run without a category filter (#205),
+  since it covers the categories that were on, not the whole catalog.
+- The agent install runbook is shorter, under 30,000 bytes instead of 33,300, and says how to read
+  it in parts when a terminal cuts it (#205). It also covers installing as root, and says that a
+  briefing without AI has cut entries, some with no text.
+
+### Fixed
+- The runbook checks for cron in its first step (#205): on a machine without `crontab`, or without
+  a running cron daemon, the user learns at once what to install or start, or can choose GitHub
+  Actions, instead of finding out at the end.
+- Every command a hint names follows `HERALD_COMMAND` (#205), so an install made by the runbook
+  says `./herald schedule set HH:MM`, not `herald schedule set HH:MM`.
+- On a shared machine the runbook halves the threads Herald would really use (#205): half the CPUs
+  changed nothing with 8 or more, since the default stops at 4.
+
 ## [0.4.2-beta] - 2026-12-25
 
 Patch beta: an event no longer appears twice under two headlines, sources that had gone

@@ -31,8 +31,9 @@ One question at a time, each with a suggested answer, in the language you write 
 
 ## What the agent does
 
-1. Checks the machine: Docker, or uv and git, and the Claude or Codex CLI if you use a
-   subscription.
+1. Checks the machine: Docker, or uv and git, the Claude or Codex CLI if you use a
+   subscription, and cron for the daily run. If cron is missing or stopped, it tells you what to
+   install or start before going on, or offers GitHub Actions.
 2. Sets up `~/herald`: with the Docker image `ghcr.io/felipebossolani/herald:beta`, or from a
    clone of the latest beta release with uv when your provider needs the host (`claude-code`,
    `codex`, `ollama`) or Docker is missing. It writes a small `herald` launcher there, so every

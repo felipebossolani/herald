@@ -33,8 +33,9 @@ Uma pergunta por vez, cada uma com uma resposta sugerida, no idioma em que você
 
 ## O que o agente faz
 
-1. Confere a máquina: Docker, ou uv e git, e a CLI do Claude ou do Codex se você usa uma
-   assinatura.
+1. Confere a máquina: Docker, ou uv e git, a CLI do Claude ou do Codex se você usa uma
+   assinatura, e o cron para a execução diária. Se o cron falta ou está parado, ele diz o que
+   instalar ou iniciar antes de seguir, ou oferece o GitHub Actions.
 2. Monta `~/herald`: com a imagem Docker `ghcr.io/felipebossolani/herald:beta`, ou a partir de
    um clone da última versão beta com uv quando o seu provedor precisa da máquina
    (`claude-code`, `codex`, `ollama`) ou quando falta o Docker. Ele grava ali um pequeno lançador

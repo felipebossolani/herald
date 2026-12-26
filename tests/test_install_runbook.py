@@ -401,12 +401,42 @@ def test_Should_LeaveNoEmptyCrontab_When_HeraldIsUninstalled(tmp_path, before, a
 
 def test_Should_CapTheEmbeddingThreads_When_TheMachineIsShared():
     """Four ranking threads on a 6-CPU host that also ran a production job took the load to 25
-    (#194): the agent asks, and caps `embeddings.threads` at half of `nproc`."""
+    (#194): the agent asks, and halves the threads Herald would use."""
     assert "nproc" in shell_lines(RUNBOOK)
     text = RUNBOOK.read_text(encoding="utf-8")
-    shared = text.split("**Shared machine.**", 1)[1].split("\n\n", 1)[0]
+    shared = " ".join(text.split("**Shared machine.**", 1)[1].split("\n\n", 1)[0].split())
     assert "Ask whether this machine also runs other work" in shared
-    assert '`"threads"`' in shared and "`embeddings`" in shared and "half" in shared
+    assert '`"threads"`' in shared and "`embeddings`" in shared and "halve" in shared
+    assert "`2` with 4 CPUs or more" in shared  # below the default cap of 4 (#205)
     assert text.index("**Shared machine.**") < text.index(
         "HERALD_AI_PROVIDER=none ./herald --dry-run"
     )
+
+
+def test_Should_FitInOneRead_When_AnAgentFetchesTheRunbook():
+    """At 33 KB it was cut in the agent's terminal (#205); 30,000 characters is a common limit."""
+    text = RUNBOOK.read_text(encoding="utf-8")
+    assert len(text.encode()) < 30_000
+    intro = text.split("\n## ", 1)[0]
+    assert "-o ~/herald-install.md" in intro and "in parts" in intro
+
+
+def test_Should_PointAtChannelSections_When_TheTableNamesAGuide():
+    text = RUNBOOK.read_text(encoding="utf-8")
+    anchors = re.findall(r"\| `#([\w-]+)` \|$", text, re.M)
+    page = (SITE / "docs/channels/index.html").read_text(encoding="utf-8")
+    assert len(anchors) == 10
+    assert not [a for a in anchors if f'id="{a}"' not in page]
+
+
+def test_Should_FindOutAboutCronFirst_When_TheMachineIsChecked():
+    """A machine without `crontab` was only noticed at the scheduling step (#205)."""
+    text = RUNBOOK.read_text(encoding="utf-8")
+    check = text.split("## 1. ", 1)[1].split("\n## ", 1)[0]
+    lines = shell_lines_of(check)
+    assert any("command -v" in line and "crontab" in line for line in lines)
+    assert any("/proc/[0-9]*/comm" in line for line in lines)  # the daemon, without procps
+    assert "`apt install cron`" in check and "GitHub Actions" in " ".join(check.split())
+    assert not any("sudo" in line for line in shell_lines(RUNBOOK))
+    uninstall = " ".join(text.split("## Uninstalling", 1)[1].split())
+    assert "`crontab` lines when `command -v crontab` prints nothing" in uninstall
