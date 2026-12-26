@@ -7,6 +7,12 @@ names:
   fr: "Sport américain"
   it: "Sport USA"
   de: "US-Sport"
+  nl: "Sport VS"
+  pl: "Sport w USA"
+  tr: "ABD Spor"
+  id: "Olahraga AS"
+  ja: "米国のスポーツ"
+  ko: "미국 스포츠"
 description: >
   US sports: NFL, NBA, MLB, NHL, MLS, WNBA, college football and basketball, US golf and tennis,
   trades, free agency, drafts, coaching changes, injuries to star players, league business and

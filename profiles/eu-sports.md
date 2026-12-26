@@ -7,6 +7,12 @@ names:
   fr: "Sport : Europe et monde"
   it: "Sport: Europa e mondo"
   de: "Sport in Europa und der Welt"
+  nl: "Sport in Europa en de wereld"
+  pl: "Sport w Europie i na świecie"
+  tr: "Avrupa ve Dünya Sporu"
+  id: "Olahraga Eropa & Dunia"
+  ja: "欧州・世界のスポーツ"
+  ko: "유럽·세계 스포츠"
 description: >
   European and international sports: Premier League, LaLiga, Serie A, Bundesliga, Ligue 1 and the
   other European leagues, Champions League, Europa League, Conference League, international

@@ -27,6 +27,7 @@ TITLE_LIMIT = 180  # keeps 5 parameters plus the template text under the 1024-ch
 ALERT_LIMIT = 500
 TEMPLATE_LANGUAGES = {
     "pt-BR": "pt_BR", "en": "en_US", "es": "es", "fr": "fr", "it": "it", "de": "de",
+    "nl": "nl", "pl": "pl", "tr": "tr", "id": "id", "ja": "ja", "ko": "ko",
 }  # fmt: skip
 E164 = re.compile(r"^\+[1-9]\d{7,14}$")
 MAX_ATTEMPTS = 3

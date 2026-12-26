@@ -189,7 +189,7 @@ def build_parser() -> argparse.ArgumentParser:
         "values",
         nargs="+",
         metavar="VALUE",
-        help="languages: codes, the first is the primary (pt-BR en es fr it de); "
+        help=f"languages: codes, the first is the primary ({' '.join(LANGUAGES)}); "
         "channels: notifier types to turn on, the rest go off (or none); "
         "timezone: an IANA name such as America/Sao_Paulo; "
         "provider: anthropic, openai, ..., none (HERALD_AI_PROVIDER in .env)",

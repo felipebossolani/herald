@@ -176,8 +176,8 @@
 account, and what happens when a run fails.</p>
 <p>Turn on one or more channels in the <code>notifiers</code> list in <code>config.json</code> (<code>&quot;enabled&quot;: true</code>), or
 with <code>herald config set channels telegram slack</code> (the types listed go on, every other one off). Each
-channel picks its own <code>languages</code> from <code>output.languages</code> (<code>pt-BR</code>, <code>en</code>, <code>es</code>, <code>fr</code>, <code>it</code>, <code>de</code>;
-see <a href="/docs/configuration/#output-languages">Output languages</a>); without <code>languages</code> it gets
+channel picks its own <code>languages</code> from <code>output.languages</code> (<code>pt-BR</code>, <code>en</code>, <code>es</code>, <code>fr</code>, <code>it</code>, <code>de</code>,
+<code>nl</code>, <code>pl</code>, <code>tr</code>, <code>id</code>, <code>ja</code>, <code>ko</code>; see <a href="/docs/configuration/#output-languages">Output languages</a>); without <code>languages</code> it gets
 <code>output.primary</code>.</p>
 <div class="table-wrap" tabindex="0">
 <table>
@@ -284,7 +284,7 @@ settings a send needs (an email <code>from</code>, the SMTP login), and exits wi
 fails. Without <code>--sample</code> it reads
 <code>data/briefings/&lt;date&gt;.&lt;lang&gt;.md</code> (<code>--date</code>, default the latest), the stories of that day's run
 and a read-only copy of your subscribers; nothing is written. <code>--sample</code> ignores <code>--date</code>; its
-briefing is written in all six output languages, so every channel <code>languages</code> setting has
+briefing is written in all twelve output languages, so every channel <code>languages</code> setting has
 something to show.</p>
 <p><code>herald notify send</code> takes the same options and delivers for real, printing only the outcome of
 each delivery (exit code 1 when one fails, or when a channel reaches nobody in any of its
@@ -464,7 +464,7 @@ WHATSAPP_PHONE_NUMBER_ID=106540352242922
 </li>
 </ol>
 <p>Other keys: <code>api_version</code> (Graph API version, default <code>v27.0</code>), <code>template_languages</code> (Herald
-language to Meta code, default <code>{&quot;pt-BR&quot;: &quot;pt_BR&quot;, &quot;en&quot;: &quot;en_US&quot;, &quot;es&quot;: &quot;es&quot;, &quot;fr&quot;: &quot;fr&quot;, &quot;it&quot;: &quot;it&quot;, &quot;de&quot;: &quot;de&quot;}</code>; the template needs an approved translation in each), <code>url_button</code> (default
+language to Meta code, default <code>{&quot;pt-BR&quot;: &quot;pt_BR&quot;, &quot;en&quot;: &quot;en_US&quot;, &quot;es&quot;: &quot;es&quot;, &quot;fr&quot;: &quot;fr&quot;, &quot;it&quot;: &quot;it&quot;, &quot;de&quot;: &quot;de&quot;, &quot;nl&quot;: &quot;nl&quot;, &quot;pl&quot;: &quot;pl&quot;, &quot;tr&quot;: &quot;tr&quot;, &quot;id&quot;: &quot;id&quot;, &quot;ja&quot;: &quot;ja&quot;, &quot;ko&quot;: &quot;ko&quot;}</code>; the template needs an approved translation in each), <code>url_button</code> (default
 <code>false</code>) and <code>alert_template</code> (below). Each recipient gets every language in <code>languages</code>, so set
 one language per block.</p>
 <p><strong>Alerts.</strong> WhatsApp gets run-failure alerts only with <code>&quot;alerts&quot;: true</code>. Without more setup the

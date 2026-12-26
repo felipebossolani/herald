@@ -7,6 +7,12 @@ names:
   fr: "Économie américaine et Fed"
   it: "Economia USA e Fed"
   de: "US-Wirtschaft und Fed"
+  nl: "Amerikaanse economie en Fed"
+  pl: "Gospodarka USA i Fed"
+  tr: "ABD Ekonomisi ve Fed"
+  id: "Ekonomi AS & The Fed"
+  ja: "米国経済・FRB"
+  ko: "미국 경제·연준"
 description: >
   US macroeconomy and the Federal Reserve: FOMC decisions, Fed speeches and minutes, inflation (CPI,
   PCE, PPI), jobs (payrolls, unemployment, JOLTS), GDP, consumer spending, housing, Treasury

@@ -7,6 +7,12 @@ names:
   fr: "Sciences"
   it: "Scienza"
   de: "Wissenschaft"
+  nl: "Wetenschap"
+  pl: "Nauka"
+  tr: "Bilim"
+  id: "Sains"
+  ja: "科学"
+  ko: "과학"
 description: >
   Ciência no Brasil e no mundo: pesquisa publicada em periódicos revisados por pares, descobertas em
   física, astronomia, biologia, genética, paleontologia, neurociência e matemática, exploração

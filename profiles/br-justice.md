@@ -7,6 +7,12 @@ names:
   fr: "Justice au Brésil"
   it: "Giustizia in Brasile"
   de: "Justiz in Brasilien"
+  nl: "Justitie Brazilië"
+  pl: "Wymiar sprawiedliwości w Brazylii"
+  tr: "Brezilya Yargı"
+  id: "Hukum & Peradilan Brasil"
+  ja: "ブラジルの司法"
+  ko: "브라질 사법"
 description: >
   Justiça brasileira: decisões do STF, STJ, TST e tribunais que mudam direitos e jurisprudência,
   repercussão geral, recursos repetitivos e súmulas, CNJ, Ministério Público, operações da Polícia

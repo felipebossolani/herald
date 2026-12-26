@@ -7,6 +7,12 @@ names:
   fr: "Cinéma, TV et musique"
   it: "Cinema, TV e musica"
   de: "Film, TV und Musik"
+  nl: "Film, tv en muziek"
+  pl: "Film, telewizja i muzyka"
+  tr: "Sinema, TV ve Müzik"
+  id: "Film, TV & Musik"
+  ja: "映画・テレビ・音楽"
+  ko: "영화·TV·음악"
 description: >
   Cinema, televisão, streaming e música no Brasil e no mundo como indústria e como notícia:
   bilheteria e audiência, fusões de estúdios, plataformas (Netflix, Globoplay, Disney+, Spotify),

@@ -7,6 +7,12 @@ names:
   fr: "Régulation aux États-Unis"
   it: "Regolamentazione USA"
   de: "US-Regulierung"
+  nl: "Regelgeving VS"
+  pl: "Regulacje w USA"
+  tr: "ABD Düzenlemeleri"
+  id: "Regulasi AS"
+  ja: "米国の規制"
+  ko: "미국 규제"
 description: >
   US financial and technology regulation: SEC, CFPB, OCC, FDIC, Federal Reserve supervision, CFTC,
   FINRA, Treasury and FinCEN, Federal Register rules, enforcement actions, bank charters, stablecoin

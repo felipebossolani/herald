@@ -15,7 +15,7 @@
 set -uo pipefail
 
 CHANNELS=(email matrix ntfy webhook-hmac webhook-standard-webhooks webhook-bearer)
-LANGUAGES=(pt-BR en es fr it de)
+LANGUAGES=(pt-BR en es fr it de nl pl tr id ja ko)
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 MAILPIT="http://127.0.0.1:${E2E_MAILPIT_PORT:-18025}"
 CONDUIT="http://127.0.0.1:${E2E_CONDUIT_PORT:-16167}"

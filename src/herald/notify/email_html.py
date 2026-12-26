@@ -12,6 +12,7 @@ from __future__ import annotations
 import html
 import re
 
+from ..i18n import CJK_FONTS
 from .markup import to_html_fragment
 
 INK, PAPER, SUNRISE, EMBER, PRESS, FOG = (
@@ -24,6 +25,7 @@ INK, PAPER, SUNRISE, EMBER, PRESS, FOG = (
 )
 SERIF = "'Source Serif 4',Georgia,'Times New Roman',serif"
 SANS = "'IBM Plex Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
+MSO_SERIF = "Georgia, 'Times New Roman', serif"  # Outlook for Windows
 PREHEADER_LIMIT = 140
 
 # Inline style per Markdown-generated tag. Class names hook the dark-mode overrides.
@@ -155,6 +157,23 @@ def _logo(logo_url: str | None, logo_dark_url: str | None) -> str:
     return light + dark
 
 
+def _localize(page: str, lang: str) -> str:
+    """Adapt the finished page's styles to scripts the Latin ones do not suit."""
+    if lang == "tr":
+        # clients that drop `lang` would capitalize i as I instead of İ
+        return page.replace("text-transform:uppercase;", "")
+    if lang in CJK_FONTS:
+        serif, sans = CJK_FONTS[lang]
+        page = page.replace(SERIF, SERIF.replace(",serif", f",{serif},serif"))
+        page = page.replace(SANS, SANS.replace(",sans-serif", f",{sans},sans-serif"))
+        page = page.replace(MSO_SERIF, f"Georgia, {serif}, serif")
+        page = page.replace("font-style:italic;", "")  # neither script has italics
+        page = page.replace("<em>", '<em style="font-style:normal;">')
+    if lang == "ko":  # break lines between words, not syllables
+        page = page.replace('<td class="px" style="', '<td class="px" style="word-break:keep-all;')
+    return page
+
+
 def to_email_html(
     markdown: str,
     footer_html: str = "",
@@ -181,7 +200,7 @@ def to_email_html(
         if kicker
         else ""
     )
-    return f"""<!doctype html>
+    page = f"""<!doctype html>
 <html lang="{html.escape(lang)}" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
 <head>
 <meta charset="utf-8">
@@ -193,12 +212,12 @@ def to_email_html(
 <meta name="supported-color-schemes" content="light dark">
 <title>{html.escape(title, quote=False)}</title>
 <!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript>
-<style>body, table, td, p, h2, h3, li, a, span {{ font-family: Georgia, 'Times New Roman', serif !important; }}</style><![endif]-->
+<style>body, table, td, p, h2, h3, li, a, span {{ font-family: {MSO_SERIF} !important; }}</style><![endif]-->
 <style>{_HEAD_STYLE}</style>
 </head>
 <body class="hb" style="margin:0;padding:0;background-color:{PAPER};">
 <div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">{pre}{pad}</div>
-<table role="presentation" class="hb" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{PAPER}" style="background-color:{PAPER};">
+<table role="presentation" class="hb" lang="{html.escape(lang)}" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{PAPER}" style="background-color:{PAPER};">
 <tr><td align="center" style="padding:16px 0;">
 <!--[if mso]><table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
 <table role="presentation" class="hc" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
@@ -217,3 +236,4 @@ def to_email_html(
 </table>
 </body>
 </html>"""
+    return _localize(page, lang)

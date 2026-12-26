@@ -7,6 +7,12 @@ names:
   fr: "Régulation au Brésil"
   it: "Regolamentazione in Brasile"
   de: "Regulierung in Brasilien"
+  nl: "Regelgeving Brazilië"
+  pl: "Regulacje w Brazylii"
+  tr: "Brezilya Düzenlemeleri"
+  id: "Regulasi Brasil"
+  ja: "ブラジルの規制"
+  ko: "브라질 규제"
 description: >
   Regulação financeira e de tecnologia no Brasil: resoluções do CMN e do Banco Central, normas da
   CVM, consultas e audiências públicas, Receita Federal, CADE, ANPD e LGPD, SUSEP, PREVIC, ANATEL,

@@ -60,7 +60,7 @@ itself and never runs in CI.
 
 Vendors without a self-hostable stand-in are covered in the test suite instead:
 `tests/test_connector_contracts.py` runs `herald notify preview` for each of them with a long
-six-language briefing and checks every request against the vendor contract in
+briefing in every output language and checks every request against the vendor contract in
 `tests/contracts/` and its size limits. What each connector has, and the live checks that need
 real accounts, are in [`docs/release-checklist.md`](release-checklist.md).
 

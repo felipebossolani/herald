@@ -21,7 +21,7 @@ agent use the network and Docker when it asks: it has to download Herald.
 One question at a time, each with a suggested answer, in the language you write to it:
 
 - the language of the briefing: Brazilian Portuguese, English, Spanish, French, Italian or
-  German, or several;
+  German, or, in beta, Dutch, Polish, Turkish, Indonesian, Japanese or Korean; or several;
 - the AI provider: an API key (Anthropic, OpenAI, OpenRouter, OpenCode, Gemini), your Claude or
   ChatGPT subscription, a local Ollama model, or none (see [AI providers](providers.md));
 - the categories to follow, such as your region plus global tech and macro

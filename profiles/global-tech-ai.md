@@ -7,6 +7,12 @@ names:
   fr: "Tech et IA"
   it: "Tecnologia e IA"
   de: "Tech und KI"
+  nl: "Tech en AI"
+  pl: "Technologie i AI"
+  tr: "Teknoloji ve Yapay Zekâ"
+  id: "Teknologi & AI"
+  ja: "テック・AI"
+  ko: "테크·AI"
 description: >
   Global technology and artificial intelligence: new AI models and research, AI labs (OpenAI,
   Anthropic, Google DeepMind, Meta, Mistral), chips and GPUs, cloud infrastructure, developer tools,

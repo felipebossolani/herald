@@ -27,7 +27,7 @@ from zoneinfo import ZoneInfo
 
 from . import __version__
 from .config import Config
-from .i18n import SITE, pick
+from .i18n import CJK_FONTS, SITE, pick
 from .notify.markup import to_html_fragment
 from .pipeline.render import BRIEFING_NAME, briefing_name
 
@@ -58,6 +58,16 @@ h2 { font: 600 0.8rem/1.4 var(--sans); letter-spacing: 0.08em; text-transform: u
 h3 { font-size: 1.2rem; line-height: 1.3; margin: 1.5rem 0 0.25rem; }
 a { color: var(--ember); } ul { padding-left: 1.2rem; } hr { border: 0; border-top: 1px solid var(--press); }
 """
+# Japanese and Korean: their own fonts, no slanted text (neither script has italics), and line
+# breaks by their rules (Korean between words, not syllables)
+STYLE += "".join(
+    f""":lang({lang}) {{ --serif: "Source Serif 4", Georgia, {serif}, serif;
+  --sans: "IBM Plex Sans", {sans}, system-ui, sans-serif; }}
+:lang({lang}) em {{ font-style: normal; }}
+"""
+    for lang, (serif, sans) in CJK_FONTS.items()
+)
+STYLE += ":lang(ja) { line-break: strict; } :lang(ko) { word-break: keep-all; }\n"
 
 
 @dataclass(frozen=True)
@@ -245,7 +255,7 @@ def _index(entries: list[Entry], langs: list[str], base: str) -> str:
     feeds = ""
     if base:
         feeds = "".join(
-            f'<p class="meta">{text(lang)["feeds"]} ({lang}): '
+            f'<p class="meta" lang="{lang}">{text(lang)["feeds"]} ({lang}): '
             f'<a href="{lang}/feed.xml">RSS</a> · <a href="{lang}/atom.xml">Atom</a> · '
             f'<a href="{lang}/feed.json">JSON Feed</a></p>\n'
             for lang in langs

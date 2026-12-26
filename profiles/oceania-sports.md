@@ -7,6 +7,12 @@ names:
   fr: "Sport en Océanie"
   it: "Sport in Oceania"
   de: "Sport in Ozeanien"
+  nl: "Sport Oceanië"
+  pl: "Sport w Oceanii"
+  tr: "Okyanusya Spor"
+  id: "Olahraga Oseania"
+  ja: "オセアニアのスポーツ"
+  ko: "오세아니아 스포츠"
 description: >
   Australian and New Zealand sports: AFL and AFLW, NRL and State of Origin, A-Leagues, cricket
   (Test, ODI, T20, Big Bash, the Ashes), rugby union (Wallabies, All Blacks, Super Rugby, Rugby

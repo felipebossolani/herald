@@ -5,8 +5,8 @@ account, and what happens when a run fails.
 
 Turn on one or more channels in the `notifiers` list in `config.json` (`"enabled": true`), or
 with `herald config set channels telegram slack` (the types listed go on, every other one off). Each
-channel picks its own `languages` from `output.languages` (`pt-BR`, `en`, `es`, `fr`, `it`, `de`;
-see [Output languages](configuration.md#output-languages)); without `languages` it gets
+channel picks its own `languages` from `output.languages` (`pt-BR`, `en`, `es`, `fr`, `it`, `de`,
+`nl`, `pl`, `tr`, `id`, `ja`, `ko`; see [Output languages](configuration.md#output-languages)); without `languages` it gets
 `output.primary`.
 
 | Channel | You get | Config keys |
@@ -63,7 +63,7 @@ settings a send needs (an email `from`, the SMTP login), and exits with code 1 w
 fails. Without `--sample` it reads
 `data/briefings/<date>.<lang>.md` (`--date`, default the latest), the stories of that day's run
 and a read-only copy of your subscribers; nothing is written. `--sample` ignores `--date`; its
-briefing is written in all six output languages, so every channel `languages` setting has
+briefing is written in all twelve output languages, so every channel `languages` setting has
 something to show.
 
 `herald notify send` takes the same options and delivers for real, printing only the outcome of
@@ -227,7 +227,7 @@ two modes:
 
 Other keys: `api_version` (Graph API version, default `v27.0`), `template_languages` (Herald
 language to Meta code, default `{"pt-BR": "pt_BR", "en": "en_US", "es": "es", "fr": "fr",
-"it": "it", "de": "de"}`; the template needs an approved translation in each), `url_button` (default
+"it": "it", "de": "de", "nl": "nl", "pl": "pl", "tr": "tr", "id": "id", "ja": "ja", "ko": "ko"}`; the template needs an approved translation in each), `url_button` (default
 `false`) and `alert_template` (below). Each recipient gets every language in `languages`, so set
 one language per block.
 

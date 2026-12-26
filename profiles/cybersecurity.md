@@ -7,6 +7,12 @@ names:
   fr: "Cybersécurité"
   it: "Cybersicurezza"
   de: "Cybersicherheit"
+  nl: "Cyberbeveiliging"
+  pl: "Cyberbezpieczeństwo"
+  tr: "Siber Güvenlik"
+  id: "Keamanan Siber"
+  ja: "サイバーセキュリティ"
+  ko: "사이버 보안"
 description: >
   Segurança digital no Brasil e no mundo: ataques e ransomware, vazamentos de dados, falhas
   exploradas em softwares muito usados, espionagem e grupos ligados a Estados, prisões e operações

@@ -7,7 +7,7 @@ Ligue um ou mais canais na lista `notifiers` do `config.json` (`"enabled": true`
 `herald config set channels telegram slack` (os tipos listados ligam, todos os outros
 desligam). Cada canal
 escolhe os próprios `languages` entre os de `output.languages` (`pt-BR`, `en`, `es`, `fr`, `it`,
-`de`; veja [Idiomas de saída](configuration.md#idiomas-de-saída)); sem `languages`, ele recebe o
+`de`, `nl`, `pl`, `tr`, `id`, `ja`, `ko`; veja [Idiomas de saída](configuration.md#idiomas-de-saída)); sem `languages`, ele recebe o
 `output.primary`.
 
 | Canal | O que você recebe | Chaves de configuração |
@@ -64,7 +64,7 @@ mesmas configurações de que um envio precisa (o `from` do email, o login SMTP)
 quando algum canal falha. Sem `--sample`, ele lê
 `data/briefings/<date>.<lang>.md` (`--date`, por padrão o mais recente), as notícias da execução
 daquele dia e uma cópia somente leitura dos seus assinantes; nada é gravado. `--sample` ignora
-`--date`; o briefing de exemplo está escrito nos seis idiomas de saída, então qualquer `languages`
+`--date`; o briefing de exemplo está escrito nos doze idiomas de saída, então qualquer `languages`
 de canal tem algo para mostrar.
 
 `herald notify send` aceita as mesmas opções e entrega de verdade, mostrando só o resultado de cada
@@ -232,7 +232,7 @@ existem dois modos:
 
 Outras chaves: `api_version` (versão da Graph API, padrão `v27.0`), `template_languages` (idioma
 do Herald para o código da Meta, padrão `{"pt-BR": "pt_BR", "en": "en_US", "es": "es", "fr": "fr",
-"it": "it", "de": "de"}`; o template precisa de uma tradução aprovada em cada um), `url_button`
+"it": "it", "de": "de", "nl": "nl", "pl": "pl", "tr": "tr", "id": "id", "ja": "ja", "ko": "ko"}`; o template precisa de uma tradução aprovada em cada um), `url_button`
 (padrão `false`) e `alert_template` (abaixo). Cada destinatário recebe todos os idiomas de
 `languages`, então use um idioma por bloco.
 

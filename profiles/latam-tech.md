@@ -7,6 +7,12 @@ names:
   fr: "Tech et fintech en Amérique latine"
   it: "Tecnologia e fintech in America Latina"
   de: "Tech und Fintech in Lateinamerika"
+  nl: "Tech en fintech Latijns-Amerika"
+  pl: "Technologie i fintech w Ameryce Łacińskiej"
+  tr: "Latin Amerika Teknoloji ve Fintek"
+  id: "Teknologi & Fintech Amerika Latin"
+  ja: "中南米のテック・フィンテック"
+  ko: "중남미 테크·핀테크"
 description: >
   Tecnologia e fintech na América Latina e no Caribe fora do Brasil: Mercado Libre, Mercado Pago,
   Nubank no México e na Colômbia, neobancos, pagamentos instantâneos (Bre-B, SPEI, Transferencias

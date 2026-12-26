@@ -7,6 +7,12 @@ names:
   fr: "Tech et start-up au Brésil"
   it: "Tecnologia e startup in Brasile"
   de: "Tech und Start-ups in Brasilien"
+  nl: "Tech en start-ups Brazilië"
+  pl: "Technologie i start-upy w Brazylii"
+  tr: "Brezilya Teknoloji ve Girişimler"
+  id: "Teknologi & Startup Brasil"
+  ja: "ブラジルのテック・スタートアップ"
+  ko: "브라질 테크·스타트업"
 description: >
   Ecossistema de tecnologia brasileiro: startups, venture capital, big techs no Brasil, inteligência
   artificial aplicada, data centers, telecom e 5G, segurança cibernética, vazamentos de dados,

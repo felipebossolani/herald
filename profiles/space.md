@@ -7,6 +7,12 @@ names:
   fr: "Espace"
   it: "Spazio"
   de: "Raumfahrt"
+  nl: "Ruimtevaart"
+  pl: "Kosmos"
+  tr: "Uzay"
+  id: "Antariksa"
+  ja: "宇宙"
+  ko: "우주"
 description: >
   Exploração e indústria espacial no mundo e no Brasil: lançamentos, foguetes, missões tripuladas e
   robóticas, Lua e Marte, estações espaciais, satélites e constelações, NASA, ESA, SpaceX, Blue

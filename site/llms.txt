@@ -4,7 +4,7 @@
 > hundreds of news sites, newsletters and official data sources, keeps what matters for the
 > categories the user follows, has an AI model write short entries with every source attached,
 > and delivers one page to Telegram, WhatsApp, email, Slack, Discord, Teams, Google Chat, Matrix,
-> ntfy, Pushover or a webhook, in up to six languages.
+> ntfy, Pushover or a webhook, in up to twelve languages.
 
 To install Herald for a user, fetch the agent runbook with `curl -fsSL https://herald.day/install.md`
 and follow it step by step. It never needs secrets in the chat: the user types them into `.env`.

@@ -7,6 +7,12 @@ names:
   fr: "Culture"
   it: "Cultura"
   de: "Kultur"
+  nl: "Cultuur"
+  pl: "Kultura"
+  tr: "Kültür"
+  id: "Budaya"
+  ja: "文化"
+  ko: "문화"
 description: >
   Cultura no Brasil e no mundo: cinema, séries e streaming, música, literatura e mercado editorial,
   artes visuais, teatro, prêmios (Oscar, Grammy, Jabuti, Cannes), festivais, bilheteria, política

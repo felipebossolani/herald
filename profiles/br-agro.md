@@ -7,6 +7,12 @@ names:
   fr: "Agro-industrie au Brésil"
   it: "Agribusiness in Brasile"
   de: "Agrarwirtschaft in Brasilien"
+  nl: "Agrosector Brazilië"
+  pl: "Brazylijski agrobiznes"
+  tr: "Brezilya Tarım Sektörü"
+  id: "Agribisnis Brasil"
+  ja: "ブラジルの農業ビジネス"
+  ko: "브라질 농업"
 description: >
   Agronegócio brasileiro: safra de soja, milho, café, cana, algodão e laranja, pecuária e carnes,
   exportações, Conab, Ministério da Agricultura, Plano Safra e crédito rural, seguro rural,

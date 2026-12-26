@@ -23,8 +23,8 @@
 Herald ist ein quelloffenes tägliches Briefing, das auf Ihrem eigenen Rechner läuft. Jeden Morgen
 liest es Nachrichtenseiten, Newsletter und amtliche Daten, behält, was für Ihre Kategorien zählt,
 und liefert eine kurze Seite mit allen Quellen, standardmäßig auf brasilianischem Portugiesisch
-und auf Englisch, auf Wunsch auch auf Spanisch, Französisch, Italienisch und Deutsch
-([output languages](docs/configuration.md#output-languages)).
+und auf Englisch, auf Wunsch auch in zehn weiteren Sprachen, von Spanisch und Deutsch
+bis Japanisch und Koreanisch ([output languages](docs/configuration.md#output-languages)).
 
 ## So sieht ein Morgen aus
 

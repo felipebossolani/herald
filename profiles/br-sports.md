@@ -7,6 +7,12 @@ names:
   fr: "Sport au Brésil"
   it: "Sport in Brasile"
   de: "Sport in Brasilien"
+  nl: "Sport Brazilië"
+  pl: "Sport w Brazylii"
+  tr: "Brezilya Spor"
+  id: "Olahraga Brasil"
+  ja: "ブラジルのスポーツ"
+  ko: "브라질 스포츠"
 description: >
   Esporte brasileiro: futebol (Brasileirão, Copa do Brasil, Libertadores, Sul-Americana, Seleção
   Brasileira, clubes e transferências), atletas brasileiros no exterior, vôlei, basquete (NBB),

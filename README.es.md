@@ -23,7 +23,7 @@
 Herald es un resumen informativo diario de código abierto que se ejecuta en tu propia máquina.
 Cada mañana lee sitios de noticias, newsletters y datos oficiales, se queda con lo que importa en
 las categorías que sigues y te entrega una página breve, con la fuente de cada noticia, en
-portugués de Brasil y en inglés por defecto, o también en español, francés, italiano y alemán
+portugués de Brasil y en inglés por defecto, o en otros diez idiomas, del español y el alemán al japonés y el coreano
 ([output languages](docs/configuration.md#output-languages)).
 
 ## Cómo es una mañana

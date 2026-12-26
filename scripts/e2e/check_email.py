@@ -21,6 +21,12 @@ SUBJECTS = {
     "fr": "Herald — lundi 30 novembre 2026",
     "it": "Herald — lunedì 30 novembre 2026",
     "de": "Herald — Montag, 30. November 2026",
+    "nl": "Herald — maandag 30 november 2026",
+    "pl": "Herald — poniedziałek, 30 listopada 2026",
+    "tr": "Herald — 30 Kasım 2026 Pazartesi",
+    "id": "Herald — Senin, 30 November 2026",
+    "ja": "Herald — 2026年11月30日（月）",
+    "ko": "Herald — 2026년 11월 30일 월요일",
 }
 
 

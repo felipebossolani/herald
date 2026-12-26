@@ -7,6 +7,12 @@ names:
   fr: "Macro mondiale"
   it: "Macro globale"
   de: "Weltwirtschaft"
+  nl: "Wereldeconomie"
+  pl: "Gospodarka światowa"
+  tr: "Küresel Ekonomi"
+  id: "Ekonomi Global"
+  ja: "世界経済"
+  ko: "세계 경제"
 description: >
   Global macroeconomics and geopolitics with market impact: ECB, Bank of England, Bank of Japan,
   People's Bank of China, IMF, World Bank, BIS, OECD, China's economy, Europe, commodities and oil,

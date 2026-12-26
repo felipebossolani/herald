@@ -7,6 +7,12 @@ names:
   fr: "Économie brésilienne"
   it: "Economia brasiliana"
   de: "Brasilianische Wirtschaft"
+  nl: "Braziliaanse economie"
+  pl: "Gospodarka Brazylii"
+  tr: "Brezilya Ekonomisi"
+  id: "Ekonomi Brasil"
+  ja: "ブラジル経済"
+  ko: "브라질 경제"
 description: >
   Macroeconomia brasileira: Selic e Copom, inflação (IPCA, IGP-M), Boletim Focus, PIB, emprego
   (PNAD, Caged), atividade (IBC-Br, indústria, varejo, serviços), contas públicas, arcabouço fiscal,

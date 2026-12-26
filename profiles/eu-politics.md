@@ -7,6 +7,12 @@ names:
   fr: "Politique européenne"
   it: "Politica europea"
   de: "Europäische Politik"
+  nl: "Europese politiek"
+  pl: "Polityka w Europie"
+  tr: "Avrupa Siyaseti"
+  id: "Politik Eropa"
+  ja: "欧州政治"
+  ko: "유럽 정치"
 description: >
   European politics across the whole continent: EU institutions (Commission, Parliament, Council),
   national governments, elections, coalitions and parliaments from the UK, Germany, France, Italy,

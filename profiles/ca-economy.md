@@ -7,6 +7,12 @@ names:
   fr: "Économie canadienne"
   it: "Economia canadese"
   de: "Kanadische Wirtschaft"
+  nl: "Canadese economie"
+  pl: "Gospodarka Kanady"
+  tr: "Kanada Ekonomisi"
+  id: "Ekonomi Kanada"
+  ja: "カナダ経済"
+  ko: "캐나다 경제"
 description: >
   Canada's economy and markets: Bank of Canada rate decisions and outlook, inflation (CPI), jobs
   (Labour Force Survey) and GDP from Statistics Canada, the federal budget and deficits, the

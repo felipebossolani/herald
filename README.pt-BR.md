@@ -23,7 +23,7 @@
 O Herald é um briefing diário de código aberto que roda na sua própria máquina. Toda manhã ele lê
 sites de notícias, newsletters e dados oficiais, guarda o que importa nas categorias que você
 segue e entrega uma página curta, com a fonte de cada notícia, em português e em inglês por
-padrão, ou também em espanhol, francês, italiano e alemão
+padrão, ou em outros dez idiomas, do espanhol e do alemão ao japonês e ao coreano
 ([idiomas de saída](docs/pt-BR/configuration.md#idiomas-de-saída)).
 
 ## Como é uma manhã

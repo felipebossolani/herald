@@ -7,6 +7,12 @@ names:
   fr: "Économie Océanie"
   it: "Economia Oceania"
   de: "Wirtschaft Ozeanien"
+  nl: "Economie Oceanië"
+  pl: "Gospodarka Oceanii"
+  tr: "Okyanusya Ekonomisi"
+  id: "Ekonomi Oseania"
+  ja: "オセアニアの経済"
+  ko: "오세아니아 경제"
 description: >
   Economies and markets of Australia, New Zealand and the Pacific islands: RBA and RBNZ rate
   decisions, ABS and Stats NZ data (inflation, jobs, GDP), the ASX and NZX, the Australian and

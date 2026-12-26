@@ -7,6 +7,12 @@ names:
   fr: "Économie Asie-Pacifique"
   it: "Economia Asia-Pacifico"
   de: "Wirtschaft im Asien-Pazifik-Raum"
+  nl: "Economie Azië-Pacific"
+  pl: "Gospodarka Azji i Pacyfiku"
+  tr: "Asya-Pasifik Ekonomisi"
+  id: "Ekonomi Asia-Pasifik"
+  ja: "アジア太平洋の経済"
+  ko: "아시아·태평양 경제"
 description: >
   Asia-Pacific economies and markets: China's growth, property and stimulus, Japan, India, South
   Korea, Taiwan, Southeast Asia and Australia; central banks (PBoC, Bank of Japan, RBI, Bank of

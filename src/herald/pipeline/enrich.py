@@ -23,12 +23,22 @@ log = logging.getLogger(__name__)
 # Generous output estimate for one language entry (headline + summary + why it matters, about
 # 900 characters, plus JSON). Half of max_tokens stays free for reasoning on thinking models.
 TOKENS_PER_LANGUAGE = 600
+# Models split these into more tokens for the same story
+MORE_TOKENS = {"pl": 900, "tr": 900, "ja": 1200, "ko": 1200}
 
 
 def language_groups(languages: list[str], max_tokens: int) -> list[list[str]]:
     """Languages per enrichment call: all in one unless the output budget is too small."""
-    per_call = max(1, max_tokens // (2 * TOKENS_PER_LANGUAGE))
-    return [languages[i : i + per_call] for i in range(0, len(languages), per_call)]
+    groups: list[list[str]] = []
+    left = 0
+    for lang in languages:
+        need = 2 * MORE_TOKENS.get(lang, TOKENS_PER_LANGUAGE)
+        if not groups or need > left:
+            groups.append([])
+            left = max_tokens
+        groups[-1].append(lang)
+        left -= need
+    return groups
 
 
 def source_refs(s: Story) -> list[SourceRef]:
