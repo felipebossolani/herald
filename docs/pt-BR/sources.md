@@ -14,6 +14,12 @@ As fontes ficam em `sources/*.yaml`, agrupadas por região e tema. O catálogo i
   Taiwan, do Sudeste Asiático e da Austrália, além dos bancos centrais da região
   (`sources/apac.yaml`; veículos com paywall, como Nikkei Asia, SCMP e AFR, entram só com manchete
   e lide);
+- imprensa asiática nos próprios idiomas: japonês, chinês (continente, Taiwan e Hong Kong) e coreano
+  (`sources/asia-east.yaml`), e hindi, indonésio, vietnamita, tailandês, malaio e filipino, além de
+  mais veículos em inglês desses países e de Singapura (`sources/asia-south-southeast.yaml`). Os
+  dois têm imprensa geral, de negócios e de tecnologia, os feeds oficiais que existem e redações que
+  escrevem de fora, como BBC, DW e RFI. A mídia controlada pelo Estado ou por um partido leva
+  `spectrum: official`, com um `note` que diz quem a controla;
 - Oceania: imprensa nacional e estadual da Austrália, notícias de negócios e da ASX, o RBA e
   comunicados do governo, jornais, emissoras e comunicados do Beehive da Nova Zelândia, e veículos e
   fontes oficiais do Pacífico, de Fiji, Samoa, Tonga e Ilhas Salomão (`sources/oceania.yaml`; as
@@ -173,7 +179,15 @@ não estar em português ou em inglês:
 - a mesma notícia em dois idiomas cai no mesmo grupo quando as manchetes são traduções próximas, com
   os mesmos nomes ou números, e a etapa de fusão por LLM junta coberturas entre idiomas mais
   distantes;
-- o prompt da nota julga o que o item relata, nunca o idioma dele.
+- o prompt da nota julga o que o item relata, nunca o idioma dele;
+- manchetes em escritas sem espaço entre as palavras (chinês, japonês, tailandês) e em coreano são
+  comparadas por pares de caracteres, e um termo da watchlist é encontrado dentro do texto corrido;
+- feeds em codificações antigas (Shift_JIS, EUC-KR, GB2312, Big5) são lidos, inclusive os caracteres
+  que esses nomes deixam de fora.
+
+O modelo padrão é mais fraco em coreano e pode tomar manchetes sem relação pela mesma notícia. Por
+isso, dois itens da mesma edição em chinês, japonês ou coreano só se juntam quando as manchetes
+também têm alguns caracteres em comum.
 
 Sem embeddings (`embeddings.provider: "none"`), só as palavras-chave direcionam os itens, então dê
 um `route` fixo a uma fonte em língua estrangeira.

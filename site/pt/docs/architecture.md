@@ -176,7 +176,10 @@ os mesmos números. Dry runs usam e preenchem o cache.
    relevância; o item entra num grupo quando cosseno(título+lide) ≥ `cluster.threshold`
    (padrão 0,86) **e** os dois foram publicados com até 36 h de diferença. Sem embeddings:
    Jaccard sobre shingles normalizados do título ≥ 0,6 (as stop words de pt, en, es, fr, it,
-   de, nl, pl e sv são ignoradas).
+   de, nl, pl e sv são ignoradas; títulos em chinês, japonês, tailandês e coreano são cortados em
+   pares de caracteres). Dois itens com o mesmo `lang` `ja`, `ko` ou `zh-*` também precisam de
+   Jaccard de título ≥ 0,05, porque o modelo padrão dá a manchetes coreanas sem relação uma
+   similaridade acima do limiar.
    **Entre idiomas**, o modelo multilíngue dá a uma notícia e à sua tradução uma similaridade
    menor que a de duas cópias no mesmo idioma, então itens com `lang` diferente entram no grupo
    a partir de `cluster.threshold − 0.08` quando as manchetes também têm pelo menos duas âncoras
@@ -488,6 +491,8 @@ herald/
 │   ├── tech-ai.yaml     global.yaml      communities.yaml
 │   ├── tech-regional.yaml         # Europe, LatAm, Canada, AU/NZ tech and startup press
 │   ├── apac.yaml                  # Asia-Pacific: English-language editions + central banks
+│   ├── asia-east.yaml             # JP, CN, TW, HK, KR: local-language press + official
+│   ├── asia-south-southeast.yaml  # IN, ID, VN, TH, PH, MY, SG: local-language press + official
 │   ├── oceania.yaml               # AU, NZ and Pacific islands: press, RBA, government releases
 │   ├── mea.yaml                   # Middle East and Africa: news, energy, fintech + central banks
 │   ├── europe-southeast.yaml      # Western Balkans, Greece, Cyprus: press + official feeds

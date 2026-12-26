@@ -12,6 +12,12 @@ Sources live in `sources/*.yaml`, grouped by region and topic. The catalog inclu
 - Asia-Pacific English-language editions from China, Hong Kong, Japan, India, Korea, Taiwan,
   Southeast Asia and Australia, plus the region's central banks (`sources/apac.yaml`; paywalled
   outlets such as Nikkei Asia, SCMP and AFR are used for headline and lede only);
+- Asian press in its own languages: Japanese, Chinese (mainland, Taiwan and Hong Kong) and Korean
+  (`sources/asia-east.yaml`), and Hindi, Indonesian, Vietnamese, Thai, Malay and Filipino, plus
+  more English-language outlets of those countries and Singapore
+  (`sources/asia-south-southeast.yaml`). Both have general, business and tech press, the official
+  feeds that exist, and newsrooms writing from abroad such as the BBC, DW and RFI. State- and
+  party-controlled media are marked `spectrum: official`, with a `note` on who runs them;
 - Oceania: Australian national and state press, business and ASX news, the RBA and government
   releases, New Zealand papers, broadcasters and Beehive releases, and Pacific outlets and
   official sources from Fiji, Samoa, Tonga and Solomon Islands (`sources/oceania.yaml`; the
@@ -167,7 +173,15 @@ being Portuguese or English:
   languages;
 - the same story in two languages clusters together when the headlines are close translations
   sharing names or numbers, and the LLM merge step groups looser cross-language coverage;
-- the scoring prompt judges what an item reports, never its language.
+- the scoring prompt judges what an item reports, never its language;
+- headlines in scripts without spaces between words (Chinese, Japanese, Thai) and in Korean are
+  compared by pairs of characters, and a watchlist term is found inside the running text;
+- feeds in older encodings (Shift_JIS, EUC-KR, GB2312, Big5) are read, including the characters
+  those names leave out.
+
+The default model is weaker in Korean, where it can take unrelated headlines for the same story.
+Two items in the same Chinese, Japanese or Korean edition therefore only join when their headlines
+also share some characters.
 
 Without embeddings (`embeddings.provider: "none"`) only keywords route items, so give a
 foreign-language source a fixed `route`.

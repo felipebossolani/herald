@@ -1,0 +1,1824 @@
+- id: nhk-politics
+  name: NHK News - Politics
+  site: https://news.web.nhk/newsweb
+  type: rss
+  feed_url: https://news.web.nhk/n-data/conf/na/rss/cat4.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Public broadcaster
+- id: nhk-economy
+  name: NHK News - Economy
+  site: https://news.web.nhk/newsweb
+  type: rss
+  feed_url: https://news.web.nhk/n-data/conf/na/rss/cat5.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Public broadcaster
+- id: nhk-science-culture
+  name: NHK News - Science and Culture
+  site: https://news.web.nhk/newsweb
+  type: rss
+  feed_url: https://news.web.nhk/n-data/conf/na/rss/cat3.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - science
+  - health
+  - culture
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Public broadcaster
+- id: nhk-international
+  name: NHK News - International
+  site: https://news.web.nhk/newsweb
+  type: rss
+  feed_url: https://news.web.nhk/n-data/conf/na/rss/cat6.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Public broadcaster
+- id: asahi-politics
+  name: Asahi Shimbun - Politics
+  site: https://www.asahi.com/politics/
+  type: rss
+  feed_url: https://www.asahi.com/rss/asahi/politics.rdf
+  status: ok
+  tier: 2
+  paywall: true
+  lang: ja
+  country: JP
+  route:
+  - apac-politics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: asahi-business
+  name: Asahi Shimbun - Business
+  site: https://www.asahi.com/business/
+  type: rss
+  feed_url: https://www.asahi.com/rss/asahi/business.rdf
+  status: ok
+  tier: 2
+  paywall: true
+  lang: ja
+  country: JP
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: mainichi
+  name: Mainichi Shimbun
+  site: https://mainichi.jp
+  type: rss
+  feed_url: https://mainichi.jp/rss/etc/mainichi-flash.rss
+  status: ok
+  tier: 2
+  paywall: true
+  lang: ja
+  country: JP
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: jiji-press
+  name: Jiji Press
+  site: https://www.jiji.com
+  type: rss
+  feed_url: https://www.jiji.com/rss/ranking.rdf
+  status: ok
+  tier: 1
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: toyo-keizai
+  name: Toyo Keizai Online
+  site: https://toyokeizai.net
+  type: rss
+  feed_url: https://toyokeizai.net/list/feed/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: itmedia-news
+  name: ITmedia News
+  site: https://www.itmedia.co.jp/news/
+  type: rss
+  feed_url: https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - apac-tech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: itmedia-ai
+  name: ITmedia AI+
+  site: https://www.itmedia.co.jp/aiplus/
+  type: rss
+  feed_url: https://rss.itmedia.co.jp/rss/2.0/aiplus.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - apac-tech
+  - global-tech-ai
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: eetimes-japan
+  name: EE Times Japan
+  site: https://eetimes.itmedia.co.jp
+  type: rss
+  feed_url: https://rss.itmedia.co.jp/rss/2.0/eetimes.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - apac-tech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: gigazine
+  name: GIGAZINE
+  site: https://gigazine.net
+  type: rss
+  feed_url: https://gigazine.net/news/rss_2.0/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - apac-tech
+  - science
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: cnet-japan
+  name: CNET Japan
+  site: https://japan.cnet.com
+  type: rss
+  feed_url: https://feeds.japan.cnet.com/rss/cnet/all.rdf
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - apac-tech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: nikkei-xtech
+  name: Nikkei xTECH
+  site: https://xtech.nikkei.com
+  type: rss
+  feed_url: https://xtech.nikkei.com/rss/index.rdf
+  status: ok
+  tier: 2
+  paywall: true
+  lang: ja
+  country: JP
+  route:
+  - apac-tech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: publickey
+  name: Publickey
+  site: https://www.publickey1.jp
+  type: rss
+  feed_url: https://www.publickey1.jp/atom.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - apac-tech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: bridge-jp
+  name: BRIDGE
+  site: https://thebridge.jp
+  type: rss
+  feed_url: https://thebridge.jp/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - apac-tech
+  - startups-vc
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: bbc-japanese
+  name: BBC News Japanese
+  site: https://www.bbc.com/japanese
+  type: rss
+  feed_url: https://feeds.bbci.co.uk/japanese/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ja
+  country: GB
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Public broadcaster
+- id: okinawa-times
+  name: Okinawa Times
+  site: https://www.okinawatimes.co.jp
+  type: rss
+  feed_url: https://www.okinawatimes.co.jp/list/feed/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - apac-politics
+  spectrum: left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: hokkaido-shimbun
+  name: Hokkaido Shimbun
+  site: https://www.hokkaido-np.co.jp
+  type: rss
+  feed_url: https://www.hokkaido-np.co.jp/output/7/free/index.ad.xml
+  status: ok
+  tier: 3
+  paywall: true
+  lang: ja
+  country: JP
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: nishinippon
+  name: Nishinippon Shimbun
+  site: https://www.nishinippon.co.jp
+  type: rss
+  feed_url: https://www.nishinippon.co.jp/feed
+  status: ok
+  tier: 3
+  paywall: true
+  lang: ja
+  country: JP
+  route:
+  - apac-politics
+  spectrum: center-left
+  options:
+    timezone: Asia/Tokyo
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: akahata
+  name: Shimbun Akahata (Japanese Communist Party)
+  site: https://www.jcp.or.jp/akahata/
+  type: rss
+  feed_url: https://www.jcp.or.jp/akahata/index.rdf
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - apac-politics
+  spectrum: left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: Party newspaper
+- id: fnn-prime
+  name: FNN Prime Online
+  site: https://www.fnn.jp
+  type: rss
+  feed_url: https://www.fnn.jp/list/feed/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - apac-politics
+  spectrum: right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: japan-forward
+  name: Japan Forward
+  site: https://japan-forward.com
+  type: rss
+  feed_url: https://japan-forward.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: JP
+  route:
+  - apac-politics
+  spectrum: right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: English site of the Sankei group
+- id: boj-ja
+  name: Bank of Japan - What's New (Japanese)
+  site: https://www.boj.or.jp
+  type: rss
+  feed_url: https://www.boj.or.jp/rss/whatsnew.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - apac-economy
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: jp-fsa
+  name: Financial Services Agency (Japan)
+  site: https://www.fsa.go.jp
+  type: rss
+  feed_url: https://www.fsa.go.jp/fsaNewsListAll_rss2.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - apac-economy
+  - global-fintech-crypto
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: jp-kantei
+  name: Prime Minister's Office of Japan
+  site: https://www.kantei.go.jp
+  type: rss
+  feed_url: https://www.kantei.go.jp/index-jnews.rdf
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - apac-politics
+  spectrum: official
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: jp-mof
+  name: Ministry of Finance (Japan)
+  site: https://www.mof.go.jp
+  type: rss
+  feed_url: https://www.mof.go.jp/news.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - apac-economy
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: jp-mhlw
+  name: Ministry of Health, Labour and Welfare (Japan)
+  site: https://www.mhlw.go.jp
+  type: rss
+  feed_url: https://www.mhlw.go.jp/stf/news.rdf
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - health
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: jaxa
+  name: JAXA - Press Releases
+  site: https://www.jaxa.jp
+  type: rss
+  feed_url: https://www.jaxa.jp/rss/press_j.rdf
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - science
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-22'
+- id: science-portal-jp
+  name: Science Portal (JST)
+  site: https://scienceportal.jst.go.jp
+  type: rss
+  feed_url: https://scienceportal.jst.go.jp/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - science
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Run by the Japan Science and Technology Agency
+- id: cinra
+  name: CINRA
+  site: https://www.cinra.net
+  type: rss
+  feed_url: https://www.cinra.net/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - culture
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: qlifepro
+  name: QLifePro Medical News
+  site: https://www.qlifepro.com
+  type: rss
+  feed_url: https://www.qlifepro.com/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - health
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: coinpost
+  name: CoinPost
+  site: https://coinpost.jp
+  type: rss
+  feed_url: https://coinpost.jp/?feed=rss2
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - global-fintech-crypto
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: denki-shimbun
+  name: Denki Shimbun
+  site: https://www.denkishimbun.com
+  type: rss
+  feed_url: https://www.denkishimbun.com/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ja
+  country: JP
+  route:
+  - climate-energy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: chinanews
+  name: China News Service
+  site: https://www.chinanews.com.cn
+  type: rss
+  feed_url: https://www.chinanews.com.cn/rss/importnews.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: zh-CN
+  country: CN
+  route:
+  - apac-politics
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: State news agency
+- id: chinanews-finance
+  name: China News Service - Finance
+  site: https://www.chinanews.com.cn/finance/
+  type: rss
+  feed_url: https://www.chinanews.com.cn/rss/finance.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: zh-CN
+  country: CN
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: State news agency
+- id: 36kr
+  name: 36Kr
+  site: https://36kr.com
+  type: rss
+  feed_url: https://www.36kr.com/feed
+  status: ok
+  tier: 1
+  paywall: false
+  lang: zh-CN
+  country: CN
+  route:
+  - apac-tech
+  - startups-vc
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: huxiu
+  name: Huxiu
+  site: https://www.huxiu.com
+  type: rss
+  feed_url: https://www.huxiu.com/rss/0.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: zh-CN
+  country: CN
+  route:
+  - apac-tech
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: tmtpost
+  name: TMTPost
+  site: https://www.tmtpost.com
+  type: rss
+  feed_url: https://www.tmtpost.com/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: zh-CN
+  country: CN
+  route:
+  - apac-tech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Mixes Chinese with some English items
+- id: ithome-cn
+  name: IT Home (IT之家)
+  site: https://www.ithome.com
+  type: rss
+  feed_url: https://www.ithome.com/rss/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: zh-CN
+  country: CN
+  route:
+  - apac-tech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: solidot
+  name: Solidot
+  site: https://www.solidot.org
+  type: rss
+  feed_url: https://www.solidot.org/index.rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: zh-CN
+  country: CN
+  route:
+  - apac-tech
+  - science
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: qbitai
+  name: QbitAI
+  site: https://www.qbitai.com
+  type: rss
+  feed_url: https://www.qbitai.com/feed
+  status: ok
+  tier: 1
+  paywall: false
+  lang: zh-CN
+  country: CN
+  route:
+  - apac-tech
+  - global-tech-ai
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: sciencenet-cn
+  name: ScienceNet.cn
+  site: https://www.sciencenet.cn
+  type: rss
+  feed_url: http://www.sciencenet.cn/xml/news-0.aspx?news=0
+  status: ok
+  tier: 3
+  paywall: false
+  lang: zh-CN
+  country: CN
+  route:
+  - science
+  options:
+    timezone: Asia/Shanghai
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: Run by China Science Daily (Chinese Academy of Sciences)
+- id: panews
+  name: PANews
+  site: https://www.panewslab.com
+  type: rss
+  feed_url: https://www.panewslab.com/rss.xml?lang=zh&type=NEWS&featured=true
+  status: ok
+  tier: 3
+  paywall: false
+  lang: zh-CN
+  country: CN
+  route:
+  - global-fintech-crypto
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: nbs-china
+  name: National Bureau of Statistics of China
+  site: https://www.stats.gov.cn
+  type: rss
+  feed_url: https://www.stats.gov.cn/sj/zxfb/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: zh-CN
+  country: CN
+  route:
+  - apac-economy
+  official: true
+  options:
+    timezone: Asia/Shanghai
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: chinese-nytimes
+  name: The New York Times (Chinese)
+  site: https://cn.nytimes.com
+  type: rss
+  feed_url: https://cn.nytimes.com/rss/
+  status: ok
+  tier: 2
+  paywall: true
+  lang: zh-CN
+  country: US
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: bbc-chinese
+  name: BBC News Chinese
+  site: https://www.bbc.com/zhongwen/simp
+  type: rss
+  feed_url: https://feeds.bbci.co.uk/zhongwen/simp/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: zh-CN
+  country: GB
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Public broadcaster
+- id: dw-chinese
+  name: DW Chinese
+  site: https://www.dw.com/zh
+  type: rss
+  feed_url: https://rss.dw.com/rdf/rss-chi-all
+  status: ok
+  tier: 2
+  paywall: false
+  lang: zh-CN
+  country: DE
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Public broadcaster
+- id: rfi-chinese
+  name: RFI Chinese
+  site: https://www.rfi.fr/cn/
+  type: rss
+  feed_url: https://www.rfi.fr/cn/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: zh-CN
+  country: FR
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Public broadcaster
+- id: china-digital-times
+  name: China Digital Times (Chinese)
+  site: https://chinadigitaltimes.net/chinese/
+  type: rss
+  feed_url: https://chinadigitaltimes.net/chinese/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: zh-CN
+  country: US
+  route:
+  - apac-politics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Censored and leaked material, edited in the US
+- id: rfa-mandarin
+  name: Radio Free Asia (Mandarin)
+  site: https://www.rfa.org/mandarin
+  type: rss
+  feed_url: https://www.rfa.org/arc/outboundfeeds/mandarin/rss/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: zh-CN
+  country: US
+  route:
+  - apac-politics
+  spectrum: center-right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: US-funded broadcaster
+- id: ecns
+  name: ECNS (China News Service, English)
+  site: https://www.ecns.cn
+  type: rss
+  feed_url: http://www.ecns.cn/rss/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: CN
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: official
+  options:
+    timezone: Asia/Shanghai
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: State news agency
+- id: whats-on-weibo
+  name: What's on Weibo
+  site: https://www.whatsonweibo.com
+  type: rss
+  feed_url: https://www.whatsonweibo.com/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: CN
+  route:
+  - apac-politics
+  - culture
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-23'
+- id: chinatalk
+  name: ChinaTalk
+  site: https://www.chinatalk.media
+  type: rss
+  feed_url: https://www.chinatalk.media/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - apac-tech
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-17'
+- id: pekingnology
+  name: Pekingnology
+  site: https://www.pekingnology.com
+  type: rss
+  feed_url: https://www.pekingnology.com/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: CN
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Newsletter of a Beijing think tank
+- id: cnevpost
+  name: CnEVPost
+  site: https://cnevpost.com
+  type: rss
+  feed_url: https://cnevpost.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: CN
+  route:
+  - apac-tech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: dialogue-earth
+  name: Dialogue Earth
+  site: https://dialogue.earth
+  type: rss
+  feed_url: https://dialogue.earth/en/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - climate-energy
+  - apac-politics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-23'
+- id: npc-observer
+  name: NPC Observer
+  site: https://npcobserver.com
+  type: rss
+  feed_url: https://npcobserver.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-23'
+- id: cna-tw-politics
+  name: Central News Agency - Politics
+  site: https://www.cna.com.tw/list/aipl.aspx
+  type: rss
+  feed_url: https://feeds.feedburner.com/rsscna/politics
+  status: ok
+  tier: 1
+  paywall: false
+  lang: zh-TW
+  country: TW
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: National news agency
+- id: cna-tw-finance
+  name: Central News Agency - Business
+  site: https://www.cna.com.tw/list/aie.aspx
+  type: rss
+  feed_url: https://feeds.feedburner.com/rsscna/finance
+  status: ok
+  tier: 2
+  paywall: false
+  lang: zh-TW
+  country: TW
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: National news agency
+- id: cna-tw-technology
+  name: Central News Agency - Technology
+  site: https://www.cna.com.tw/list/ait.aspx
+  type: rss
+  feed_url: https://feeds.feedburner.com/rsscna/technology
+  status: ok
+  tier: 3
+  paywall: false
+  lang: zh-TW
+  country: TW
+  route:
+  - apac-tech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: National news agency
+- id: ltn-politics
+  name: Liberty Times - Politics
+  site: https://news.ltn.com.tw/list/breakingnews/politics
+  type: rss
+  feed_url: https://news.ltn.com.tw/rss/politics.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: zh-TW
+  country: TW
+  route:
+  - apac-politics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: Pro-independence (pan-Green)
+- id: udn
+  name: United Daily News
+  site: https://udn.com
+  type: rss
+  feed_url: https://udn.com/news/rssfeed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: zh-TW
+  country: TW
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center-right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: Pan-Blue
+- id: udn-money
+  name: Economic Daily News
+  site: https://money.udn.com
+  type: rss
+  feed_url: https://money.udn.com/rssfeed/news/1001/5591?ch=money
+  status: ok
+  tier: 2
+  paywall: false
+  lang: zh-TW
+  country: TW
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: ettoday
+  name: ETtoday
+  site: https://www.ettoday.net
+  type: rss
+  feed_url: https://feeds.feedburner.com/ettoday/news
+  status: ok
+  tier: 3
+  paywall: false
+  lang: zh-TW
+  country: TW
+  route:
+  - apac-politics
+  spectrum: center-right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: the-reporter-tw
+  name: The Reporter (報導者)
+  site: https://www.twreporter.org
+  type: rss
+  feed_url: https://www.twreporter.org/a/rss2.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: zh-TW
+  country: TW
+  route:
+  - apac-politics
+  - culture
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+  note: Nonprofit investigative outlet
+- id: technews-tw
+  name: TechNews (科技新報)
+  site: https://technews.tw
+  type: rss
+  feed_url: https://technews.tw/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: zh-TW
+  country: TW
+  route:
+  - apac-tech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: ithome-tw
+  name: iThome
+  site: https://www.ithome.com.tw
+  type: rss
+  feed_url: https://www.ithome.com.tw/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: zh-TW
+  country: TW
+  route:
+  - apac-tech
+  options:
+    timezone: Asia/Taipei
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: inside-tw
+  name: INSIDE
+  site: https://www.inside.com.tw
+  type: rss
+  feed_url: https://www.inside.com.tw/feed/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: zh-TW
+  country: TW
+  route:
+  - apac-tech
+  - startups-vc
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: the-news-lens
+  name: The News Lens (關鍵評論網)
+  site: https://www.thenewslens.com
+  type: rss
+  feed_url: https://feeds.feedburner.com/TheNewsLens
+  status: ok
+  tier: 3
+  paywall: false
+  lang: zh-TW
+  country: TW
+  route:
+  - apac-politics
+  - culture
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: pts-news
+  name: PTS News
+  site: https://news.pts.org.tw
+  type: rss
+  feed_url: https://news.pts.org.tw/xml/newsfeed.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: zh-TW
+  country: TW
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Public broadcaster
+- id: rti-zh
+  name: Radio Taiwan International
+  site: https://www.rti.org.tw
+  type: rss
+  feed_url: https://www.rti.org.tw/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: zh-TW
+  country: TW
+  route:
+  - apac-politics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: Public broadcaster
+- id: cnyes-tw
+  name: Anue (鉅亨網) - Taiwan Stocks
+  site: https://news.cnyes.com
+  type: rss
+  feed_url: https://news.cnyes.com/rss/v1/news/category/tw_stock
+  status: ok
+  tier: 2
+  paywall: false
+  lang: zh-TW
+  country: TW
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: pansci
+  name: PanSci
+  site: https://pansci.asia
+  type: rss
+  feed_url: https://pansci.asia/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: zh-TW
+  country: TW
+  route:
+  - science
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: blocktempo
+  name: BlockTempo
+  site: https://www.blocktempo.com
+  type: rss
+  feed_url: https://www.blocktempo.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: zh-TW
+  country: TW
+  route:
+  - global-fintech-crypto
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: new-bloom
+  name: New Bloom
+  site: https://newbloommag.net
+  type: rss
+  feed_url: https://newbloommag.net/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: TW
+  route:
+  - apac-politics
+  spectrum: left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: tw-executive-yuan
+  name: Executive Yuan (Taiwan)
+  site: https://www.ey.gov.tw
+  type: rss
+  feed_url: https://www.ey.gov.tw/RSS_Content.aspx?ModuleType=3
+  status: ok
+  tier: 2
+  paywall: false
+  lang: zh-TW
+  country: TW
+  route:
+  - apac-politics
+  spectrum: official
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: tw-cbc
+  name: Central Bank of the Republic of China (Taiwan) - Press Releases
+  site: https://www.cbc.gov.tw
+  type: rss
+  feed_url: https://www.cbc.gov.tw/tw/rss-302-1.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: zh-TW
+  country: TW
+  route:
+  - apac-economy
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: tw-cdc
+  name: Centers for Disease Control (Taiwan)
+  site: https://www.cdc.gov.tw
+  type: rss
+  feed_url: https://www.cdc.gov.tw/RSS/RssXml/Hh094B49-DRwe2RR4eFfrQ?type=1
+  status: ok
+  tier: 3
+  paywall: false
+  lang: zh-TW
+  country: TW
+  route:
+  - health
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: rthk-local
+  name: RTHK - Local News (Chinese)
+  site: https://news.rthk.hk
+  type: rss
+  feed_url: https://rthk.hk/rthk/news/rss/c_expressnews_clocal.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: zh-HK
+  country: HK
+  route:
+  - apac-politics
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Government-run broadcaster
+- id: rthk-finance
+  name: RTHK - Finance (Chinese)
+  site: https://news.rthk.hk/rthk/ch/latest-news/finance.htm
+  type: rss
+  feed_url: https://rthk.hk/rthk/news/rss/c_expressnews_cfinance.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: zh-HK
+  country: HK
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Government-run broadcaster
+- id: inmediahk
+  name: InMedia HK
+  site: https://www.inmediahk.net
+  type: rss
+  feed_url: https://www.inmediahk.net/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: zh-HK
+  country: HK
+  route:
+  - apac-politics
+  spectrum: left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+  note: Independent, pro-democracy
+- id: collective-hk
+  name: The Collective HK (集誌社)
+  site: https://thecollectivehk.com
+  type: rss
+  feed_url: https://thecollectivehk.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: zh-HK
+  country: HK
+  route:
+  - apac-politics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: witness-hk
+  name: The Witness (法庭線)
+  site: https://thewitnesshk.com
+  type: rss
+  feed_url: https://thewitnesshk.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: zh-HK
+  country: HK
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+  note: Court reporting
+- id: unwire-hk
+  name: unwire.hk
+  site: https://unwire.hk
+  type: rss
+  feed_url: https://unwire.hk/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: zh-HK
+  country: HK
+  route:
+  - apac-tech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: initium
+  name: Initium Media (端傳媒)
+  site: https://theinitium.com
+  type: rss
+  feed_url: https://theinitium.com/rss/
+  status: ok
+  tier: 2
+  paywall: true
+  lang: zh-TW
+  country: HK
+  route:
+  - apac-politics
+  - culture
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: hk-gov-press
+  name: Hong Kong Government - Press Releases
+  site: https://www.info.gov.hk/gia/
+  type: rss
+  feed_url: https://www.info.gov.hk/gia/rss/general_zh.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: zh-HK
+  country: HK
+  route:
+  - apac-politics
+  spectrum: official
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: hk-gov-news
+  name: news.gov.hk
+  site: https://www.news.gov.hk
+  type: rss
+  feed_url: https://www.news.gov.hk/tc/common/html/topstories.rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: zh-HK
+  country: HK
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: official
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: hk-sfc
+  name: Securities and Futures Commission (Hong Kong)
+  site: https://www.sfc.hk
+  type: rss
+  feed_url: https://www.sfc.hk/en/RSS-Feeds/Press-releases
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: HK
+  route:
+  - apac-economy
+  - global-fintech-crypto
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-21'
+- id: hkex-news
+  name: HKEX - News Releases
+  site: https://www.hkex.com.hk
+  type: rss
+  feed_url: https://www.hkex.com.hk/Services/RSS-Feeds/News-Releases?sc_lang=en
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: HK
+  route:
+  - apac-economy
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-22'
+- id: yna-politics
+  name: Yonhap News Agency (Korean) - Politics
+  site: https://www.yna.co.kr/politics
+  type: rss
+  feed_url: https://www.yna.co.kr/rss/politics.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: yna-economy
+  name: Yonhap News Agency (Korean) - Economy
+  site: https://www.yna.co.kr/economy
+  type: rss
+  feed_url: https://www.yna.co.kr/rss/economy.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: chosun-politics
+  name: Chosun Ilbo - Politics
+  site: https://www.chosun.com/politics/
+  type: rss
+  feed_url: https://www.chosun.com/arc/outboundfeeds/rss/category/politics/?outputType=xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-politics
+  spectrum: right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: donga-politics
+  name: Dong-A Ilbo - Politics
+  site: https://www.donga.com/news/Politics
+  type: rss
+  feed_url: https://rss.donga.com/politics.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-politics
+  spectrum: right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: khan-politics
+  name: Kyunghyang Shinmun - Politics
+  site: https://www.khan.co.kr/politics
+  type: rss
+  feed_url: https://www.khan.co.kr/rss/rssdata/politic_news.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-politics
+  spectrum: left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: khan-economy
+  name: Kyunghyang Shinmun - Economy
+  site: https://www.khan.co.kr/economy
+  type: rss
+  feed_url: https://www.khan.co.kr/rss/rssdata/economy_news.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: seoul-shinmun
+  name: Seoul Shinmun
+  site: https://www.seoul.co.kr
+  type: rss
+  feed_url: https://www.seoul.co.kr/xml/rss/rss_politics.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: sbs-kr
+  name: SBS News
+  site: https://news.sbs.co.kr
+  type: rss
+  feed_url: https://news.sbs.co.kr/news/SectionRssFeed.do?sectionId=01&plink=RSSREADER
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: jtbc-news
+  name: JTBC News
+  site: https://news.jtbc.co.kr
+  type: rss
+  feed_url: https://news-ex.jtbc.co.kr/v1/get/rss/section/politics
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-politics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: newsis-politics
+  name: Newsis - Politics
+  site: https://www.newsis.com
+  type: rss
+  feed_url: https://www.newsis.com/RSS/politics.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: maeil-business
+  name: Maeil Business Newspaper - Economy
+  site: https://www.mk.co.kr
+  type: rss
+  feed_url: https://www.mk.co.kr/rss/30100041/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: infomax
+  name: Yonhap Infomax
+  site: https://news.einfomax.co.kr
+  type: rss
+  feed_url: https://news.einfomax.co.kr/rss/allArticle.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-economy
+  options:
+    timezone: Asia/Seoul
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: chosun-biz
+  name: ChosunBiz
+  site: https://biz.chosun.com
+  type: rss
+  feed_url: https://biz.chosun.com/arc/outboundfeeds/rss/?outputType=xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: etnews
+  name: Electronic Times (ETNews)
+  site: https://www.etnews.com
+  type: rss
+  feed_url: https://rss.etnews.com/Section901.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-tech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: zdnet-korea
+  name: ZDNet Korea
+  site: https://zdnet.co.kr
+  type: rss
+  feed_url: https://feeds.feedburner.com/zdkorea
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-tech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: bloter
+  name: Bloter
+  site: https://www.bloter.net
+  type: rss
+  feed_url: https://www.bloter.net/rss/allArticle.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-tech
+  options:
+    timezone: Asia/Seoul
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: byline-network
+  name: Byline Network
+  site: https://byline.network
+  type: rss
+  feed_url: https://byline.network/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-tech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: aitimes-kr
+  name: AI Times (Korea)
+  site: https://www.aitimes.com
+  type: rss
+  feed_url: https://www.aitimes.com/rss/allArticle.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-tech
+  - global-tech-ai
+  options:
+    timezone: Asia/Seoul
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: thelec-kr
+  name: The Elec (Korean)
+  site: https://www.thelec.kr
+  type: rss
+  feed_url: https://www.thelec.kr/rss/allArticle.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-tech
+  options:
+    timezone: Asia/Seoul
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: platum
+  name: Platum
+  site: https://platum.kr
+  type: rss
+  feed_url: https://platum.kr/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-tech
+  - startups-vc
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: geeknews
+  name: GeekNews
+  site: https://news.hada.io
+  type: rss
+  feed_url: https://news.hada.io/rss/news
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-tech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: ohmynews
+  name: OhmyNews
+  site: https://www.ohmynews.com
+  type: rss
+  feed_url: https://rss.ohmynews.com/rss/politics.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-politics
+  spectrum: left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: pressian
+  name: Pressian
+  site: https://www.pressian.com
+  type: rss
+  feed_url: https://www.pressian.com/api/v3/site/rss/news
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-politics
+  spectrum: left
+  options:
+    timezone: Asia/Seoul
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: dailynk-ko
+  name: Daily NK
+  site: https://www.dailynk.com
+  type: rss
+  feed_url: https://www.dailynk.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-politics
+  spectrum: center-right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+  note: North Korea coverage
+- id: hellodd
+  name: HelloDD
+  site: https://www.hellodd.com
+  type: rss
+  feed_url: https://www.hellodd.com/rss/allArticle.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - science
+  options:
+    timezone: Asia/Seoul
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: docdocdoc
+  name: Korea Doctors' Weekly (청년의사)
+  site: https://www.docdocdoc.co.kr
+  type: rss
+  feed_url: https://www.docdocdoc.co.kr/rss/allArticle.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - health
+  options:
+    timezone: Asia/Seoul
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: electimes
+  name: Electric Times (전기신문)
+  site: https://www.electimes.com
+  type: rss
+  feed_url: https://www.electimes.com/rss/allArticle.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - climate-energy
+  options:
+    timezone: Asia/Seoul
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: kr-mofa
+  name: Ministry of Foreign Affairs (South Korea)
+  site: https://www.mofa.go.kr
+  type: rss
+  feed_url: https://www.mofa.go.kr/www/brd/rss.do?brdId=235
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ko
+  country: KR
+  route:
+  - apac-politics
+  spectrum: official
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'

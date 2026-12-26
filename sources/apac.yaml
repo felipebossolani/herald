@@ -997,8 +997,10 @@
   route:
   - apac-economy
   official: true
-  checked_at: '2026-11-30'
-  last_item_at: '2026-11-30'
+  options:
+    timezone: Asia/Kolkata
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
 - id: boj-whats-new
   name: Bank of Japan - What's New
   site: https://www.boj.or.jp/en/

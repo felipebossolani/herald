@@ -177,6 +177,12 @@ agencies and state courts (TJs, TCEs), tagged with their <code>state</code>;</li
 <li>Asia-Pacific English-language editions from China, Hong Kong, Japan, India, Korea, Taiwan,
 Southeast Asia and Australia, plus the region's central banks (<code>sources/apac.yaml</code>; paywalled
 outlets such as Nikkei Asia, SCMP and AFR are used for headline and lede only);</li>
+<li>Asian press in its own languages: Japanese, Chinese (mainland, Taiwan and Hong Kong) and Korean
+(<code>sources/asia-east.yaml</code>), and Hindi, Indonesian, Vietnamese, Thai, Malay and Filipino, plus
+more English-language outlets of those countries and Singapore
+(<code>sources/asia-south-southeast.yaml</code>). Both have general, business and tech press, the official
+feeds that exist, and newsrooms writing from abroad such as the BBC, DW and RFI. State- and
+party-controlled media are marked <code>spectrum: official</code>, with a <code>note</code> on who runs them;</li>
 <li>Oceania: Australian national and state press, business and ASX news, the RBA and government
 releases, New Zealand papers, broadcasters and Beehive releases, and Pacific outlets and
 official sources from Fiji, Samoa, Tonga and Solomon Islands (<code>sources/oceania.yaml</code>; the
@@ -318,8 +324,15 @@ by meaning; category keywords only boost items in the languages they are written
 languages;</li>
 <li>the same story in two languages clusters together when the headlines are close translations
 sharing names or numbers, and the LLM merge step groups looser cross-language coverage;</li>
-<li>the scoring prompt judges what an item reports, never its language.</li>
+<li>the scoring prompt judges what an item reports, never its language;</li>
+<li>headlines in scripts without spaces between words (Chinese, Japanese, Thai) and in Korean are
+compared by pairs of characters, and a watchlist term is found inside the running text;</li>
+<li>feeds in older encodings (Shift_JIS, EUC-KR, GB2312, Big5) are read, including the characters
+those names leave out.</li>
 </ul>
+<p>The default model is weaker in Korean, where it can take unrelated headlines for the same story.
+Two items in the same Chinese, Japanese or Korean edition therefore only join when their headlines
+also share some characters.</p>
 <p>Without embeddings (<code>embeddings.provider: &quot;none&quot;</code>) only keywords route items, so give a
 foreign-language source a fixed <code>route</code>.</p>
 <p>An <code>auto</code> source reaches the cross-region categories (<code>global</code> and <code>topics</code>) and only the

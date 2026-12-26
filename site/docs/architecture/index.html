@@ -375,7 +375,10 @@ and a warm cache give the same numbers. Dry runs use and fill the cache.</p>
 relevance; join a cluster when cosine(title+lede) ≥ <code>cluster.threshold</code>
 (default 0.86) <strong>and</strong> published within 36 h of each other. Without
 embeddings: Jaccard over normalized title shingles ≥ 0.6 (stop words for
-pt, en, es, fr, it, de, nl, pl and sv are ignored).
+pt, en, es, fr, it, de, nl, pl and sv are ignored; Chinese, Japanese, Thai
+and Korean titles are cut into character pairs). Two items with the same <code>ja</code>,
+<code>ko</code> or <code>zh-*</code> <code>lang</code> also need a title Jaccard ≥ 0.05, because the default
+model scores unrelated Korean headlines above the threshold.
 <strong>Across languages</strong> the multilingual model scores a story and its
 translation lower than two same-language copies, so items whose <code>lang</code>
 differs join at <code>cluster.threshold − 0.08</code> when their headlines also share
@@ -669,6 +672,8 @@ run delivered that day, and the bot, the MCP server and <code>notify preview</co
 │   ├── tech-ai.yaml     global.yaml      communities.yaml
 │   ├── tech-regional.yaml         # Europe, LatAm, Canada, AU/NZ tech and startup press
 │   ├── apac.yaml                  # Asia-Pacific: English-language editions + central banks
+│   ├── asia-east.yaml             # JP, CN, TW, HK, KR: local-language press + official
+│   ├── asia-south-southeast.yaml  # IN, ID, VN, TH, PH, MY, SG: local-language press + official
 │   ├── oceania.yaml               # AU, NZ and Pacific islands: press, RBA, government releases
 │   ├── mea.yaml                   # Middle East and Africa: news, energy, fintech + central banks
 │   ├── europe-southeast.yaml      # Western Balkans, Greece, Cyprus: press + official feeds

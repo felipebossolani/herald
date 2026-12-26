@@ -1,0 +1,1676 @@
+- id: bbc-hindi
+  name: BBC News Hindi
+  site: https://www.bbc.com/hindi
+  type: rss
+  feed_url: https://feeds.bbci.co.uk/hindi/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: hi
+  country: GB
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: Public broadcaster
+- id: dainik-bhaskar
+  name: Dainik Bhaskar
+  site: https://www.bhaskar.com
+  type: rss
+  feed_url: https://www.bhaskar.com/rss-v1--category-1061.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: hi
+  country: IN
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: dainik-jagran
+  name: Dainik Jagran
+  site: https://www.jagran.com
+  type: rss
+  feed_url: https://rss.jagran.com/rss/news/national.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: hi
+  country: IN
+  route:
+  - apac-politics
+  spectrum: center-right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: amar-ujala
+  name: Amar Ujala
+  site: https://www.amarujala.com
+  type: rss
+  feed_url: https://www.amarujala.com/rss/india-news.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: hi
+  country: IN
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: news18-hindi
+  name: News18 Hindi
+  site: https://hindi.news18.com
+  type: rss
+  feed_url: https://hindi.news18.com/commonfeeds/v1/hin/rss/nation.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: hi
+  country: IN
+  route:
+  - apac-politics
+  spectrum: center-right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: prabhat-khabar
+  name: Prabhat Khabar
+  site: https://www.prabhatkhabar.com
+  type: rss
+  feed_url: https://www.prabhatkhabar.com/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: hi
+  country: IN
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: the-wire-hindi
+  name: The Wire Hindi
+  site: https://thewirehindi.com
+  type: rss
+  feed_url: https://thewirehindi.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: hi
+  country: IN
+  route:
+  - apac-politics
+  spectrum: left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: theprint-hindi
+  name: ThePrint Hindi
+  site: https://hindi.theprint.in
+  type: rss
+  feed_url: https://hindi.theprint.in/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: hi
+  country: IN
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: panchjanya
+  name: Panchjanya
+  site: https://panchjanya.com
+  type: rss
+  feed_url: https://panchjanya.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: hi
+  country: IN
+  route:
+  - apac-politics
+  spectrum: right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: Weekly of the Hindu nationalist RSS
+- id: deshbandhu
+  name: Deshbandhu
+  site: https://www.deshbandhu.co.in
+  type: rss
+  feed_url: https://www.deshbandhu.co.in/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: hi
+  country: IN
+  route:
+  - apac-politics
+  spectrum: left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: gaon-connection
+  name: Gaon Connection
+  site: https://www.gaonconnection.com
+  type: rss
+  feed_url: https://www.gaonconnection.com/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: hi
+  country: IN
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+  note: Rural reporting
+- id: mongabay-hindi
+  name: Mongabay Hindi
+  site: https://hindi.mongabay.com
+  type: rss
+  feed_url: https://hindi.mongabay.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: hi
+  country: IN
+  route:
+  - climate-energy
+  - science
+  options:
+    timezone: Asia/Kolkata
+    url_date: mongabay\.com/(\d{4}/\d{2}/\d{2})/
+    date_format: '%Y/%m/%d'
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: 91mobiles-hindi
+  name: 91mobiles Hindi
+  site: https://www.91mobiles.com/hindi/
+  type: rss
+  feed_url: https://www.91mobiles.com/hindi/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: hi
+  country: IN
+  route:
+  - apac-tech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: business-standard-hindi
+  name: Business Standard Hindi
+  site: https://hindi.business-standard.com
+  type: rss
+  feed_url: https://hindi.business-standard.com/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: hi
+  country: IN
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: et-hindi
+  name: The Economic Times Hindi
+  site: https://hindi.economictimes.com
+  type: rss
+  feed_url: https://hindi.economictimes.com/sitemap/rssfeed.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: hi
+  country: IN
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: the-wire-in
+  name: The Wire
+  site: https://thewire.in
+  type: rss
+  feed_url: https://cms.thewire.in/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: IN
+  route:
+  - apac-politics
+  spectrum: left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: opindia
+  name: OpIndia
+  site: https://www.opindia.com
+  type: rss
+  feed_url: https://www.opindia.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: IN
+  route:
+  - apac-politics
+  spectrum: right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: frontline-in
+  name: Frontline
+  site: https://frontline.thehindu.com
+  type: rss
+  feed_url: https://frontline.thehindu.com/feeder/default.rss
+  status: ok
+  tier: 3
+  paywall: true
+  lang: en
+  country: IN
+  route:
+  - apac-politics
+  spectrum: left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: hindu-businessline-economy
+  name: The Hindu BusinessLine - Economy
+  site: https://www.thehindubusinessline.com/economy/
+  type: rss
+  feed_url: https://www.thehindubusinessline.com/economy/feeder/default.rss
+  status: ok
+  tier: 3
+  paywall: true
+  lang: en
+  country: IN
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: hindu-science
+  name: The Hindu - Science
+  site: https://www.thehindu.com/sci-tech/science/
+  type: rss
+  feed_url: https://www.thehindu.com/sci-tech/science/feeder/default.rss
+  status: ok
+  tier: 3
+  paywall: true
+  lang: en
+  country: IN
+  route:
+  - science
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: hindu-health
+  name: The Hindu - Health
+  site: https://www.thehindu.com/sci-tech/health/
+  type: rss
+  feed_url: https://www.thehindu.com/sci-tech/health/feeder/default.rss
+  status: ok
+  tier: 3
+  paywall: true
+  lang: en
+  country: IN
+  route:
+  - health
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: mongabay-india
+  name: Mongabay India
+  site: https://india.mongabay.com
+  type: rss
+  feed_url: https://india.mongabay.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: IN
+  route:
+  - climate-energy
+  - science
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: rbi-notifications
+  name: Reserve Bank of India - Notifications
+  site: https://www.rbi.org.in
+  type: rss
+  feed_url: https://www.rbi.org.in/notifications_rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: IN
+  route:
+  - apac-economy
+  - global-fintech-crypto
+  official: true
+  options:
+    timezone: Asia/Kolkata
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: antara-id
+  name: ANTARA (Indonesian)
+  site: https://www.antaranews.com
+  type: rss
+  feed_url: https://www.antaranews.com/rss/top-news.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: id
+  country: ID
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: State news agency
+- id: detik-news
+  name: detikNews
+  site: https://news.detik.com
+  type: rss
+  feed_url: https://news.detik.com/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: id
+  country: ID
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: detik-inet
+  name: detikInet
+  site: https://inet.detik.com
+  type: rss
+  feed_url: https://inet.detik.com/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: id
+  country: ID
+  route:
+  - apac-tech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: cnn-indonesia-nasional
+  name: CNN Indonesia - National
+  site: https://www.cnnindonesia.com/nasional
+  type: rss
+  feed_url: https://www.cnnindonesia.com/nasional/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: id
+  country: ID
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: cnbc-indonesia-news
+  name: CNBC Indonesia - News
+  site: https://www.cnbcindonesia.com/news
+  type: rss
+  feed_url: https://www.cnbcindonesia.com/news/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: id
+  country: ID
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: cnbc-indonesia-market
+  name: CNBC Indonesia - Market
+  site: https://www.cnbcindonesia.com/market
+  type: rss
+  feed_url: https://www.cnbcindonesia.com/market/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: id
+  country: ID
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: cnbc-indonesia-tech
+  name: CNBC Indonesia - Tech
+  site: https://www.cnbcindonesia.com/tech
+  type: rss
+  feed_url: https://www.cnbcindonesia.com/tech/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: id
+  country: ID
+  route:
+  - apac-tech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: republika
+  name: Republika
+  site: https://www.republika.co.id
+  type: rss
+  feed_url: https://www.republika.co.id/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: id
+  country: ID
+  route:
+  - apac-politics
+  spectrum: center-right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: Muslim-oriented daily
+- id: okezone
+  name: Okezone
+  site: https://www.okezone.com
+  type: rss
+  feed_url: https://sindikasi.okezone.com/index.php/rss/1/RSS2.0
+  status: ok
+  tier: 3
+  paywall: false
+  lang: id
+  country: ID
+  route:
+  - apac-politics
+  spectrum: center-right
+  options:
+    timezone: Asia/Jakarta
+    url_date: /read/(\d{4}/\d{2}/\d{2})/
+    date_format: '%Y/%m/%d'
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: MNC Group, owned by the founder of the Perindo party
+- id: katadata
+  name: Katadata
+  site: https://katadata.co.id
+  type: rss
+  feed_url: https://katadata.co.id/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: id
+  country: ID
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: tempo-id
+  name: Tempo
+  site: https://www.tempo.co
+  type: rss
+  feed_url: https://rss.tempo.co/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: id
+  country: ID
+  route:
+  - apac-politics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: Mixes Indonesian with some English items
+- id: bbc-indonesia
+  name: BBC News Indonesia
+  site: https://www.bbc.com/indonesia
+  type: rss
+  feed_url: https://feeds.bbci.co.uk/indonesia/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: id
+  country: GB
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Public broadcaster
+- id: dw-indonesia
+  name: DW Indonesia
+  site: https://www.dw.com/id
+  type: rss
+  feed_url: https://rss.dw.com/rdf/rss-ind-all
+  status: ok
+  tier: 3
+  paywall: false
+  lang: id
+  country: DE
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Public broadcaster
+- id: conversation-indonesia
+  name: The Conversation Indonesia
+  site: https://theconversation.com/id
+  type: rss
+  feed_url: https://theconversation.com/id/articles.atom
+  status: ok
+  tier: 3
+  paywall: false
+  lang: id
+  country: ID
+  route:
+  - science
+  - health
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: project-multatuli
+  name: Project Multatuli
+  site: https://projectmultatuli.org
+  type: rss
+  feed_url: https://projectmultatuli.org/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: id
+  country: ID
+  route:
+  - apac-politics
+  spectrum: left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-17'
+  note: Nonprofit investigative outlet
+- id: mongabay-indonesia
+  name: Mongabay Indonesia
+  site: https://mongabay.co.id
+  type: rss
+  feed_url: https://mongabay.co.id/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: id
+  country: ID
+  route:
+  - climate-energy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: setkab
+  name: Cabinet Secretariat of Indonesia
+  site: https://setkab.go.id
+  type: rss
+  feed_url: https://setkab.go.id/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: id
+  country: ID
+  route:
+  - apac-politics
+  spectrum: official
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-17'
+- id: historia-id
+  name: Historia
+  site: https://historia.id
+  type: rss
+  feed_url: https://www.historia.id/blog-feed.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: id
+  country: ID
+  route:
+  - culture
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-23'
+- id: vnexpress-thoi-su
+  name: VnExpress - Current Affairs
+  site: https://vnexpress.net/thoi-su
+  type: rss
+  feed_url: https://vnexpress.net/rss/thoi-su.rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: vi
+  country: VN
+  route:
+  - apac-politics
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: Press under state control
+- id: vnexpress-kinh-doanh
+  name: VnExpress - Business
+  site: https://vnexpress.net/kinh-doanh
+  type: rss
+  feed_url: https://vnexpress.net/rss/kinh-doanh.rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: vi
+  country: VN
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: Press under state control
+- id: vnexpress-khoa-hoc
+  name: VnExpress - Science and Technology
+  site: https://vnexpress.net/khoa-hoc-cong-nghe
+  type: rss
+  feed_url: https://vnexpress.net/rss/khoa-hoc-cong-nghe.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: vi
+  country: VN
+  route:
+  - science
+  - apac-tech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: Press under state control
+- id: vnexpress-suc-khoe
+  name: VnExpress - Health
+  site: https://vnexpress.net/suc-khoe
+  type: rss
+  feed_url: https://vnexpress.net/rss/suc-khoe.rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: vi
+  country: VN
+  route:
+  - health
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: Press under state control
+- id: tuoi-tre
+  name: Tuoi Tre - Current Affairs
+  site: https://tuoitre.vn
+  type: rss
+  feed_url: https://tuoitre.vn/rss/thoi-su.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: vi
+  country: VN
+  route:
+  - apac-politics
+  options:
+    timezone: Asia/Ho_Chi_Minh
+    date_format: '%m/%d/%Y %I:%M:%S %p'
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Press under state control
+- id: thanh-nien
+  name: Thanh Nien - Current Affairs
+  site: https://thanhnien.vn
+  type: rss
+  feed_url: https://thanhnien.vn/rss/thoi-su.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: vi
+  country: VN
+  route:
+  - apac-politics
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: Press under state control
+- id: dan-tri
+  name: Dan Tri
+  site: https://dantri.com.vn
+  type: rss
+  feed_url: https://dantri.com.vn/rss/home.rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: vi
+  country: VN
+  route:
+  - apac-politics
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: Press under state control
+- id: vietnamnet
+  name: VietnamNet
+  site: https://vietnamnet.vn
+  type: rss
+  feed_url: https://vietnamnet.vn/rss/chinh-tri.rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: vi
+  country: VN
+  route:
+  - apac-politics
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Press under state control
+- id: vietnamplus-politics
+  name: VietnamPlus - Politics
+  site: https://www.vietnamplus.vn
+  type: rss
+  feed_url: https://www.vietnamplus.vn/rss/chinhtri-291.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: vi
+  country: VN
+  route:
+  - apac-politics
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: State news agency (VNA)
+- id: nhan-dan
+  name: Nhan Dan
+  site: https://nhandan.vn
+  type: rss
+  feed_url: https://nhandan.vn/rss/chinhtri-1171.rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: vi
+  country: VN
+  route:
+  - apac-politics
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: Newspaper of the Communist Party of Vietnam
+- id: vov
+  name: VOV - Voice of Vietnam
+  site: https://vov.vn
+  type: rss
+  feed_url: https://vov.vn/rss/chinh-tri.rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: vi
+  country: VN
+  route:
+  - apac-politics
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: State broadcaster
+- id: cafef
+  name: CafeF
+  site: https://cafef.vn
+  type: rss
+  feed_url: https://cafef.vn/vi-mo-dau-tu.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: vi
+  country: VN
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: Press under state control
+- id: vneconomy
+  name: VnEconomy
+  site: https://vneconomy.vn
+  type: rss
+  feed_url: https://vneconomy.vn/tin-moi.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: vi
+  country: VN
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Press under state control
+- id: vietstock
+  name: Vietstock
+  site: https://vietstock.vn
+  type: rss
+  feed_url: https://vietstock.vn/761/kinh-te/vi-mo.rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: vi
+  country: VN
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Press under state control
+- id: genk
+  name: GenK
+  site: https://genk.vn
+  type: rss
+  feed_url: https://genk.vn/rss/home.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: vi
+  country: VN
+  route:
+  - apac-tech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: Press under state control
+- id: coin68
+  name: Coin68
+  site: https://coin68.com
+  type: rss
+  feed_url: https://coin68.com/rss/trang-chu.rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: vi
+  country: VN
+  route:
+  - global-fintech-crypto
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: suc-khoe-doi-song
+  name: Suc Khoe & Doi Song
+  site: https://suckhoedoisong.vn
+  type: rss
+  feed_url: https://suckhoedoisong.vn/rss/home.rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: vi
+  country: VN
+  route:
+  - health
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: Press under state control
+- id: vir
+  name: Vietnam Investment Review
+  site: https://vir.com.vn
+  type: rss
+  feed_url: https://vir.com.vn/rss_feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: VN
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+  note: Press under state control
+- id: chinhphu-vn
+  name: Government News (Báo Chính phủ)
+  site: https://baochinhphu.vn
+  type: rss
+  feed_url: https://baochinhphu.vn/chinh-tri.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: vi
+  country: VN
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: official
+  official: true
+  options:
+    timezone: Asia/Ho_Chi_Minh
+    date_format: '%m/%d/%Y %I:%M:%S %p'
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: vn-nso
+  name: National Statistics Office of Vietnam
+  site: https://www.nso.gov.vn
+  type: rss
+  feed_url: https://www.nso.gov.vn/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: vi
+  country: VN
+  route:
+  - apac-economy
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: bbc-vietnamese
+  name: BBC News Vietnamese
+  site: https://www.bbc.com/vietnamese
+  type: rss
+  feed_url: https://feeds.bbci.co.uk/vietnamese/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: vi
+  country: GB
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Public broadcaster, blocked in Vietnam
+- id: rfi-vietnamese
+  name: RFI Vietnamese
+  site: https://www.rfi.fr/vi/
+  type: rss
+  feed_url: https://www.rfi.fr/vi/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: vi
+  country: FR
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Public broadcaster
+- id: luat-khoa
+  name: Luat Khoa
+  site: https://www.luatkhoa.com
+  type: rss
+  feed_url: https://www.luatkhoa.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: vi
+  country: US
+  route:
+  - apac-politics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Independent, edited abroad
+- id: the-vietnamese
+  name: The Vietnamese Magazine
+  site: https://www.thevietnamese.org
+  type: rss
+  feed_url: https://www.thevietnamese.org/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - apac-politics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Independent, edited abroad
+- id: thairath
+  name: Thairath
+  site: https://www.thairath.co.th
+  type: rss
+  feed_url: https://www.thairath.co.th/rss/news
+  status: ok
+  tier: 1
+  paywall: false
+  lang: th
+  country: TH
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: matichon
+  name: Matichon
+  site: https://www.matichon.co.th
+  type: rss
+  feed_url: https://www.matichon.co.th/politics/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: th
+  country: TH
+  route:
+  - apac-politics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: matichon-economy
+  name: Matichon - Economy
+  site: https://www.matichon.co.th/economy
+  type: rss
+  feed_url: https://www.matichon.co.th/economy/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: th
+  country: TH
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: prachatai
+  name: Prachatai
+  site: https://prachatai.com
+  type: rss
+  feed_url: https://prachatai.com/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: th
+  country: TH
+  route:
+  - apac-politics
+  spectrum: left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: prachatai-english
+  name: Prachatai English
+  site: https://prachataienglish.com
+  type: rss
+  feed_url: https://prachataienglish.com/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: TH
+  route:
+  - apac-politics
+  spectrum: left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: khaosod-english
+  name: Khaosod English
+  site: https://www.khaosodenglish.com
+  type: rss
+  feed_url: https://www.khaosodenglish.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: TH
+  route:
+  - apac-politics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: thaipost
+  name: Thai Post
+  site: https://www.thaipost.net
+  type: rss
+  feed_url: https://www.thaipost.net/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: th
+  country: TH
+  route:
+  - apac-politics
+  spectrum: right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: manager-online
+  name: MGR Online
+  site: https://mgronline.com
+  type: rss
+  feed_url: https://mgronline.com/store/rss/index.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: th
+  country: TH
+  route:
+  - apac-politics
+  spectrum: right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: the-standard-th
+  name: The Standard
+  site: https://thestandard.co
+  type: rss
+  feed_url: https://thestandard.co/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: th
+  country: TH
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: the-standard-wealth
+  name: The Standard Wealth
+  site: https://thestandard.co/category/wealth/
+  type: rss
+  feed_url: https://thestandard.co/category/wealth/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: th
+  country: TH
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: blognone
+  name: Blognone
+  site: https://www.blognone.com
+  type: rss
+  feed_url: https://www.blognone.com/node/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: th
+  country: TH
+  route:
+  - apac-tech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: techsauce
+  name: Techsauce
+  site: https://techsauce.co
+  type: rss
+  feed_url: https://techsauce.co/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: th
+  country: TH
+  route:
+  - apac-tech
+  - startups-vc
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: brand-inside
+  name: Brand Inside
+  site: https://brandinside.asia
+  type: rss
+  feed_url: https://brandinside.asia/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: th
+  country: TH
+  route:
+  - apac-economy
+  - apac-tech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: the101world
+  name: The 101.world
+  site: https://www.the101.world
+  type: rss
+  feed_url: https://www.the101.world/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: th
+  country: TH
+  route:
+  - apac-politics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: bbc-thai
+  name: BBC News Thai
+  site: https://www.bbc.com/thai
+  type: rss
+  feed_url: https://feeds.bbci.co.uk/thai/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: th
+  country: GB
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Public broadcaster
+- id: hfocus
+  name: Hfocus
+  site: https://www.hfocus.org
+  type: rss
+  feed_url: https://www.hfocus.org/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: th
+  country: TH
+  route:
+  - health
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: philstar-headlines
+  name: The Philippine Star - Headlines
+  site: https://www.philstar.com/headlines
+  type: rss
+  feed_url: https://www.philstar.com/rss/headlines
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: PH
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: philstar-business
+  name: The Philippine Star - Business
+  site: https://www.philstar.com/business
+  type: rss
+  feed_url: https://www.philstar.com/rss/business
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: PH
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: gma-news
+  name: GMA News
+  site: https://www.gmanetwork.com/news/
+  type: rss
+  feed_url: https://data.gmanetwork.com/gno/rss/news/nation/feed.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: PH
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: manila-bulletin
+  name: Manila Bulletin
+  site: https://mb.com.ph
+  type: rss
+  feed_url: https://mb.com.ph/rss/news
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: PH
+  route:
+  - apac-politics
+  spectrum: center-right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: manila-times
+  name: The Manila Times
+  site: https://www.manilatimes.net
+  type: rss
+  feed_url: https://www.manilatimes.net/news/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: PH
+  route:
+  - apac-politics
+  spectrum: right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: businessworld-ph
+  name: BusinessWorld
+  site: https://www.bworldonline.com
+  type: rss
+  feed_url: https://www.bworldonline.com/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: PH
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: bulatlat
+  name: Bulatlat
+  site: https://www.bulatlat.com
+  type: rss
+  feed_url: https://www.bulatlat.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: PH
+  route:
+  - apac-politics
+  spectrum: left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: mindanews
+  name: MindaNews
+  site: https://mindanews.com
+  type: rss
+  feed_url: https://mindanews.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: PH
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: bombo-radyo
+  name: Bombo Radyo
+  site: https://www.bomboradyo.com
+  type: rss
+  feed_url: https://www.bomboradyo.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: tl
+  country: PH
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: pilipino-star-ngayon
+  name: Pilipino Star Ngayon
+  site: https://www.philstar.com/pilipino-star-ngayon
+  type: rss
+  feed_url: https://www.philstar.com/rss/pilipino-star-ngayon/bansa
+  status: ok
+  tier: 3
+  paywall: false
+  lang: tl
+  country: PH
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: bitpinas
+  name: BitPinas
+  site: https://bitpinas.com
+  type: rss
+  feed_url: https://bitpinas.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: PH
+  route:
+  - global-fintech-crypto
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: malaysiakini-ms
+  name: Malaysiakini (Malay)
+  site: https://www.malaysiakini.com/my
+  type: rss
+  feed_url: https://www.malaysiakini.com/rss/my/news.rss
+  status: ok
+  tier: 2
+  paywall: true
+  lang: ms
+  country: MY
+  route:
+  - apac-politics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: malaysiakini
+  name: Malaysiakini
+  site: https://www.malaysiakini.com
+  type: rss
+  feed_url: https://www.malaysiakini.com/rss/en/news.rss
+  status: ok
+  tier: 3
+  paywall: true
+  lang: en
+  country: MY
+  route:
+  - apac-politics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: malay-mail
+  name: Malay Mail
+  site: https://www.malaymail.com
+  type: rss
+  feed_url: https://www.malaymail.com/feed/rss/malaysia
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: MY
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: new-straits-times
+  name: New Straits Times
+  site: https://www.nst.com.my
+  type: rss
+  feed_url: https://www.nst.com.my/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: MY
+  route:
+  - apac-politics
+  spectrum: center-right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: berita-harian-my
+  name: Berita Harian (Malaysia)
+  site: https://www.bharian.com.my
+  type: rss
+  feed_url: https://www.bharian.com.my/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ms
+  country: MY
+  route:
+  - apac-politics
+  spectrum: center-right
+  options:
+    timezone: Asia/Kuala_Lumpur
+    date_format: '%a, %d %b %Y %H:%M:%S +0000'
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: utusan-malaysia
+  name: Utusan Malaysia
+  site: https://www.utusan.com.my
+  type: rss
+  feed_url: https://www.utusan.com.my/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ms
+  country: MY
+  route:
+  - apac-politics
+  spectrum: right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: astro-awani
+  name: Astro Awani
+  site: https://www.astroawani.com
+  type: rss
+  feed_url: https://www.astroawani.com/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ms
+  country: MY
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: malaysianow
+  name: MalaysiaNow
+  site: https://www.malaysianow.com
+  type: rss
+  feed_url: https://www.malaysianow.com/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: MY
+  route:
+  - apac-politics
+  spectrum: center-right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: business-today-my
+  name: BusinessToday Malaysia
+  site: https://www.businesstoday.com.my
+  type: rss
+  feed_url: https://www.businesstoday.com.my/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: MY
+  route:
+  - apac-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: amanz
+  name: Amanz
+  site: https://amanz.my
+  type: rss
+  feed_url: https://amanz.my/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ms
+  country: MY
+  route:
+  - apac-tech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: codeblue-my
+  name: CodeBlue
+  site: https://codeblue.galencentre.org
+  type: rss
+  feed_url: https://codeblue.galencentre.org/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: MY
+  route:
+  - health
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: cna-singapore
+  name: CNA - Singapore
+  site: https://www.channelnewsasia.com/singapore
+  type: rss
+  feed_url: https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: SG
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Owned by state-backed Mediacorp
+- id: straits-times-singapore
+  name: The Straits Times - Singapore
+  site: https://www.straitstimes.com/singapore
+  type: rss
+  feed_url: https://www.straitstimes.com/news/singapore/rss.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: SG
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: 8world
+  name: 8world News
+  site: https://www.8world.com
+  type: rss
+  feed_url: https://www.8world.com/api/v1/rss-outbound-feed?_format=xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: zh-CN
+  country: SG
+  route:
+  - apac-politics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: Owned by state-backed Mediacorp
+- id: online-citizen
+  name: The Online Citizen
+  site: https://www.theonlinecitizen.com
+  type: rss
+  feed_url: https://www.theonlinecitizen.com/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: SG
+  route:
+  - apac-politics
+  spectrum: left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-23'
+- id: independent-sg
+  name: The Independent Singapore
+  site: https://theindependent.sg
+  type: rss
+  feed_url: https://theindependent.sg/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: SG
+  route:
+  - apac-politics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: fulcrum-sg
+  name: Fulcrum (ISEAS)
+  site: https://fulcrum.sg
+  type: rss
+  feed_url: https://fulcrum.sg/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: SG
+  route:
+  - apac-politics
+  - apac-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Run by the state-funded ISEAS institute
+- id: fintech-news-sg
+  name: Fintech News Singapore
+  site: https://fintechnews.sg
+  type: rss
+  feed_url: https://fintechnews.sg/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: SG
+  route:
+  - global-fintech-crypto
+  - apac-tech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-21'
