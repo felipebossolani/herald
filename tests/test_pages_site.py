@@ -148,7 +148,14 @@ def resolve(source: Path, url: str) -> Path:
     return target / "index.html" if url.endswith("/") or target.is_dir() else target
 
 
+# the sample briefing exists in the languages the run was written in
+SAMPLE, SAMPLE_LANGS = "sample/", ["en", "pt-BR"]
 ALL = [(lang, page) for lang in LANGS for page in PAGES]
+ALL += [(lang, SAMPLE) for lang in SAMPLE_LANGS]
+
+
+def langs_of(page: str) -> list[str]:
+    return [lang for lang, other in ALL if other == page]
 
 
 @pytest.mark.parametrize(("lang", "page"), ALL)
@@ -178,7 +185,7 @@ def test_Should_HaveTitleDescriptionAndOpenGraph_When_PageIsShared(lang, page):
     assert (p.meta["og:title"], p.meta["og:description"]) == (p.title, p.meta["description"])
     assert p.meta["og:url"] == BASE + LANGS[lang] + page
     assert p.meta["og:locale"] == LOCALES[lang]
-    assert sorted(p.locale_alternates) == sorted(v for k, v in LOCALES.items() if k != lang)
+    assert sorted(p.locale_alternates) == sorted(LOCALES[k] for k in langs_of(page) if k != lang)
     image = p.meta["og:image"]
     assert image.startswith(BASE) and (SITE / image.removeprefix(BASE)).is_file()
     assert (p.meta["og:image:width"], p.meta["og:image:height"]) == ("1200", "630")
@@ -219,8 +226,9 @@ def test_Should_GiveEveryPageAndLanguageADifferentCard_When_SiteIsShared():
     assert len({p.meta["og:image"] for p in pages.values()}) == len(ALL)
     digests = {hashlib.sha256(card_file(lang, page).read_bytes()).digest() for lang, page in ALL}
     assert len(digests) == len(ALL)
-    for page in PAGES:  # one alt per language, not the English one everywhere
-        assert len({pages[lang, page].meta["og:image:alt"] for lang in LANGS}) == len(LANGS)
+    for page in [*PAGES, SAMPLE]:  # one alt per language, not the English one everywhere
+        langs = langs_of(page)
+        assert len({pages[lang, page].meta["og:image:alt"] for lang in langs}) == len(langs)
     docs = {OG_CARDS / "en" / "docs.png", OG_CARDS / "pt" / "docs.png"}  # see test_docs_site.py
     assert {card_file(lang, page) for lang, page in ALL} | docs == set(OG_CARDS.rglob("*.png"))
 
@@ -274,7 +282,7 @@ def test_Should_HaveOneH1AndSizedDescribedImages_When_PageIsRendered(source):
 @pytest.mark.parametrize(("lang", "page"), ALL)
 def test_Should_ListEveryLanguageAsAlternate_When_SearchEngineReadsThePage(lang, page):
     p = parse(page_file(lang, page))
-    expected = {other: BASE + LANGS[other] + page for other in LANGS}
+    expected = {other: BASE + LANGS[other] + page for other in langs_of(page)}
     expected["x-default"] = BASE + page
     assert p.hreflang == expected
     canonical = [url for tag, rel, url in p.links if tag == "link" and rel == "canonical"]
@@ -294,8 +302,8 @@ def test_Should_KeepTheCodeBlocksOfTheEnglishPage_When_PageIsTranslated(lang, pa
 def test_Should_SwitchToTheSamePageInTheOtherLanguage_When_LanguageLinkIsFollowed(lang, page):
     source = page_file(lang, page)
     switch = parse(source).switch
-    assert set(switch) == set(LANGS)
-    for other in LANGS:
+    assert set(switch) == set(langs_of(page))
+    for other in switch:
         assert resolve(source, switch[other]) == page_file(other, page).resolve()
 
 
@@ -323,7 +331,7 @@ def test_Should_OpenAMenuOfEveryLanguage_When_LanguageSummaryIsActivated(lang, p
     links = list(SWITCH_LINK.finditer(block))
     (current,) = [m for m in links if m["current"]]
     assert (summary["code"], summary["name"]) == (current["code"], current["name"])
-    assert [m["hreflang"] for m in links] == list(LANGS)
+    assert [m["hreflang"] for m in links] == langs_of(page)
     for m in links:
         assert m["lang"] == m["hreflang"]
         assert m["code"] == m["hreflang"][:2].upper()
@@ -375,6 +383,31 @@ def test_Should_OfferACopyButton_When_PageHasACodeBlock():
     for source, p in zip(sorted(SITE.rglob("*.html")), pages, strict=True):
         if p.code_blocks:
             assert p.scripts, f"{source}: code block without copy.js"
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_Should_LinkTheSampleBriefing_When_HomePageIsRead(lang):
+    """In the page's language when there is one, else the English one, marked as English."""
+    source = page_file(lang, "")
+    target = page_file(lang if lang in SAMPLE_LANGS else "en", SAMPLE)
+    links = [
+        tag
+        for tag, url in re.findall(r'(<a [^>]*href="([^"]+)"[^>]*>)', source.read_text("utf-8"))
+        if not urlsplit(url).scheme and resolve(source, url) == target.resolve()
+    ]
+    assert len(links) == 2, "the first screen and the sample section"
+    assert all(('hreflang="en"' in tag) == (lang not in SAMPLE_LANGS) for tag in links)
+
+
+def test_Should_ShowTheSameStoriesWithTheirSources_When_SampleIsReadInEitherLanguage():
+    pages = [page_file(lang, SAMPLE).read_text(encoding="utf-8") for lang in SAMPLE_LANGS]
+    shown = []
+    for text in pages:
+        stories = text.split('<div class="story">')[1:]
+        assert stories and all('<p class="src">' in s and 'href="http' in s for s in stories)
+        shown.append([re.findall(r'href="(http[^"]+)"', s.split("</div>")[0]) for s in stories])
+        assert "<img" not in text.split('<article class="sheet')[1].split("</article>")[0]
+    assert shown[0] == shown[1]
 
 
 SITEMAP = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "x": "http://www.w3.org/1999/xhtml"}

@@ -26,6 +26,9 @@ consegna una sola pagina, breve, con la fonte di ogni notizia, in portoghese bra
 inglese di default, oppure in altre dieci lingue, dallo spagnolo e dall'italiano al giapponese e al coreano
 ([output languages](docs/configuration.md#output-languages)).
 
+**[Leggi un briefing reale](https://herald.day/sample/)** (in inglese) prima di installare
+qualsiasi cosa: un giorno fisso, come lo ha scritto Herald.
+
 ## Com'è una mattina
 
 > **Herald — lunedì 30 novembre 2026**<br>

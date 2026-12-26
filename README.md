@@ -26,6 +26,9 @@ delivers one short page, with every source attached, in Brazilian Portuguese and
 default, or in ten other languages, from Spanish and German to Japanese and Korean
 ([output languages](docs/configuration.md#output-languages)).
 
+**[Read a real briefing](https://herald.day/sample/)** before you install anything: one fixed day,
+as Herald wrote it.
+
 ## What a morning looks like
 
 > **Herald — Monday, November 30, 2026**<br>

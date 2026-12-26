@@ -253,6 +253,9 @@ guide list is a <code>&lt;details&gt;</code> menu.</li>
 <p>The pages are committed, so the Pages workflow publishes them unchanged and IndexNow sees which
 ones changed. <code>tests/test_docs_site.py</code> rebuilds them into a temporary directory and fails when
 the committed output is stale; it also checks the nav, every link and anchor, and the metadata.</p>
+<p>The sample briefing at https://herald.day/sample/ and https://herald.day/pt/sample/ is a real run
+of one fixed day, committed as HTML in <code>site/sample/</code> and <code>site/pt/sample/</code>. No script regenerates
+it, and its stories are never rewritten.</p>
 <h2 id="extending-herald"><a class="anchor" href="#extending-herald">Extending Herald</a></h2>
 <p><strong>New source type:</strong> subclass <code>herald.sources.base.Source</code>, set <code>type</code>, implement
 <code>async fetch(since) -&gt; list[Item]</code>, decorate it with <code>@register</code> and add a fixture-based test.</p>

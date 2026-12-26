@@ -26,6 +26,9 @@ les catégories que vous suivez et vous livre une seule page courte, chaque sour
 portugais du Brésil et en anglais par défaut, ou dans dix autres langues, de
 l'espagnol et du français au japonais et au coréen ([langues de sortie](docs/configuration.md#output-languages)).
 
+**[Lisez un vrai briefing](https://herald.day/sample/)** (en anglais) avant d'installer quoi que ce
+soit : un jour fixe, tel que Herald l'a écrit.
+
 ## À quoi ressemble un matin
 
 > **Herald — lundi 30 novembre 2026**<br>

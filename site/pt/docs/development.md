@@ -111,6 +111,10 @@ o IndexNow vê quais mudaram. `tests/test_docs_site.py` as reconstrói num diret
 falha quando a saída commitada está desatualizada; ele também confere a navegação, cada link e
 âncora, e os metadados.
 
+O briefing de exemplo em https://herald.day/sample/ e https://herald.day/pt/sample/ é uma execução
+real de um dia fixo, com o HTML versionado em `site/sample/` e `site/pt/sample/`. Nenhum script o
+gera de novo, e as notícias nunca são reescritas.
+
 ## Como estender o Herald
 
 **Novo tipo de fonte:** crie uma subclasse de `herald.sources.base.Source`, defina `type`,

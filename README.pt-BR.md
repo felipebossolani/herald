@@ -26,6 +26,9 @@ segue e entrega uma página curta, com a fonte de cada notícia, em português e
 padrão, ou em outros dez idiomas, do espanhol e do alemão ao japonês e ao coreano
 ([idiomas de saída](docs/pt-BR/configuration.md#idiomas-de-saída)).
 
+**[Leia um briefing real](https://herald.day/pt/sample/)** antes de instalar qualquer coisa: um dia
+fixo, como o Herald escreveu.
+
 ## Como é uma manhã
 
 > **Herald — segunda-feira, 30 de novembro de 2026**<br>
