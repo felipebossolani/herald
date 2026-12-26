@@ -43,9 +43,13 @@ the options for unusual feeds are in [`docs/sources.md`](docs/sources.md#adding-
 
 ### Fix a translation
 
+Dutch, Polish, Turkish, Indonesian, Japanese and Korean (`nl`, `pl`, `tr`, `id`, `ja`, `ko`) most
+need a native reader: none has reviewed them yet. Their text is in the first two rows of the table;
+the website and the READMEs are not in those languages.
+
 | What reads wrong | Where it lives |
 |---|---|
-| Briefing labels, dates, notifications, emails, bot replies | `src/herald/i18n.py`, one table per part, one entry per language |
+| Briefing labels, dates, region names, feeds, notifications, emails, bot replies | `src/herald/i18n.py`, one table per part, one entry per language |
 | Category names | `names` at the top of each `profiles/<id>.md` |
 | The website | `site/<language>/**/index.html`; English is at the root of `site/` |
 | A README | `README.<language>.md` |
