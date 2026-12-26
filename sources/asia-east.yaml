@@ -871,6 +871,7 @@
   country: CN
   route:
   - apac-tech
+  - autos-mobility
   checked_at: '2026-12-26'
   last_item_at: '2026-12-25'
 - id: dialogue-earth
