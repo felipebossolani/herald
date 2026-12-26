@@ -9,6 +9,10 @@ Multilingual embeddings score a close translation lower than a same-language cop
 (0.79-0.95 in tests/fixtures/multilingual), so items in different languages join at a
 lower cosine when their headlines also share at least two anchors (names, acronyms,
 numbers). Looser cross-language pairs are left to the LLM merge in `dedupe`.
+
+The default model also puts unrelated Korean headlines above the threshold: of 406 pairs it
+matched in one day of Korean news, 342 had next to no text in common. Two items in the
+same Chinese, Japanese or Korean edition therefore need some characters in common as well.
 """
 
 from __future__ import annotations
@@ -23,6 +27,8 @@ from .context import RunContext
 WIRE_TITLE_JACCARD = 0.45
 CROSS_LANGUAGE_MARGIN = 0.08  # subtracted from cluster.threshold for different languages
 CROSS_LANGUAGE_ANCHORS = 2
+CJK = {"ja", "ko", "zh"}
+CJK_MIN_JACCARD = 0.05  # same story, other words: seen from 0.05 up
 
 
 def _base_lang(it: Item) -> str:
@@ -54,7 +60,9 @@ def _similar(ctx: RunContext, a: Item, b: Item, sa: set[str], sb: set[str]) -> b
     if va is not None and vb is not None:
         cos = float(np.dot(va, vb))
         if cos >= ctx.cfg.cluster.threshold:
-            return True
+            # not between zh-CN and zh-TW: the two scripts write the same words differently
+            unsure = a.lang == b.lang and _base_lang(a) in CJK
+            return not unsure or jaccard(sa, sb) >= CJK_MIN_JACCARD
         return (
             _base_lang(a) != _base_lang(b)
             and cos >= ctx.cfg.cluster.threshold - CROSS_LANGUAGE_MARGIN

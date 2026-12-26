@@ -67,6 +67,9 @@ _BOILERPLATE = re.compile(
 )
 
 
+MAX_WORD = 40  # characters given up to end a cut text at a word boundary
+
+
 def clean_text(text: str | None, limit: int | None = None) -> str:
     """Strip HTML tags/entities and collapse whitespace."""
     if not text:
@@ -74,24 +77,29 @@ def clean_text(text: str | None, limit: int | None = None) -> str:
     text = _WS.sub(" ", _TAGS.sub(" ", html.unescape(text))).strip()
     text = _BOILERPLATE.sub("", text).strip()
     if limit and len(text) > limit:
-        text = text[: limit - 1].rsplit(" ", 1)[0] + "…"
+        text = text[: limit - 1]
+        # back to the last space, unless it is far: Chinese, Japanese and Thai have few or none
+        space = text.rfind(" ")
+        text = (text[:space] if limit - space < MAX_WORD else text) + "…"
     return text
 
 
-_PT_MONTHS = dict(
+# Portuguese, then the Indonesian ones that differ from both
+_MONTHS = dict(
     zip(
-        "jan fev mar abr mai jun jul ago set out nov dez".split(),
-        "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(),
+        "jan fev mar abr mai jun jul ago set out nov dez mei agu okt des".split(),
+        "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec May Aug Oct Dec".split(),
         strict=True,
     )
 )
-_PT_MONTH = re.compile(rf"\b({'|'.join(_PT_MONTHS)})[a-zç]*\b", re.I)
+_MONTH = re.compile(rf"\b({'|'.join(_MONTHS)})[a-zç]*\b", re.I)
 
 
 def english_months(text: str) -> str:
-    """A date with Portuguese month names in English: `22 de dezembro de 2026` -> `22 Dec 2026`."""
+    """A date with Portuguese or Indonesian month names in English: `22 de dezembro de 2026` ->
+    `22 Dec 2026`."""
     text = re.sub(r"\bde\s+", "", text, flags=re.I)
-    return _PT_MONTH.sub(lambda m: _PT_MONTHS[m[1].lower()], text)
+    return _MONTH.sub(lambda m: _MONTHS[m[1].lower()], text)
 
 
 _CLOCK = re.compile(r"\d:\d\d")
@@ -111,15 +119,38 @@ def day_end(midnight: datetime) -> datetime:
     return min(end.astimezone(UTC), max(datetime.now(UTC), midnight.astimezone(UTC)))
 
 
+# Year first: ISO 8601 and the East Asian forms, `2026/12/25 9:00`, `2026.12.25`, `2026年12月25日`
+_YEAR_FIRST = re.compile(
+    r"\s*(\d{4})\s*[-./年]\s*(\d{1,2})\s*[-./月]\s*(\d{1,2})日?"
+    r"(?:[T\s]+(\d{1,2}:\d\d(?::\d\d)?)(?:\.\d+)?\s*(Z|GMT|UTC|[+-]\d\d(?::?\d\d)?)?)?\s*"
+)
+# `+07:00`, `+07` and `GMT+7` for +0700: the RFC 822 parser drops the first and reads the others as
+# seven minutes or as nothing
+_OFFSET = re.compile(r"(?<=\d)\s+(?:GMT|UTC)?([+-])(\d{1,2})(?::(\d\d))?\s*$")
+_ZONES = {"JST": "+0900", "KST": "+0900", "HKT": "+0800", "SGT": "+0800", "WIB": "+0700"}
+_ZONE = re.compile(rf"\b({'|'.join(_ZONES)})\s*$")
+
+
+def _year_first(value: str) -> datetime | None:
+    m = _YEAR_FIRST.fullmatch(value)
+    if not m:
+        return None
+    y, mon, d, clock, tz = m.groups()
+    text = f"{y}-{mon:0>2}-{d:0>2}T{(clock or '0:00').rjust(5 if len(clock or '') < 6 else 8, '0')}"
+    return datetime.fromisoformat(text + ("+00:00" if tz in ("Z", "GMT", "UTC") else tz or ""))
+
+
 def parse_date(value: str | int | float | None, default_tz: tzinfo = UTC) -> datetime | None:
-    """Parse RFC 822 (English or Portuguese month names), ISO 8601 or a unix timestamp into an
-    aware UTC datetime. Naive values are interpreted in `default_tz`."""
+    """Parse RFC 822 (English, Portuguese or Indonesian month names), ISO 8601, a year-first
+    date or a unix timestamp into an aware UTC datetime. Naive values are interpreted in `default_tz`."""
     if value is None or value == "":
         return None
     if isinstance(value, int | float):
         return datetime.fromtimestamp(value, tz=UTC)
+    value = _OFFSET.sub(lambda m: f" {m[1]}{m[2]:0>2}{m[3] or '00'}", value)
+    value = _ZONE.sub(lambda m: _ZONES[m[1]], value)
     try:
-        dt = parsedate_to_datetime(english_months(value))
+        dt = _year_first(value) or parsedate_to_datetime(english_months(value))
     except (TypeError, ValueError):
         try:
             dt = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))

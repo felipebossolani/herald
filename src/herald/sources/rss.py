@@ -19,21 +19,24 @@ from zoneinfo import ZoneInfo
 import feedparser
 
 from ..models import Item
+from ..text.charset import repair_feed
 from .base import Source, clean_text, day_end, day_only, parse_date, register
 
 RAW_DATES = ("published", "updated", "dc_date")
 
 
 def entry_date(entry: dict, naive_tz: tzinfo = UTC) -> datetime | None:
-    """Entry timestamp in UTC. `naive_tz` applies to raw dates without an offset
-    (feedparser's *_parsed values are already UTC)."""
+    """Entry timestamp in UTC. `naive_tz` applies to dates without an offset.
+
+    The text of the date comes first: feedparser's own reading takes a date without an offset for
+    UTC, and `2026/12/25` or `2026.12.25` for the first of the month."""
+    for key in RAW_DATES:
+        if entry.get(key) and (dt := parse_date(entry[key], naive_tz)):
+            return dt
     for key in ("published_parsed", "updated_parsed", "created_parsed"):
         st = entry.get(key)
         if st:
             return datetime.fromtimestamp(calendar.timegm(st), tz=UTC)
-    for key in RAW_DATES:
-        if entry.get(key):
-            return parse_date(entry[key], naive_tz)
     return None
 
 
@@ -47,8 +50,10 @@ def item_date(entry: dict, options: dict) -> datetime | None:
         raw = m[1] if m else ""
     if fmt := options.get("date_format"):
         try:
-            # "24th Dec" -> "24 Dec": strptime has no ordinals
-            dt = datetime.strptime(re.sub(r"(\d)(?:st|nd|rd|th)\b", r"\1", raw.strip()), fmt)
+            # "24th Dec" -> "24 Dec": strptime has no ordinals. .NET puts a narrow no-break space
+            # before AM/PM
+            text = " ".join(re.sub(r"(\d)(?:st|nd|rd|th)\b", r"\1", raw).split())
+            dt = datetime.strptime(text, fmt)
         except ValueError:
             return None
         dt = dt if dt.tzinfo else dt.replace(tzinfo=tz)
@@ -72,7 +77,7 @@ def item_link(entry: dict) -> str | None:
 
 
 def parse_feed(content: bytes) -> feedparser.FeedParserDict:
-    return feedparser.parse(content)
+    return feedparser.parse(repair_feed(content))
 
 
 @register

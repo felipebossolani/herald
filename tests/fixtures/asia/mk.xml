@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:nyt="http://www.nytimes.com/namespaces/rss/2.0" version="2.0">
+<channel>
+  <title><![CDATA[매일경제 : 경제]]></title> 
+  <link>https://www.mk.co.kr/</link> 
+  <description><![CDATA[매일경제 : 경제]]></description> 
+  <language>ko</language> 
+  <copyright>Copyright 2026 MK</copyright>
+  <lastBuildDate>Sat, 26 Dec 2026 10:28:22 +09:00</lastBuildDate>
+
+  <item>
+    <no>12243112</no>
+    <title><![CDATA[“이자 장사 쏠쏠했는데”…금리 상승에 마진 줄고 연체 늘자 은행권 한숨]]></title>
+    <link><![CDATA[https://www.mk.co.kr/news/economy/12243112]]></link>
+    <category><![CDATA[경제]]></category>
+    <author>매일경제</author>
+    <pubDate>Sat, 26 Dec 2026 09:05:45 +09:00</pubDate>
+    <description><![CDATA[예대 금리차, 1998년 이후 최저 연체율은 4년 만에 두 배 껑충은행들의 실적 악화 우려가 커지고 있다. 예대 금리 차이가 28년 만에 가장 낮은 수준으로 줄어든 영향이다. 26..]]></description>
+  
+    <media:content medium="image" url="https://pimg.mk.co.kr/news/cms/202612/26/news-p.v1.20261226.fa0e271955e449a1b5fe7bb0b89486b5_R.jpg" />
+  
+  </item>
+
+  <item>
+    <no>12243061</no>
+    <title><![CDATA[매경이 전하는 세상의 지식 (매-세-지, 12월 26일)]]></title>
+    <link><![CDATA[https://www.mk.co.kr/news/economy/12243061]]></link>
+    <category><![CDATA[경제]]></category>
+    <author>매일경제</author>
+    <pubDate>Sat, 26 Dec 2026 07:00:00 +09:00</pubDate>
+    <description><![CDATA[1. 반도체 슈퍼사이클로 수억 원대 성과급에 대한 기대가 커지면서 대기업을 다니다 삼성전자 혹은 SK하이닉스의 신입사원으로 이직하는 사례가 잇따르고 있습니다. 업황과 고액 성과급에..]]></description>
+  
+    <media:content medium="image" url="https://pimg.mk.co.kr/news/cms/202612/25/news-p.v1.20261225.649d7b22b9db4abca132fdafb7a1fdd5_R.jpg" />
+  
+  </item>
+
+</channel>
+</rss>

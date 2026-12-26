@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="Shift_JIS" ?>
+<rdf:RDF xmlns="http://purl.org/rss/1.0/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xml:lang="ja">
+<channel rdf:about="https://www.soumu.go.jp/news.rdf">
+<title>総務省 ホームページ新着情報</title>
+<link>https://www.soumu.go.jp/</link>
+<description>総務省 ホームページ新着情報</description>
+<items>
+<rdf:Seq>
+<rdf:li rdf:resource="https://www.soumu.go.jp/main_sosiki/singi/dokuritugyousei/02gyokan01_04000551.html" />
+<rdf:li rdf:resource="https://www.soumu.go.jp/main_sosiki/singi/dokuritugyousei/02gyokan01_04000550.html" />
+<rdf:li rdf:resource="https://www.soumu.go.jp/menu_news/kaiken/01koho01_02001605.html" />
+<rdf:li rdf:resource="https://www.soumu.go.jp/menu_kyotsuu/important/kinkyu02_000691.html" />
+<rdf:li rdf:resource="https://www.soumu.go.jp/menu_news/s-news/01zaisei02_02000432.html" />
+<rdf:li rdf:resource="https://www.soumu.go.jp/menu_syokai/saiyou/detail/02kiban18_02000542.html" />
+<rdf:li rdf:resource="https://www.soumu.go.jp/main_sosiki/kenkyu/residential_proxy/02cyber01_04000001_00367.html" />
+<rdf:li rdf:resource="https://www.soumu.go.jp/menu_news/s-news/01shoubo01_02001335.html" />
+<rdf:li rdf:resource="https://www.soumu.go.jp/menu_news/s-news/01cyber01_02000001_00322.html" />
+<rdf:li rdf:resource="https://www.soumu.go.jp/main_sosiki/joho_tsusin/policyreports/joho_tsusin/kaisai/02kiban16_04000986.html" />
+<rdf:li rdf:resource="https://www.soumu.go.jp/menu_news/s-news/01gyosei15_02000492.html" />
+<rdf:li rdf:resource="https://www.soumu.go.jp/menu_news/s-news/01gyosei17_02000281.html" />
+<rdf:li rdf:resource="https://www.soumu.go.jp/menu_news/s-news/01kiban03_02001036.html" />
+<rdf:li rdf:resource="https://www.soumu.go.jp/menu_news/s-news/01zaisei03_02000053.html" />
+<rdf:li rdf:resource="https://www.soumu.go.jp/menu_news/s-news/01kiban04_02000294.html" />
+<rdf:li rdf:resource="https://www.soumu.go.jp/menu_news/s-news/01zaisei05_261225.html" />
+<rdf:li rdf:resource="https://www.soumu.go.jp/menu_news/s-news/01gyosei17_02000279.html" />
+<rdf:li rdf:resource="https://www.soumu.go.jp/menu_news/s-news/01gyosei15_02000490.html" />
+<rdf:li rdf:resource="https://www.soumu.go.jp/menu_news/s-news/01shoubo01_02001328.html" />
+<rdf:li rdf:resource="https://www.soumu.go.jp/menu_news/s-news/01toukatsu01_02000282.html" />
+</rdf:Seq>
+</items>
+</channel>
+<item rdf:about="https://www.soumu.go.jp/main_sosiki/singi/dokuritugyousei/02gyokan01_04000551.html">
+<title>第77回独立行政法人評価制度委員会評価部会　議事概要</title>
+<description>第77回独立行政法人評価制度委員会評価部会　議事概要</description>
+<link>https://www.soumu.go.jp/main_sosiki/singi/dokuritugyousei/02gyokan01_04000551.html</link>
+<dc:date>2026-12-25T05:00:00+09:00</dc:date>
+<dc:subject>新着情報</dc:subject>
+<dc:creator>総務省</dc:creator>
+<dc:publisher>総務省</dc:publisher>
+<dc:rights>総務省</dc:rights>
+</item>
+<item rdf:about="https://www.soumu.go.jp/main_sosiki/singi/dokuritugyousei/02gyokan01_04000550.html">
+<title>第59回独立行政法人評価制度委員会　議事概要</title>
+<description>第59回独立行政法人評価制度委員会　議事概要</description>
+<link>https://www.soumu.go.jp/main_sosiki/singi/dokuritugyousei/02gyokan01_04000550.html</link>
+<dc:date>2026-12-25T05:00:00+09:00</dc:date>
+<dc:subject>新着情報</dc:subject>
+<dc:creator>総務省</dc:creator>
+<dc:publisher>総務省</dc:publisher>
+<dc:rights>総務省</dc:rights>
+</item>
+</rdf:RDF>

@@ -15,6 +15,7 @@ from urllib.robotparser import RobotFileParser
 import httpx
 
 from .config import RateLimit
+from .text.charset import page_charset
 
 log = logging.getLogger(__name__)
 
@@ -80,6 +81,7 @@ class Fetcher:
             follow_redirects=True,
             # no Accept-Language: some sites redirect it to stale localized editions
             headers={"User-Agent": user_agent},
+            default_encoding=page_charset,
         )
         self._sems: dict[str, asyncio.Semaphore] = defaultdict(
             lambda: asyncio.Semaphore(self.limits.per_host_concurrency)
