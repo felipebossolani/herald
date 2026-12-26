@@ -19,6 +19,9 @@ from tests.conftest import FIXTURES, make_ctx, make_item
 FX = FIXTURES / "multilingual"
 ROWS = json.loads((FX / "items.json").read_text(encoding="utf-8"))
 LANGS = ["es", "fr", "de", "it", "nl", "pl", "sv"]
+# The model routes these as well as the others, but puts most of them at 0.55-0.80 from the
+# English headline: joining them across languages is left to the LLM merge
+ASIAN = ["ja", "zh-CN", "zh-TW", "ko", "hi", "id", "vi", "th", "ms"]
 
 
 class RecordedEmbedder:
@@ -49,7 +52,7 @@ def item(story: str, lang: str):
     return it
 
 
-@pytest.mark.parametrize("lang", LANGS)
+@pytest.mark.parametrize("lang", LANGS + ASIAN)
 @pytest.mark.parametrize(("story", "profile"), [("ecb", "economy"), ("nvidia", "tech")])
 def test_Should_KeepAndRouteItemLikeItsEnglishVersion_When_WrittenInAnotherLanguage(
     mctx, story, profile, lang
@@ -59,7 +62,7 @@ def test_Should_KeepAndRouteItemLikeItsEnglishVersion_When_WrittenInAnotherLangu
     assert other in kept
     assert other.profiles[0] == en.profiles[0] == profile
     # English keywords do not hold the translation back
-    assert other.best_relevance >= en.best_relevance - 0.15
+    assert other.best_relevance >= en.best_relevance - (0.15 if lang in LANGS else 0.2)
 
 
 def test_Should_StillCountKeywordMisses_When_ItemIsInAKeywordLanguage(mctx):
@@ -91,7 +94,7 @@ def test_Should_ClusterWithTheEnglishDuplicate_When_WrittenInAnotherLanguage(mct
 
 
 def test_Should_GroupEveryLanguageIntoOneStory_And_KeepDistinctEventsApart(mctx):
-    items = [item(r["story"], r["lang"]) for r in ROWS]
+    items = [item(r["story"], r["lang"]) for r in ROWS if r["lang"] not in ASIAN]
     stories = _stories(mctx, items)
     by_story = {s.primary.title: {m.lang for m in s.members} for s in stories}
     assert len(stories) == 4
