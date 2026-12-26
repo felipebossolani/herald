@@ -175,7 +175,10 @@ and a warm cache give the same numbers. Dry runs use and fill the cache.
    relevance; join a cluster when cosine(title+lede) ≥ `cluster.threshold`
    (default 0.86) **and** published within 36 h of each other. Without
    embeddings: Jaccard over normalized title shingles ≥ 0.6 (stop words for
-   pt, en, es, fr, it, de, nl, pl and sv are ignored).
+   pt, en, es, fr, it, de, nl, pl and sv are ignored; Chinese, Japanese, Thai
+   and Korean titles are cut into character pairs). Two items with the same `ja`,
+   `ko` or `zh-*` `lang` also need a title Jaccard ≥ 0.05, because the default
+   model scores unrelated Korean headlines above the threshold.
    **Across languages** the multilingual model scores a story and its
    translation lower than two same-language copies, so items whose `lang`
    differs join at `cluster.threshold − 0.08` when their headlines also share
@@ -467,6 +470,8 @@ herald/
 │   ├── tech-ai.yaml     global.yaml      communities.yaml
 │   ├── tech-regional.yaml         # Europe, LatAm, Canada, AU/NZ tech and startup press
 │   ├── apac.yaml                  # Asia-Pacific: English-language editions + central banks
+│   ├── asia-east.yaml             # JP, CN, TW, HK, KR: local-language press + official
+│   ├── asia-south-southeast.yaml  # IN, ID, VN, TH, PH, MY, SG: local-language press + official
 │   ├── oceania.yaml               # AU, NZ and Pacific islands: press, RBA, government releases
 │   ├── mea.yaml                   # Middle East and Africa: news, energy, fintech + central banks
 │   ├── europe-southeast.yaml      # Western Balkans, Greece, Cyprus: press + official feeds

@@ -179,6 +179,12 @@ dos governos estaduais e dos tribunais estaduais (TJs, TCEs), marcados com o seu
 Taiwan, do Sudeste Asiático e da Austrália, além dos bancos centrais da região
 (<code>sources/apac.yaml</code>; veículos com paywall, como Nikkei Asia, SCMP e AFR, entram só com manchete
 e lide);</li>
+<li>imprensa asiática nos próprios idiomas: japonês, chinês (continente, Taiwan e Hong Kong) e coreano
+(<code>sources/asia-east.yaml</code>), e hindi, indonésio, vietnamita, tailandês, malaio e filipino, além de
+mais veículos em inglês desses países e de Singapura (<code>sources/asia-south-southeast.yaml</code>). Os
+dois têm imprensa geral, de negócios e de tecnologia, os feeds oficiais que existem e redações que
+escrevem de fora, como BBC, DW e RFI. A mídia controlada pelo Estado ou por um partido leva
+<code>spectrum: official</code>, com um <code>note</code> que diz quem a controla;</li>
 <li>Oceania: imprensa nacional e estadual da Austrália, notícias de negócios e da ASX, o RBA e
 comunicados do governo, jornais, emissoras e comunicados do Beehive da Nova Zelândia, e veículos e
 fontes oficiais do Pacífico, de Fiji, Samoa, Tonga e Ilhas Salomão (<code>sources/oceania.yaml</code>; as
@@ -324,8 +330,15 @@ os outros idiomas;</li>
 <li>a mesma notícia em dois idiomas cai no mesmo grupo quando as manchetes são traduções próximas, com
 os mesmos nomes ou números, e a etapa de fusão por LLM junta coberturas entre idiomas mais
 distantes;</li>
-<li>o prompt da nota julga o que o item relata, nunca o idioma dele.</li>
+<li>o prompt da nota julga o que o item relata, nunca o idioma dele;</li>
+<li>manchetes em escritas sem espaço entre as palavras (chinês, japonês, tailandês) e em coreano são
+comparadas por pares de caracteres, e um termo da watchlist é encontrado dentro do texto corrido;</li>
+<li>feeds em codificações antigas (Shift_JIS, EUC-KR, GB2312, Big5) são lidos, inclusive os caracteres
+que esses nomes deixam de fora.</li>
 </ul>
+<p>O modelo padrão é mais fraco em coreano e pode tomar manchetes sem relação pela mesma notícia. Por
+isso, dois itens da mesma edição em chinês, japonês ou coreano só se juntam quando as manchetes
+também têm alguns caracteres em comum.</p>
 <p>Sem embeddings (<code>embeddings.provider: &quot;none&quot;</code>), só as palavras-chave direcionam os itens, então dê
 um <code>route</code> fixo a uma fonte em língua estrangeira.</p>
 <p>Uma fonte <code>auto</code> chega às categorias que cruzam regiões (<code>global</code> e <code>topics</code>) e, entre as
