@@ -31,7 +31,8 @@ def duration(start: datetime, end: datetime | None) -> str:
 
 def format_runs(rows: list[dict], tz: str) -> str:
     """`herald runs`: one readable line per run, newest first, in the briefing's time zone,
-    ending with the categories it covered (`all`, or an edition's or --profile's)."""
+    ending with the categories it covered: an edition's or --profile's, or `all enabled`,
+    every category that was on at the time (the run does not store which)."""
     out = [
         f"{'started (' + tz + ')':<26} {'took':>8}  {'status':<8} {'kind':<8} "
         f"{'run id':<28} categories"
@@ -45,7 +46,7 @@ def format_runs(rows: list[dict], tz: str) -> str:
         kind = {1: "dry run", 0: "run"}.get(row.get("dry_run"), "-")  # "-": an older run, no flag
         local = start.astimezone(ZoneInfo(tz)).strftime("%Y-%m-%d %H:%M")
         took, status = duration(start, end), row.get("status") or "?"
-        cats = ",".join(row.get("profiles") or []) or "all"
+        cats = ",".join(row.get("profiles") or []) or "all enabled"
         out.append(f"{local:<26} {took:>8}  {status:<8} {kind:<8} {row['id']:<28} {cats}")
     return "\n".join(out)
 

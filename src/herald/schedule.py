@@ -17,7 +17,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from .config import parse_clock
+from .config import herald_command, parse_clock
 
 if TYPE_CHECKING:
     from .config import Config
@@ -45,7 +45,8 @@ def editions(cfg: Config) -> list[Edition]:
     sched = cfg.schedule
     if not sched.time:
         raise ValueError(
-            "no default time in `schedule`: set it with `herald schedule set HH:MM` first"
+            "no default time in `schedule`: set it with "
+            f"`{herald_command()} schedule set HH:MM` first"
         )
     by_time: dict[str, list[str]] = {}
     for cid in enabled_ids(cfg, all_categories(cfg)):

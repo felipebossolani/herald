@@ -177,6 +177,9 @@ herald schedule days 1-5         # optional: Monday to Friday; every day by defa
 </code></pre>
 <pre><code>*/15 * * * *  cd /path/to/herald &amp;&amp; PATH=$HOME/.local/bin:/usr/bin:/bin uv run herald run --scheduled &gt;&gt; data/cron.log 2&gt;&amp;1
 </code></pre>
+<p>Isso precisa do <code>crontab</code> e do daemon do cron rodando, que faltam em alguns servidores Linux:
+instale o <code>cron</code> (Debian, Ubuntu) ou o <code>cronie</code> (Fedora, RHEL, Arch) e ative o serviço dele. Até lá
+nada roda, diga o que disser o <code>herald schedule</code>.</p>
 <p>Cada chamada calcula o que está na hora no <code>timezone</code> do <code>config.json</code> e roda. Um horário fica
 pendente desse momento até 3 horas depois, para as categorias dele que ainda não rodaram no dia
 (o <code>data/herald.db</code> guarda o dia em que cada categoria rodou pela última vez), então uma chamada
@@ -224,7 +227,9 @@ herald schedule set sports 07:00         # a group sets every category in it
 herald schedule reset br-sports          # back to the default time
 herald schedule days 1-5                 # or: herald schedule days all
 </code></pre>
-<p>Eles ficam salvos no <code>config.json</code>:</p>
+<p>O <code>herald schedule</code> mostra os dias só das categorias ligadas, e <code>not scheduled</code> em todas elas
+enquanto não há horário padrão.</p>
+<p>Os horários ficam salvos no <code>config.json</code>:</p>
 <pre><code class="language-json">&quot;schedule&quot;: {&quot;time&quot;: &quot;06:15&quot;, &quot;days&quot;: &quot;1-5&quot;, &quot;categories&quot;: {&quot;br-sports&quot;: &quot;07:00&quot;, &quot;br-markets&quot;: &quot;20:00&quot;}}
 </code></pre>
 <p>Cada horário diferente é uma edição: uma execução das categorias ligadas que o usam, e só delas,
@@ -246,7 +251,8 @@ sobrescrever outra (um dry run acrescenta <code>.dry-run</code>). O
 <code>/today</code> do bot e a ferramenta MCP <code>herald_briefing</code> devolvem todas as edições do dia mais
 recente, em ordem de horário; o <code>herald notify preview</code> mostra cada uma como uma mensagem própria;
 com o <code>site</code> ligado, cada edição ganha a sua página.</li>
-<li>O <code>herald runs</code> mostra as categorias que cada execução cobriu.</li>
+<li>O <code>herald runs</code> mostra as categorias que cada execução cobriu; <code>all enabled</code> é uma execução de
+todas as categorias ligadas naquele momento.</li>
 <li>Ligar e desligar categorias continua com o <code>herald categories</code>. Uma categoria desligada guarda o
 seu horário, que volta a valer quando ela é religada; <code>schedule set</code> numa categoria desligada
 salva o horário e avisa.</li>

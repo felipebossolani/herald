@@ -13,7 +13,7 @@ from datetime import datetime, time, timedelta
 from importlib.metadata import version
 from zoneinfo import ZoneInfo
 
-from .config import load_config, parse_clock, parse_weekdays
+from .config import herald_command, load_config, parse_clock, parse_weekdays
 from .i18n import LANGUAGES
 
 
@@ -103,7 +103,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--scheduled",
         action="store_true",
         help="for a cron entry every 15 minutes: run the editions that are due by `schedule` "
-        "in config.json (see `herald schedule`), else exit 0 at once",
+        f"in config.json (see `{herald_command()} schedule`), else exit 0 at once",
     )
 
     hist = sub.add_parser("history", help="search published stories")
@@ -491,14 +491,15 @@ def main(argv: list[str] | None = None) -> int:
         if args.at or args.days is not None or args.profiles:
             print(
                 "error: --scheduled reads the times, days and categories from config.json "
-                "(`herald schedule`); leave out --at, --days and --profile",
+                f"(`{herald_command()} schedule`); leave out --at, --days and --profile",
                 file=sys.stderr,
             )
             return 2
         if args.dry_run:
             print(
                 "error: --scheduled does not take --dry-run; to test one edition, run "
-                "`herald run --dry-run --profile <category>` (repeat --profile per category)",
+                f"`{herald_command()} run --dry-run --profile <category>` "
+                "(repeat --profile per category)",
                 file=sys.stderr,
             )
             return 2

@@ -17,6 +17,10 @@ herald schedule days 1-5         # optional: Monday to Friday; every day by defa
 */15 * * * *  cd /path/to/herald && PATH=$HOME/.local/bin:/usr/bin:/bin uv run herald run --scheduled >> data/cron.log 2>&1
 ```
 
+This needs `crontab` and a running cron daemon, which some Linux servers lack: install `cron`
+(Debian, Ubuntu) or `cronie` (Fedora, RHEL, Arch) and enable its service. Until then nothing runs,
+whatever `herald schedule` says.
+
 Each call works out what is due in `config.json`'s `timezone` and runs it. A time is due from
 that moment until 3 hours later, for its categories that have not run that day
 (`data/herald.db` keeps the day each category last ran), so a call missed because the machine was
@@ -70,6 +74,9 @@ herald schedule reset br-sports          # back to the default time
 herald schedule days 1-5                 # or: herald schedule days all
 ```
 
+`herald schedule` shows the days only for the categories that are on, and `not scheduled` for all of
+them while there is no default time.
+
 They are saved in `config.json`:
 
 ```json
@@ -95,7 +102,8 @@ are due at the same call, they run one after the other.
   bot's `/today` and the MCP `herald_briefing` tool return every edition of the latest day, in
   time order; `herald notify preview` shows each one as its own message; with `site` on, each
   edition gets its own page.
-- `herald runs` shows the categories each run covered.
+- `herald runs` shows the categories each run covered; `all enabled` is a run of every category
+  that was on at the time.
 - Turning categories on and off stays with `herald categories`. A category that is off keeps its
   own time, which applies again once it is back on; `schedule set` on one that is off saves the
   time and says so.

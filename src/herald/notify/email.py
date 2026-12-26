@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
-import os
 import re
 import secrets
 import smtplib
@@ -26,7 +25,7 @@ from typing import Any
 
 import httpx
 
-from ..config import DEFAULT_USER_AGENT, require
+from ..config import DEFAULT_USER_AGENT, herald_command, require
 from ..http import redact
 from ..i18n import EMAIL_CONFIRM, EMAIL_FOOTER, pick
 from . import Briefing, DeliveryResult, Notifier, register
@@ -270,7 +269,7 @@ class EmailNotifier(Notifier):
         self.check()
         recipients = self.ctx.store.active_subscribers(briefing.lang)
         if not recipients:
-            lang, herald = briefing.lang, os.environ.get("HERALD_COMMAND") or "herald"
+            lang, herald = briefing.lang, herald_command()
             # one address gets one language: adding an existing one again switches it
             hint = f"{herald} subscribers add <address> --lang {lang} --confirmed"
             detail = f"no active {lang} subscribers ({hint}; an address gets one language)"

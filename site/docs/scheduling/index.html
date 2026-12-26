@@ -176,6 +176,9 @@ herald schedule days 1-5         # optional: Monday to Friday; every day by defa
 </code></pre>
 <pre><code>*/15 * * * *  cd /path/to/herald &amp;&amp; PATH=$HOME/.local/bin:/usr/bin:/bin uv run herald run --scheduled &gt;&gt; data/cron.log 2&gt;&amp;1
 </code></pre>
+<p>This needs <code>crontab</code> and a running cron daemon, which some Linux servers lack: install <code>cron</code>
+(Debian, Ubuntu) or <code>cronie</code> (Fedora, RHEL, Arch) and enable its service. Until then nothing runs,
+whatever <code>herald schedule</code> says.</p>
 <p>Each call works out what is due in <code>config.json</code>'s <code>timezone</code> and runs it. A time is due from
 that moment until 3 hours later, for its categories that have not run that day
 (<code>data/herald.db</code> keeps the day each category last ran), so a call missed because the machine was
@@ -220,6 +223,8 @@ herald schedule set sports 07:00         # a group sets every category in it
 herald schedule reset br-sports          # back to the default time
 herald schedule days 1-5                 # or: herald schedule days all
 </code></pre>
+<p><code>herald schedule</code> shows the days only for the categories that are on, and <code>not scheduled</code> for all of
+them while there is no default time.</p>
 <p>They are saved in <code>config.json</code>:</p>
 <pre><code class="language-json">&quot;schedule&quot;: {&quot;time&quot;: &quot;06:15&quot;, &quot;days&quot;: &quot;1-5&quot;, &quot;categories&quot;: {&quot;br-sports&quot;: &quot;07:00&quot;, &quot;br-markets&quot;: &quot;20:00&quot;}}
 </code></pre>
@@ -242,7 +247,8 @@ overwrites another (a dry run adds <code>.dry-run</code>). The
 bot's <code>/today</code> and the MCP <code>herald_briefing</code> tool return every edition of the latest day, in
 time order; <code>herald notify preview</code> shows each one as its own message; with <code>site</code> on, each
 edition gets its own page.</li>
-<li><code>herald runs</code> shows the categories each run covered.</li>
+<li><code>herald runs</code> shows the categories each run covered; <code>all enabled</code> is a run of every category
+that was on at the time.</li>
 <li>Turning categories on and off stays with <code>herald categories</code>. A category that is off keeps its
 own time, which applies again once it is back on; <code>schedule set</code> on one that is off saves the
 time and says so.</li>

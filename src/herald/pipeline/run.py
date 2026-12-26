@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 
 from ..ai.base import Meter, make_llm
 from ..catalog import load_catalog, select_sources
-from ..config import Config
+from ..config import Config, herald_command
 from ..http import Fetcher
 from ..models import Brief, CalendarEvent, Item, RunStats, Story
 from ..profiles import load_profiles
@@ -317,7 +317,7 @@ def health_warning(ctx: RunContext) -> str:
     ids = ", ".join(h.source_id for h in dead[:10]) + (" ..." if len(dead) > 10 else "")
     return (
         f"\nhealth  {len(dead)} sources failed the last {DEAD_STREAK} runs: {ids} "
-        "(see `herald sources health`)"
+        f"(see `{herald_command()} sources health`)"
     )
 
 
