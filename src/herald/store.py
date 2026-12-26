@@ -10,6 +10,8 @@ from typing import Any
 
 import numpy as np
 
+from .text.search import index_text, match_query
+
 SUBSCRIBERS_SCHEMA = """
 CREATE TABLE IF NOT EXISTS subscribers (
     email TEXT PRIMARY KEY, status TEXT NOT NULL, language TEXT, created_at TEXT,
@@ -51,27 +53,22 @@ CREATE TABLE IF NOT EXISTS embedding_cache (
 """
 
 # Full-text index over the headlines and summaries of every language in `texts_json`
-# ({lang: {"headline", "summary"}}); one index row per published row, same rowid.
-HISTORY_INDEX = """
-CREATE VIRTUAL TABLE IF NOT EXISTS published_fts USING fts5(
+# ({lang: {"headline", "summary"}}); one index row per published row, same rowid. The rows are
+# written by `Store._index` (the text goes through `text.search.index_text`), and deleted here.
+HISTORY_INDEX = (
+    """CREATE VIRTUAL TABLE IF NOT EXISTS published_fts USING fts5(
     headlines, summaries, tokenize='unicode61 remove_diacritics 2'
-);
-CREATE TRIGGER IF NOT EXISTS published_ai AFTER INSERT ON published BEGIN
-    INSERT INTO published_fts(rowid, headlines, summaries)
-    SELECT new.rowid, group_concat(json_extract(value, '$.headline'), ' '),
-        group_concat(json_extract(value, '$.summary'), ' ')
-    FROM json_each(coalesce(new.texts_json, '{}'));
-END;
-CREATE TRIGGER IF NOT EXISTS published_ad AFTER DELETE ON published BEGIN
+)""",
+    """CREATE TRIGGER IF NOT EXISTS published_ad AFTER DELETE ON published BEGIN
     DELETE FROM published_fts WHERE rowid = old.rowid;
-END;
-"""
+END""",
+)
 
 # Databases written before per-language history had four fixed columns: headline_pt/summary_pt
 # (pt-BR, or the first output language) and headline_en/summary_en (en, or the first one). Their
-# text moves into `texts_json` under `pt-BR` and `en`, and the index is rebuilt, in one
-# transaction.
-MIGRATE_LANGUAGE_COLUMNS = f"""
+# text moves into `texts_json` under `pt-BR` and `en`, in one transaction; without its table the
+# index is then rebuilt.
+MIGRATE_LANGUAGE_COLUMNS = """
 BEGIN;
 DROP TRIGGER IF EXISTS published_ai;
 DROP TRIGGER IF EXISTS published_ad;
@@ -79,7 +76,7 @@ DROP TABLE IF EXISTS published_fts;
 ALTER TABLE published ADD COLUMN texts_json TEXT;
 UPDATE published SET texts_json = CASE
     WHEN coalesce(headline_pt, '') || coalesce(summary_pt, '') || coalesce(headline_en, '')
-        || coalesce(summary_en, '') = '' THEN '{{}}'
+        || coalesce(summary_en, '') = '' THEN '{}'
     ELSE json_object(
         'pt-BR', json_object('headline', coalesce(headline_pt, ''),
             'summary', coalesce(summary_pt, '')),
@@ -90,11 +87,6 @@ ALTER TABLE published DROP COLUMN headline_pt;
 ALTER TABLE published DROP COLUMN headline_en;
 ALTER TABLE published DROP COLUMN summary_pt;
 ALTER TABLE published DROP COLUMN summary_en;
-{HISTORY_INDEX}
-INSERT INTO published_fts(rowid, headlines, summaries)
-    SELECT p.rowid, group_concat(json_extract(t.value, '$.headline'), ' '),
-        group_concat(json_extract(t.value, '$.summary'), ' ')
-    FROM published p, json_each(p.texts_json) t GROUP BY p.rowid;
 COMMIT;
 """
 
@@ -131,7 +123,9 @@ class Store:
                     self.db.rollback()
                 if self._legacy_history():  # not just another process migrating first
                     raise
-        self.db.executescript(SCHEMA + HISTORY_INDEX)
+        self.db.executescript(SCHEMA)
+        if self._stale_index():
+            self._rebuild_index()
         # personal data lives in its own file so it can be kept out of caches/backups
         subs_path = ":memory:" if str(path) == ":memory:" else self.path.with_name("subscribers.db")
         self.subs = _connect(subs_path)
@@ -144,6 +138,36 @@ class Store:
 
     def _legacy_history(self) -> bool:
         return "headline_pt" in {r[1] for r in self.db.execute("PRAGMA table_info(published)")}
+
+    def _stale_index(self) -> bool:
+        """No index yet, or one filled by the insert trigger of 0.4 and before, which kept
+        Japanese and Korean text in one piece (that Herald, run again, puts the trigger back)."""
+        names = {r[0] for r in self.db.execute("SELECT name FROM sqlite_master")}
+        return "published_ai" in names or not {"published_fts", "published_ad"} <= names
+
+    def _rebuild_index(self) -> None:
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            if not self._stale_index():  # another process did it while this one waited
+                return
+            self.db.execute("DROP TRIGGER IF EXISTS published_ai")
+            self.db.execute("DROP TABLE IF EXISTS published_fts")
+            for statement in HISTORY_INDEX:
+                self.db.execute(statement)
+            for row in self.db.execute("SELECT rowid, texts_json FROM published").fetchall():
+                self._index(row[0], json.loads(row[1] or "{}"))
+
+    def _index(self, rowid: int, texts: dict[str, dict[str, str]]) -> None:
+        if not texts:  # an extra link of a story, or a story without text
+            return
+        columns = [
+            index_text(" ".join(t.get(field) or "" for t in texts.values()))
+            for field in ("headline", "summary")
+        ]
+        self.db.execute(
+            "INSERT INTO published_fts(rowid, headlines, summaries) VALUES (?,?,?)",
+            (rowid, *columns),
+        )
 
     def close(self) -> None:
         self.db.close()
@@ -212,7 +236,8 @@ class Store:
         """Rows carry `texts`: {lang: {"headline", "summary"}} for each output language."""
         for r in rows:
             emb = r.get("embedding")
-            self.db.execute(
+            texts = r.get("texts", {})
+            cur = self.db.execute(
                 "INSERT OR REPLACE INTO published (story_id, run_id, date, profile, url, "
                 "canonical_url, texts_json, sources_json, score, embedding, published_at) "
                 "VALUES (?,?,?,?,?,?,?,?,?,?,?)",
@@ -223,13 +248,14 @@ class Store:
                     r["profile"],
                     r["url"],
                     r["canonical_url"],
-                    json.dumps(r.get("texts", {}), ensure_ascii=False),
+                    json.dumps(texts, ensure_ascii=False),
                     json.dumps(r.get("sources", [])),
                     r.get("score"),
                     np.asarray(emb, dtype=np.float32).tobytes() if emb is not None else None,
                     _now(),
                 ),
             )
+            self._index(cur.lastrowid, texts)
         self.db.commit()
 
     def recent_urls(self, days: int) -> set[str]:
@@ -252,10 +278,9 @@ class Store:
         self, query: str, days: int = 30, profile: str | None = None, limit: int = 10
     ) -> list[dict[str, Any]]:
         since = (datetime.now(UTC) - timedelta(days=days)).date().isoformat()
-        terms = [t for t in "".join(c if c.isalnum() else " " for c in query).split() if t]
-        if not terms:
+        fts_query = match_query(query)
+        if not fts_query:
             return []
-        fts_query = " OR ".join(f'"{t}"' for t in terms)
         sql = (
             "SELECT p.story_id, p.date, p.profile, p.url, p.texts_json, p.score "
             "FROM published_fts f "
