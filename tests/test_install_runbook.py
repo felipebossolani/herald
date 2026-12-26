@@ -27,6 +27,7 @@ LLMS = SITE / "llms.txt"
 GUIDES = [ROOT / "docs" / "install-with-an-agent.md", ROOT / "docs/pt-BR/install-with-an-agent.md"]
 READMES = sorted(ROOT.glob("README*.md"))
 GET_STARTED = sorted(SITE.glob("**/get-started/index.html"))
+HOMES = [SITE / "index.html", *sorted(SITE.glob("??/index.html"))]
 BASE = "https://herald.day/"
 PROMPT = (
     "Install Herald on this machine: run curl -fsSL https://herald.day/install.md "
@@ -255,7 +256,7 @@ def test_Should_PointAtServedPages_When_HeraldDayIsLinked(path):
 
 
 @pytest.mark.parametrize(
-    "path", [*GUIDES, *READMES, *GET_STARTED], ids=lambda p: str(p.relative_to(ROOT))
+    "path", [*GUIDES, *READMES, *GET_STARTED, *HOMES], ids=lambda p: str(p.relative_to(ROOT))
 )
 def test_Should_ShowTheSamePrompt_When_InstallWithAnAgentIsOffered(path):
     text = path.read_text(encoding="utf-8")

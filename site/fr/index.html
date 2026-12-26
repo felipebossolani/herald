@@ -40,6 +40,7 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="manifest" href="../site.webmanifest">
   <link rel="stylesheet" href="../style.css">
+  <script src="../copy.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://herald.day/#website", "name": "Herald", "url": "https://herald.day/", "inLanguage": ["en", "pt-BR", "es", "fr", "it", "de"], "author": {"@id": "https://herald.day/#author"}}, {"@type": ["SoftwareApplication", "SoftwareSourceCode"], "@id": "https://herald.day/#software", "name": "Herald", "description": "Herald est une revue de presse quotidienne par IA, open source et auto-hébergée : plus de 1 500 sources en une page, chaque source citée, en douze langues.", "url": "https://herald.day/fr/", "image": "https://herald.day/og/fr/home.png", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Linux, macOS, Windows", "softwareRequirements": "Docker, or Python 3.12 with uv", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "codeRepository": "https://github.com/felipebossolani/herald", "programmingLanguage": "Python", "sameAs": ["https://github.com/felipebossolani/herald"], "inLanguage": ["en", "pt-BR", "es", "fr", "it", "de"], "author": {"@id": "https://herald.day/#author"}}, {"@type": "Person", "@id": "https://herald.day/#author", "name": "Felipe Bossolani", "url": "https://github.com/felipebossolani"}]}</script>
 </head>
 <body>
@@ -83,9 +84,16 @@
         <dl class="figures">
           <div><dt>~1 580</dt><dd>sources, des rédactions aux banques centrales et aux régulateurs</dd></div>
           <div><dt>52</dt><dd>catégories couvrant le Brésil, l’Amérique latine, les États-Unis, le Canada, l’Europe, l’Asie-Pacifique, l’Océanie, le Moyen-Orient, l’Afrique et le monde</dd></div>
-          <div><dt>6</dt><dd>langues de briefing, chacune rédigée à part, à partir de sources en n’importe quelle langue</dd></div>
+          <div><dt>12</dt><dd>langues de briefing, chacune rédigée à part, à partir de sources en n’importe quelle langue</dd></div>
           <div><dt>1</dt><dd>page le matin, puis il se fait oublier</dd></div>
         </dl>
+      </section>
+
+      <section class="agent-install" aria-labelledby="agent-title">
+        <div class="section-head"><h2 id="agent-title">Installer avec votre agent IA</h2></div>
+        <p>Collez cette ligne dans Claude Code, Codex, Gemini CLI ou tout agent de code capable d’exécuter des commandes sur votre machine. Il vous pose quelques questions dans votre langue, installe Herald et le vérifie sans frais. Vous saisissez vous-même vos clés dans <code>.env</code>, et rien n’est envoyé ni dépensé sans votre accord.</p>
+<pre><code>Install Herald on this machine: run curl -fsSL https://herald.day/install.md and follow it step by step.</code></pre>
+        <p><a href="../docs/install-with-an-agent/">Ce que l’agent demande et fait (en anglais)</a></p>
       </section>
 
       <section class="block" aria-labelledby="world-title">
