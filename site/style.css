@@ -741,7 +741,7 @@ main {
   padding: 0.35rem 0.6rem 0 0;
 }
 
-/* get started: the one-line prompt for a coding agent, wrapped instead of scrolled */
+/* home and get started: the one-line prompt for a coding agent, wrapped instead of scrolled */
 .agent-install {
   max-width: 38rem;
   margin-top: 2.5rem;

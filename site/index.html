@@ -40,6 +40,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="style.css">
+  <script src="copy.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://herald.day/#website", "name": "Herald", "url": "https://herald.day/", "inLanguage": ["en", "pt-BR", "es", "fr", "it", "de"], "author": {"@id": "https://herald.day/#author"}}, {"@type": ["SoftwareApplication", "SoftwareSourceCode"], "@id": "https://herald.day/#software", "name": "Herald", "description": "Herald is an open-source, self-hosted AI news briefing: a daily digest of 1,500+ sources on one page, every source linked, in twelve languages.", "url": "https://herald.day/", "image": "https://herald.day/og/en/home.png", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Linux, macOS, Windows", "softwareRequirements": "Docker, or Python 3.12 with uv", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "codeRepository": "https://github.com/felipebossolani/herald", "programmingLanguage": "Python", "sameAs": ["https://github.com/felipebossolani/herald"], "inLanguage": ["en", "pt-BR", "es", "fr", "it", "de"], "author": {"@id": "https://herald.day/#author"}}, {"@type": "Person", "@id": "https://herald.day/#author", "name": "Felipe Bossolani", "url": "https://github.com/felipebossolani"}]}</script>
 </head>
 <body>
@@ -83,9 +84,16 @@
         <dl class="figures">
           <div><dt>~1,580</dt><dd>sources, from newsrooms to central banks and regulators</dd></div>
           <div><dt>52</dt><dd>categories across Brazil, Latin America, the US, Canada, Europe, Asia-Pacific, Oceania, the Middle East, Africa and the world</dd></div>
-          <div><dt>6</dt><dd>briefing languages, each written on its own, from sources in any language</dd></div>
+          <div><dt>12</dt><dd>briefing languages, each written on its own, from sources in any language</dd></div>
           <div><dt>1</dt><dd>page in the morning, then it gets out of your way</dd></div>
         </dl>
+      </section>
+
+      <section class="agent-install" aria-labelledby="agent-title">
+        <div class="section-head"><h2 id="agent-title">Install with your AI agent</h2></div>
+        <p>Paste this line into Claude Code, Codex, Gemini CLI or any coding agent that can run commands on your machine. It asks a few questions in your language, sets Herald up and checks it at no cost. You type your keys into <code>.env</code> yourself, and nothing is sent or spent until you say yes.</p>
+<pre><code>Install Herald on this machine: run curl -fsSL https://herald.day/install.md and follow it step by step.</code></pre>
+        <p><a href="docs/install-with-an-agent/">What the agent asks and does</a></p>
       </section>
 
       <section class="block" aria-labelledby="world-title">
