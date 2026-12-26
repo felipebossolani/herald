@@ -190,8 +190,9 @@ assinatura do Claude ou do ChatGPT, um modelo local no Ollama, ou nenhum (veja
 </ul>
 <h2 id="o-que-o-agente-faz"><a class="anchor" href="#o-que-o-agente-faz">O que o agente faz</a></h2>
 <ol>
-<li>Confere a máquina: Docker, ou uv e git, e a CLI do Claude ou do Codex se você usa uma
-assinatura.</li>
+<li>Confere a máquina: Docker, ou uv e git, a CLI do Claude ou do Codex se você usa uma
+assinatura, e o cron para a execução diária. Se o cron falta ou está parado, ele diz o que
+instalar ou iniciar antes de seguir, ou oferece o GitHub Actions.</li>
 <li>Monta <code>~/herald</code>: com a imagem Docker <code>ghcr.io/felipebossolani/herald:beta</code>, ou a partir de
 um clone da última versão beta com uv quando o seu provedor precisa da máquina
 (<code>claude-code</code>, <code>codex</code>, <code>ollama</code>) ou quando falta o Docker. Ele grava ali um pequeno lançador

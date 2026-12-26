@@ -18,7 +18,7 @@ provedor. Se um bloco de provedor não tiver `api_key`, o Herald lê a variável
 | `ollama` | nenhuma | definir explicitamente | Modelos locais (`http://localhost:11434/v1`) |
 | `claude-code` | seu login no `claude` | `haiku` / `opus` | Usa sua assinatura do Claude pelo CLI instalado |
 | `codex` | seu login no `codex` | padrão da conta | Usa sua assinatura do ChatGPT pelo CLI instalado |
-| `none` | | | Sem LLM: as notícias são ordenadas pelo pré-filtro e mantêm o título e o lide do feed, sem tradução e cortados numa palavra, em todos os idiomas do briefing. Só os títulos das seções seguem o idioma do briefing: um briefing em português traz notícias em inglês e em outras línguas, e um em inglês traz texto em português sob títulos em inglês. De graça, para uma primeira olhada ou um teste |
+| `none` | | | Sem LLM: as notícias são ordenadas pelo pré-filtro e mantêm o título e o lide do feed, sem tradução e cortados numa palavra, em todos os idiomas do briefing; uma cujo feed não traz resumo fica só com o título. Só os títulos das seções seguem o idioma do briefing: um briefing em português traz notícias em inglês e em outras línguas, e um em inglês traz texto em português sob títulos em inglês. De graça, para uma primeira olhada ou um teste |
 
 Nota e redação podem usar provedores diferentes: edite `ai.scoring` e `ai.enrichment` no
 `config.json`.
