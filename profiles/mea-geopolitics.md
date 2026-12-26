@@ -20,6 +20,10 @@ exclude: ["re:\\b(horoscope|lottery|celebrity|football transfer)\\b", sponsored]
 threshold: 6.0
 max_items: 4
 category: mea
+goes_to:
+  defense: >-
+    Arms contracts, military budgets and weapons programmes. The course of wars and diplomacy stays
+    here.
 ---
 # Relevant
 - Wars, ceasefires and escalations (Israel and its neighbours, Iran, Yemen, Sudan, the Sahel,

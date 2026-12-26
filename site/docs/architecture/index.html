@@ -402,7 +402,10 @@ output contract: <code>[{&quot;id&quot;, &quot;score&quot;: 0-10, &quot;reason&q
 The profile part of the prompt is identical across batches, which makes
 provider prompt caching effective.</li>
 <li>Items routed to two candidate profiles (ambiguous auto-match) are scored in
-both; the higher score wins and fixes the item's profile.</li>
+both; the higher score wins and fixes the item's profile. When one of the two names the other
+in its <code>goes_to</code> (front matter), the item is marked <code>Also scored for</code> and the prompt says which
+stories belong to the other section, so the neighbour that owns it wins. Lines about profiles
+outside the run are left out of the prompt.</li>
 <li>Robustness: JSON-schema / JSON mode when the provider supports it; one
 repair re-prompt on invalid output; missing ids in the reply are retried
 once in a smaller batch; then fall back to <code>score = null</code> (dropped unless
@@ -430,7 +433,9 @@ same story told in two languages scores cosine 0.63–0.70, while two different 
 one league reach 0.76. Without an AI provider, or on an invalid reply, stories pass
 through unchanged.</li>
 <li><strong>Floor:</strong> every enabled category with an eligible story gets up to
-<code>digest.min_per_category</code> (default 1) slots, so a busy category cannot crowd out a quiet one.</li>
+<code>digest.min_per_category</code> (default 1) slots, so a busy category cannot crowd out a quiet one.
+With more than 50 categories in the run there may be fewer slots than categories: the floor
+then starts from those with the best stories.</li>
 <li><strong>Fill</strong> the remaining slots by score, within the per-profile caps
 (<code>profiles.&lt;id&gt;.max_items</code>) and the optional per-group caps (<code>digest.groups.&lt;g&gt;.max_items</code>).</li>
 <li>Total: <code>digest.max_items</code>, an integer or <code>&quot;auto&quot;</code> (default): two per enabled category,
@@ -676,7 +681,9 @@ run delivered that day, and the bot, the MCP server and <code>notify preview</co
 │   ├── europe-central-east.yaml   # PL, CZ, SK, HU, RO, BG, SI, HR, UA, MD, BY (exile) press + central banks
 │   ├── europe-nordic-baltic.yaml  # DK, SE, NO, FI, IS, EE, LV, LT: local + English press, official
 │   ├── canada.yaml                # Canada: English and French news, Bank of Canada, StatCan, governments
-│   └── topics.yaml                # science, health, climate/energy, culture, startups/VC
+│   ├── topics.yaml                # science, health, climate/energy, culture, startups/VC
+│   ├── topics-2.yaml              # cybersecurity, defense, space, commodities, autos, games, film/TV/music, travel
+│   └── br-topics.yaml             # Brazil: agribusiness, energy/infrastructure, justice, real estate
 ├── src/herald/
 │   ├── cli.py                     # argparse: run, history, runs, sources, subscribers, bot, notify preview|send, dev sink
 │   ├── config.py                  # pydantic models, ${VAR}, .env
@@ -827,7 +834,7 @@ empty), author, and <code>meta</code> (engagement, comments count, etc.).</li>
 classification call.</p>
 <p><strong>Categories.</strong> A category is a profile; its front matter <code>category:</code> holds the
 region (<code>brazil</code>, <code>latam</code>, <code>us</code>, <code>europe</code>, <code>apac</code>, <code>oceania</code>, <code>mea</code>, <code>canada</code>, <code>global</code>) or <code>topics</code> for subjects followed across regions
-(<code>science</code>, <code>health</code>, <code>climate-energy</code>, <code>culture</code>, <code>startups-vc</code>), whose sources mix Brazilian and
+(<code>science</code>, <code>space</code>, <code>health</code>, <code>cybersecurity</code>, <code>games</code>...), whose sources mix Brazilian and
 global outlets. The categories a deployment follows
 are <code>profiles.enabled</code> in <code>config.json</code>, written by <code>herald init</code> and
 <code>herald categories</code> (<code>onboarding.py</code>, which edits the raw JSON so <code>${VAR}</code>
@@ -995,6 +1002,8 @@ require_any: []
 threshold: 6.0
 max_items: 6
 category: brazil
+goes_to:                  # stories another category takes, when the reader follows both
+  br-agro: Crops, livestock and farm policy that are not about a listed company.
 schema: _schema.json
 ---
 # Relevant

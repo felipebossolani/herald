@@ -203,7 +203,10 @@ selection time by a diversity check (§1.8).
   The profile part of the prompt is identical across batches, which makes
   provider prompt caching effective.
 - Items routed to two candidate profiles (ambiguous auto-match) are scored in
-  both; the higher score wins and fixes the item's profile.
+  both; the higher score wins and fixes the item's profile. When one of the two names the other
+  in its `goes_to` (front matter), the item is marked `Also scored for` and the prompt says which
+  stories belong to the other section, so the neighbour that owns it wins. Lines about profiles
+  outside the run are left out of the prompt.
 - Robustness: JSON-schema / JSON mode when the provider supports it; one
   repair re-prompt on invalid output; missing ids in the reply are retried
   once in a smaller batch; then fall back to `score = null` (dropped unless
@@ -232,6 +235,8 @@ selection time by a diversity check (§1.8).
    through unchanged.
 4. **Floor:** every enabled category with an eligible story gets up to
    `digest.min_per_category` (default 1) slots, so a busy category cannot crowd out a quiet one.
+   With more than 50 categories in the run there may be fewer slots than categories: the floor
+   then starts from those with the best stories.
 5. **Fill** the remaining slots by score, within the per-profile caps
    (`profiles.<id>.max_items`) and the optional per-group caps (`digest.groups.<g>.max_items`).
 6. Total: `digest.max_items`, an integer or `"auto"` (default): two per enabled category,
@@ -474,7 +479,9 @@ herald/
 │   ├── europe-central-east.yaml   # PL, CZ, SK, HU, RO, BG, SI, HR, UA, MD, BY (exile) press + central banks
 │   ├── europe-nordic-baltic.yaml  # DK, SE, NO, FI, IS, EE, LV, LT: local + English press, official
 │   ├── canada.yaml                # Canada: English and French news, Bank of Canada, StatCan, governments
-│   └── topics.yaml                # science, health, climate/energy, culture, startups/VC
+│   ├── topics.yaml                # science, health, climate/energy, culture, startups/VC
+│   ├── topics-2.yaml              # cybersecurity, defense, space, commodities, autos, games, film/TV/music, travel
+│   └── br-topics.yaml             # Brazil: agribusiness, energy/infrastructure, justice, real estate
 ├── src/herald/
 │   ├── cli.py                     # argparse: run, history, runs, sources, subscribers, bot, notify preview|send, dev sink
 │   ├── config.py                  # pydantic models, ${VAR}, .env
@@ -569,7 +576,7 @@ classification call.
 
 **Categories.** A category is a profile; its front matter `category:` holds the
 region (`brazil`, `latam`, `us`, `europe`, `apac`, `oceania`, `mea`, `canada`, `global`) or `topics` for subjects followed across regions
-(`science`, `health`, `climate-energy`, `culture`, `startups-vc`), whose sources mix Brazilian and
+(`science`, `space`, `health`, `cybersecurity`, `games`...), whose sources mix Brazilian and
 global outlets. The categories a deployment follows
 are `profiles.enabled` in `config.json`, written by `herald init` and
 `herald categories` (`onboarding.py`, which edits the raw JSON so `${VAR}`
@@ -764,6 +771,8 @@ require_any: []
 threshold: 6.0
 max_items: 6
 category: brazil
+goes_to:                  # stories another category takes, when the reader follows both
+  br-agro: Crops, livestock and farm policy that are not about a listed company.
 schema: _schema.json
 ---
 # Relevant

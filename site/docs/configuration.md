@@ -7,11 +7,11 @@ The categories you follow, how the briefing is sized and tuned, and every sectio
 
 A category is a topic in a region, for example "Brazil Markets" or "Europe Politics", or a topic
 followed across regions, such as "Science", with Brazilian and global sources. Each one is a
-profile in `profiles/` with its own relevance rules and scoring rubric. There are 40:
+profile in `profiles/` with its own relevance rules and scoring rubric. There are 52:
 
 | Region | Categories |
 |---|---|
-| Brazil | `br-markets`, `br-economy`, `br-politics`, `br-regulatory`, `br-fintech`, `br-tech-startups`, `br-sports` |
+| Brazil | `br-markets`, `br-economy`, `br-politics`, `br-regulatory`, `br-fintech`, `br-tech-startups`, `br-agro`, `br-energy-infra`, `br-real-estate`, `br-justice`, `br-sports` |
 | Latin America | `latam-economy`, `latam-politics`, `latam-tech`, `latam-sports` |
 | United States | `us-markets`, `us-economy-fed`, `us-politics`, `us-regulatory`, `us-sports` |
 | Europe | `eu-markets`, `eu-economy`, `eu-politics`, `eu-regulatory`, `eu-sports` |
@@ -20,7 +20,7 @@ profile in `profiles/` with its own relevance rules and scoring rubric. There ar
 | Middle East and Africa | `mea-geopolitics`, `mea-economy`, `mea-fintech` |
 | Canada | `ca-politics`, `ca-economy` |
 | Global | `global-tech-ai`, `global-fintech-crypto`, `global-macro` |
-| Topics | `science`, `health`, `climate-energy`, `culture`, `startups-vc` |
+| Topics | `science`, `space`, `health`, `climate-energy`, `commodities-agri`, `cybersecurity`, `defense`, `autos-mobility`, `culture`, `entertainment`, `games`, `travel`, `startups-vc` |
 
 Change them at any time:
 
@@ -35,7 +35,7 @@ Wherever a category id is accepted, you can also use:
 - the number shown by `list`;
 - a region: `br`, `latam`, `us`, `eu`, `apac`, `oceania`, `mea`, `ca`, `global` (every
   category of that region, its sports one included, such as `br-sports`);
-- `topics` (the five topic categories);
+- `topics` (the 13 topic categories);
 - `sports` (the five sports categories);
 - `all`.
 
@@ -52,7 +52,9 @@ A category can also go out at its own time, such as sports at 07:00 and the rest
 - YAML front matter: pre-filter keywords, exclusions, a description used for embedding
   similarity, the score threshold and item caps. `keyword_languages` (default `[en, pt]`) lists
   the languages the keywords are written in; items in other languages are matched by meaning
-  instead of being penalized for missing them;
+  instead of being penalized for missing them. `goes_to` draws the line with neighbouring
+  categories: each entry names another category and the stories that belong there. It counts only
+  when you follow both and the item is scored for both, so following one of them loses nothing;
 - a body with `# Relevant`, `# Ignore`, `# Scoring rubric (0–10)` and `# Output` sections. The
   rubric decides what the model considers important.
 
@@ -60,7 +62,7 @@ Per-profile `threshold` and `max_items` overrides go in `config.json`.
 
 **How many stories, and from which categories.** The briefing size follows the categories you
 follow. With `digest.max_items: "auto"` (the default) you get two slots per category, between 20
-and 50: 50 with all 40 categories, 20 with five. Set a number instead to fix the size. Slots are
+and 50: 50 with 25 categories or more, 20 with ten or fewer. Set a number instead to fix the size. Slots are
 filled in this order:
 1. The same story from several outlets, even in different languages, is merged into one entry
    that lists every outlet. The scoring model decides this once before the slots are filled
@@ -70,7 +72,7 @@ filled in this order:
    above its threshold.
 3. The remaining slots go to the highest scores, up to each category's `max_items`.
 
-The shipped profiles are the 40 categories listed in
+The shipped profiles are the 52 categories listed in
 [Categories](#categories). To add a category, add a profile file with a
 `category:` region (`brazil`, `latam`, `us`, `europe`, `apac`, `oceania`, `mea`, `canada`, `global`, `topics`). Then add it to `digest.section_order` and
 to a digest group.

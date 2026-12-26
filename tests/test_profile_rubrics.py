@@ -110,4 +110,4 @@ def test_Should_SendTheRubricAndTheStory_When_ScoringASmallCountryStory(cats):
     story = Story(id="s1", primary=it, members=[it])
     system = scoring_system(cats["latam-economy"])
     assert "Paraguay" in system and "Itaipú" in system
-    assert "Banco Central del Paraguay" in scoring_user([("s1", story)])
+    assert "Banco Central del Paraguay" in scoring_user([("s1", story)], cats["latam-economy"])

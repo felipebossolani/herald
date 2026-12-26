@@ -20,6 +20,10 @@ exclude: ["re:\\b(horoscope|lottery|celebrity|cricket|bollywood|k-pop)\\b", spon
 threshold: 6.0
 max_items: 4
 category: apac
+goes_to:
+  defense: >-
+    Arms contracts, military budgets and weapons programmes. Border tension and diplomacy stay
+    here.
 ---
 # Relevant
 - Elections, government changes and major votes in the region's large countries.

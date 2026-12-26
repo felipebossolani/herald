@@ -23,6 +23,10 @@ exclude: ["re:\\b(horóscopo|horoscope|astrologia|astrology)\\b", "re:\\b(sortei
 threshold: 6.0
 max_items: 3
 category: topics
+goes_to:
+  space: >-
+    Launches, spacecraft, crews, agency budgets and space companies. Discoveries in astronomy and
+    planetary science stay here.
 ---
 # Relevant
 - Peer-reviewed results with broad significance: discoveries in physics, astronomy, biology,

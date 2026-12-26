@@ -21,6 +21,10 @@ exclude: ["re:\\b(horoscope|lottery|celebrity|royal baby)\\b", sponsored]
 threshold: 6.0
 max_items: 5
 category: europe
+goes_to:
+  defense: >-
+    Arms contracts, military budgets, weapons programmes and the defence industry. The war in
+    Ukraine and leaders' decisions on it stay here.
 ---
 # Relevant
 Every European country is in scope, inside or outside the EU: the large countries (the UK,

@@ -25,6 +25,14 @@ exclude: ["re:\\b(previsão do tempo|tempo hoje|weather forecast)\\b",
 threshold: 6.0
 max_items: 3
 category: topics
+goes_to:
+  br-energy-infra: >-
+    Brazil's power sector, fuels, Petrobras, auctions, tariffs and concessions. Emissions,
+    deforestation and climate policy stay here.
+  commodities-agri: >-
+    Oil, gas and metal prices, OPEC output decisions and crop conditions.
+  autos-mobility: >-
+    Vehicle sales, carmakers and electric-car models.
 ---
 # Relevant
 - Climate policy and diplomacy: COP negotiations, national targets (NDCs), climate laws, carbon

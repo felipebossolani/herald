@@ -72,10 +72,10 @@ Schalten Sie so viele der 12 Kanäle ein, wie Sie möchten; jeder wählt seine e
 
 ## Warum Herald
 
-- **Brasilien zuerst, die Welt auch.** 40 Kategorien zu Brasilien, Lateinamerika, den USA,
+- **Brasilien zuerst, die Welt auch.** 52 Kategorien zu Brasilien, Lateinamerika, den USA,
   Europa, dem asiatisch-pazifischen Raum, Ozeanien, dem Nahen Osten und Afrika, Kanada und der
-  Welt, dazu
-  Wissenschaft, Gesundheit, Klima, Kultur und Startups. Rund 2.230 Quellen sind katalogisiert,
+  Welt, dazu Themen wie Wissenschaft, Gesundheit, Klima, Cybersicherheit, Verteidigung, Kultur,
+  Videospiele und Reisen. Rund 2.230 Quellen sind katalogisiert,
   von Redaktionen bis zu BCB, IBGE, CVM, der SEC und der Fed; rund 1.220 davon werden standardmäßig
   abgerufen.
 - **Jede Meldung einmal, mit ihren Quellen.** Dieselbe Geschichte aus zwanzig Medien wird zu

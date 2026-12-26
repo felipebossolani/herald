@@ -69,3 +69,15 @@ def test_Should_SizeTotalByCategories_When_Auto(ctx):
     assert total_items(ctx) == 50  # 32 × 2, capped
     ctx.cfg.digest.max_items = 12
     assert total_items(ctx) == 12
+
+
+def test_Should_GiveTheSlotsToTheBestCategories_When_MoreCategoriesThanSlots(ctx):
+    base = ctx.profiles["tech"]
+    ctx.profiles.clear()
+    ctx.profiles.update({f"p{n:02}": base for n in range(52)})
+    # the last categories in the listing have the best stories
+    stories = [scored(f"story {n}", f"p{n:02}", 7 + n * 0.05) for n in range(52)]
+    picked = select(ctx, stories)
+    assert len(picked) == 50
+    assert {"p51", "p50"} <= {s.profile for s in picked}
+    assert not {"p00", "p01"} & {s.profile for s in picked}

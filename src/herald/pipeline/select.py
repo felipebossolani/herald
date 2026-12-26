@@ -2,7 +2,8 @@
 
 Two passes over the eligible stories, best first:
 1. floor: each enabled category gets up to `digest.min_per_category` stories, so a quiet
-   category is not crowded out by a busy one;
+   category is not crowded out by a busy one (with more categories than the automatic total has
+   slots, starting from the categories with the best stories);
 2. fill: the remaining slots go to the highest scores, within the per-category caps
    (`max_items` in each profile) and the optional per-group caps.
 The total is `digest.max_items`, or with "auto" two per enabled category within 20–50.
@@ -56,7 +57,8 @@ def select(ctx: RunContext, stories: list[Story]) -> list[Story]:
             per_group[g] += 1
 
     if cfg.min_per_category:
-        for pid in ctx.profiles:
+        crowded = len(ctx.profiles) > AUTO_MAX
+        for pid in dict.fromkeys(s.profile or "" for s in pool) if crowded else ctx.profiles:
             for s in pool:
                 if per_profile[pid] >= cfg.min_per_category:
                     break

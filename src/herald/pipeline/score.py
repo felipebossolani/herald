@@ -21,7 +21,7 @@ async def _score_batch(
     p = ctx.profiles[pid]
     rows = [(f"s{n}", s) for n, s in enumerate(batch, 1)]
     by_sid = {sid: s for sid, s in rows}
-    system, user = scoring_system(p), scoring_user(rows)
+    system, user = scoring_system(p), scoring_user(rows, p)
     result: dict[str, tuple[float | None, str]] = {}
     for attempt in range(2):
         try:

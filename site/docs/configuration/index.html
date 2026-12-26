@@ -168,7 +168,7 @@
 <h2 id="categories"><a class="anchor" href="#categories">Categories</a></h2>
 <p>A category is a topic in a region, for example &quot;Brazil Markets&quot; or &quot;Europe Politics&quot;, or a topic
 followed across regions, such as &quot;Science&quot;, with Brazilian and global sources. Each one is a
-profile in <code>profiles/</code> with its own relevance rules and scoring rubric. There are 40:</p>
+profile in <code>profiles/</code> with its own relevance rules and scoring rubric. There are 52:</p>
 <div class="table-wrap" tabindex="0">
 <table>
 <thead>
@@ -180,7 +180,7 @@ profile in <code>profiles/</code> with its own relevance rules and scoring rubri
 <tbody>
 <tr>
 <td>Brazil</td>
-<td><code>br-markets</code>, <code>br-economy</code>, <code>br-politics</code>, <code>br-regulatory</code>, <code>br-fintech</code>, <code>br-tech-startups</code>, <code>br-sports</code></td>
+<td><code>br-markets</code>, <code>br-economy</code>, <code>br-politics</code>, <code>br-regulatory</code>, <code>br-fintech</code>, <code>br-tech-startups</code>, <code>br-agro</code>, <code>br-energy-infra</code>, <code>br-real-estate</code>, <code>br-justice</code>, <code>br-sports</code></td>
 </tr>
 <tr>
 <td>Latin America</td>
@@ -216,7 +216,7 @@ profile in <code>profiles/</code> with its own relevance rules and scoring rubri
 </tr>
 <tr>
 <td>Topics</td>
-<td><code>science</code>, <code>health</code>, <code>climate-energy</code>, <code>culture</code>, <code>startups-vc</code></td>
+<td><code>science</code>, <code>space</code>, <code>health</code>, <code>climate-energy</code>, <code>commodities-agri</code>, <code>cybersecurity</code>, <code>defense</code>, <code>autos-mobility</code>, <code>culture</code>, <code>entertainment</code>, <code>games</code>, <code>travel</code>, <code>startups-vc</code></td>
 </tr>
 </tbody>
 </table>
@@ -232,7 +232,7 @@ herald categories set br eu-politics    # replace the whole selection
 <li>the number shown by <code>list</code>;</li>
 <li>a region: <code>br</code>, <code>latam</code>, <code>us</code>, <code>eu</code>, <code>apac</code>, <code>oceania</code>, <code>mea</code>, <code>ca</code>, <code>global</code> (every
 category of that region, its sports one included, such as <code>br-sports</code>);</li>
-<li><code>topics</code> (the five topic categories);</li>
+<li><code>topics</code> (the 13 topic categories);</li>
 <li><code>sports</code> (the five sports categories);</li>
 <li><code>all</code>.</li>
 </ul>
@@ -247,14 +247,16 @@ Latin America, Europe, Asia-Pacific, Oceania, Middle East and Africa, Canada, to
 <li>YAML front matter: pre-filter keywords, exclusions, a description used for embedding
 similarity, the score threshold and item caps. <code>keyword_languages</code> (default <code>[en, pt]</code>) lists
 the languages the keywords are written in; items in other languages are matched by meaning
-instead of being penalized for missing them;</li>
+instead of being penalized for missing them. <code>goes_to</code> draws the line with neighbouring
+categories: each entry names another category and the stories that belong there. It counts only
+when you follow both and the item is scored for both, so following one of them loses nothing;</li>
 <li>a body with <code># Relevant</code>, <code># Ignore</code>, <code># Scoring rubric (0–10)</code> and <code># Output</code> sections. The
 rubric decides what the model considers important.</li>
 </ul>
 <p>Per-profile <code>threshold</code> and <code>max_items</code> overrides go in <code>config.json</code>.</p>
 <p><strong>How many stories, and from which categories.</strong> The briefing size follows the categories you
 follow. With <code>digest.max_items: &quot;auto&quot;</code> (the default) you get two slots per category, between 20
-and 50: 50 with all 40 categories, 20 with five. Set a number instead to fix the size. Slots are
+and 50: 50 with 25 categories or more, 20 with ten or fewer. Set a number instead to fix the size. Slots are
 filled in this order:</p>
 <ol>
 <li>The same story from several outlets, even in different languages, is merged into one entry
@@ -265,7 +267,7 @@ shorter.</li>
 above its threshold.</li>
 <li>The remaining slots go to the highest scores, up to each category's <code>max_items</code>.</li>
 </ol>
-<p>The shipped profiles are the 40 categories listed in
+<p>The shipped profiles are the 52 categories listed in
 <a href="#categories">Categories</a>. To add a category, add a profile file with a
 <code>category:</code> region (<code>brazil</code>, <code>latam</code>, <code>us</code>, <code>europe</code>, <code>apac</code>, <code>oceania</code>, <code>mea</code>, <code>canada</code>, <code>global</code>, <code>topics</code>). Then add it to <code>digest.section_order</code> and
 to a digest group.</p>

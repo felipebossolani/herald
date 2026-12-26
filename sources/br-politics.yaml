@@ -27,6 +27,7 @@
   route:
   - br-politics
   - br-regulatory
+  - br-justice
   spectrum: center
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'

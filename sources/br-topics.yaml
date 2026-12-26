@@ -1,0 +1,448 @@
+# Brazilian sector categories: br-agro, br-energy-infra, br-justice and br-real-estate.
+# Agribusiness
+- id: agfeed
+  name: AgFeed
+  site: https://agfeed.com.br
+  type: rss
+  feed_url: https://agfeed.com.br/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-agro
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: the-agribiz
+  name: The AgriBiz
+  site: https://www.theagribiz.com
+  type: rss
+  feed_url: https://www.theagribiz.com/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-agro
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-23'
+- id: noticias-agricolas
+  name: Notícias Agrícolas
+  site: https://www.noticiasagricolas.com.br
+  type: rss
+  feed_url: https://www.noticiasagricolas.com.br/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-agro
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-23'
+- id: cepea
+  name: Cepea/Esalq-USP
+  site: https://www.cepea.org.br
+  type: rss
+  feed_url: https://www.cepea.org.br/rss.php
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-agro
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-23'
+- id: agrolink
+  name: Agrolink
+  site: https://www.agrolink.com.br
+  type: rss
+  feed_url: https://www.agrolink.com.br/rss/noticias.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-agro
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: compre-rural
+  name: CompreRural
+  site: https://www.comprerural.com
+  type: rss
+  feed_url: https://www.comprerural.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-agro
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: forbes-agro
+  name: Forbes Agro
+  site: https://forbes.com.br/forbesagro
+  type: rss
+  feed_url: https://forbes.com.br/forbesagro/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-agro
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: novacana
+  name: novaCana
+  site: https://www.novacana.com
+  type: rss
+  feed_url: https://www.novacana.com/rss
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route:
+  - br-agro
+  - br-energy-infra
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-18'
+# Energy and infrastructure
+- id: cenarioenergia
+  name: Cenário Energia
+  site: https://cenarioenergia.com.br
+  type: rss
+  feed_url: https://cenarioenergia.com.br/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-energy-infra
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-23'
+- id: pv-magazine-brasil
+  name: pv magazine Brasil
+  site: https://www.pv-magazine-brasil.com
+  type: rss
+  feed_url: https://www.pv-magazine-brasil.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-energy-infra
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: brasil-mineral
+  name: Brasil Mineral
+  site: https://www.brasilmineral.com.br
+  type: rss
+  feed_url: https://www.brasilmineral.com.br/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-energy-infra
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-23'
+- id: portos-e-navios
+  name: Portos e Navios
+  site: https://www.portosenavios.com.br
+  type: rss
+  feed_url: https://www.portosenavios.com.br/feed
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route:
+  - br-energy-infra
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: estradas
+  name: Estradas
+  site: https://estradas.com.br
+  type: rss
+  feed_url: https://estradas.com.br/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-energy-infra
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: transportes-noticias
+  name: Ministério dos Transportes - Notícias
+  site: https://www.gov.br/transportes
+  type: govbr_news
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-energy-infra
+  official: true
+  options:
+    org: transportes
+    path: pt-br/assuntos/noticias
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-23'
+  note: 20 items in 30 days
+- id: mpor-noticias
+  name: Ministério de Portos e Aeroportos - Notícias
+  site: https://www.gov.br/portos-e-aeroportos
+  type: govbr_news
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-energy-infra
+  - travel
+  official: true
+  options:
+    org: portos-e-aeroportos
+    path: pt-br/assuntos/noticias
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-22'
+  note: 20 items in 30 days
+- id: antaq-noticias
+  name: antaq-noticias
+  site: https://www.gov.br/antaq
+  type: govbr_news
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-energy-infra
+  official: true
+  options:
+    org: antaq
+    path: pt-br
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-22'
+  note: 20 items in 30 days
+- id: anac-noticias
+  name: ANAC - Notícias
+  site: https://www.gov.br/anac
+  type: govbr_news
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - travel
+  - br-energy-infra
+  official: true
+  options:
+    org: anac
+    path: pt-br/noticias
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-22'
+  note: 20 items in 30 days
+# Justice and courts
+- id: stj-noticias-justica
+  name: STJ - Notícias (Justiça)
+  site: https://www.stj.jus.br/sites/portalp/Comunicacao/Ultimas-noticias
+  type: rss
+  feed_url: https://res.stj.jus.br/hrestp-c-portalp/RSS.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-justice
+  official: true
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+  note: same feed as stj-noticias, which stays tier 3 for br-regulatory
+- id: tst-noticias
+  name: TST - Notícias
+  site: https://www.tst.jus.br/noticias
+  type: rss
+  feed_url: https://www.tst.jus.br/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-justice
+  official: true
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: tjdft-noticias
+  name: TJDFT - Notícias
+  site: https://www.tjdft.jus.br/institucional/imprensa/noticias
+  type: rss
+  feed_url: https://www.tjdft.jus.br/institucional/imprensa/noticias/noticias/RSS
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-justice
+  official: true
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-23'
+- id: oab-noticias
+  name: OAB Nacional - Notícias
+  site: https://www.oab.org.br/noticias
+  type: rss
+  feed_url: https://www.oab.org.br/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-justice
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-23'
+- id: valor-legislacao
+  name: Valor - Legislação
+  site: https://valor.globo.com/legislacao
+  type: rss
+  feed_url: https://pox.globo.com/rss/valor/legislacao
+  status: ok
+  tier: 1
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route:
+  - br-justice
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: correio-braziliense-direito
+  name: Correio Braziliense - Direito e Justiça
+  site: https://www.correiobraziliense.com.br/direito-e-justica
+  type: rss
+  feed_url: https://www.correiobraziliense.com.br/direito-e-justica/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-justice
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+# Real estate
+- id: metro-quadrado
+  name: Metro Quadrado
+  site: https://metroquadrado.com
+  type: rss
+  feed_url: https://metroquadrado.com/feed
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-real-estate
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-23'
+- id: imobi-report
+  name: Imobi Report
+  site: https://imobireport.com.br
+  type: rss
+  feed_url: https://imobireport.com.br/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-real-estate
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-18'
+- id: cbic
+  name: CBIC
+  site: https://cbic.org.br
+  type: rss
+  feed_url: https://cbic.org.br/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-real-estate
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-21'
+- id: portas
+  name: Portas
+  site: https://portas.com.br
+  type: rss
+  feed_url: https://portas.com.br/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-real-estate
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: infomoney-imoveis
+  name: InfoMoney - Mercado imobiliário
+  site: https://www.infomoney.com.br/tudo-sobre/mercado-imobiliario
+  type: rss
+  feed_url: https://www.infomoney.com.br/tudo-sobre/mercado-imobiliario/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-real-estate
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-22'
+- id: ademi-rj
+  name: ADEMI-RJ
+  site: https://ademi.org.br
+  type: rss
+  feed_url: https://ademi.org.br/spip.php?page=backend
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-real-estate
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-23'
+- id: sinduscon-sp
+  name: SindusCon-SP
+  site: https://sindusconsp.com.br
+  type: rss
+  feed_url: https://sindusconsp.com.br/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - br-real-estate
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'

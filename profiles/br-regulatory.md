@@ -21,6 +21,14 @@ exclude: ["re:\\bconcurso público\\b", edital de concurso]
 threshold: 6.0
 max_items: 5
 category: brazil
+goes_to:
+  br-justice: >-
+    Court rulings that are not about banks, payments, capital markets, competition, telecom, data
+    protection or tax on financial products.
+  br-energy-infra: >-
+    Rules, tariffs and auctions of ANEEL, ANP, ANTT, Antaq and Anac.
+  br-real-estate: >-
+    Rules on housing credit, the FGTS, tenancy and property.
 ---
 # Relevant
 - New or amended rules from CMN, BCB, CVM, SUSEP, PREVIC, ANPD, ANATEL; public consultations that

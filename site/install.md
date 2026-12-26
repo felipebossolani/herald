@@ -182,12 +182,11 @@ add it there, so scheduled runs find it.
 
 A category is a topic in a region. The quickest answer is a group: `br` (Brazil), `latam`, `us`,
 `eu`, `apac`, `oceania`, `mea` (Middle East and Africa), `ca` (Canada), `global` (tech and AI,
-fintech and crypto, macro), `topics` (science, health, climate and energy, culture, startups),
-`sports`, or `all`. Recommend the user's region plus `global`, such as `br global`; fewer
-categories make a faster, cheaper run. The groups `br`, `latam`, `us`, `eu` and `oceania` include
-that region's sports category: say so, and if the user doesn't want it, remove it after init, such
-as `./herald categories remove br-sports`. For the full list of 40, with names in the primary
-language:
+fintech and crypto, macro), `topics` (13 themes, from science and health to cybersecurity, games
+and travel), `sports`, or `all`. Recommend the user's region plus `global`, such as `br global`;
+fewer categories make a faster, cheaper run. The groups `br`, `latam`, `us`, `eu` and `oceania`
+include that region's sports: say so, and if unwanted, remove it after init, such as
+`./herald categories remove br-sports`. For all 52, with names in the primary language:
 
 ```bash
 ./herald categories list --lang en

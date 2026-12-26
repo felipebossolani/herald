@@ -72,9 +72,9 @@ Activa tantos de los 12 canales como quieras; cada uno elige sus propios idiomas
 
 ## Por qué Herald
 
-- **Brasil primero, y también el mundo.** 40 categorías entre Brasil, América Latina, EE. UU.,
-  Europa, Asia-Pacífico, Oceanía, Oriente Medio y África, Canadá y el mundo, además de ciencia,
-  salud, clima, cultura y startups. Hay unas 2.230 fuentes catalogadas, desde redacciones hasta el BCB, el IBGE,
+- **Brasil primero, y también el mundo.** 52 categorías entre Brasil, América Latina, EE. UU.,
+  Europa, Asia-Pacífico, Oceanía, Oriente Medio y África, Canadá y el mundo, además de temas
+  como ciencia, salud, clima, ciberseguridad, defensa, cultura, videojuegos y viajes. Hay unas 2.230 fuentes catalogadas, desde redacciones hasta el BCB, el IBGE,
   la CVM, la SEC y la Fed; unas 1.220 se consultan por defecto.
 - **Cada noticia una vez, con sus fuentes.** La misma noticia contada por veinte medios se
   convierte en una sola entrada. Los enlaces los pone el código, nunca el modelo, así que no puede

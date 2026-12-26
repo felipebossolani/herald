@@ -73,7 +73,10 @@ As fontes ficam em `sources/*.yaml`, agrupadas por região e tema. O catálogo i
   Latina, Canadá, Austrália e Nova Zelândia, ligas nacionais europeias, tênis, ciclismo e
   automobilismo (`sources/sports-world.yaml`);
 - veículos de ciência, saúde, clima e energia, cultura e startups/VC, brasileiros e globais
-  (`sources/topics.yaml`);
+  (`sources/topics.yaml`), e imprensa de cibersegurança, defesa, espaço, commodities e
+  agricultura, automóveis, games, cinema, TV e música, e viagens (`sources/topics-2.yaml`);
+- imprensa setorial, tribunais e agências do Brasil para agronegócio, energia e infraestrutura,
+  justiça e mercado imobiliário (`sources/br-topics.yaml`);
 - comunidades.
 
 O status atual de cada fonte está em [`docs/sources-report.md`](../sources-report.md).

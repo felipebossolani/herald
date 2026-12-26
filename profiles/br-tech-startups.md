@@ -20,6 +20,9 @@ exclude: ["re:\\b(review|análise do|unboxing|melhores celulares|oferta)\\b", sm
 threshold: 6.0
 max_items: 4
 category: brazil
+goes_to:
+  cybersecurity: >-
+    Attacks, leaks and digital fraud.
 ---
 # Relevant
 - Funding rounds, exits and layoffs at Brazilian startups with disclosed figures.

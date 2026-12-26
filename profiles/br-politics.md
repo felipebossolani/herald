@@ -19,6 +19,10 @@ exclude: ["re:\\b(horóscopo|novela|bbb\\d*|futebol)\\b", fofoca]
 threshold: 6.5
 max_items: 4
 category: brazil
+goes_to:
+  br-justice: >-
+    Rulings, trials and police operations that do not decide elections, mandates or the relations
+    between the branches of government.
 ---
 # Relevant
 - Votes and decisions in Congress (approval, rejection, urgency) of bills, PECs and MPs with

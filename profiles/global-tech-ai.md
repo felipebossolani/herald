@@ -18,6 +18,17 @@ exclude: ["re:\\b(deal|discount|best .* to buy|gift guide|review:)\\b", smartpho
 threshold: 6.5
 max_items: 5
 category: global
+goes_to:
+  cybersecurity: >-
+    Attacks, breaches, exploited flaws and hackers. Outages with no attack stay here.
+  games: >-
+    Game companies, consoles and game stores.
+  autos-mobility: >-
+    Carmakers, electric cars and robotaxis.
+  space: >-
+    Rockets, satellites and space companies.
+  entertainment: >-
+    Streaming services, film, TV and music.
 ---
 # Relevant
 - Major model releases, benchmarks with methodology, research with practical implications.

@@ -70,7 +70,10 @@ Sources live in `sources/*.yaml`, grouped by region and topic. The catalog inclu
   Canada, Australia and New Zealand, European national leagues, tennis, cycling and motorsport
   (`sources/sports-world.yaml`);
 - science, health, climate and energy, culture and startup/VC outlets, Brazilian and global
-  (`sources/topics.yaml`);
+  (`sources/topics.yaml`), and cybersecurity, defense, space, commodities and agriculture, autos,
+  games, film, TV and music, and travel press (`sources/topics-2.yaml`);
+- Brazilian trade press, courts and agencies for agribusiness, energy and infrastructure, justice
+  and real estate (`sources/br-topics.yaml`);
 - communities.
 
 Live status for each source is in [`docs/sources-report.md`](sources-report.md).

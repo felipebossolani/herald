@@ -118,4 +118,4 @@ def test_Should_TellTheScorerToJudgeContentNotLanguage(mctx):
     system = scoring_system(mctx.profiles["economy"])
     assert "any language" in system
     s = Story(id="x", primary=item("ecb", "pl"), members=[item("ecb", "pl")])
-    assert "lang: pl" in scoring_user([("s1", s)])
+    assert "lang: pl" in scoring_user([("s1", s)], mctx.profiles["economy"])
