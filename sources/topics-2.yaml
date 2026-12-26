@@ -623,20 +623,6 @@
   - autos-mobility
   checked_at: '2026-12-25'
   last_item_at: '2026-12-25'
-- id: cnevpost
-  name: CnEVPost
-  site: https://cnevpost.com
-  type: rss
-  feed_url: https://cnevpost.com/feed/
-  status: ok
-  tier: 2
-  paywall: false
-  lang: en
-  country: CN
-  route:
-  - autos-mobility
-  checked_at: '2026-12-25'
-  last_item_at: '2026-12-25'
 - id: carnewschina
   name: CarNewsChina
   site: https://carnewschina.com
