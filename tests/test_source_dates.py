@@ -41,6 +41,10 @@ async def fetch_rss(tmp_path, file: str, id: str):
         ("br-markets.yaml", "uol-economia", datetime(2026, 12, 24, 15, 43, 27, tzinfo=UTC)),
         # "24th Dec 26, 12:12pm", Auckland
         ("oceania.yaml", "interest-co-nz", datetime(2026, 12, 23, 23, 12, tzinfo=UTC)),
+        # "20:29 | 25-12-2026", Algiers
+        ("north-africa.yaml", "el-khabar", datetime(2026, 12, 25, 19, 29, tzinfo=UTC)),
+        # "25 Déc 2026 08:00:42 +0000"
+        ("africa.yaml", "mongabay-fr", datetime(2026, 12, 25, 8, 0, 42, tzinfo=UTC)),
     ],
 )
 async def test_Should_ReadDates_When_FeedFollowsNoStandard(tmp_path, file, id, newest):

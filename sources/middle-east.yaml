@@ -1,0 +1,1043 @@
+- id: ynet-he
+  name: ynet (Hebrew)
+  site: https://www.ynet.co.il
+  type: rss
+  feed_url: https://www.ynet.co.il/Integration/StoryRss2.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: he
+  country: IL
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Yedioth Ahronoth group
+- id: maariv
+  name: Maariv
+  site: https://www.maariv.co.il
+  type: rss
+  feed_url: https://www.maariv.co.il/Rss/RssFeedsMivzakiChadashot
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: he
+  country: IL
+  route:
+  - mea-geopolitics
+  spectrum: center-right
+  checked_at: '2026-12-26'
+  note: HTTP 403; Jerusalem Post group
+- id: haaretz-he
+  name: Haaretz (Hebrew)
+  site: https://www.haaretz.co.il
+  type: rss
+  feed_url: https://www.haaretz.co.il/srv/htz---all-articles
+  status: ok
+  tier: 1
+  paywall: true
+  lang: he
+  country: IL
+  route:
+  - mea-geopolitics
+  spectrum: left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: themarker
+  name: TheMarker
+  site: https://www.themarker.com
+  type: rss
+  feed_url: https://www.themarker.com/srv/tm-all-articles
+  status: ok
+  tier: 2
+  paywall: true
+  lang: he
+  country: IL
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Haaretz group
+- id: globes-en
+  name: Globes (English)
+  site: https://en.globes.co.il/en/
+  type: rss
+  feed_url: https://www.globes.co.il/WebService/Rss/RssFeeder.asmx/FeederNode?iID=1725
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: IL
+  route:
+  - mea-economy
+  - mea-fintech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: n12-politics
+  name: N12 (Channel 12) - Politics
+  site: https://www.mako.co.il/news-politics
+  type: rss
+  feed_url: https://rcs.mako.co.il/rss/news-military.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: he
+  country: IL
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: kan-news
+  name: Kan News
+  site: https://www.kan.org.il
+  type: rss
+  feed_url: https://www.kan.org.il/rss/
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: he
+  country: IL
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  note: HTTP 403; public broadcaster
+- id: zman-israel
+  name: Zman Israel
+  site: https://www.zman.co.il
+  type: rss
+  feed_url: https://www.zman.co.il/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: he
+  country: IL
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Times of Israel group
+- id: mekomit
+  name: Sicha Mekomit (Local Call)
+  site: https://www.mekomit.co.il
+  type: rss
+  feed_url: https://www.mekomit.co.il/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: he
+  country: IL
+  route:
+  - mea-geopolitics
+  spectrum: left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: 972-magazine
+  name: +972 Magazine
+  site: https://www.972mag.com
+  type: rss
+  feed_url: https://www.972mag.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: IL
+  route:
+  - mea-geopolitics
+  spectrum: left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-23'
+  note: Israeli and Palestinian journalists, non-profit
+- id: ha-makom
+  name: HaMakom (The Hottest Place in Hell)
+  site: https://www.ha-makom.co.il
+  type: rss
+  feed_url: https://www.ha-makom.co.il/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: he
+  country: IL
+  route:
+  - mea-geopolitics
+  spectrum: left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+  note: non-profit, investigative
+- id: arutz-sheva
+  name: Arutz Sheva (Hebrew)
+  site: https://www.inn.co.il
+  type: rss
+  feed_url: https://www.inn.co.il/Rss.aspx
+  status: ok
+  tier: 3
+  paywall: false
+  lang: he
+  country: IL
+  route:
+  - mea-geopolitics
+  spectrum: right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: settler movement
+- id: kikar-hashabat
+  name: Kikar HaShabbat
+  site: https://www.kikar.co.il
+  type: rss
+  feed_url: https://www.kikar.co.il/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: he
+  country: IL
+  route:
+  - mea-geopolitics
+  spectrum: right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: ultra-Orthodox
+- id: davar
+  name: Davar
+  site: https://www.davar1.co.il
+  type: rss
+  feed_url: https://www.davar1.co.il/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: he
+  country: IL
+  route:
+  - mea-economy
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: owned by the Histadrut labour federation
+- id: boi-he
+  name: Bank of Israel (Hebrew)
+  site: https://www.boi.org.il/publications/pressreleases/
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: he
+  country: IL
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: cbs-il
+  name: Israel Central Bureau of Statistics
+  site: https://www.cbs.gov.il/he
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: he
+  country: IL
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: isa-il
+  name: Israel Securities Authority
+  site: https://www.isa.gov.il
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: he
+  country: IL
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: zavit
+  name: Zavit
+  site: https://www.zavit.org.il
+  type: rss
+  feed_url: https://www.zavit.org.il/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: he
+  country: IL
+  route:
+  - climate-energy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-19'
+  note: science and environment news agency
+- id: erev-rav
+  name: Erev Rav
+  site: https://www.erev-rav.com
+  type: rss
+  feed_url: https://www.erev-rav.com/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: he
+  country: IL
+  route:
+  - culture
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-23'
+- id: globes-he
+  name: Globes (Hebrew)
+  site: https://www.globes.co.il
+  type: rss
+  feed_url: https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=2
+  status: ok
+  tier: 1
+  paywall: false
+  lang: he
+  country: IL
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: israel-hayom
+  name: Israel Hayom
+  site: https://www.israelhayom.co.il
+  type: rss
+  feed_url: https://www.israelhayom.co.il/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: he
+  country: IL
+  route:
+  - mea-geopolitics
+  spectrum: right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: owned by the Adelson family
+- id: mida-il
+  name: Mida
+  site: https://mida.org.il
+  type: rss
+  feed_url: https://mida.org.il/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: he
+  country: IL
+  route:
+  - mea-geopolitics
+  spectrum: right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: ynet-health
+  name: ynet - Health (Hebrew)
+  site: https://www.ynet.co.il/health
+  type: rss
+  feed_url: https://www.ynet.co.il/Integration/StoryRss1208.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: he
+  country: IL
+  route:
+  - health
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Yedioth Ahronoth group
+- id: n12-money
+  name: N12 (Channel 12) - Money
+  site: https://www.mako.co.il/news-money
+  type: rss
+  feed_url: https://rcs.mako.co.il/rss/news-money.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: he
+  country: IL
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: wafa-ar
+  name: WAFA (Palestinian News Agency)
+  site: https://www.wafa.ps
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: ar
+  country: PS
+  route:
+  - mea-geopolitics
+  spectrum: official
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found; Palestinian Authority news agency
+- id: maan-news
+  name: Ma'an News Agency
+  site: https://www.maannews.net
+  type: rss
+  feed_url: https://www.maannews.net/rss/ar/news.xml
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: ar
+  country: PS
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  note: HTTP 403; independent
+- id: al-quds-ps
+  name: Al-Quds
+  site: https://www.alquds.com
+  type: rss
+  feed_url: https://www.alquds.com/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: ar
+  country: PS
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: privately owned, Jerusalem
+- id: wattan-ps
+  name: Wattan
+  site: https://www.wattan.net
+  type: rss
+  feed_url: https://www.wattan.net/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: PS
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: independent
+- id: quds-news-network
+  name: Quds News Network
+  site: https://qudsn.co
+  type: rss
+  feed_url: https://qudsn.co/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: PS
+  route:
+  - mea-geopolitics
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: close to Hamas
+- id: safa-ps
+  name: Safa Press Agency
+  site: https://safa.ps
+  type: rss
+  feed_url: https://safa.ps/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: PS
+  route:
+  - mea-geopolitics
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Gaza-based, close to Hamas
+- id: pchr-gaza
+  name: Palestinian Centre for Human Rights
+  site: https://pchrgaza.org
+  type: rss
+  feed_url: https://pchrgaza.org/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: PS
+  route:
+  - mea-geopolitics
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+  note: human-rights NGO, Gaza
+- id: pma-ps
+  name: Palestine Monetary Authority
+  site: https://www.pma.ps
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: ar
+  country: PS
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: amad-ps
+  name: Amad
+  site: https://www.amad.ps
+  type: rss
+  feed_url: https://www.amad.ps/ar/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: PS
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: critical of Hamas
+- id: pnn-ps
+  name: PNN (Palestine News Network)
+  site: https://pnn.ps
+  type: rss
+  feed_url: https://pnn.ps/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: PS
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: independent, Bethlehem
+- id: palinfo
+  name: Palestinian Information Center
+  site: https://palinfo.com
+  type: rss
+  feed_url: https://palinfo.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: PS
+  route:
+  - mea-geopolitics
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: close to Hamas
+- id: arn-ps
+  name: Ajyal Radio Network
+  site: https://www.arn.ps
+  type: rss
+  feed_url: https://www.arn.ps/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: PS
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: romman
+  name: Romman Magazine
+  site: https://rommanmag.com
+  type: rss
+  feed_url: https://rommanmag.com/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: PS
+  route:
+  - culture
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-23'
+- id: al-rai-jo
+  name: Al-Rai
+  site: https://alrai.com
+  type: rss
+  feed_url: https://alrai.com/rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: ar
+  country: JO
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  note: robots.txt disallows this URL; majority state-owned
+- id: alghad-jo
+  name: Al-Ghad
+  site: https://alghad.com
+  type: rss
+  feed_url: https://alghad.com/feed/
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: ar
+  country: JO
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  note: HTTP 403; privately owned
+- id: petra-jo
+  name: Petra (Jordan News Agency)
+  site: https://petra.gov.jo
+  type: rss
+  feed_url: https://petra.gov.jo/rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: ar
+  country: JO
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  note: HTTP 403; state news agency
+- id: roya-news
+  name: Roya News
+  site: https://royanews.tv
+  type: rss
+  feed_url: https://royanews.tv/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: JO
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: 7iber
+  name: 7iber
+  site: https://www.7iber.com
+  type: rss
+  feed_url: https://www.7iber.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: JO
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+  note: independent
+- id: jo24
+  name: JO24
+  site: https://jo24.net
+  type: rss
+  feed_url: https://jo24.net/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: JO
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: al-mamlaka
+  name: Al-Mamlaka
+  site: https://www.almamlakatv.com
+  type: rss
+  feed_url: https://www.almamlakatv.com/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: JO
+  route:
+  - mea-geopolitics
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: public broadcaster, state-funded
+- id: jordan-news
+  name: Jordan News
+  site: https://www.jordannews.jo
+  type: rss
+  feed_url: https://www.jordannews.jo/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: JO
+  route:
+  - mea-economy
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: cbj-jo
+  name: Central Bank of Jordan
+  site: https://www.cbj.gov.jo
+  type: rss
+  status: dead
+  tier: 2
+  paywall: false
+  lang: ar
+  country: JO
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  note: 'site unreachable: ConnectTimeout'
+- id: dos-jo
+  name: Jordan Department of Statistics
+  site: https://dos.gov.jo
+  type: rss
+  feed_url: https://dosweb.dos.gov.jo/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: JO
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-22'
+- id: sawaleif
+  name: Sawaleif
+  site: https://sawaleif.com
+  type: rss
+  feed_url: https://sawaleif.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: JO
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: annahar-lb
+  name: An-Nahar
+  site: https://www.annahar.com
+  type: rss
+  feed_url: https://www.annahar.com/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: ar
+  country: LB
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center-right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: lorient-le-jour
+  name: L'Orient-Le Jour
+  site: https://www.lorientlejour.com
+  type: rss
+  feed_url: https://www.lorientlejour.com/rss
+  status: blocked
+  tier: 1
+  paywall: true
+  lang: fr
+  country: LB
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  note: robots.txt disallows this URL
+- id: nna-lb
+  name: National News Agency (Lebanon)
+  site: https://www.nna-leb.gov.lb
+  type: rss
+  feed_url: https://www.nna-leb.gov.lb/ar/rss
+  status: dead
+  tier: 2
+  paywall: false
+  lang: ar
+  country: LB
+  route:
+  - mea-geopolitics
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-09-22'
+  note: 'stale feed: newest item 2026-09-22; state news agency'
+- id: daraj
+  name: Daraj
+  site: https://daraj.media
+  type: rss
+  feed_url: https://daraj.media/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: LB
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-23'
+  note: independent
+- id: megaphone-lb
+  name: Megaphone
+  site: https://megaphone.news
+  type: rss
+  feed_url: https://megaphone.news/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: LB
+  route:
+  - mea-geopolitics
+  spectrum: left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+  note: independent
+- id: naharnet
+  name: Naharnet
+  site: https://www.naharnet.com
+  type: rss
+  feed_url: https://www.naharnet.com/tags/lebanon/en/feed.atom
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: LB
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: al-manar
+  name: Al-Manar
+  site: https://www.almanar.com.lb
+  type: rss
+  feed_url: https://www.almanar.com.lb/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: LB
+  route:
+  - mea-geopolitics
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: Hezbollah's broadcaster
+- id: this-is-beirut
+  name: This is Beirut
+  site: https://thisisbeirut.com.lb
+  type: rss
+  feed_url: https://thisisbeirut.com.lb/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: LB
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center-right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: executive-lb
+  name: Executive Magazine
+  site: https://www.executive-magazine.com
+  type: rss
+  feed_url: https://www.executive-magazine.com/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: LB
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-23'
+- id: raseef22
+  name: Raseef22
+  site: https://raseef22.net
+  type: rss
+  feed_url: https://raseef22.net/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: LB
+  route:
+  - culture
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+  note: independent
+- id: bdl-lb
+  name: Banque du Liban
+  site: https://www.bdl.gov.lb
+  type: rss
+  feed_url: https://www.bdl.gov.lb/rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: ar
+  country: LB
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  note: HTTP 403
+- id: janoubia
+  name: Janoubia
+  site: https://janoubia.com
+  type: rss
+  feed_url: https://janoubia.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: LB
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Shia outlet critical of Hezbollah
+- id: leb-economy
+  name: Leb Economy
+  site: https://www.lebeconomy.com
+  type: rss
+  feed_url: https://lebeconomy.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: LB
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: cas-lb
+  name: Lebanon Central Administration of Statistics
+  site: http://www.cas.gov.lb
+  type: rss
+  status: scrape_needed
+  tier: 3
+  paywall: false
+  lang: en
+  country: LB
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: arabi21
+  name: Arabi21
+  site: https://arabi21.com
+  type: rss
+  feed_url: https://arabi21.com/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: GB
+  route:
+  - mea-geopolitics
+  spectrum: right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: London-based, sympathetic to the Muslim Brotherhood
+- id: bbc-arabic
+  name: BBC News Arabic
+  site: https://www.bbc.com/arabic
+  type: rss
+  feed_url: https://feeds.bbci.co.uk/arabic/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: ar
+  country: GB
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: public broadcaster (UK)
+- id: dw-arabic
+  name: DW Arabic
+  site: https://www.dw.com/ar
+  type: rss
+  feed_url: https://rss.dw.com/rdf/rss-ar-all
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: DE
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: public broadcaster (Germany)
+- id: france24-ar
+  name: France 24 Arabic
+  site: https://www.france24.com/ar
+  type: rss
+  feed_url: https://www.france24.com/ar/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: FR
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: public broadcaster (France)
+- id: al-quds-al-arabi
+  name: Al-Quds Al-Arabi
+  site: https://www.alquds.co.uk
+  type: rss
+  feed_url: https://www.alquds.co.uk/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: GB
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: London-based, Qatari-funded
+- id: scidev-mena
+  name: SciDev.Net Middle East and North Africa
+  site: https://www.scidev.net/mena/
+  type: rss
+  feed_url: https://www.scidev.net/mena/mena_rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: GB
+  route:
+  - science
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-23'

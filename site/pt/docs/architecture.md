@@ -502,6 +502,11 @@ herald/
 │   ├── asia-south-southeast.yaml  # IN, ID, VN, TH, PH, MY, SG: local-language press + official
 │   ├── oceania.yaml               # AU, NZ and Pacific islands: press, RBA, government releases
 │   ├── mea.yaml                   # Middle East and Africa: news, energy, fintech + central banks
+│   ├── turkey.yaml                # Turkey, in Turkish
+│   ├── middle-east.yaml           # IL, PS, JO, LB and pan-Arab broadcasters, in Hebrew and Arabic
+│   ├── gulf.yaml                  # SA, AE, QA, in Arabic
+│   ├── north-africa.yaml          # EG, MA, TN, DZ, in Arabic and French
+│   ├── africa.yaml                # SN, CI, CM, CD, ET, GH, TZ, AO, MZ, in the local languages
 │   ├── europe-southeast.yaml      # Western Balkans, Greece, Cyprus: press + official feeds
 │   ├── europe-iberia-uk.yaml      # ES, PT, AD, IE, GB national + regional press, official sources
 │   ├── europe-central-east.yaml   # PL, CZ, SK, HU, RO, BG, SI, HR, UA, MD, BY (exile) press + central banks

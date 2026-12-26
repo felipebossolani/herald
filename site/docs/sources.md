@@ -26,6 +26,15 @@ Sources live in `sources/*.yaml`, grouped by region and topic. The catalog inclu
   South Africa, Nigeria and Kenya, fintech and startup press, and the Central Bank of Kenya
   (`sources/mea.yaml`; paywalled outlets such as Haaretz and Al-Monitor are used for headline and
   lede only);
+- the same region in its own languages, routed to the `mea-*` profiles and to the topics: Turkey
+  (`sources/turkey.yaml`); Israel in Hebrew, the Palestinian territories, Jordan, Lebanon and the
+  pan-Arab broadcasters (`sources/middle-east.yaml`); Saudi Arabia, the UAE and Qatar
+  (`sources/gulf.yaml`); Egypt, Morocco, Tunisia and Algeria in Arabic and French
+  (`sources/north-africa.yaml`); Senegal, Ivory Coast, Cameroon, DR Congo, Ethiopia, Ghana,
+  Tanzania, Angola and Mozambique in French, Amharic, English, Swahili and Portuguese, with the
+  regional central bank and regulators (`sources/africa.yaml`). State media are marked
+  `spectrum: official`, and the `note` says who owns or funds an outlet close to a government or a
+  party. Large outlets that refuse automated access are listed as `blocked`;
 - Western Balkans, Greece and Cyprus: national press in Greek, Serbian, Bosnian, Macedonian and
   Albanian, English-language outlets, business press and the official feeds that exist (central
   bank, statistics office, government) for Serbia, Bosnia and Herzegovina, Montenegro, North

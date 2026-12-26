@@ -1,0 +1,628 @@
+- id: cumhuriyet
+  name: Cumhuriyet
+  site: https://www.cumhuriyet.com.tr
+  type: rss
+  feed_url: https://www.cumhuriyet.com.tr/rss/son_dakika.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: sabah
+  name: Sabah
+  site: https://www.sabah.com.tr
+  type: rss
+  feed_url: https://www.sabah.com.tr/rss/gundem.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-geopolitics
+  spectrum: right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Turkuvaz group, pro-government
+- id: yeni-safak
+  name: Yeni Şafak
+  site: https://www.yenisafak.com
+  type: rss
+  feed_url: https://www.yenisafak.com/rss?xml=gundem
+  status: ok
+  tier: 3
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-geopolitics
+  spectrum: right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: Albayrak group, pro-government
+- id: sozcu
+  name: Sözcü
+  site: https://www.sozcu.com.tr
+  type: rss
+  feed_url: https://www.sozcu.com.tr/feeds-rss-category-gundem
+  status: ok
+  tier: 2
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: opposition daily
+- id: birgun
+  name: BirGün
+  site: https://www.birgun.net
+  type: rss
+  feed_url: https://www.birgun.net/rss/home
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: left
+  checked_at: '2026-12-26'
+  note: HTTP 403; opposition daily, reader-owned
+- id: evrensel
+  name: Evrensel
+  site: https://www.evrensel.net
+  type: rss
+  feed_url: https://www.evrensel.net/rss/haber.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: t24
+  name: T24
+  site: https://t24.com.tr
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found; independent
+- id: bianet-tr
+  name: Bianet
+  site: https://bianet.org
+  type: rss
+  feed_url: https://bianet.org/rss/bianet
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-geopolitics
+  spectrum: left
+  checked_at: '2026-12-26'
+  note: HTTP 403; independent, foundation-funded
+- id: diken
+  name: Diken
+  site: https://www.diken.com.tr
+  type: rss
+  feed_url: https://www.diken.com.tr/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: medyascope
+  name: Medyascope
+  site: https://medyascope.tv
+  type: rss
+  feed_url: https://medyascope.tv/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: independent
+- id: karar
+  name: Karar
+  site: https://www.karar.com
+  type: rss
+  feed_url: https://www.karar.com/service/rss.php
+  status: ok
+  tier: 2
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center-right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: conservative, critical of the government
+- id: haberturk
+  name: Habertürk
+  site: https://www.haberturk.com
+  type: rss
+  feed_url: https://www.haberturk.com/rss/kategori/gundem.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: anadolu-ajansi
+  name: Anadolu Ajansı
+  site: https://www.aa.com.tr/tr
+  type: rss
+  feed_url: https://www.aa.com.tr/tr/rss/default?cat=guncel
+  status: ok
+  tier: 2
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: state news agency
+- id: trt-haber
+  name: TRT Haber
+  site: https://www.trthaber.com
+  type: rss
+  feed_url: https://www.trthaber.com/manset_articles.rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-geopolitics
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: state broadcaster
+- id: dunya-gazetesi
+  name: Dünya
+  site: https://www.dunya.com
+  type: rss
+  feed_url: https://www.dunya.com/rss?dunya
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  note: HTTP 403
+- id: bloomberg-ht
+  name: Bloomberg HT
+  site: https://www.bloomberght.com
+  type: rss
+  feed_url: https://www.bloomberght.com/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: serbestiyet
+  name: Serbestiyet
+  site: https://serbestiyet.com
+  type: rss
+  feed_url: https://serbestiyet.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: kisa-dalga
+  name: Kısa Dalga
+  site: https://kisadalga.net
+  type: rss
+  feed_url: https://kisadalga.net/service/rss.php
+  status: ok
+  tier: 3
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: independent
+- id: turkish-minute
+  name: Turkish Minute
+  site: https://www.turkishminute.com
+  type: rss
+  feed_url: https://www.turkishminute.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: TR
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: exile outlet, linked to the Gülen movement
+- id: webrazzi
+  name: Webrazzi
+  site: https://webrazzi.com
+  type: rss
+  feed_url: https://webrazzi.com/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-fintech
+  - startups-vc
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: egirisim
+  name: egirişim
+  site: https://egirisim.com
+  type: rss
+  feed_url: https://egirisim.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-fintech
+  - startups-vc
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: fintechtime
+  name: Fintechtime
+  site: https://fintechtime.com
+  type: rss
+  feed_url: https://fintechtime.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-fintech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: fintech-istanbul
+  name: FinTech Istanbul
+  site: https://fintechistanbul.org
+  type: rss
+  feed_url: https://fintechistanbul.org/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-fintech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: evrim-agaci
+  name: Evrim Ağacı
+  site: https://evrimagaci.org
+  type: rss
+  feed_url: https://evrimagaci.org/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - science
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: iklim-haber
+  name: İklim Haber
+  site: https://www.iklimhaber.org
+  type: rss
+  feed_url: https://www.iklimhaber.org/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - climate-energy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: tcmb
+  name: Central Bank of Türkiye (TCMB)
+  site: https://www.tcmb.gov.tr
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: tuik
+  name: TÜİK (Turkish Statistical Institute)
+  site: https://data.tuik.gov.tr
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: spk-tr
+  name: Capital Markets Board of Türkiye (SPK)
+  site: https://spk.gov.tr
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: hmb-tr
+  name: Türkiye Ministry of Treasury and Finance
+  site: https://www.hmb.gov.tr
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: yetkin-report
+  name: YetkinReport
+  site: https://yetkinreport.com
+  type: rss
+  feed_url: https://yetkinreport.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+  note: independent analysis
+- id: agos
+  name: Agos
+  site: https://www.agos.com.tr
+  type: rss
+  feed_url: https://www.agos.com.tr/tr/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Armenian community weekly
+- id: teyit
+  name: Teyit
+  site: https://teyit.org
+  type: rss
+  feed_url: https://teyit.org/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: independent fact-checker
+- id: anadolu-ekonomi
+  name: Anadolu Ajansı - Ekonomi
+  site: https://www.aa.com.tr/tr/ekonomi
+  type: rss
+  feed_url: https://www.aa.com.tr/tr/rss/default?cat=ekonomi
+  status: ok
+  tier: 2
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: state news agency
+- id: anadolu-bilim
+  name: Anadolu Ajansı - Bilim Teknoloji
+  site: https://www.aa.com.tr/tr/bilim-teknoloji
+  type: rss
+  feed_url: https://www.aa.com.tr/tr/rss/default?cat=bilim-teknoloji
+  status: ok
+  tier: 3
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - science
+  - global-tech-ai
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: state news agency
+- id: anadolu-kultur
+  name: Anadolu Ajansı - Kültür
+  site: https://www.aa.com.tr/tr/kultur
+  type: rss
+  feed_url: https://www.aa.com.tr/tr/rss/default?cat=kultur
+  status: ok
+  tier: 3
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - culture
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: state news agency
+- id: edebiyat-haber
+  name: Edebiyat Haber
+  site: https://www.edebiyathaber.net
+  type: rss
+  feed_url: https://www.edebiyathaber.net/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - culture
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: resmi-gazete
+  name: Resmî Gazete (Turkish official gazette)
+  site: https://www.resmigazete.gov.tr
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: mfa-tr
+  name: Türkiye Ministry of Foreign Affairs (English)
+  site: https://www.mfa.gov.tr
+  type: rss
+  feed_url: https://www.mfa.gov.tr/en.rss.mfa?ad9093da-8e71-4678-a1b6-05f297baadc4
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: TR
+  route:
+  - mea-geopolitics
+  spectrum: official
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: tubitak
+  name: TÜBİTAK
+  site: https://tubitak.gov.tr
+  type: rss
+  feed_url: https://tubitak.gov.tr/tr/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: tr
+  country: TR
+  route:
+  - science
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: bbc-turkce
+  name: BBC News Türkçe
+  site: https://www.bbc.com/turkce
+  type: rss
+  feed_url: https://feeds.bbci.co.uk/turkce/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: tr
+  country: GB
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: public broadcaster (UK)
+- id: dw-turkce
+  name: DW Türkçe
+  site: https://www.dw.com/tr
+  type: rss
+  feed_url: https://rss.dw.com/rdf/rss-tur-all
+  status: ok
+  tier: 2
+  paywall: false
+  lang: tr
+  country: DE
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: public broadcaster (Germany)

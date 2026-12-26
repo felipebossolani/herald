@@ -28,6 +28,15 @@ As fontes ficam em `sources/*.yaml`, agrupadas por região e tema. O catálogo i
   Egito, da África do Sul, da Nigéria e do Quênia, imprensa de fintech e de startups e o Banco
   Central do Quênia (`sources/mea.yaml`; veículos com paywall, como Haaretz e Al-Monitor, entram só
   com manchete e lide);
+- a mesma região nos próprios idiomas, direcionada aos perfis `mea-*` e aos temas: Turquia
+  (`sources/turkey.yaml`); Israel em hebraico, os territórios palestinos, Jordânia, Líbano e as
+  emissoras pan-árabes (`sources/middle-east.yaml`); Arábia Saudita, Emirados e Catar
+  (`sources/gulf.yaml`); Egito, Marrocos, Tunísia e Argélia em árabe e francês
+  (`sources/north-africa.yaml`); Senegal, Costa do Marfim, Camarões, RD Congo, Etiópia, Gana,
+  Tanzânia, Angola e Moçambique em francês, amárico, inglês, suaíli e português, com o banco
+  central regional e reguladores (`sources/africa.yaml`). A mídia estatal leva
+  `spectrum: official`, e a `note` diz quem é dono ou financia um veículo próximo de um governo ou
+  de um partido. Os grandes veículos que recusam acesso automatizado aparecem como `blocked`;
 - Bálcãs Ocidentais, Grécia e Chipre: imprensa nacional em grego, sérvio, bósnio, macedônio e
   albanês, veículos em inglês, imprensa de negócios e os feeds oficiais que existem (banco central,
   instituto de estatística, governo) de Sérvia, Bósnia e Herzegovina, Montenegro, Macedônia do

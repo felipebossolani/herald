@@ -1,0 +1,1913 @@
+- id: financial-afrik
+  name: Financial Afrik
+  site: https://www.financialafrik.com
+  type: rss
+  feed_url: https://www.financialafrik.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: SN
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: apa-news-fr
+  name: APAnews
+  site: https://fr.apanews.net
+  type: rss
+  feed_url: https://fr.apanews.net/feed/
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: fr
+  country: SN
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  note: HTTP 403
+- id: social-net-link
+  name: Socialnetlink
+  site: https://www.socialnetlink.org
+  type: rss
+  feed_url: https://www.socialnetlink.org/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: SN
+  route:
+  - mea-fintech
+  - startups-vc
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: bceao
+  name: BCEAO (Central Bank of West African States)
+  site: https://www.bceao.int
+  type: rss
+  feed_url: https://www.bceao.int/fr/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: fr
+  country: SN
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: seneweb
+  name: Seneweb
+  site: https://www.seneweb.com
+  type: rss
+  feed_url: https://www.seneweb.com/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: SN
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: dakaractu
+  name: Dakaractu
+  site: https://www.dakaractu.com
+  type: rss
+  feed_url: https://www.dakaractu.com/xml/syndication.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: SN
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: le-soleil-sn
+  name: Le Soleil
+  site: https://lesoleil.sn
+  type: rss
+  feed_url: https://lesoleil.sn/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: SN
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: state-owned
+- id: aps-sn
+  name: APS (Agence de Presse Sénégalaise)
+  site: https://aps.sn
+  type: rss
+  feed_url: https://aps.sn/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: SN
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: state news agency
+- id: pressafrik
+  name: PressAfrik
+  site: https://www.pressafrik.com
+  type: rss
+  feed_url: https://www.pressafrik.com/xml/syndication.rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: SN
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: independent
+- id: enquete-plus
+  name: EnQuête+
+  site: https://www.enqueteplus.com
+  type: rss
+  feed_url: https://www.enqueteplus.com/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: SN
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: lejecos
+  name: Le Journal de l'Economie Sénégalaise
+  site: https://www.lejecos.com
+  type: rss
+  feed_url: https://www.lejecos.com/xml/syndication.rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: SN
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: osiris-sn
+  name: Osiris
+  site: https://www.osiris.sn
+  type: rss
+  feed_url: https://www.osiris.sn/spip.php?page=backend
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: SN
+  route:
+  - mea-fintech
+  - global-tech-ai
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: ansd-sn
+  name: ANSD (Senegal statistics)
+  site: https://www.ansd.sn
+  type: rss
+  status: dead
+  tier: 2
+  paywall: false
+  lang: fr
+  country: SN
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  note: 'site unreachable: ConnectError'
+- id: ouestaf
+  name: Ouestaf News
+  site: https://www.ouestaf.com
+  type: rss
+  feed_url: https://www.ouestaf.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: SN
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-23'
+  note: independent
+- id: fratmat
+  name: Fraternité Matin
+  site: https://www.fratmat.info
+  type: rss
+  feed_url: https://www.fratmat.info/rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: fr
+  country: CI
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  note: robots.txt disallows this URL; state-owned
+- id: aip-ci
+  name: AIP (Agence Ivoirienne de Presse)
+  site: https://www.aip.ci
+  type: rss
+  feed_url: https://www.aip.ci/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: CI
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: state news agency
+- id: connection-ivoirienne
+  name: Connectionivoirienne
+  site: https://connectionivoirienne.net
+  type: rss
+  feed_url: https://connectionivoirienne.net/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: CI
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: linfodrome
+  name: Linfodrome
+  site: https://www.linfodrome.com
+  type: rss
+  feed_url: https://www.linfodrome.com/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: CI
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: intelligent-abidjan
+  name: L'Intelligent d'Abidjan
+  site: https://lintelligentdabidjan.info
+  type: rss
+  feed_url: https://lintelligentdabidjan.info/news/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: CI
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: 7info-ci
+  name: 7info
+  site: https://www.7info.ci
+  type: rss
+  feed_url: https://7info.ci/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: CI
+  route:
+  - mea-geopolitics
+  spectrum: center-right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: rti-info
+  name: RTI Info
+  site: https://www.rti.info
+  type: rss
+  feed_url: https://www.rti.info/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: CI
+  route:
+  - mea-geopolitics
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: state broadcaster
+- id: agence-ecofin
+  name: Agence Ecofin
+  site: https://www.agenceecofin.com
+  type: rss
+  feed_url: https://www.agenceecofin.com/component/obrss/agence-ecofin-full
+  status: ok
+  tier: 1
+  paywall: false
+  lang: fr
+  country: CM
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: beac
+  name: BEAC (Bank of Central African States)
+  site: https://www.beac.int
+  type: rss
+  status: dead
+  tier: 1
+  paywall: false
+  lang: fr
+  country: CM
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  note: 'site unreachable: ConnectError'
+- id: digital-business-africa
+  name: Digital Business Africa
+  site: https://www.digitalbusiness.africa
+  type: rss
+  feed_url: https://www.digitalbusiness.africa/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: CM
+  route:
+  - mea-fintech
+  - global-tech-ai
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: cameroon-tribune
+  name: Cameroon Tribune
+  site: https://www.cameroon-tribune.cm
+  type: rss
+  feed_url: https://www.cameroon-tribune.cm/rss
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: fr
+  country: CM
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  note: HTTP 403; state-owned
+- id: journal-du-cameroun
+  name: Journal du Cameroun
+  site: https://www.journalducameroun.com
+  type: rss
+  feed_url: https://www.journalducameroun.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: CM
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-23'
+- id: investir-au-cameroun
+  name: Investir au Cameroun
+  site: https://www.investiraucameroun.com
+  type: rss
+  feed_url: https://www.investiraucameroun.com/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: CM
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-22'
+- id: ecomatin
+  name: EcoMatin
+  site: https://ecomatin.net
+  type: rss
+  feed_url: https://ecomatin.net/feed.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: CM
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: mimi-mefo
+  name: Mimi Mefo Info
+  site: https://mimimefoinfos.com
+  type: rss
+  feed_url: https://mimimefoinfos.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: CM
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: independent, English-speaking regions
+- id: cameroon-news-agency
+  name: Cameroon News Agency
+  site: https://cameroonnewsagency.com
+  type: rss
+  feed_url: https://cameroonnewsagency.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: CM
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: ins-cm
+  name: INS (Cameroon statistics)
+  site: https://ins-cameroun.cm
+  type: rss
+  feed_url: https://ins-cameroun.cm/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: CM
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-22'
+- id: minfi-cm
+  name: Cameroon Ministry of Finance
+  site: https://minfi.gov.cm
+  type: rss
+  feed_url: https://minfi.gov.cm/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: CM
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-14'
+- id: radio-okapi
+  name: Radio Okapi
+  site: https://www.radiookapi.net
+  type: rss
+  feed_url: https://www.radiookapi.net/feed
+  status: ok
+  tier: 1
+  paywall: false
+  lang: fr
+  country: CD
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: UN-backed radio
+- id: actualite-cd
+  name: Actualite.cd
+  site: https://actualite.cd
+  type: rss
+  feed_url: https://actualite.cd/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: fr
+  country: CD
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: independent
+- id: acp-cd
+  name: ACP (Agence Congolaise de Presse)
+  site: https://acp.cd
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: fr
+  country: CD
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found; state news agency
+- id: politico-cd
+  name: Politico.cd
+  site: https://www.politico.cd
+  type: rss
+  feed_url: https://www.politico.cd/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: CD
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: desk-eco
+  name: DeskEco
+  site: https://deskeco.com
+  type: rss
+  feed_url: https://deskeco.com/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: CD
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: le-potentiel
+  name: Le Potentiel
+  site: https://lepotentiel.cd
+  type: rss
+  feed_url: https://lepotentiel.cd/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: CD
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: habari-rdc
+  name: Habari RDC
+  site: https://habarirdc.net
+  type: rss
+  feed_url: https://habarirdc.net/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: CD
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: environews-rdc
+  name: Environews RDC
+  site: https://www.environews-rdc.org
+  type: rss
+  feed_url: https://www.environews-rdc.net/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: CD
+  route:
+  - climate-energy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-23'
+- id: bcc-cd
+  name: Banque Centrale du Congo
+  site: https://www.bcc.cd
+  type: rss
+  feed_url: https://www.bcc.cd/feed.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: CD
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-21'
+- id: mines-cd
+  name: Mines.cd
+  site: https://mines.cd
+  type: rss
+  feed_url: https://mines.cd/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: CD
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: addis-fortune
+  name: Addis Fortune
+  site: https://addisfortune.news
+  type: rss
+  feed_url: https://addisfortune.news/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: ET
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-20'
+- id: capital-ethiopia
+  name: Capital Ethiopia
+  site: https://capitalethiopia.com
+  type: rss
+  feed_url: https://capitalethiopia.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: ET
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: ena-et
+  name: Ethiopian News Agency (ENA)
+  site: https://www.ena.et
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: ET
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found; state news agency
+- id: fana-et
+  name: Fana Media (Amharic)
+  site: https://www.fanamc.com
+  type: rss
+  feed_url: https://www.fanamc.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: am
+  country: ET
+  route: mea-geopolitics
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+  note: state-affiliated broadcaster
+- id: ethiopia-insight
+  name: Ethiopia Insight
+  site: https://www.ethiopia-insight.com
+  type: rss
+  feed_url: https://www.ethiopia-insight.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: ET
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-23'
+  note: independent analysis
+- id: shega
+  name: Shega
+  site: https://shega.co
+  type: rss
+  feed_url: https://shega.co/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: ET
+  route:
+  - mea-fintech
+  - startups-vc
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-22'
+- id: wazema
+  name: Wazema Radio
+  site: https://wazemaradio.com
+  type: rss
+  feed_url: https://wazemaradio.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: am
+  country: ET
+  route: mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: exile outlet
+- id: ethiopian-business-review
+  name: Ethiopian Business Review
+  site: https://ethiopianbusinessreview.net
+  type: rss
+  feed_url: https://ethiopianbusinessreview.net/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: ET
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: nbe-et
+  name: National Bank of Ethiopia
+  site: https://nbe.gov.et
+  type: rss
+  status: dead
+  tier: 1
+  paywall: false
+  lang: en
+  country: ET
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  note: 'site unreachable: ConnectError'
+- id: ess-et
+  name: Ethiopian Statistical Service
+  site: https://ess.gov.et
+  type: rss
+  feed_url: https://ess.gov.et/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: ET
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-17'
+- id: ecma-et
+  name: Ethiopian Capital Market Authority
+  site: https://ecma.gov.et
+  type: rss
+  feed_url: https://ecma.gov.et/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: ET
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-07'
+- id: fana-en
+  name: Fana Media (English)
+  site: https://www.fanamc.com/english/
+  type: rss
+  feed_url: https://www.fanamc.com/english/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: ET
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: state-affiliated broadcaster
+- id: ethiopia-observer
+  name: Ethiopia Observer
+  site: https://www.ethiopiaobserver.com
+  type: rss
+  feed_url: https://www.ethiopiaobserver.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: ET
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: africa-cdc
+  name: Africa CDC
+  site: https://africacdc.org
+  type: rss
+  feed_url: https://africacdc.org/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: ET
+  route:
+  - health
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-23'
+- id: graphic-gh
+  name: Graphic Online
+  site: https://www.graphic.com.gh
+  type: rss
+  feed_url: https://www.graphic.com.gh/news.feed?type=rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: GH
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: state-owned
+- id: myjoyonline
+  name: MyJoyOnline
+  site: https://www.myjoyonline.com
+  type: rss
+  feed_url: https://www.myjoyonline.com/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: GH
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Multimedia Group
+- id: gna-gh
+  name: Ghana News Agency
+  site: https://gna.org.gh
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: en
+  country: GH
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found; state news agency
+- id: daily-guide-gh
+  name: Daily Guide
+  site: https://dailyguidenetwork.com
+  type: rss
+  feed_url: https://dailyguidenetwork.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: GH
+  route:
+  - mea-geopolitics
+  spectrum: center-right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+  note: close to the NPP
+- id: the-chronicle-gh
+  name: The Chronicle (Ghana)
+  site: https://thechronicle.com.gh
+  type: rss
+  feed_url: https://thechronicle.com.gh/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: GH
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: gss-gh
+  name: Ghana Statistical Service
+  site: https://statsghana.gov.gh
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: en
+  country: GH
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: sec-gh
+  name: Securities and Exchange Commission (Ghana)
+  site: https://sec.gov.gh
+  type: rss
+  feed_url: https://sec.gov.gh/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GH
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-18'
+- id: norvan-reports
+  name: NorvanReports
+  site: https://norvanreports.com
+  type: rss
+  feed_url: https://norvanreports.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: GH
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: ghana-report
+  name: The Ghana Report
+  site: https://www.theghanareport.com
+  type: rss
+  feed_url: https://www.theghanareport.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GH
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: gbc-gh
+  name: GBC Ghana Online
+  site: https://www.gbcghanaonline.com
+  type: rss
+  feed_url: https://www.gbcghanaonline.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: GH
+  route:
+  - mea-geopolitics
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: state broadcaster
+- id: bank-of-ghana
+  name: Bank of Ghana
+  site: https://www.bog.gov.gh/news/
+  type: rss
+  feed_url: https://www.bog.gov.gh/news/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: GH
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-23'
+- id: presidency-gh
+  name: Presidency of Ghana
+  site: https://presidency.gov.gh
+  type: rss
+  feed_url: https://presidency.gov.gh/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: GH
+  route:
+  - mea-geopolitics
+  spectrum: official
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-21'
+- id: mwananchi
+  name: Mwananchi
+  site: https://www.mwananchi.co.tz
+  type: rss
+  feed_url: https://www.mwananchi.co.tz/service/rss/mw/1597356/feed.rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: sw
+  country: TZ
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  note: robots.txt disallows this URL; Nation Media Group
+- id: daily-news-tz
+  name: Daily News (Tanzania)
+  site: https://dailynews.co.tz
+  type: rss
+  feed_url: https://dailynews.co.tz/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: TZ
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: state-owned
+- id: habari-leo
+  name: HabariLeo
+  site: https://habarileo.co.tz
+  type: rss
+  feed_url: https://habarileo.co.tz/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: sw
+  country: TZ
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: state-owned
+- id: the-citizen-tz
+  name: The Citizen (Tanzania)
+  site: https://www.thecitizen.co.tz
+  type: rss
+  feed_url: https://www.thecitizen.co.tz/tanzania/rss.xml
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: en
+  country: TZ
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  note: robots.txt disallows this URL; Nation Media Group
+- id: the-chanzo
+  name: The Chanzo
+  site: https://thechanzo.com
+  type: rss
+  feed_url: https://thechanzo.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: TZ
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+  note: independent
+- id: tanzania-invest
+  name: TanzaniaInvest
+  site: https://www.tanzaniainvest.com
+  type: rss
+  feed_url: https://www.tanzaniainvest.com/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: TZ
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: nukta-tz
+  name: Nukta
+  site: https://www.nukta.co.tz
+  type: rss
+  feed_url: https://www.nukta.co.tz/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: sw
+  country: TZ
+  route:
+  - mea-economy
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-22'
+- id: bot-tz
+  name: Bank of Tanzania
+  site: https://www.bot.go.tz
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: en
+  country: TZ
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: nbs-tz
+  name: National Bureau of Statistics (Tanzania)
+  site: https://www.nbs.go.tz
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: en
+  country: TZ
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: jamhuri-media
+  name: Jamhuri
+  site: https://www.jamhurimedia.co.tz
+  type: rss
+  feed_url: https://www.jamhurimedia.co.tz/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: sw
+  country: TZ
+  route: mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: privately owned
+- id: gazetini
+  name: Gazetini
+  site: https://gazetini.co.tz
+  type: rss
+  feed_url: https://gazetini.co.tz/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: sw
+  country: TZ
+  route: mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: sauti-kubwa
+  name: Sauti Kubwa
+  site: https://sautikubwa.org
+  type: rss
+  feed_url: https://sautikubwa.org/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: TZ
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-23'
+  note: critical of the government
+- id: jornal-de-angola
+  name: Jornal de Angola
+  site: https://www.jornaldeangola.ao
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: pt-AO
+  country: AO
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found; state-owned
+- id: angop
+  name: ANGOP
+  site: https://www.angop.ao
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: pt-AO
+  country: AO
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  note: site HTTP 503; state news agency
+- id: expansao
+  name: Expansão
+  site: https://expansao.co.ao
+  type: rss
+  feed_url: https://expansao.co.ao/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-AO
+  country: AO
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: o-pais-ao
+  name: O País (Angola)
+  site: https://opais.ao
+  type: rss
+  feed_url: https://opais.ao/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-AO
+  country: AO
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: maka-angola
+  name: Maka Angola
+  site: https://www.makaangola.org
+  type: rss
+  feed_url: https://www.makaangola.org/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-AO
+  country: AO
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-23'
+  note: anti-corruption, Rafael Marques
+- id: correio-da-kianda
+  name: Correio da Kianda
+  site: https://correiokianda.info
+  type: rss
+  feed_url: https://correiokianda.info/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-AO
+  country: AO
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: menos-fios
+  name: Menos Fios
+  site: https://www.menosfios.com
+  type: rss
+  feed_url: https://www.menosfios.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-AO
+  country: AO
+  route:
+  - mea-fintech
+  - global-tech-ai
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-23'
+- id: forbes-africa-lusofona
+  name: Forbes África Lusófona
+  site: https://forbesafricalusofona.com
+  type: rss
+  feed_url: https://forbesafricalusofona.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-AO
+  country: AO
+  route:
+  - mea-economy
+  - mea-fintech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: bna-ao
+  name: Banco Nacional de Angola
+  site: https://www.bna.ao
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: pt-AO
+  country: AO
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: ine-ao
+  name: INE Angola
+  site: https://www.ine.gov.ao
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: pt-AO
+  country: AO
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: cmc-ao
+  name: CMC (Angolan market regulator)
+  site: https://www.cmc.ao
+  type: rss
+  feed_url: https://www.cmc.ao/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-AO
+  country: AO
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: folha-8
+  name: Folha 8
+  site: https://jornalf8.net
+  type: rss
+  feed_url: https://jornalf8.net/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-AO
+  country: AO
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+  note: critical of the government
+- id: mercado-ao
+  name: Mercado
+  site: https://mercado.co.ao
+  type: rss
+  feed_url: https://mercado.co.ao/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-AO
+  country: AO
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: rna-ao
+  name: Rádio Nacional de Angola
+  site: https://rna.ao
+  type: rss
+  feed_url: https://rna.ao/rna.ao/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-AO
+  country: AO
+  route:
+  - mea-geopolitics
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: state broadcaster
+- id: petroangola
+  name: PetroAngola
+  site: https://petroangola.com
+  type: rss
+  feed_url: https://petroangola.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-AO
+  country: AO
+  route:
+  - mea-economy
+  - climate-energy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: o-pais-mz
+  name: O País (Mozambique)
+  site: https://opais.co.mz
+  type: rss
+  feed_url: https://opais.co.mz/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-MZ
+  country: MZ
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: privately owned
+- id: noticias-mz
+  name: Jornal Notícias
+  site: https://www.jornalnoticias.co.mz
+  type: rss
+  feed_url: https://www.jornalnoticias.co.mz/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-MZ
+  country: MZ
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: state-controlled
+- id: carta-mz
+  name: Carta de Moçambique
+  site: https://cartamz.com
+  type: rss
+  feed_url: https://cartamz.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-MZ
+  country: MZ
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: independent
+- id: club-of-mozambique
+  name: Club of Mozambique
+  site: https://clubofmozambique.com
+  type: rss
+  feed_url: https://clubofmozambique.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: MZ
+  route:
+  - mea-economy
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-23'
+- id: aim-mz
+  name: AIM (Agência de Informação de Moçambique)
+  site: https://aimnews.org
+  type: rss
+  feed_url: https://aimnews.org/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-MZ
+  country: MZ
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: state news agency
+- id: moz24h
+  name: Moz24Horas
+  site: https://moz24h.co.mz
+  type: rss
+  feed_url: https://moz24h.co.mz/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-MZ
+  country: MZ
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: independent
+- id: diario-economico-mz
+  name: Diário Económico (Mozambique)
+  site: https://www.diarioeconomico.co.mz
+  type: rss
+  feed_url: https://www.diarioeconomico.co.mz/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-MZ
+  country: MZ
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: evidencias-mz
+  name: Evidências
+  site: https://evidencias.co.mz
+  type: rss
+  feed_url: https://evidencias.co.mz/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-MZ
+  country: MZ
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: bancomoc
+  name: Banco de Moçambique
+  site: https://www.bancomoc.mz
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: pt-MZ
+  country: MZ
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: ine-mz
+  name: INE Moçambique
+  site: https://www.ine.gov.mz
+  type: rss
+  status: dead
+  tier: 2
+  paywall: false
+  lang: pt-MZ
+  country: MZ
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  note: 'site unreachable: ConnectError'
+- id: inp-mz
+  name: INP (Mozambique petroleum regulator)
+  site: https://inp.gov.mz
+  type: rss
+  feed_url: https://inp.gov.mz/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-MZ
+  country: MZ
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-03'
+- id: presidencia-mz
+  name: Presidency of Mozambique
+  site: https://www.presidencia.gov.mz
+  type: rss
+  feed_url: https://presidencia.gov.mz/?feed=rss2
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-MZ
+  country: MZ
+  route:
+  - mea-geopolitics
+  spectrum: official
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-21'
+- id: rfi-afrique
+  name: RFI - Afrique
+  site: https://www.rfi.fr/fr/afrique/
+  type: rss
+  feed_url: https://www.rfi.fr/fr/afrique/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: fr
+  country: FR
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: public broadcaster (France)
+- id: france24-afrique
+  name: France 24 - Afrique
+  site: https://www.france24.com/fr/afrique/
+  type: rss
+  feed_url: https://www.france24.com/fr/afrique/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: FR
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: public broadcaster (France)
+- id: jeune-afrique
+  name: Jeune Afrique
+  site: https://www.jeuneafrique.com
+  type: rss
+  feed_url: https://www.jeuneafrique.com/feed/
+  status: ok
+  tier: 1
+  paywall: true
+  lang: fr
+  country: FR
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: le-monde-afrique
+  name: Le Monde Afrique
+  site: https://www.lemonde.fr/afrique/
+  type: rss
+  feed_url: https://www.lemonde.fr/afrique/rss_full.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: fr
+  country: FR
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: bbc-afrique
+  name: BBC News Afrique
+  site: https://www.bbc.com/afrique
+  type: rss
+  feed_url: https://feeds.bbci.co.uk/afrique/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: GB
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: public broadcaster (UK)
+- id: bbc-amharic
+  name: BBC News Amharic
+  site: https://www.bbc.com/amharic
+  type: rss
+  feed_url: https://feeds.bbci.co.uk/amharic/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: am
+  country: GB
+  route: mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: public broadcaster (UK)
+- id: bbc-swahili
+  name: BBC News Swahili
+  site: https://www.bbc.com/swahili
+  type: rss
+  feed_url: https://feeds.bbci.co.uk/swahili/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: sw
+  country: GB
+  route: mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: public broadcaster (UK)
+- id: rfi-kiswahili
+  name: RFI Kiswahili
+  site: https://www.rfi.fr/sw/
+  type: rss
+  feed_url: https://www.rfi.fr/sw/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: sw
+  country: FR
+  route: mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: public broadcaster (France)
+- id: rfi-pt-africa
+  name: RFI Português - África
+  site: https://www.rfi.fr/pt/
+  type: rss
+  feed_url: https://www.rfi.fr/pt/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: pt-PT
+  country: FR
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: public broadcaster (France)
+- id: scidev-afrique
+  name: SciDev.Net Afrique
+  site: https://www.scidev.net/afrique-sub-saharienne/
+  type: rss
+  feed_url: https://www.scidev.net/afrique-sub-saharienne/afrique-sub-saharienne_rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: GB
+  route:
+  - science
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-21'
+- id: mongabay-fr
+  name: Mongabay Afrique
+  site: https://fr.mongabay.com
+  type: rss
+  feed_url: https://fr.mongabay.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: US
+  route:
+  - climate-energy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: brittle-paper
+  name: Brittle Paper
+  site: https://brittlepaper.com
+  type: rss
+  feed_url: https://brittlepaper.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - culture
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: conversation-africa
+  name: The Conversation Africa
+  site: https://theconversation.com/africa
+  type: rss
+  feed_url: https://theconversation.com/africa/articles.atom
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: ZA
+  route:
+  - science
+  - health
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: taifa-leo
+  name: Taifa Leo
+  site: https://taifaleo.nation.co.ke
+  type: rss
+  feed_url: https://taifaleo.nation.co.ke/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: sw
+  country: KE
+  route: mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Nation Media Group
+- id: who-afro
+  name: WHO Regional Office for Africa
+  site: https://www.afro.who.int
+  type: rss
+  feed_url: https://www.afro.who.int/rss/featured-news.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: CG
+  route:
+  - health
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: mongabay-africa
+  name: Mongabay Africa
+  site: https://news.mongabay.com
+  type: rss
+  feed_url: https://news.mongabay.com/feed/?post_type=post&location=africa
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - climate-energy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: igad
+  name: IGAD
+  site: https://igad.int
+  type: rss
+  feed_url: https://igad.int/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: DJ
+  route:
+  - mea-geopolitics
+  spectrum: official
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Horn of Africa bloc
+- id: ecowas
+  name: ECOWAS
+  site: https://www.ecowas.int
+  type: rss
+  feed_url: https://www.ecowas.int/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: NG
+  route:
+  - mea-geopolitics
+  spectrum: official
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+  note: West African bloc

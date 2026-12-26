@@ -1,0 +1,989 @@
+- id: al-ahram
+  name: Al-Ahram
+  site: https://gate.ahram.org.eg
+  type: rss
+  feed_url: https://gate.ahram.org.eg/rss/1.aspx
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: ar
+  country: EG
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  note: HTTP 403; state-owned
+- id: almasry-alyoum
+  name: Al-Masry Al-Youm
+  site: https://www.almasryalyoum.com
+  type: rss
+  feed_url: https://www.almasryalyoum.com/rss/rssfeed
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: ar
+  country: EG
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  note: HTTP 403; privately owned
+- id: al-shorouk
+  name: Al-Shorouk
+  site: https://www.shorouknews.com
+  type: rss
+  feed_url: https://www.shorouknews.com/egypt/rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: ar
+  country: EG
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: privately owned
+- id: mada-masr-ar
+  name: Mada Masr (Arabic)
+  site: https://www.madamasr.com
+  type: rss
+  feed_url: https://www.madamasr.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: EG
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: independent
+- id: al-borsa-news
+  name: Al Borsa
+  site: https://www.alborsaanews.com
+  type: rss
+  feed_url: https://www.alborsaanews.com/feed
+  status: ok
+  tier: 1
+  paywall: false
+  lang: ar
+  country: EG
+  route:
+  - mea-economy
+  - mea-fintech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: amwal-al-ghad
+  name: Amwal Al Ghad
+  site: https://amwalalghad.com
+  type: rss
+  feed_url: https://amwalalghad.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: EG
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: enterprise-eg
+  name: Enterprise
+  site: https://enterprise.news/egypt/en/
+  type: rss
+  feed_url: https://enterprise.press/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: EG
+  route:
+  - mea-economy
+  - mea-fintech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: daily-news-egypt
+  name: Daily News Egypt
+  site: https://www.dailynewsegypt.com
+  type: rss
+  feed_url: https://www.dailynewsegypt.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: EG
+  route:
+  - mea-economy
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-23'
+- id: cairo24
+  name: Cairo 24
+  site: https://www.cairo24.com
+  type: rss
+  feed_url: https://www.cairo24.com/rss.aspx
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: EG
+  route:
+  - mea-geopolitics
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: zawia3
+  name: Zawia3
+  site: https://zawia3.com
+  type: rss
+  feed_url: https://zawia3.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: EG
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: independent
+- id: fra-eg
+  name: Egypt Financial Regulatory Authority
+  site: https://fra.gov.eg
+  type: rss
+  feed_url: https://fra.gov.eg/feed/
+  status: dead
+  tier: 2
+  paywall: false
+  lang: ar
+  country: EG
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-10-07'
+  note: 'stale feed: newest item 2026-10-07'
+- id: capmas
+  name: CAPMAS (Egypt statistics agency)
+  site: https://www.capmas.gov.eg
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: ar
+  country: EG
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: entarabi
+  name: Entarabi
+  site: https://entarabi.com
+  type: rss
+  feed_url: https://entarabi.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: EG
+  route:
+  - mea-fintech
+  - startups-vc
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: al-bawaba-news
+  name: Al-Bawaba News
+  site: https://www.albawabhnews.com
+  type: rss
+  feed_url: https://www.albawabhnews.com/rss.aspx
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: EG
+  route:
+  - mea-geopolitics
+  spectrum: right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: pro-government
+- id: al-shorouk-economy
+  name: Al-Shorouk - Economy
+  site: https://www.shorouknews.com/economy
+  type: rss
+  feed_url: https://www.shorouknews.com/economy/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: EG
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: eipr
+  name: EIPR (Egyptian Initiative for Personal Rights)
+  site: https://eipr.org
+  type: rss
+  feed_url: https://eipr.org/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: EG
+  route:
+  - mea-geopolitics
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-23'
+  note: human-rights NGO
+- id: followict
+  name: FollowICT
+  site: https://followict.news
+  type: rss
+  feed_url: https://followict.news/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: EG
+  route:
+  - mea-fintech
+  - startups-vc
+  - global-tech-ai
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: egyptian-streets
+  name: Egyptian Streets
+  site: https://egyptianstreets.com
+  type: rss
+  feed_url: https://egyptianstreets.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: EG
+  route:
+  - culture
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: independent
+- id: hespress-ar
+  name: Hespress (Arabic)
+  site: https://www.hespress.com
+  type: rss
+  feed_url: https://www.hespress.com/feed
+  status: ok
+  tier: 1
+  paywall: false
+  lang: ar
+  country: MA
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: privately owned
+- id: hespress-fr
+  name: Hespress (French)
+  site: https://fr.hespress.com
+  type: rss
+  feed_url: https://fr.hespress.com/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: MA
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: privately owned
+- id: le360
+  name: Le360
+  site: https://fr.le360.ma
+  type: rss
+  feed_url: https://fr.le360.ma/arc/outboundfeeds/rss/?outputType=xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: MA
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center-right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: close to the palace
+- id: medias24
+  name: Médias24
+  site: https://medias24.com
+  type: rss
+  feed_url: https://medias24.com/feed/
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: fr
+  country: MA
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  note: HTTP 403
+- id: la-vie-eco
+  name: La Vie éco
+  site: https://www.lavieeco.com
+  type: rss
+  feed_url: https://www.lavieeco.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: MA
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: map-ma
+  name: MAP (Maghreb Arabe Presse)
+  site: https://www.mapnews.ma
+  type: rss
+  feed_url: https://www.mapnews.ma/fr/rss.xml
+  status: blocked
+  tier: 2
+  paywall: false
+  lang: fr
+  country: MA
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  note: HTTP 403; state news agency
+- id: telquel
+  name: TelQuel
+  site: https://telquel.ma
+  type: rss
+  feed_url: https://telquel.ma/feed
+  status: ok
+  tier: 2
+  paywall: true
+  lang: fr
+  country: MA
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: independent weekly
+- id: lakome
+  name: Lakome2
+  site: https://lakome2.com
+  type: rss
+  feed_url: https://lakome2.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: MA
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: independent, critical of the government
+- id: finances-news
+  name: Finances News Hebdo
+  site: https://fnh.ma
+  type: rss
+  feed_url: https://fnh.ma/feed.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: MA
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: liberation-ma
+  name: Libération (Morocco)
+  site: https://www.libe.ma
+  type: rss
+  feed_url: https://libe.ma/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: MA
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: party daily of the USFP
+- id: bkam
+  name: Bank Al-Maghrib
+  site: https://www.bkam.ma
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: fr
+  country: MA
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: hcp-ma
+  name: Haut-Commissariat au Plan (Morocco statistics)
+  site: https://www.hcp.ma
+  type: rss
+  feed_url: https://www.hcp.ma/xml/syndication.rss
+  status: ok
+  tier: 1
+  paywall: false
+  lang: fr
+  country: MA
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: ammc-ma
+  name: AMMC (Moroccan market regulator)
+  site: https://www.ammc.ma
+  type: rss
+  status: dead
+  tier: 2
+  paywall: false
+  lang: fr
+  country: MA
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  note: 'site unreachable: ConnectTimeout'
+- id: maroc-ma
+  name: Royaume du Maroc (government portal)
+  site: https://www.maroc.ma
+  type: rss
+  feed_url: https://www.maroc.ma/fr/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: MA
+  route:
+  - mea-geopolitics
+  spectrum: official
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: snrt-news
+  name: SNRTnews
+  site: https://snrtnews.com
+  type: rss
+  feed_url: https://snrtnews.com/rss/fr.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: MA
+  route:
+  - mea-geopolitics
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: state broadcaster
+- id: leseco-ma
+  name: Les Inspirations ÉCO
+  site: https://leseco.ma
+  type: rss
+  feed_url: https://leseco.ma/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: MA
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: enass-ma
+  name: Enass
+  site: https://enass.ma
+  type: rss
+  feed_url: https://enass.ma/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: MA
+  route:
+  - mea-geopolitics
+  spectrum: left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: independent
+- id: diptyk
+  name: Diptyk
+  site: https://www.diptykmag.com
+  type: rss
+  feed_url: https://www.diptykmag.com/feed
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: MA
+  route:
+  - culture
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: acaps-ma
+  name: ACAPS (Moroccan insurance regulator)
+  site: https://www.acaps.ma
+  type: rss
+  feed_url: https://www.acaps.ma/fr/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: MA
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-22'
+- id: mosaique-fm-ar
+  name: Mosaïque FM (Arabic)
+  site: https://www.mosaiquefm.net/ar
+  type: rss
+  feed_url: https://www.mosaiquefm.net/ar/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: TN
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: privately owned
+- id: tap-tn
+  name: TAP (Tunis Afrique Presse)
+  site: https://www.tap.info.tn
+  type: rss
+  status: dead
+  tier: 2
+  paywall: false
+  lang: fr
+  country: TN
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  note: 'site unreachable: ConnectError; state news agency'
+- id: la-presse-tn
+  name: La Presse de Tunisie
+  site: https://lapresse.tn
+  type: rss
+  feed_url: https://lapresse.tn/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: TN
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: state-owned
+- id: business-news-tn
+  name: Business News (Tunisia)
+  site: https://www.businessnews.com.tn
+  type: rss
+  feed_url: https://www.businessnews.com.tn/feed
+  status: ok
+  tier: 1
+  paywall: false
+  lang: fr
+  country: TN
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: privately owned
+- id: kapitalis
+  name: Kapitalis
+  site: https://kapitalis.com/tunisie/
+  type: rss
+  feed_url: https://kapitalis.com/tunisie/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: TN
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: independent
+- id: economiste-maghrebin
+  name: L'Economiste Maghrébin
+  site: https://www.leconomistemaghrebin.com
+  type: rss
+  feed_url: https://www.leconomistemaghrebin.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: TN
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: nawaat
+  name: Nawaat
+  site: https://nawaat.org
+  type: rss
+  feed_url: https://nawaat.org/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: TN
+  route:
+  - mea-geopolitics
+  spectrum: left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: independent
+- id: african-manager
+  name: African Manager
+  site: https://africanmanager.com
+  type: rss
+  feed_url: https://africanmanager.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: TN
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: al-chourouk
+  name: Al Chourouk
+  site: https://www.alchourouk.com
+  type: rss
+  feed_url: https://www.alchourouk.com/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: TN
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: privately owned
+- id: realites-tn
+  name: Réalités
+  site: https://realites.com.tn
+  type: rss
+  feed_url: https://realites.com.tn/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: TN
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: thd-tn
+  name: THD.tn
+  site: https://thd.tn
+  type: rss
+  feed_url: https://thd.tn/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: TN
+  route:
+  - mea-fintech
+  - startups-vc
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-23'
+- id: bct-tn
+  name: Banque Centrale de Tunisie
+  site: https://www.bct.gov.tn
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: fr
+  country: TN
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: ins-tn
+  name: INS (Tunisia statistics)
+  site: https://www.ins.tn
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: fr
+  country: TN
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: cmf-tn
+  name: CMF (Tunisian market regulator)
+  site: https://www.cmf.tn
+  type: rss
+  feed_url: https://www.cmf.tn/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: TN
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: el-watan-dz
+  name: El Watan (Algeria)
+  site: https://elwatan-dz.com
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: fr
+  country: DZ
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found; privately owned
+- id: tsa-dz
+  name: TSA (Tout sur l'Algérie)
+  site: https://www.tsa-algerie.com
+  type: rss
+  feed_url: https://www.tsa-algerie.com/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: fr
+  country: DZ
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: privately owned
+- id: el-khabar
+  name: El Khabar
+  site: https://www.elkhabar.com
+  type: rss
+  feed_url: https://www.elkhabar.com/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: DZ
+  route:
+  - mea-geopolitics
+  spectrum: center
+  options:
+    timezone: Africa/Algiers
+    date_format: '%H:%M | %d-%m-%Y'
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: privately owned
+- id: echorouk
+  name: Echorouk
+  site: https://www.echoroukonline.com
+  type: rss
+  feed_url: https://www.echoroukonline.com/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: DZ
+  route:
+  - mea-geopolitics
+  spectrum: right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: privately owned, conservative
+- id: ennahar-dz
+  name: Ennahar
+  site: https://www.ennaharonline.com
+  type: rss
+  feed_url: https://www.ennaharonline.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: DZ
+  route:
+  - mea-geopolitics
+  spectrum: right
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: pro-government
+- id: aps-dz
+  name: APS (Algérie Presse Service)
+  site: https://www.aps.dz
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: fr
+  country: DZ
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found; state news agency
+- id: algerie-eco
+  name: Algérie Eco
+  site: https://www.algerie-eco.com
+  type: rss
+  feed_url: https://www.algerie-eco.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: DZ
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: maghreb-emergent
+  name: Maghreb Émergent
+  site: https://maghrebemergent.news
+  type: rss
+  feed_url: https://maghrebemergent.news/fr/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: DZ
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: independent
+- id: twala
+  name: Twala
+  site: https://twala.info
+  type: rss
+  feed_url: https://twala.info/fr/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: fr
+  country: DZ
+  route:
+  - mea-geopolitics
+  spectrum: center-left
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: independent
+- id: awras
+  name: Awras
+  site: https://awras.com
+  type: rss
+  feed_url: https://awras.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: DZ
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: bank-of-algeria
+  name: Bank of Algeria
+  site: https://www.bank-of-algeria.dz
+  type: rss
+  status: dead
+  tier: 1
+  paywall: false
+  lang: fr
+  country: DZ
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  note: 'site unreachable: ConnectError'
+- id: ons-dz
+  name: ONS (Algeria statistics)
+  site: https://www.ons.dz
+  type: rss
+  status: dead
+  tier: 2
+  paywall: false
+  lang: fr
+  country: DZ
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  note: 'site unreachable: ConnectError'
+- id: cosob-dz
+  name: COSOB (Algerian market regulator)
+  site: https://cosob.dz
+  type: rss
+  feed_url: https://cosob.dz/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: fr
+  country: DZ
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-09'

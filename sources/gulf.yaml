@@ -1,0 +1,577 @@
+- id: aawsat-ar
+  name: Asharq Al-Awsat
+  site: https://aawsat.com
+  type: rss
+  feed_url: https://aawsat.com/feed
+  status: ok
+  tier: 1
+  paywall: false
+  lang: ar
+  country: SA
+  route:
+  - mea-geopolitics
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: published by SRMG, a group close to the Saudi state
+- id: aawsat-ar-economy
+  name: Asharq Al-Awsat - Economy
+  site: https://aawsat.com/الاقتصاد
+  type: rss
+  feed_url: https://aawsat.com/feed/economy
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: SA
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: published by SRMG, a group close to the Saudi state
+- id: al-arabiya
+  name: Al Arabiya
+  site: https://www.alarabiya.net
+  type: rss
+  feed_url: https://www.alarabiya.net/feed/rss2/ar.xml
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: ar
+  country: SA
+  route:
+  - mea-geopolitics
+  spectrum: official
+  checked_at: '2026-12-26'
+  note: HTTP 403; Saudi-owned broadcaster (MBC Group)
+- id: asharq-news
+  name: Asharq News
+  site: https://asharq.com
+  type: rss
+  feed_url: https://asharq.com/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: SA
+  route:
+  - mea-geopolitics
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: published by SRMG, a group close to the Saudi state
+- id: asharq-business
+  name: Asharq Business
+  site: https://asharqbusiness.com
+  type: rss
+  feed_url: https://asharqbusiness.com/rss
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: ar
+  country: SA
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  note: HTTP 403; published by SRMG, with Bloomberg
+- id: okaz
+  name: Okaz
+  site: https://www.okaz.com.sa
+  type: rss
+  feed_url: https://www.okaz.com.sa/rssFeed/0
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: SA
+  route:
+  - mea-geopolitics
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: al-watan-sa
+  name: Al-Watan (Saudi Arabia)
+  site: https://www.alwatan.com.sa
+  type: rss
+  feed_url: https://www.alwatan.com.sa/rssFeed/1
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: SA
+  route:
+  - mea-geopolitics
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: argaam
+  name: Argaam
+  site: https://www.argaam.com
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: ar
+  country: SA
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: sabq
+  name: Sabq
+  site: https://sabq.org
+  type: rss
+  feed_url: https://sabq.org/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: SA
+  route:
+  - mea-geopolitics
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: akhbaar24
+  name: Akhbaar24
+  site: https://akhbaar24.com
+  type: rss
+  feed_url: https://akhbaar24.argaam.com/rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: SA
+  route:
+  - mea-geopolitics
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: spa-sa
+  name: Saudi Press Agency (SPA)
+  site: https://www.spa.gov.sa
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: ar
+  country: SA
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found; state news agency
+- id: independent-arabia
+  name: Independent Arabia
+  site: https://www.independentarabia.com
+  type: rss
+  feed_url: https://www.independentarabia.com/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: SA
+  route:
+  - mea-geopolitics
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: published by SRMG, a group close to the Saudi state
+- id: majalla-ar
+  name: Al Majalla
+  site: https://www.majalla.com
+  type: rss
+  feed_url: https://www.majalla.com/rss.xml
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: SA
+  route:
+  - mea-geopolitics
+  - culture
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: published by SRMG, a group close to the Saudi state
+- id: gastat
+  name: Saudi General Authority for Statistics (GASTAT)
+  site: https://www.stats.gov.sa
+  type: rss
+  status: scrape_needed
+  tier: 1
+  paywall: false
+  lang: ar
+  country: SA
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: cma-sa
+  name: Saudi Capital Market Authority
+  site: https://cma.gov.sa
+  type: rss
+  status: dead
+  tier: 2
+  paywall: false
+  lang: ar
+  country: SA
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  note: 'site unreachable: ConnectTimeout'
+- id: mof-sa
+  name: Saudi Ministry of Finance
+  site: https://www.mof.gov.sa
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: ar
+  country: SA
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: tech-wd
+  name: Aalam Attaqniya (Tech World)
+  site: https://www.tech-wd.com/wd/
+  type: rss
+  feed_url: https://www.tech-wd.com/wd/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: SA
+  route:
+  - global-tech-ai
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: aawsat-health
+  name: Asharq Al-Awsat - Health
+  site: https://aawsat.com/صحتك
+  type: rss
+  feed_url: https://aawsat.com/feed/health
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: SA
+  route:
+  - health
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: published by SRMG, a group close to the Saudi state
+- id: aawsat-science
+  name: Asharq Al-Awsat - Science
+  site: https://aawsat.com/علوم
+  type: rss
+  feed_url: https://aawsat.com/feed/science
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: SA
+  route:
+  - science
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: published by SRMG, a group close to the Saudi state
+- id: wam-ae
+  name: WAM (Emirates News Agency)
+  site: https://www.wam.ae
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: ar
+  country: AE
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found; state news agency
+- id: sky-news-arabia
+  name: Sky News Arabia
+  site: https://www.skynewsarabia.com
+  type: rss
+  feed_url: https://www.skynewsarabia.com/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: ar
+  country: AE
+  route:
+  - mea-geopolitics
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: Abu Dhabi-owned joint venture with Sky
+- id: sky-news-arabia-business
+  name: Sky News Arabia - Business
+  site: https://www.skynewsarabia.com/business
+  type: rss
+  feed_url: https://www.skynewsarabia.com/rss/business.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: AE
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: Abu Dhabi-owned joint venture with Sky
+- id: cnn-arabic
+  name: CNN Arabic
+  site: https://arabic.cnn.com
+  type: rss
+  feed_url: https://arabic.cnn.com/api/v1/rss/rss.xml
+  status: blocked
+  tier: 1
+  paywall: false
+  lang: ar
+  country: AE
+  route:
+  - mea-geopolitics
+  spectrum: center
+  checked_at: '2026-12-26'
+  note: robots.txt disallows this URL
+- id: cnbc-arabia
+  name: CNBC Arabia
+  site: https://www.cnbcarabia.com
+  type: rss
+  status: no_feed
+  tier: 1
+  paywall: false
+  lang: ar
+  country: AE
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: 24-ae
+  name: 24.ae
+  site: https://24.ae
+  type: rss
+  feed_url: https://24.ae/rss.aspx
+  status: no_feed
+  tier: 3
+  paywall: false
+  lang: ar
+  country: AE
+  route:
+  - mea-geopolitics
+  checked_at: '2026-12-26'
+  note: feed dates are in the Hijri calendar only
+- id: economy-middle-east
+  name: Economy Middle East
+  site: https://economymiddleeast.com
+  type: rss
+  feed_url: https://economymiddleeast.com/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: AE
+  route:
+  - mea-economy
+  - mea-fintech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-24'
+- id: sca-ae
+  name: UAE Securities and Commodities Authority
+  site: https://www.sca.gov.ae
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: ar
+  country: AE
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
+- id: attaqa
+  name: Attaqa
+  site: https://attaqa.net
+  type: rss
+  feed_url: https://attaqa.net/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: AE
+  route:
+  - climate-energy
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: energy news
+- id: emirates-247
+  name: Emirates 24/7
+  site: https://www.emirates247.com
+  type: rss
+  feed_url: https://www.emirates247.com/rss/mobile/v2/flash-news.rss
+  status: ok
+  tier: 3
+  paywall: false
+  lang: en
+  country: AE
+  route:
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+  note: owned by the Dubai government
+- id: mit-tr-ar
+  name: MIT Technology Review Arabic
+  site: https://technologyreview.ae
+  type: rss
+  feed_url: https://technologyreview.ae/feed/
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: AE
+  route:
+  - global-tech-ai
+  - science
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: arabfounders
+  name: Arab Founders
+  site: https://arabfounders.net
+  type: rss
+  feed_url: https://arabfounders.net/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: ar
+  country: AE
+  route:
+  - startups-vc
+  - mea-fintech
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-26'
+- id: dfsa
+  name: DFSA (Dubai financial regulator)
+  site: https://www.dfsa.ae
+  type: rss
+  feed_url: https://www.dfsa.ae/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: AE
+  route:
+  - mea-fintech
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-17'
+- id: al-watan-ae
+  name: Al Watan (UAE)
+  site: https://alwatan.ae
+  type: rss
+  feed_url: https://alwatan.ae/?feed=rss2
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: AE
+  route:
+  - mea-geopolitics
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: al-jazeera-ar
+  name: Al Jazeera (Arabic)
+  site: https://www.aljazeera.net
+  type: rss
+  feed_url: https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9
+  status: ok
+  tier: 1
+  paywall: false
+  lang: ar
+  country: QA
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+  note: funded by the Qatari state
+- id: al-sharq-qa
+  name: Al-Sharq
+  site: https://al-sharq.com
+  type: rss
+  feed_url: https://al-sharq.com/rss/latestNews
+  status: ok
+  tier: 3
+  paywall: false
+  lang: ar
+  country: QA
+  route:
+  - mea-geopolitics
+  - mea-economy
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: qna-qa
+  name: Qatar News Agency
+  site: https://qna.org.qa
+  type: rss
+  status: no_feed
+  tier: 2
+  paywall: false
+  lang: ar
+  country: QA
+  route:
+  - mea-geopolitics
+  - mea-economy
+  spectrum: official
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found; state news agency
+- id: doha-news
+  name: Doha News
+  site: https://dohanews.co
+  type: rss
+  feed_url: https://dohanews.co/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: QA
+  route:
+  - mea-geopolitics
+  checked_at: '2026-12-26'
+  last_item_at: '2026-12-25'
+- id: qcb-qa
+  name: Qatar Central Bank
+  site: https://www.qcb.gov.qa
+  type: rss
+  status: dead
+  tier: 2
+  paywall: false
+  lang: ar
+  country: QA
+  route:
+  - mea-economy
+  - mea-fintech
+  official: true
+  checked_at: '2026-12-26'
+  note: 'site unreachable: ConnectError'
+- id: npc-qa
+  name: Qatar National Planning Council
+  site: https://www.npc.qa
+  type: rss
+  status: scrape_needed
+  tier: 2
+  paywall: false
+  lang: ar
+  country: QA
+  route:
+  - mea-economy
+  official: true
+  checked_at: '2026-12-26'
+  note: no RSS/Atom feed found
