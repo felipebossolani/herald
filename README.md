@@ -76,8 +76,8 @@ Turn on as many of the 12 channels as you like; each one picks its own languages
 
 - **Brazil first, the world too.** 52 categories across Brazil, Latin America, the US, Europe,
   Asia-Pacific, Oceania, the Middle East and Africa, Canada and the world, plus topics such as
-  science, health, climate, cybersecurity, defense, culture, games and travel. About 2,230 sources are catalogued, from newsrooms to BCB, IBGE,
-  CVM, the SEC and the Fed; about 1,220 of them are fetched by default.
+  science, health, climate, cybersecurity, defense, culture, games and travel. About 2,900 sources are catalogued, from newsrooms to BCB, IBGE,
+  CVM, the SEC and the Fed; about 1,580 of them are fetched by default.
 - **Each story once, with its sources.** The same story told by twenty outlets becomes one
   entry. Links are attached by code, never written by the model, so it cannot invent a source.
 - **Your machine.** A job, not a server: it runs at dawn, delivers and exits. No telemetry, no
