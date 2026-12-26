@@ -3,6 +3,7 @@
 import json
 import re
 
+import numpy as np
 import pytest
 
 from herald.ai.base import Completion, NoLLM, Usage
@@ -126,6 +127,25 @@ async def test_Should_KeepDifferentEventsApart_When_TheyShareATopic(ctx):
     ctx.scorer = EventLLM("Flamengo.*Santos")
     briefs = await pipeline.stage_enrich(ctx, stories)
     assert [b.story_id for b in briefs] == [s.id for s in stories[:4]]
+
+
+@pytest.mark.parametrize(("cosine", "left"), [(0.2, 3), (0.7, 2)])
+async def test_Should_CompareTheWrittenEntries_When_TheModelGroupsThem(
+    ctx, monkeypatch, cosine, left
+):
+    stories = write(ctx, "Copom holds the Selic", "The knot in the rope", "Fire in the Amazon")
+    ctx.scorer = EventLLM("Copom|knot")
+    written = []
+
+    def embed(texts):
+        written.extend(texts)
+        return np.array([[1, 0], [cosine, (1 - cosine**2) ** 0.5], [0, 1]], np.float32)
+
+    ctx.embedder = object()
+    monkeypatch.setattr(ctx, "embed", embed)
+    briefs = await pipeline.stage_enrich(ctx, stories)
+    assert len(briefs) == left
+    assert written[1].startswith("The knot in the rope")
 
 
 async def test_Should_IgnoreReply_When_ItWouldMergeMostOfTheBriefing(ctx):

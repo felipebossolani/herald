@@ -1,5 +1,7 @@
 """Selection: same-story merge, per-category floor, automatic total."""
 
+import numpy as np
+
 from herald.ai.base import Completion, NoLLM, Usage
 from herald.pipeline.dedupe import dedupe
 from herald.pipeline.select import select, total_items
@@ -35,6 +37,23 @@ async def test_Should_MergeSameStoryIntoTopScored_When_ModelGroupsThem(ctx):
     assert ctx.stats.funnel["merged"] == 1
     assert "[3] Direita vence eleição na Espanha" in ctx.scorer.calls[0]
     assert "Receita de bolo" not in ctx.scorer.calls[0]
+
+
+async def test_Should_KeepUnrelatedStories_When_TheModelMixesUpTheNumbers(ctx):
+    """Replies from the run of 2026-12-22 joined the ISS with a fire, and lost the fire."""
+    iss = scored("Een van twee koelsystemen ruimtestation ISS uitgevallen", "tech", 9)
+    fire = scored("Incêndio atinge 24 mil hectares de reserva na Amazônia", "markets", 8)
+    iss_en = scored("ISS loses one of its two cooling loops", "tech", 7, source="b")
+    fire_es = scored("Un incendio arrasa una reserva en la Amazonia", "markets", 6, source="c")
+    axes = [(iss, (1, 0)), (fire, (0.1, 0.99)), (iss_en, (0.9, 0.4)), (fire_es, (0, 1))]
+    ctx.vectors = {s.primary.id: np.array(v, np.float32) for s, v in axes}
+    ctx.scorer = GroupingLLM('{"groups": [[1, 2, 3, 4]]}')
+
+    out = await dedupe(ctx, [iss, fire, iss_en, fire_es])
+
+    assert out == [iss, fire]
+    assert [m.title for m in iss.members] == [iss.primary.title, iss_en.primary.title]
+    assert [m.title for m in fire.members] == [fire.primary.title, fire_es.primary.title]
 
 
 async def test_Should_KeepStories_When_ReplyIsInvalidOrNoProvider(ctx):
