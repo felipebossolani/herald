@@ -207,7 +207,10 @@ uma checagem de diversidade (§1.8).
   A parte do perfil no prompt é idêntica em todos os lotes, o que faz o cache de prompt do
   provedor funcionar.
 - Itens roteados para dois perfis candidatos (casamento automático ambíguo) recebem nota nos
-  dois; a nota maior vence e define o perfil do item.
+  dois; a nota maior vence e define o perfil do item. Quando um dos dois cita o outro no seu
+  `goes_to` (front matter), o item vai marcado com `Also scored for` e o prompt diz quais notícias
+  são da outra seção, então vence a vizinha que é dona do assunto. Linhas sobre perfis fora da
+  execução não entram no prompt.
 - Robustez: JSON schema / modo JSON quando o provedor suporta; um novo prompt de correção se a
   saída vier inválida; ids que faltam na resposta são tentados de novo uma vez, num lote menor;
   depois disso, `score = null` (descartado, a menos que seja `must_keep`).
@@ -237,7 +240,8 @@ uma checagem de diversidade (§1.8).
    inválida, as notícias passam sem mudança.
 4. **Piso:** toda categoria ativa com uma notícia elegível ganha até
    `digest.min_per_category` (padrão 1) vagas, para que uma categoria movimentada não tome o
-   espaço de uma mais calma.
+   espaço de uma mais calma. Com mais de 50 categorias na execução pode haver menos vagas que
+   categorias: o piso começa então pelas que têm as melhores notícias.
 5. **Preenche** as vagas restantes por nota, dentro dos limites por perfil
    (`profiles.<id>.max_items`) e dos limites opcionais por grupo de categorias
    (`digest.groups.<g>.max_items`).
@@ -500,7 +504,9 @@ herald/
 │   ├── europe-central-east.yaml   # PL, CZ, SK, HU, RO, BG, SI, HR, UA, MD, BY (exile) press + central banks
 │   ├── europe-nordic-baltic.yaml  # DK, SE, NO, FI, IS, EE, LV, LT: local + English press, official
 │   ├── canada.yaml                # Canada: English and French news, Bank of Canada, StatCan, governments
-│   └── topics.yaml                # science, health, climate/energy, culture, startups/VC
+│   ├── topics.yaml                # science, health, climate/energy, culture, startups/VC
+│   ├── topics-2.yaml              # cybersecurity, defense, space, commodities, autos, games, film/TV/music, travel
+│   └── br-topics.yaml             # Brazil: agribusiness, energy/infrastructure, justice, real estate
 ├── src/herald/
 │   ├── cli.py                     # argparse: run, history, runs, sources, subscribers, bot, notify preview|send, dev sink
 │   ├── config.py                  # pydantic models, ${VAR}, .env
@@ -595,7 +601,7 @@ classificação.
 
 **Categorias.** Uma categoria é um perfil; o `category:` do front matter dele guarda a
 região (`brazil`, `latam`, `us`, `europe`, `apac`, `oceania`, `mea`, `canada`, `global`) ou `topics`, para assuntos acompanhados em várias regiões
-(`science`, `health`, `climate-energy`, `culture`, `startups-vc`), cujas fontes misturam veículos
+(`science`, `space`, `health`, `cybersecurity`, `games`...), cujas fontes misturam veículos
 brasileiros e globais. As categorias que uma instalação acompanha ficam em `profiles.enabled` no
 `config.json`, gravadas pelo `herald init` e pelo `herald categories` (`onboarding.py`, que
 edita o JSON cru para que os placeholders `${VAR}` sobrevivam). Só os perfis ativos são
@@ -790,6 +796,8 @@ require_any: []
 threshold: 6.0
 max_items: 6
 category: brazil
+goes_to:                  # stories another category takes, when the reader follows both
+  br-agro: Crops, livestock and farm policy that are not about a listed company.
 schema: _schema.json
 ---
 # Relevant

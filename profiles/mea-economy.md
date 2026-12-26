@@ -20,6 +20,10 @@ exclude: ["re:\\b(horoscope|lottery|celebrity|property listing)\\b", sponsored]
 threshold: 6.5
 max_items: 4
 category: mea
+goes_to:
+  commodities-agri: >-
+    Oil, gas, metal and fertiliser prices and OPEC+ output decisions, when no country's accounts or
+    fund is at the core.
 ---
 # Relevant
 - OPEC+ decisions, Gulf output and pricing, LNG deals and shocks to supply routes (Hormuz, Suez,

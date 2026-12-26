@@ -14,7 +14,8 @@ story told by many outlets, asks a cheap model to score what is left, and has a 
 write short, factual entries in both languages. Sources are attached by code, never invented by
 the model. A typical full run with API keys costs well under US$ 1. The topics range over tech,
 AI, fintech, payments, crypto, markets, economy, politics, regulation and sports, plus science,
-health, climate and energy, culture and startups.
+health, climate and energy, cybersecurity, defense, commodities, culture, games, travel and
+startups.
 
 Herald is a **job, not a server**. Each run collects the last N hours of news, builds the
 briefing, delivers it to the channels you enabled, records what was published and exits. You

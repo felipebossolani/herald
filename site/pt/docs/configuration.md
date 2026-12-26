@@ -7,11 +7,11 @@ As categorias que você segue, como o briefing é dimensionado e ajustado, e cad
 
 Uma categoria é um tema numa região, por exemplo "Mercados Brasil" ou "Política Europa", ou um
 tema acompanhado em várias regiões, como "Ciência", com fontes brasileiras e globais. Cada uma é um
-perfil em `profiles/` com suas próprias regras de relevância e sua rubrica de nota. São 40:
+perfil em `profiles/` com suas próprias regras de relevância e sua rubrica de nota. São 52:
 
 | Região | Categorias |
 |---|---|
-| Brasil | `br-markets`, `br-economy`, `br-politics`, `br-regulatory`, `br-fintech`, `br-tech-startups`, `br-sports` |
+| Brasil | `br-markets`, `br-economy`, `br-politics`, `br-regulatory`, `br-fintech`, `br-tech-startups`, `br-agro`, `br-energy-infra`, `br-real-estate`, `br-justice`, `br-sports` |
 | América Latina | `latam-economy`, `latam-politics`, `latam-tech`, `latam-sports` |
 | Estados Unidos | `us-markets`, `us-economy-fed`, `us-politics`, `us-regulatory`, `us-sports` |
 | Europa | `eu-markets`, `eu-economy`, `eu-politics`, `eu-regulatory`, `eu-sports` |
@@ -20,7 +20,7 @@ perfil em `profiles/` com suas próprias regras de relevância e sua rubrica de 
 | Oriente Médio e África | `mea-geopolitics`, `mea-economy`, `mea-fintech` |
 | Canadá | `ca-politics`, `ca-economy` |
 | Global | `global-tech-ai`, `global-fintech-crypto`, `global-macro` |
-| Temas | `science`, `health`, `climate-energy`, `culture`, `startups-vc` |
+| Temas | `science`, `space`, `health`, `climate-energy`, `commodities-agri`, `cybersecurity`, `defense`, `autos-mobility`, `culture`, `entertainment`, `games`, `travel`, `startups-vc` |
 
 Mude quando quiser:
 
@@ -35,7 +35,7 @@ Onde um id de categoria é aceito, você também pode usar:
 - o número mostrado por `list`;
 - uma região: `br`, `latam`, `us`, `eu`, `apac`, `oceania`, `mea`, `ca`, `global` (todas as
   categorias da região, inclusive a de esportes, como `br-sports`);
-- `topics` (as cinco categorias de temas);
+- `topics` (as 13 categorias de temas);
 - `sports` (as cinco categorias de esportes);
 - `all`.
 
@@ -53,7 +53,10 @@ Os **perfis** ficam em `profiles/*.md`. Cada um tem:
 - front matter YAML: palavras-chave do pré-filtro, exclusões, uma descrição usada na similaridade
   por embeddings, a nota de corte e os limites de itens. `keyword_languages` (padrão `[en, pt]`)
   lista os idiomas em que as palavras-chave estão escritas; itens em outros idiomas são comparados
-  pelo sentido, em vez de serem penalizados por não terem as palavras-chave;
+  pelo sentido, em vez de serem penalizados por não terem as palavras-chave. `goes_to` traça a
+  linha com as categorias vizinhas: cada entrada cita outra categoria e as notícias que são dela.
+  Só vale quando você segue as duas e o item recebe nota nas duas, então quem segue uma só não
+  perde nada;
 - um corpo com as seções `# Relevant`, `# Ignore`, `# Scoring rubric (0–10)` e `# Output`. A
   rubrica decide o que o modelo considera importante.
 
@@ -61,7 +64,7 @@ Ajustes de `threshold` e `max_items` por perfil vão no `config.json`.
 
 **Quantas notícias, e de quais categorias.** O tamanho do briefing acompanha as categorias que você
 segue. Com `digest.max_items: "auto"` (o padrão) você recebe duas vagas por categoria, entre 20
-e 50: 50 com as 40 categorias, 20 com cinco. Ponha um número no lugar para fixar o tamanho. As vagas
+e 50: 50 com 25 categorias ou mais, 20 com dez ou menos. Ponha um número no lugar para fixar o tamanho. As vagas
 são preenchidas nesta ordem:
 1. A mesma notícia vinda de vários veículos, mesmo em idiomas diferentes, vira uma entrada só, que
    lista todos os veículos. O modelo de nota decide isso uma vez antes de as vagas serem
@@ -71,7 +74,7 @@ são preenchidas nesta ordem:
    notícia acima da sua nota de corte.
 3. As vagas restantes vão para as maiores notas, até o `max_items` de cada categoria.
 
-Os perfis que vêm com o Herald são as 40 categorias listadas em
+Os perfis que vêm com o Herald são as 52 categorias listadas em
 [Categorias](#categorias). Para adicionar uma categoria, crie um arquivo de perfil com uma região em
 `category:` (`brazil`, `latam`, `us`, `europe`, `apac`, `oceania`, `mea`, `canada`, `global`, `topics`). Depois, inclua-a em `digest.section_order` e
 em um grupo do digest.

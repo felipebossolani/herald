@@ -20,6 +20,14 @@ exclude: ["re:\\b(horóscopo|loteria|mega-sena|bbb\\d*)\\b", cupom de desconto, 
 threshold: 6.0
 max_items: 6
 category: brazil
+goes_to:
+  br-agro: >-
+    Crops, livestock and farm policy that are not about a listed company or a security.
+  br-energy-infra: >-
+    Regulation, auctions and works that are not about a listed company's results or securities.
+  br-real-estate: >-
+    Property sales, prices, rents and mortgages that are not about a listed company or a fund
+    (FII).
 ---
 # Relevant
 - Earnings, guidance and material facts (fatos relevantes) of B3-listed companies, especially

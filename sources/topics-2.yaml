@@ -1,0 +1,984 @@
+# Topic categories: cybersecurity, defense, space, commodities-agri, autos-mobility, games,
+# entertainment and travel, global and Brazilian outlets.
+# Cybersecurity
+- id: bleepingcomputer
+  name: BleepingComputer
+  site: https://www.bleepingcomputer.com
+  type: rss
+  feed_url: https://www.bleepingcomputer.com/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - cybersecurity
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: krebs-on-security
+  name: Krebs on Security
+  site: https://krebsonsecurity.com
+  type: rss
+  feed_url: https://krebsonsecurity.com/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - cybersecurity
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-21'
+- id: the-record
+  name: The Record
+  site: https://therecord.media
+  type: rss
+  feed_url: https://therecord.media/feed
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - cybersecurity
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: securityweek
+  name: SecurityWeek
+  site: https://www.securityweek.com
+  type: rss
+  feed_url: https://www.securityweek.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - cybersecurity
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: the-hacker-news
+  name: The Hacker News
+  site: https://thehackernews.com
+  type: rss
+  feed_url: https://feeds.feedburner.com/TheHackersNews
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: IN
+  route:
+  - cybersecurity
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: cyberscoop
+  name: CyberScoop
+  site: https://cyberscoop.com
+  type: rss
+  feed_url: https://cyberscoop.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - cybersecurity
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: infosecurity-magazine
+  name: Infosecurity Magazine
+  site: https://www.infosecurity-magazine.com
+  type: rss
+  feed_url: https://www.infosecurity-magazine.com/rss/news/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - cybersecurity
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: techcrunch-security
+  name: TechCrunch Security
+  site: https://techcrunch.com/category/security
+  type: rss
+  feed_url: https://techcrunch.com/category/security/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - cybersecurity
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: cisa-advisories
+  name: CISA Cybersecurity Advisories
+  site: https://www.cisa.gov/news-events/cybersecurity-advisories
+  type: rss
+  feed_url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - cybersecurity
+  official: true
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-23'
+- id: olhar-digital-seguranca
+  name: Olhar Digital - Segurança
+  site: https://olhardigital.com.br/editorias/seguranca
+  type: rss
+  feed_url: https://olhardigital.com.br/editorias/seguranca/feed/
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route:
+  - cybersecurity
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: minuto-da-seguranca
+  name: Minuto da Segurança
+  site: https://minutodaseguranca.blog.br
+  type: rss
+  feed_url: https://minutodaseguranca.blog.br/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - cybersecurity
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: security-report
+  name: Security Report
+  site: https://securityleaders.com.br
+  type: rss
+  feed_url: https://securityleaders.com.br/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - cybersecurity
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-18'
+# Defense
+- id: defense-news
+  name: Defense News
+  site: https://www.defensenews.com
+  type: rss
+  feed_url: https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - defense
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: the-war-zone
+  name: The War Zone
+  site: https://www.twz.com
+  type: rss
+  feed_url: https://www.twz.com/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - defense
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: breaking-defense-global
+  name: Breaking Defense - Global
+  site: https://breakingdefense.com/category/global
+  type: rss
+  feed_url: https://breakingdefense.com/category/global/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - defense
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: naval-news
+  name: Naval News
+  site: https://www.navalnews.com
+  type: rss
+  feed_url: https://www.navalnews.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: FR
+  route:
+  - defense
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: uk-defence-journal
+  name: UK Defence Journal
+  site: https://ukdefencejournal.org.uk
+  type: rss
+  feed_url: https://ukdefencejournal.org.uk/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - defense
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: defence24-en
+  name: Defence24
+  site: https://defence24.com
+  type: rss
+  feed_url: https://defence24.com/_rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: PL
+  route:
+  - defense
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: sipri
+  name: SIPRI
+  site: https://www.sipri.org
+  type: rss
+  feed_url: https://www.sipri.org/rss/combined.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: SE
+  route:
+  - defense
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-22'
+- id: defesanet
+  name: DefesaNet
+  site: https://www.defesanet.com.br
+  type: rss
+  feed_url: https://www.defesanet.com.br/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - defense
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: poder-naval
+  name: Poder Naval
+  site: https://www.naval.com.br
+  type: rss
+  feed_url: https://www.naval.com.br/blog/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - defense
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: poder-aereo
+  name: Poder Aéreo
+  site: https://www.aereo.jor.br
+  type: rss
+  feed_url: https://www.aereo.jor.br/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - defense
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: tecnodefesa
+  name: "Tecnologia & Defesa"
+  site: https://tecnodefesa.com.br
+  type: rss
+  feed_url: https://tecnodefesa.com.br/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - defense
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-23'
+# Space
+- id: spacenews
+  name: SpaceNews
+  site: https://spacenews.com
+  type: rss
+  feed_url: https://spacenews.com/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - space
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-22'
+- id: european-spaceflight
+  name: European Spaceflight
+  site: https://europeanspaceflight.com
+  type: rss
+  feed_url: https://europeanspaceflight.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: EU
+  route:
+  - space
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: payload-space
+  name: Payload
+  site: https://payloadspace.com
+  type: rss
+  feed_url: https://payloadspace.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - space
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: space-policy-online
+  name: SpacePolicyOnline
+  site: https://spacepolicyonline.com
+  type: rss
+  feed_url: https://spacepolicyonline.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - space
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-22'
+- id: the-space-review
+  name: The Space Review
+  site: https://www.thespacereview.com
+  type: rss
+  feed_url: https://www.thespacereview.com/articles.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - space
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-21'
+- id: space-com
+  name: Space.com
+  site: https://www.space.com
+  type: rss
+  feed_url: https://www.space.com/feeds/all
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - space
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: brazilian-space
+  name: Brazilian Space
+  site: https://brazilianspace.blogspot.com
+  type: rss
+  feed_url: https://brazilianspace.blogspot.com/feeds/posts/default
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - space
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: olhar-digital-espaco
+  name: Olhar Digital - Ciência e Espaço
+  site: https://olhardigital.com.br/editorias/ciencia-e-espaco
+  type: rss
+  feed_url: https://olhardigital.com.br/editorias/ciencia-e-espaco/feed/
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route:
+  - space
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+# Commodities and agriculture
+- id: eia-today-in-energy
+  name: EIA - Today in Energy
+  site: https://www.eia.gov/todayinenergy
+  type: rss
+  feed_url: https://www.eia.gov/rss/todayinenergy.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - commodities-agri
+  official: true
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-21'
+- id: farm-progress
+  name: Farm Progress
+  site: https://www.farmprogress.com
+  type: rss
+  feed_url: https://www.farmprogress.com/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - commodities-agri
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: world-grain
+  name: World Grain
+  site: https://www.world-grain.com
+  type: rss
+  feed_url: https://www.world-grain.com/rss/articles
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - commodities-agri
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: ukragroconsult
+  name: UkrAgroConsult
+  site: https://ukragroconsult.com/en
+  type: rss
+  feed_url: https://ukragroconsult.com/en/feed/?post_type=news
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: UA
+  route:
+  - commodities-agri
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: northern-miner
+  name: The Northern Miner
+  site: https://www.northernminer.com
+  type: rss
+  feed_url: https://www.northernminer.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: CA
+  route:
+  - commodities-agri
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: mining-technology
+  name: Mining Technology
+  site: https://www.mining-technology.com
+  type: rss
+  feed_url: https://www.mining-technology.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - commodities-agri
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: hellenic-shipping-commodities
+  name: Hellenic Shipping News - Commodities
+  site: https://www.hellenicshippingnews.com/category/commodities
+  type: rss
+  feed_url: https://www.hellenicshippingnews.com/category/commodities/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GR
+  route:
+  - commodities-agri
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-21'
+- id: gcaptain
+  name: gCaptain
+  site: https://gcaptain.com
+  type: rss
+  feed_url: https://gcaptain.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - commodities-agri
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: fao-news
+  name: FAO News
+  site: https://www.fao.org/newsroom
+  type: rss
+  feed_url: https://www.fao.org/feeds/fao-newsroom-rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  route:
+  - commodities-agri
+  official: true
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-22'
+# Autos and mobility
+- id: automotive-news
+  name: Automotive News
+  site: https://www.autonews.com
+  type: rss
+  feed_url: https://www.autonews.com/arc/outboundfeeds/rss/?outputType=xml
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: US
+  route:
+  - autos-mobility
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: electrive
+  name: electrive
+  site: https://www.electrive.com
+  type: rss
+  feed_url: https://www.electrive.com/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: DE
+  route:
+  - autos-mobility
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: just-auto
+  name: Just Auto
+  site: https://www.just-auto.com
+  type: rss
+  feed_url: https://www.just-auto.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - autos-mobility
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: electrek
+  name: Electrek
+  site: https://electrek.co
+  type: rss
+  feed_url: https://electrek.co/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - autos-mobility
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: cnevpost
+  name: CnEVPost
+  site: https://cnevpost.com
+  type: rss
+  feed_url: https://cnevpost.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: CN
+  route:
+  - autos-mobility
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: carnewschina
+  name: CarNewsChina
+  site: https://carnewschina.com
+  type: rss
+  feed_url: https://carnewschina.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: CN
+  route:
+  - autos-mobility
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: techcrunch-transportation
+  name: TechCrunch Transportation
+  site: https://techcrunch.com/category/transportation
+  type: rss
+  feed_url: https://techcrunch.com/category/transportation/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - autos-mobility
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-23'
+- id: autoindustria
+  name: AutoIndústria
+  site: https://www.autoindustria.com.br
+  type: rss
+  feed_url: https://www.autoindustria.com.br/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - autos-mobility
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-18'
+- id: diario-do-transporte
+  name: Diário do Transporte
+  site: https://diariodotransporte.com.br
+  type: rss
+  feed_url: https://diariodotransporte.com.br/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - autos-mobility
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+# Games
+- id: gamesindustry-biz
+  name: GamesIndustry.biz
+  site: https://www.gamesindustry.biz
+  type: rss
+  feed_url: https://www.gamesindustry.biz/feed
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - games
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: game-developer
+  name: Game Developer
+  site: https://www.gamedeveloper.com
+  type: rss
+  feed_url: https://www.gamedeveloper.com/rss.xml
+  status: ok
+  tier: 1
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - games
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: pocketgamer-biz
+  name: PocketGamer.biz
+  site: https://www.pocketgamer.biz
+  type: rss
+  feed_url: https://www.pocketgamer.biz/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - games
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: eurogamer
+  name: Eurogamer
+  site: https://www.eurogamer.net
+  type: rss
+  feed_url: https://www.eurogamer.net/feed/news
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - games
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: the-verge-games
+  name: The Verge - Games
+  site: https://www.theverge.com/games
+  type: rss
+  feed_url: https://www.theverge.com/rss/games/index.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: en
+  country: US
+  route:
+  - games
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-22'
+- id: gamevicio
+  name: GameVicio
+  site: https://www.gamevicio.com
+  type: rss
+  feed_url: https://www.gamevicio.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - games
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: meuplaystation
+  name: MeuPlayStation
+  site: https://meups.com.br
+  type: rss
+  feed_url: https://meups.com.br/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - games
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+# Film, TV and music (the trade press already in topics.yaml is routed here too)
+- id: indiewire
+  name: IndieWire
+  site: https://www.indiewire.com
+  type: rss
+  feed_url: https://www.indiewire.com/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: US
+  route:
+  - entertainment
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: nme
+  name: NME
+  site: https://www.nme.com
+  type: rss
+  feed_url: https://www.nme.com/news/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - entertainment
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: filme-b
+  name: Filme B
+  site: https://www.filmeb.com.br
+  type: rss
+  feed_url: https://www.filmeb.com.br/rss.xml
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - entertainment
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+# Travel and tourism
+- id: skift
+  name: Skift
+  site: https://skift.com
+  type: rss
+  feed_url: https://skift.com/feed/
+  status: ok
+  tier: 1
+  paywall: true
+  lang: en
+  country: US
+  route:
+  - travel
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: aerotime
+  name: AeroTime
+  site: https://www.aerotime.aero
+  type: rss
+  feed_url: https://www.aerotime.aero/feed
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: LT
+  route:
+  - travel
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: flightglobal
+  name: FlightGlobal
+  site: https://www.flightglobal.com
+  type: rss
+  feed_url: https://www.flightglobal.com/rss
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: GB
+  route:
+  - travel
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: euronews-travel
+  name: Euronews Travel
+  site: https://www.euronews.com/travel
+  type: rss
+  feed_url: https://www.euronews.com/rss?level=vertical&name=travel
+  status: ok
+  tier: 2
+  paywall: false
+  lang: en
+  country: EU
+  route:
+  - travel
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: panrotas
+  name: PANROTAS
+  site: https://www.panrotas.com.br
+  type: rss
+  feed_url: https://www.panrotas.com.br/feed/
+  status: ok
+  tier: 1
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - travel
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: mercado-e-eventos
+  name: "Mercado & Eventos"
+  site: https://www.mercadoeeventos.com.br
+  type: rss
+  feed_url: https://www.mercadoeeventos.com.br/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - travel
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: aeroflap
+  name: Aeroflap
+  site: https://www.aeroflap.com.br
+  type: rss
+  feed_url: https://www.aeroflap.com.br/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - travel
+  - defense
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+- id: airway
+  name: Airway
+  site: https://www.airway.com.br
+  type: rss
+  feed_url: https://www.airway.com.br/feed/
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - travel
+  - defense
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-25'
+- id: folha-turismo
+  name: Folha de S.Paulo - Turismo
+  site: https://www1.folha.uol.com.br/turismo
+  type: rss
+  feed_url: https://feeds.folha.uol.com.br/turismo/rss091.xml
+  status: ok
+  tier: 2
+  paywall: true
+  lang: pt-BR
+  country: BR
+  route:
+  - travel
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-23'
+- id: mtur-noticias
+  name: Ministério do Turismo - Notícias
+  site: https://www.gov.br/turismo
+  type: govbr_news
+  status: ok
+  tier: 2
+  paywall: false
+  lang: pt-BR
+  country: BR
+  route:
+  - travel
+  official: true
+  options:
+    org: turismo
+    path: pt-br/assuntos/noticias
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-24'
+  note: 20 items in 30 days

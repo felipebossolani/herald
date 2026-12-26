@@ -147,6 +147,7 @@
   route:
   - br-economy
   - br-markets
+  - br-agro
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
 - id: folha-em-cima-da-hora
@@ -467,6 +468,7 @@
   route:
   - br-politics
   - br-regulatory
+  - br-justice
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
 - id: agencia-brasil-internacional
@@ -1221,6 +1223,7 @@
   route:
   - br-regulatory
   - br-politics
+  - br-justice
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
 - id: canal-rural
@@ -1236,6 +1239,7 @@
   route:
   - br-economy
   - br-markets
+  - br-agro
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
 - id: globo-rural
@@ -1250,6 +1254,7 @@
   country: BR
   route:
   - br-economy
+  - br-agro
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
 - id: dinheiro-rural
@@ -1264,6 +1269,7 @@
   country: BR
   route:
   - br-economy
+  - br-agro
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
 - id: petronoticias
@@ -1279,6 +1285,7 @@
   route:
   - br-economy
   - br-markets
+  - br-energy-infra
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
 - id: agencia-infra
@@ -1294,6 +1301,7 @@
   route:
   - br-economy
   - br-regulatory
+  - br-energy-infra
   checked_at: '2026-11-29'
   last_item_at: '2026-11-29'
 - id: megawhat
@@ -1310,6 +1318,7 @@
   - br-economy
   - br-regulatory
   - climate-energy
+  - br-energy-infra
   checked_at: '2026-11-29'
   last_item_at: '2026-11-27'
 - id: mercado-e-consumo

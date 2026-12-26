@@ -168,7 +168,7 @@
 <h2 id="categorias"><a class="anchor" href="#categorias">Categorias</a></h2>
 <p>Uma categoria é um tema numa região, por exemplo &quot;Mercados Brasil&quot; ou &quot;Política Europa&quot;, ou um
 tema acompanhado em várias regiões, como &quot;Ciência&quot;, com fontes brasileiras e globais. Cada uma é um
-perfil em <code>profiles/</code> com suas próprias regras de relevância e sua rubrica de nota. São 40:</p>
+perfil em <code>profiles/</code> com suas próprias regras de relevância e sua rubrica de nota. São 52:</p>
 <div class="table-wrap" tabindex="0">
 <table>
 <thead>
@@ -180,7 +180,7 @@ perfil em <code>profiles/</code> com suas próprias regras de relevância e sua 
 <tbody>
 <tr>
 <td>Brasil</td>
-<td><code>br-markets</code>, <code>br-economy</code>, <code>br-politics</code>, <code>br-regulatory</code>, <code>br-fintech</code>, <code>br-tech-startups</code>, <code>br-sports</code></td>
+<td><code>br-markets</code>, <code>br-economy</code>, <code>br-politics</code>, <code>br-regulatory</code>, <code>br-fintech</code>, <code>br-tech-startups</code>, <code>br-agro</code>, <code>br-energy-infra</code>, <code>br-real-estate</code>, <code>br-justice</code>, <code>br-sports</code></td>
 </tr>
 <tr>
 <td>América Latina</td>
@@ -216,7 +216,7 @@ perfil em <code>profiles/</code> com suas próprias regras de relevância e sua 
 </tr>
 <tr>
 <td>Temas</td>
-<td><code>science</code>, <code>health</code>, <code>climate-energy</code>, <code>culture</code>, <code>startups-vc</code></td>
+<td><code>science</code>, <code>space</code>, <code>health</code>, <code>climate-energy</code>, <code>commodities-agri</code>, <code>cybersecurity</code>, <code>defense</code>, <code>autos-mobility</code>, <code>culture</code>, <code>entertainment</code>, <code>games</code>, <code>travel</code>, <code>startups-vc</code></td>
 </tr>
 </tbody>
 </table>
@@ -232,7 +232,7 @@ herald categories set br eu-politics    # replace the whole selection
 <li>o número mostrado por <code>list</code>;</li>
 <li>uma região: <code>br</code>, <code>latam</code>, <code>us</code>, <code>eu</code>, <code>apac</code>, <code>oceania</code>, <code>mea</code>, <code>ca</code>, <code>global</code> (todas as
 categorias da região, inclusive a de esportes, como <code>br-sports</code>);</li>
-<li><code>topics</code> (as cinco categorias de temas);</li>
+<li><code>topics</code> (as 13 categorias de temas);</li>
 <li><code>sports</code> (as cinco categorias de esportes);</li>
 <li><code>all</code>.</li>
 </ul>
@@ -248,14 +248,17 @@ ou esportes.</p>
 <li>front matter YAML: palavras-chave do pré-filtro, exclusões, uma descrição usada na similaridade
 por embeddings, a nota de corte e os limites de itens. <code>keyword_languages</code> (padrão <code>[en, pt]</code>)
 lista os idiomas em que as palavras-chave estão escritas; itens em outros idiomas são comparados
-pelo sentido, em vez de serem penalizados por não terem as palavras-chave;</li>
+pelo sentido, em vez de serem penalizados por não terem as palavras-chave. <code>goes_to</code> traça a
+linha com as categorias vizinhas: cada entrada cita outra categoria e as notícias que são dela.
+Só vale quando você segue as duas e o item recebe nota nas duas, então quem segue uma só não
+perde nada;</li>
 <li>um corpo com as seções <code># Relevant</code>, <code># Ignore</code>, <code># Scoring rubric (0–10)</code> e <code># Output</code>. A
 rubrica decide o que o modelo considera importante.</li>
 </ul>
 <p>Ajustes de <code>threshold</code> e <code>max_items</code> por perfil vão no <code>config.json</code>.</p>
 <p><strong>Quantas notícias, e de quais categorias.</strong> O tamanho do briefing acompanha as categorias que você
 segue. Com <code>digest.max_items: &quot;auto&quot;</code> (o padrão) você recebe duas vagas por categoria, entre 20
-e 50: 50 com as 40 categorias, 20 com cinco. Ponha um número no lugar para fixar o tamanho. As vagas
+e 50: 50 com 25 categorias ou mais, 20 com dez ou menos. Ponha um número no lugar para fixar o tamanho. As vagas
 são preenchidas nesta ordem:</p>
 <ol>
 <li>A mesma notícia vinda de vários veículos, mesmo em idiomas diferentes, vira uma entrada só, que
@@ -266,7 +269,7 @@ com uma notícia a menos.</li>
 notícia acima da sua nota de corte.</li>
 <li>As vagas restantes vão para as maiores notas, até o <code>max_items</code> de cada categoria.</li>
 </ol>
-<p>Os perfis que vêm com o Herald são as 40 categorias listadas em
+<p>Os perfis que vêm com o Herald são as 52 categorias listadas em
 <a href="#categorias">Categorias</a>. Para adicionar uma categoria, crie um arquivo de perfil com uma região em
 <code>category:</code> (<code>brazil</code>, <code>latam</code>, <code>us</code>, <code>europe</code>, <code>apac</code>, <code>oceania</code>, <code>mea</code>, <code>canada</code>, <code>global</code>, <code>topics</code>). Depois, inclua-a em <code>digest.section_order</code> e
 em um grupo do digest.</p>

@@ -20,6 +20,15 @@ exclude: ["re:\\b(horóscopo|loteria|mega-sena)\\b"]
 threshold: 6.0
 max_items: 5
 category: brazil
+goes_to:
+  br-agro: >-
+    Crops, farm credit, the Plano Safra and farm exports, unless the core is GDP, inflation or the
+    trade balance.
+  br-energy-infra: >-
+    Energy tariffs, fuel prices, concessions and public works, unless the core is their effect on
+    inflation or the budget.
+  br-real-estate: >-
+    Housing sales, rents, mortgages and housing programmes.
 ---
 # Relevant
 - Copom decisions, minutes, BCB communication and changes in market expectations (Focus).

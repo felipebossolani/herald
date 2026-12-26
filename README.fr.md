@@ -73,10 +73,10 @@ Activez autant des 12 canaux que vous le souhaitez ; chacun choisit ses propres 
 
 ## Pourquoi Herald
 
-- **Le Brésil d'abord, le monde aussi.** 40 catégories couvrant le Brésil, l'Amérique latine, les
+- **Le Brésil d'abord, le monde aussi.** 52 catégories couvrant le Brésil, l'Amérique latine, les
   États-Unis, l'Europe, l'Asie-Pacifique, l'Océanie, le Moyen-Orient et l'Afrique, le Canada et le
-  monde, plus les
-  sciences, la santé, le climat, la culture et les startups. Environ 2 230 sources sont
+  monde, plus des thèmes comme les sciences, la santé, le climat, la cybersécurité, la défense, la
+  culture, les jeux vidéo et les voyages. Environ 2 230 sources sont
   cataloguées, des rédactions à la BCB, l'IBGE, la CVM, la SEC et la Fed ; environ 1 220 d'entre
   elles sont lues par défaut.
 - **Chaque sujet une seule fois, avec ses sources.** La même histoire racontée par vingt médias

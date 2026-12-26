@@ -18,6 +18,10 @@ exclude: ["re:\\b(celebrity|royal family|nfl|nba)\\b"]
 threshold: 6.5
 max_items: 3
 category: us
+goes_to:
+  defense: >-
+    Pentagon contracts, weapons programmes and force changes. Foreign policy and votes in Congress
+    stay here.
 ---
 # Relevant
 - Signed laws, passed bills, major executive orders, vetoes, government shutdown milestones.

@@ -41,7 +41,7 @@ does not lift this cap.
 - Include every item id exactly once."""
 
 
-def scoring_user(rows: list[tuple[str, Story]]) -> str:
+def scoring_user(rows: list[tuple[str, Story]], p: Profile) -> str:
     lines = []
     for sid, s in rows:
         it = s.primary
@@ -55,11 +55,13 @@ def scoring_user(rows: list[tuple[str, Story]]) -> str:
             engagement = (
                 f"\nEngagement: {it.meta['points']} points, {it.meta.get('comments', 0)} comments"
             )
+        both = [pid for pid in it.profiles if pid in p.goes_to]
+        shared = f"\nAlso scored for: {', '.join(both)}" if both else ""
         lede = it.lede[:400] if it.lede else "(no summary)"
         lines.append(
             f"[{sid}] {it.published_at:%Y-%m-%d %H:%M}Z | {it.source_name or it.source_id}{extra}"
             f" | lang: {it.lang}"
-            f"\nTitle: {it.title}\nLede: {lede}{watch}{engagement}"
+            f"\nTitle: {it.title}\nLede: {lede}{watch}{engagement}{shared}"
         )
     return "Items:\n\n" + "\n\n".join(lines)
 

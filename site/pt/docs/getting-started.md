@@ -14,7 +14,8 @@ contada por muitos veículos, pede a um modelo barato que dê nota ao que sobrou
 forte escrever entradas curtas e factuais nos dois idiomas. As fontes são postas pelo código,
 nunca inventadas pelo modelo. Uma execução completa típica com chaves de API custa bem menos de
 US$ 1. Os temas vão de tecnologia, IA, fintech, pagamentos, cripto, mercados, economia,
-política, regulação e esportes a ciência, saúde, clima e energia, cultura e startups.
+política, regulação e esportes a ciência, saúde, clima e energia, cibersegurança, defesa,
+commodities, cultura, games, viagens e startups.
 
 O Herald é **um job, não um servidor**. Cada execução coleta as notícias das últimas N horas,
 monta o briefing, entrega nos canais que você ligou, registra o que foi publicado e termina. Você

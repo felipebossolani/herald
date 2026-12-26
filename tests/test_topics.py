@@ -1,4 +1,4 @@
-"""Topic categories (science, health, climate-energy, culture, startups-vc) and their sources."""
+"""Topic categories of sources/topics.yaml: science, health, climate, culture, startups."""
 
 from collections import Counter
 from pathlib import Path
@@ -49,7 +49,7 @@ def test_Should_TellTheScorerToDiscountHypeAndUnreplicatedStudies(cats):
 
 
 def test_Should_SelectTopics_When_UsingTheTopicsGroupOrIds(cats):
-    assert resolve(["topics"], cats) == sorted(TOPICS)
+    assert set(TOPICS) < set(resolve(["topics"], cats))
     assert resolve(["science culture"], cats) == ["science", "culture"]
     listing = render_list(cats, ["health"], "en")
     assert "Topics" in listing and "Health" in listing
@@ -65,15 +65,15 @@ def test_Should_FollowTopics_When_OnboardingWithCategoriesFlag(tmp_path, monkeyp
     cfg_path = str(tmp_path / "config.json")
     assert main(["--config", cfg_path, "init", "--provider", "none", "--categories", "topics"]) == 0
     out = capsys.readouterr().out
-    assert "categories (5)" in out
+    assert "categories (13)" in out
     assert int(out.split("sources to fetch:")[1].split()[0]) >= 50
 
 
 def test_Should_PlaceEveryTopicInTheDigestOrderAndTopicsGroup(cfg):
     assert set(TOPICS) <= set(cfg.digest.section_order)
-    assert cfg.digest.groups["topics"].profiles == [
-        p for p in cfg.digest.section_order if p in TOPICS
-    ]
+    group = cfg.digest.groups["topics"].profiles
+    assert set(TOPICS) <= set(group)
+    assert group == [p for p in cfg.digest.section_order if p in group]
 
 
 def test_Should_RouteEveryTopicSourceToValidProfilesWithValidTierAndStatus(cats, catalog):
@@ -83,11 +83,11 @@ def test_Should_RouteEveryTopicSourceToValidProfilesWithValidTierAndStatus(cats,
     for s in topical:
         assert isinstance(s.route, list) and s.route, s.id
         assert all(r in cats for r in s.route), s.id
-        assert set(s.route) & set(TOPICS), s.id
+        assert set(s.route) & {*TOPICS, "br-energy-infra"}, s.id
         assert s.tier in (1, 2, 3) and s.status in statuses, s.id
-        assert s.type in ("rss", "html_list"), s.id
+        assert s.type in ("rss", "html_list", "govbr_news"), s.id
         assert s.site and s.lang in ("pt-BR", "en"), s.id
-        assert s.status != "ok" or s.feed_url or s.options.get("list_url"), s.id
+        assert s.status != "ok" or s.feed_url or {"list_url", "org"} & set(s.options), s.id
 
 
 def test_Should_GiveEveryTopicTenOrMoreLiveSourcesMixingBrazilAndGlobal(cfg, catalog):

@@ -28,6 +28,10 @@ exclude: ["re:\\b(horóscopo|lotería|quiniela|farándula)\\b", patrocinado]
 threshold: 6.0
 max_items: 4
 category: latam
+goes_to:
+  commodities-agri: >-
+    World prices and supply of metals, oil and grains, when no country's accounts, currency or
+    state company is at the core.
 ---
 # Relevant
 Every Latin American and Caribbean country is in scope: Mexico; the South American countries

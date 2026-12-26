@@ -31,6 +31,10 @@ class Profile(BaseModel):
     max_items: int = 6
     min_relevance: float | None = None
     category: str | None = None
+    # other category id -> the stories that belong there instead. The scorer reads a line only
+    # when that category is in the run too (see `load_profiles`) and applies it only to an item
+    # scored for both, so no story is lost to a section that never sees it
+    goes_to: dict[str, str] = Field(default_factory=dict)
     schema_file: str | None = Field(default=None, alias="schema")
     body: str = ""
     output_schema: dict[str, Any] = Field(default_factory=dict)
@@ -61,6 +65,13 @@ class Profile(BaseModel):
             text = self.section(title)
             if text:
                 chunks.append(f"## {title}\n{text}")
+        if self.goes_to:
+            lines = "\n".join(f"- {pid}: {what}" for pid, what in self.goes_to.items())
+            chunks.append(
+                "## Belongs to another section\nAn item marked `Also scored for` one of these "
+                "sections scores at most 2 here when the core of the story is what the line "
+                f"gives to that section:\n{lines}"
+            )
         return "\n\n".join(chunks) or self.body
 
     @property
@@ -101,6 +112,8 @@ def load_profiles(cfg: Config, only: list[str] | None = None) -> dict[str, Profi
         if missing:
             raise ValueError(f"unknown profiles: {sorted(missing)}")
         out = {k: v for k, v in out.items() if k in wanted}
+    for prof in out.values():
+        prof.goes_to = {pid: what for pid, what in prof.goes_to.items() if pid in out}
     for pid, ov in cfg.profiles.overrides.items():
         if pid in out:
             for field in ("threshold", "max_items", "min_relevance"):

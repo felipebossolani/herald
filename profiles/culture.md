@@ -23,6 +23,11 @@ exclude: ["re:\\b(BBB\\d*|reality show|fofoca|horóscopo|signos)\\b",
 threshold: 6.0
 max_items: 3
 category: topics
+goes_to:
+  entertainment: >-
+    Film, television, streaming and music, their awards, business and regulation. Books, visual
+    arts, museums, theatre, dance, heritage and public cultural policy (Lei Rouanet, the Culture
+    Ministry's budget) stay here.
 ---
 # Relevant
 - Major awards, festivals and their results (Oscar, Cannes, Grammy, Jabuti, Emmy), and Brazilian

@@ -406,7 +406,10 @@ Markdown do perfil (relevância, o que ignorar, rubrica) + um contrato de saída
 A parte do perfil no prompt é idêntica em todos os lotes, o que faz o cache de prompt do
 provedor funcionar.</li>
 <li>Itens roteados para dois perfis candidatos (casamento automático ambíguo) recebem nota nos
-dois; a nota maior vence e define o perfil do item.</li>
+dois; a nota maior vence e define o perfil do item. Quando um dos dois cita o outro no seu
+<code>goes_to</code> (front matter), o item vai marcado com <code>Also scored for</code> e o prompt diz quais notícias
+são da outra seção, então vence a vizinha que é dona do assunto. Linhas sobre perfis fora da
+execução não entram no prompt.</li>
 <li>Robustez: JSON schema / modo JSON quando o provedor suporta; um novo prompt de correção se a
 saída vier inválida; ids que faltam na resposta são tentados de novo uma vez, num lote menor;
 depois disso, <code>score = null</code> (descartado, a menos que seja <code>must_keep</code>).</li>
@@ -436,7 +439,8 @@ jogos diferentes do mesmo campeonato chegam a 0,76. Sem provedor de IA, ou com u
 inválida, as notícias passam sem mudança.</li>
 <li><strong>Piso:</strong> toda categoria ativa com uma notícia elegível ganha até
 <code>digest.min_per_category</code> (padrão 1) vagas, para que uma categoria movimentada não tome o
-espaço de uma mais calma.</li>
+espaço de uma mais calma. Com mais de 50 categorias na execução pode haver menos vagas que
+categorias: o piso começa então pelas que têm as melhores notícias.</li>
 <li><strong>Preenche</strong> as vagas restantes por nota, dentro dos limites por perfil
 (<code>profiles.&lt;id&gt;.max_items</code>) e dos limites opcionais por grupo de categorias
 (<code>digest.groups.&lt;g&gt;.max_items</code>).</li>
@@ -702,7 +706,9 @@ do pré-filtro vira a nota), para smoke tests de custo zero.</li>
 │   ├── europe-central-east.yaml   # PL, CZ, SK, HU, RO, BG, SI, HR, UA, MD, BY (exile) press + central banks
 │   ├── europe-nordic-baltic.yaml  # DK, SE, NO, FI, IS, EE, LV, LT: local + English press, official
 │   ├── canada.yaml                # Canada: English and French news, Bank of Canada, StatCan, governments
-│   └── topics.yaml                # science, health, climate/energy, culture, startups/VC
+│   ├── topics.yaml                # science, health, climate/energy, culture, startups/VC
+│   ├── topics-2.yaml              # cybersecurity, defense, space, commodities, autos, games, film/TV/music, travel
+│   └── br-topics.yaml             # Brazil: agribusiness, energy/infrastructure, justice, real estate
 ├── src/herald/
 │   ├── cli.py                     # argparse: run, history, runs, sources, subscribers, bot, notify preview|send, dev sink
 │   ├── config.py                  # pydantic models, ${VAR}, .env
@@ -853,7 +859,7 @@ mantém os dois e deixa a nota do LLM decidir (§1.7). Não há uma chamada sepa
 classificação.</p>
 <p><strong>Categorias.</strong> Uma categoria é um perfil; o <code>category:</code> do front matter dele guarda a
 região (<code>brazil</code>, <code>latam</code>, <code>us</code>, <code>europe</code>, <code>apac</code>, <code>oceania</code>, <code>mea</code>, <code>canada</code>, <code>global</code>) ou <code>topics</code>, para assuntos acompanhados em várias regiões
-(<code>science</code>, <code>health</code>, <code>climate-energy</code>, <code>culture</code>, <code>startups-vc</code>), cujas fontes misturam veículos
+(<code>science</code>, <code>space</code>, <code>health</code>, <code>cybersecurity</code>, <code>games</code>...), cujas fontes misturam veículos
 brasileiros e globais. As categorias que uma instalação acompanha ficam em <code>profiles.enabled</code> no
 <code>config.json</code>, gravadas pelo <code>herald init</code> e pelo <code>herald categories</code> (<code>onboarding.py</code>, que
 edita o JSON cru para que os placeholders <code>${VAR}</code> sobrevivam). Só os perfis ativos são
@@ -1021,6 +1027,8 @@ require_any: []
 threshold: 6.0
 max_items: 6
 category: brazil
+goes_to:                  # stories another category takes, when the reader follows both
+  br-agro: Crops, livestock and farm policy that are not about a listed company.
 schema: _schema.json
 ---
 # Relevant

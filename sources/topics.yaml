@@ -141,6 +141,7 @@
   country: GB
   route:
   - science
+  - space
   checked_at: '2026-11-30'
   last_item_at: '2026-11-30'
 - id: bbc-science
@@ -156,6 +157,7 @@
   route:
   - science
   - climate-energy
+  - space
   checked_at: '2026-11-30'
   last_item_at: '2026-11-30'
 - id: nasa-news
@@ -170,6 +172,7 @@
   country: US
   route:
   - science
+  - space
   official: true
   checked_at: '2026-11-30'
   last_item_at: '2026-11-30'
@@ -184,6 +187,7 @@
   lang: en
   route:
   - science
+  - space
   official: true
   checked_at: '2026-11-30'
   last_item_at: '2026-11-26'
@@ -476,24 +480,28 @@
   country: BR
   route:
   - climate-energy
+  - br-energy-infra
   official: true
   checked_at: '2026-11-30'
   last_item_at: '2026-11-27'
 - id: aneel-noticias
   name: ANEEL - Notícias
   site: https://www.gov.br/aneel/pt-br/assuntos/noticias
-  type: rss
-  feed_url: https://www.gov.br/aneel/pt-br/assuntos/noticias/RSS
-  status: scrape_needed
+  type: govbr_news
+  status: ok
   tier: 1
   paywall: false
   lang: pt-BR
   country: BR
   route:
-  - climate-energy
+  - br-energy-infra
   official: true
-  checked_at: '2026-11-30'
-  note: no RSS/Atom feed found
+  options:
+    org: aneel
+    path: pt-br/assuntos/noticias
+  checked_at: '2026-12-25'
+  last_item_at: '2026-12-23'
+  note: 20 items in 30 days
 - id: mma-noticias
   name: Ministério do Meio Ambiente - Notícias
   site: https://www.gov.br/mma/pt-br/assuntos/noticias
@@ -521,6 +529,7 @@
   country: BR
   route:
   - climate-energy
+  - br-energy-infra
   checked_at: '2026-11-30'
   last_item_at: '2026-11-30'
 - id: canal-solar
@@ -660,6 +669,7 @@
   country: BR
   route:
   - culture
+  - entertainment
   checked_at: '2026-11-30'
   last_item_at: '2026-11-29'
 - id: minc-noticias
@@ -689,6 +699,7 @@
   country: BR
   route:
   - culture
+  - entertainment
   checked_at: '2026-11-30'
   last_item_at: '2026-11-29'
 - id: publishnews
@@ -717,6 +728,7 @@
   country: BR
   route:
   - culture
+  - entertainment
   checked_at: '2026-11-30'
   last_item_at: '2026-11-27'
 - id: guardian-culture
@@ -731,6 +743,7 @@
   country: GB
   route:
   - culture
+  - entertainment
   checked_at: '2026-11-30'
   last_item_at: '2026-11-30'
 - id: bbc-entertainment-arts
@@ -745,6 +758,7 @@
   country: GB
   route:
   - culture
+  - entertainment
   checked_at: '2026-11-30'
   last_item_at: '2026-11-30'
 - id: nyt-arts
@@ -759,6 +773,7 @@
   country: US
   route:
   - culture
+  - entertainment
   checked_at: '2026-11-30'
   last_item_at: '2026-11-30'
 - id: variety
@@ -773,6 +788,7 @@
   country: US
   route:
   - culture
+  - entertainment
   checked_at: '2026-11-30'
   last_item_at: '2026-11-30'
 - id: hollywood-reporter
@@ -787,6 +803,7 @@
   country: US
   route:
   - culture
+  - entertainment
   checked_at: '2026-11-30'
   last_item_at: '2026-11-30'
 - id: deadline
@@ -801,6 +818,7 @@
   country: US
   route:
   - culture
+  - entertainment
   checked_at: '2026-11-30'
   last_item_at: '2026-11-30'
 - id: pitchfork-news
@@ -815,6 +833,7 @@
   country: US
   route:
   - culture
+  - entertainment
   checked_at: '2026-11-30'
   last_item_at: '2026-11-30'
 - id: billboard
@@ -829,6 +848,7 @@
   country: US
   route:
   - culture
+  - entertainment
   checked_at: '2026-11-30'
   last_item_at: '2026-11-30'
 - id: artnews

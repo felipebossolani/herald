@@ -19,6 +19,10 @@ exclude: ["re:\\b(celebrity|royal family|football)\\b"]
 threshold: 6.5
 max_items: 4
 category: global
+goes_to:
+  commodities-agri: >-
+    Supply, stocks and prices of one commodity, unless the core is their effect on inflation, rates
+    or a country's accounts.
 ---
 # Relevant
 - Major central bank decisions outside the US and Brazil; IMF/World Bank/BIS reports with new data.
