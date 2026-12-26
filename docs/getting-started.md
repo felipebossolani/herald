@@ -37,7 +37,7 @@ ranking by keywords alone takes under a minute and about 200 MB, but is less pre
 
 ```
 06:00  scheduler starts `herald`
-       fetch ~1,220 sources → normalize → drop already published → pre-filter (no LLM)
+       fetch ~1,580 sources → normalize → drop already published → pre-filter (no LLM)
        → cluster → score (cheap model) → select (thresholds, caps, diversity)
        → write (strong model, pt-BR + en in one call) → render Markdown
        → deliver (every enabled channel: Telegram, WhatsApp, email, Slack, ...)
@@ -66,7 +66,7 @@ Design details: [`docs/architecture.md`](architecture.md) · Source status:
 
 Tagged releases publish a ready image, `ghcr.io/felipebossolani/herald`. Herald is in beta:
 `:beta` is the newest beta release, and every version also has its own tag, such as
-`:0.4.3-beta` (`:latest` arrives with the first stable release). Nothing to install but Docker:
+`:0.5.0-beta` (`:latest` arrives with the first stable release). Nothing to install but Docker:
 
 ```bash
 mkdir -p herald/data && cd herald

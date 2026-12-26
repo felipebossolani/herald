@@ -194,7 +194,7 @@ or with Docker inside a container), set <code>embeddings.threads</code> to the C
 (<a href="/docs/configuration/#configuration-reference">Configuration</a>). On a 1 GB machine, add swap, or set <code>embeddings.provider</code> to <code>none</code>:
 ranking by keywords alone takes under a minute and about 200 MB, but is less precise.</p>
 <pre><code>06:00  scheduler starts `herald`
-       fetch ~1,220 sources → normalize → drop already published → pre-filter (no LLM)
+       fetch ~1,580 sources → normalize → drop already published → pre-filter (no LLM)
        → cluster → score (cheap model) → select (thresholds, caps, diversity)
        → write (strong model, pt-BR + en in one call) → render Markdown
        → deliver (every enabled channel: Telegram, WhatsApp, email, Slack, ...)
@@ -216,7 +216,7 @@ total   $0.9814
 <h2 id="run-the-docker-image"><a class="anchor" href="#run-the-docker-image">Run the Docker image</a></h2>
 <p>Tagged releases publish a ready image, <code>ghcr.io/felipebossolani/herald</code>. Herald is in beta:
 <code>:beta</code> is the newest beta release, and every version also has its own tag, such as
-<code>:0.4.3-beta</code> (<code>:latest</code> arrives with the first stable release). Nothing to install but Docker:</p>
+<code>:0.5.0-beta</code> (<code>:latest</code> arrives with the first stable release). Nothing to install but Docker:</p>
 <pre><code class="language-bash">mkdir -p herald/data &amp;&amp; cd herald
 docker run --rm --entrypoint cat ghcr.io/felipebossolani/herald:beta /app/config.example.json &gt; config.json
 docker run --rm --entrypoint cat ghcr.io/felipebossolani/herald:beta /app/.env.example &gt; .env
