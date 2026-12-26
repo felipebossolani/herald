@@ -5,6 +5,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.2-beta] - 2026-12-25
+
+Patch beta: an event no longer appears twice under two headlines, sources that had gone
+quiet bring stories again, and a run close to another one reuses its embeddings.
+
 ### Added
 - RSS options `date_format`, for a feed whose dates follow no standard, and `url_date`, for a feed
   without dates whose links carry one (#199).
@@ -681,7 +686,8 @@ job on your own machine.
   workflow for API-key providers, cron recipe for subscription providers.
 - READMEs in English and Brazilian Portuguese.
 
-[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.4.1-beta...HEAD
+[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.4.2-beta...HEAD
+[0.4.2-beta]: https://github.com/felipebossolani/herald/compare/v0.4.1-beta...v0.4.2-beta
 [0.4.1-beta]: https://github.com/felipebossolani/herald/compare/v0.4.0-beta...v0.4.1-beta
 [0.4.0-beta]: https://github.com/felipebossolani/herald/compare/v0.3.10-beta...v0.4.0-beta
 [0.3.10-beta]: https://github.com/felipebossolani/herald/compare/v0.3.9-beta...v0.3.10-beta
