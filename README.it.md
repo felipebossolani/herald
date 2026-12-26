@@ -78,8 +78,8 @@ Attiva quanti vuoi dei 12 canali; ognuno sceglie le proprie lingue.
 
 - **Prima il Brasile, poi il mondo.** 52 categorie tra Brasile, America Latina, Stati Uniti,
   Europa, Asia-Pacifico, Oceania, Medio Oriente e Africa, Canada e il mondo, più temi come
-  scienza, salute, clima, cybersicurezza, difesa, cultura, videogiochi e viaggi. Il catalogo conta circa 2.230 fonti, dalle redazioni a BCB, IBGE, CVM, SEC e Fed; circa
-  1.220 vengono lette di default.
+  scienza, salute, clima, cybersicurezza, difesa, cultura, videogiochi e viaggi. Il catalogo conta circa 2.900 fonti, dalle redazioni a BCB, IBGE, CVM, SEC e Fed; circa
+  1.580 vengono lette di default.
 - **Ogni notizia una volta, con le sue fonti.** La stessa notizia raccontata da venti testate
   diventa una voce sola. I link li aggiunge il codice, mai il modello, quindi nessuna fonte può
   essere inventata.
