@@ -2,14 +2,70 @@
 
 Thanks for helping. Herald is small on purpose, so a few rules keep it that way.
 
+## Two easy ways to help
+
+Neither needs an issue first. If you would rather report than fix, use the
+[new source](.github/ISSUE_TEMPLATE/new_source.yml),
+[broken source](.github/ISSUE_TEMPLATE/broken_source.yml) or
+[translation fix](.github/ISSUE_TEMPLATE/translation_fix.yml) template.
+
+### Add a source
+
+1. In a checkout, build the image and make a shortcut that writes to your copy of the catalog:
+
+   ```bash
+   docker build -t herald:dev .
+   alias herald-dev='docker run --rm -it --user "$(id -u):$(id -g)" -e HERALD_AI_PROVIDER=none -v "$PWD/sources:/app/sources" -v "$PWD/docs:/app/docs" herald:dev'
+   ```
+
+2. Give Herald the site or its feed. It finds the feed, checks robots.txt and shows the catalog
+   entry before saving it:
+
+   ```bash
+   herald-dev sources add https://example.com
+   ```
+
+3. Edit the new entry, at the end of the `sources/*.yaml` file the command named. Without an AI
+   provider it has only defaults: set `name`, `lang`, `country`, `paywall` and `route` (category
+   ids are the file names in `profiles/`), and move it to the file that fits.
+4. Check that the feed is alive, recent and has dates Herald can read. This also updates
+   `docs/sources-report.md`:
+
+   ```bash
+   herald-dev sources validate --only <id>
+   ```
+
+5. Run `uv run python scripts/build_docs.py`, since the report is also a page of the site, then
+   [the tests](#run-the-tests-in-docker), and open the pull request.
+
+A site whose robots.txt refuses Herald, or that answers with a block, stays out. The fields and
+the options for unusual feeds are in [`docs/sources.md`](docs/sources.md#adding-a-source).
+
+### Fix a translation
+
+| What reads wrong | Where it lives |
+|---|---|
+| Briefing labels, dates, notifications, emails, bot replies | `src/herald/i18n.py`, one table per part, one entry per language |
+| Category names | `names` at the top of each `profiles/<id>.md` |
+| The website | `site/<language>/**/index.html`; English is at the root of `site/` |
+| A README | `README.<language>.md` |
+| A guide in Portuguese | `docs/pt-BR/`, then `uv run python scripts/build_docs.py` |
+
+Change the text and keep what is not text: placeholders such as `{date}`, commands, keys, file
+names and links. If you change a website headline, run `scripts/og-cards.sh` too. Then run
+[the tests](#run-the-tests-in-docker): they catch a lost placeholder or a page that no longer
+matches the others.
+
 ## Start with an issue
 
-Open an issue before you write code for anything bigger than a typo or a one-line fix: a new
-channel, provider, source plugin, category, config key or a change in behavior. Agreeing on the
-approach first saves both of us a rewrite. There are templates for
+Open an issue before you write code for anything bigger than the two above, a typo or a one-line
+fix: a new channel, provider, source plugin, category, config key or a change in behavior.
+Agreeing on the approach first saves both of us a rewrite. There are templates for
 [bugs](.github/ISSUE_TEMPLATE/bug_report.yml),
-[features](.github/ISSUE_TEMPLATE/feature_request.yml) and
-[new sources](.github/ISSUE_TEMPLATE/new_source.yml).
+[features](.github/ISSUE_TEMPLATE/feature_request.yml),
+[new sources](.github/ISSUE_TEMPLATE/new_source.yml),
+[broken sources](.github/ISSUE_TEMPLATE/broken_source.yml) and
+[translation fixes](.github/ISSUE_TEMPLATE/translation_fix.yml).
 
 ## Run the tests in Docker
 
