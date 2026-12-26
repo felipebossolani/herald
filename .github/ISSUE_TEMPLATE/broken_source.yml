@@ -1,0 +1,44 @@
+name: Broken source
+description: A source in the catalog stopped working, or its items come out wrong.
+labels: ["bug", "area:sources"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        `herald sources health` lists the sources that failed in your last runs, and
+        `herald sources validate --only <id>` checks one now. Paste the output below if you ran it.
+  - type: input
+    id: source
+    attributes:
+      label: Source id
+      description: The `id` in `sources/*.yaml`, or the source's name as the briefing shows it.
+      placeholder: e.g. my-outlet
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What is wrong
+      options:
+        - The feed moved, is gone or returns an error
+        - The feed works but its items are old or never appear
+        - Titles, dates or characters come out wrong
+        - It is behind a paywall now, or no longer is
+        - Its robots.txt or terms no longer allow automated access
+        - Wrong category, country or language
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: The output of the command, an example item with its link, and when it started if you know.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: replacement
+    attributes:
+      label: New feed address, if you found one
+      placeholder: https://example.com/feed/

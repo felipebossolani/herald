@@ -1,0 +1,48 @@
+name: Translation fix
+description: A word or sentence in Herald, its site or its docs reads wrong in your language.
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is for text people wrote: labels, category names, bot replies, the website, READMEs
+        and guides. If a story's summary is wrong or badly written, open a bug report instead:
+        the AI model wrote it.
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: e.g. French
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where you saw it
+      options:
+        - The briefing (headings, dates, labels, category names)
+        - A notification, email or bot reply
+        - The website
+        - A README
+        - A guide in docs/pt-BR
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Text as it is now
+      description: Copy it exactly, with a link to the page if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Text as it should be
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: Wrong meaning, grammar, or not how people say it. One line is enough.

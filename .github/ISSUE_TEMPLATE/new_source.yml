@@ -1,6 +1,6 @@
 name: New source
 description: Suggest a news site, newsletter or official data source for the catalog.
-labels: ["source"]
+labels: ["area:sources"]
 body:
   - type: markdown
     attributes:
