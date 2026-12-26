@@ -5,6 +5,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.3-beta] - 2026-12-25
+
+Patch beta: the install runbook finds a missing cron at the start, and hints name the command that
+works in your install.
+
 ### Changed
 - `herald schedule` no longer reads as scheduled when nothing is (#205): without a default time
   the enabled categories say `not scheduled`, and categories that are off show no days.
@@ -704,7 +709,8 @@ job on your own machine.
   workflow for API-key providers, cron recipe for subscription providers.
 - READMEs in English and Brazilian Portuguese.
 
-[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.4.2-beta...HEAD
+[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.4.3-beta...HEAD
+[0.4.3-beta]: https://github.com/felipebossolani/herald/compare/v0.4.2-beta...v0.4.3-beta
 [0.4.2-beta]: https://github.com/felipebossolani/herald/compare/v0.4.1-beta...v0.4.2-beta
 [0.4.1-beta]: https://github.com/felipebossolani/herald/compare/v0.4.0-beta...v0.4.1-beta
 [0.4.0-beta]: https://github.com/felipebossolani/herald/compare/v0.3.10-beta...v0.4.0-beta
