@@ -5,6 +5,50 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.0-beta] - 2026-12-26
+
+More of the world and more readers: news in local languages from Asia, the Middle East and Africa,
+twelve new categories, and briefings in twelve languages.
+
+### Added
+- About 490 working sources in local languages. Asia (#206): Japan, China, Taiwan, Hong Kong, South
+  Korea, India, Indonesia, Vietnam, Thailand, the Philippines, Malaysia and Singapore. Middle East,
+  Turkey and Africa (#207): 21 countries, in Arabic, Turkish, Hebrew, French, Portuguese, Swahili
+  and Amharic. About 1,580 sources are fetched by default.
+- Twelve categories, 52 in all (#208): cybersecurity, defense, space, commodities and agriculture,
+  autos and mobility, games, film, TV and music, and travel; for Brazil, agribusiness, energy and
+  infrastructure, justice and courts, and real estate. A config that lists its categories keeps
+  them as they are: turn new ones on with `herald categories add`. An empty list means all, so it
+  gets the twelve.
+- Briefings in Dutch, Polish, Turkish, Indonesian, Japanese and Korean (#209), twelve languages in
+  all. No native speaker has reviewed the six new ones yet: they are beta.
+- History search finds Japanese and Korean words inside text without spaces (#209). An existing
+  database is reindexed once, when it is first opened.
+- A real briefing to read before installing (#210): https://herald.day/sample/
+- Issue templates for a broken source and a translation fix, and short paths in `CONTRIBUTING.md`
+  for adding a source and fixing a translation (#210).
+- `goes_to` in a category profile says which stories belong to a neighboring category (#208).
+
+### Changed
+- One- and two-letter keywords in capitals, such as `AI` or `EU`, match only in capitals (#207):
+  "eu" is also "I" in Portuguese.
+- With more than 50 categories, the guaranteed story per category goes first to those with the best
+  stories, instead of always leaving out the last ones listed (#208). A briefing still holds at
+  most 50 stories.
+
+### Fixed
+- Watchlist tickers match only in capitals (#217). `NU`, in the example config, also matched "nu"
+  ("now" in Dutch, Swedish, Danish and Romanian) and took up to 207 of the 400 candidate slots.
+- Feeds in Shift_JIS, EUC-KR, GB2312, Big5 and the Windows code pages for Arabic, Hebrew and
+  Turkish are read even when they declare the wrong charset or none (#206, #207).
+- Dates without a UTC offset use the source's `timezone`; year-first dates, Arabic-Indic digits and
+  French and Indonesian month names are read (#206, #207).
+- Unrelated Korean headlines no longer join in one story because the local model scores them as
+  alike (#206).
+- The AI merge step no longer joins unrelated stories (#221). A mixed-up reply left a wrong "also
+  covered by" link and dropped the second story from the briefing: up to 8 of 35 stories in one
+  day. A story now joins another only when the local embeddings agree.
+
 ## [0.4.3-beta] - 2026-12-25
 
 Patch beta: the install runbook finds a missing cron at the start, and hints name the command that
@@ -709,7 +753,8 @@ job on your own machine.
   workflow for API-key providers, cron recipe for subscription providers.
 - READMEs in English and Brazilian Portuguese.
 
-[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.4.3-beta...HEAD
+[Unreleased]: https://github.com/felipebossolani/herald/compare/v0.5.0-beta...HEAD
+[0.5.0-beta]: https://github.com/felipebossolani/herald/compare/v0.4.3-beta...v0.5.0-beta
 [0.4.3-beta]: https://github.com/felipebossolani/herald/compare/v0.4.2-beta...v0.4.3-beta
 [0.4.2-beta]: https://github.com/felipebossolani/herald/compare/v0.4.1-beta...v0.4.2-beta
 [0.4.1-beta]: https://github.com/felipebossolani/herald/compare/v0.4.0-beta...v0.4.1-beta
