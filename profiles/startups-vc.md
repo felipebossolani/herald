@@ -7,6 +7,12 @@ names:
   fr: "Start-up et capital-risque"
   it: "Startup e venture capital"
   de: "Start-ups und Wagniskapital"
+  nl: "Start-ups en durfkapitaal"
+  pl: "Start-upy i venture capital"
+  tr: "Girişimler ve Girişim Sermayesi"
+  id: "Startup & Modal Ventura"
+  ja: "スタートアップ・VC"
+  ko: "스타트업·VC"
 description: >
   Ecossistema de startups e venture capital no Brasil, na América Latina e no mundo: rodadas de
   investimento, fundos de VC e captação de fundos, unicórnios, fusões e aquisições de startups,

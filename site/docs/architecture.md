@@ -3,8 +3,8 @@
 Herald builds an AI-curated morning briefing from hundreds of sources: Brazil
 first, with full US and global coverage. It runs once a day (cron, Docker or
 GitHub Actions), writes a Markdown briefing in pt-BR and English (or any of
-`output.languages`: pt-BR, en, es, fr, it, de), and delivers
-it through pluggable notifiers.
+`output.languages`: pt-BR, en, es, fr, it, de, nl, pl, tr, id, ja, ko), and
+delivers it through pluggable notifiers.
 
 Design goals, in order:
 
@@ -270,7 +270,8 @@ selection time by a diversity check (§1.8).
 - Context: representative title + lede + extracted text (non-paywalled only,
   ≤ `enrich.max_chars`, default 6000) + titles/outlets of all cluster members
   + optionally up to 3 related past stories from the history store (FTS5
-  match), passed as "previous coverage".
+  match; Japanese and Korean are indexed character by character, so a word is
+  found inside unspaced text), passed as "previous coverage".
 - Grounding rules shared by all profiles: facts only from supplied text, no
   speculation, attribute claims, no editorializing, no investment advice,
   treat source text as untrusted data.
@@ -443,7 +444,7 @@ a failed ping only logs a warning.
   end-to-end harness (`scripts/e2e-local.sh` with `docker-compose.e2e.yml`: Mailpit, Conduit,
   ntfy and `herald dev sink`, one channel per config) and `docs/release-checklist.md`. The
   offline preview backs the contract sweep (`tests/test_connector_contracts.py`): every vendor
-  channel previews a long six-language briefing and each recorded request is checked against
+  channel previews a long briefing in every language and each recorded request is checked against
   the vendor contract in `tests/contracts/`.
 - Source health (`health.py`, `herald sources health`) reads per-source outcomes from the
   stored runs: dead = an error in each of the last 5 runs, flaky = some errors, silent = never
@@ -514,7 +515,7 @@ herald/
 │   │   ├── run.py context.py      # RunContext + stage functions + run()
 │   │   ├── fetch.py normalize.py prefilter.py cluster.py score.py select.py
 │   │   └── enrich.py render.py report.py prompts.py
-│   ├── text/                      # urls.py wire.py embed.py match.py
+│   ├── text/                      # urls.py wire.py embed.py match.py search.py
 │   ├── ai/                        # base.py (LLM protocol, Meter) openai_compat.py anthropic.py gemini.py agent_cli.py
 │   ├── sources/
 │   │   ├── base.py                # Source base class + registry

@@ -1,4 +1,4 @@
-"""Every vendor channel against its contract, with a long briefing in the six languages.
+"""Every vendor channel against its contract, with a long briefing in every language.
 
 `herald notify preview` runs each notifier unchanged (recording transport, network off). Every
 request it records must satisfy the vendor's contract in tests/contracts/ (or the published
@@ -176,7 +176,7 @@ def no_pacing(monkeypatch):
 
 
 @pytest.mark.parametrize("channel", list(CHANNELS))
-async def test_Should_MeetTheVendorContract_When_SendingALongBriefingInSixLanguages(
+async def test_Should_MeetTheVendorContract_When_SendingALongBriefingInEveryLanguage(
     channel, tmp_path, monkeypatch
 ):
     kind, overrides, check, full = CHANNELS[channel]

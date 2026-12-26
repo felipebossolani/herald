@@ -7,6 +7,12 @@ names:
   fr: "Économie européenne"
   it: "Economia europea"
   de: "Europäische Wirtschaft"
+  nl: "Europese economie"
+  pl: "Gospodarka Europy"
+  tr: "Avrupa Ekonomisi"
+  id: "Ekonomi Eropa"
+  ja: "欧州経済"
+  ko: "유럽 경제"
 description: >
   European economy and central banks across the whole continent: the ECB and Bank of England, plus
   the Riksbank, Norges Bank, Swiss National Bank, Danmarks Nationalbank and the central banks of

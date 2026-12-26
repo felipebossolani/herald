@@ -11,7 +11,8 @@ from datetime import date
 from typing import Any
 
 # Output languages Herald can write (`output.languages`, notifier `languages`, `--lang`).
-LANGUAGES = ("pt-BR", "en", "es", "fr", "it", "de")
+# The last six have had no review by a native speaker: beta, as docs/configuration.md says.
+LANGUAGES = ("pt-BR", "en", "es", "fr", "it", "de", "nl", "pl", "tr", "id", "ja", "ko")
 
 # How the enrichment prompt names each language.
 PROMPT_NAMES = {
@@ -21,6 +22,12 @@ PROMPT_NAMES = {
     "fr": "French (fr)",
     "it": "Italian (it)",
     "de": "German (de)",
+    "nl": "Dutch (nl)",
+    "pl": "Polish (pl)",
+    "tr": "Turkish (tr)",
+    "id": "Indonesian (id)",
+    "ja": "Japanese (ja, plain newspaper style)",
+    "ko": "Korean (ko, plain newspaper style)",
 }
 
 
@@ -116,6 +123,92 @@ RENDER = {
         "truncated": "{shown} von {total} Rubriken (gekürzt wegen der Größenbegrenzung).",
         "full_briefing": "Vollständiges Briefing",
     },
+    "nl": {
+        "title": "Herald — {date}",
+        "why": "Waarom dit belangrijk is",
+        "sources": "Bronnen",
+        "also": "ook bij",
+        "upcoming": "Agenda",
+        "counts": "{stories} berichten geselecteerd uit {items} artikelen van {sources} bronnen.",
+        "empty": "Vandaag is geen enkel bericht door de filters gekomen.",
+        "paywall": "betaalmuur",
+        "wire": "persbureau",
+        "footer": "Samengesteld door Herald. Automatische samenvattingen; raadpleeg de bronnen.",
+        "truncated": "{shown} van {total} rubrieken (ingekort vanwege de maximale lengte).",
+        "full_briefing": "Volledige briefing",
+    },
+    "pl": {
+        "title": "Herald — {date}",
+        "why": "Dlaczego to ważne",
+        "sources": "Źródła",
+        "also": "także w",
+        "upcoming": "Kalendarium",
+        "counts": (
+            "Wybrane wiadomości: {stories}. Przejrzane publikacje: {items}, źródła: {sources}."
+        ),
+        "empty": "Dziś żadna wiadomość nie przeszła przez filtry.",
+        "paywall": "dostęp płatny",
+        "wire": "agencja",
+        "footer": "Przygotowane przez Herald. Streszczenia są automatyczne; sprawdź źródła.",
+        "truncated": "{shown} z {total} sekcji (skrócono ze względu na limit długości).",
+        "full_briefing": "Pełny briefing",
+    },
+    "tr": {
+        "title": "Herald — {date}",
+        "why": "Neden önemli",
+        "sources": "Kaynaklar",
+        "also": "ayrıca",
+        "upcoming": "Ajanda",
+        "counts": "{sources} kaynaktaki {items} haber arasından {stories} haber seçildi.",
+        "empty": "Bugün filtreleri geçen haber olmadı.",
+        "paywall": "ücretli erişim",
+        "wire": "ajans",
+        "footer": "Herald tarafından hazırlandı. Özetler otomatiktir; kaynakları kontrol edin.",
+        "truncated": "Gösterilen bölüm: {shown}/{total} (uzunluk sınırı nedeniyle kısaltıldı).",
+        "full_briefing": "Bültenin tamamı",
+    },
+    "id": {
+        "title": "Herald — {date}",
+        "why": "Mengapa ini penting",
+        "sources": "Sumber",
+        "also": "juga di",
+        "upcoming": "Agenda",
+        "counts": "{stories} berita pilihan dari {items} artikel di {sources} sumber.",
+        "empty": "Tidak ada berita yang lolos filter hari ini.",
+        "paywall": "berbayar",
+        "wire": "kantor berita",
+        "footer": "Disusun oleh Herald. Ringkasan otomatis; periksa sumbernya.",
+        "truncated": "{shown} dari {total} rubrik (dipotong karena batas panjang).",
+        "full_briefing": "Ringkasan lengkap",
+    },
+    "ja": {
+        "title": "Herald — {date}",
+        "why": "なぜ重要か",
+        "sources": "出典",
+        "also": "関連報道",
+        "upcoming": "今後の予定",
+        "counts": "{sources}媒体の記事{items}件から{stories}件を選びました。",
+        "empty": "本日は選定基準を満たす記事がありませんでした。",
+        "paywall": "有料記事",
+        "wire": "通信社",
+        "footer": "Heraldが自動で要約しました。詳細は出典をご確認ください。",
+        "truncated": "全{total}セクション中{shown}セクションを表示（文字数の上限により一部省略）。",
+        "full_briefing": "全文を読む",
+    },
+    "ko": {
+        "title": "Herald — {date}",
+        "why": "왜 중요한가",
+        "sources": "출처",
+        "also": "관련 보도",
+        "upcoming": "주요 일정",
+        "counts": "{sources}개 매체의 기사 {items}건 가운데 {stories}건을 골랐습니다.",
+        "empty": "오늘은 선정 기준을 통과한 기사가 없습니다.",
+        "paywall": "유료 기사",
+        "wire": "통신사",
+        "footer": "Herald가 자동으로 요약했습니다. 자세한 내용은 출처를 확인하세요.",
+        "truncated": "전체 {total}개 섹션 중 {shown}개 표시(길이 제한으로 일부 생략).",
+        "full_briefing": "브리핑 전문 보기",
+    },
 }
 
 # Weekdays start on Monday (date.weekday() == 0). English uses strftime instead.
@@ -179,7 +272,85 @@ DATES: dict[str, dict[str, Any]] = {
         "long": "{weekday}, {day}. {month} {year}",
         "short_fmt": "{wd} {d:%d.%m.}",
     },
+    "nl": {
+        "weekdays": [
+            "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "zondag",
+        ],
+        "short": ["ma", "di", "wo", "do", "vr", "za", "zo"],
+        "months": [
+            "januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus",
+            "september", "oktober", "november", "december",
+        ],
+        "long": "{weekday} {day} {month} {year}",
+        "short_fmt": "{wd} {d:%d-%m}",
+    },
+    "pl": {
+        "weekdays": [
+            "poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota", "niedziela",
+        ],
+        "short": ["pon.", "wt.", "śr.", "czw.", "pt.", "sob.", "niedz."],
+        "months": [
+            "stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia",
+            "września", "października", "listopada", "grudnia",
+        ],
+        "long": "{weekday}, {day} {month} {year}",
+        "short_fmt": "{wd} {d:%d.%m}",
+    },
+    "tr": {
+        "weekdays": ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"],
+        "short": ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"],
+        "months": [
+            "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül",
+            "Ekim", "Kasım", "Aralık",
+        ],
+        "long": "{day} {month} {year} {weekday}",
+        "short_fmt": "{d:%d.%m} {wd}",
+    },
+    "id": {
+        "weekdays": ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"],
+        "short": ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"],
+        "months": [
+            "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus",
+            "September", "Oktober", "November", "Desember",
+        ],
+        "long": "{weekday}, {day} {month} {year}",
+        "short_fmt": "{wd} {d:%d/%m}",
+    },
+    "ja": {
+        "weekdays": ["月", "火", "水", "木", "金", "土", "日"],
+        "short": ["月", "火", "水", "木", "金", "土", "日"],
+        "months": [
+            "1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月",
+            "12月",
+        ],
+        "long": "{year}年{month}{day}日（{weekday}）",
+        "short_fmt": "{d.month}/{d.day}（{wd}）",
+    },
+    "ko": {
+        "weekdays": ["월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일"],
+        "short": ["월", "화", "수", "목", "금", "토", "일"],
+        "months": [
+            "1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월",
+            "12월",
+        ],
+        "long": "{year}년 {month} {day}일 {weekday}",
+        "short_fmt": "{d.month}/{d.day}({wd})",
+    },
 }  # fmt: skip
+
+
+# East Asian fonts per language, tried after the Latin ones: (serif, sans). Without them a mail
+# client or browser may draw Japanese with Chinese glyphs.
+CJK_FONTS = {
+    "ja": (
+        "'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP','Noto Serif CJK JP'",
+        "'Hiragino Sans','Yu Gothic',Meiryo,'Noto Sans JP','Noto Sans CJK JP'",
+    ),
+    "ko": (
+        "AppleMyungjo,'Nanum Myeongjo','Noto Serif KR','Noto Serif CJK KR',Batang",
+        "'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR'",
+    ),
+}
 
 
 def long_date(d: date, lang: str) -> str:
@@ -206,44 +377,65 @@ REGIONS = {
     "brazil": {
         "pt-BR": "Brasil", "en": "Brazil", "es": "Brasil", "fr": "Brésil", "it": "Brasile",
         "de": "Brasilien",
+        "nl": "Brazilië", "pl": "Brazylia", "tr": "Brezilya", "id": "Brasil", "ja": "ブラジル",
+        "ko": "브라질",
     },
     "latam": {
         "pt-BR": "América Latina", "en": "Latin America", "es": "América Latina",
         "fr": "Amérique latine", "it": "America Latina", "de": "Lateinamerika",
+        "nl": "Latijns-Amerika", "pl": "Ameryka Łacińska", "tr": "Latin Amerika",
+        "id": "Amerika Latin", "ja": "中南米", "ko": "중남미",
     },
     "us": {
         "pt-BR": "Estados Unidos", "en": "United States", "es": "Estados Unidos",
         "fr": "États-Unis", "it": "Stati Uniti", "de": "USA",
+        "nl": "Verenigde Staten", "pl": "Stany Zjednoczone", "tr": "ABD",
+        "id": "Amerika Serikat", "ja": "米国", "ko": "미국",
     },
     "europe": {
         "pt-BR": "Europa", "en": "Europe", "es": "Europa", "fr": "Europe", "it": "Europa",
         "de": "Europa",
+        "nl": "Europa", "pl": "Europa", "tr": "Avrupa", "id": "Eropa", "ja": "欧州",
+        "ko": "유럽",
     },
     "apac": {
         "pt-BR": "Ásia-Pacífico", "en": "Asia-Pacific", "es": "Asia-Pacífico",
         "fr": "Asie-Pacifique", "it": "Asia-Pacifico", "de": "Asien-Pazifik",
+        "nl": "Azië-Pacific", "pl": "Azja i Pacyfik", "tr": "Asya-Pasifik", "id": "Asia-Pasifik",
+        "ja": "アジア太平洋", "ko": "아시아·태평양",
     },
     "oceania": {
         "pt-BR": "Oceania", "en": "Oceania", "es": "Oceanía", "fr": "Océanie", "it": "Oceania",
         "de": "Ozeanien",
+        "nl": "Oceanië", "pl": "Oceania", "tr": "Okyanusya", "id": "Oseania", "ja": "オセアニア",
+        "ko": "오세아니아",
     },
     "mea": {
         "pt-BR": "Oriente Médio e África", "en": "Middle East and Africa",
         "es": "Oriente Medio y África", "fr": "Moyen-Orient et Afrique",
         "it": "Medio Oriente e Africa", "de": "Naher Osten und Afrika",
+        "nl": "Midden-Oosten en Afrika", "pl": "Bliski Wschód i Afryka",
+        "tr": "Orta Doğu ve Afrika", "id": "Timur Tengah & Afrika", "ja": "中東・アフリカ",
+        "ko": "중동·아프리카",
     },
     "canada": {
         "pt-BR": "Canadá", "en": "Canada", "es": "Canadá", "fr": "Canada", "it": "Canada",
         "de": "Kanada",
+        "nl": "Canada", "pl": "Kanada", "tr": "Kanada", "id": "Kanada", "ja": "カナダ",
+        "ko": "캐나다",
     },
     "global": {
         "pt-BR": "Global", "en": "Global", "es": "Global", "fr": "Monde", "it": "Mondo",
         "de": "Global",
+        "nl": "Wereld", "pl": "Świat", "tr": "Küresel", "id": "Global", "ja": "世界",
+        "ko": "세계",
     },
     # cross-region subjects (science, culture...)
     "topics": {
         "pt-BR": "Temas", "en": "Topics", "es": "Temas", "fr": "Thèmes", "it": "Temi",
         "de": "Themen",
+        "nl": "Thema's", "pl": "Tematy", "tr": "Konular", "id": "Topik", "ja": "テーマ別",
+        "ko": "주제별",
     },
 }  # fmt: skip
 
@@ -286,6 +478,42 @@ SITE = {
         "description": "Herald liest Hunderte Quellen, damit Sie nur eine Seite lesen müssen.",
         "archive": "Alle Briefings",
         "feeds": "Abonnieren",
+    },
+    "nl": {
+        "feed_title": "Herald — dagelijkse briefing",
+        "description": "Herald leest honderden bronnen, zodat jij maar één pagina hoeft te lezen.",
+        "archive": "Alle briefings",
+        "feeds": "Abonneren",
+    },
+    "pl": {
+        "feed_title": "Herald — codzienny briefing",
+        "description": "Herald czyta setki źródeł, a Tobie wystarczy jedna strona.",
+        "archive": "Wszystkie briefingi",
+        "feeds": "Subskrybuj",
+    },
+    "tr": {
+        "feed_title": "Herald — günlük haber bülteni",
+        "description": "Herald yüzlerce kaynağı okur, size okumanız için tek bir sayfa bırakır.",
+        "archive": "Tüm bültenler",
+        "feeds": "Abone ol",
+    },
+    "id": {
+        "feed_title": "Herald — ringkasan berita harian",
+        "description": "Herald membaca ratusan sumber agar Anda cukup membaca satu halaman.",
+        "archive": "Semua ringkasan",
+        "feeds": "Berlangganan",
+    },
+    "ja": {
+        "feed_title": "Herald — 毎日のニュースブリーフィング",
+        "description": "Heraldが数百の情報源に目を通し、1ページにまとめてお届けします。",
+        "archive": "ブリーフィング一覧",
+        "feeds": "購読",
+    },
+    "ko": {
+        "feed_title": "Herald — 매일 받는 뉴스 브리핑",
+        "description": "Herald가 수백 개 매체를 읽고 한 페이지로 정리해 드립니다.",
+        "archive": "전체 브리핑",
+        "feeds": "구독",
     },
 }
 
@@ -335,6 +563,48 @@ PUSH = {
         "open": "Briefing öffnen",
         "alert": "Herald: Der Lauf ist fehlgeschlagen",
     },
+    "nl": {
+        "title": "Je Herald van {date} staat klaar",
+        "count": "{n} berichten. Het belangrijkste:",
+        "count_one": "1 bericht:",
+        "open": "Briefing openen",
+        "alert": "Herald: de run is mislukt",
+    },
+    "pl": {
+        "title": "Twój Herald jest gotowy: {date}",
+        "count": "{n} wiadomości. Najważniejsze:",
+        "count_one": "1 wiadomość:",
+        "open": "Otwórz briefing",
+        "alert": "Herald: przygotowanie briefingu nie powiodło się",
+    },
+    "tr": {
+        "title": "{date} tarihli Herald bülteniniz hazır",
+        "count": "{n} haber. Öne çıkanlar:",
+        "count_one": "1 haber:",
+        "open": "Bülteni aç",
+        "alert": "Herald: bülten hazırlanamadı",
+    },
+    "id": {
+        "title": "Herald Anda untuk {date} sudah siap",
+        "count": "{n} berita. Yang utama:",
+        "count_one": "1 berita:",
+        "open": "Buka ringkasan",
+        "alert": "Herald: proses gagal",
+    },
+    "ja": {
+        "title": "{date}のHeraldをお届けします",
+        "count": "全{n}件。主なニュース:",
+        "count_one": "本日のニュース1件:",
+        "open": "ブリーフィングを開く",
+        "alert": "Herald: 実行に失敗しました",
+    },
+    "ko": {
+        "title": "{date} Herald 브리핑이 도착했습니다",
+        "count": "총 {n}건. 주요 뉴스:",
+        "count_one": "뉴스 1건:",
+        "open": "브리핑 열기",
+        "alert": "Herald: 실행에 실패했습니다",
+    },
 }
 
 
@@ -364,6 +634,30 @@ ALERT = {
     "de": {
         "title": "Herald: Das Briefing vom {date} ist fehlgeschlagen",
         "body": "**{title}** (Lauf {run_id}).\n\n{detail}\n\nBericht: {report}",
+    },
+    "nl": {
+        "title": "Herald: de briefing van {date} is mislukt",
+        "body": "**{title}** (run {run_id}).\n\n{detail}\n\nRapport: {report}",
+    },
+    "pl": {
+        "title": "Herald: nie udało się przygotować briefingu z {date}",
+        "body": "**{title}** (przebieg {run_id}).\n\n{detail}\n\nRaport: {report}",
+    },
+    "tr": {
+        "title": "Herald: {date} tarihli bülten hazırlanamadı",
+        "body": "**{title}** (çalıştırma {run_id}).\n\n{detail}\n\nRapor: {report}",
+    },
+    "id": {
+        "title": "Herald: ringkasan {date} gagal dibuat",
+        "body": "**{title}** (proses {run_id}).\n\n{detail}\n\nLaporan: {report}",
+    },
+    "ja": {
+        "title": "Herald: {date}のブリーフィングを作成できませんでした",
+        "body": "**{title}** (実行ID {run_id})\n\n{detail}\n\nレポート: {report}",
+    },
+    "ko": {
+        "title": "Herald: {date} 브리핑을 만들지 못했습니다",
+        "body": "**{title}** (실행 ID {run_id})\n\n{detail}\n\n보고서: {report}",
     },
 }
 
@@ -402,6 +696,30 @@ EMAIL_FOOTER = {
         "Sie erhalten Herald, weil Sie Ihr Abonnement bestätigt haben. "
         '<a href="{unsub}">Abmelden</a> · <a href="{privacy}">Datenschutz</a>'
     ),
+    "nl": (
+        'Je ontvangt Herald omdat je je aanmelding hebt bevestigd. <a href="{unsub}">Afmelden</a> '
+        '· <a href="{privacy}">Privacy</a>'
+    ),
+    "pl": (
+        'Otrzymujesz Herald, ponieważ subskrypcja została potwierdzona. <a href="{unsub}">Anuluj '
+        'subskrypcję</a> · <a href="{privacy}">Prywatność</a>'
+    ),
+    "tr": (
+        'Aboneliğinizi onayladığınız için Herald\'ı alıyorsunuz. <a href="{unsub}">Abonelikten '
+        'çık</a> · <a href="{privacy}">Gizlilik</a>'
+    ),
+    "id": (
+        'Anda menerima Herald karena telah mengonfirmasi langganan. <a href="{unsub}">Berhenti '
+        'berlangganan</a> · <a href="{privacy}">Privasi</a>'
+    ),
+    "ja": (
+        "このメールは、Heraldの購読を確認された方にお送りしています。 <a "
+        'href="{unsub}">配信停止</a> · <a href="{privacy}">プライバシー</a>'
+    ),
+    "ko": (
+        'Herald 구독을 확인하신 분께 보내 드리는 메일입니다. <a href="{unsub}">구독 해지</a> · <a '
+        'href="{privacy}">개인정보 처리방침</a>'
+    ),
 }
 EMAIL_CONFIRM = {
     "pt-BR": (
@@ -436,6 +754,43 @@ EMAIL_CONFIRM = {
         "\n\n{link}\n\nWenn Sie das nicht angefordert haben, ignorieren Sie diese Nachricht; "
         "Ihre Adresse wird nicht verwendet.",
     ),
+    "nl": (
+        "Bevestig je aanmelding voor Herald",
+        "Bevestig je aanmelding om de dagelijkse briefing van Herald te ontvangen:\n\n"
+        "{link}\n\n"
+        "Heb je hier niet om gevraagd? Negeer dan dit bericht; je adres wordt niet gebruikt.",
+    ),
+    "pl": (
+        "Potwierdź subskrypcję Herald",
+        "Aby otrzymywać codzienny briefing Herald, potwierdź subskrypcję:\n\n"
+        "{link}\n\n"
+        "Jeśli to nie Twoja prośba, zignoruj tę wiadomość; Twój adres nie zostanie użyty.",
+    ),
+    "tr": (
+        "Herald aboneliğinizi onaylayın",
+        "Günlük Herald bültenini almak için aboneliğinizi onaylayın:\n\n"
+        "{link}\n\n"
+        "Bu isteği siz yapmadıysanız bu iletiyi dikkate almayın; adresiniz kullanılmayacak.",
+    ),
+    "id": (
+        "Konfirmasi langganan Herald Anda",
+        "Untuk menerima ringkasan berita harian Herald, konfirmasikan langganan Anda:\n\n"
+        "{link}\n\n"
+        "Jika Anda tidak memintanya, abaikan pesan ini; alamat Anda tidak akan digunakan.",
+    ),
+    "ja": (
+        "Herald購読のご確認",
+        "Heraldのブリーフィングを毎日受け取るには、次のリンクから購読を確認してください。\n\n"
+        "{link}\n\n"
+        "お心当たりのない場合は、このメールを破棄してください。"
+        "アドレスが使用されることはありません。",
+    ),
+    "ko": (
+        "Herald 구독을 확인해 주세요",
+        "Herald 데일리 브리핑을 받으려면 아래 링크에서 구독을 확인해 주세요.\n\n"
+        "{link}\n\n"
+        "직접 신청하지 않으셨다면 이 메일을 무시하세요. 주소는 사용되지 않습니다.",
+    ),
 }
 
 
@@ -444,6 +799,9 @@ EMAIL_CONFIRM = {
 # What a user may type after /lang (and the client language hints) -> output language.
 BOT_LANGS = {
     "pt": "pt-BR", "pt-br": "pt-BR", "en": "en", "es": "es", "fr": "fr", "it": "it", "de": "de",
+    "nl": "nl", "pl": "pl", "tr": "tr", "id": "id", "ja": "ja", "ko": "ko",
+    # country codes people type for the language, and the old code for Indonesian
+    "jp": "ja", "kr": "ko", "in": "id",
 }  # fmt: skip
 
 BOT = {
@@ -843,5 +1201,399 @@ BOT = {
         "nothing": "Über diesen Chat ist nichts gespeichert.",
         "deleted": "Alle Daten dieses Chats wurden gelöscht. Senden Sie /start, um zurückzukehren.",
         "unknown_command": "Unbekannter Befehl.",
+    },
+    "nl": {
+        "start": (
+            "**Herald** stuurt elke dag een briefing met het nieuws dat ertoe doet, geselecteerd "
+            "door AI.\n\n"
+            "Bevestig hieronder of stuur /start confirm om je aan te melden. We bewaren alleen de "
+            "id van deze chat, je taal, de categorieën die je volgt en het moment van je "
+            "toestemming (meer in /privacy). Met /stop meld je je af en met /delete wis je alles."
+        ),
+        "already": "Je bent al aangemeld. /help toont de commando's.",
+        "confirmed": (
+            "Aanmelding bevestigd. Je krijgt voortaan elke dag de briefing (taal: {lang}).\n\n"
+            "/categories om onderwerpen te kiezen, /today voor de nieuwste briefing, /stop om je "
+            "af te melden."
+        ),
+        "stopped": (
+            "Je bent afgemeld en krijgt geen briefings meer. We bewaren de afmelding 30 dagen als "
+            "bewijs; met /delete wis je alles meteen."
+        ),
+        "not_subscribed": "Je bent niet aangemeld. Stuur /start om je aan te melden.",
+        "categories_all": "Je volgt alle categorieën van deze Herald.",
+        "categories_some": "Je volgt {n} van de {total} categorieën.",
+        "categories_hint": (
+            "Gebruik /follow <id> of /unfollow <id>. Groepen werken ook: br, latam, us, eu, apac, "
+            "oceania, mea, ca, global, topics, sports. Volg je alles, dan beperkt /follow de "
+            "briefing tot je keuze; met /follow all volg je weer alles."
+        ),
+        "categories_public": "Categorieën van deze Herald (meld je aan met /start om te kiezen):",
+        "following": "Je volgt nu: {names}.",
+        "unknown": "Onbekende categorie: {value}. Zie /categories.",
+        "usage_follow": "Gebruik: /follow <categorie>. Zie /categories.",
+        "usage_unfollow": "Gebruik: /unfollow <categorie>. Zie /categories.",
+        "last_category": "Er moet minstens één categorie overblijven. Afmelden doe je met /stop.",
+        "today_none": "Er is nog geen briefing gepubliceerd.",
+        "today_empty": "*Vandaag niets in jouw categorieën.*",
+        "lang_set": "Taal ingesteld: {lang}.",
+        "usage_lang": "Gebruik: /lang {options}",
+        "help": (
+            "**Commando's**\n"
+            "/start — aanmelden (bevestiging in twee stappen)\n"
+            "/stop — afmelden\n"
+            "/today — de nieuwste briefing\n"
+            "/categories — beschikbare categorieën en wat je volgt\n"
+            "/follow <id> — een categorie volgen\n"
+            "/unfollow <id> — een categorie niet meer volgen\n"
+            "/lang {options} — taal\n"
+            "/privacy — wat we bewaren\n"
+            "/export — je gegevens\n"
+            "/delete — je gegevens wissen"
+        ),
+        "privacy": (
+            "**Privacy**\n"
+            "Na je bevestiging bewaren we: de id van deze chat, je taal, de categorieën die je "
+            "volgt, wanneer en waar je toestemming hebt gegeven en, als je je afmeldt, wanneer. Je "
+            "berichten bewaren we niet: de bot leest alleen commando's die aan hem zijn gericht. "
+            "Een /start zonder bevestiging bewaart alleen de chat-id en de taal, maximaal 24 "
+            "uur.\n\n"
+            "Na /stop blijft de registratie 30 dagen staan als bewijs van de afmelding; daarna "
+            "wordt ze gewist. /export toont alles wat is opgeslagen; /delete wist het meteen."
+        ),
+        "privacy_url": "Volledig privacybeleid: {url}",
+        "export": "Alles wat Herald over deze chat bewaart:",
+        "nothing": "Over deze chat is niets opgeslagen.",
+        "deleted": "Alle gegevens van deze chat zijn gewist. Stuur /start om terug te komen.",
+        "unknown_command": "Onbekend commando.",
+    },
+    "pl": {
+        "start": (
+            "**Herald** codziennie wysyła briefing z najważniejszymi wiadomościami wybranymi przez "
+            "AI.\n\n"
+            "Aby włączyć subskrypcję, potwierdź poniżej lub wyślij /start confirm. Przechowujemy "
+            "tylko identyfikator tego czatu, język, obserwowane kategorie i datę wyrażenia zgody "
+            "(szczegóły: /privacy). Polecenie /stop kończy subskrypcję, a /delete usuwa wszystkie "
+            "dane."
+        ),
+        "already": "Subskrypcja jest już aktywna. Listę poleceń pokazuje /help.",
+        "confirmed": (
+            "Subskrypcja potwierdzona. Codzienny briefing będzie przychodzić na ten czat (język: "
+            "{lang}).\n\n"
+            "/categories – wybór tematów, /today – najnowszy briefing, /stop – rezygnacja."
+        ),
+        "stopped": (
+            "Subskrypcja anulowana; kolejne briefingi nie będą wysyłane. Informację o rezygnacji "
+            "przechowujemy 30 dni jako dowód; /delete usuwa wszystko od razu."
+        ),
+        "not_subscribed": "Nie masz aktywnej subskrypcji. Wyślij /start, aby ją włączyć.",
+        "categories_all": "Obserwujesz wszystkie kategorie tego Heralda.",
+        "categories_some": "Obserwujesz {n} z {total} kategorii.",
+        "categories_hint": (
+            "Użyj /follow <id> lub /unfollow <id>. Działają też grupy: br, latam, us, eu, apac, "
+            "oceania, mea, ca, global, topics, sports. Jeśli obserwujesz wszystko, /follow zawęża "
+            "wybór do wskazanych kategorii; /follow all przywraca wszystkie."
+        ),
+        "categories_public": (
+            "Kategorie tego Heralda (aby wybierać, włącz subskrypcję przez /start):"
+        ),
+        "following": "Obserwujesz teraz: {names}.",
+        "unknown": "Nieznana kategoria: {value}. Zobacz /categories.",
+        "usage_follow": "Użycie: /follow <kategoria>. Zobacz /categories.",
+        "usage_unfollow": "Użycie: /unfollow <kategoria>. Zobacz /categories.",
+        "last_category": "Musi zostać co najmniej jedna kategoria. Aby zrezygnować, użyj /stop.",
+        "today_none": "Nie opublikowano jeszcze żadnego briefingu.",
+        "today_empty": "*Dziś nic nowego w Twoich kategoriach.*",
+        "lang_set": "Ustawiono język: {lang}.",
+        "usage_lang": "Użycie: /lang {options}",
+        "help": (
+            "**Polecenia**\n"
+            "/start — włącz subskrypcję (potwierdzenie w dwóch krokach)\n"
+            "/stop — anuluj subskrypcję\n"
+            "/today — najnowszy briefing\n"
+            "/categories — dostępne i obserwowane kategorie\n"
+            "/follow <id> — obserwuj kategorię\n"
+            "/unfollow <id> — przestań obserwować kategorię\n"
+            "/lang {options} — język\n"
+            "/privacy — co przechowujemy\n"
+            "/export — Twoje dane\n"
+            "/delete — usuń swoje dane"
+        ),
+        "privacy": (
+            "**Prywatność**\n"
+            "Po potwierdzeniu przechowujemy: identyfikator tego czatu, język, obserwowane "
+            "kategorie, czas i miejsce wyrażenia zgody oraz, w razie rezygnacji, jej datę. Nie "
+            "przechowujemy Twoich wiadomości: bot czyta tylko skierowane do niego polecenia. "
+            "Niepotwierdzone /start zachowuje tylko identyfikator czatu i język, najwyżej przez 24 "
+            "godziny.\n\n"
+            "Po /stop wpis pozostaje przez 30 dni jako dowód rezygnacji, a potem jest usuwany. "
+            "/export pokazuje wszystkie zapisane dane; /delete usuwa je od razu."
+        ),
+        "privacy_url": "Pełna polityka prywatności: {url}",
+        "export": "Wszystko, co Herald przechowuje o tym czacie:",
+        "nothing": "Nie przechowujemy żadnych danych o tym czacie.",
+        "deleted": "Usunięto wszystkie dane tego czatu. Aby wrócić, wyślij /start.",
+        "unknown_command": "Nieznane polecenie.",
+    },
+    "tr": {
+        "start": (
+            "**Herald** her gün, yapay zekânın seçtiği önemli haberlerden oluşan bir bülten "
+            "gönderir.\n\n"
+            "Abone olmak için aşağıdan onaylayın veya /start confirm yazın. Yalnızca bu sohbetin "
+            "kimliğini, dilinizi, takip ettiğiniz kategorileri ve onay tarihinizi saklarız "
+            "(ayrıntılar: /privacy). /stop ile abonelikten çıkabilir, /delete ile her şeyi "
+            "silebilirsiniz."
+        ),
+        "already": "Zaten abonesiniz. Komutları /help ile görebilirsiniz.",
+        "confirmed": (
+            "Aboneliğiniz onaylandı. Günlük bülteni artık bu sohbette alacaksınız (dil: "
+            "{lang}).\n\n"
+            "Konu seçmek için /categories, son bülten için /today, abonelikten çıkmak için /stop."
+        ),
+        "stopped": (
+            "Abonelikten çıktınız; artık bülten almayacaksınız. Çıkış kaydı kanıt olarak 30 gün "
+            "saklanır; /delete her şeyi hemen siler."
+        ),
+        "not_subscribed": "Abone değilsiniz. Abone olmak için /start gönderin.",
+        "categories_all": "Bu Herald'ın tüm kategorilerini takip ediyorsunuz.",
+        "categories_some": "{total} kategoriden {n} tanesini takip ediyorsunuz.",
+        "categories_hint": (
+            "/follow <id> veya /unfollow <id> kullanın. Gruplar da geçerlidir: br, latam, us, eu, "
+            "apac, oceania, mea, ca, global, topics, sports. Her şeyi takip ederken /follow, "
+            "takibi seçtiklerinizle sınırlar; /follow all tüm kategorilere döner."
+        ),
+        "categories_public": "Bu Herald'ın kategorileri (seçim yapmak için /start ile abone olun):",
+        "following": "Artık takip ettikleriniz: {names}.",
+        "unknown": "Bilinmeyen kategori: {value}. Bkz. /categories.",
+        "usage_follow": "Kullanım: /follow <kategori>. Bkz. /categories.",
+        "usage_unfollow": "Kullanım: /unfollow <kategori>. Bkz. /categories.",
+        "last_category": "En az bir kategori kalmalı. Abonelikten çıkmak için /stop kullanın.",
+        "today_none": "Henüz yayımlanmış bir bülten yok.",
+        "today_empty": "*Bugün kategorilerinizde haber yok.*",
+        "lang_set": "Dil ayarlandı: {lang}.",
+        "usage_lang": "Kullanım: /lang {options}",
+        "help": (
+            "**Komutlar**\n"
+            "/start — abone ol (iki adımlı onay)\n"
+            "/stop — abonelikten çık\n"
+            "/today — son bülten\n"
+            "/categories — mevcut kategoriler ve takip ettikleriniz\n"
+            "/follow <id> — bir kategoriyi takip et\n"
+            "/unfollow <id> — takibi bırak\n"
+            "/lang {options} — dil\n"
+            "/privacy — neleri sakladığımız\n"
+            "/export — verileriniz\n"
+            "/delete — verilerinizi sil"
+        ),
+        "privacy": (
+            "**Gizlilik**\n"
+            "Onayınızdan sonra şunları saklarız: bu sohbetin kimliği, diliniz, takip ettiğiniz "
+            "kategoriler, ne zaman ve nerede onay verdiğiniz ve ayrılırsanız ayrılma tarihiniz. "
+            "Mesajlarınızı saklamayız: bot yalnızca kendisine gönderilen komutları okur. "
+            "Onaylanmamış bir /start, yalnızca sohbet kimliğini ve dili en fazla 24 saat tutar.\n\n"
+            "/stop komutundan sonra kayıt, çıkışın kanıtı olarak 30 gün saklanır, ardından "
+            "silinir. /export saklanan her şeyi gösterir; /delete hepsini hemen siler."
+        ),
+        "privacy_url": "Gizlilik politikasının tamamı: {url}",
+        "export": "Herald'ın bu sohbet hakkında sakladığı her şey:",
+        "nothing": "Bu sohbet hakkında saklanan bir veri yok.",
+        "deleted": "Bu sohbete ait tüm veriler silindi. Geri dönmek için /start gönderin.",
+        "unknown_command": "Bilinmeyen komut.",
+    },
+    "id": {
+        "start": (
+            "**Herald** mengirimkan ringkasan harian berisi berita penting pilihan AI.\n\n"
+            "Untuk berlangganan, konfirmasikan di bawah atau kirim /start confirm. Kami hanya "
+            "menyimpan ID obrolan ini, bahasa Anda, kategori yang Anda ikuti, dan waktu Anda "
+            "memberikan persetujuan (selengkapnya di /privacy). Berhenti dengan /stop dan hapus "
+            "semuanya dengan /delete."
+        ),
+        "already": "Anda sudah berlangganan. /help menampilkan daftar perintah.",
+        "confirmed": (
+            "Langganan dikonfirmasi. Anda akan menerima ringkasan harian (bahasa: {lang}).\n\n"
+            "/categories untuk memilih topik, /today untuk ringkasan terbaru, /stop untuk berhenti."
+        ),
+        "stopped": (
+            "Langganan dihentikan; Anda tidak akan menerima ringkasan lagi. Catatan penghentian "
+            "disimpan 30 hari sebagai bukti; /delete menghapus semuanya sekarang juga."
+        ),
+        "not_subscribed": "Anda belum berlangganan. Kirim /start untuk berlangganan.",
+        "categories_all": "Anda mengikuti semua kategori Herald ini.",
+        "categories_some": "Anda mengikuti {n} dari {total} kategori.",
+        "categories_hint": (
+            "Gunakan /follow <id> atau /unfollow <id>. Grup juga bisa dipakai: br, latam, us, eu, "
+            "apac, oceania, mea, ca, global, topics, sports. Jika Anda mengikuti semuanya, /follow "
+            "membatasinya pada pilihan Anda; /follow all kembali ke semua kategori."
+        ),
+        "categories_public": "Kategori Herald ini (berlangganan dengan /start untuk memilih):",
+        "following": "Sekarang Anda mengikuti: {names}.",
+        "unknown": "Kategori tidak dikenal: {value}. Lihat /categories.",
+        "usage_follow": "Cara pakai: /follow <kategori>. Lihat /categories.",
+        "usage_unfollow": "Cara pakai: /unfollow <kategori>. Lihat /categories.",
+        "last_category": "Minimal satu kategori harus tersisa. Untuk berhenti, gunakan /stop.",
+        "today_none": "Belum ada ringkasan yang diterbitkan.",
+        "today_empty": "*Tidak ada berita di kategori Anda hari ini.*",
+        "lang_set": "Bahasa diatur: {lang}.",
+        "usage_lang": "Cara pakai: /lang {options}",
+        "help": (
+            "**Perintah**\n"
+            "/start — berlangganan (konfirmasi dua langkah)\n"
+            "/stop — berhenti berlangganan\n"
+            "/today — ringkasan terbaru\n"
+            "/categories — kategori yang tersedia dan yang Anda ikuti\n"
+            "/follow <id> — ikuti sebuah kategori\n"
+            "/unfollow <id> — berhenti mengikuti kategori\n"
+            "/lang {options} — bahasa\n"
+            "/privacy — data yang kami simpan\n"
+            "/export — data Anda\n"
+            "/delete — hapus data Anda"
+        ),
+        "privacy": (
+            "**Privasi**\n"
+            "Setelah Anda mengonfirmasi, kami menyimpan: ID obrolan ini, bahasa Anda, kategori "
+            "yang Anda ikuti, kapan dan di mana Anda memberikan persetujuan, serta waktu Anda "
+            "berhenti jika berhenti berlangganan. Kami tidak menyimpan pesan Anda: bot hanya "
+            "membaca perintah yang dikirim kepadanya. /start yang tidak dikonfirmasi hanya "
+            "menyimpan ID obrolan dan bahasa, paling lama 24 jam.\n\n"
+            "Setelah /stop, catatan disimpan 30 hari sebagai bukti penghentian, lalu dihapus. "
+            "/export menampilkan semua yang tersimpan; /delete langsung menghapusnya."
+        ),
+        "privacy_url": "Kebijakan lengkap: {url}",
+        "export": "Semua yang disimpan Herald tentang obrolan ini:",
+        "nothing": "Tidak ada data yang tersimpan tentang obrolan ini.",
+        "deleted": "Semua data obrolan ini telah dihapus. Kirim /start untuk kembali.",
+        "unknown_command": "Perintah tidak dikenal.",
+    },
+    "ja": {
+        "start": (
+            "**Herald**は、AIが選んだ重要ニュースを毎日ブリーフィングとしてお届けします。\n\n"
+            "購読するには、下のボタンで確認するか /start confirm と送信してください。保存するのは、"
+            "このチャットのID、言語、フォロー中のカテゴリー、同意した日時だけです（詳細は "
+            "/privacy）。配信停止は /stop、データの完全削除は /delete で行えます。"
+        ),
+        "already": "すでに購読中です。コマンド一覧は /help で確認できます。",
+        "confirmed": (
+            "購読を確認しました。これから毎日ブリーフィングをお届けします（言語: {lang}）。\n\n"
+            "カテゴリーの選択は /categories、最新のブリーフィングは /today、配信停止は /stop "
+            "です。"
+        ),
+        "stopped": (
+            "購読を解除しました。今後ブリーフィングは届きません。"
+            "解除の記録は証明のため30日間保存されます。すぐにすべて削除するには /delete "
+            "を送信してください。"
+        ),
+        "not_subscribed": "購読していません。/start を送信すると購読できます。",
+        "categories_all": "このHeraldのすべてのカテゴリーをフォローしています。",
+        "categories_some": "全{total}カテゴリーのうち{n}件をフォローしています。",
+        "categories_hint": (
+            "/follow <id> または /unfollow <id> で変更できます。グループも指定できます: br, latam, "
+            "us, eu, apac, oceania, mea, ca, global, topics, sports。"
+            "すべてをフォローしている状態で /follow を使うと、選んだものだけに絞り込まれます。"
+            "/follow all ですべてに戻ります。"
+        ),
+        "categories_public": "このHeraldのカテゴリー（選択するには /start で購読してください）:",
+        "following": "現在フォロー中: {names}",
+        "unknown": "不明なカテゴリーです: {value}。/categories をご覧ください。",
+        "usage_follow": "使い方: /follow <カテゴリー>。/categories をご覧ください。",
+        "usage_unfollow": "使い方: /unfollow <カテゴリー>。/categories をご覧ください。",
+        "last_category": (
+            "カテゴリーは少なくとも1つ必要です。配信を停止するには /stop を使ってください。"
+        ),
+        "today_none": "まだブリーフィングは公開されていません。",
+        "today_empty": "*本日、フォロー中のカテゴリーにニュースはありません。*",
+        "lang_set": "言語を設定しました: {lang}",
+        "usage_lang": "使い方: /lang {options}",
+        "help": (
+            "**コマンド**\n"
+            "/start — 購読する（2段階で確認）\n"
+            "/stop — 購読を解除する\n"
+            "/today — 最新のブリーフィング\n"
+            "/categories — 利用できるカテゴリーとフォロー中のカテゴリー\n"
+            "/follow <id> — カテゴリーをフォローする\n"
+            "/unfollow <id> — フォローを解除する\n"
+            "/lang {options} — 言語\n"
+            "/privacy — 保存している情報\n"
+            "/export — あなたのデータ\n"
+            "/delete — あなたのデータを削除する"
+        ),
+        "privacy": (
+            "**プライバシー**\n"
+            "購読の確認後に保存するのは、このチャットのID、言語、フォロー中のカテゴリー、"
+            "同意した日時と場所、解除した場合はその日時です。メッセージは保存しません。"
+            "ボットが読むのは、ボット宛てに送られたコマンドだけです。確認されていない /start "
+            "については、チャットIDと言語だけを最長24時間保存します。\n\n"
+            "/stop の後、記録は解除の証明として30日間保存され、その後削除されます。/export "
+            "で保存内容をすべて表示し、/delete でただちに削除できます。"
+        ),
+        "privacy_url": "プライバシーポリシー全文: {url}",
+        "export": "このチャットについてHeraldが保存しているすべての情報:",
+        "nothing": "このチャットについて保存している情報はありません。",
+        "deleted": (
+            "このチャットのデータをすべて削除しました。再開するには /start を送信してください。"
+        ),
+        "unknown_command": "不明なコマンドです。",
+    },
+    "ko": {
+        "start": (
+            "**Herald**는 AI가 고른 주요 뉴스를 매일 브리핑으로 보내 드립니다.\n\n"
+            "구독하려면 아래에서 확인하거나 /start confirm 을 보내세요. 이 채팅의 ID, 언어, "
+            "팔로우하는 카테고리, 동의한 시각만 저장합니다(자세한 내용: /privacy). 구독 해지는 "
+            "/stop, 모든 데이터 삭제는 /delete 입니다."
+        ),
+        "already": "이미 구독 중입니다. 명령어 목록은 /help 에서 볼 수 있습니다.",
+        "confirmed": (
+            "구독이 확인되었습니다. 이제 매일 브리핑을 보내 드립니다(언어: {lang}).\n\n"
+            "주제 선택은 /categories, 최신 브리핑은 /today, 구독 해지는 /stop 입니다."
+        ),
+        "stopped": (
+            "구독이 해지되었습니다. 더 이상 브리핑을 보내지 않습니다. 해지 기록은 증빙을 위해 "
+            "30일간 보관합니다. 지금 모두 삭제하려면 /delete 를 보내세요."
+        ),
+        "not_subscribed": "구독 중이 아닙니다. 구독하려면 /start 를 보내세요.",
+        "categories_all": "이 Herald의 모든 카테고리를 팔로우하고 있습니다.",
+        "categories_some": "전체 {total}개 카테고리 중 {n}개를 팔로우하고 있습니다.",
+        "categories_hint": (
+            "/follow <id> 또는 /unfollow <id> 를 사용하세요. 그룹도 쓸 수 있습니다: br, latam, us, "
+            "eu, apac, oceania, mea, ca, global, topics, sports. 전체를 팔로우하는 상태에서 "
+            "/follow 를 쓰면 선택한 항목만 남고, /follow all 을 쓰면 다시 전체를 팔로우합니다."
+        ),
+        "categories_public": "이 Herald의 카테고리(선택하려면 /start 로 구독하세요):",
+        "following": "현재 팔로우 중: {names}",
+        "unknown": "알 수 없는 카테고리: {value}. /categories 를 확인하세요.",
+        "usage_follow": "사용법: /follow <카테고리>. /categories 를 확인하세요.",
+        "usage_unfollow": "사용법: /unfollow <카테고리>. /categories 를 확인하세요.",
+        "last_category": (
+            "카테고리는 하나 이상 남아 있어야 합니다. 구독을 해지하려면 /stop 을 사용하세요."
+        ),
+        "today_none": "아직 발행된 브리핑이 없습니다.",
+        "today_empty": "*오늘은 팔로우하는 카테고리에 소식이 없습니다.*",
+        "lang_set": "언어가 설정되었습니다: {lang}",
+        "usage_lang": "사용법: /lang {options}",
+        "help": (
+            "**명령어**\n"
+            "/start — 구독(2단계 확인)\n"
+            "/stop — 구독 해지\n"
+            "/today — 최신 브리핑\n"
+            "/categories — 전체 카테고리와 팔로우 중인 카테고리\n"
+            "/follow <id> — 카테고리 팔로우\n"
+            "/unfollow <id> — 팔로우 취소\n"
+            "/lang {options} — 언어\n"
+            "/privacy — 저장하는 정보\n"
+            "/export — 내 데이터\n"
+            "/delete — 내 데이터 삭제"
+        ),
+        "privacy": (
+            "**개인정보**\n"
+            "구독을 확인하면 이 채팅의 ID, 언어, 팔로우하는 카테고리, 동의한 시각과 경로, 해지한 "
+            "경우 그 시각을 저장합니다. 메시지는 저장하지 않으며, 봇은 자신에게 보낸 명령어만 "
+            "읽습니다. 확인하지 않은 /start 는 채팅 ID와 언어만 최대 24시간 보관합니다.\n\n"
+            "/stop 이후 기록은 해지 증빙으로 30일간 보관한 뒤 삭제합니다. /export 는 저장된 모든 "
+            "정보를 보여 주고, /delete 는 즉시 삭제합니다."
+        ),
+        "privacy_url": "개인정보 처리방침 전문: {url}",
+        "export": "Herald가 이 채팅에 대해 저장한 모든 정보:",
+        "nothing": "이 채팅에 대해 저장된 정보가 없습니다.",
+        "deleted": "이 채팅의 모든 데이터를 삭제했습니다. 다시 시작하려면 /start 를 보내세요.",
+        "unknown_command": "알 수 없는 명령어입니다.",
     },
 }

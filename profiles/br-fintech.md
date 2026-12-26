@@ -7,6 +7,12 @@ names:
   fr: "Fintech et paiements au Brésil"
   it: "Fintech e pagamenti in Brasile"
   de: "Fintech und Zahlungen in Brasilien"
+  nl: "Fintech en betalingen Brazilië"
+  pl: "Fintech i płatności w Brazylii"
+  tr: "Brezilya Fintek ve Ödemeler"
+  id: "Fintech & Pembayaran Brasil"
+  ja: "ブラジルのフィンテック・決済"
+  ko: "브라질 핀테크·결제"
 description: >
   Fintechs, bancos digitais e meios de pagamento no Brasil e na América Latina: Pix, Pix Automático,
   Open Finance, cartões, adquirência, crédito digital, BaaS, embedded finance, Drex, stablecoins e

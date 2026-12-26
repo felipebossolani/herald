@@ -199,7 +199,7 @@ cp -r data/briefings data/herald.db &quot;$D&quot;/   # optional: then add --dat
 <th>Conector</th>
 <th>Testes com um fake</th>
 <th>Contrato do serviço</th>
-<th>Varredura longa em seis idiomas</th>
+<th>Varredura longa, todos os idiomas</th>
 <th>Ponta a ponta local</th>
 <th>Status</th>
 </tr>
@@ -210,7 +210,7 @@ cp -r data/briefings data/herald.db &quot;$D&quot;/   # optional: then add --dat
 <td><code>test_email.py</code>, <code>test_notify.py</code></td>
 <td>cabeçalhos brutos verificados</td>
 <td>n/a (SMTP)</td>
-<td>Mailpit, seis idiomas</td>
+<td>Mailpit, todos os idiomas</td>
 <td>e2e local passa; corrigido em #139, #140</td>
 </tr>
 <tr>
@@ -317,7 +317,7 @@ do serviço, mas nenhum servidor do serviço respondeu a ela nesta versão: a ve
 abaixo é a prova.</p>
 <h2 id="varredura-de-contratos-na-suíte-de-testes"><a class="anchor" href="#varredura-de-contratos-na-suíte-de-testes">Varredura de contratos (na suíte de testes)</a></h2>
 <p><code>tests/test_connector_contracts.py</code> roda <code>herald notify preview</code> para cada canal de serviço com um
-briefing longo nos seis idiomas de saída (<code>tests/long_briefing.py</code>: 60 notícias em 24 seções mais
+briefing longo em todos os idiomas de saída (<code>tests/long_briefing.py</code>: 60 notícias em 24 seções mais
 uma agenda, 63-72 KB de Markdown por idioma, montado com o renderizador real e semeado com
 colchetes, <code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code>, uma URL de 300 caracteres e um emoji). Cada requisição gravada precisa
 passar no contrato do canal em <code>tests/contracts/</code> (ou no schema de evento publicado) e no limite de

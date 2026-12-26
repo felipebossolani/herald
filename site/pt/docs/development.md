@@ -62,7 +62,7 @@ e nunca roda no CI.
 
 Os serviços que não têm um substituto auto-hospedável são cobertos na suíte de testes:
 `tests/test_connector_contracts.py` roda `herald notify preview` para cada um deles com um briefing
-longo em seis idiomas e confere cada requisição contra o contrato do serviço em `tests/contracts/`
+longo em todos os idiomas de saída e confere cada requisição contra o contrato do serviço em `tests/contracts/`
 e os limites de tamanho dele. O que cada conector tem, e as verificações ao vivo que precisam de
 contas reais, estão em [`docs/release-checklist.md`](release-checklist.md).
 

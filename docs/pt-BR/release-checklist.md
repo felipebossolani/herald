@@ -34,9 +34,9 @@ cp -r data/briefings data/herald.db "$D"/   # optional: then add --date YYYY-MM-
 
 ## Status dos conectores
 
-| Conector | Testes com um fake | Contrato do serviço | Varredura longa em seis idiomas | Ponta a ponta local | Status |
+| Conector | Testes com um fake | Contrato do serviço | Varredura longa, todos os idiomas | Ponta a ponta local | Status |
 |---|---|---|---|---|---|
-| Email por SMTP | `test_email.py`, `test_notify.py` | cabeçalhos brutos verificados | n/a (SMTP) | Mailpit, seis idiomas | e2e local passa; corrigido em #139, #140 |
+| Email por SMTP | `test_email.py`, `test_notify.py` | cabeçalhos brutos verificados | n/a (SMTP) | Mailpit, todos os idiomas | e2e local passa; corrigido em #139, #140 |
 | Email pelo Resend | `test_email.py` (`FakeResend`) | `resend.json` | sim | nenhum (só API) | só contrato |
 | Canal do Telegram | `test_notify.py`, `test_preview.py` | `telegram.json` | sim | nenhum | só contrato; ao vivo em 2026-11-30 |
 | Bot do Telegram | `test_bot.py` (`FakeBotAPI`) | `telegram.json` | n/a | nenhum | só contrato |
@@ -57,7 +57,7 @@ abaixo é a prova.
 ## Varredura de contratos (na suíte de testes)
 
 `tests/test_connector_contracts.py` roda `herald notify preview` para cada canal de serviço com um
-briefing longo nos seis idiomas de saída (`tests/long_briefing.py`: 60 notícias em 24 seções mais
+briefing longo em todos os idiomas de saída (`tests/long_briefing.py`: 60 notícias em 24 seções mais
 uma agenda, 63-72 KB de Markdown por idioma, montado com o renderizador real e semeado com
 colchetes, `&`, `<`, `>`, uma URL de 300 caracteres e um emoji). Cada requisição gravada precisa
 passar no contrato do canal em `tests/contracts/` (ou no schema de evento publicado) e no limite de

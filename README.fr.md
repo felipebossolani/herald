@@ -23,8 +23,8 @@
 Herald est un briefing quotidien open source qui tourne sur votre propre machine. Chaque matin, il
 lit les sites d'information, les newsletters et les données officielles, garde ce qui compte pour
 les catégories que vous suivez et vous livre une seule page courte, chaque source à l'appui, en
-portugais du Brésil et en anglais par défaut, ou aussi en espagnol, en français, en italien et en
-allemand ([langues de sortie](docs/configuration.md#output-languages)).
+portugais du Brésil et en anglais par défaut, ou dans dix autres langues, de
+l'espagnol et du français au japonais et au coréen ([langues de sortie](docs/configuration.md#output-languages)).
 
 ## À quoi ressemble un matin
 

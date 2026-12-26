@@ -21,8 +21,8 @@ inglês, mas o agente conversa no seu idioma: escreva para ele em português.
 
 Uma pergunta por vez, cada uma com uma resposta sugerida, no idioma em que você escreve:
 
-- o idioma do briefing: português do Brasil, inglês, espanhol, francês, italiano ou alemão, ou
-  vários;
+- o idioma do briefing: português do Brasil, inglês, espanhol, francês, italiano ou alemão, ou,
+  em beta, holandês, polonês, turco, indonésio, japonês ou coreano; ou vários;
 - o provedor de IA: uma chave de API (Anthropic, OpenAI, OpenRouter, OpenCode, Gemini), sua
   assinatura do Claude ou do ChatGPT, um modelo local no Ollama, ou nenhum (veja
   [Provedores de IA](providers.md));

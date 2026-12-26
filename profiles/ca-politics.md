@@ -7,6 +7,12 @@ names:
   fr: "Politique canadienne"
   it: "Politica canadese"
   de: "Kanadische Politik"
+  nl: "Canadese politiek"
+  pl: "Polityka w Kanadzie"
+  tr: "Kanada Siyaseti"
+  id: "Politik Kanada"
+  ja: "カナダ政治"
+  ko: "캐나다 정치"
 description: >
   Canadian federal and provincial politics: the Prime Minister and cabinet, Parliament (House of
   Commons and Senate), federal and provincial elections, the parties (Liberal, Conservative, NDP,

@@ -23,7 +23,7 @@
 Herald è un notiziario quotidiano open source che gira sulla tua macchina. Ogni mattina legge siti
 di notizie, newsletter e dati ufficiali, tiene ciò che conta per le categorie che segui e ti
 consegna una sola pagina, breve, con la fonte di ogni notizia, in portoghese brasiliano e in
-inglese di default, oppure anche in spagnolo, francese, italiano e tedesco
+inglese di default, oppure in altre dieci lingue, dallo spagnolo e dall'italiano al giapponese e al coreano
 ([output languages](docs/configuration.md#output-languages)).
 
 ## Com'è una mattina

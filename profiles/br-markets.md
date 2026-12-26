@@ -7,6 +7,12 @@ names:
   fr: "Marchés brésiliens"
   it: "Mercati brasiliani"
   de: "Brasilianische Märkte"
+  nl: "Braziliaanse markten"
+  pl: "Rynki w Brazylii"
+  tr: "Brezilya Piyasaları"
+  id: "Pasar Brasil"
+  ja: "ブラジル市場"
+  ko: "브라질 시장"
 description: >
   Mercado financeiro brasileiro: Ibovespa, ações da B3, juros futuros (DI), câmbio (dólar/real),
   crédito privado, debêntures, fundos imobiliários, IPOs, follow-ons, fusões e aquisições,

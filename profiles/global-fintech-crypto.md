@@ -7,6 +7,12 @@ names:
   fr: "Fintech, paiements et crypto dans le monde"
   it: "Fintech, pagamenti e cripto nel mondo"
   de: "Fintech, Zahlungen und Krypto weltweit"
+  nl: "Fintech, betalingen en crypto wereldwijd"
+  pl: "Fintech, płatności i krypto na świecie"
+  tr: "Küresel Fintek, Ödemeler ve Kripto"
+  id: "Fintech, Pembayaran & Kripto Global"
+  ja: "世界のフィンテック・決済・暗号資産"
+  ko: "글로벌 핀테크·결제·가상자산"
 description: >
   Global fintech, payments and digital assets: Stripe, Visa, Mastercard, PayPal, Adyen, Block, Plaid,
   Revolut, Klarna, banking-as-a-service, real-time payments, stablecoins, tokenization, crypto

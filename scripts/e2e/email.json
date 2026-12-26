@@ -4,7 +4,7 @@
     {
       "type": "email",
       "enabled": true,
-      "languages": ["pt-BR", "en", "es", "fr", "it", "de"],
+      "languages": ["pt-BR", "en", "es", "fr", "it", "de", "nl", "pl", "tr", "id", "ja", "ko"],
       "transport": "smtp",
       "smtp_host": "mailpit",
       "smtp_port": 1025,

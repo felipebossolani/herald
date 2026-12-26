@@ -7,6 +7,12 @@ names:
   fr: "Automobile et mobilité"
   it: "Auto e mobilità"
   de: "Auto und Mobilität"
+  nl: "Auto en mobiliteit"
+  pl: "Motoryzacja i mobilność"
+  tr: "Otomotiv ve Mobilite"
+  id: "Otomotif & Mobilitas"
+  ja: "自動車・モビリティ"
+  ko: "자동차·모빌리티"
 description: >
   Indústria automotiva e mobilidade no Brasil e no mundo: vendas e produção de veículos,
   montadoras, carros elétricos e híbridos, baterias, fábricas, tarifas, recalls e segurança,

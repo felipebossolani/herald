@@ -7,6 +7,12 @@ names:
   fr: "Politique Océanie"
   it: "Politica Oceania"
   de: "Politik Ozeanien"
+  nl: "Politiek Oceanië"
+  pl: "Polityka w Oceanii"
+  tr: "Okyanusya Siyaseti"
+  id: "Politik Oseania"
+  ja: "オセアニアの政治"
+  ko: "오세아니아 정치"
 description: >
   Politics in Australia, New Zealand and the Pacific islands: federal and state governments,
   parliaments and elections in Australia, New Zealand's coalition politics, Fiji, Papua New

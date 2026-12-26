@@ -192,7 +192,7 @@ agência (Agência Brasil, Estadão Conteúdo, Folhapress, Reuters, AP, Bloomber
 ## Idiomas de saída
 
 O Herald escreve o briefing em cada idioma listado em `output.languages`. O padrão é português do
-Brasil e inglês; há suporte a seis idiomas:
+Brasil e inglês; há suporte a doze idiomas:
 
 | Código | Idioma |
 |---|---|
@@ -202,6 +202,16 @@ Brasil e inglês; há suporte a seis idiomas:
 | `fr` | Francês |
 | `it` | Italiano |
 | `de` | Alemão |
+| `nl` | Holandês (beta) |
+| `pl` | Polonês (beta) |
+| `tr` | Turco (beta) |
+| `id` | Indonésio (beta) |
+| `ja` | Japonês (beta) |
+| `ko` | Coreano (beta) |
+
+Os idiomas marcados como beta não foram revisados por falantes nativos: os rótulos, os nomes das
+categorias e as respostas do bot podem soar estranhos em alguns pontos. Correções são bem-vindas nas
+[issues](https://github.com/felipebossolani/herald/issues).
 
 ```json
 "output": { "languages": ["pt-BR", "en", "es"], "primary": "pt-BR" }
@@ -216,7 +226,8 @@ Brasil e inglês; há suporte a seis idiomas:
   vale o primeiro idioma da lista; se for definido, precisa ser um deles.
 - O modelo de redação escreve todos os idiomas de uma notícia numa chamada só. O Herald só divide
   o trabalho em várias chamadas quando os idiomas não cabem no orçamento de saída
-  (`ai.enrichment.max_tokens`, cerca de 1.200 tokens por idioma, com folga para o raciocínio). O
+  (`ai.enrichment.max_tokens`, cerca de 1.200 tokens por idioma, com folga para o
+  raciocínio, 1.800 para polonês e turco e 2.400 para japonês e coreano). O
   relatório da execução mostra os idiomas e as chamadas de redação por notícia
   (`output  pt-BR, en, es  (1 enrichment call per story)`); cada idioma extra soma tokens de saída
   à linha de custo `enrichment`.
@@ -242,7 +253,7 @@ padrões, está em `src/herald/config.py`.
 | `prefilter`, `embeddings`, `cluster`, `routing` | A etapa barata de relevância e o agrupamento; `embeddings.threads`, as threads de CPU do modelo local (padrão: as CPUs que o Herald pode usar, no máximo 4 quando nenhum limite de CPU de contêiner está visível; a linha de log `embeddings: loading` diz quantas e por quê). Ponha o número de CPUs da máquina quando o limite fica oculto, como 2 numa VPS LXC de 2 CPUs ou no Docker dentro de um contêiner, ou mais numa máquina grande. Numa máquina compartilhada com outros trabalhos (serviços, runners de CI), ponha metade desse padrão (`2` com 4 CPUs ou mais, `1` com 2 ou 3), para que uma execução não sufoque esses trabalhos |
 | `ai.scoring`, `ai.enrichment`, `ai.pricing` | Provedores, modelos, tabela de preços para o relatório de custo |
 | `digest` | Tamanho do briefing (`max_items`, `"auto"` por padrão), mínimo por categoria (`min_per_category`), ordem das seções (`section_order`; a chave antiga `profile_order` ainda funciona, mas registra um aviso de descontinuação), grupos Brasil/América Latina/EUA/Europa/Ásia-Pacífico/Oceania/Oriente Médio e África/Canadá/global/temas/esportes (com limites opcionais), diversidade |
-| `output` | Idiomas do briefing (`["pt-BR", "en"]` por padrão; também `es`, `fr`, `it`, `de`) e o idioma principal ([acima](#idiomas-de-saída)) |
+| `output` | Idiomas do briefing (`["pt-BR", "en"]` por padrão; também `es`, `fr`, `it`, `de` e, em beta, `nl`, `pl`, `tr`, `id`, `ja`, `ko`) e o idioma principal ([acima](#idiomas-de-saída)) |
 | `history` | Janela para não repetir notícias e retenção |
 | `calendars` | Provedores da seção de agenda, datas do Copom e de outros bancos centrais, eventos manuais |
 | `site` | Site HTML estático e feeds; `base_url` (a URL pública dele) liga os feeds e faz os eventos de webhook, o botão do WhatsApp e as notificações push apontarem para cada página; `feed_days` |

@@ -489,7 +489,7 @@ entradas trazem os fatos comuns à cobertura e atribuem as afirmações a quem a
 agência (Agência Brasil, Estadão Conteúdo, Folhapress, Reuters, AP, Bloomberg, AFP, EFE).</p>
 <h2 id="idiomas-de-saída"><a class="anchor" href="#idiomas-de-saída">Idiomas de saída</a></h2>
 <p>O Herald escreve o briefing em cada idioma listado em <code>output.languages</code>. O padrão é português do
-Brasil e inglês; há suporte a seis idiomas:</p>
+Brasil e inglês; há suporte a doze idiomas:</p>
 <div class="table-wrap" tabindex="0">
 <table>
 <thead>
@@ -523,9 +523,36 @@ Brasil e inglês; há suporte a seis idiomas:</p>
 <td><code>de</code></td>
 <td>Alemão</td>
 </tr>
+<tr>
+<td><code>nl</code></td>
+<td>Holandês (beta)</td>
+</tr>
+<tr>
+<td><code>pl</code></td>
+<td>Polonês (beta)</td>
+</tr>
+<tr>
+<td><code>tr</code></td>
+<td>Turco (beta)</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>Indonésio (beta)</td>
+</tr>
+<tr>
+<td><code>ja</code></td>
+<td>Japonês (beta)</td>
+</tr>
+<tr>
+<td><code>ko</code></td>
+<td>Coreano (beta)</td>
+</tr>
 </tbody>
 </table>
 </div>
+<p>Os idiomas marcados como beta não foram revisados por falantes nativos: os rótulos, os nomes das
+categorias e as respostas do bot podem soar estranhos em alguns pontos. Correções são bem-vindas nas
+<a href="https://github.com/felipebossolani/herald/issues">issues</a>.</p>
 <pre><code class="language-json">&quot;output&quot;: { &quot;languages&quot;: [&quot;pt-BR&quot;, &quot;en&quot;, &quot;es&quot;], &quot;primary&quot;: &quot;pt-BR&quot; }
 </code></pre>
 <ul>
@@ -538,7 +565,8 @@ quanto no <code>languages</code> de cada notifier.</li>
 vale o primeiro idioma da lista; se for definido, precisa ser um deles.</li>
 <li>O modelo de redação escreve todos os idiomas de uma notícia numa chamada só. O Herald só divide
 o trabalho em várias chamadas quando os idiomas não cabem no orçamento de saída
-(<code>ai.enrichment.max_tokens</code>, cerca de 1.200 tokens por idioma, com folga para o raciocínio). O
+(<code>ai.enrichment.max_tokens</code>, cerca de 1.200 tokens por idioma, com folga para o
+raciocínio, 1.800 para polonês e turco e 2.400 para japonês e coreano). O
 relatório da execução mostra os idiomas e as chamadas de redação por notícia
 (<code>output  pt-BR, en, es  (1 enrichment call per story)</code>); cada idioma extra soma tokens de saída
 à linha de custo <code>enrichment</code>.</li>
@@ -592,7 +620,7 @@ padrões, está em <code>src/herald/config.py</code>.</p>
 </tr>
 <tr>
 <td><code>output</code></td>
-<td>Idiomas do briefing (<code>[&quot;pt-BR&quot;, &quot;en&quot;]</code> por padrão; também <code>es</code>, <code>fr</code>, <code>it</code>, <code>de</code>) e o idioma principal (<a href="#idiomas-de-sa%C3%ADda">acima</a>)</td>
+<td>Idiomas do briefing (<code>[&quot;pt-BR&quot;, &quot;en&quot;]</code> por padrão; também <code>es</code>, <code>fr</code>, <code>it</code>, <code>de</code> e, em beta, <code>nl</code>, <code>pl</code>, <code>tr</code>, <code>id</code>, <code>ja</code>, <code>ko</code>) e o idioma principal (<a href="#idiomas-de-sa%C3%ADda">acima</a>)</td>
 </tr>
 <tr>
 <td><code>history</code></td>

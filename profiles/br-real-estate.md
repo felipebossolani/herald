@@ -7,6 +7,12 @@ names:
   fr: "Immobilier au Brésil"
   it: "Mercato immobiliare in Brasile"
   de: "Immobilien in Brasilien"
+  nl: "Vastgoed Brazilië"
+  pl: "Nieruchomości w Brazylii"
+  tr: "Brezilya Gayrimenkul"
+  id: "Properti Brasil"
+  ja: "ブラジルの不動産"
+  ko: "브라질 부동산"
 description: >
   Mercado imobiliário e construção no Brasil: vendas e lançamentos de imóveis, preços e aluguel
   (FipeZap, IVAR, IGMI-R), crédito imobiliário, poupança e FGTS, Minha Casa Minha Vida,

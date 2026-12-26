@@ -185,7 +185,7 @@ facts common to the coverage and attribute claims.
 ## Output languages
 
 Herald writes the briefing in every language listed in `output.languages`. The default is
-Brazilian Portuguese and English; six languages are supported:
+Brazilian Portuguese and English; twelve languages are supported:
 
 | Code | Language |
 |---|---|
@@ -195,6 +195,16 @@ Brazilian Portuguese and English; six languages are supported:
 | `fr` | French |
 | `it` | Italian |
 | `de` | German |
+| `nl` | Dutch (beta) |
+| `pl` | Polish (beta) |
+| `tr` | Turkish (beta) |
+| `id` | Indonesian (beta) |
+| `ja` | Japanese (beta) |
+| `ko` | Korean (beta) |
+
+The languages marked beta have not been reviewed by a native speaker: the labels, category names
+and bot replies may read oddly in places. Corrections are welcome as
+[issues](https://github.com/felipebossolani/herald/issues).
 
 ```json
 "output": { "languages": ["pt-BR", "en", "es"], "primary": "pt-BR" }
@@ -209,7 +219,7 @@ Brazilian Portuguese and English; six languages are supported:
   it is the first language in the list; set, it must be one of them.
 - The enrichment model writes all languages of a story in one call. Only when they would not fit
   the output budget (`ai.enrichment.max_tokens`, about 1,200 tokens per language with room for
-  reasoning) does Herald split them into several calls. The run report shows the languages and
+  reasoning, 1,800 for Polish and Turkish and 2,400 for Japanese and Korean) does Herald split them into several calls. The run report shows the languages and
   the enrichment calls per story (`output  pt-BR, en, es  (1 enrichment call per story)`); each
   extra language adds output tokens to the `enrichment` cost line.
 - Each language gets its own file (`data/briefings/<date>.<lang>.md`), site page and feeds.
@@ -233,7 +243,7 @@ Brazilian Portuguese and English; six languages are supported:
 | `prefilter`, `embeddings`, `cluster`, `routing` | The cheap relevance stage and clustering; `embeddings.threads`, the CPU threads of the local model (default: the CPUs Herald may use, at most 4 when no container CPU limit is visible; the `embeddings: loading` log line says how many and why). Set it to the machine's CPUs when a limit is hidden, such as 2 on a 2-CPU LXC VPS or Docker inside a container, or higher on a big machine. On a machine shared with other work (services, CI runners), set it to half of that default (`2` with 4 CPUs or more, `1` with 2 or 3), so a run doesn't crowd that work out |
 | `ai.scoring`, `ai.enrichment`, `ai.pricing` | Providers, models, price table for the cost report |
 | `digest` | Briefing size (`max_items`, `"auto"` by default), per-category floor (`min_per_category`), section order (`section_order`; the old `profile_order` key still works but logs a deprecation warning), Brazil/Latin America/US/Europe/Asia-Pacific/Oceania/Middle East and Africa/Canada/global/topics/sports groups (optional caps), diversity |
-| `output` | Briefing languages (`["pt-BR", "en"]` by default; also `es`, `fr`, `it`, `de`) and the primary language ([above](#output-languages)) |
+| `output` | Briefing languages (`["pt-BR", "en"]` by default; also `es`, `fr`, `it`, `de` and, in beta, `nl`, `pl`, `tr`, `id`, `ja`, `ko`) and the primary language ([above](#output-languages)) |
 | `history` | Repeat-suppression window and retention |
 | `calendars` | Upcoming-section providers, Copom and other central-bank dates, manual events |
 | `site` | Static HTML site and feeds; `base_url` (its public URL) turns on the feeds and links webhook events, the WhatsApp button and the push notifications to each page; `feed_days` |

@@ -3,7 +3,8 @@
 O Herald monta um briefing matinal curado por IA a partir de centenas de fontes: o Brasil
 primeiro, com cobertura completa dos EUA e do mundo. Ele roda uma vez por dia (cron, Docker ou
 GitHub Actions), escreve um briefing em Markdown em pt-BR e em inglês (ou em qualquer um dos
-`output.languages`: pt-BR, en, es, fr, it, de) e o entrega por notificadores plugáveis.
+`output.languages`: pt-BR, en, es, fr, it, de, nl, pl, tr, id, ja, ko) e o entrega por
+notificadores plugáveis.
 
 Objetivos de design, em ordem:
 
@@ -272,7 +273,9 @@ uma checagem de diversidade (§1.8).
   `src/herald/i18n.py`.)
 - Contexto: título do representante + lide + texto extraído (só sem paywall,
   ≤ `enrich.max_chars`, padrão 6000) + títulos/veículos de todos os membros do grupo
-  + opcionalmente até 3 notícias passadas relacionadas, tiradas do histórico (busca FTS5),
+  + opcionalmente até 3 notícias passadas relacionadas, tiradas do histórico (busca FTS5;
+  japonês e coreano são indexados caractere a caractere, para achar uma palavra dentro de texto
+  sem espaços),
   passadas como "cobertura anterior".
 - Regras de embasamento comuns a todos os perfis: fatos só do texto fornecido, sem especulação,
   afirmações sempre atribuídas, sem opinião editorial, sem recomendação de investimento, texto
@@ -460,7 +463,7 @@ nenhuma página não enviam nada, e um ping que falha só registra um aviso.
   a ponta local (`scripts/e2e-local.sh` com `docker-compose.e2e.yml`: Mailpit, Conduit,
   ntfy e `herald dev sink`, um canal por configuração) e o `docs/release-checklist.md`. A
   prévia offline sustenta a varredura de contratos (`tests/test_connector_contracts.py`): todo
-  canal de fornecedor faz a prévia de um briefing longo em seis idiomas, e cada requisição
+  canal de fornecedor faz a prévia de um briefing longo em todos os idiomas, e cada requisição
   gravada é conferida com o contrato do fornecedor em `tests/contracts/`.
 - Saúde das fontes (`health.py`, `herald sources health`) lê o resultado de cada fonte nas
   execuções guardadas: morta = um erro em cada uma das últimas 5 execuções, instável = alguns
@@ -533,7 +536,7 @@ herald/
 │   │   ├── run.py context.py      # RunContext + stage functions + run()
 │   │   ├── fetch.py normalize.py prefilter.py cluster.py score.py select.py
 │   │   └── enrich.py render.py report.py prompts.py
-│   ├── text/                      # urls.py wire.py embed.py match.py
+│   ├── text/                      # urls.py wire.py embed.py match.py search.py
 │   ├── ai/                        # base.py (LLM protocol, Meter) openai_compat.py anthropic.py gemini.py agent_cli.py
 │   ├── sources/
 │   │   ├── base.py                # Source base class + registry

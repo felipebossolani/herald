@@ -7,6 +7,12 @@ names:
   fr: "Économie et marchés d'Amérique latine"
   it: "Economia e mercati dell'America Latina"
   de: "Wirtschaft und Märkte in Lateinamerika"
+  nl: "Economie en markten Latijns-Amerika"
+  pl: "Gospodarka i rynki Ameryki Łacińskiej"
+  tr: "Latin Amerika Ekonomi ve Piyasalar"
+  id: "Ekonomi & Pasar Amerika Latin"
+  ja: "中南米の経済・市場"
+  ko: "중남미 경제·시장"
 description: >
   Economia e mercados na América Latina e no Caribe, do México à Patagônia: bancos centrais
   (Banxico, BCRA, BCCh, BanRep, BCRP, BCU, BCP, BCV, Banguat, BCCR, BCRD, Bank of Jamaica), juros,

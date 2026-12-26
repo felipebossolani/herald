@@ -7,6 +7,12 @@ names:
   fr: "Régulation en Europe"
   it: "Regolamentazione in Europa"
   de: "Regulierung in Europa"
+  nl: "Regelgeving Europa"
+  pl: "Regulacje w Europie"
+  tr: "Avrupa Düzenlemeleri"
+  id: "Regulasi Eropa"
+  ja: "欧州の規制"
+  ko: "유럽 규제"
 description: >
   European regulation and enforcement: EU digital rules (DMA, DSA, AI Act, GDPR, Data Act),
   competition and antitrust decisions, financial regulation (MiCA, PSD3, banking union, EBA, ESMA),

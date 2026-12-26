@@ -7,6 +7,12 @@ names:
   fr: "Marchés européens"
   it: "Mercati europei"
   de: "Europäische Märkte"
+  nl: "Europese markten"
+  pl: "Rynki w Europie"
+  tr: "Avrupa Piyasaları"
+  id: "Pasar Eropa"
+  ja: "欧州市場"
+  ko: "유럽 시장"
 description: >
   European financial markets across the continent: Euro Stoxx, FTSE, DAX, CAC, IBEX, FTSE MIB, AEX,
   SMI, OMX Nordic, WIG and other regional indices, European equities, government bond yields and

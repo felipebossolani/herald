@@ -7,6 +7,12 @@ names:
   fr: "Politique en Amérique latine"
   it: "Politica latinoamericana"
   de: "Politik in Lateinamerika"
+  nl: "Politiek Latijns-Amerika"
+  pl: "Polityka w Ameryce Łacińskiej"
+  tr: "Latin Amerika Siyaseti"
+  id: "Politik Amerika Latin"
+  ja: "中南米の政治"
+  ko: "중남미 정치"
 description: >
   Política na América Latina e no Caribe: México, América do Sul, América Central e Caribe.
   Eleições, governos, Congresso, crises institucionais, golpes e estados de exceção, segurança,

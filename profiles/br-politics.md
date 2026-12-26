@@ -7,6 +7,12 @@ names:
   fr: "Politique brésilienne"
   it: "Politica brasiliana"
   de: "Brasilianische Politik"
+  nl: "Braziliaanse politiek"
+  pl: "Polityka w Brazylii"
+  tr: "Brezilya Siyaseti"
+  id: "Politik Brasil"
+  ja: "ブラジル政治"
+  ko: "브라질 정치"
 description: >
   Política brasileira: Presidência, Congresso Nacional (Câmara e Senado), votações, medidas
   provisórias, PECs, STF e decisões judiciais com impacto institucional, eleições, partidos,

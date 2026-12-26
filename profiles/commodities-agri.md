@@ -7,6 +7,12 @@ names:
   fr: "Matières premières et agriculture"
   it: "Materie prime e agricoltura"
   de: "Rohstoffe und Landwirtschaft"
+  nl: "Grondstoffen en landbouw"
+  pl: "Surowce i rolnictwo"
+  tr: "Emtia ve Tarım"
+  id: "Komoditas & Pertanian"
+  ja: "商品市況・農業"
+  ko: "원자재·농업"
 description: >
   Commodities e agricultura no mundo: petróleo, gás, minério de ferro, cobre, lítio, ouro, soja,
   milho, trigo, café, açúcar, cacau, algodão, carnes e fertilizantes; safras, estoques, relatórios

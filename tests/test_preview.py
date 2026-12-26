@@ -117,10 +117,18 @@ SAMPLE_HEADLINES = {
     "fr": "La banque centrale brésilienne maintient le taux Selic",
     "it": "La banca centrale brasiliana lascia invariato il tasso Selic",
     "de": "Brasiliens Zentralbank belässt den Leitzins Selic",
+    "nl": "Braziliaanse centrale bank houdt Selic-rente vast",
+    "pl": "Bank centralny Brazylii utrzymuje stopę Selic",
+    "tr": "Brezilya Merkez Bankası Selic faizini sabit tuttu",
+    "id": "Bank sentral Brasil tahan suku bunga Selic",
+    "ja": "ブラジル中銀、政策金利を据え置き",
+    "ko": "브라질 중앙은행, 기준금리 동결",
 }
 
 
-async def test_Should_PreviewTheSampleInEveryLanguage_When_AChannelHasSix(tmp_path, monkeypatch):
+async def test_Should_PreviewTheSampleInEveryLanguage_When_AChannelHasThemAll(
+    tmp_path, monkeypatch
+):
     cfg, _ = sample_config(tmp_path, monkeypatch, enable=False)
     cfg.output.languages = list(SAMPLE_HEADLINES)
     conf = next(c for c in cfg.notifiers if c["type"] == "slack")

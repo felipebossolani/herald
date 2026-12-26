@@ -198,7 +198,7 @@ cp -r data/briefings data/herald.db &quot;$D&quot;/   # optional: then add --dat
 <th>Connector</th>
 <th>Tests with a fake</th>
 <th>Vendor contract</th>
-<th>Long six-language sweep</th>
+<th>Long sweep, every language</th>
 <th>Local end-to-end</th>
 <th>Status</th>
 </tr>
@@ -209,7 +209,7 @@ cp -r data/briefings data/herald.db &quot;$D&quot;/   # optional: then add --dat
 <td><code>test_email.py</code>, <code>test_notify.py</code></td>
 <td>raw headers asserted</td>
 <td>n/a (SMTP)</td>
-<td>Mailpit, six languages</td>
+<td>Mailpit, every language</td>
 <td>local e2e pass; fixed #139, #140</td>
 </tr>
 <tr>
@@ -315,7 +315,7 @@ cp -r data/briefings data/herald.db &quot;$D&quot;/   # optional: then add --dat
 API, but no vendor server has answered it in this release: the live check below is the proof.</p>
 <h2 id="contract-sweep-in-the-test-suite"><a class="anchor" href="#contract-sweep-in-the-test-suite">Contract sweep (in the test suite)</a></h2>
 <p><code>tests/test_connector_contracts.py</code> runs <code>herald notify preview</code> for every vendor channel with a
-long briefing in the six output languages (<code>tests/long_briefing.py</code>: 60 stories in 24 sections
+long briefing in every output language (<code>tests/long_briefing.py</code>: 60 stories in 24 sections
 plus a calendar, 63-72 KB of Markdown per language, built with the real renderer and seeded
 with brackets, <code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code>, a 300-character URL and an emoji). Every recorded request must
 pass the channel's contract in <code>tests/contracts/</code> (or the published event schema) and the

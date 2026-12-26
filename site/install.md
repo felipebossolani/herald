@@ -74,9 +74,10 @@ grep -lxE 'crond?' /proc/[0-9]*/comm
 
 ## 2. Ask: the briefing language
 
-Herald writes the briefing in `pt-BR` (Brazilian Portuguese), `en`, `es`, `fr`, `it` or `de`.
+Herald writes the briefing in `pt-BR` (Brazilian Portuguese), `en`, `es`, `fr`, `it`, `de` or, in beta, `nl`,
+`pl`, `tr`, `id`, `ja` or `ko`.
 Recommend the user's language when it is one of these, otherwise `en`. They may pick several;
-each extra language adds writing cost. Remember the list; the first one is the primary language.
+each extra language adds writing cost. The first one is the primary language.
 
 ## 3. Ask: the AI provider
 

@@ -7,6 +7,12 @@ names:
   fr: "Jeux vidéo"
   it: "Videogiochi"
   de: "Videospiele"
+  nl: "Games"
+  pl: "Gry"
+  tr: "Oyun"
+  id: "Gim"
+  ja: "ゲーム"
+  ko: "게임"
 description: >
   Indústria de games no Brasil e no mundo: resultados e aquisições de estúdios e editoras,
   demissões e fechamentos, consoles, lojas digitais, vendas e recordes, regulação (classificação

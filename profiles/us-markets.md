@@ -7,6 +7,12 @@ names:
   fr: "Marchés américains"
   it: "Mercati USA"
   de: "US-Märkte"
+  nl: "Amerikaanse markten"
+  pl: "Rynki w USA"
+  tr: "ABD Piyasaları"
+  id: "Pasar AS"
+  ja: "米国市場"
+  ko: "미국 시장"
 description: >
   US financial markets: S&P 500, Nasdaq, Treasury yields, dollar, credit markets, big-bank and
   big-tech earnings, IPOs, M&A, private credit, asset managers, market structure and SEC filings

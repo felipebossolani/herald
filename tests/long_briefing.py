@@ -1,4 +1,4 @@
-"""A long briefing in the six output languages, for chunking and size-limit checks.
+"""A long briefing in every output language, for chunking and size-limit checks.
 
 Built with the real renderer (`pipeline.render.render`) from the bundled preview sample, so it
 has the exact Markdown shape notifiers receive: 60 stories in 24 sections plus an upcoming
@@ -12,12 +12,13 @@ from __future__ import annotations
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+from herald import i18n
 from herald.models import Brief, BriefText, CalendarEvent, RunStats, SourceOutcome, SourceRef
 from herald.pipeline.render import render
 from herald.preview import PreviewData, sample_data
 from herald.profiles import parse_profile
 
-LANGUAGES = ["pt-BR", "en", "es", "fr", "it", "de"]
+LANGUAGES = list(i18n.LANGUAGES)
 STORIES = 60
 SECTIONS = 24
 PROFILES = Path(__file__).resolve().parents[1] / "profiles"

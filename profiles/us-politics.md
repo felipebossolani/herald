@@ -7,6 +7,12 @@ names:
   fr: "Politique américaine"
   it: "Politica USA"
   de: "US-Politik"
+  nl: "Amerikaanse politiek"
+  pl: "Polityka w USA"
+  tr: "ABD Siyaseti"
+  id: "Politik AS"
+  ja: "米国政治"
+  ko: "미국 정치"
 description: >
   US federal politics: White House, executive orders, Congress votes and legislation, Supreme Court
   rulings, elections, federal agencies' leadership, US foreign policy and trade decisions affecting

@@ -482,7 +482,7 @@ facts common to the coverage and attribute claims.</p>
 (Agência Brasil, Estadão Conteúdo, Folhapress, Reuters, AP, Bloomberg, AFP, EFE).</p>
 <h2 id="output-languages"><a class="anchor" href="#output-languages">Output languages</a></h2>
 <p>Herald writes the briefing in every language listed in <code>output.languages</code>. The default is
-Brazilian Portuguese and English; six languages are supported:</p>
+Brazilian Portuguese and English; twelve languages are supported:</p>
 <div class="table-wrap" tabindex="0">
 <table>
 <thead>
@@ -516,9 +516,36 @@ Brazilian Portuguese and English; six languages are supported:</p>
 <td><code>de</code></td>
 <td>German</td>
 </tr>
+<tr>
+<td><code>nl</code></td>
+<td>Dutch (beta)</td>
+</tr>
+<tr>
+<td><code>pl</code></td>
+<td>Polish (beta)</td>
+</tr>
+<tr>
+<td><code>tr</code></td>
+<td>Turkish (beta)</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>Indonesian (beta)</td>
+</tr>
+<tr>
+<td><code>ja</code></td>
+<td>Japanese (beta)</td>
+</tr>
+<tr>
+<td><code>ko</code></td>
+<td>Korean (beta)</td>
+</tr>
 </tbody>
 </table>
 </div>
+<p>The languages marked beta have not been reviewed by a native speaker: the labels, category names
+and bot replies may read oddly in places. Corrections are welcome as
+<a href="https://github.com/felipebossolani/herald/issues">issues</a>.</p>
 <pre><code class="language-json">&quot;output&quot;: { &quot;languages&quot;: [&quot;pt-BR&quot;, &quot;en&quot;, &quot;es&quot;], &quot;primary&quot;: &quot;pt-BR&quot; }
 </code></pre>
 <ul>
@@ -531,7 +558,7 @@ notifier's <code>languages</code>.</li>
 it is the first language in the list; set, it must be one of them.</li>
 <li>The enrichment model writes all languages of a story in one call. Only when they would not fit
 the output budget (<code>ai.enrichment.max_tokens</code>, about 1,200 tokens per language with room for
-reasoning) does Herald split them into several calls. The run report shows the languages and
+reasoning, 1,800 for Polish and Turkish and 2,400 for Japanese and Korean) does Herald split them into several calls. The run report shows the languages and
 the enrichment calls per story (<code>output  pt-BR, en, es  (1 enrichment call per story)</code>); each
 extra language adds output tokens to the <code>enrichment</code> cost line.</li>
 <li>Each language gets its own file (<code>data/briefings/&lt;date&gt;.&lt;lang&gt;.md</code>), site page and feeds.
@@ -583,7 +610,7 @@ bot replies are translated in <code>src/herald/i18n.py</code>; category names ar
 </tr>
 <tr>
 <td><code>output</code></td>
-<td>Briefing languages (<code>[&quot;pt-BR&quot;, &quot;en&quot;]</code> by default; also <code>es</code>, <code>fr</code>, <code>it</code>, <code>de</code>) and the primary language (<a href="#output-languages">above</a>)</td>
+<td>Briefing languages (<code>[&quot;pt-BR&quot;, &quot;en&quot;]</code> by default; also <code>es</code>, <code>fr</code>, <code>it</code>, <code>de</code> and, in beta, <code>nl</code>, <code>pl</code>, <code>tr</code>, <code>id</code>, <code>ja</code>, <code>ko</code>) and the primary language (<a href="#output-languages">above</a>)</td>
 </tr>
 <tr>
 <td><code>history</code></td>

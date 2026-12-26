@@ -7,6 +7,12 @@ names:
   fr: "Énergie et infrastructures au Brésil"
   it: "Energia e infrastrutture in Brasile"
   de: "Energie und Infrastruktur in Brasilien"
+  nl: "Energie en infrastructuur Brazilië"
+  pl: "Energetyka i infrastruktura w Brazylii"
+  tr: "Brezilya Enerji ve Altyapı"
+  id: "Energi & Infrastruktur Brasil"
+  ja: "ブラジルのエネルギー・インフラ"
+  ko: "브라질 에너지·인프라"
 description: >
   Energia e infraestrutura no Brasil: setor elétrico (ANEEL, ONS, EPE, CCEE), leilões, tarifas,
   bandeira tarifária, apagões, petróleo e gás (Petrobras, ANP, pré-sal), combustíveis, mineração e

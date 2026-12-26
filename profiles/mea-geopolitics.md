@@ -7,6 +7,12 @@ names:
   fr: "Géopolitique du Moyen-Orient et de l'Afrique"
   it: "Geopolitica di Medio Oriente e Africa"
   de: "Geopolitik in Nahost und Afrika"
+  nl: "Geopolitiek Midden-Oosten en Afrika"
+  pl: "Geopolityka Bliskiego Wschodu i Afryki"
+  tr: "Orta Doğu ve Afrika Jeopolitiği"
+  id: "Geopolitik Timur Tengah & Afrika"
+  ja: "中東・アフリカの地政学"
+  ko: "중동·아프리카 지정학"
 description: >
   Middle East and Africa politics and geopolitics: Israel, Gaza and the West Bank, Lebanon, Syria,
   Iran and its nuclear programme, Iraq, Yemen and Red Sea shipping, Saudi Arabia, the UAE, Qatar,

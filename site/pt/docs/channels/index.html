@@ -178,7 +178,7 @@ sem ter conta e o que acontece quando uma execução falha.</p>
 <code>herald config set channels telegram slack</code> (os tipos listados ligam, todos os outros
 desligam). Cada canal
 escolhe os próprios <code>languages</code> entre os de <code>output.languages</code> (<code>pt-BR</code>, <code>en</code>, <code>es</code>, <code>fr</code>, <code>it</code>,
-<code>de</code>; veja <a href="/pt/docs/configuration/#idiomas-de-sa%C3%ADda">Idiomas de saída</a>); sem <code>languages</code>, ele recebe o
+<code>de</code>, <code>nl</code>, <code>pl</code>, <code>tr</code>, <code>id</code>, <code>ja</code>, <code>ko</code>; veja <a href="/pt/docs/configuration/#idiomas-de-sa%C3%ADda">Idiomas de saída</a>); sem <code>languages</code>, ele recebe o
 <code>output.primary</code>.</p>
 <div class="table-wrap" tabindex="0">
 <table>
@@ -285,7 +285,7 @@ mesmas configurações de que um envio precisa (o <code>from</code> do email, o 
 quando algum canal falha. Sem <code>--sample</code>, ele lê
 <code>data/briefings/&lt;date&gt;.&lt;lang&gt;.md</code> (<code>--date</code>, por padrão o mais recente), as notícias da execução
 daquele dia e uma cópia somente leitura dos seus assinantes; nada é gravado. <code>--sample</code> ignora
-<code>--date</code>; o briefing de exemplo está escrito nos seis idiomas de saída, então qualquer <code>languages</code>
+<code>--date</code>; o briefing de exemplo está escrito nos doze idiomas de saída, então qualquer <code>languages</code>
 de canal tem algo para mostrar.</p>
 <p><code>herald notify send</code> aceita as mesmas opções e entrega de verdade, mostrando só o resultado de cada
 entrega (código de saída 1 quando alguma falha, ou quando um canal não chega a ninguém em nenhum
@@ -469,7 +469,7 @@ WHATSAPP_PHONE_NUMBER_ID=106540352242922
 </li>
 </ol>
 <p>Outras chaves: <code>api_version</code> (versão da Graph API, padrão <code>v27.0</code>), <code>template_languages</code> (idioma
-do Herald para o código da Meta, padrão <code>{&quot;pt-BR&quot;: &quot;pt_BR&quot;, &quot;en&quot;: &quot;en_US&quot;, &quot;es&quot;: &quot;es&quot;, &quot;fr&quot;: &quot;fr&quot;, &quot;it&quot;: &quot;it&quot;, &quot;de&quot;: &quot;de&quot;}</code>; o template precisa de uma tradução aprovada em cada um), <code>url_button</code>
+do Herald para o código da Meta, padrão <code>{&quot;pt-BR&quot;: &quot;pt_BR&quot;, &quot;en&quot;: &quot;en_US&quot;, &quot;es&quot;: &quot;es&quot;, &quot;fr&quot;: &quot;fr&quot;, &quot;it&quot;: &quot;it&quot;, &quot;de&quot;: &quot;de&quot;, &quot;nl&quot;: &quot;nl&quot;, &quot;pl&quot;: &quot;pl&quot;, &quot;tr&quot;: &quot;tr&quot;, &quot;id&quot;: &quot;id&quot;, &quot;ja&quot;: &quot;ja&quot;, &quot;ko&quot;: &quot;ko&quot;}</code>; o template precisa de uma tradução aprovada em cada um), <code>url_button</code>
 (padrão <code>false</code>) e <code>alert_template</code> (abaixo). Cada destinatário recebe todos os idiomas de
 <code>languages</code>, então use um idioma por bloco.</p>
 <p><strong>Alertas.</strong> O WhatsApp só recebe alertas de falha de execução com <code>&quot;alerts&quot;: true</code>. Sem mais

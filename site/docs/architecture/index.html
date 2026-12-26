@@ -210,8 +210,8 @@
 <p>Herald builds an AI-curated morning briefing from hundreds of sources: Brazil
 first, with full US and global coverage. It runs once a day (cron, Docker or
 GitHub Actions), writes a Markdown briefing in pt-BR and English (or any of
-<code>output.languages</code>: pt-BR, en, es, fr, it, de), and delivers
-it through pluggable notifiers.</p>
+<code>output.languages</code>: pt-BR, en, es, fr, it, de, nl, pl, tr, id, ja, ko), and
+delivers it through pluggable notifiers.</p>
 <p>Design goals, in order:</p>
 <ol>
 <li><strong>Cost scales with stories, not with items.</strong> Most of the work is done
@@ -470,7 +470,8 @@ for every language live in <code>src/herald/i18n.py</code>.)</p>
 ≤ <code>enrich.max_chars</code>, default 6000) + titles/outlets of all cluster members</p>
 <ul>
 <li>optionally up to 3 related past stories from the history store (FTS5
-match), passed as &quot;previous coverage&quot;.</li>
+match; Japanese and Korean are indexed character by character, so a word is
+found inside unspaced text), passed as &quot;previous coverage&quot;.</li>
 </ul>
 </li>
 <li>
@@ -648,7 +649,7 @@ copy of the store, so a live send never mails a made-up address. It backs the lo
 end-to-end harness (<code>scripts/e2e-local.sh</code> with <code>docker-compose.e2e.yml</code>: Mailpit, Conduit,
 ntfy and <code>herald dev sink</code>, one channel per config) and <code>docs/release-checklist.md</code>. The
 offline preview backs the contract sweep (<code>tests/test_connector_contracts.py</code>): every vendor
-channel previews a long six-language briefing and each recorded request is checked against
+channel previews a long briefing in every language and each recorded request is checked against
 the vendor contract in <code>tests/contracts/</code>.</li>
 <li>Source health (<code>health.py</code>, <code>herald sources health</code>) reads per-source outcomes from the
 stored runs: dead = an error in each of the last 5 runs, flaky = some errors, silent = never
@@ -716,7 +717,7 @@ run delivered that day, and the bot, the MCP server and <code>notify preview</co
 │   │   ├── run.py context.py      # RunContext + stage functions + run()
 │   │   ├── fetch.py normalize.py prefilter.py cluster.py score.py select.py
 │   │   └── enrich.py render.py report.py prompts.py
-│   ├── text/                      # urls.py wire.py embed.py match.py
+│   ├── text/                      # urls.py wire.py embed.py match.py search.py
 │   ├── ai/                        # base.py (LLM protocol, Meter) openai_compat.py anthropic.py gemini.py agent_cli.py
 │   ├── sources/
 │   │   ├── base.py                # Source base class + registry

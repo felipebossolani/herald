@@ -7,6 +7,12 @@ names:
   fr: "Voyages et tourisme"
   it: "Viaggi e turismo"
   de: "Reisen und Tourismus"
+  nl: "Reizen en toerisme"
+  pl: "Podróże i turystyka"
+  tr: "Seyahat ve Turizm"
+  id: "Wisata & Perjalanan"
+  ja: "旅行・観光"
+  ko: "여행·관광"
 description: >
   Viagens, aviação comercial e turismo no Brasil e no mundo: companhias aéreas, rotas, aeroportos,
   greves e cancelamentos, acidentes aéreos, vistos e regras de entrada, direitos do passageiro,

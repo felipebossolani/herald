@@ -7,6 +7,12 @@ names:
   fr: "Santé"
   it: "Salute"
   de: "Gesundheit"
+  nl: "Gezondheid"
+  pl: "Zdrowie"
+  tr: "Sağlık"
+  id: "Kesehatan"
+  ja: "医療・健康"
+  ko: "건강·의료"
 description: >
   Saúde pública e medicina no Brasil e no mundo: SUS e Ministério da Saúde, Anvisa, Fiocruz,
   Butantan, vacinação, epidemias e surtos (dengue, gripe, covid, mpox), aprovação de medicamentos e

@@ -7,6 +7,12 @@ names:
   fr: "Climat et énergie"
   it: "Clima ed energia"
   de: "Klima und Energie"
+  nl: "Klimaat en energie"
+  pl: "Klimat i energia"
+  tr: "İklim ve Enerji"
+  id: "Iklim & Energi"
+  ja: "気候・エネルギー"
+  ko: "기후·에너지"
 description: >
   Clima, meio ambiente e energia no Brasil e no mundo: emissões e metas climáticas, COP e Acordo de
   Paris, desmatamento na Amazônia e no Cerrado, eventos extremos, transição energética, renováveis

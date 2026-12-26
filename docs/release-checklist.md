@@ -33,9 +33,9 @@ cp -r data/briefings data/herald.db "$D"/   # optional: then add --date YYYY-MM-
 
 ## Connector status
 
-| Connector | Tests with a fake | Vendor contract | Long six-language sweep | Local end-to-end | Status |
+| Connector | Tests with a fake | Vendor contract | Long sweep, every language | Local end-to-end | Status |
 |---|---|---|---|---|---|
-| Email over SMTP | `test_email.py`, `test_notify.py` | raw headers asserted | n/a (SMTP) | Mailpit, six languages | local e2e pass; fixed #139, #140 |
+| Email over SMTP | `test_email.py`, `test_notify.py` | raw headers asserted | n/a (SMTP) | Mailpit, every language | local e2e pass; fixed #139, #140 |
 | Email through Resend | `test_email.py` (`FakeResend`) | `resend.json` | yes | none (API only) | contract-only |
 | Telegram channel | `test_notify.py`, `test_preview.py` | `telegram.json` | yes | none | contract-only; live 2026-11-30 |
 | Telegram bot | `test_bot.py` (`FakeBotAPI`) | `telegram.json` | n/a | none | contract-only |
@@ -55,7 +55,7 @@ API, but no vendor server has answered it in this release: the live check below 
 ## Contract sweep (in the test suite)
 
 `tests/test_connector_contracts.py` runs `herald notify preview` for every vendor channel with a
-long briefing in the six output languages (`tests/long_briefing.py`: 60 stories in 24 sections
+long briefing in every output language (`tests/long_briefing.py`: 60 stories in 24 sections
 plus a calendar, 63-72 KB of Markdown per language, built with the real renderer and seeded
 with brackets, `&`, `<`, `>`, a 300-character URL and an emoji). Every recorded request must
 pass the channel's contract in `tests/contracts/` (or the published event schema) and the

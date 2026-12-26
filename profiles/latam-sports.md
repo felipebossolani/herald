@@ -7,6 +7,12 @@ names:
   fr: "Sport en Amérique latine"
   it: "Sport in America Latina"
   de: "Sport in Lateinamerika"
+  nl: "Sport Latijns-Amerika"
+  pl: "Sport w Ameryce Łacińskiej"
+  tr: "Latin Amerika Spor"
+  id: "Olahraga Amerika Latin"
+  ja: "中南米のスポーツ"
+  ko: "중남미 스포츠"
 description: >
   Esportes na América Latina fora do Brasil: Liga Profesional Argentina, Liga MX, Liga BetPlay,
   Primera División de Chile, Uruguai, Peru e Equador, Copa Libertadores e Sul-Americana,

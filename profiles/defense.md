@@ -7,6 +7,12 @@ names:
   fr: "Défense"
   it: "Difesa"
   de: "Verteidigung"
+  nl: "Defensie"
+  pl: "Obronność"
+  tr: "Savunma"
+  id: "Pertahanan"
+  ja: "防衛"
+  ko: "국방"
 description: >
   Defesa e indústria militar no mundo e no Brasil: orçamentos militares, compras e contratos de
   armas, programas de caças, navios, submarinos, mísseis e drones, exportação de armamentos,
