@@ -39,7 +39,7 @@ e uns 200 MB, mas é menos preciso.
 
 ```
 06:00  scheduler starts `herald`
-       fetch ~1,220 sources → normalize → drop already published → pre-filter (no LLM)
+       fetch ~1,580 sources → normalize → drop already published → pre-filter (no LLM)
        → cluster → score (cheap model) → select (thresholds, caps, diversity)
        → write (strong model, pt-BR + en in one call) → render Markdown
        → deliver (every enabled channel: Telegram, WhatsApp, email, Slack, ...)
@@ -68,7 +68,7 @@ Detalhes do design: [`docs/architecture.md`](architecture.md) · Situação das 
 
 Cada versão com tag publica uma imagem pronta, `ghcr.io/felipebossolani/herald`. O Herald está em
 beta: `:beta` é a versão beta mais recente, e cada versão também tem a própria tag, como
-`:0.4.3-beta` (`:latest` chega com a primeira versão estável). Você não instala nada além do
+`:0.5.0-beta` (`:latest` chega com a primeira versão estável). Você não instala nada além do
 Docker:
 
 ```bash
