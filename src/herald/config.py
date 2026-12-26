@@ -55,6 +55,12 @@ def require(value: str | None, what: str) -> str:
 DEFAULT_USER_AGENT = f"Herald/{__version__} (+https://github.com/felipebossolani/herald)"
 
 
+def herald_command() -> str:
+    """How the user calls Herald, for the commands a hint names: the install runbook's
+    launchers set `./herald`."""
+    return os.environ.get("HERALD_COMMAND") or "herald"
+
+
 class RateLimit(BaseModel):
     per_host_interval_s: float = 1.0
     per_host_concurrency: int = 2

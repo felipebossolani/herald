@@ -18,6 +18,10 @@ herald schedule days 1-5         # optional: Monday to Friday; every day by defa
 */15 * * * *  cd /path/to/herald && PATH=$HOME/.local/bin:/usr/bin:/bin uv run herald run --scheduled >> data/cron.log 2>&1
 ```
 
+Isso precisa do `crontab` e do daemon do cron rodando, que faltam em alguns servidores Linux:
+instale o `cron` (Debian, Ubuntu) ou o `cronie` (Fedora, RHEL, Arch) e ative o serviço dele. Até lá
+nada roda, diga o que disser o `herald schedule`.
+
 Cada chamada calcula o que está na hora no `timezone` do `config.json` e roda. Um horário fica
 pendente desse momento até 3 horas depois, para as categorias dele que ainda não rodaram no dia
 (o `data/herald.db` guarda o dia em que cada categoria rodou pela última vez), então uma chamada
@@ -74,7 +78,10 @@ herald schedule reset br-sports          # back to the default time
 herald schedule days 1-5                 # or: herald schedule days all
 ```
 
-Eles ficam salvos no `config.json`:
+O `herald schedule` mostra os dias só das categorias ligadas, e `not scheduled` em todas elas
+enquanto não há horário padrão.
+
+Os horários ficam salvos no `config.json`:
 
 ```json
 "schedule": {"time": "06:15", "days": "1-5", "categories": {"br-sports": "07:00", "br-markets": "20:00"}}
@@ -99,7 +106,8 @@ edições estão pendentes na mesma chamada, elas rodam uma depois da outra.
   `/today` do bot e a ferramenta MCP `herald_briefing` devolvem todas as edições do dia mais
   recente, em ordem de horário; o `herald notify preview` mostra cada uma como uma mensagem própria;
   com o `site` ligado, cada edição ganha a sua página.
-- O `herald runs` mostra as categorias que cada execução cobriu.
+- O `herald runs` mostra as categorias que cada execução cobriu; `all enabled` é uma execução de
+  todas as categorias ligadas naquele momento.
 - Ligar e desligar categorias continua com o `herald categories`. Uma categoria desligada guarda o
   seu horário, que volta a valer quando ela é religada; `schedule set` numa categoria desligada
   salva o horário e avisa.

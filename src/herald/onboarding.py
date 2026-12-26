@@ -8,7 +8,6 @@ config), so ${VAR} placeholders and key order survive.
 from __future__ import annotations
 
 import json
-import os
 import re
 import shutil
 from collections.abc import Callable
@@ -16,7 +15,14 @@ from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from .catalog import load_catalog, select_sources
-from .config import Config, check_languages, load_config, parse_clock, parse_weekdays
+from .config import (
+    Config,
+    check_languages,
+    herald_command,
+    load_config,
+    parse_clock,
+    parse_weekdays,
+)
 from .i18n import LANGUAGES, REGIONS
 from .pipeline.prefilter import candidates
 from .profiles import Profile, parse_profile
@@ -79,7 +85,9 @@ def resolve(tokens: list[str], cats: dict[str, Profile]) -> list[str]:
             elif tok in cats:
                 picked = [tok]
             else:
-                raise ValueError(f"unknown category {tok!r} (see `herald categories list`)")
+                raise ValueError(
+                    f"unknown category {tok!r} (see `{herald_command()} categories list`)"
+                )
             out += [c for c in picked if c not in out]
     return out
 
@@ -201,8 +209,7 @@ def init(
     say(f"\nprovider: {provider} (HERALD_AI_PROVIDER in {shown(env_path)})")
     say(f"categories ({len(ids)}): {', '.join(ids)}")
     say(f"sources to fetch: {source_count(config_path)}")
-    # how the user calls Herald: the install runbook's launchers say `./herald`
-    herald = os.environ.get("HERALD_COMMAND") or "herald"
+    herald = herald_command()
     if provider == "none":
         say(
             f"next: `{herald} --dry-run` builds a briefing from the feed text, free; nothing is sent"
@@ -224,7 +231,7 @@ def config_command(config_path: Path, key: str, values: list[str]) -> int:
     time zone, or the AI provider (in .env, like `init`). Values are checked before anything
     is written."""
     if not config_path.exists():
-        raise ValueError(f"{config_path} not found: run `herald init` first")
+        raise ValueError(f"{config_path} not found: run `{herald_command()} init` first")
     raw = read_config(config_path)
     tokens = [t for v in values for t in re.split(r"[,\s]+", v.strip()) if t]
     if not tokens:
@@ -287,17 +294,27 @@ def config_command(config_path: Path, key: str, values: list[str]) -> int:
 
 def render_schedule(cfg: Config, cats: dict[str, Profile]) -> str:
     """`herald schedule`: every category, whether it is on, its time (own or the default)
-    and the days, which apply to every edition."""
+    and the days, which apply to every edition. Nothing runs without a default time, nor a
+    category that is off, so those rows show no days."""
     sched, enabled = cfg.schedule, set(enabled_ids(cfg, cats))
-    days = sched.days or "every day"
+    herald, days = herald_command(), sched.days or "every day"
+    if not sched.time:
+        days = "not scheduled"
     lines = [f"{'category':<24} {'on/off':<7} {'time':<16} days"]
     for cid in _ordered(cats):
         own = sched.categories.get(cid)
         at = own or (f"{sched.time} (default)" if sched.time else "- (default)")
-        lines.append(f"{cid:<24} {'on' if cid in enabled else 'off':<7} {at:<16} {days}")
+        on = cid in enabled
+        lines.append(f"{cid:<24} {'on' if on else 'off':<7} {at:<16} {days if on else '-'}")
     if not sched.time:
-        lines.append("\nno default time yet: set it with `herald schedule set HH:MM`")
-    lines.append(f"\ntimes are in {cfg.timezone}; cron runs `herald run --scheduled` every 15 min")
+        lines.append(
+            "\nnothing is scheduled: no default time yet, set it with "
+            f"`{herald} schedule set HH:MM`"
+        )
+    lines.append(
+        f"\ntimes are in {cfg.timezone}; they need a cron entry that calls "
+        f"`{herald} run --scheduled` every 15 min"
+    )
     return "\n".join(lines)
 
 
@@ -306,19 +323,20 @@ def schedule_command(config_path: Path, action: str, values: list[str]) -> int:
     `schedule` in config.json. Turning categories on and off stays with `herald categories`; a
     category that is off keeps its own time for when it is turned back on."""
     if not config_path.exists():
-        raise ValueError(f"{config_path} not found: run `herald init` first")
+        raise ValueError(f"{config_path} not found: run `{herald_command()} init` first")
     cfg = load_config(config_path)
     cats = require_categories(cfg, config_path)
+    herald = herald_command()
     if action == "list":
         if values:
-            raise ValueError("`herald schedule` takes no values; to change it: set, reset, days")
+            raise ValueError(f"`{herald} schedule` takes no values; to change it: set, reset, days")
         print(render_schedule(cfg, cats))
         return 0
     if not values:
         usage = {
-            "set": "herald schedule set [categories] HH:MM",
-            "reset": "herald schedule reset br-sports",
-            "days": "herald schedule days 1-5 (or all)",
+            "set": f"{herald} schedule set [categories] HH:MM",
+            "reset": f"{herald} schedule reset br-sports",
+            "days": f"{herald} schedule days 1-5 (or all)",
         }
         raise ValueError(f"missing value: {usage[action]}")
     raw = read_config(config_path)
@@ -352,7 +370,7 @@ def schedule_command(config_path: Path, action: str, values: list[str]) -> int:
             if off:
                 done += (
                     f"\nsaved, but off: {', '.join(off)}; the time applies once turned on "
-                    "(`herald categories add`)"
+                    f"(`{herald} categories add`)"
                 )
     else:  # reset
         picked = resolve(values, cats)
@@ -366,13 +384,13 @@ def schedule_command(config_path: Path, action: str, values: list[str]) -> int:
     write_config(config_path, raw)
     print(done)
     if not sched.get("time"):
-        print("next: the default time, `herald schedule set HH:MM`")
+        print(f"next: the default time, `{herald} schedule set HH:MM`")
     return 0
 
 
 def categories_command(config_path: Path, action: str, values: list[str], lang: str) -> int:
     if not config_path.exists():
-        raise ValueError(f"{config_path} not found: run `herald init` first")
+        raise ValueError(f"{config_path} not found: run `{herald_command()} init` first")
     cfg = load_config(config_path)
     cats = require_categories(cfg, config_path)
     current = enabled_ids(cfg, cats)

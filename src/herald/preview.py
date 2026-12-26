@@ -34,7 +34,7 @@ from zoneinfo import ZoneInfo
 import httpx
 
 from .ai.base import Meter
-from .config import Config
+from .config import Config, herald_command
 from .http import Fetcher
 from .i18n import alert_text
 from .models import Brief, RunStats
@@ -292,7 +292,9 @@ def stored_data(cfg: Config, store: Store, day: date | None) -> list[PreviewData
     files = briefing_files(cfg)
     if day is None:
         if not files:
-            raise ValueError("no stored briefing in data/briefings: run herald or use --sample")
+            raise ValueError(
+                f"no stored briefing in data/briefings: run `{herald_command()}` or use --sample"
+            )
         day = date.fromisoformat(files[0].name.split(".", 1)[0])
     editions: dict[str | None, dict[str, str]] = {}
     for f in files:

@@ -1,6 +1,7 @@
 """Onboarding (`herald init`) and category management (`herald categories`)."""
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -268,6 +269,40 @@ def test_Should_HintTheLaunchersCommand_When_ALauncherNamesIt(
     assert " herald --dry-run" not in out and "`herald --dry-run" not in out
 
 
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["schedule"],
+        ["schedule", "set"],
+        ["schedule", "reset"],
+        ["schedule", "days"],
+        ["schedule", "list", "x"],
+        ["schedule", "set", "us-sports", "07:00"],  # off, and no default time yet
+        ["categories", "add", "nope"],
+        ["run", "--scheduled"],
+        ["run", "--scheduled", "--at", "06:15"],
+        ["run", "--scheduled", "--dry-run"],
+        ["notify", "preview", "--channel", "telegram"],  # no stored briefing
+        ["--config", "missing.json", "schedule"],
+        ["--config", "missing.json", "categories", "list"],
+        ["--config", "missing.json", "config", "set", "languages", "en"],
+    ],
+    ids=" ".join,
+)
+def test_Should_NameTheLauncher_When_AnyHintSuggestsACommand(workdir, capsys, monkeypatch, argv):
+    """`herald schedule set HH:MM` failed on an install whose command is `./herald` (#205)."""
+    cfg = str(workdir / "config.json")
+    main(["--config", cfg, "init", "--provider", "none", "--categories", "br"])
+    capsys.readouterr()
+    monkeypatch.setenv("HERALD_COMMAND", "./herald")
+
+    main(["--config", cfg, *argv])
+
+    shown = "".join(capsys.readouterr())
+    assert "./herald" in shown
+    assert not re.search(r"(?<!\./)\bherald (schedule|init|categories|run)\b", shown), shown
+
+
 def test_Should_ListReadableRunsWithKindAndCategories_When_RunsIsCalled(workdir, capsys):
     from herald.store import Store
 
@@ -291,9 +326,12 @@ def test_Should_ListReadableRunsWithKindAndCategories_When_RunsIsCalled(workdir,
     lines = capsys.readouterr().out.splitlines()
     assert lines[0].startswith("started (America/Sao_Paulo)") and lines[0].endswith("categories")
     assert lines[1].split()[-2:] == ["r-sports", "br-sports,us-sports"]
-    assert lines[2].split() == ["2026-12-01", "06:10", "12m", "05s", "ok", "run", "r-real", "all"]
+    assert lines[2].split() == [
+        "2026-12-01", "06:10", "12m", "05s", "ok", "run", "r-real",
+        "all", "enabled",
+    ]  # fmt: skip
     assert lines[3].split() == [
-        "2026-11-30", "23:10", "12m", "05s", "ok", "dry", "run", "r-dry", "all",
+        "2026-11-30", "23:10", "12m", "05s", "ok", "dry", "run", "r-dry", "all", "enabled",
     ]  # fmt: skip
     assert main(["--config", cfg, "runs", "--json"]) == 0
     rows = [json.loads(line) for line in capsys.readouterr().out.splitlines()]

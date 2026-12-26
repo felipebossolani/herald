@@ -374,7 +374,24 @@ def test_Should_ShowEveryCategoryWithItsTime_When_ScheduleHasNoAction(workdir, c
     assert rows["category"] == ["on/off", "time", "days"]
     assert rows["br-markets"] == ["on", "06:15", "(default)", "1-5"]
     assert rows["br-sports"] == ["on", "07:00", "1-5"]
-    assert rows["us-sports"] == ["off", "07:00", "1-5"]
+    assert rows["us-sports"] == ["off", "07:00", "-"]  # off: its time waits, on no day
+
+
+def test_Should_SayNothingIsScheduled_When_ThereIsNoDefaultTime(workdir, capsys):
+    """Every row said `every day`, even the categories that were off (#205)."""
+    cfg = str(workdir / "config.json")
+    main(["--config", cfg, "schedule", "set", "br-sports", "07:00"])
+    capsys.readouterr()
+
+    assert main(["--config", cfg, "schedule"]) == 0
+
+    out = capsys.readouterr().out
+    rows = {line.split()[0]: line.split()[1:] for line in out.splitlines() if line.strip()}
+    assert rows["br-markets"] == ["on", "-", "(default)", "not", "scheduled"]
+    assert rows["br-sports"] == ["on", "07:00", "not", "scheduled"]  # `run --scheduled` stops too
+    assert rows["us-sports"] == ["off", "-", "(default)", "-"]
+    assert "every day" not in out
+    assert "nothing is scheduled: no default time yet" in out
 
 
 def test_Should_KeepTheTimeOfADisabledCategory_When_ItIsSetAndTurnedBackOn(workdir, capsys):
